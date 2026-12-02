@@ -1,0 +1,47 @@
+{
+  "task": "MB4-023",
+  "status": "INVENTORY_READY_WAIT_LEASE",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "sourceEdits": false,
+  "runtimeRun": false,
+  "playbook": "v3/v3.1 absent in project root and prog; root AGENTS absent; home and prog AGENTS read",
+  "scopeProposal": [
+    "prog/apps/api/test/fixtures/workspace-lifecycle.ts",
+    "prog/apps/api/test/fixtures/workspace-lifecycle-child.mjs",
+    "prog/apps/api/test/integration/workspace-platform-lifecycle.spec.ts",
+    "prog/apps/api/test/integration/workspace-lifecycle.spec.ts"
+  ],
+  "scopeReason": "Parent fixture owns child IPC, configuration, cleanup; separate child script owns actual compiled AppModule boot and exact one-shot repository/audit/lock observation. Existing two specs near300 lines; exact split may require dedicated workspace-lifecycle-fault.spec.ts instead of adding cases to platform spec. Request coordinator approve dedicated spec to preserve prior assertions intact.",
+  "remainingChecks": [
+    "Real repository save then PG22012 =>503 unchanged revision/state/identity, no audit, tenant remains admitted; retry succeeds once.",
+    "Real audit append then PG22012 =>200 changed workspace, audit rollback, subsequent activity denied.",
+    "Unknown audit error =>503 outer rollback, no audit, subsequent activity allowed.",
+    "Actual authenticated shared operation holds rank10; child observes matching pg_try exclusive acquired=false; release within existing deadline; successful suspend denies next operation.",
+    "Synthetic no-clone/no-purge canary across available contacts, identity credentials/session and existing resources; no unsupported provider proof.",
+    "Consume exact020 schema/journal-repeat evidence and024 refreshed owning provisioning evidence; no duplicated whole024 suite."
+  ],
+  "compatibility": {
+    "audit": "022 decision preserves current diagnostic savepoint policy; synchronous stdout limitation unrelated to lifecycle transaction policy. Recheck current022 output before runtime.",
+    "barrier": "No pg_locks waiter fiction; only existing real pg_try=false response as approved.",
+    "authority": "Actual compiled AppModule,026 auth,027 permission and020 scoped transaction unchanged; no authority mint or production bypass.",
+    "provisioning": "Prior024 11HTTP evidence historical until compiled closure refreshed; full024 product is not prerequisite; exact ready owning artifact suffices.",
+    "migrations": "020 final acceptance supplies14migration/32table exact catalog and no-op migrator evidence; hash linkage to023 schema to be checked, not rerun automatically."
+  },
+  "verification": "Only after lease: exact source/dist/contracts manifest before and after; scoped formatting/lint/types; targeted changed specs with unique runs, preserve failures and prior domain/contracts evidence. No shared files/registry changes.",
+  "downstream": [
+    "024 atomic full provisioning owner proof",
+    "025 actual additional access workflows",
+    "029 suspend/revoke across jobs/streams/media",
+    "030 provider/cache/storage namespaces",
+    "090 real company migration; all resource parity remains owning consumers"
+  ],
+  "inputHashes": {
+    "prog/memory/plans/0067-messagebox-v4/execution-run/continuation-20261111/MB4-023-fault-decision.json": "543cefd685f2874ab48ac383bfba58ace9ae740d9cc47153fccc130559ecc28e",
+    "prog/memory/plans/0067-messagebox-v4/execution-run/continuation-20261111/MB4-020-final-acceptance.json": "f14ab1654377dc9fdbf1cc1bfa96bb25c7635129dab7ed8f23542772bad6883e",
+    "prog/memory/plans/0067-messagebox-v4/execution-run/completion-20261111/MB4-022-decision.json": "2f2b5e2d53f7033fe3946454107399c190ab2947f89f6dcae8fa9c07e1850443",
+    "prog/apps/api/src/modules/workspaces/application/workspace-lifecycle.facade.ts": "7d91cf7ef5aade297669e491533adda07549dd3fd27d018dd9f7bc41fc57cb19",
+    "prog/apps/api/src/modules/audit/application/record-event.ts": "d8d3d76c54422adad51c55dfbd61148ac7abfa406de810676a23cc7ba7ae0c5e",
+    "prog/apps/api/src/platform/database/advisory-lock.adapter.ts": "70ef0eaaac191f58155db2c7b3b3f116f4b6da9fc175e7fc19b2c981430b17eb"
+  }
+}

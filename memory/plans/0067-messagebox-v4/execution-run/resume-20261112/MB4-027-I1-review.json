@@ -1,0 +1,56 @@
+{
+  "task": "MB4-027",
+  "status": "I1_ACCEPTED",
+  "at": "2026-11-12T07:56:05.705939+00:00",
+  "sourceReport": {
+    "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-027-I1-result.json",
+    "sha256": "8a8908048ca36dca263cd2dab37c6956e7793e652c6a14f56aeba820bc71f090"
+  },
+  "referenceChecks": 32,
+  "changedSourceChecks": 6,
+  "mismatches": [],
+  "checks": [
+    {
+      "name": "Final current production/testtypes + wholeAPIlint",
+      "status": "PASS"
+    },
+    {
+      "name": "Actual DB finite integration restriction matrix",
+      "status": "PASS",
+      "selected": 39,
+      "executed": 39,
+      "passed": 39,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "name": "Current source/config hashes",
+      "status": "PASS",
+      "pins": 238,
+      "mismatches": []
+    },
+    {
+      "name": "DI I2 actual wiring and production ingress",
+      "status": "NOT_RUN"
+    }
+  ],
+  "defects": [],
+  "limitations": [
+    "Synthetic registered integration state is an explicit test owner; it does not prove real JWT/SSO/mapping session admission or provider behavior.",
+    "Read receipts/session mutations and connector egress are not performed by checker. Each exercised scenario checks no new read receipts; no connector implementation imported/called.",
+    "Current final check assumes registered integration/association owners obey canonical transaction locks and return authoritative current state; port cannot make an arbitrary external producer atomic with PostgreSQL.",
+    "Expiry comparison uses explicit server clock passed to pure policy; real owner must validate its own authoritative current expiry under fence.",
+    "I2 is intentionally pending. No new API routes, runtime grants from browser fields, schema/migrations/dependencies or config added.",
+    "Known orphan-container warnings preserved; no unrelated/shared containers removed."
+  ],
+  "runtime": {
+    "selected": 39,
+    "executed": 39,
+    "passed": 39,
+    "failed": 0,
+    "skipped": 0
+  },
+  "reruns": 0,
+  "fullTaskDone": false,
+  "decision": "Accept finiteI1 restriction contract; typedownerstate/authority/association intersection remains additionalrestriction only. Currentproducer absent bydefault. No realSSO/crypto/ingress claim; I2 required."
+}

@@ -1,0 +1,1 @@
+CREATE POLICY "attachments_tenant_update" ON "media"."attachments" AS PERMISSIVE FOR UPDATE TO public USING ("media"."attachments"."tenant_id" = nullif(current_setting('messagebox.tenant_id', true), '')::uuid) WITH CHECK ("media"."attachments"."tenant_id" = nullif(current_setting('messagebox.tenant_id', true), '')::uuid);

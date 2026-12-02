@@ -1,0 +1,319 @@
+{
+  "task": "MB4-051",
+  "stage": "GUARDED_ORIGINAL_UNKNOWN_AVATAR_SINGLE_CASE_MEASUREMENT",
+  "status": "DIAGNOSED_FIXTURE_PRECONDITION_MISMATCH",
+  "at": "2026-11-12T07:49:16.808315+00:00",
+  "agent": "/root/mb4_051",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "sshHost": "taskstree-local",
+  "fullTaskComplete": false,
+  "sourceGo": {
+    "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-051-MAX-diagnostic-go.json",
+    "sha256": "3890f4c828ab1d125dbf61734b5340436851c855fbeabb2999bcd9434aa00e20"
+  },
+  "command": "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -C prog -f .cache/messagebox-v4/MB4-051/resume-20261112/fixture.mk SHELL=/bin/sh max-unknown-avatar-diagnostic RUN_ID=max-unknown-avatar-original-1'",
+  "makeExit": 0,
+  "diagnosticControllerExit": 0,
+  "originalTestExit": 1,
+  "summary": {
+    "diagnosticStatus": "MEASURED",
+    "originalTestOutcome": "FAIL",
+    "selected": 1,
+    "executed": 1,
+    "caseExit": 1,
+    "controllerExit": 0,
+    "inputDrift": [],
+    "networkOverride": false,
+    "result": {
+      "errors": 0,
+      "executed": 1,
+      "failed": 1,
+      "originalTestPassed": false,
+      "scope": "original-single-failure-measurement",
+      "selected": 1,
+      "skipped": 0,
+      "traces": [
+        {
+          "id": "test_boundaries.Boundaries.test_unknown_avatar_never_looks_up_users",
+          "traceback": "Traceback (most recent call last):\n  File \"/usr/local/lib/python3.12/asyncio/runners.py\", line 118, in run\n    return self._loop.run_until_complete(task)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/asyncio/base_events.py\", line 691, in run_until_complete\n    return future.result()\n           ^^^^^^^^^^^^^^^\n  File \"/fixture/source/tests/test_boundaries.py\", line 73, in test_unknown_avatar_never_looks_up_users\n    self.assertEqual(caught.exception.code, \"not_found\")\nAssertionError: 'network_unavailable' != 'not_found'\n- network_unavailable\n+ not_found\n\n"
+        }
+      ],
+      "type": "diagnostic_result"
+    }
+  },
+  "measuredCause": {
+    "failingLine": "/fixture/source/tests/test_boundaries.py:73",
+    "assertion": "AssertionError: network_unavailable != not_found",
+    "ordering": "avatar calls connected before unknown-kind check; connected calls require_network; explicit offline deny status produces Failure network_unavailable409 before intended unknown identity path.",
+    "classification": "Original unit fixture lacks the narrowly scoped readiness precondition needed to reach its intended unknown-avatar assertion in guardedoffline runtime. This is NOT evidence to remove/reorder production network guard; original22FAIL remains unchanged.",
+    "proofBoundary": "One original method executed under original sealedguard, networknone/explicitdeny/no readiness override. Other21PASS methods not recollected or executed. No inference of product identity regression from this precondition mismatch."
+  },
+  "runtimeSafety": {
+    "image": "sha256:6fc9d0f53ea5c88f7b218598976d8b7c858ce05a68a9cda2182d61d9c0f000bd",
+    "network": "none",
+    "uid": "10001:10001",
+    "readonlyRootfs": true,
+    "capDrop": [
+      "ALL"
+    ],
+    "noNewPrivileges": true,
+    "onlyReadonlyOwnMetadataBind": true,
+    "scratchTmpfsOnly": true,
+    "sdkImportOnlyAfterOriginalGuard": true,
+    "freshActualInspectionProof": true,
+    "memory": 1073741824,
+    "cpus": 2,
+    "pids": 128,
+    "innerSeconds": 60,
+    "controllerSeconds": 90,
+    "caseExit": 1,
+    "attachExit": 1,
+    "waitExit": 1,
+    "waitCommandExit": 0,
+    "controllerExit": 0,
+    "cleanup": {
+      "containerId": "cb63bb95d36ef492b4632a1a162969f8a9182ba9b0c45c9be7bf7e5daacdff1f",
+      "absenceConfirmed": true
+    },
+    "inputDrift": []
+  },
+  "checks": [
+    {
+      "name": "Static Python AST/functionsize and POSIXsyntax",
+      "status": "PASS",
+      "functions": [
+        {
+          "name": "emit",
+          "lines": 2
+        },
+        {
+          "name": "require",
+          "lines": 3
+        },
+        {
+          "name": "verify_addon",
+          "lines": 13
+        },
+        {
+          "name": "guarded_fixture",
+          "lines": 11
+        },
+        {
+          "name": "measure",
+          "lines": 18
+        },
+        {
+          "name": "flatten",
+          "lines": 6
+        },
+        {
+          "name": "main",
+          "lines": 4
+        }
+      ]
+    },
+    {
+      "name": "Actual original selected1/executed1 failure trace captured",
+      "status": "PASS_DIAGNOSTIC_ONLY",
+      "productTest": "FAIL"
+    },
+    {
+      "name": "Fresh inspect safety proof+sealedguard before imports",
+      "status": "PASS"
+    },
+    {
+      "name": "Source/addon inputs before-after exact hashes and cleanupabsence",
+      "status": "PASS"
+    }
+  ],
+  "defects": [
+    {
+      "kind": "fixture_precondition",
+      "id": "MAX_UNKNOWN_AVATAR_OFFLINE_READY_PRECONDITION",
+      "status": "MEASURED_REMEDY_NOT_IMPLEMENTED",
+      "evidence": "Single original line73 assertion reproduced; expected not_found, actual network_unavailable."
+    }
+  ],
+  "requestedNext": {
+    "status": "NEEDS_EXACT_DERIVED_ONECASE_GO",
+    "paths": [
+      "prog/.cache/messagebox-v4/MB4-051/resume-20261112/derived-unknown-avatar/derived_fixture.py",
+      "prog/.cache/messagebox-v4/MB4-051/resume-20261112/derived-unknown-avatar/diagnostic.py",
+      "prog/.cache/messagebox-v4/MB4-051/resume-20261112/derived-unknown-avatar/controller.sh",
+      "prog/.cache/messagebox-v4/MB4-051/resume-20261112/derived-unknown-avatar/fixture.mk",
+      "prog/.cache/messagebox-v4/MB4-051/resume-20261112/derived-unknown-avatar/diagnostic-inputs.json"
+    ],
+    "runtimeOutput": "prog/.cache/messagebox-v4/MB4-051/resume-20261112/derived-unknown-avatar/runs/max-unknown-avatar-derived-1/**",
+    "approach": "Additive derived subclass inherits original Boundaries setUp/tearDown and invokes unchanged original test method under a scoped unittest.mock.patch.object(service.network,ready,return_value=True). No other overrides; original failureassertion and fetch_users.assert_not_awaited retained. Capture exact original->derived mapping and both source hashes. This stub is the explicit network-ready unit prerequisite only; actual Docker networknone/explicitdeny/controllerproof/SDKguard remain unchanged.",
+    "selectedDerivedID": "derived_fixture.UnknownAvatarReadyFixture.test_unknown_avatar_never_looks_up_users",
+    "launcher": "Separate ownreadonly addon with exactfixed derivedID only, using original sealedfixture.guard() first; existing original source/image/bundle/descriptor and original diagnostic artifacts immutable. Sameinspect/security/timeout/cleanup/currentinput proof as original measurement. Reuse scoped controller logic in own derivedsubdirectory without modifying original evidence.",
+    "checks": "One derivedmethod actualrun with not_found and nofetchusers assertion; selected=executed=passed1,skip0. No rerun21 unchangedPASS or originalmeasuredFAIL. No blanket22PASS claim. FrozenMAX packaging/harness integration remains later owner102/021 scope after supervisor decision.",
+    "productionSourceChanges": false,
+    "sharedMakeOrRunnersChanges": false
+  },
+  "attemptHistory": {
+    "originalFrozen22HistoricalAttempts": 1,
+    "originalSingleDiagnosticAttempts": 1,
+    "diagnosticSetupFailures": 0,
+    "newProductFixAttempts": 0,
+    "derivedRuntimeAttempts": 0,
+    "unchangedPASSReruns": 0
+  },
+  "limitations": [
+    "Original frozen MAX22 suite remains21PASS1FAIL and cannot be relabeledPASS.",
+    "Derivedprecondition remedy not yet authorized/implemented/run.",
+    "No full051 adapter, nativecodecs/ABI/license, providerHTTP/send/ingest/live parity acceptance.",
+    "All project reads/writes/runtime only directSSHlocal; no VMfiles/authtransfer/sharedsource/DB/networktraffic/commits."
+  ],
+  "changedPaths": [
+    "prog/.cache/messagebox-v4/MB4-051/resume-20261112/diagnostic.py",
+    "prog/.cache/messagebox-v4/MB4-051/resume-20261112/controller.sh",
+    "prog/.cache/messagebox-v4/MB4-051/resume-20261112/fixture.mk",
+    "prog/.cache/messagebox-v4/MB4-051/resume-20261112/diagnostic-inputs.json"
+  ],
+  "artifactRefs": [
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-051/resume-20261112/runs/max-unknown-avatar-original-1/absence.err",
+      "sha256": "3361fc5d2d74b5566775e6f475df4f9df8b7454d67bac27caa2a0061c56639cc"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-051/resume-20261112/runs/max-unknown-avatar-original-1/absence.out",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-051/resume-20261112/runs/max-unknown-avatar-original-1/attach.exit",
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-051/resume-20261112/runs/max-unknown-avatar-original-1/before.json",
+      "sha256": "e52ee4de0ad62f545b4970ea2b64873225df8ee8cf3f8e0a852dddc65b831496"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-051/resume-20261112/runs/max-unknown-avatar-original-1/cleanup.json",
+      "sha256": "f7dd895cefb3b94c107be5293ae204f28377030322df3ae9df11a967f6ba3b07"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-051/resume-20261112/runs/max-unknown-avatar-original-1/container.exit",
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-051/resume-20261112/runs/max-unknown-avatar-original-1/container.id",
+      "sha256": "cce1517c859fe8596f0162fc78237f7d20952be2a871c007af208377ac6b7f36"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-051/resume-20261112/runs/max-unknown-avatar-original-1/controller-proof.json",
+      "sha256": "21d511e9b5228903ec1a16797c21a27b6da7a26e9b8460c47c50a5e3e7eb2644"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-051/resume-20261112/runs/max-unknown-avatar-original-1/controller.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-051/resume-20261112/runs/max-unknown-avatar-original-1/controller.sh",
+      "sha256": "121127139836afd8404e4c6410e9aaaa9518dd94780a0286d859baac5676bb68"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-051/resume-20261112/runs/max-unknown-avatar-original-1/diagnostic-inputs.json",
+      "sha256": "07c21ddeaf5594292133f6e5d37ba4e8537983e49a3dd8d02bed960919fa3109"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-051/resume-20261112/runs/max-unknown-avatar-original-1/diagnostic.py",
+      "sha256": "8769d6d2619a916fe68e751407a4131b632b567c482fb9a5531b48d44e8ca45c"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-051/resume-20261112/runs/max-unknown-avatar-original-1/finished-at",
+      "sha256": "df93b55666d1bc7b27804605f165370fe5d13474787ef57725d01877af072c5d"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-051/resume-20261112/runs/max-unknown-avatar-original-1/fixture.mk",
+      "sha256": "7a572bfc961c04bc3181cfa66e0ffcfe4c097eb6b2ec16a70e3fed3499121d17"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-051/resume-20261112/runs/max-unknown-avatar-original-1/image-inspect.json",
+      "sha256": "423054a83d4d653b9052c2cefb4da5025f82548ff4ed6ba08a1f642502d80980"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-051/resume-20261112/runs/max-unknown-avatar-original-1/image.id",
+      "sha256": "e297cfc8d83fe602e4fadea87a01f7abec0e4cdeb9137f81644c11511383ec16"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-051/resume-20261112/runs/max-unknown-avatar-original-1/inspect-before.json",
+      "sha256": "a09be1aacb7b9e2339dd0c835c276b635b83a712d4910da6ff1b23de7659b90f"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-051/resume-20261112/runs/max-unknown-avatar-original-1/inspect-final.json",
+      "sha256": "728d00e497847caf663f4a2225d123401d38cfa31b2d42df0106b5c2911a6c94"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-051/resume-20261112/runs/max-unknown-avatar-original-1/remove.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-051/resume-20261112/runs/max-unknown-avatar-original-1/remove.out",
+      "sha256": "cce1517c859fe8596f0162fc78237f7d20952be2a871c007af208377ac6b7f36"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-051/resume-20261112/runs/max-unknown-avatar-original-1/started-at",
+      "sha256": "5d3c5d3bb8f41f03c6d3accbae139d89cc2d2e0da1e88d83f7dfd0cb9f5ac373"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-051/resume-20261112/runs/max-unknown-avatar-original-1/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-051/resume-20261112/runs/max-unknown-avatar-original-1/stdout.log",
+      "sha256": "7e6a423c4ae34398940b67e69e228b1b18ba1ab89087326ab0fe04fe305a6fbe"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-051/resume-20261112/runs/max-unknown-avatar-original-1/summary.json",
+      "sha256": "369024d9961fc49636f34e5ebf0f3a757db1f4aa71e9eb1d479821e466a28a31"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-051/resume-20261112/runs/max-unknown-avatar-original-1/wait.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-051/resume-20261112/runs/max-unknown-avatar-original-1/wait.out",
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-051/resume-20261112/runs/max-unknown-avatar-original-1/wait.status",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-051/resume-20261112/diagnostic.py",
+      "sha256": "8769d6d2619a916fe68e751407a4131b632b567c482fb9a5531b48d44e8ca45c"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-051/resume-20261112/controller.sh",
+      "sha256": "121127139836afd8404e4c6410e9aaaa9518dd94780a0286d859baac5676bb68"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-051/resume-20261112/fixture.mk",
+      "sha256": "7a572bfc961c04bc3181cfa66e0ffcfe4c097eb6b2ec16a70e3fed3499121d17"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-051/resume-20261112/diagnostic-inputs.json",
+      "sha256": "07c21ddeaf5594292133f6e5d37ba4e8537983e49a3dd8d02bed960919fa3109"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-051/resume-20261112/diagnostic-1.log",
+      "sha256": "ddaa82b0c83bd95b0d63325487207143916d673e43e6f258f4d2b6916bd553dd"
+    }
+  ],
+  "frozenInputPinsRelativeToProg": {
+    ".cache/messagebox-v4/MB4-102/ssh-resume-20261111/derived-fixtures/max/context/source/service.py": "c4b4e0b889f9c759d0b3549acdb6348b100cd1d988028c1c0cf85eee4a658942",
+    ".cache/messagebox-v4/MB4-102/ssh-resume-20261111/derived-fixtures/max/context/source/tests/test_boundaries.py": "748c7cd770f85d73b0cbda7f9f4ea5367cd09b0e6f370cbabc0f99bb67783a3b",
+    ".cache/messagebox-v4/MB4-102/ssh-resume-20261111/derived-fixtures/max/context/source/network.py": "9e40dacea4d9c1f851a842ff24bea4bfffb3a61b7b5741e5aa0d69703fc59f04",
+    ".cache/messagebox-v4/MB4-102/ssh-resume-20261111/derived-fixtures/max/fixture.py": "33fc0558588d628b7eaa8a009919b2f9cdedf1a5e2b6836b32ba4e2d96556a8b",
+    ".cache/messagebox-v4/MB4-102/ssh-resume-20261111/derived-fixtures/max/bundle.json": "baa60c5ae200fdee5eaf5d4b036b29cdedeae84099bb5e3a589f0a9bc0663b9c",
+    ".cache/messagebox-v4/MB4-102/ssh-resume-20261111/derived-fixtures/max/image-inspect.json": "423054a83d4d653b9052c2cefb4da5025f82548ff4ed6ba08a1f642502d80980",
+    ".cache/messagebox-v4/MB4-102/ssh-resume-20261111/derived-fixtures/max/context/fixture-config.json": "b5892f8f00060430d81874d97e4c9399cf7a0b556809a22dec2312982dea512c",
+    ".cache/messagebox-v4/MB4-102/ssh-resume-20261111/derived-fixtures/max/expected-suite.json": "aa5537cc16140849a4ff2a16c84030be5340876f0c24030c38598a1435cbd53c",
+    ".cache/messagebox-v4/MB4-102/ssh-resume-20261111/derived-fixtures/max/deny-status.json": "8d676b3bd6f94947bb57cac38a00dc20dc60e060aaefc6b61e6def5de3c38030",
+    "memory/plans/0067-messagebox-v4/execution-run/ssh-resume-20261111/MB4-051-native-fixture-failure-handoff.json": "e25863e70ffaaf067582b2357796030db8ce7d3b070ccb275382529294879271",
+    "memory/plans/0067-messagebox-v4/execution-run/ssh-resume-20261111/MB4-021-MAX22-runtime-result.json": "81f9478d38862bf64789fbb9e8e72cef056930bd45451472f512752223407230"
+  },
+  "memory": "Coordinator owns dashboard/status/registry."
+}

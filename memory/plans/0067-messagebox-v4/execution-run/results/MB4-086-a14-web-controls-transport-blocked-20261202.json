@@ -1,0 +1,565 @@
+{
+  "task": "MB4-086",
+  "at": "2026-12-02T10:16:25.382030+00:00",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+/prog",
+  "sshHost": "taskstree-local",
+  "gitHead": "5d2f32ef0ca42d7582840528a91cba08a749be0f",
+  "status": "blocked",
+  "executorOutcome": "BLOCKED",
+  "taskDone": false,
+  "stageDone": false,
+  "stageOutcome": "BLOCKED",
+  "stage": "A14 Web controls",
+  "diagnosticOutcome": "PASS_LOCAL",
+  "externalBlocker": {
+    "owner": "MB4-018 Web shared transport; coordinator for exact write admission",
+    "criteria": [
+      "A14",
+      "E04",
+      "E05",
+      "E06",
+      "E09",
+      "E13"
+    ],
+    "detail": "The existing shared transport cannot send the required X-MessageBox-Scope-Revision. The exact owner path and its spec are outside MB4-086 WRITE.",
+    "owningPaths": [
+      "apps/web/src/shared/api/http-client.ts",
+      "apps/web/src/shared/api/http-client.spec.ts"
+    ]
+  },
+  "report": {
+    "path": "memory/plans/0067-messagebox-v4/execution-run/results/MB4-086-a14-web-controls-transport-blocked-20261202.md",
+    "sha256": "6251e5d6d8340cc99e146ba608fe834299ece7c727dcf21dd7c41f095f315d7d",
+    "bytes": 7220
+  },
+  "dispatch": {
+    "queuePath": "memory/plans/0067-messagebox-v4/execution-run/queue.json",
+    "queueSha256AtRead": "ca41b9c3714b5440e73a616bc2626485f7b2e48d728df8fc2612601926963985",
+    "current": [
+      {
+        "id": "MB4-084",
+        "agent": "term_bcc15209-5b3f-48b6-a7ee-d36399bcdf89",
+        "phase": "in_progress",
+        "dependencies": [
+          "MB4-007",
+          "MB4-081",
+          "MB4-082",
+          "MB4-083"
+        ],
+        "updatedAt": "2026-12-02T10:00:56.853908+00:00",
+        "evidence": {
+          "path": "execution-run/results/MB4-084-a14-owning-actions-local-20261202.json",
+          "sha256": "3d0a437b57850a0a76f3c1b154f291af912cdc7ef515e4ddb89dd8c70619432b"
+        }
+      },
+      {
+        "id": "MB4-086",
+        "agent": "term_d5b2b09d-241e-48d5-a229-a993dd76d8e0",
+        "phase": "in_progress",
+        "dependencies": [
+          "MB4-071",
+          "MB4-072",
+          "MB4-073",
+          "MB4-074",
+          "MB4-075",
+          "MB4-076",
+          "MB4-077",
+          "MB4-079",
+          "MB4-083",
+          "MB4-084"
+        ],
+        "updatedAt": "2026-12-02T10:01:30.562777+00:00",
+        "evidence": {
+          "path": "execution-run/results/MB4-086-local-a13-a14-20261202.json",
+          "sha256": "8e16d681836a892d01696f16351961b2ba99932e1ce29834c9e1ac28bb41f51e"
+        }
+      }
+    ],
+    "matchingProvenance": [
+      {
+        "at": "2026-12-02T09:42:27.765190+00:00",
+        "task": "MB4-086",
+        "from": "in_progress",
+        "to": "blocked",
+        "note": "Локальный A13 и первые A14 чтения/revoke на опубликованном gateway: Chromium 10/10, blocked third-party cookies, отдельный bootstrap, exchange failure и late snapshot после revoke. Отдельный make check на тех же продуктовых входах exit 0. Остаются owning routes bind/transfer/community/media/calls и public SDK E11 MB4-087. Боевые операции отложены.",
+        "evidence": {
+          "path": "execution-run/results/MB4-086-local-a13-a14-20261202.json",
+          "sha256": "8e16d681836a892d01696f16351961b2ba99932e1ce29834c9e1ac28bb41f51e"
+        },
+        "agent": "term_b1fbbae0-c9f3-4a4d-9cc0-d0db8e0ea940"
+      },
+      {
+        "at": "2026-12-02T10:00:20.546359+00:00",
+        "task": "MB4-084",
+        "from": "in_progress",
+        "to": "blocked",
+        "note": "PASS_LOCAL кандидата A14 9/9. Bind, transfer, attachments/Range и существующая joined community через штатный AppModule и Chromium. Check/nginx -t прошли; shared Gateway/Compose preimages сохранены. Нужна последовательная публикация опробованного opt-in профиля и собственные UI controls MB4-086. Полные критерии MB4-083/D05/cabinet открыты.",
+        "evidence": {
+          "path": "execution-run/results/MB4-084-a14-owning-actions-local-20261202.json",
+          "sha256": "3d0a437b57850a0a76f3c1b154f291af912cdc7ef515e4ddb89dd8c70619432b"
+        },
+        "agent": "term_2ad5a21f-21c8-4a10-a139-e488842ae93e"
+      },
+      {
+        "at": "2026-12-02T10:00:56.853908+00:00",
+        "task": "MB4-084",
+        "from": "blocked",
+        "to": "in_progress",
+        "note": "Согласованный этап A14. Принятый кандидат 9/9, свежий Codex High Standard, ссылки на карточку. Последовательная локальная публикация трёх owning путей, проверка preimage и опубликованного opt-in профиля.",
+        "evidence": {
+          "path": "execution-run/results/MB4-084-a14-owning-actions-local-20261202.json",
+          "sha256": "3d0a437b57850a0a76f3c1b154f291af912cdc7ef515e4ddb89dd8c70619432b"
+        },
+        "agent": "term_bcc15209-5b3f-48b6-a7ee-d36399bcdf89"
+      },
+      {
+        "at": "2026-12-02T10:01:30.562777+00:00",
+        "task": "MB4-086",
+        "from": "blocked",
+        "to": "in_progress",
+        "note": "Следующий согласованный локальный A14 после 10/10. Использует уже проверенный A14 кандидат MB4-084, общие Gateway/Compose вне WRITE; проверка опубликованных байтов после сериализованной публикации. Один свежий Codex High Standard, только ссылка на карточку.",
+        "evidence": {
+          "path": "execution-run/results/MB4-086-local-a13-a14-20261202.json",
+          "sha256": "8e16d681836a892d01696f16351961b2ba99932e1ce29834c9e1ac28bb41f51e"
+        },
+        "agent": "term_d5b2b09d-241e-48d5-a229-a993dd76d8e0"
+      }
+    ],
+    "snapshot": {
+      "path": ".cache/messagebox-v4/MB4-086/local-a14-controls-20261202/inputs/dispatch.json",
+      "sha256": "f0bfbb3e64f9e5925821ee88b9a2abe6430b2e1fd9019f4555b84cdca383cc96",
+      "bytes": 4644
+    }
+  },
+  "publication": {
+    "productPathsPublished": [],
+    "canonicalGatewayAndCompose": [
+      {
+        "path": "docker/gateway/dialog-request-admission.js",
+        "sha256": "1976005e6eb35dd5d1117b05cd6fd1829afb99269779c352d17925d7b19c498c"
+      },
+      {
+        "path": "docker/gateway/dialog-ingress.conf",
+        "sha256": "efcc0215f03da2ead33b77380b73ed204f6e00879295cfe45eb3dd9d5722ae83"
+      },
+      {
+        "path": "compose.yaml",
+        "sha256": "cfd8ee5c64ebdcfe30b7545b008311800eca2c45f5637ac3f22d166d4f2cea32"
+      }
+    ],
+    "originalCandidate": [
+      {
+        "path": "compose.yaml",
+        "sha256": "49ea90d5ca91385b24c7a5c11b2d7e0404907d3077fc274d6dee4d2a7554d16c"
+      },
+      {
+        "path": "docker/gateway/dialog-ingress.conf",
+        "sha256": "efcc0215f03da2ead33b77380b73ed204f6e00879295cfe45eb3dd9d5722ae83"
+      },
+      {
+        "path": "docker/gateway/dialog-request-admission.js",
+        "sha256": "1976005e6eb35dd5d1117b05cd6fd1829afb99269779c352d17925d7b19c498c"
+      }
+    ],
+    "coordinatorReceiptReadback": [],
+    "verification": {
+      "product": {
+        "manifest": {
+          "path": ".cache/messagebox-v4/MB4-086/local-a14-controls-20261202/inputs/exact.sha256",
+          "sha256": "8c8392c526f9e60e59294596957a9a12f2bc6fd355b11f6bd1ffcebc0c845b29",
+          "bytes": 4471
+        },
+        "verification": {
+          "path": ".cache/messagebox-v4/MB4-086/local-a14-controls-20261202/inputs/product-final-readback.log",
+          "sha256": "03a38993cbb785a9ff63e87c63d1b0700baf6d9f07afbe4cd468566ea3bbfa7d",
+          "bytes": 2239
+        },
+        "pins": 36
+      },
+      "gateway-published": {
+        "manifest": {
+          "path": ".cache/messagebox-v4/MB4-086/local-a14-controls-20261202/inputs/gateway-published.sha256",
+          "sha256": "ce14d05647da105b47e527591c0f3534bb7c7ccbad3ab4a3c5443591e9219aeb",
+          "bytes": 289
+        },
+        "verification": {
+          "path": ".cache/messagebox-v4/MB4-086/local-a14-controls-20261202/inputs/gateway-published-final-readback.log",
+          "sha256": "6e7bab1a3207e11f65f33efcd3771decf717da519e446a709ca7d6b72b908a43",
+          "bytes": 103
+        },
+        "pins": 3
+      },
+      "gateway-publication-authority": {
+        "manifest": {
+          "path": ".cache/messagebox-v4/MB4-086/local-a14-controls-20261202/inputs/gateway-publication-authority.sha256",
+          "sha256": "2cf5c2ddda9cec1ea82736c8f9e0d92f40f8cc572a17d6edba68ba6cce30cc94",
+          "bytes": 536
+        },
+        "verification": {
+          "path": ".cache/messagebox-v4/MB4-086/local-a14-controls-20261202/inputs/gateway-publication-authority-final-readback.log",
+          "sha256": "643e2d6bbd38f12dcf00d00e61d09fdc838ca9a46af8e3084e09d6a8a49be92d",
+          "bytes": 288
+        },
+        "pins": 4
+      },
+      "gateway-candidate-artifacts": {
+        "manifest": {
+          "path": ".cache/messagebox-v4/MB4-086/local-a14-controls-20261202/inputs/gateway-candidate-artifacts.sha256",
+          "sha256": "f9db9d31da790712702e7c99403f3f66cba6d1a16c401031966ef61f613e4515",
+          "bytes": 457
+        },
+        "verification": {
+          "path": ".cache/messagebox-v4/MB4-086/local-a14-controls-20261202/inputs/gateway-candidate-artifacts-final-readback.log",
+          "sha256": "8dd93a7133b181793e659c79dcc5f06d084daf3246ce28fa6168bff80826dd05",
+          "bytes": 271
+        },
+        "pins": 3
+      },
+      "authority": {
+        "manifest": {
+          "path": ".cache/messagebox-v4/MB4-086/local-a14-controls-20261202/inputs/authority.sha256",
+          "sha256": "40b6a24ce928156d137750276199a071fd77eb57fd27c54ca19bdc8986fe9e4b",
+          "bytes": 1011
+        },
+        "verification": {
+          "path": ".cache/messagebox-v4/MB4-086/local-a14-controls-20261202/inputs/authority-final-readback.log",
+          "sha256": "0a76b77ec6415d358c5a3ab00d8ba905a472c2b1f6b897b45c8a075cc4941d4a",
+          "bytes": 577
+        },
+        "pins": 7
+      }
+    }
+  },
+  "checks": {
+    "commands": [
+      "make -f .cache/messagebox-v4/MB4-086/local-a14-controls-20261202/diagnostic.mk SHELL=/bin/sh mb4-086-a14-transport-diagnostic",
+      "make -f .cache/messagebox-v4/MB4-086/local-a14-controls-20261202/canonical.mk SHELL=/bin/sh mb4-086-a14-canonical-diagnostic"
+    ],
+    "attempts": [
+      {
+        "phase": "snapshot",
+        "outcome": "FAIL",
+        "reason": "relative gateway artifact paths from the working snapshot",
+        "result": {
+          "path": ".cache/messagebox-v4/MB4-086/local-a14-controls-20261202/mb4-a14-diagnostic.Oqw02JOw/result.json",
+          "sha256": "f1224f12c78a7b015f4d3cd83c4225fc44b7dce73d493dd8c5dda153379f6449",
+          "bytes": 159
+        },
+        "log": {
+          "path": ".cache/messagebox-v4/MB4-086/local-a14-controls-20261202/diagnostic-attempt-1.log",
+          "sha256": "7f60258200be62f9a92a301db99e55863d891151c3b05effb13ec1391a91ac86",
+          "bytes": 923
+        }
+      }
+    ],
+    "runs": [
+      {
+        "gatewayMode": "canonical",
+        "project": "mb4-dialog-b-umc1jbec",
+        "chromium": "156.0.8078.80",
+        "groupsPassed": 9,
+        "noRevision409": 6,
+        "checks": [
+          {
+            "path": ".cache/messagebox-v4/MB4-086/local-a14-controls-20261202/mb4-a14-canonical.UMC1jBeC/checks/a14.json",
+            "sha256": "c5760782a8c2306e4d557b7a804fcac84b95c3035de919b1f8cd04a686bc3757",
+            "bytes": 1987
+          },
+          {
+            "path": ".cache/messagebox-v4/MB4-086/local-a14-controls-20261202/mb4-a14-canonical.UMC1jBeC/checks/isolated-topology.json",
+            "sha256": "47618e8b6cc8f67718db1c44222531340ea0ca9bc6e4a37ef12355b9a78eb03f",
+            "bytes": 3504
+          },
+          {
+            "path": ".cache/messagebox-v4/MB4-086/local-a14-controls-20261202/mb4-a14-canonical.UMC1jBeC/checks/media-tmpfs.log",
+            "sha256": "fe51b2d1a2356a1ff4aa3a78eaa5eebf89da26371f6de849f5bdebed1bf4a90c",
+            "bytes": 44
+          },
+          {
+            "path": ".cache/messagebox-v4/MB4-086/local-a14-controls-20261202/mb4-a14-canonical.UMC1jBeC/checks/nginx.log",
+            "sha256": "851b90c7bb4d7c453c838a38bdce27518cf64a737fa49603e49b40612be1cac4",
+            "bytes": 128
+          },
+          {
+            "path": ".cache/messagebox-v4/MB4-086/local-a14-controls-20261202/mb4-a14-canonical.UMC1jBeC/checks/owning-database.json",
+            "sha256": "ca6a3f259e5cc472e6ed4a37858f24a53c910abc543a2c3ff25272b17e312e11",
+            "bytes": 129
+          },
+          {
+            "path": ".cache/messagebox-v4/MB4-086/local-a14-controls-20261202/mb4-a14-canonical.UMC1jBeC/checks/owning-readiness.log",
+            "sha256": "ea4a54318216ba448badce471a5ca253e188c8e1c5377c43e43d9a773aad2ba2",
+            "bytes": 10
+          },
+          {
+            "path": ".cache/messagebox-v4/MB4-086/local-a14-controls-20261202/mb4-a14-canonical.UMC1jBeC/checks/runtime-images.log",
+            "sha256": "873eb3d0de7051f7029a6f56c0ff4180e36c22bab307c433adc7d3a1afb3ec45",
+            "bytes": 885
+          }
+        ],
+        "artifacts": [
+          {
+            "path": ".cache/messagebox-v4/MB4-086/local-a14-controls-20261202/mb4-a14-canonical.UMC1jBeC/result.json",
+            "sha256": "3170077027a2d1872fc85cacb768820f1d32ce23737934e9412212d62bdee74c",
+            "bytes": 159
+          },
+          {
+            "path": ".cache/messagebox-v4/MB4-086/local-a14-controls-20261202/mb4-a14-canonical.UMC1jBeC/build.log",
+            "sha256": "06245b99cf698fe18673bdf7663c395652ff289d2412aef475fc51b17e7db25a",
+            "bytes": 1374
+          },
+          {
+            "path": ".cache/messagebox-v4/MB4-086/local-a14-controls-20261202/mb4-a14-canonical.UMC1jBeC/runtime.log",
+            "sha256": "1244eb209c923b0ce6551c6804b3b285238047edc7881723f12b0d55ae122df0",
+            "bytes": 4310
+          },
+          {
+            "path": ".cache/messagebox-v4/MB4-086/local-a14-controls-20261202/mb4-a14-canonical.UMC1jBeC/check.log",
+            "sha256": "94eb8021994ad10d430c421f01dbc8dd0b9fafc8158d798a1fb2cdeac3b8ede5",
+            "bytes": 1411
+          },
+          {
+            "path": ".cache/messagebox-v4/MB4-086/local-a14-controls-20261202/mb4-a14-canonical.UMC1jBeC/check-status.log",
+            "sha256": "19eaf43821a7660ec323a87c8457bf74823beb296c39f5e01aa8a683aa50f061",
+            "bytes": 7
+          },
+          {
+            "path": ".cache/messagebox-v4/MB4-086/local-a14-controls-20261202/mb4-a14-canonical.UMC1jBeC/cleanup.log",
+            "sha256": "9bee44af56eafdf3313511128c1929ff2d68fb2ed698d21b3989de2ea0e3cb53",
+            "bytes": 2893
+          },
+          {
+            "path": ".cache/messagebox-v4/MB4-086/local-a14-controls-20261202/mb4-a14-canonical.UMC1jBeC/snapshot-inputs.log",
+            "sha256": "03a38993cbb785a9ff63e87c63d1b0700baf6d9f07afbe4cd468566ea3bbfa7d",
+            "bytes": 2239
+          },
+          {
+            "path": ".cache/messagebox-v4/MB4-086/local-a14-controls-20261202/mb4-a14-canonical.UMC1jBeC/snapshot-gateway.log",
+            "sha256": "6e7bab1a3207e11f65f33efcd3771decf717da519e446a709ca7d6b72b908a43",
+            "bytes": 103
+          },
+          {
+            "path": ".cache/messagebox-v4/MB4-086/local-a14-controls-20261202/mb4-a14-canonical.UMC1jBeC/assets.sha256",
+            "sha256": "57097b22d6d49fd5163eb7176e2532a4f5bbaa56a00ec10af374f3292c32a95a",
+            "bytes": 926
+          },
+          {
+            "path": ".cache/messagebox-v4/MB4-086/local-a14-controls-20261202/mb4-a14-canonical.UMC1jBeC/api-build.sha256",
+            "sha256": "51e1cbca64117047b0bd736b8b97771c78c0c0cbb68f8555f7826d437af6f1bd",
+            "bytes": 101540
+          },
+          {
+            "path": ".cache/messagebox-v4/MB4-086/local-a14-controls-20261202/mb4-a14-canonical.UMC1jBeC/web-build.sha256",
+            "sha256": "38a466c0b8b13f93d9576bfd343cf3d04667cc5d2b4f3af812db6bd2d5464482",
+            "bytes": 1096
+          },
+          {
+            "path": ".cache/messagebox-v4/MB4-086/local-a14-controls-20261202/mb4-a14-canonical.UMC1jBeC/contracts-build.sha256",
+            "sha256": "6a79a76f767b48a784756364134b45fb86c88aa45072e1cba8c35f49ffc22f9a",
+            "bytes": 28228
+          }
+        ]
+      },
+      {
+        "gatewayMode": "isolated-candidate",
+        "project": "mb4-dialog-b-xd7x9bng",
+        "chromium": "156.0.8078.80",
+        "groupsPassed": 9,
+        "noRevision409": 6,
+        "checks": [
+          {
+            "path": ".cache/messagebox-v4/MB4-086/local-a14-controls-20261202/mb4-a14-diagnostic.Xd7X9bNg/checks/a14.json",
+            "sha256": "c5760782a8c2306e4d557b7a804fcac84b95c3035de919b1f8cd04a686bc3757",
+            "bytes": 1987
+          },
+          {
+            "path": ".cache/messagebox-v4/MB4-086/local-a14-controls-20261202/mb4-a14-diagnostic.Xd7X9bNg/checks/isolated-topology.json",
+            "sha256": "47618e8b6cc8f67718db1c44222531340ea0ca9bc6e4a37ef12355b9a78eb03f",
+            "bytes": 3504
+          },
+          {
+            "path": ".cache/messagebox-v4/MB4-086/local-a14-controls-20261202/mb4-a14-diagnostic.Xd7X9bNg/checks/nginx.log",
+            "sha256": "851b90c7bb4d7c453c838a38bdce27518cf64a737fa49603e49b40612be1cac4",
+            "bytes": 128
+          },
+          {
+            "path": ".cache/messagebox-v4/MB4-086/local-a14-controls-20261202/mb4-a14-diagnostic.Xd7X9bNg/checks/owning-database.json",
+            "sha256": "ca6a3f259e5cc472e6ed4a37858f24a53c910abc543a2c3ff25272b17e312e11",
+            "bytes": 129
+          },
+          {
+            "path": ".cache/messagebox-v4/MB4-086/local-a14-controls-20261202/mb4-a14-diagnostic.Xd7X9bNg/checks/owning-readiness.log",
+            "sha256": "ea4a54318216ba448badce471a5ca253e188c8e1c5377c43e43d9a773aad2ba2",
+            "bytes": 10
+          },
+          {
+            "path": ".cache/messagebox-v4/MB4-086/local-a14-controls-20261202/mb4-a14-diagnostic.Xd7X9bNg/checks/runtime-images.log",
+            "sha256": "873eb3d0de7051f7029a6f56c0ff4180e36c22bab307c433adc7d3a1afb3ec45",
+            "bytes": 885
+          }
+        ],
+        "artifacts": [
+          {
+            "path": ".cache/messagebox-v4/MB4-086/local-a14-controls-20261202/mb4-a14-diagnostic.Xd7X9bNg/result.json",
+            "sha256": "669897de66f8609b10b34aa02226c3e906b0f0f0b126aaa7f76464eae000f91c",
+            "bytes": 159
+          },
+          {
+            "path": ".cache/messagebox-v4/MB4-086/local-a14-controls-20261202/mb4-a14-diagnostic.Xd7X9bNg/build.log",
+            "sha256": "a3a79067f40f926e6fc37f53b89e0220006fada0323c6b1edc387b2cc7b32072",
+            "bytes": 1376
+          },
+          {
+            "path": ".cache/messagebox-v4/MB4-086/local-a14-controls-20261202/mb4-a14-diagnostic.Xd7X9bNg/runtime.log",
+            "sha256": "70f1aba9cb1bcca612d96e7753a84d495ac44c108990de354233b40cc7d636dd",
+            "bytes": 4310
+          },
+          {
+            "path": ".cache/messagebox-v4/MB4-086/local-a14-controls-20261202/mb4-a14-diagnostic.Xd7X9bNg/check.log",
+            "sha256": "7d2db9c064fbf6973cd789083e2fb198761847011e829ff23d953455a0ddb99a",
+            "bytes": 1415
+          },
+          {
+            "path": ".cache/messagebox-v4/MB4-086/local-a14-controls-20261202/mb4-a14-diagnostic.Xd7X9bNg/check-status.log",
+            "sha256": "19eaf43821a7660ec323a87c8457bf74823beb296c39f5e01aa8a683aa50f061",
+            "bytes": 7
+          },
+          {
+            "path": ".cache/messagebox-v4/MB4-086/local-a14-controls-20261202/mb4-a14-diagnostic.Xd7X9bNg/cleanup.log",
+            "sha256": "67919b5dcf3b5931def93328714471bf177393484cf9b113c4a1785395d1bfee",
+            "bytes": 2893
+          },
+          {
+            "path": ".cache/messagebox-v4/MB4-086/local-a14-controls-20261202/mb4-a14-diagnostic.Xd7X9bNg/snapshot-inputs.log",
+            "sha256": "03a38993cbb785a9ff63e87c63d1b0700baf6d9f07afbe4cd468566ea3bbfa7d",
+            "bytes": 2239
+          },
+          {
+            "path": ".cache/messagebox-v4/MB4-086/local-a14-controls-20261202/mb4-a14-diagnostic.Xd7X9bNg/snapshot-gateway.log",
+            "sha256": "d47eea75f4d19b3b704f01ce736012984c1bdb3f6cfb367befdc6220b39bbe2d",
+            "bytes": 103
+          },
+          {
+            "path": ".cache/messagebox-v4/MB4-086/local-a14-controls-20261202/mb4-a14-diagnostic.Xd7X9bNg/assets.sha256",
+            "sha256": "57097b22d6d49fd5163eb7176e2532a4f5bbaa56a00ec10af374f3292c32a95a",
+            "bytes": 926
+          },
+          {
+            "path": ".cache/messagebox-v4/MB4-086/local-a14-controls-20261202/mb4-a14-diagnostic.Xd7X9bNg/api-build.sha256",
+            "sha256": "51e1cbca64117047b0bd736b8b97771c78c0c0cbb68f8555f7826d437af6f1bd",
+            "bytes": 101540
+          },
+          {
+            "path": ".cache/messagebox-v4/MB4-086/local-a14-controls-20261202/mb4-a14-diagnostic.Xd7X9bNg/web-build.sha256",
+            "sha256": "38a466c0b8b13f93d9576bfd343cf3d04667cc5d2b4f3af812db6bd2d5464482",
+            "bytes": 1096
+          },
+          {
+            "path": ".cache/messagebox-v4/MB4-086/local-a14-controls-20261202/mb4-a14-diagnostic.Xd7X9bNg/contracts-build.sha256",
+            "sha256": "6a79a76f767b48a784756364134b45fb86c88aa45072e1cba8c35f49ffc22f9a",
+            "bytes": 28228
+          }
+        ]
+      }
+    ],
+    "resourceReadback": {
+      "path": ".cache/messagebox-v4/MB4-086/local-a14-controls-20261202/resource-readback.log",
+      "sha256": "f0226d1406ee9aeac99695ff3147aeda8dc3db0dae3dea40b035dc4aca9d2840",
+      "bytes": 159
+    }
+  },
+  "harness": [
+    {
+      "path": ".cache/messagebox-v4/MB4-086/local-a14-controls-20261202/a14-actions.mjs",
+      "sha256": "82d05f25ec07246f955232a522d765fcdc6b2bff59a207ebf22ffb204a9ce3d5",
+      "bytes": 17991
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-086/local-a14-controls-20261202/diagnostic.mk",
+      "sha256": "de7e032bdf9cd5f63097069963f5f2e3635decb5036b38180e85f459e62f999d",
+      "bytes": 194
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-086/local-a14-controls-20261202/run-diagnostic.sh",
+      "sha256": "f2aa77bd7ebf1a3ccc51a6bfeea354a01acea74be690bff874d30b6cb2bb1fcd",
+      "bytes": 12424
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-086/local-a14-controls-20261202/canonical.mk",
+      "sha256": "e1556be41c043c568121a36cfd32a0dc7dd635665d36a43782bf13ce674c0887",
+      "bytes": 193
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-086/local-a14-controls-20261202/run-canonical.sh",
+      "sha256": "98b9cf2d43059eb7b1e3759e36aaa66c4a4bc442e5becbff4971cf06b89a1dd6",
+      "bytes": 12351
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-086/local-a14-controls-20261202/diagnostic-attempt-2.log",
+      "sha256": "f3e92991c4f795acc57e6555eafccdbdd6f9507d9135ac9eb88deb70a73543c6",
+      "bytes": 370
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-086/local-a14-controls-20261202/diagnostic-canonical.log",
+      "sha256": "70c76a570c3238133c1e5307fe655f6e7a760b30f7863224123f0920f77f1aab",
+      "bytes": 314
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-086/local-a14-controls-20261202/inputs/run-diagnostic-attempt-1.sh",
+      "sha256": "82c05d7ab74fd58187945e6afd43bfbf7cd9437aa25275dc8e4a4e2e705965f5",
+      "bytes": 12405
+    }
+  ],
+  "remaining": [
+    {
+      "owner": "MB4-086 with MB4-071/072/075/076/083",
+      "criteria": [
+        "A14",
+        "E02",
+        "E04",
+        "E05",
+        "E06",
+        "E09",
+        "E13"
+      ],
+      "detail": "Scope-bound UI composition, missing discovery/metadata inputs, no-replay recovery, cleanup and transfer with access loss."
+    },
+    {
+      "owner": "MB4-083/086/089 with Media and Calls owners",
+      "criteria": [
+        "E03",
+        "E07",
+        "E08"
+      ],
+      "detail": "Complete the revocation and isolation matrix for user/mapping/workspace/right changes and in-flight media/upload/calls."
+    },
+    {
+      "owner": "MB4-059/061/062/064/065/077/083/084",
+      "criteria": [
+        "A06",
+        "A08",
+        "A14",
+        "E09"
+      ],
+      "detail": "Atomic create-unassigned, scoped story/avatar/call association, D05 media grants, ticket/WSS/lease and browser microphone."
+    },
+    {
+      "owner": "MB4-083/086/087",
+      "criteria": [
+        "A13",
+        "E01",
+        "E11",
+        "E12"
+      ],
+      "detail": "Public SDK/standalone handoff and full route/navigation/responsive acceptance."
+    }
+  ],
+  "projectOperations": {
+    "syntheticOnly": true,
+    "providerEgress": false,
+    "publishedPorts": false,
+    "customerData": false,
+    "productionOrCutover": false,
+    "gitWrite": false
+  }
+}

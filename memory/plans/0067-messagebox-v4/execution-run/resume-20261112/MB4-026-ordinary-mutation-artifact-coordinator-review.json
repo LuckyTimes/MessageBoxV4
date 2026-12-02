@@ -1,0 +1,86 @@
+{
+  "task": "MB4-026",
+  "status": "ACCEPTED_OWN_ORDINARY_MUTATION_EXTENSION_EXACT8",
+  "at": "2026-11-12T16:57:00.971370+00:00",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "report": {
+    "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-026-ordinary-mutation8-runtime2-result.json",
+    "sha256": "90c482ed6169669d9dfd7477b49b39d20d689c1ad49bded2e0ee586cc19127ff"
+  },
+  "mechanicalPinsChecked": 1389,
+  "evidence": "Actual8 selected/executed/PASS,0fail/skip; Node26.13.0/Vitest5.0.5. Root source/diff review and currenttesttypes/scopedfixturelint plus earliercommonproductionlint/build retained as described. Originalsetupfailure8skips retained; no acceptedtest repeat.",
+  "meaning": [
+    {
+      "case": "M01",
+      "observed": "Genuine registered Identity proof + actual T10S transaction and public AuditFacade savepoint write commit one exact event. Session row version/revocation/auth/membership/credential revisions unchanged. Opaque intent has no enumerable claims."
+    },
+    {
+      "case": "M02",
+      "observed": "Runtime csrf_hash UPDATE privilege actually false. Actual audit write stages, explicit consumer revalidate completes, then ORIGINAL current-session SQL during runner FINAL admission completes and controlled fixture-admin swaps CSRF. Existing final same-scope original-CSRF query denies ACCESS_DENIED; durable event count0. Own CSRF restored; fresh intent/retry commits event count1.",
+      "assertedTrace": [
+        "business_staged",
+        "consumer_checked",
+        "runner_final_session_read",
+        "controlled_admin_csrf_replaced",
+        "rollback_observed"
+      ],
+      "traceEvidence": "Exact order asserted in passing testcase, not a separate raw trace artifact.",
+      "boundary": "Controlled synthetic fixture-admin fault, not a legitimate production CSRF writer, no grant widening, no provider send or network ACK claim."
+    },
+    {
+      "case": "M03",
+      "observed": "Separate existing same-tenant administrator has a real synthetic session checked by genuine CurrentLocalAuthentication. Actual IdentityFacade.revokeSessions under T10X commits. Old prepared actor proof fails SESSION_UNAVAILABLE before callback; entered=false and exact audit event count0. No terminal receipt forged/reused."
+    },
+    {
+      "case": "M04",
+      "observed": "Exact session expiry is shortened BEFORE prepare and remains immutable. Actual PostgreSQL clock crosses it during business await; final admission fails SESSION_UNAVAILABLE and exact staged audit event rolls back0. No JavaScript-clock-only assumption."
+    },
+    {
+      "case": "M05",
+      "observed": "Copied/serialized proof and normal read-proof substitution rejected by mutation registry. Other verifier genuinely accepts its own intent as positive control, current verifier rejects it. Actual wrong-tenant scope and missing-T10 runner admission fail closed."
+    },
+    {
+      "case": "M06",
+      "observed": "Successful real transaction leaves a closed scope; retained intent resolve/proof and authentic verifier revalidation/re-run reject before explicit finish. Finish twice stays safe. One intended event committed."
+    },
+    {
+      "case": "M07",
+      "observed": "First genuine shared-authority transaction remains live at barrier. Second real transaction cannot reuse its scope-bound intent. First event commits1, second event remains0; first authority not replaced."
+    },
+    {
+      "case": "M08",
+      "observed": "Real audit write stages and ORIGINAL current-session query completes, then intent finishes while awaited read is held. After release, exact SESSION_UNAVAILABLE rejection, originalReadCompleted=true and exact trace outside rejects all PASS; event count0 and retained proof unavailable. Early unrelated rejection cannot satisfy these assertions.",
+      "assertedTrace": [
+        "business_staged",
+        "original_query_completed",
+        "intent_finished_while_await_pending",
+        "original_read_released"
+      ],
+      "traceEvidence": "Exact order asserted by passing testcase, no separate raw trace file."
+    }
+  ],
+  "cleanup": {
+    "originalMakeAwaitedToCompletion": true,
+    "rawVitestChildAwaitedAndExited": true,
+    "rawVitestExit": 0,
+    "suiteAndAfterAll": "PASS. afterAll awaited LocalMutationFixture.close, which finishes tracked intents then awaits existing MembershipTerminalFixture.close -> LocalAuthFixture.close actual ownedtenant row cleanup, runtime.shutdown and DatabaseFixture.close pool/admin end. No hook failure recorded.",
+    "independentCloseObserver": "NOT_INSTRUMENTED. Successful awaited hook/source path, not an independent pool/process log receipt.",
+    "postCleanupSqlCounts": "NOT_RUN; no invented all-table0/tenant-total assertions. Only exact event counters in cases above actually asserted.",
+    "pidAndWorkerSignal": "NOT_RECORDED; raw runner child signal=null; no numericPID/worker exit details invented.",
+    "dbLease": "RELEASED after awaited successful original command/afterAll; no active owned test process remains."
+  },
+  "limitations": [
+    "New8 ordinarymutation owner-protocol evidence only; no sum with old026 tests and no currentwhole026/backendHTTP/terminal reacceptance.",
+    "Actual contact API consumer/compiledHTTP2 is033 next, not inferred from owner proof. Account045 Administration workflow and other ordinary mutation consumers remain separately pending.",
+    "CSRF mutation barrier uses controlled fixture-admin side channel; runtime cannot UPDATEcsrf. No claim every privileged administrator mutation after final validation is prevented.",
+    "Validation point beforeCOMMIT, not network/socket ACK. commitUnknown and non-idempotent business retry policy unchanged.",
+    "No new quality/build/browser/SDK/provider/schema execution in this runtime window. Failedfirstattempt/8skips and its rawlogs remain intact."
+  ],
+  "taskWorkflow": "Accepted own extension; existing fullown026 backend acceptance unchanged. No wholeproduct/allconsumer acceptance. Supervisor now reviews next task result; no extra integration phase.",
+  "sourceSnapshot": {
+    "path": "prog/.cache/messagebox-v4/MB4-026/resume-20261112/ordinary-mutation8-run2/after.json",
+    "sha256": "cc35453c09d4446d89e6213195b6def7597f21488e5f4a1b27a9bd49b04c4d6b"
+  },
+  "readyForOrdinaryMutationConsumers": true
+}

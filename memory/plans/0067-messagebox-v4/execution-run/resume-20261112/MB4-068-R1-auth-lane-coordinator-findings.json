@@ -1,0 +1,57 @@
+{
+  "task": "MB4-068",
+  "status": "R1_CACHE_SOURCE_REVIEW_FINDINGS_NO_RUNTIME_REPRODUCTION",
+  "at": "2026-11-12T16:15:17.291806+00:00",
+  "reviewer": "/root",
+  "host": "vladimir-CompName",
+  "root": "/home/vladimir/Documents/MessageBoxV4+",
+  "report": {
+    "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-068-cache-source-stage-report.json",
+    "sha256": "d93dfc4f7d2acd19efbee889d47d9f9b26bad41c09222e608e2502816775a729"
+  },
+  "readScope": "RootreadentireAuthTransition/use-state/requests andactualinstalledReact19.3.1 doubleInvokeEffectsOnFiber plus TanStack5.105.0 MutationCache.clear andMutationObserver lifecycle. Other11stagedfiles notyetreviewed. Findingscodeinspection, no executedexploit/regression/PASS.",
+  "refs": [
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-068/resume-20261112/stage/prog/apps/web/src/features/login-workspace-ui/model/auth-transition.ts",
+      "sha256": "bb7b9911b0ad6badbe063f7a43535b985ac8640bbdc47c2f16381e11ae4d5aae"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-068/resume-20261112/stage/prog/apps/web/src/features/login-workspace-ui/model/use-state.ts",
+      "sha256": "3764d215268d1fb5dad47fdba6ac20d08e44ac8d07e29fb6497d4e2d23e55d6c"
+    },
+    {
+      "path": "prog/apps/web/node_modules/react-dom/cjs/react-dom-client.development.js",
+      "sha256": "f6b7e0de965d24a560efa784ef8a63706dea79fa551bee15a37acd015d995106"
+    },
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/node_modules/.pnpm/@tanstack+react-query@5.105.0_@types+react@19.3.0_react@19.3.1/node_modules/@tanstack/query-core/build/modern/mutationCache.js",
+      "sha256": "aa1301c8ed5b10053a6cabb3c5c453edfb4b697aaa79d8e4154f6d1d1fced595"
+    },
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/node_modules/.pnpm/@tanstack+react-query@5.105.0_@types+react@19.3.0_react@19.3.1/node_modules/@tanstack/query-core/build/modern/mutationObserver.js",
+      "sha256": "864cfa81a9c75caaeeba882dae7f2b84c02b81e7c1491e50ac2b18abb40dfec9"
+    }
+  ],
+  "findings": [
+    {
+      "id": "F068_STRICT_LIFETIME",
+      "fact": "useState createsoneAuthTransition; layout-effectcleanup irreversibly lane.dispose setsdisposed andaborts lifetime. React19.3.1 devStrictMode disconnects/reconnects layout/passive effects via doubleInvokeEffectsOnFiber whilepreservinghookstate; secondsetup onlysetsCallbacks anddoesnotreplace/reactivateproperlane. Candidatebecomespermanentlydisposed.",
+      "required": "Correctinstance/lifecycleownership sothatrealeffectsetup/cleanup/setup remainsoperational, actualunmount immediatelyinvalidateslatepublication andnotrevivefinishedlane/oldpendingcredentials. No StrictMode removal, developmentflag workaround, delayedno-opcleanup orblinddisposed=false onalreadyabortedsignal. GenuineReactStrictMode mount/login/regression required."
+    },
+    {
+      "id": "F068_UNKNOWN409",
+      "fact": "mayHaveCommitted handlesnetwork/protocol/>=500 butignoresactual COMMAND_OUTCOME_UNKNOWN code at409. Candidatecanmarkunknownauthcommit as ordinaryerror/retryable.",
+      "required": "Recognizeexplicitunknowncommitcode regardlessHTTPstatus; closeduncertain/noautomaticmutationretryorrestore, onlyexplicitsessionreconciliation/newintent. Addtargeted409actualerrorcode case, nofakeconfirmedrevocation."
+    },
+    {
+      "id": "F068_PASSWORD_OBSERVER",
+      "fact": "useMutation loginreceivesfullpasswordinputasvariables. ActualinstalledMutationCache.clear onlyremovescachecollection/notifiesremoved; doesNOTresetMutationObserver.currentMutation/currentResult. Clearingcachealone doesnotestablishno retainedpasswordvariables inmountedobserver aftersettlement/close.",
+      "required": "Useconcreteauthlane/requeststateorobserverresetlifecycle sothatpasswordisnotretainedinquery/mutationobserver/cacheaftersettlement/localclose. No claimphysicalJSstringzeroization. Preservegenuineon-wiremutationsinglelane andexplicitunknownsemantics, no hiddenpersistentstore. CaptureinputbeforeTanStack schedulesasyncmutation aswellasbeforebootstrapawait; callerownedinputobjectmustnotchangeactualsubmittedvalues."
+    },
+    {
+      "id": "F068_SESSION_REJECTION",
+      "fact": "AuthTransition.restore catch changesphaseerror butnevercalls onClose orclearsknownSession afteractualfixedsession401/SESSION_UNAVAILABLE. A previousonAuthenticated context isnot guaranteedretiredbypubliccallbackcontract.",
+      "required": "Observedauthsessiondenial mustsynchronouslycloseprotectedcontext/clearknownsession beforeerrorpublication. Initialrestore/networkunavailability/explicitmanualrecovery handledhonestly, notordinaryresource403 =>globalrevoke. Addrealmodel/component positive-ready thenactualsessiondenialcase."
+    }
+  ]
+}

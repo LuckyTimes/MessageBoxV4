@@ -1,0 +1,159 @@
+{
+  "taskId": "MB4-087",
+  "authorAgent": "/root/describe_mb4_087",
+  "requestedModel": "gpt-6-astra",
+  "requestedEffort": "ultra",
+  "actualModelAttestation": "not_available",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "changedFiles": [
+    "prog/memory/plans/0067-messagebox-v4/tasks/MB4-087.md",
+    "prog/memory/plans/0067-messagebox-v4/description-run/results/MB4-087.json"
+  ],
+  "artifactSha256": {
+    "prog/memory/plans/0067-messagebox-v4/tasks/MB4-087.md": "82ba656a4b2901df5a65dc6c9a766d1b922c369fd52bc33a1451222a75b7350c"
+  },
+  "checks": [
+    {
+      "name": "ssh_host_cwd_and_instructions",
+      "status": "PASS",
+      "details": "hostname=vladimir-CompName; pwd=/home/vladimir/Documents/MessageBoxV4+; /home/vladimir/AGENTS.md, prog/AGENTS.md, brief и релевантные правила прочитаны; parent/nested AGENTS проверены на наличие"
+    },
+    {
+      "name": "four_required_sections",
+      "status": "PASS",
+      "details": "Python re.findall: ровно Goal, Scope, Constraints, Done when"
+    },
+    {
+      "name": "registry_identity_and_traceability",
+      "status": "PASS",
+      "details": {
+        "id": "MB4-087",
+        "title": "Поставить SDK/API versioning и reference integrations",
+        "status": "planned",
+        "dependencies": [
+          "MB4-006",
+          "MB4-019",
+          "MB4-081",
+          "MB4-082",
+          "MB4-083"
+        ],
+        "requirements": [
+          "FR-018"
+        ],
+        "capabilities": [
+          "INT-010",
+          "QA-043",
+          "TARGET-005"
+        ]
+      }
+    },
+    {
+      "name": "audit_criteria_verbatim",
+      "status": "PASS",
+      "details": [
+        "INT-010",
+        "QA-043",
+        "TARGET-005"
+      ]
+    },
+    {
+      "name": "future_write_scope",
+      "status": "PASS",
+      "details": {
+        "exactRegistryMatch": true,
+        "paths": [
+          "packages/messagebox-sdk/package.json",
+          "packages/messagebox-sdk/src/index.ts",
+          "packages/messagebox-sdk/src/client.ts",
+          "packages/messagebox-sdk/src/client.spec.ts",
+          "packages/messagebox-sdk/README.md",
+          "docs/integrations/server-reference.md",
+          "docs/integrations/browser-reference.md"
+        ],
+        "allCurrentlyAbsent": true
+      }
+    },
+    {
+      "name": "markdown_local_links",
+      "status": "PASS",
+      "details": {
+        "checked": [
+          "../../0067-messagebox-v4.md",
+          "../requirements-confirmed.md",
+          "../specification.md",
+          "../architecture.md",
+          "../tasks.json",
+          "../audit/04-integration-security.md",
+          "../audit/07-acceptance.md",
+          "../audit/06-target-prog.md"
+        ],
+        "missing": []
+      }
+    },
+    {
+      "name": "registry_unchanged",
+      "status": "PASS",
+      "details": {
+        "sha256Before": "95f65fea9b8c47c44611cc5f4d17d28ec50dddabd6fe9d4de0a9d518c93e1068",
+        "sha256After": "95f65fea9b8c47c44611cc5f4d17d28ec50dddabd6fe9d4de0a9d518c93e1068"
+      }
+    },
+    {
+      "name": "saved_utf8_readback_and_sha256",
+      "status": "PASS",
+      "details": "82ba656a4b2901df5a65dc6c9a766d1b922c369fd52bc33a1451222a75b7350c"
+    },
+    {
+      "name": "product_tests_build_services",
+      "status": "NOT_RUN",
+      "details": "Документное поручение; runtime/tests/services/DB/Docker/install/publish не запускались"
+    },
+    {
+      "name": "source_path_alias_resolved",
+      "status": "PASS",
+      "details": "audit/04-integration-security.md explicitly expands sdk/client.ts to packages/messagebox/typescript/sdk/client.ts; future READ corrected, original audit text retained"
+    },
+    {
+      "name": "git_diff_check_scoped",
+      "status": "PASS",
+      "command": "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && git -C prog diff --check -- memory/plans/0067-messagebox-v4/tasks/MB4-087.md memory/plans/0067-messagebox-v4/description-run/results/MB4-087.json'",
+      "details": "exit 0; no output. Git check is supplemented by direct document validation for untracked paths."
+    },
+    {
+      "name": "final_saved_document_validation",
+      "status": "PASS",
+      "details": {
+        "mechanism": "Python3 через direct SSH, только разрешённые файлы/неизменяемый tasks.json",
+        "requiredHeadings": 4,
+        "localLinks": 8,
+        "auditCriteria": 3,
+        "balancedFences": true,
+        "trailingWhitespace": false,
+        "conflictMarkers": false,
+        "registryUnchanged": true
+      }
+    },
+    {
+      "name": "final_result_json_readback",
+      "status": "PASS",
+      "details": "JSON parsed; required metadata, changedFiles and artifact SHA match saved task"
+    }
+  ],
+  "limitations": [
+    "the-playbook-v3.md и the-playbook-v3.1.md отсутствуют в target ROOT; onboarding/approval не выполнялись",
+    "D02/D03/D04 открыты; MB4-006 ADR/decision-record отсутствуют, runtime/signatures/distribution не выбраны автором",
+    "Семь future WRITE путей и verification-harness.md отсутствуют; product readiness не установлена",
+    "Текущие Makefile SHELL=/bin/bash и Vitest passWithNoTests=true требуют MB4-015/MB4-021; команды только NOT RUN",
+    "Targets consumer build, runnable PHP/server reference и browser interoperability не подтверждены; нужны MB4-021/D04",
+    "MB4-085/086 не прямые predecessors MB4-087; real iframe peer checks после их готовности, итоговая matrix у MB4-089; DAG не изменён",
+    "SDK tsconfig/runner/workspace/lockfile вне seven-file WRITE; дополнительные файлы требуют согласованного scope",
+    "Source V3 непосредственно не читался; использован статический аудит, live IdP/provider data не исследованы",
+    "Actual model attestation недоступна; requested gpt-6-astra/ultra не выдан за подтверждённую модель"
+  ],
+  "proposals": [
+    "Milestone A: пять SDK файлов с сериализованными public exports/metadata; B: два reference документа, отдельный milestone gate",
+    "Lifecycle state sequence явно proposal для review; signatures/retry/events задают approved contracts",
+    "Changelog/compatibility в SDK README; PHP reference в server-reference.md без отдельного server SDK package"
+  ]
+}

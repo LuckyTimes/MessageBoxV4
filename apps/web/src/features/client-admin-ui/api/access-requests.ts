@@ -1,0 +1,123 @@
+import {
+  MessageBoxProviderAccountCatalogResponse,
+  MessageBoxAccountGroupPolicyResponse,
+  MessageBoxDeleteGroupRequest,
+  MessageBoxUpdateUserGroupsRequest,
+  MessageBoxUpdateUserSendPolicyRequest,
+  MessageBoxUpdateAccountGroupsRequest,
+  MessageBoxUserGroupPolicyResponse,
+  MessageBoxUuid,
+} from '@app/contracts';
+import { requestJson, requestEmpty } from '#shared/api';
+import type { AdminAccess } from '../model/types';
+export type AccessCommand =
+  | {
+      readonly kind: 'delete-group';
+      readonly groupId: string;
+      readonly input: MessageBoxDeleteGroupRequest;
+    }
+  | {
+      readonly kind: 'user-groups';
+      readonly userId: string;
+      readonly input: MessageBoxUpdateUserGroupsRequest;
+    }
+  | {
+      readonly kind: 'user-policy';
+      readonly userId: string;
+      readonly input: MessageBoxUpdateUserSendPolicyRequest;
+    }
+  | {
+      readonly kind: 'account-groups';
+      readonly accountId: string;
+      readonly input: MessageBoxUpdateAccountGroupsRequest;
+    };
+export function copyAccessCommand(command: AccessCommand): AccessCommand {
+  switch (command.kind) {
+    case 'delete-group':
+      return {
+        ...command,
+        groupId: MessageBoxUuid.parse(command.groupId),
+        input: MessageBoxDeleteGroupRequest.parse(command.input),
+      };
+    case 'user-groups':
+      return {
+        ...command,
+        userId: MessageBoxUuid.parse(command.userId),
+        input: MessageBoxUpdateUserGroupsRequest.parse(command.input),
+      };
+    case 'user-policy':
+      return {
+        ...command,
+        userId: MessageBoxUuid.parse(command.userId),
+        input: MessageBoxUpdateUserSendPolicyRequest.parse(command.input),
+      };
+    case 'account-groups':
+      return {
+        ...command,
+        accountId: MessageBoxUuid.parse(command.accountId),
+        input: MessageBoxUpdateAccountGroupsRequest.parse(command.input),
+      };
+  }
+}
+export async function writeAccess(access: AdminAccess, command: AccessCommand): Promise<void> {
+  const options = {
+    scope: access.scope,
+    credentials: { mode: 'local' as const, csrf: access.csrfToken },
+    body: command.input,
+  };
+  switch (command.kind) {
+    case 'delete-group':
+      return requestEmpty({
+        ...options,
+        method: 'DELETE',
+        endpoint: '/v1/groups/' + command.groupId,
+      });
+    case 'user-groups':
+    case 'user-policy':
+      await requestJson({
+        ...options,
+        method: 'PUT',
+        endpoint:
+          '/v1/memberships/' +
+          command.userId +
+          (command.kind === 'user-groups' ? '/groups' : '/send-policy'),
+        schema: MessageBoxUserGroupPolicyResponse,
+      });
+      return;
+    case 'account-groups':
+      await requestJson({
+        ...options,
+        method: 'PUT',
+        endpoint: '/v1/accounts/' + command.accountId + '/groups',
+        schema: MessageBoxAccountGroupPolicyResponse,
+      });
+  }
+}
+export function readAccountCatalog(
+  access: AdminAccess,
+  after: string | null,
+  signal: AbortSignal,
+): Promise<MessageBoxProviderAccountCatalogResponse> {
+  const query = new URLSearchParams({ limit: '100' });
+  if (after) query.set('after', MessageBoxUuid.parse(after));
+  return requestJson({
+    endpoint: '/v1/provider-accounts?' + query.toString(),
+    scope: access.scope,
+    credentials: { mode: 'local' },
+    signal,
+    schema: MessageBoxProviderAccountCatalogResponse,
+  });
+}
+export function readAccountGroups(
+  access: AdminAccess,
+  id: string,
+  signal: AbortSignal,
+): Promise<MessageBoxAccountGroupPolicyResponse> {
+  return requestJson({
+    endpoint: '/v1/accounts/' + MessageBoxUuid.parse(id) + '/group-policy',
+    scope: access.scope,
+    credentials: { mode: 'local' },
+    signal,
+    schema: MessageBoxAccountGroupPolicyResponse,
+  });
+}

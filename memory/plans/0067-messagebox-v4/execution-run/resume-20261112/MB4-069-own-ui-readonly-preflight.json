@@ -1,0 +1,323 @@
+{
+  "task": "MB4-069",
+  "status": "READONLY_PREFLIGHT_COMPLETE_SCOPE_GO_REQUIRED",
+  "at": "2026-11-12",
+  "verifiedHost": "vladimir-CompName",
+  "verifiedCwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "sshHost": "taskstree-local",
+  "shell": "/bin/sh",
+  "login": false,
+  "authority": {
+    "dispatch": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-069-initial-readonly-preflight-dispatch.json",
+    "expectedSha256": "3921f9698e08baa26ecbe0f098099332d05cecadfdb3c71fe923856478398c2d",
+    "sourceWritesAuthorized": false,
+    "onlyOwnReportWritten": true,
+    "subagents": 0,
+    "sourceWrites": 0,
+    "runtimeRuns": 0,
+    "qualityRuns": 0,
+    "testsRun": 0,
+    "model": "inherited_unattested",
+    "effort": "inherited_unattested",
+    "independentAttestation": "not_available"
+  },
+  "instructions": {
+    "read": [
+      "/home/vladimir/AGENTS.md",
+      "prog/AGENTS.md",
+      "prog/rules/frontend.md",
+      "prog/rules/contracts.md",
+      "prog/rules/security.md",
+      "prog/rules/architecture.md",
+      "prog/rules/workflow.md",
+      "prog/rules/testing.md",
+      "prog/rules/code-quality.md"
+    ],
+    "rootAgents": "absent",
+    "nestedRelevantAgents": "none found in source/features/pages/shared/api/memory paths; initial find was overly broad and returned cache/node_modules entries; none read or used",
+    "playbookRootV3": "absent",
+    "playbookRootV31": "absent",
+    "playbookProgV3": "absent",
+    "playbookProgV31": "absent",
+    "brief": "APPROVED current section; no onboarding",
+    "registry": "MB4-069 in_progress; authorized implementation but this dispatch restricts current work to readonly preflight. Immutable dependencies/capabilities/scope unchanged."
+  },
+  "goal": "Own platform provisioning plus tenant employee/group/send policy administration; retain platform versus tenant authority boundary. No new total-product integration gate.",
+  "measuredStaticFacts": [
+    {
+      "area": "platform auth",
+      "source": "prog/apps/api/src/modules/identity/presentation/platform-auth.controller.ts",
+      "fact": "GET /api/v1/platform/auth/bootstrap and session; POST login and logout. Distinct mb_platform_bootstrap path /api/v1/platform/auth and mb_platform_session path /api/v1/platform. Platform login has email/password, no tenant. Platform session principal has principalId/sessionId/authKind platform_cookie/purpose platform and csrfToken. Same-origin checks and CSRF required; tenant cookie cannot stand in for platform authority."
+    },
+    {
+      "area": "provisioning",
+      "source": "prog/packages/contracts/src/messagebox/platform-provisioning.ts",
+      "fact": "POST /api/v1/platform/workspaces body intentKey/workspaceName/ownerEmail/ownerName/password. Response operationId/tenantId/ownerId/state active only. No workspace list/status-by-intent endpoint, failed DTO or bootstrap-secret response. Actual use case reserves/applies intent and can replay completed result. Retain same intent and exact command for explicit safe reconciliation; pending/uncertain/error are UI states only. Do not fabricate provisioning/failed persisted states or a token/password reveal."
+    },
+    {
+      "area": "lifecycle",
+      "source": "prog/apps/api/src/modules/administration/presentation/workspace-lifecycle.controller.ts",
+      "fact": "Platform GET/PATCH /api/v1/platform/workspaces/:workspaceId/lifecycle; PATCH targetState active|suspended + expectedLifecycleRevision. Response current lifecycleRevision; read states provisioning|active|suspended. No delete. Use known server-returned workspaceId from provisioning or explicit validated intent, never invent workspace discovery."
+    },
+    {
+      "area": "tenant authority",
+      "source": "prog/packages/contracts/src/messagebox/local-auth.ts",
+      "fact": "Tenant session principal has tenantId/userId/membershipId/sessionId, role manager|supervisor|tenant_admin, hasOwnerGrant, revisions, local_cookie/cabinet and csrfToken. Owner is separate grant, not role; UI principal comes only from validated session. Manager/supervisor do not receive admin forms. Enabled tenant_admin creates manager/supervisor/tenant_admin, without new owner/platform grant; ordinary tenant_admin cannot edit owner target. Server remains authoritative including last eligible owner."
+    },
+    {
+      "area": "overview audit",
+      "source": "prog/apps/api/src/modules/administration/presentation/tenant-admin.controller.ts",
+      "fact": "GET /api/v1/tenant-admin/overview?afterUserId&limit => own items + nextAfterUserId + groups; each member has identity configVersion decimal string plus independent accessConfigVersion/accessRevision numbers, groupIds and stored policy. Stored accountIds are not eligibility/availability grants. GET /api/v1/tenant-admin/events?limit&cursor => closed safe event DTO without metadata/secrets. GET body rejected. No settings editor/CRUD added by032."
+    },
+    {
+      "area": "memberships",
+      "source": "prog/apps/api/src/modules/administration/presentation/memberships.controller.ts",
+      "fact": "GET/POST /api/v1/memberships; PATCH /api/v1/memberships/:userId. Create email/name/role/password/groupIds/policy (default inherit); response member only. PATCH expectedConfigVersion string + optional name/role/enabled/password nullable. No email edit/delete/invite/owner assignment; no user groups/policy PATCH here. Request body schema strict. Self mutation may expire cookie; refetch/401 retires protected context."
+    },
+    {
+      "area": "groups",
+      "source": "prog/apps/api/src/modules/administration/presentation/groups.controller.ts",
+      "fact": "Current HTTP supports GET/POST /api/v1/groups, PATCH /api/v1/groups/:groupId with name/expectedVersion number. No DELETE/user groups/send-policy/account assignment HTTP route in current controller. Contracts MessageBoxReplaceUserGroupsRequest/SetUserSendPolicyRequest exist but do not establish runnable mutation endpoint. No writable channel catalog inferred from selected stored IDs."
+    },
+    {
+      "area": "transport",
+      "source": "prog/apps/web/src/shared/api/http-client.ts",
+      "fact": "requestJson is shared fetch boundary, supports GET/POST/PUT/PATCH/DELETE, cookie same-origin/local CSRF vs bearer omit, schema parse, AccessScope identity+signal and abort after every await; scope is cancellation only. Null-scope auth wrappers publicly support local tenant auth only. Platform anonymous bootstrap/session/login/logout need narrowly approved shared API extension, not fake tenant scope or copied authKind."
+    },
+    {
+      "area": "error mapping",
+      "source": "prog/apps/api/src/platform/http/errors.ts",
+      "fact": "Shared HttpFailure exposes kind/status/code. VALIDATION_FAILED 400/422, AUTHENTICATION_REQUIRED/SESSION_UNAVAILABLE401, ACCESS_DENIED403, RESOURCE_UNAVAILABLE404, VERSION_CONFLICT/IDEMPOTENCY_CONFLICT/COMMAND_OUTCOME_UNKNOWN/TRANSACTION_BUSY409, RATE_LIMITED429, DEPENDENCY_UNAVAILABLE503. Internal LAST_OWNER not in wire contract/errors table: kind conflict maps to VERSION_CONFLICT. UI cannot label every409 specifically last-owner; generic conflict plus explanatory owner invariant until supported distinct error. INVALID_MEMBERSHIP becomes VALIDATION_FAILED."
+    },
+    {
+      "area": "foundation",
+      "source": "prog/apps/web/src/app/cabinet-lifetime.ts",
+      "fact": "AccessContext only identity/signal/queryClient; authenticated(session) uses principal to derive cancellation identity, discards principal/CSRF. CabinetSnapshot exposes no validated session. CabinetSession children ReactNode and authenticated login remains separate; no public business Page context props. Router canonical /employees exists but displays unavailable placeholder; route auth does not grant resource authority."
+    },
+    {
+      "area": "public UI",
+      "source": "prog/apps/web/src/features/ui-primitives/index.ts",
+      "fact": "Feature index exports AppearanceControls only; shared UI actual public primitives must be consumed through #shared/ui. No client-admin import from login-workspace-ui/ui-primitives feature internals; Page composes public feature APIs."
+    }
+  ],
+  "acceptedEvidenceReuse": {
+    "MB4_024": "Parent reports full own provisioning accepted; no rerun/independent runtime PASS claimed.",
+    "MB4_025": "Parent reports full own membership accepted; no rerun.",
+    "MB4_032": "Accepted read56: 28+2 retained, corrected1+first25, not fresh combined56. Read-only overview/events artifactReady; no mutation/eligibility claim.",
+    "MB4_067": "Parent reports accepted UI foundation; inspected actual router/public exports; browser/quality historical evidence not current069 PASS.",
+    "MB4_068": "A17 source/31 cases accepted. B10 primary quality/source lease active; inspected current actual source and exact B primary quality GO. No full068Done/browser PASS."
+  },
+  "inputReadiness": [
+    {
+      "producer": "MB4-024/027",
+      "status": "usable_existing_HTTP_with_limits",
+      "needs": "Distinct platform auth public shared wrappers; known workspace lifecycle read/change supported, no delete/catalog/failed DTO/token emission. Actual caller-password contract supersedes historical bootstrap-token text."
+    },
+    {
+      "producer": "MB4-025",
+      "status": "usable_existing_HTTP",
+      "needs": "Own employee create/name-role-enabled-password update plus decimal expectedConfigVersion; generic409 last-owner presentation."
+    },
+    {
+      "producer": "MB4-032",
+      "status": "usable_existing_HTTP",
+      "needs": "Safe own overview/groups/stored policy and audit; account availability cannot be inferred."
+    },
+    {
+      "producer": "MB4-028 C",
+      "status": "partial_pending_own_producer",
+      "needs": "Precise actual applied HTTP verbs/routes/request+response contracts for user_groups_replace/user_send_policy_set and group safe-delete; eligible own account IDs with display names/current state/authority; account group assignments if required UI-039. Current cache work not claimed applied. UI implementation can proceed for supported operations; pending operations separately explicit."
+    },
+    {
+      "producer": "MB4-068 B",
+      "status": "amendment_proposed_after_own_lease",
+      "needs": "Smallest existing app prop change: retain validated authenticated tenant session in CabinetSnapshot alongside context, clear it whenever context closes/retires/stops; CabinetSession render callback receives session and AccessScope. Router composes own Page with plain contract principal+csrfToken+scope. No new global context/server protocol/cross-feature import. Alternative Page performs existing requestLocalSession with its own signal and existing context scope; this duplicates session read and should be chosen explicitly rather than inventing canEdit."
+    },
+    {
+      "producer": "069 shared platform transport",
+      "status": "exact_scope_amendment_needed",
+      "needs": "Public requestPlatformSession/bootstrap/login/logout in shared/api/http-client.ts using existing private auth JSON pipeline, MessageBoxPlatform* schemas and fixed platform endpoints; exports in shared/api/index.ts and types in existing local-auth-types.ts or purpose-specific platform-auth-types.ts exact path approved separately. Auth signal lifetime distinct from tenant AccessContext; plain cancellation scope only after server auth."
+    }
+  ],
+  "firstSourceMilestone": {
+    "name": "A tenant admin supported operations only",
+    "status": "PROPOSED_NOT_AUTHORIZED_NOT_STARTED",
+    "partialTask": true,
+    "reason": "Bounded own milestone uses accepted025/032 and current group create/rename; platform UI and pending028 operations remain separate necessary own work. No unusable placeholder claimed Done.",
+    "pathPrefix": "prog/apps/web/src/features/client-admin-ui/",
+    "files": [
+      {
+        "path": "index.ts",
+        "purpose": "public TenantAdminView and typed props only"
+      },
+      {
+        "path": "api/requests.ts",
+        "purpose": "GET overview/events and POST/PATCH memberships, POST/PATCH groups via requestJson and exported Zod contracts"
+      },
+      {
+        "path": "model/types.ts",
+        "purpose": "Plain validated principal+csrf+AccessScope props and feature states, no ACL authority object"
+      },
+      {
+        "path": "model/use-state.ts",
+        "purpose": "scoped paged reads and event-driven mutation orchestration/refetch, retry false"
+      },
+      {
+        "path": "model/mutation-outcome.ts",
+        "purpose": "finite validation/401/403/conflict/uncertain outcome mapping, no blind retries"
+      },
+      {
+        "path": "ui/View.tsx",
+        "purpose": "supported admin employee/group sections and safe audit, denial/loading/error/empty"
+      },
+      {
+        "path": "ui/MembershipForm.tsx",
+        "purpose": "name/role/enabled/create password forms, clear sensitive inputs, owner affordance"
+      },
+      {
+        "path": "ui/GroupForm.tsx",
+        "purpose": "current create/rename with current expectedVersion, no unsupported delete"
+      },
+      {
+        "path": "ui/View.module.css",
+        "purpose": "approved --mb tokens, responsive labels/focus/error/confirmation styles"
+      },
+      {
+        "path": "ui/View.spec.tsx",
+        "purpose": "explicit requested public behavior and race/fault component cases"
+      }
+    ],
+    "sourcePathAmendments": [
+      "model/types.ts",
+      "model/mutation-outcome.ts",
+      "ui/MembershipForm.tsx",
+      "ui/GroupForm.tsx"
+    ],
+    "deps": "Existing @app/contracts/#shared/api/#shared/ui only; no new package/config/backend/shared/global state in A. Initial groupIds use actual own overview group catalog; nonempty selected policy creation waits eligible catalog; inherit and explicit selected=[] remain distinct, never fabricated options.",
+    "caps": {
+      "physicalLinesPerFile": 300,
+      "functionLines": 50,
+      "cyclomaticComplexity": 10,
+      "nesting": 3,
+      "constructorDependencies": 4
+    },
+    "design": "Split by responsibility; no casts, any, suppression, JSX compression or extra helpers to evade caps. If10 insufficient, report smaller milestone instead of adding unnamed files.",
+    "testsNotRun": true
+  },
+  "laterOwnMilestones": [
+    {
+      "name": "B platform auth/provisioning/lifecycle",
+      "status": "required_pending_scope_GO",
+      "scope": "Dedicated platform mode in same client-admin feature with separate principal/session/lifetime; bounded <=10 exact source paths to be fixed after shared transport amendment. Server validated platform session, form owner email/name/password, stable intent, explicit retry same payload only, known workspace lifecycle GET/PATCH. No tenant principal upgrade/catalog/delete/secret emission."
+    },
+    {
+      "name": "C pending028 mutations",
+      "status": "required_wait_own_producer_artifact",
+      "scope": "Consume applied contracts/routes/account eligibility; group/user assignment, policy inherit/selected[], safe delete with version+confirm. No speculative endpoints."
+    },
+    {
+      "name": "D Page/router/real browser",
+      "status": "required_pending_068_lease_and_prop_GO",
+      "scope": "prog/apps/web/src/pages/client-admin-ui/Page.tsx and index.ts, app/router.tsx; existing /employees tenant admin route; platform route requires exact root-approved canonical route amendment, not invented discovery. app/cabinet-lifetime.ts and cabinet-session.tsx prop amendment separately serialized. Browser new prog/apps/web/test/browser/client-admin-ui.spec.ts requires explicit write amendment; no reuse of View.spec as route proof."
+    }
+  ],
+  "meaningfulCases": {
+    "componentRequested": [
+      "Owner vs ordinary tenant_admin vs manager/supervisor/anonymous distinct forms; ordinary admin cannot edit owner target; server denial still shown.",
+      "Own directory A/B response segregation and independent membership decimal version vs access version; large decimal unchanged.",
+      "Create member supported name/role/password>=12/group IDs; pending double submit blocked; clear password from mutation cache after completion/close.",
+      "PATCH exact expectedConfigVersion; VERSION_CONFLICT refetches/requires review, no force retry; generic409 does not invent LAST_OWNER error.",
+      "Group create/rename uses actual version, 403/409 remain explicit; no unsupported delete button.",
+      "Stored inherit vs selected=[] distinction read-only while mutation route unavailable; no eligible options inferred from saved IDs.",
+      "Late fetch or mutation after scope abort/close/new tenant never restores old content, 401 clears protected state, 403 stays safe denied.",
+      "Timeout after mutation shows uncertain and no blind replay; malformed DTO/protocol/network errors not success.",
+      "Audit safe schema items/pagination; no raw error/secret/account metadata logging."
+    ],
+    "browserRequested": [
+      "Real /employees route via Page/public index, owner/admin positive and manager/supervisor403; back/forward/deep link no bypass.",
+      "Separate platform session bootstrap/login/provision A/B known server IDs; tenant auth cannot invoke platform and platform auth cannot read tenant messages.",
+      "Two tenant fixtures preserve independent employees/groups/settings, no foreign IDs/names/counts after direct URL/form substitution.",
+      "Revoke/block/logout/context-close during delayed read/mutation; no stale response, caches/password cleared.",
+      "Provision same intent double submit/timeout then recovery with accepted backend outcome; different payload conflict, no invented active.",
+      "Current lifecycle suspend/resume with CAS, no delete/purge.",
+      "Keyboard labels/focus/confirmation, 320/375/768/1024/1440 screenshots after real route build; screenshots secrets excluded."
+    ],
+    "limits": "No component fixture claims HTTP/PG isolation/provisioning recovery; those reuse accepted owning evidence plus targeted synthetic route behavior. No new overallproduct integration/SSO/provider/downstream QA reruns added.",
+    "plannedQuality": "Only after exact scope GO use configured Web typecheck + scoped ESLint/format and targeted existing MakeDocker web runner; actual Make targets mb4-web-check/mb4-web-build and mb4-browser-test exist. Exact scoped runner/spec selection supplied at GO after runner read. No checks executed from this preflight."
+  },
+  "remainingForFullOwnDone": [
+    "Own platform UI real transport/auth/provisioning/lifecycle",
+    "Actual supported tenant UI edit/create/block/conflict",
+    "028-dependent assignments/sendpolicy/safe group delete",
+    "Approved Page props and route composition",
+    "Explicit requested real browser/accessibility/race evidence",
+    "Per INT-001/QA-042/UI-038/UI-039 evidence mapping with unavailable inputs explicit; downstream full functional parity evidence cited to owner tasks, not new combined acceptance phase"
+  ],
+  "notices": [
+    "Initial find scanned cache/dependency names more broadly than needed; no runtime/source writes or cache code use.",
+    "rg unavailable on local; used grep/explicit paths. Several exploratory cat/ls/glob paths absent; stopped those chained reads and read explicit actual paths. Not tests/check failures.",
+    "Root owns tasks/status/dashboard; not edited.",
+    "No V3 source required or read."
+  ],
+  "verifiedInputs": [
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-032-own-read56-coordinator-acceptance.json",
+      "sha256": "86b54f614c9f135a56ac0349a8905cb3484b2f700edc7d8d2dec8c6c9f18c73d"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-068-A-own31-coordinator-acceptance.json",
+      "sha256": "e83a4d3aaa00a7867aa9220c89f4d5270be97b88c7fc7a4d675d7c35b38757cc"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/owner-task-acceptance-steering-20261112.json",
+      "sha256": "6e366dfcec966d4fa566da3c652ade4011027e096b95a4119cc1e1e6820f4b53"
+    }
+  ],
+  "sourceEvidencePins": [
+    {
+      "path": "prog/apps/api/src/modules/identity/presentation/platform-auth.controller.ts",
+      "sha256": "d9a6fcfce1530a01b1054b60e75e8e72cae9ac067f7adcced1600d7dd6e0316a"
+    },
+    {
+      "path": "prog/packages/contracts/src/messagebox/platform-provisioning.ts",
+      "sha256": "d5d1f287205753966708540f0f6b9c58de7977f9040866d73751ee819b9c29ba"
+    },
+    {
+      "path": "prog/apps/api/src/modules/administration/presentation/workspace-lifecycle.controller.ts",
+      "sha256": "a9560cf81090e42486aee10fe8407329b6a6d7e705a1ceee1d5ac103a517a545"
+    },
+    {
+      "path": "prog/packages/contracts/src/messagebox/local-auth.ts",
+      "sha256": "0401a5ce5975facb13b2f5d149a358b34df50c5e637ae25b693b78197c9c8b22"
+    },
+    {
+      "path": "prog/apps/api/src/modules/administration/presentation/tenant-admin.controller.ts",
+      "sha256": "a03754fb9ff756e495c24eaa7def38814dfb533a238b71727faf4512ab40da11"
+    },
+    {
+      "path": "prog/apps/api/src/modules/administration/presentation/memberships.controller.ts",
+      "sha256": "a1f53d5a975026b5db21bb15f080c45c11a6e388912fee0cff93949ca56dd3c8"
+    },
+    {
+      "path": "prog/apps/api/src/modules/administration/presentation/groups.controller.ts",
+      "sha256": "6a214a0697be8bdd2839c2e1d63368c53458cf94123cd0c616e47e07e755a562"
+    },
+    {
+      "path": "prog/apps/web/src/shared/api/http-client.ts",
+      "sha256": "929d07c095e3a4935a362d0b01313a061225cde4155daeb06c40f756d8f5ed1d"
+    },
+    {
+      "path": "prog/apps/api/src/platform/http/errors.ts",
+      "sha256": "9b346eb251a5f9f6279d64c469d02d625f69d8093450e4d0c6e22066ebd44b7e"
+    },
+    {
+      "path": "prog/apps/web/src/app/cabinet-lifetime.ts",
+      "sha256": "afe89b2ebe89df7dd818b9c1c99c88fb988cede0876cfdcfa52ed3b9f012464e"
+    },
+    {
+      "path": "prog/apps/web/src/features/ui-primitives/index.ts",
+      "sha256": "c808b4f6e8e21770ca8478749c6baad16c9f2c75b9a3317f9d7435acccf7b687"
+    }
+  ],
+  "generatedAt": "2026-11-12T19:01:59.334176+00:00"
+}

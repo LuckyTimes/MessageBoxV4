@@ -1,0 +1,99 @@
+.view,
+.section,
+.fields {
+  display: grid;
+  gap: 0.75rem;
+  min-inline-size: 0;
+}
+
+.view {
+  max-inline-size: 58rem;
+  color: var(--mb-text);
+  overflow-wrap: anywhere;
+}
+
+.view :is(h1, h2, h3, p, dl, ul) {
+  margin-block: 0;
+}
+
+.section,
+.fields {
+  padding: 0.75rem;
+  border: 1px solid var(--mb-line);
+  border-radius: 0.5rem;
+}
+
+.section,
+.view :is(input, textarea, select) {
+  background: var(--mb-surface);
+  color: var(--mb-text);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.view :is(button, summary, input, select, textarea) {
+  min-block-size: 2.75rem;
+  max-inline-size: 100%;
+}
+
+.view label {
+  display: grid;
+  min-inline-size: 0;
+  gap: 0.25rem;
+}
+
+.view .choice {
+  display: flex;
+  align-items: center;
+}
+
+.view :is(input:not([type='checkbox']), textarea, select) {
+  inline-size: 100%;
+  min-inline-size: 0;
+  padding: 0.5rem;
+  border: 1px solid var(--mb-line);
+  border-radius: 0.25rem;
+  font: inherit;
+}
+
+.view textarea {
+  resize: vertical;
+}
+
+.view :is(input, textarea, select, summary):focus-visible {
+  outline: 2px solid var(--mb-focus);
+  outline-offset: 2px;
+}
+
+.view summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.list {
+  display: grid;
+  padding-inline-start: 0;
+  gap: 0.5rem;
+  list-style: none;
+}
+
+.list li {
+  display: grid;
+  justify-items: start;
+  gap: 0.375rem;
+}
+
+.error {
+  color: var(--mb-danger);
+}
+
+.secret {
+  display: block;
+  margin-block-start: 0.75rem;
+  overflow-wrap: anywhere;
+  user-select: all;
+}

@@ -1,0 +1,676 @@
+{
+  "task": "MB4-060",
+  "status": "blocked",
+  "executorOutcome": "BLOCKED",
+  "at": "2026-12-01T21:52:33.984561+00:00",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+/prog",
+  "ssh": "taskstree-local",
+  "workflow": {
+    "path": "memory/plans/0067-messagebox-v4/execution-run/owner-executor-self-review-20261129.md",
+    "sha256": "4901b0f71db938a19c2bae3bb08a377488c858008750955809deb98ad60284d9"
+  },
+  "dispatchProvenance": {
+    "queue": "memory/plans/0067-messagebox-v4/execution-run/queue.json",
+    "terminal": "term_b5962609-a196-47d7-aec5-a1a4ca20023b",
+    "eventAt": "2026-12-01T21:39:21.632282+00:00",
+    "dependencyReceipts": [
+      {
+        "id": "MB4-040",
+        "path": "execution-run/results/MB4-040-consent-observation-regression-20261128.json",
+        "sha256": "4abba5978a10ee479bc047146e93ff24bb758797a6eb9f9fe37183d8f9c24ee9"
+      },
+      {
+        "id": "MB4-058",
+        "path": "execution-run/results/MB4-058-own-attachment-executor-done-current-gateway-20261129.json",
+        "sha256": "eab1ec0fa3fac6480ee02021edddb7ab3dddf5147546c4fc342607bb34d45468"
+      },
+      {
+        "id": "MB4-059",
+        "path": "execution-run/results/MB4-059-media-no-store-before-guard-correction-20261129.json",
+        "sha256": "b90b1ca8bf5d05246fa7573aa7ffd700f69d182706e8a832311e5b828cc168e4"
+      }
+    ],
+    "priorReceipt": {
+      "path": "execution-run/results/MB4-060-browser-private-hop-078_001-20261201.json",
+      "sha256": "2a523e297795ef355624632809bcfc0d041c1ee8cd7f1f81a340c92073cd810e"
+    }
+  },
+  "evidence": {
+    "path": "execution-run/results/MB4-060-cabinet-watchdog-original-send-20261202.md",
+    "sha256": "d6cd5acfc7341d0ed8c7e9d6397c51de36954af45b734f09aa917b1c4aef41b0"
+  },
+  "productFilesChanged": [],
+  "verificationRoot": ".cache/messagebox-v4/MB4-060/snd",
+  "runtime": {
+    "workspace": ".cache/messagebox-v4/MB4-078/telegram-company-settings-ui-20261201/published01/workspace",
+    "batch": "078_001",
+    "postgresJit": "off",
+    "browser": {
+      "browser": "156.0.8078.80",
+      "uid": 1000,
+      "sha256": "1bcad71ad1bff85955db13c6d8dd9f32374934d5a5cb079b526c46fb51f9bd97",
+      "admissionSha256": "480f9ae93c06ef21beebe0513b5d3be37b016b9876af970f8b36a23c9fa5cf62",
+      "syntheticWavSha256": "9db8e285edf3b046f29e6e090eb9c1978b5892ac6efe8462c721b6cb4be79180",
+      "sandbox": true
+    },
+    "egress": "none, synthetic loopback only",
+    "realChecks": "deferred_to_owner"
+  },
+  "commands": [
+    "make -f .cache/messagebox-v4/MB4-060/snd/verify.mk g02 RUN_ID=s1 JIT=off FAULT=plain",
+    "make -f .cache/messagebox-v4/MB4-060/snd/verify.mk g02 RUN_ID=s2 JIT=off FAULT=plain",
+    "make -f .cache/messagebox-v4/MB4-060/snd/verify.mk g02 RUN_ID=s3 JIT=off FAULT=plain FORWARD=direct",
+    "make -f .cache/messagebox-v4/MB4-060/snd/verify.mk g02 RUN_ID=s4 JIT=off FAULT=plain FORWARD=serial",
+    "python3 -B .cache/messagebox-v4/MB4-060/snd/verify-evidence.py .cache/messagebox-v4/MB4-060/snd"
+  ],
+  "verification": {
+    "s1": {
+      "caseStatuses": [
+        "PASS",
+        "PASS",
+        "FAIL"
+      ],
+      "httpPostgresPassed": 0,
+      "httpPostgresFailed": 1,
+      "exit": 1,
+      "jobsReaped": 2,
+      "forceRls": 69,
+      "migrations": 90,
+      "censusEqual": true,
+      "slotsFree": 2,
+      "remainingDockerResources": 0
+    },
+    "s2": {
+      "caseStatuses": [
+        "PASS",
+        "PASS",
+        "FAIL"
+      ],
+      "httpPostgresPassed": 1,
+      "httpPostgresFailed": 0,
+      "exit": 1,
+      "jobsReaped": 2,
+      "forceRls": 69,
+      "migrations": 90,
+      "censusEqual": true,
+      "slotsFree": 2,
+      "remainingDockerResources": 0,
+      "browserAbortReason": "AbortError",
+      "sendToAbortMs": 2921,
+      "abortToProxyCloseMs": 8,
+      "browserSendPosts": 1,
+      "readbackHttp": 200,
+      "readbackState": "queued",
+      "atomicEffects": {
+        "messages": 1,
+        "outgoing_outbox": 1,
+        "dialog_commands": 1,
+        "change_intents": 1,
+        "send_attempts": 1,
+        "voice_descriptors": 1,
+        "voice_associations": 1
+      }
+    },
+    "s3": {
+      "caseStatuses": [
+        "FAIL"
+      ],
+      "httpPostgresPassed": 1,
+      "httpPostgresFailed": 0,
+      "exit": 1,
+      "jobsReaped": 0,
+      "forceRls": 69,
+      "migrations": 90,
+      "censusEqual": true,
+      "slotsFree": 2,
+      "remainingDockerResources": 0
+    },
+    "s4": {
+      "caseStatuses": [
+        "PASS",
+        "PASS",
+        "FAIL"
+      ],
+      "httpPostgresPassed": 1,
+      "httpPostgresFailed": 0,
+      "exit": 1,
+      "jobsReaped": 2,
+      "forceRls": 69,
+      "migrations": 90,
+      "censusEqual": true,
+      "slotsFree": 2,
+      "remainingDockerResources": 0,
+      "send": {
+        "failed": "net::ERR_ABORTED",
+        "dbDelta": {
+          "messages": 1,
+          "outgoing_outbox": 1,
+          "dialog_commands": 1,
+          "change_intents": 1,
+          "send_attempts": 1,
+          "voice_descriptors": 1,
+          "voice_associations": 1
+        },
+        "refresh": {
+          "composerRestored": true,
+          "automaticReadbackHttp": null,
+          "approvalVisible": false,
+          "previewVisible": false
+        },
+        "manualReadback": {
+          "http": 200,
+          "receipt": {
+            "intent_id": "1a4bbe01-7fbd-464a-b4de-f059064487e2",
+            "message_id": "3dc4a6d6-55b4-4eee-885a-06e30bb5640f",
+            "initial_attempt_id": "b192dd4c-fd5d-4b3f-80b7-44b47e12fced",
+            "current_attempt_id": "b192dd4c-fd5d-4b3f-80b7-44b47e12fced",
+            "status": "queued"
+          }
+        },
+        "unusedKeyReadback": {
+          "http": 404,
+          "receipt": {
+            "error": {
+              "message": "Resource unavailable.",
+              "correlationId": "a3aa2850-8170-4f21-bff0-6f336d1b21f8",
+              "code": "RESOURCE_UNAVAILABLE"
+            }
+          }
+        },
+        "manualReadbackNoWrites": true
+      },
+      "freshnessChanges": [
+        {
+          "at": 1796161743134,
+          "status": null
+        },
+        {
+          "at": 1796161743327,
+          "status": "Проверяем доступ к рабочей области."
+        },
+        {
+          "at": 1796161743862,
+          "status": "Данные актуальны."
+        },
+        {
+          "at": 1796161763863,
+          "status": "Данные устарели. Изменения недоступны до обновления."
+        },
+        {
+          "at": 1796161773403,
+          "status": "Обновляем данные. Изменения временно недоступны."
+        },
+        {
+          "at": 1796161773843,
+          "status": "Данные актуальны."
+        }
+      ],
+      "currentToWatchdogMs": 20001,
+      "sendToAbortMs": 4510
+    }
+  },
+  "blockers": [
+    {
+      "criteria": [
+        "QA-012",
+        "UI-023",
+        "V01",
+        "V07",
+        "V08",
+        "V09"
+      ],
+      "owners": [
+        "MB4-079",
+        "MB4-074",
+        "MB4-075",
+        "coordinator"
+      ],
+      "observed": "Watchdog aborted POST and discarded the UI projection. Refresh restored Composer but no original-key outcome request or registered-command feedback followed. Same-session exact-key HTTP returned queued."
+    },
+    {
+      "criteria": [
+        "V07",
+        "V08"
+      ],
+      "owners": [
+        "MB4-040",
+        "MB4-074",
+        "MB4-075"
+      ],
+      "observed": "The earlier b10 budget rollback still lacks browser original-key recovery. The s4 negative control was an unused key."
+    },
+    {
+      "criteria": [
+        "BE-026",
+        "V05",
+        "V10",
+        "V11"
+      ],
+      "owners": [
+        "MB4-009",
+        "MB4-102",
+        "MB4-021"
+      ],
+      "observed": "Release admission and persistent runtime for the native voice worker remain pending, local codec scope used pinned synthetic input."
+    }
+  ],
+  "artifactHashes": [
+    {
+      "path": ".cache/messagebox-v4/MB4-060/snd/browser.mjs",
+      "sha256": "618571aa2157232b53a5a76d75911c533bc73964db615e3f7d6ff9168332da52"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/snd/browser.s1.mjs",
+      "sha256": "ce9f6d3cb6950cb8bd13671ac48209e3042ea2f3b2d74ab26ce89014ff459f52"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/snd/runtime.sh",
+      "sha256": "a864047d0f7e63ca30e9463cd4ac1091e0cf6a92f98036479b0e05735beda2f0"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/snd/verify.mk",
+      "sha256": "917e168d6c5b252aa02740060fa842dfa4f062d425b6a7e39129f3e25e834fe9"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/snd/runner/web-server.mjs",
+      "sha256": "e78942b56c2b50b561abf762505d373075d4d1e51364840807e090f56a11b739"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/snd/runner/db.compose.yaml",
+      "sha256": "933a532171129d72214d499d612ebc28f3aec4bd562995c724c1c6824d5fd742"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/snd/preimage.sha256",
+      "sha256": "747d48d386b7ffc7c8c821ba55192bf5794dd0bc78b9c94a28f205666a456882"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/snd/voice-current-check.txt",
+      "sha256": "b0ab24e312be6bb0c640e3b10f976ca53d79947c0f6245aa2101ee38ea447ca6"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/snd/send-current.sha256",
+      "sha256": "a9443441c1e4a6699a08d2720b4c55725e8a2809d666a6213a7678439d3b21fe"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/snd/send-published-check.txt",
+      "sha256": "b6b1f7303b204f7ef134c7288a50933b7daa46a08290edbbf0136bb3b03d9a62"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/snd/freshness-current.sha256",
+      "sha256": "32f9f17e9312cdeded7200a82b0cb6382f1cc4154d0d820735458e512a962f0c"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/snd/freshness-published-check.txt",
+      "sha256": "a56f7b7b77566d7023348237e0bd4ac8fd627b880767931aaf60fd7a4ba330bc"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/snd/inputs-receipts.sha256",
+      "sha256": "2676ccc4ba8b996dda541555987a3a7eaf140c0edc270c143c5093a1f6ff6294"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/snd/head.txt",
+      "sha256": "7455821b266996dfee19f7f0bbaebe8dffa903f98bc3a75884db60afb82435d1"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/snd/verify-evidence.py",
+      "sha256": "ea30d60a371c3e2e9fac1c3a2fb1bb5c680311dc8a328e3ac0459b80b05a6723"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/snd/verified-evidence.json",
+      "sha256": "5f6f28f3c20a37ba7aa022320e725654a08da048600d2364ab5fb1b394736a87"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/snd/s2-input/browser.mjs",
+      "sha256": "7c2d2b519a3feff3fcf8d556a9be669e596d88657cae2502ab553461946d9f77"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/snd/s2-input/db.compose.yaml",
+      "sha256": "933a532171129d72214d499d612ebc28f3aec4bd562995c724c1c6824d5fd742"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/snd/s2-input/runtime.sh",
+      "sha256": "8d1e37a20423308960337c2139b70bc6b1d8da3c9d242e5dd3dec046c9830797"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/snd/s2-input/verify.mk",
+      "sha256": "78909ac2763069ce9292ef047ba565c179889d7b30a2f329ec2fa540a942ab1d"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/snd/s2-input/web-server.mjs",
+      "sha256": "64662bb42869b0c11175dc320311dc578a7e65bd0b427fdd08a6eb1c5858e32d"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/snd/s3-input/browser.mjs",
+      "sha256": "e0aa91d6880c91170b88d901b7096596ebc45772c07e5d0d251d0f81ec06a0d3"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/snd/s3-input/db.compose.yaml",
+      "sha256": "933a532171129d72214d499d612ebc28f3aec4bd562995c724c1c6824d5fd742"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/snd/s3-input/runtime.sh",
+      "sha256": "a864047d0f7e63ca30e9463cd4ac1091e0cf6a92f98036479b0e05735beda2f0"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/snd/s3-input/verify.mk",
+      "sha256": "917e168d6c5b252aa02740060fa842dfa4f062d425b6a7e39129f3e25e834fe9"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/snd/s3-input/web-server.mjs",
+      "sha256": "e78942b56c2b50b561abf762505d373075d4d1e51364840807e090f56a11b739"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/snd/s1.log",
+      "sha256": "0afe7b3d40d67c74b610812a149c337237a796835f12facb37fda46f68a94819"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/snd/runs/s1/run.exit",
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/snd/runs/s1/browser.exit",
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/snd/runs/s1/vitest.exit",
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/snd/runs/s1/tools.exit",
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/snd/runs/s1/browser-results.json",
+      "sha256": "72ad5e608e2da0c53077b616a27655e7bae122684192ed93c0a26f1d93123022"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/snd/runs/s1/browser.log",
+      "sha256": "21eb612e6add04d883b406bf12c27c5476ee1d74349da127a55456aba7a9d9b7"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/snd/runs/s1/vitest.json",
+      "sha256": "137bdad60a1162c186c79a954472474d60f021636f3370d97fb8c3608f830dd7"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/snd/runs/s1/vitest.log",
+      "sha256": "0e5006f775a841a5004e73bd6a235322c1bd044b1ffbccf785aac68d950de5a2"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/snd/runs/s1/census-before.json",
+      "sha256": "e1c8d6737755cfe93a45787d98293de593c51014e4f4f114b299c753eeb44310"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/snd/runs/s1/census-after.json",
+      "sha256": "e1c8d6737755cfe93a45787d98293de593c51014e4f4f114b299c753eeb44310"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/snd/runs/s1/isolation.txt",
+      "sha256": "f945471d81af3eac454d26a005d5a1699fbc71421dd96df52f1e5db95f83ddbe"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/snd/runs/s1/docker-remaining.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/snd/runs/s1/worker-remaining.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/snd/runs/s1/input-pins.json",
+      "sha256": "b242265c310fe637f8b4b6724705896712351484e972e4ec4d9dd020b8db0239"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/snd/runs/s1/atomic/runtime-pins.json",
+      "sha256": "bd293f6d260d242c0acd3914d4df70dc190c39a3dcc21fa6a02cfaaabb968ead"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/snd/runs/s1/atomic/binding-proof.jsonl",
+      "sha256": "a1138d9f5d91ec00fc1675f56b8156eca9490affdf6c252feb9708906c51553b"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/snd/runs/s1/postgres-jit.txt",
+      "sha256": "b470b84cf0cd3189e10615bffea7d5cbd9f61134ba1c2cfd513ddd45b776a5f6"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/snd/runs/s1/db/migration-verification-078_001.json",
+      "sha256": "db9d313e73bcefca264632f0fe6c173c4410734002c93a43ee21ba2666863bee"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/snd/s2.log",
+      "sha256": "f20289024c91d8b16ef1db1638fffd94834a0b56da40162832126770aab7f772"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/snd/runs/s2/run.exit",
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/snd/runs/s2/browser.exit",
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/snd/runs/s2/vitest.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/snd/runs/s2/tools.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/snd/runs/s2/browser-results.json",
+      "sha256": "fbeb5ab6188acd6c169e4e969af84e3f620a112e31249a78b8898c2193648eb9"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/snd/runs/s2/browser.log",
+      "sha256": "0e0753e5c901edd4883ea959332ec43f50a2ed0ad5be4d9c120434feae93f058"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/snd/runs/s2/vitest.json",
+      "sha256": "5275a63fc8a729d3e078d0f2e22ec5196c0ff14c5f21fcd19b74009bb83f10b2"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/snd/runs/s2/vitest.log",
+      "sha256": "7653dc01f6f1fe3c818982f66401fc118cf1b0945bb90c1f7e890b08b694a346"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/snd/runs/s2/census-before.json",
+      "sha256": "e1c8d6737755cfe93a45787d98293de593c51014e4f4f114b299c753eeb44310"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/snd/runs/s2/census-after.json",
+      "sha256": "e1c8d6737755cfe93a45787d98293de593c51014e4f4f114b299c753eeb44310"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/snd/runs/s2/isolation.txt",
+      "sha256": "1cb1ca2c0b89fed3dd6937d5731d3a5efbce75673fd9a0852902772840444a7f"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/snd/runs/s2/docker-remaining.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/snd/runs/s2/worker-remaining.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/snd/runs/s2/input-pins.json",
+      "sha256": "b242265c310fe637f8b4b6724705896712351484e972e4ec4d9dd020b8db0239"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/snd/runs/s2/atomic/runtime-pins.json",
+      "sha256": "bd293f6d260d242c0acd3914d4df70dc190c39a3dcc21fa6a02cfaaabb968ead"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/snd/runs/s2/atomic/binding-proof.jsonl",
+      "sha256": "68f5ab50527b4daf69627e83fb8aedd711ab5437d5b192760026c1342c867e89"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/snd/runs/s2/browser-ledger.json",
+      "sha256": "e1ddaef4126d8e61899fe1ab44a8a3a787700758df104d8edb929ce9e21be3e9"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/snd/runs/s2/postgres-jit.txt",
+      "sha256": "b470b84cf0cd3189e10615bffea7d5cbd9f61134ba1c2cfd513ddd45b776a5f6"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/snd/runs/s2/db/migration-verification-078_001.json",
+      "sha256": "db9d313e73bcefca264632f0fe6c173c4410734002c93a43ee21ba2666863bee"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/snd/s3.log",
+      "sha256": "d0bfd4a60b4d6af0ec6dbab704acbe032363314a46a85e034d788f65b27af6b6"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/snd/runs/s3/run.exit",
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/snd/runs/s3/browser.exit",
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/snd/runs/s3/vitest.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/snd/runs/s3/tools.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/snd/runs/s3/browser-results.json",
+      "sha256": "73543cc8d609c744a54f7e98f000e4aa6af0d33a94440da3e6b66f3fe94d1dfe"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/snd/runs/s3/browser.log",
+      "sha256": "3a9eb928f86e13c6580a57e02c18bce5739546ef0f0563ece6e198b4aec3dee7"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/snd/runs/s3/vitest.json",
+      "sha256": "f4a19eb2a3504012596fde773d18c75e7000e5db73fe42961c479e32b8e770d7"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/snd/runs/s3/vitest.log",
+      "sha256": "0a5b1cd5826b04d87b73925a0798db3176b4681845b1b5973a6c686ebf836cce"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/snd/runs/s3/census-before.json",
+      "sha256": "e1c8d6737755cfe93a45787d98293de593c51014e4f4f114b299c753eeb44310"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/snd/runs/s3/census-after.json",
+      "sha256": "e1c8d6737755cfe93a45787d98293de593c51014e4f4f114b299c753eeb44310"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/snd/runs/s3/isolation.txt",
+      "sha256": "5cf3bce53755009c19247218c62ddb9dbf3d143d7bb795155b9f821dc0217734"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/snd/runs/s3/docker-remaining.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/snd/runs/s3/worker-remaining.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/snd/runs/s3/input-pins.json",
+      "sha256": "b242265c310fe637f8b4b6724705896712351484e972e4ec4d9dd020b8db0239"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/snd/runs/s3/atomic/runtime-pins.json",
+      "sha256": "bd293f6d260d242c0acd3914d4df70dc190c39a3dcc21fa6a02cfaaabb968ead"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/snd/runs/s3/browser-ledger.json",
+      "sha256": "cc50eb74f2d9a2ddbb94a01733fb3da6b5059b633a15fd40f0b0eb9e8b90aabd"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/snd/runs/s3/postgres-jit.txt",
+      "sha256": "b470b84cf0cd3189e10615bffea7d5cbd9f61134ba1c2cfd513ddd45b776a5f6"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/snd/runs/s3/db/migration-verification-078_001.json",
+      "sha256": "db9d313e73bcefca264632f0fe6c173c4410734002c93a43ee21ba2666863bee"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/snd/s4.log",
+      "sha256": "f19943af393ad71bc7515454b27dba8a6958cf4eff64b5efa8e7e8186a4b5ea6"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/snd/runs/s4/run.exit",
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/snd/runs/s4/browser.exit",
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/snd/runs/s4/vitest.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/snd/runs/s4/tools.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/snd/runs/s4/browser-results.json",
+      "sha256": "b05ff158bb559b1465200bed4034e0d52076c1f01ac1b4f7f6f67428509fcbe5"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/snd/runs/s4/browser.log",
+      "sha256": "7a847b2fc3102d2fd988d99ec6dcbcedf7a50c5d013bf51cc049b487851eaf82"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/snd/runs/s4/vitest.json",
+      "sha256": "fc2981e17179ee49e16a595a1291662a74205c27b9e9bcd40d1cb71a28ae1db0"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/snd/runs/s4/vitest.log",
+      "sha256": "b56695822b1d35b374d62604dc6d259c3d53b8ff534f8b79df912fac081cb422"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/snd/runs/s4/census-before.json",
+      "sha256": "e1c8d6737755cfe93a45787d98293de593c51014e4f4f114b299c753eeb44310"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/snd/runs/s4/census-after.json",
+      "sha256": "e1c8d6737755cfe93a45787d98293de593c51014e4f4f114b299c753eeb44310"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/snd/runs/s4/isolation.txt",
+      "sha256": "53b08c53e5a817336ec35aba952ede36804750b2577262ca3853489412083748"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/snd/runs/s4/docker-remaining.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/snd/runs/s4/worker-remaining.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/snd/runs/s4/input-pins.json",
+      "sha256": "b242265c310fe637f8b4b6724705896712351484e972e4ec4d9dd020b8db0239"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/snd/runs/s4/atomic/runtime-pins.json",
+      "sha256": "bd293f6d260d242c0acd3914d4df70dc190c39a3dcc21fa6a02cfaaabb968ead"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/snd/runs/s4/atomic/binding-proof.jsonl",
+      "sha256": "89cbbce0f439613992470289816682d81a77606434e651c3320f2eae11fb277e"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/snd/runs/s4/browser-ledger.json",
+      "sha256": "fe3a93c06a8f6eb757e81121f04848e576f7e979e94f60f47bb76251b6ef518a"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/snd/runs/s4/postgres-jit.txt",
+      "sha256": "b470b84cf0cd3189e10615bffea7d5cbd9f61134ba1c2cfd513ddd45b776a5f6"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/snd/runs/s4/db/migration-verification-078_001.json",
+      "sha256": "db9d313e73bcefca264632f0fe6c173c4410734002c93a43ee21ba2666863bee"
+    }
+  ]
+}

@@ -1,0 +1,320 @@
+{
+  "task": "MB4-062",
+  "at": "2026-12-01T00:33:11.353711+03:00",
+  "status": "blocked",
+  "executorOutcome": "NATIVE_PAIR_CANDIDATE_VERIFIED_RENAME_STOCK_PASS_FULL_CARD_BLOCKED",
+  "result": "Завершены Go-кандидат для одной exact joined пары и независимая synthetic HTTP/DB приёмка group rename на штатной композиции. Native build context и штатная DI ждут принятия MB4-049/102. Полный Done-when открыт.",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+/prog",
+  "projectRoot": "/home/vladimir/Documents/MessageBoxV4+",
+  "gitHead": "5d2f32ef0ca42d7582840528a91cba08a749be0f",
+  "evidence": {
+    "path": "prog/.cache/messagebox-v4/MB4-062/authority-resume-20261201/report.md",
+    "sha256": "cf7e78b94a15eab5724307d301ceb4b479d75bad1e2fbd33bdb08efc0c912da3"
+  },
+  "priorEvidence": "execution-run/results/MB4-062-full-tree-community-authority-missing-20261130.json",
+  "workflow": "execution-run/owner-executor-self-review-20261129.md",
+  "candidate": {
+    "evidence": {
+      "path": "prog/.cache/messagebox-v4/MB4-062/authority-resume-20261201/native-candidate/wa-community-joined-pair.patch",
+      "sha256": "b32d060c829c32f12ca35cadb8054c3f8a0fd5d9639e458068a2b565e43b838d"
+    },
+    "baseGoContext": "prog/.cache/messagebox-v4/MB4-102/whatsapp-runtime-package-stage-a-20261128/evidence/context/source",
+    "baseV3Commit": "c5148946340d06c9549ea3a539daab723c88fad5",
+    "modifiedRelativeToGoContext": [
+      "adapter.go",
+      "community_metadata.go",
+      "recovery.go",
+      "service.go"
+    ],
+    "addedRelativeToGoContext": [
+      "community_joined_pair.go",
+      "community_joined_pair_test.go"
+    ],
+    "preimage": {
+      "path": "prog/.cache/messagebox-v4/MB4-062/authority-resume-20261201/native-candidate/preimage.sha256",
+      "sha256": "709dc7d866f9f680205f9a8844c4f415e9835b254a80869aca559ffd6e3274f3"
+    },
+    "postimage": {
+      "path": "prog/.cache/messagebox-v4/MB4-062/authority-resume-20261201/native-candidate/postimage.sha256",
+      "sha256": "a4ee8612e0cab12486bedc795591fd761b6b15a2504101585b4b2c1a88ef567e"
+    },
+    "buildContextAdopted": false,
+    "publicRoutesAdded": false,
+    "dependenciesChanged": false
+  },
+  "existingRename": {
+    "status": "verified_synthetic_stock_ingress",
+    "productSourceChangeRequired": false,
+    "ownerSource": "prog/apps/api/src/modules/messaging/infrastructure/inbound-event-effects.ts"
+  },
+  "blockers": [
+    {
+      "criteria": [
+        "BE-035",
+        "CH-016"
+      ],
+      "owners": [
+        "MB4-049",
+        "MB4-102"
+      ],
+      "observed": "Stock private hierarchy has only requested-group membership. No epoch at private status and no explicit group_hierarchy for full observation. No deployed pair or complete-tree issuer.",
+      "evidence": {
+        "path": "prog/.cache/messagebox-v4/MB4-062/authority-resume-20261201/authority-stock.log",
+        "sha256": "0eb1afcdba1e3c930ca3efac8b54876fccff574fdc942f5ebc20d5622cddb6f8"
+      }
+    },
+    {
+      "criteria": [
+        "BE-035",
+        "CH-016",
+        "OPS-013"
+      ],
+      "owners": [
+        "MB4-062",
+        "Connections",
+        "Access",
+        "Messaging"
+      ],
+      "observed": "Two absent DI owners in stock Nest. Need live admission and private adapter, authorized discover/refresh/open and actual PostgreSQL acceptance for create-unassigned and late-revoke/disable/root-move races.",
+      "conditionalRegistrationPaths": [
+        "prog/apps/api/src/modules/connections/connections.module.ts",
+        "prog/apps/api/src/modules/media-entrypoints/media-entrypoints.module.ts"
+      ]
+    },
+    {
+      "criteria": [
+        "QA-028",
+        "UI-028"
+      ],
+      "owners": [
+        "MB4-083",
+        "MB4-076",
+        "MB4-066"
+      ],
+      "observed": "A08/A09 exact scope replacement and lost-response recovery, and browser acceptance with the owning source remain open."
+    }
+  ],
+  "checks": [
+    {
+      "command": "env -i PATH=/usr/bin:/bin make SHELL=/bin/sh test F=apps/api/test/integration/communities.spec.ts TASK_ID=MB4-062 RUN_ID=mb4-062-authority-resume-20261201-unit-01 SEED=MB4-D10-1",
+      "passed": 38,
+      "failed": 0,
+      "skipped": 0,
+      "sourceDrift": [],
+      "receipt": {
+        "path": "prog/.cache/messagebox-v4/MB4-062/mb4-062-authority-resume-20261201-unit-01/summary.json",
+        "sha256": "22282aa861152fcacc35362d35e3b4dfc103f0dfeb7e26172eb8d340f7a7f322"
+      }
+    },
+    {
+      "command": "env -i PATH=/usr/bin:/bin make SHELL=/bin/sh test F=apps/web/src/features/community-ui/ui/View.spec.tsx TASK_ID=MB4-062 RUN_ID=mb4-062-authority-resume-20261201-web-01 SEED=MB4-D10-1",
+      "passed": 22,
+      "failed": 0,
+      "skipped": 0,
+      "sourceDrift": [],
+      "receipt": {
+        "path": "prog/.cache/messagebox-v4/MB4-062/mb4-062-authority-resume-20261201-web-01/summary.json",
+        "sha256": "e90e625133acb91aa5694db10c4e10c8bc871ff259f9154eea081a5b94e1c590"
+      }
+    },
+    {
+      "command": "env -i PATH=/usr/bin:/bin /bin/sh .cache/messagebox-v4/MB4-062/authority-resume-20261201/verification-02.sh up",
+      "exitCode": 0,
+      "migrations": 84,
+      "forceRlsTables": 66,
+      "receipt": {
+        "path": "prog/.cache/messagebox-v4/MB4-062/authority-resume-20261201/migration-verification-053_001.json",
+        "sha256": "760527e105fdaa0189d8240b67c8b96946e5855fecf36b07d4ec4464ab90c42a"
+      },
+      "databaseNetwork": "none",
+      "publishedPorts": 0
+    },
+    {
+      "command": "env -i PATH=/usr/bin:/bin /bin/sh .cache/messagebox-v4/MB4-062/authority-resume-20261201/verification-02.sh tests",
+      "spec": "apps/api/test/integration/communities-postgres.spec.ts",
+      "seed": "MB4-D10-1",
+      "passed": 13,
+      "failed": 0,
+      "skipped": 0,
+      "sourceDrift": [],
+      "receipt": {
+        "path": "prog/.cache/messagebox-v4/MB4-062/authority-resume-20261201/workspace/.cache/messagebox-v4/MB4-062/mb4-062-authority-resume-20261201-db-01/summary.json",
+        "sha256": "795e81eb1cc95bab9ba10b2980972b09c9dc9dae0d23825f4ba8e0aa60feca4a"
+      }
+    },
+    {
+      "command": "env -i PATH=/usr/bin:/bin /bin/sh .cache/messagebox-v4/MB4-062/authority-resume-20261201/verification-final.sh compile",
+      "exitCode": 0,
+      "receipt": {
+        "path": "prog/.cache/messagebox-v4/MB4-062/authority-resume-20261201/api-build-02.log",
+        "sha256": "437b8a5b2bed89717b9f4db7ef96816522c466a730fe92dd2972b7ff321b696c"
+      }
+    },
+    {
+      "command": "env -i PATH=/usr/bin:/bin /bin/sh .cache/messagebox-v4/MB4-062/authority-resume-20261201/verification-final.sh acl",
+      "spec": "apps/api/test/integration/community-dialog-reader.spec.ts",
+      "seed": "MB4-D10-1",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "sourceDrift": [],
+      "receipt": {
+        "path": "prog/.cache/messagebox-v4/MB4-062/authority-resume-20261201/workspace/.cache/messagebox-v4/MB4-062/mb4-062-authority-resume-20261201-acl-02/summary.json",
+        "sha256": "7da7f63e59a1156c0dec18bc8d712ec15a9ceb140fd6ba083866e23aeea706f2"
+      }
+    },
+    {
+      "command": "env -i PATH=/usr/bin:/bin /bin/sh .cache/messagebox-v4/MB4-062/authority-resume-20261201/verification-final.sh check",
+      "exitCode": 0,
+      "receipt": {
+        "path": "prog/.cache/messagebox-v4/MB4-062/authority-resume-20261201/check-02.log",
+        "sha256": "7d9893bb04e3e60c23d82f7f7e503cc85208a48a920e9f5287b6d33a6a23656e"
+      }
+    },
+    {
+      "commands": [
+        "env -i PATH=/usr/bin:/bin /bin/sh .cache/messagebox-v4/MB4-062/authority-resume-20261201/verification-contact.sh up",
+        "env -i PATH=/usr/bin:/bin /bin/sh .cache/messagebox-v4/MB4-062/authority-resume-20261201/verification-contact.sh rename",
+        "env -i PATH=/usr/bin:/bin /bin/sh .cache/messagebox-v4/MB4-062/authority-resume-20261201/verification-contact.sh down"
+      ],
+      "exitCode": 0,
+      "result": {
+        "case": "existing WhatsApp group title changes through AppModule service inbound HTTP/PG",
+        "status": "PASS",
+        "fixture": {
+          "provider": "whatsapp",
+          "source": "controlled native event",
+          "eventKind": "conversation",
+          "groupId": "120399900011122233@g.us",
+          "tenantId": "d99da1f6-5624-4202-98b0-2853f59c218f"
+        },
+        "http": 201,
+        "issuerInStockApp": "absent",
+        "observationFacadeInStockApp": "absent",
+        "subjectId": "6a82d7ef-ecf0-50b1-af29-2f4804fa4597",
+        "subjectUnchangedExceptTitle": true,
+        "contactSubjectUnchanged": true,
+        "pollAndAck": {
+          "poll": 1,
+          "ack": 1,
+          "checkedCommitBeforeAck": true
+        },
+        "protectedTables": {
+          "messaging.conversations": {
+            "count": 1,
+            "sha256": "631b489a7819774cbd09af14587bb911a5b70d91f0d117a34a952251c0227569"
+          },
+          "messaging.contacts": {
+            "count": 1,
+            "sha256": "0c9a420af1f7ae2c9ce19165731fc24d246a8df67b72704295ae1162f607ffab"
+          },
+          "messaging.messages": {
+            "count": 1,
+            "sha256": "dea871a54f89d5793100141ac7f60ff02f5b5b2df9f5e47328c274db6f6cfc8e"
+          },
+          "messaging.responsibilities": {
+            "count": 1,
+            "sha256": "67f653863b419ae57113bad81c4c9da4028c6a1ac5cdbd3a26e1d8e04418e8f0"
+          },
+          "messaging.message_reads": {
+            "count": 1,
+            "sha256": "b85996b8ae9a9fff5bea67c1e8434ce14ec953604f7a9e18c959e345c47d5469"
+          },
+          "messaging.provider_read_watermarks": {
+            "count": 1,
+            "sha256": "35f9dc18a1cacdbbb22f10a885b3a93df3a4572265654aec4b94fcbf5d88c0a1"
+          },
+          "media.community_snapshots": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          }
+        }
+      },
+      "receipt": {
+        "path": "prog/.cache/messagebox-v4/MB4-062/authority-resume-20261201/rename-contact-03.log",
+        "sha256": "8ea51a5f934040c6b81a546727a51346c54beb30b8a626ff60ea72104116965e"
+      },
+      "teardown": {
+        "path": "prog/.cache/messagebox-v4/MB4-062/authority-resume-20261201/postgres-down-03.log",
+        "sha256": "62a3431b5aa52126769552742dc2c6097898bac5f7a3f2fb92f935793520548b"
+      }
+    },
+    {
+      "command": "env -i PATH=/usr/bin:/bin make SHELL=/bin/sh -s -f Makefile -f .cache/messagebox-v4/MB4-062/authority-resume-20261201/native.mk MB4062_CONTEXT=.cache/messagebox-v4/MB4-102/whatsapp-runtime-package-stage-a-20261128/evidence/context MB4062_EVIDENCE=.cache/messagebox-v4/MB4-062/authority-resume-20261201 mb4-062-native-read",
+      "passed": 45,
+      "failed": 0,
+      "skipped": 0,
+      "topLevel": 14,
+      "receipt": {
+        "path": "prog/.cache/messagebox-v4/MB4-062/authority-resume-20261201/native-01.jsonl",
+        "sha256": "76baab7a85509c5993fcc03b33cf4b46d03cb861942181eb927d1b4dcbc53b48"
+      }
+    },
+    {
+      "command": "env -i PATH=/usr/bin:/bin make SHELL=/bin/sh -s -f Makefile -f .cache/messagebox-v4/MB4-062/authority-resume-20261201/native-candidate.mk MB4062_CONTEXT=.cache/messagebox-v4/MB4-102/whatsapp-runtime-package-stage-a-20261128/evidence/context MB4062_EVIDENCE=.cache/messagebox-v4/MB4-062/authority-resume-20261201 mb4-062-candidate-test",
+      "passed": 89,
+      "failed": 0,
+      "skipped": 0,
+      "topLevel": 36,
+      "receipt": {
+        "path": "prog/.cache/messagebox-v4/MB4-062/authority-resume-20261201/native-candidate-02.jsonl",
+        "sha256": "25af13bb688425776e4c8636d962e92d2dc3112b82aa4eae3fa0e65aa06b1010"
+      },
+      "newPairTestsAndSubtests": 14
+    },
+    {
+      "command": "env -i PATH=/usr/bin:/bin make SHELL=/bin/sh -s -f Makefile -f .cache/messagebox-v4/MB4-062/authority-resume-20261201/native-candidate.mk MB4062_CONTEXT=.cache/messagebox-v4/MB4-102/whatsapp-runtime-package-stage-a-20261128/evidence/context MB4062_EVIDENCE=.cache/messagebox-v4/MB4-062/authority-resume-20261201 mb4-062-candidate-build",
+      "exitCode": 0,
+      "receipt": {
+        "path": "prog/.cache/messagebox-v4/MB4-062/authority-resume-20261201/native-candidate-build-02.sha256",
+        "sha256": "32aeda147e6996d864c260d6ddc0cde702ed7597f080cab9fb16d99d6f6b6f4d"
+      }
+    },
+    {
+      "command": "patch -d .cache/messagebox-v4/MB4-062/authority-resume-20261201/native-candidate/replay -p1 --dry-run < .cache/messagebox-v4/MB4-062/authority-resume-20261201/native-candidate/wa-community-joined-pair.patch",
+      "exitCode": 0,
+      "replayBytes": {
+        "path": "prog/.cache/messagebox-v4/MB4-062/authority-resume-20261201/native-candidate/replay-sha.log",
+        "sha256": "02a0aa38b450984b80734703932eae2809a414988b78d369c906db182808fdad"
+      }
+    }
+  ],
+  "preservation": {
+    "appSourceChanged": false,
+    "commit": false,
+    "stockInputCount": 1698,
+    "stockReceipt": {
+      "path": "prog/.cache/messagebox-v4/MB4-062/authority-resume-20261201/stock-inputs.sha256",
+      "sha256": "96b1d64d520b57b9e57a3d2b021a0c556478b001f3d28e51d47dac506e94761d"
+    },
+    "sharedReceipt": {
+      "path": "prog/.cache/messagebox-v4/MB4-062/authority-resume-20261201/preservation-shared.log",
+      "sha256": "bf679bc75aaac2f7fb4363fa0a46a1808fff4f3d0915a5d0232e93809af1d39c"
+    },
+    "statusFileWriteByThisExecutor": false,
+    "statusObservedDrift": {
+      "path": "prog/.cache/messagebox-v4/MB4-062/authority-resume-20261201/other-writer.log",
+      "sha256": "6e8ca5ad3b523911ca5648d8636c149c986e0778f97b500b3934b3ca1ce5f5f7"
+    },
+    "firstFailures": [
+      {
+        "path": "prog/.cache/messagebox-v4/MB4-062/authority-resume-20261201/postgres-up.log",
+        "sha256": "55d628b0634cb4b399f8c71d700b850fa6649357801a1a03dead6f95fd63cb22"
+      },
+      {
+        "path": "prog/.cache/messagebox-v4/MB4-062/authority-resume-20261201/postgres-tests-01.log",
+        "sha256": "1e97dbd0d3b19370acabc0680548de4892f0953de4d1ad7bd779d2ac1a6f08f6"
+      },
+      {
+        "path": "prog/.cache/messagebox-v4/MB4-062/authority-resume-20261201/rename-01.log",
+        "sha256": "f0e9f59c33aee89f07eb1fb2b90d491cb0d6b6e414d0fc8c8b16f194023913b7"
+      },
+      {
+        "path": "prog/.cache/messagebox-v4/MB4-062/authority-resume-20261201/publication-01.log",
+        "sha256": "1d692e81802212758bd6c4c7284c4cce71da23049bd17bb35c6afa66d9f2b4ab"
+      }
+    ]
+  },
+  "realChecks": "deferred_to_owner"
+}

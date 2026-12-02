@@ -1,0 +1,1027 @@
+{
+  "task": "MB4-025",
+  "stage": "M2 finite self HTTP workflow implemented; ordered races follow",
+  "status": "M2_HTTP_FAULT_COMPONENT_32_CASES_PASS_ORDERED_RACES_REMAIN",
+  "taskComplete": false,
+  "stageComplete": true,
+  "agent": "/root/ssh_mb4_025",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "sshHost": "taskstree-local",
+  "createdAt": "2026-11-11T18:23:37.637247+00:00",
+  "source": [
+    {
+      "path": "prog/apps/api/src/modules/administration/application/self-membership-workflow.ts",
+      "sha256": "980d90c9bf49e206b4e68e2d21a4b194b8b10f51eeb57a7d943c3254708c3466",
+      "lines": 189
+    },
+    {
+      "path": "prog/apps/api/src/modules/administration/application/self-membership-mutation.use-case.ts",
+      "sha256": "5d93d6297a67c98435bd3b3ba71431b16a21dc395861e41561843726417aa3d3",
+      "lines": 43
+    },
+    {
+      "path": "prog/apps/api/src/modules/administration/application/membership-mutation-routing.ts",
+      "sha256": "dc3aaae7591b02a523d979ed87dcd582c8a1e812d6a679baef0342b5551e9f3c",
+      "lines": 71
+    },
+    {
+      "path": "prog/apps/api/src/modules/administration/application/membership-http.use-case.ts",
+      "sha256": "8380491dcd406403a4acf0233bfa29e80d28f272c8790a63eaa945346a3457d5",
+      "lines": 99
+    },
+    {
+      "path": "prog/apps/api/src/modules/administration/presentation/memberships.controller.ts",
+      "sha256": "a1f53d5a975026b5db21bb15f080c45c11a6e388912fee0cff93949ca56dd3c8",
+      "lines": 116
+    },
+    {
+      "path": "prog/apps/api/src/modules/administration/administration.module.ts",
+      "sha256": "3ace11efb771435442bcbe1f111b0143e03511aad72bcb83038314813d262bb4",
+      "lines": 78
+    },
+    {
+      "path": "prog/apps/api/test/fixtures/membership-self-mutation.ts",
+      "sha256": "ad1bcab745711786f62ab27c042f2dae1e79dc99e70af04b1c769721b3b3304c",
+      "lines": 169
+    },
+    {
+      "path": "prog/apps/api/test/fixtures/membership-self-mutation-fault.ts",
+      "sha256": "0d50a124adafa68cb6a636c3831c44f8a7dc8845867b337c615e943b11ea5cac",
+      "lines": 231
+    },
+    {
+      "path": "prog/apps/api/test/integration/membership-self-mutation.spec.ts",
+      "sha256": "3fc89251a33d7a7ce68928a6c29aa59eb0cf5602b015388d6068930ca98ca6d4",
+      "lines": 226
+    },
+    {
+      "path": "prog/apps/api/test/integration/membership-self-mutation-fault.spec.ts",
+      "sha256": "8afe26ce6bb93c6c4f554b7ed761381c77b9f08637ea2b3b7f8135f36680cf9c",
+      "lines": 133
+    },
+    {
+      "path": "prog/apps/api/test/integration/membership-http.spec.ts",
+      "sha256": "4f6ac43bf3f7e63fa6600af33029d1cbba4c3cb007abd9034817e505af1247be",
+      "lines": 274
+    }
+  ],
+  "implementation": [
+    "Actual027 membership_update decision from026 original scoped proof before self write; real025 opaque receipt, mandatory022audit and026 exactsession revoke composed by registered020finiteworkflow.",
+    "Self workflow emits staged safe member only after acknowledged executor resolution; errors/unknown do not call takeResult and finally discard candidate state.",
+    "Self name-only uses same finite authority scope but keeps session/cookie. Actual credential/role/enable authority changes expire mb_session only after known success; no new login/session issued.",
+    "Create/nonself continue ordinary runner and original MembershipCommands; internal envelope preserves safe wire DTO.",
+    "Self audit only staged/duplicate_staged accepted; failed_safe/invalid_input/conflict rollback selfbusiness. Existing022diagnostic policy/nonself behavior unchanged."
+  ],
+  "quality": {
+    "command": "ssh taskstree-local quoted cd root && make -C prog SHELL=/bin/sh mb4-api-check",
+    "exitCode": 0,
+    "productionTypes": "PASS",
+    "testTypesAtInitialSnapshot": "PASS",
+    "wholeApiLintAtInitialSnapshot": "PASS",
+    "before": {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/ssh-resume-20261111/MB4-025-m2-quality-before.json",
+      "sha256": "a8fe9205497fe0fb54c7c08a8f39bebd2618c6801089bd5e818f710edc11eb4b",
+      "files": 398
+    },
+    "laterSourceDelta": [
+      "prog/apps/api/test/fixtures/membership-self-mutation.ts",
+      "prog/apps/api/test/integration/membership-self-mutation.spec.ts"
+    ],
+    "laterDeltaScope": "Only two test files corrected status/setup and added actual-created account test, then scopedformatter/lintPASS for both; no production source delta.",
+    "finalTestTypes": {
+      "command": "make -C prog -f Makefile -f .cache/messagebox-v4/MB4-025/ssh-resume-20261111/m2-verification.mk SHELL=/bin/sh mb4025-m2-test-types",
+      "exitCode": 0,
+      "status": "PASS",
+      "scope": "One supplemental existingRUN test-tsc only, no new wholeprod/lint/build run claimed"
+    }
+  },
+  "build": {
+    "command": "ssh taskstree-local quoted cd root && make -C prog SHELL=/bin/sh mb4-api-build",
+    "exitCode": 0,
+    "status": "PASS",
+    "repeats": 0,
+    "scope": "Compiled once after production freeze; subsequent edits only test code/data."
+  },
+  "runtime": {
+    "fixture": {
+      "marker": "messagebox-synthetic-database-v1",
+      "runId": "mb4020_20261109_2225",
+      "database": "mb4_synthetic_verify",
+      "seed": "MB4-D10-1",
+      "markerSelfVerified": true
+    },
+    "currentCases": 32,
+    "finalRuns": [
+      {
+        "runId": "ssh-m2-http-3",
+        "summary": {
+          "path": "prog/.cache/messagebox-v4/MB4-025/ssh-m2-http-3/summary.json",
+          "sha256": "90100cb42187251d13fa0f75f90d4d04ed7b013b3657ef5d1a8569c3b0ec25df"
+        },
+        "status": "PASS",
+        "selectedCases": 14,
+        "executedCases": 14,
+        "passedCases": 14,
+        "failedCases": 0,
+        "skippedCases": 0,
+        "rawChildExitCode": 0,
+        "sourceDrift": [],
+        "signal": null,
+        "aggregateGatePassed": true,
+        "sourceFiles": 210,
+        "configFiles": 9,
+        "currentMismatches": [],
+        "cases": [
+          {
+            "name": "commits own password change through compiled root and expires only the old session",
+            "status": "passed"
+          },
+          {
+            "name": "keeps a current session and cookie after a committed name-only self edit",
+            "status": "passed"
+          },
+          {
+            "name": "commits self disable only with another eligible owner and invalidates the old session",
+            "status": "passed"
+          },
+          {
+            "name": "rejects sole-owner disable without credential revision audit or cookie changes",
+            "status": "passed"
+          },
+          {
+            "name": "serializes two actual owners self disabling so one eligible owner persists",
+            "status": "passed"
+          },
+          {
+            "name": "allows only one concurrent self credential change from one original version",
+            "status": "passed"
+          },
+          {
+            "name": "rejects wrong csrf without self effects or speculative cookie expiry",
+            "status": "passed"
+          },
+          {
+            "name": "rejects authorization without self effects or speculative cookie expiry",
+            "status": "passed"
+          },
+          {
+            "name": "rejects wrong origin without self effects or speculative cookie expiry",
+            "status": "passed"
+          },
+          {
+            "name": "rejects a duplicate cookie rather than selecting an authority value",
+            "status": "passed"
+          },
+          {
+            "name": "rejects a manager self request before any identity change",
+            "status": "passed"
+          },
+          {
+            "name": "denies stale name-only replay while keeping the authoritative session usable",
+            "status": "passed"
+          },
+          {
+            "name": "revokes a nonowner administrators session on an actual self role change",
+            "status": "passed"
+          },
+          {
+            "name": "logs an actually created additional administrator in and authorizes its own name edit",
+            "status": "passed"
+          }
+        ]
+      },
+      {
+        "runId": "ssh-m2-fault-1",
+        "summary": {
+          "path": "prog/.cache/messagebox-v4/MB4-025/ssh-m2-fault-1/summary.json",
+          "sha256": "64f192f404ea04f108531405c4701ce6111282ffcfb211f28d613e2eb8212efa"
+        },
+        "status": "PASS",
+        "selectedCases": 7,
+        "executedCases": 7,
+        "passedCases": 7,
+        "failedCases": 0,
+        "skippedCases": 0,
+        "rawChildExitCode": 0,
+        "sourceDrift": [],
+        "signal": null,
+        "aggregateGatePassed": true,
+        "sourceFiles": 216,
+        "configFiles": 9,
+        "currentMismatches": [],
+        "cases": [
+          {
+            "name": "rolls back actual credential write failure and retains usable old credentials and session",
+            "status": "passed"
+          },
+          {
+            "name": "rolls back actual intent write failure and retains usable old credentials and session",
+            "status": "passed"
+          },
+          {
+            "name": "rolls back actual audit write failure and retains usable old credentials and session",
+            "status": "passed"
+          },
+          {
+            "name": "rolls back actual revoke write failure and retains usable old credentials and session",
+            "status": "passed"
+          },
+          {
+            "name": "does not return a staged outcome when a real COMMIT loses its acknowledgement",
+            "status": "passed"
+          },
+          {
+            "name": "does not publish staged identity or session state after actual deferred COMMIT rejection",
+            "status": "passed"
+          },
+          {
+            "name": "refuses a revoked actor before changing identity audit or session state",
+            "status": "passed"
+          }
+        ]
+      },
+      {
+        "runId": "ssh-m2-component-1",
+        "summary": {
+          "path": "prog/.cache/messagebox-v4/MB4-025/ssh-m2-component-1/summary.json",
+          "sha256": "8e4886c35d51f234b1855407f43d575de3762eb39ba0f615ff490daa7ca63fb8"
+        },
+        "status": "PASS",
+        "selectedCases": 11,
+        "executedCases": 11,
+        "passedCases": 11,
+        "failedCases": 0,
+        "skippedCases": 0,
+        "rawChildExitCode": 0,
+        "sourceDrift": [],
+        "signal": null,
+        "aggregateGatePassed": true,
+        "sourceFiles": 220,
+        "configFiles": 9,
+        "currentMismatches": [],
+        "cases": [
+          {
+            "name": "creates via real HTTP admission and records only safe fields with server correlation",
+            "status": "passed"
+          },
+          {
+            "name": "updates the path target and rejects a stale version without changing it again",
+            "status": "passed"
+          },
+          {
+            "name": "denies invalid HTTP mutation authority vector 0 before persistence",
+            "status": "passed"
+          },
+          {
+            "name": "denies invalid HTTP mutation authority vector 1 before persistence",
+            "status": "passed"
+          },
+          {
+            "name": "denies invalid HTTP mutation authority vector 2 before persistence",
+            "status": "passed"
+          },
+          {
+            "name": "denies invalid HTTP mutation authority vector 3 before persistence",
+            "status": "passed"
+          },
+          {
+            "name": "denies a real manager session despite valid mutation CSRF",
+            "status": "passed"
+          },
+          {
+            "name": "denies a foreign path target without exposing its current version",
+            "status": "passed"
+          },
+          {
+            "name": "rejects group editing and body target override in the membership-only API",
+            "status": "passed"
+          },
+          {
+            "name": "rolls back new identity when nonempty selected-account authority is unavailable",
+            "status": "passed"
+          },
+          {
+            "name": "returns conflict for duplicate normalized email without a second creation",
+            "status": "passed"
+          }
+        ]
+      }
+    ],
+    "attempts": [
+      {
+        "runId": "ssh-m2-http-1",
+        "summary": {
+          "path": "prog/.cache/messagebox-v4/MB4-025/ssh-m2-http-1/summary.json",
+          "sha256": "c3bcea1ac14f3f9b879a23480c018f2815b5d4ed8d49622c0afa7cd187ac9240"
+        },
+        "status": "FAIL",
+        "selectedCases": 13,
+        "executedCases": 13,
+        "passedCases": 9,
+        "failedCases": 4,
+        "skippedCases": 0,
+        "rawChildExitCode": 1,
+        "sourceDrift": [],
+        "signal": null,
+        "aggregateGatePassed": false,
+        "sourceFiles": 210,
+        "configFiles": 9,
+        "currentMismatches": [
+          "apps/api/test/integration/membership-self-mutation.spec.ts",
+          "apps/api/test/fixtures/membership-self-mutation.ts"
+        ],
+        "cases": [
+          {
+            "name": "commits own password change through compiled root and expires only the old session",
+            "status": "failed"
+          },
+          {
+            "name": "keeps a current session and cookie after a committed name-only self edit",
+            "status": "passed"
+          },
+          {
+            "name": "commits self disable only with another eligible owner and invalidates the old session",
+            "status": "failed"
+          },
+          {
+            "name": "rejects sole-owner disable without credential revision audit or cookie changes",
+            "status": "passed"
+          },
+          {
+            "name": "serializes two actual owners self disabling so one eligible owner persists",
+            "status": "failed"
+          },
+          {
+            "name": "allows only one concurrent self credential change from one original version",
+            "status": "passed"
+          },
+          {
+            "name": "rejects wrong csrf without self effects or speculative cookie expiry",
+            "status": "passed"
+          },
+          {
+            "name": "rejects authorization without self effects or speculative cookie expiry",
+            "status": "passed"
+          },
+          {
+            "name": "rejects wrong origin without self effects or speculative cookie expiry",
+            "status": "passed"
+          },
+          {
+            "name": "rejects a duplicate cookie rather than selecting an authority value",
+            "status": "passed"
+          },
+          {
+            "name": "rejects a manager self request before any identity change",
+            "status": "passed"
+          },
+          {
+            "name": "denies stale name-only replay while keeping the authoritative session usable",
+            "status": "passed"
+          },
+          {
+            "name": "revokes a nonowner administrators session on an actual self role change",
+            "status": "failed"
+          }
+        ]
+      },
+      {
+        "runId": "ssh-m2-http-2",
+        "summary": {
+          "path": "prog/.cache/messagebox-v4/MB4-025/ssh-m2-http-2/summary.json",
+          "sha256": "0944ca7f1a9d3216c3186fb0f9d019d47adb7a686e454548626651c900b7cb90"
+        },
+        "status": "FAIL",
+        "selectedCases": 13,
+        "executedCases": 13,
+        "passedCases": 10,
+        "failedCases": 3,
+        "skippedCases": 0,
+        "rawChildExitCode": 1,
+        "sourceDrift": [],
+        "signal": null,
+        "aggregateGatePassed": false,
+        "sourceFiles": 210,
+        "configFiles": 9,
+        "currentMismatches": [
+          "apps/api/test/integration/membership-self-mutation.spec.ts",
+          "apps/api/test/fixtures/membership-self-mutation.ts"
+        ],
+        "cases": [
+          {
+            "name": "commits own password change through compiled root and expires only the old session",
+            "status": "failed"
+          },
+          {
+            "name": "keeps a current session and cookie after a committed name-only self edit",
+            "status": "passed"
+          },
+          {
+            "name": "commits self disable only with another eligible owner and invalidates the old session",
+            "status": "failed"
+          },
+          {
+            "name": "rejects sole-owner disable without credential revision audit or cookie changes",
+            "status": "passed"
+          },
+          {
+            "name": "serializes two actual owners self disabling so one eligible owner persists",
+            "status": "passed"
+          },
+          {
+            "name": "allows only one concurrent self credential change from one original version",
+            "status": "passed"
+          },
+          {
+            "name": "rejects wrong csrf without self effects or speculative cookie expiry",
+            "status": "passed"
+          },
+          {
+            "name": "rejects authorization without self effects or speculative cookie expiry",
+            "status": "passed"
+          },
+          {
+            "name": "rejects wrong origin without self effects or speculative cookie expiry",
+            "status": "passed"
+          },
+          {
+            "name": "rejects a duplicate cookie rather than selecting an authority value",
+            "status": "passed"
+          },
+          {
+            "name": "rejects a manager self request before any identity change",
+            "status": "passed"
+          },
+          {
+            "name": "denies stale name-only replay while keeping the authoritative session usable",
+            "status": "passed"
+          },
+          {
+            "name": "revokes a nonowner administrators session on an actual self role change",
+            "status": "failed"
+          }
+        ]
+      },
+      {
+        "runId": "ssh-m2-http-3",
+        "summary": {
+          "path": "prog/.cache/messagebox-v4/MB4-025/ssh-m2-http-3/summary.json",
+          "sha256": "90100cb42187251d13fa0f75f90d4d04ed7b013b3657ef5d1a8569c3b0ec25df"
+        },
+        "status": "PASS",
+        "selectedCases": 14,
+        "executedCases": 14,
+        "passedCases": 14,
+        "failedCases": 0,
+        "skippedCases": 0,
+        "rawChildExitCode": 0,
+        "sourceDrift": [],
+        "signal": null,
+        "aggregateGatePassed": true,
+        "sourceFiles": 210,
+        "configFiles": 9,
+        "currentMismatches": [],
+        "cases": [
+          {
+            "name": "commits own password change through compiled root and expires only the old session",
+            "status": "passed"
+          },
+          {
+            "name": "keeps a current session and cookie after a committed name-only self edit",
+            "status": "passed"
+          },
+          {
+            "name": "commits self disable only with another eligible owner and invalidates the old session",
+            "status": "passed"
+          },
+          {
+            "name": "rejects sole-owner disable without credential revision audit or cookie changes",
+            "status": "passed"
+          },
+          {
+            "name": "serializes two actual owners self disabling so one eligible owner persists",
+            "status": "passed"
+          },
+          {
+            "name": "allows only one concurrent self credential change from one original version",
+            "status": "passed"
+          },
+          {
+            "name": "rejects wrong csrf without self effects or speculative cookie expiry",
+            "status": "passed"
+          },
+          {
+            "name": "rejects authorization without self effects or speculative cookie expiry",
+            "status": "passed"
+          },
+          {
+            "name": "rejects wrong origin without self effects or speculative cookie expiry",
+            "status": "passed"
+          },
+          {
+            "name": "rejects a duplicate cookie rather than selecting an authority value",
+            "status": "passed"
+          },
+          {
+            "name": "rejects a manager self request before any identity change",
+            "status": "passed"
+          },
+          {
+            "name": "denies stale name-only replay while keeping the authoritative session usable",
+            "status": "passed"
+          },
+          {
+            "name": "revokes a nonowner administrators session on an actual self role change",
+            "status": "passed"
+          },
+          {
+            "name": "logs an actually created additional administrator in and authorizes its own name edit",
+            "status": "passed"
+          }
+        ]
+      },
+      {
+        "runId": "ssh-m2-fault-1",
+        "summary": {
+          "path": "prog/.cache/messagebox-v4/MB4-025/ssh-m2-fault-1/summary.json",
+          "sha256": "64f192f404ea04f108531405c4701ce6111282ffcfb211f28d613e2eb8212efa"
+        },
+        "status": "PASS",
+        "selectedCases": 7,
+        "executedCases": 7,
+        "passedCases": 7,
+        "failedCases": 0,
+        "skippedCases": 0,
+        "rawChildExitCode": 0,
+        "sourceDrift": [],
+        "signal": null,
+        "aggregateGatePassed": true,
+        "sourceFiles": 216,
+        "configFiles": 9,
+        "currentMismatches": [],
+        "cases": [
+          {
+            "name": "rolls back actual credential write failure and retains usable old credentials and session",
+            "status": "passed"
+          },
+          {
+            "name": "rolls back actual intent write failure and retains usable old credentials and session",
+            "status": "passed"
+          },
+          {
+            "name": "rolls back actual audit write failure and retains usable old credentials and session",
+            "status": "passed"
+          },
+          {
+            "name": "rolls back actual revoke write failure and retains usable old credentials and session",
+            "status": "passed"
+          },
+          {
+            "name": "does not return a staged outcome when a real COMMIT loses its acknowledgement",
+            "status": "passed"
+          },
+          {
+            "name": "does not publish staged identity or session state after actual deferred COMMIT rejection",
+            "status": "passed"
+          },
+          {
+            "name": "refuses a revoked actor before changing identity audit or session state",
+            "status": "passed"
+          }
+        ]
+      },
+      {
+        "runId": "ssh-m2-component-1",
+        "summary": {
+          "path": "prog/.cache/messagebox-v4/MB4-025/ssh-m2-component-1/summary.json",
+          "sha256": "8e4886c35d51f234b1855407f43d575de3762eb39ba0f615ff490daa7ca63fb8"
+        },
+        "status": "PASS",
+        "selectedCases": 11,
+        "executedCases": 11,
+        "passedCases": 11,
+        "failedCases": 0,
+        "skippedCases": 0,
+        "rawChildExitCode": 0,
+        "sourceDrift": [],
+        "signal": null,
+        "aggregateGatePassed": true,
+        "sourceFiles": 220,
+        "configFiles": 9,
+        "currentMismatches": [],
+        "cases": [
+          {
+            "name": "creates via real HTTP admission and records only safe fields with server correlation",
+            "status": "passed"
+          },
+          {
+            "name": "updates the path target and rejects a stale version without changing it again",
+            "status": "passed"
+          },
+          {
+            "name": "denies invalid HTTP mutation authority vector 0 before persistence",
+            "status": "passed"
+          },
+          {
+            "name": "denies invalid HTTP mutation authority vector 1 before persistence",
+            "status": "passed"
+          },
+          {
+            "name": "denies invalid HTTP mutation authority vector 2 before persistence",
+            "status": "passed"
+          },
+          {
+            "name": "denies invalid HTTP mutation authority vector 3 before persistence",
+            "status": "passed"
+          },
+          {
+            "name": "denies a real manager session despite valid mutation CSRF",
+            "status": "passed"
+          },
+          {
+            "name": "denies a foreign path target without exposing its current version",
+            "status": "passed"
+          },
+          {
+            "name": "rejects group editing and body target override in the membership-only API",
+            "status": "passed"
+          },
+          {
+            "name": "rolls back new identity when nonempty selected-account authority is unavailable",
+            "status": "passed"
+          },
+          {
+            "name": "returns conflict for duplicate normalized email without a second creation",
+            "status": "passed"
+          }
+        ]
+      }
+    ],
+    "compiledClosures": [
+      {
+        "directory": "prog/.cache/messagebox-v4/MB4-025/m2-compiled-21131ee2-0ba6-44ee-868a-209b93d21c68",
+        "files": 804,
+        "beforeAfterDrift": [],
+        "testedSpecSha256": "a0fd341d64af3ddbdf038470d1e24ceb859636de15786a2e9bb3415fcd940d5e"
+      },
+      {
+        "directory": "prog/.cache/messagebox-v4/MB4-025/m2-compiled-4a15b86a-2d10-41a3-8b29-76e497073e21",
+        "files": 804,
+        "beforeAfterDrift": [],
+        "testedSpecSha256": "3fc89251a33d7a7ce68928a6c29aa59eb0cf5602b015388d6068930ca98ca6d4"
+      },
+      {
+        "directory": "prog/.cache/messagebox-v4/MB4-025/m2-compiled-879758cc-b9d8-431b-9fe7-d8f86cc0f4d6",
+        "files": 804,
+        "beforeAfterDrift": [],
+        "testedSpecSha256": "a0fd341d64af3ddbdf038470d1e24ceb859636de15786a2e9bb3415fcd940d5e"
+      }
+    ],
+    "makeExitCodes": {
+      "http3": 0,
+      "fault1": 0,
+      "component1": 0
+    },
+    "boundaries": "HTTP14 uses actual dist/main.js AppModule and real bootstrap/password login; fault7 uses actual026+025+Access+Audit+020source composition with realSQL and realCOMMIT; component11 uses real collaborators with source HTTP fixture, not root compiled."
+  },
+  "acceptanceMatrix": [
+    {
+      "criterion": "Own password end-to-end",
+      "status": "PASS",
+      "evidence": "HTTP real login->self password commit; oldsession/oldpassword401, newpasswordlogin200; exact safe response/cookie and persisted credential/auth/session/audit/intent."
+    },
+    {
+      "criterion": "Own name-only session preservation",
+      "status": "PASS",
+      "evidence": "HTTP config2 namechanged; no cookieheader, sessionVersion1 and credential/auth/memberrev1; restore200."
+    },
+    {
+      "criterion": "Self disable and owner safety",
+      "status": "PASS",
+      "evidence": "With secondowner disable200+sessionrevoked; soleowner409 no effects; two independently logged-in actualowners200/409 and one persistedeligibleowner."
+    },
+    {
+      "criterion": "Self role authority change",
+      "status": "PASS",
+      "evidence": "Actual nonowneradmin→manager selfrole, membershiprev2, credential/authrev1, exactcurrent session revoked/cookiecleared."
+    },
+    {
+      "criterion": "Current version race and stale replay",
+      "status": "PASS",
+      "evidence": "Two same originalcredential/version requests one200 onefailure, onecredential/intent/audit effect; name-only stale replay409 no added writes."
+    },
+    {
+      "criterion": "Auth/transport/role negatives",
+      "status": "PASS",
+      "evidence": "Wrong Origin/CSRF/Bearer/duplicatecookie/manager denied with no selfwrite/cookieclear."
+    },
+    {
+      "criterion": "Actual production additional-access bootstrap",
+      "status": "PASS",
+      "evidence": "HTTP actual POST tenant_admin create with selected[] -> returnedid/noownergrant -> login by exact createdemail/password -> actualprincipal -> own nameedit200 and restore200; no manualpolicyrow for createdaccount."
+    },
+    {
+      "criterion": "Actual SQL/audit/session failure atomicity",
+      "status": "PASS",
+      "evidence": "Faultspec4 actualtable triggers scoped to unique tenant at credential/intent/audit/revoke. Audit raises recoverable22012 and strictworkflowrollsback; allbeforestate/oldcredential/currentauthenticatedmember preserved."
+    },
+    {
+      "criterion": "Known versus unknown COMMIT publication",
+      "status": "PASS",
+      "evidence": "Actualdeferred23505 rejects and state rollback; actual COMMIT thenECONNRESET givesCommitUnknownError with persistedoneeffect and takeResultnevercalled; noautomatic replay."
+    },
+    {
+      "criterion": "Changed nonself/create regression",
+      "status": "PASS",
+      "evidence": "Existing11sourcecomponentHTTPcases with actualrouting/selfservice/config and unchanged assertions."
+    },
+    {
+      "criterion": "Ordered revoke/suspend races",
+      "status": "PENDING_NEXT_025_STAGE",
+      "evidence": "Current revoked-before-request case passes, but two explicit T10 orderings and platform suspend pipeline not yet in this bundle."
+    },
+    {
+      "criterion": "Own source/runtime provenance",
+      "status": "PASS",
+      "evidence": "Three final run static closures unchanged; rootcompiledsrc/dist/contracts/migrations/fixturesbefore/after snapshots identical. Final test-tscPASS."
+    },
+    {
+      "criterion": "Existing initialowner evidence linkage",
+      "status": "RETAINED_FOR_COORDINATOR_LINKAGE",
+      "evidence": "025 mutation source does not modify initialowner port/schema; exact024/023 owning foundation proof remains to link in final025matrix without declaring full024done."
+    },
+    {
+      "criterion": "Downstream paired editor/revoke consumers/browser",
+      "status": "OWNED_DOWNSTREAM",
+      "evidence": "032combinedIdentity+Access,029stream/media,069browser not a blanketreversefulltask gate on025; no browser/live claims."
+    }
+  ],
+  "corrections": [
+    "HTTP1 9/13PASS: threewrong403insteadestablished401SESSION_UNAVAILABLE expectations, plus secondowner syntheticidentity lacked itsdefaultAccesspolicyrow.",
+    "First fixture-correction utility updated secondowner seed then failed an exactreplacement assertion beforewritingstatusfixes; a queuedHTTP2 still ran. Retained10/13PASS with unchangedthree401failures; dualowner200/409passed. No product code changed.",
+    "BeforeHTTP3 exactthreeoldsession andoneoldpasswordexpectations changedto401 from verified errors.ts/currentlocal-authcontracts; other403tests unchanged. Added actualcreate->login->selfedit casewithoutmanualpolicy.",
+    "HTTP3 14/14PASS. Fault1 7/7PASS andComponent1 11/11PASS firstexecution. No skips or drift.",
+    "PreviousM1andhistoricalqualityfailurehistory retained; noattemptcountersreset."
+  ],
+  "artifacts": [
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-025/ssh-m2-http-1/results.json",
+      "sha256": "ca36309011c444e260319a39b9da04736f55d7d6230d1bbd9401e20c2b4895e4"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-025/ssh-m2-http-1/run-manifest.json",
+      "sha256": "fd3c4c47bc8cd08e38c68bedec68bf10e8e6fd6bbfa56b9fb876943fcf0863d1"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-025/ssh-m2-http-1/selection.json",
+      "sha256": "43a31dd1472c2c35d72a274e3d7db06c9af22ee2f088001352a28c6c19288aca"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-025/ssh-m2-http-1/selection.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-025/ssh-m2-http-1/selection.stdout.log",
+      "sha256": "4ae31ed1f1447e3e909b6a51b7649b626766bd751abd7d9a581f59214930c770"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-025/ssh-m2-http-1/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-025/ssh-m2-http-1/stdout.log",
+      "sha256": "f3ff7864ad07130dd74f8f96ed4cc3c526d7e220199bf3463bbc25f01c24f7fd"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-025/ssh-m2-http-1/summary.json",
+      "sha256": "c3bcea1ac14f3f9b879a23480c018f2815b5d4ed8d49622c0afa7cd187ac9240"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-025/ssh-m2-http-2/results.json",
+      "sha256": "15541c30e749b68c897dfd785ab6aca01e9cf1c77e81f3e764ebcceb297939b9"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-025/ssh-m2-http-2/run-manifest.json",
+      "sha256": "c10b034d3255946e40e280dc995e6ca6efd0c047683bc4a8995aa0baceebadc2"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-025/ssh-m2-http-2/selection.json",
+      "sha256": "43a31dd1472c2c35d72a274e3d7db06c9af22ee2f088001352a28c6c19288aca"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-025/ssh-m2-http-2/selection.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-025/ssh-m2-http-2/selection.stdout.log",
+      "sha256": "4ae31ed1f1447e3e909b6a51b7649b626766bd751abd7d9a581f59214930c770"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-025/ssh-m2-http-2/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-025/ssh-m2-http-2/stdout.log",
+      "sha256": "1b039f4d33241d93378635ce834ee1732685cbd5d96aee36e5389ba83c389003"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-025/ssh-m2-http-2/summary.json",
+      "sha256": "0944ca7f1a9d3216c3186fb0f9d019d47adb7a686e454548626651c900b7cb90"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-025/ssh-m2-http-3/results.json",
+      "sha256": "88caf1d817b957f41dd59477c6d993450bc941ffb03f0bdf89e9773b16e9a922"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-025/ssh-m2-http-3/run-manifest.json",
+      "sha256": "09c9ae40a52ccecc55891493590989678be1c5781971e60e2b4abfa80badad9b"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-025/ssh-m2-http-3/selection.json",
+      "sha256": "13a57227f72a167b500fa527fd04a8ce2c8ab00a344b30f3dee8ea7245ddc151"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-025/ssh-m2-http-3/selection.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-025/ssh-m2-http-3/selection.stdout.log",
+      "sha256": "e554733d7ccb454a5eda57abfffaa7190c62fcb69aaa9cf4552ddfb8d67a33db"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-025/ssh-m2-http-3/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-025/ssh-m2-http-3/stdout.log",
+      "sha256": "315c70b2b7a5fea0021803dc0bedc69a92bfd8101a22f7f93c4d155637b53614"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-025/ssh-m2-http-3/summary.json",
+      "sha256": "90100cb42187251d13fa0f75f90d4d04ed7b013b3657ef5d1a8569c3b0ec25df"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-025/ssh-m2-fault-1/results.json",
+      "sha256": "beafc19352d19cff4bb4a788f2a47f23d9080699e66e1d53659dd945f788d010"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-025/ssh-m2-fault-1/run-manifest.json",
+      "sha256": "afdb0347eec4f48f11e47e296a5a339dcab83179f4f3655f01fd68b4d125d19c"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-025/ssh-m2-fault-1/selection.json",
+      "sha256": "b1a2ed7deff4c11500e9ef237b3279187c15278330307377e1c6db4e75c3c45b"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-025/ssh-m2-fault-1/selection.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-025/ssh-m2-fault-1/selection.stdout.log",
+      "sha256": "c2c8a5da144c4f215bd27d15ec8e0146977dae8ea15a4b7b0b5599372d5b0d4b"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-025/ssh-m2-fault-1/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-025/ssh-m2-fault-1/stdout.log",
+      "sha256": "22a069d9da4debb5b43ba3cc02e11819a2d43bd94bec01f54dcc9e4c0b47970a"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-025/ssh-m2-fault-1/summary.json",
+      "sha256": "64f192f404ea04f108531405c4701ce6111282ffcfb211f28d613e2eb8212efa"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-025/ssh-m2-component-1/results.json",
+      "sha256": "09c82f5006385a8e681e7ed0ca55575ff43986e59d10e3c12e24916b7ad41b90"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-025/ssh-m2-component-1/run-manifest.json",
+      "sha256": "f1586f76c60b51008279bcf79081d077008c2e56502ec548117dc20e3a1889e5"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-025/ssh-m2-component-1/selection.json",
+      "sha256": "7ee705bd12adb888db4d5320ae955de9b221ed0a8c11b72358aa0991e01fc41a"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-025/ssh-m2-component-1/selection.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-025/ssh-m2-component-1/selection.stdout.log",
+      "sha256": "ca48dae4c741194d2e271bb01cb1c6e3c501fa3ed6a51b70bd3da6194f16eae1"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-025/ssh-m2-component-1/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-025/ssh-m2-component-1/stdout.log",
+      "sha256": "d4de3382e86097eb568ef542082bb6cd33a9c2a7520c4d23bcffbf67764412d8"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-025/ssh-m2-component-1/summary.json",
+      "sha256": "8e4886c35d51f234b1855407f43d575de3762eb39ba0f615ff490daa7ca63fb8"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-025/m2-compiled-21131ee2-0ba6-44ee-868a-209b93d21c68/before.json",
+      "sha256": "79b904eadd1b341c92f225f277b813e87faf72356ada3f77d05215befbecf635"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-025/m2-compiled-21131ee2-0ba6-44ee-868a-209b93d21c68/after.json",
+      "sha256": "79b904eadd1b341c92f225f277b813e87faf72356ada3f77d05215befbecf635"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-025/m2-compiled-4a15b86a-2d10-41a3-8b29-76e497073e21/before.json",
+      "sha256": "ccfb239b7b333ab76bb53470c9480b02dd6d5ec8259c7f556ba0237360b858ac"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-025/m2-compiled-4a15b86a-2d10-41a3-8b29-76e497073e21/after.json",
+      "sha256": "ccfb239b7b333ab76bb53470c9480b02dd6d5ec8259c7f556ba0237360b858ac"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-025/m2-compiled-879758cc-b9d8-431b-9fe7-d8f86cc0f4d6/before.json",
+      "sha256": "796021cdc43c5129830852efd05683accd2705d31fcc39d060171c9cfb4eee41"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-025/m2-compiled-879758cc-b9d8-431b-9fe7-d8f86cc0f4d6/after.json",
+      "sha256": "796021cdc43c5129830852efd05683accd2705d31fcc39d060171c9cfb4eee41"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-025/ssh-resume-20261111/m2-build-1.log",
+      "sha256": "e3e02f5c9287736bb89b8053f808207b68066aa1ee8aefce34017ccca813d647"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-025/ssh-resume-20261111/m2-component-1.log",
+      "sha256": "5ab999ebf7433c063eee469fb130c01316038fbc94ea03cb1f95db558bb7d5b9"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-025/ssh-resume-20261111/m2-fault-1.log",
+      "sha256": "43e665da0057198398c29d3bdd3aa041206579d817e0e2bab6597bb07518ea4c"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-025/ssh-resume-20261111/m2-final-test-types.log",
+      "sha256": "52ae39d96cdff4699be76046803a5a488d67a8375d7f9d6951691719681176ed"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-025/ssh-resume-20261111/m2-format.log",
+      "sha256": "85c387055d43beff8cc957d9af12afb72c6dd327ce67c821b1e7a85dbe1650a5"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-025/ssh-resume-20261111/m2-http-1.log",
+      "sha256": "0b0abc401ee26dded40c387d388efb9ad2aebbbaaedee90791d54cb1cbea25b4"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-025/ssh-resume-20261111/m2-http-2.log",
+      "sha256": "7562732cbbf7c34643a31dc9f2be8ba81888e63857822d8fa2427a338c221ab2"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-025/ssh-resume-20261111/m2-http-3.log",
+      "sha256": "6a79a9d17cd80d79a0e47e0026f159bd400c47288ef14b15ce85d21b49cabaef"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-025/ssh-resume-20261111/m2-http-correction-1.log",
+      "sha256": "a57f46e7705622c478f06c38e1663a6684fdd8af14628b739c7a903bbb05e82c"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-025/ssh-resume-20261111/m2-http-correction-2.log",
+      "sha256": "aebf001d2b111d3fe1728bc5ef00732d6d52e1a96a64bcd3ec92f33d787dd3d0"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-025/ssh-resume-20261111/m2-quality-1.log",
+      "sha256": "d41c3105206ebde6dd7da992fd34a6ccee5c1cb365a9e749ef1564590b4e9b4e"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-025/ssh-resume-20261111/m2-verification.mk",
+      "sha256": "7181091d81f9c604b5a526c79b32addbd20d8a4891a98ebab7edf36bd13107d7"
+    }
+  ],
+  "remainingOwn": [
+    "Ordered actualHTTP logout/selfmutation before/after T10 and real tenant suspend route/port barrier cases, planned next exact2testpaths perroot.",
+    "Final initialowner owning evidence adoption and full025acceptance matrix review, not full024 prerequisite."
+  ],
+  "nonClaims": [
+    "No full025done yet.",
+    "No rootcompiledunknownCOMMIT networkfault HTTPstatus claim: actualsourceUseCase unknownCOMMITno-publication proved, ordinaryerrorfilterpolicy reused.",
+    "No actualgateway/browser/realtime/media/provider/cutover evidence."
+  ],
+  "lease": {
+    "apiSource": "FROZEN production and existing tested source; next races testonly after coordinatorGO",
+    "database": "RELEASED after32PASS and finaltesttypes",
+    "make": "RELEASED for021activation; noMake/sharedrunner writes by025",
+    "activeCommands": 0
+  },
+  "execution": {
+    "allProjectActions": "directSSH taskstree-local quoted cd verifiedroot",
+    "shell": "/bin/sh",
+    "login": false,
+    "runtime": "Make/Docker onlocal",
+    "VMprojectWork": false,
+    "commits": false,
+    "push": false,
+    "liveProvider": false,
+    "cutover": false
+  }
+}

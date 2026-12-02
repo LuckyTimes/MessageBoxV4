@@ -1,0 +1,79 @@
+{
+  "task": "MB4-042",
+  "at": "2026-11-29T20:38:46.602043+00:00",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "status": "blocked",
+  "owningStage": "pass",
+  "scope": "D13 Call History purge participant, persisted erasure and inbox redaction, and private read boundary",
+  "worker": {
+    "modelRequested": "gpt-6.2-sol",
+    "reasoningRequested": "high",
+    "serviceTierRequested": "standard",
+    "actualSettingsAttested": false
+  },
+  "migration": {
+    "canonical": "058_003",
+    "exactInput": "065_002",
+    "candidate": "042_002",
+    "appliedMigrations": [
+      76,
+      78,
+      80
+    ],
+    "forceRls": 66,
+    "published": false
+  },
+  "verified": {
+    "purgeA": [
+      15,
+      15
+    ],
+    "purgeB": [
+      15,
+      15
+    ],
+    "makeCheck": 0,
+    "apiTestTypes": 0,
+    "build": 0,
+    "harnessSelfcheck": 0,
+    "resourceCleanup": true,
+    "publicPurgeHttp": 400
+  },
+  "result": "Atomic Call History erasure, two redacted inbox envelopes, exact tombstone and generation checks, rollback and replay, ACL and archive/resume all passed on both isolated PostgreSQL profiles.",
+  "evidence": {
+    "path": "prog/.cache/messagebox-v4/MB4-042/d13-purge-boundary-followup-20261129/report.md",
+    "sha256": "f5ed87b27b372d9e9055315ddc59cefc5dcca9ccb7151f123854cc9665618062"
+  },
+  "patch": {
+    "path": "prog/.cache/messagebox-v4/MB4-042/d13-purge-boundary-followup-20261129/source.patch",
+    "sha256": "b17eab79353822b4213d7befcf8c8069f32d8c4c8d1f32af5be515371414c242"
+  },
+  "prePost": {
+    "path": "prog/.cache/messagebox-v4/MB4-042/d13-purge-boundary-followup-20261129/pre-post.tsv",
+    "sha256": "6d5430162c2ecb04c336dff1049f8280221016cb2908c6650f5e7a4f467b8c95"
+  },
+  "manifest": {
+    "path": "prog/.cache/messagebox-v4/MB4-042/d13-purge-boundary-followup-20261129/SHA256SUMS",
+    "sha256": "1c0b06fc0966016f431c0b0cd5c43dc28753513ab8bc7fe466af5edc2ea06624"
+  },
+  "remaining": [
+    {
+      "owner": "MB4-065 and Timeline",
+      "criterion": "Canonical reader/writer composition with positive current dialog-generation provenance and publication floor."
+    },
+    {
+      "owner": "MB4-048 and Connections",
+      "criterion": "Authorized native Telegram ingress, durable replay disposition and post-commit ACK."
+    },
+    {
+      "owner": "MB4-020 / MB4-021 / MB4-038 and coordinator",
+      "criterion": "Stock 065_002 and 042_002 fixture admission and shared journal serialization."
+    },
+    {
+      "owner": "MB4-042 / MB4-047 / MB4-053 / MB4-058 / MB4-101",
+      "criterion": "Remaining real message, delivery, ingress and media participants and durable cleanup before public purge."
+    }
+  ],
+  "realChecks": "deferred_to_owner"
+}

@@ -1,0 +1,263 @@
+{
+  "taskId": "MB4-047",
+  "recordedAt": "2026-12-02T13:36:14+00:00",
+  "status": "BLOCKED",
+  "localResult": "PASS_LOCAL_PARTIAL",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+/prog",
+  "gitHead": "5d2f32ef0ca42d7582840528a91cba08a749be0f",
+  "description": {
+    "path": "memory/plans/0067-messagebox-v4/tasks/MB4-047.md",
+    "sha256": "b4890d461f948748848b0c1f5ae6d64eb07d256ee4b7ba5caf99264f36144a01",
+    "sections": [
+      "Goal",
+      "Scope",
+      "Constraints",
+      "Done when"
+    ],
+    "linksChecked": 32,
+    "verbatimAuditCriteria": [
+      "BE-013",
+      "BE-016",
+      "CH-013",
+      "OPS-005",
+      "QA-008",
+      "UI-015",
+      "UI-017"
+    ],
+    "directDependenciesDone": [
+      "MB4-020",
+      "MB4-030",
+      "MB4-040",
+      "MB4-044"
+    ]
+  },
+  "previousQueueEvidence": {
+    "path": "execution-run/results/MB4-047-historical-outbox-owning-readback-078-20261202.json",
+    "sha256": "849fa1cd966a166c8aaeae697830507345270491a7aec08813296cb5ade723f8"
+  },
+  "changes": {
+    "spec": "apps/api/test/integration/outbound-worker-policy.spec.ts",
+    "preimage": {
+      "path": ".cache/messagebox-v4/MB4-047/role-origin-078-20261202/preimage-outbound-worker-policy.spec.ts",
+      "sha256": "5bd66b75483a4a04be0f478dc1b35712df75ef275ccd8ae021e3c659f9156e0b"
+    },
+    "diff": {
+      "path": ".cache/messagebox-v4/MB4-047/role-origin-078-20261202/outbound-worker-policy.diff",
+      "sha256": "49b486f4855b6869aa68bfd7872e6623a23a298141f2106dfd03db00ffb7a50f"
+    }
+  },
+  "verification": {
+    "command": "env -i PATH=/usr/bin:/bin /bin/sh .cache/messagebox-v4/MB4-047/role-origin-078-20261202/verify-current.sh current-g apps/api/test/integration/outbound-worker-policy.spec.ts apps/api/test/integration/outbound-worker-fences.spec.ts",
+    "qualityAndFixture": {
+      "build": {
+        "exitCode": 0,
+        "command": "target mb4-contracts-build mb4-api-build",
+        "log": {
+          "path": ".cache/messagebox-v4/MB4-047/role-origin-078-20261202/current-g/build.log",
+          "sha256": "d46cfc6584a5f03ac3eaf729df39cd7b6880e4fb6b404ead517a9ae4f2ed98aa"
+        }
+      },
+      "check": {
+        "exitCode": 0,
+        "command": "target check",
+        "log": {
+          "path": ".cache/messagebox-v4/MB4-047/role-origin-078-20261202/current-g/check.log",
+          "sha256": "eada9c98eb75473d88c5be68124a00b17414917332ca74798496b70ba268aa7a"
+        }
+      },
+      "api-test-types": {
+        "exitCode": 0,
+        "command": "target mb4047-api-test-types",
+        "log": {
+          "path": ".cache/messagebox-v4/MB4-047/role-origin-078-20261202/current-g/api-test-types.log",
+          "sha256": "424803dae4364b937a0dc79380ebf4360361c1cde1340924882008d123e1fa93"
+        }
+      },
+      "spec-format": {
+        "exitCode": 0,
+        "command": "target mb4047-spec-format",
+        "log": {
+          "path": ".cache/messagebox-v4/MB4-047/role-origin-078-20261202/current-g/spec-format.log",
+          "sha256": "aae0a391ebf4c3e35933ed2820bed0f74139080b57a52f8a6c5667beddbf4247"
+        }
+      },
+      "spec-lint": {
+        "exitCode": 0,
+        "command": "target mb4047-spec-lint",
+        "log": {
+          "path": ".cache/messagebox-v4/MB4-047/role-origin-078-20261202/current-g/spec-lint.log",
+          "sha256": "5fa463696d17e15066837b991eea763f3599f0fa767a717827b850d14d8a28f7"
+        }
+      },
+      "db-up": {
+        "exitCode": 0,
+        "command": "docker compose --env-file /dev/null --project-name mb4047-g-078-current-g -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-047/role-origin-078-20261202/verify.compose.yaml up --detach --wait --wait-timeout 45 --pull never db",
+        "log": {
+          "path": ".cache/messagebox-v4/MB4-047/role-origin-078-20261202/current-g/db-up.log",
+          "sha256": "6d3eb658163d9ebae85e8ede489b1f7787ee4268870f0b10225f83e486240e73"
+        }
+      },
+      "bootstrap": {
+        "exitCode": 0,
+        "command": "target mb4047-bootstrap",
+        "log": {
+          "path": ".cache/messagebox-v4/MB4-047/role-origin-078-20261202/current-g/bootstrap.log",
+          "sha256": "db65bf89c49230d9685a1f2f5b4b1d4c2e067deecbfb2591076108924c98c315"
+        }
+      },
+      "fresh-db": {
+        "exitCode": 0,
+        "command": "psqlrun -c SELECT version(); SELECT system_identifier FROM pg_control_system(); DROP SCHEMA identity, media, realtime RESTRICT -c COMMENT ON DATABASE mb4_synthetic_verify IS 'messagebox-fixture:mb4020_mb4047_g_078_current_g'",
+        "log": {
+          "path": ".cache/messagebox-v4/MB4-047/role-origin-078-20261202/current-g/fresh-db.log",
+          "sha256": "f3b5252254c17be9fbbf840cadb3f635e3a63d4aa447ca766a3be8eb1cec847b"
+        }
+      },
+      "migrate": {
+        "exitCode": 0,
+        "command": "target mb4047-migrate",
+        "log": {
+          "path": ".cache/messagebox-v4/MB4-047/role-origin-078-20261202/current-g/migrate.log",
+          "sha256": "e3784b0de9c7fda64b9b42cc53e18aa4f49de515d21442514935b5be4316bfe4"
+        }
+      },
+      "ledger-before": {
+        "exitCode": 0,
+        "command": "psqlrun -F | -c SELECT id,hash,created_at FROM drizzle.__drizzle_migrations ORDER BY id",
+        "log": {
+          "path": ".cache/messagebox-v4/MB4-047/role-origin-078-20261202/current-g/ledger-before.log",
+          "sha256": "6466e1b1f09fb93f1ff612985209bed24b28c7edee556c8e48fbce665644802b"
+        }
+      },
+      "force-rls": {
+        "exitCode": 0,
+        "command": "psqlrun -c SELECT count(*) FROM pg_class WHERE relforcerowsecurity",
+        "log": {
+          "path": ".cache/messagebox-v4/MB4-047/role-origin-078-20261202/current-g/force-rls.log",
+          "sha256": "b35e87b5838011a3637be660e4238af9a55e4edc74404c990f7a558e7f416658"
+        }
+      },
+      "stock-max": {
+        "exitCode": 0,
+        "command": "make --no-print-directory SHELL=/bin/sh -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-047/role-origin-078-20261202/verify.mk PROBE=docker compose --env-file /dev/null --project-name mb4047-g-078-current-g -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-047/role-origin-078-20261202/verify.compose.yaml run --rm --no-deps -T -e DATABASE_RUNTIME_URL=postgres://mb4_runtime:mb4_fixture_runtime_only@127.0.0.1:15433/mb4_synthetic_verify probe mb4047-stock-max",
+        "log": {
+          "path": ".cache/messagebox-v4/MB4-047/role-origin-078-20261202/current-g/stock-max.log",
+          "sha256": "3c7a2dcf6edc69ea44dd346bec27d751465de1a7002924e49042f467c94ac906"
+        }
+      },
+      "outbound-worker-policy": {
+        "exitCode": 0,
+        "command": "target test F=apps/api/test/integration/outbound-worker-policy.spec.ts TASK_ID=MB4-047 RUN_ID=mb4047-g-current-g-outbound-worker-policy SEED=MB4-D10-1",
+        "log": {
+          "path": ".cache/messagebox-v4/MB4-047/role-origin-078-20261202/current-g/outbound-worker-policy.log",
+          "sha256": "d77545f1fcd51b7b6d6b1df414098dc246df485c6e24c61a785038ed1ff41c69"
+        }
+      },
+      "outbound-worker-fences": {
+        "exitCode": 0,
+        "command": "target test F=apps/api/test/integration/outbound-worker-fences.spec.ts TASK_ID=MB4-047 RUN_ID=mb4047-g-current-g-outbound-worker-fences SEED=MB4-D10-1",
+        "log": {
+          "path": ".cache/messagebox-v4/MB4-047/role-origin-078-20261202/current-g/outbound-worker-fences.log",
+          "sha256": "cc5f6ddc05170b8374e58b56fa5dd876a5eab5bd6b7e80135bdef2e1fa928107"
+        }
+      },
+      "ledger-after": {
+        "exitCode": 0,
+        "command": "psqlrun -F | -c SELECT id,hash,created_at FROM drizzle.__drizzle_migrations ORDER BY id",
+        "log": {
+          "path": ".cache/messagebox-v4/MB4-047/role-origin-078-20261202/current-g/ledger-after.log",
+          "sha256": "6466e1b1f09fb93f1ff612985209bed24b28c7edee556c8e48fbce665644802b"
+        }
+      }
+    },
+    "g": {
+      "file": "apps/api/test/integration/outbound-worker-policy.spec.ts",
+      "specSha256": "5f609b6a3f4b21bab0db4b4c11bf3c0360866ebf5a4572282f949027e50ede60",
+      "passed": 16,
+      "failed": 0,
+      "skipped": 0,
+      "summary": {
+        "path": ".cache/messagebox-v4/MB4-047/role-origin-078-20261202/current-g/cache/messagebox-v4/MB4-047/mb4047-g-current-g-outbound-worker-policy/summary.json",
+        "sha256": "2fdf7e7402b1fa5a2efdae33a83c73c88689f3a1347cb7232721a23d75257467"
+      },
+      "newCases": [
+        "POLICY-009 current operator can read the group history without owning the responsibility",
+        "POLICY-009 current admin can read the group history without owning the responsibility",
+        "POLICY-010 operator cannot use another actor’s origin to read delivery, retry or dispatch",
+        "POLICY-010 admin cannot use another actor’s origin to read delivery, retry or dispatch",
+        "POLICY-010 foreign cannot use another actor’s origin to read delivery, retry or dispatch"
+      ]
+    },
+    "h": {
+      "file": "apps/api/test/integration/outbound-worker-fences.spec.ts",
+      "specSha256": "a77ac2165f5a3fedafc81271c573cb418111e659663a3b13c64b57081e2c729c",
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0,
+      "summary": {
+        "path": ".cache/messagebox-v4/MB4-047/role-origin-078-20261202/current-g/cache/messagebox-v4/MB4-047/mb4047-g-current-g-outbound-worker-fences/summary.json",
+        "sha256": "538cf2d47454ec82b85e018e319168e39feef4118c4aab74b0e087310fc1c8d2"
+      },
+      "stockAppModule": {
+        "composition": "stock AppModule",
+        "generatedBatch": "078_001",
+        "provider": "max",
+        "requireBackend": "PROVIDER_OUTBOUND_UNAVAILABLE",
+        "providerCalls": 0
+      }
+    },
+    "database": {
+      "profile": "078_001",
+      "migrations": 90,
+      "forceRls": 69,
+      "ledger": {
+        "path": ".cache/messagebox-v4/MB4-047/role-origin-078-20261202/current-g/ledger-after.log",
+        "sha256": "6466e1b1f09fb93f1ff612985209bed24b28c7edee556c8e48fbce665644802b"
+      },
+      "topology": {
+        "path": ".cache/messagebox-v4/MB4-047/role-origin-078-20261202/current-g/topology.log",
+        "sha256": "81351e3274cb6065e06d7524d450a9abd8ce033cc10896dd1c07ab3d354ea453"
+      },
+      "remainingFixtureResources": 0
+    },
+    "firstRun": {
+      "policy": "11/16: additions had run after the fixture's final real logout",
+      "apiTestTypes": "TS2724 after dialog-delete source and contracts changed between build and test typecheck",
+      "correction": "Place additions before logout, format the additions, rebuild current Contracts and API in a fresh run"
+    }
+  },
+  "remaining": [
+    {
+      "criterion": "G",
+      "owners": [
+        "MB4-040",
+        "MB4-082",
+        "MB4-083",
+        "MB4-047"
+      ],
+      "input": "Durable original integration session for read/retry/dispatch and remaining D02 role/scope cases"
+    },
+    {
+      "criterion": "H",
+      "owners": [
+        "MB4-051",
+        "MB4-102",
+        "MB4-044",
+        "MB4-047"
+      ],
+      "input": "Stock MAX registration and durable pre-native-send proof tied to the exact attempt and account"
+    },
+    {
+      "criterion": "J",
+      "owners": [
+        "MB4-090",
+        "MB4-092",
+        "MB4-049",
+        "MB4-050",
+        "MB4-051"
+      ],
+      "input": "Native dispatch provenance and connector ledger continuity, deferred real inputs"
+    }
+  ]
+}

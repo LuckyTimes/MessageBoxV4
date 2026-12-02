@@ -1,0 +1,70 @@
+{
+  "task": "MB4-002",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+/prog",
+  "decisionId": "QA-044/revoke-login",
+  "baseline": "D12-r4",
+  "ownerDecision": {
+    "option": "B",
+    "at": "2026-11-26T16:47:14.100541+00:00",
+    "source": "memory/plans/0067-messagebox-v4/execution-run/continuation-20261115-sequential/owner-unblock-20261126.json",
+    "sha256": "2593ffdd59ce3190eb80a385ae0162f49b64fb49bb2d2a14701fa64fbf9675c4"
+  },
+  "priorProposal": {
+    "path": ".cache/messagebox-v4/MB4-002/qa044-revoke-login-proposal-20261125/proposal.md",
+    "sha256": "c6ba4611c071b84724961b1bc1edce7f1bcfbf8b4a614277a3e24fe782eb814b"
+  },
+  "outcome": "owner_decision_recorded_contract_proposed",
+  "contract": {
+    "status": "PROPOSED_FOR_IDENTITY_AND_API",
+    "route": "POST /api/v1/subjects/:id/read",
+    "target": {
+      "status": 403,
+      "errorCode": "csrf_invalid",
+      "acl": "denied"
+    },
+    "gate": "Согласовать отказ Identity → API и клиентскую миграцию до включения ответа. После реализации — точный QA-044 replay.",
+    "owners": [
+      "MB4-026",
+      "MB4-017",
+      "MB4-019",
+      "MB4-043",
+      "MB4-021",
+      "MB4-098"
+    ]
+  },
+  "priorEvidence": {
+    "qa044RevokeLogin": "FAIL",
+    "runs": 2,
+    "passedPerRun": 3,
+    "failedPerRun": 1,
+    "skippedPerRun": 0
+  },
+  "runtimeThisSession": "NOT_RUN",
+  "liveChecks": "DEFERRED_BY_OWNER",
+  "playbookV3_1InProg": "ABSENT",
+  "selfReviewCompleteForReportedScope": true,
+  "checks": {
+    "status": "PASS",
+    "newMarkdownLinks": 18,
+    "priorEvidencePins": 22,
+    "verified": [
+      "Дословный допуск, SHA256 допуска и первичного предложения",
+      "Append-only префиксы D12-r4, хеш новой матрицы в ADR",
+      "Локальные ссылки и фрагмент, пробельные символы в добавлениях, git diff --check для двух документов",
+      "Два прежних FAIL по сырым статусам и кодам, неизменные снимки, первая квитанция и ноль provider requests",
+      "Точный код в примере JSON, границы ответа, набор проверок и потребители в handoff",
+      "Отпечаток git status до добавления отчёта, host и cwd"
+    ]
+  },
+  "files": {
+    "memory/decisions/0067-messagebox-parity-decisions.md": {
+      "baselineSha256": "9b67c342b46007ae5f0bc0a2eb5b1c709bea3fba87192dd2bf0fbc1afbbe5b08",
+      "sha256": "dc15f5aff90f3d8441a1e9e82e04ac33bdf9a0a3f128b5a7ec17ab7a3682c549"
+    },
+    "memory/plans/0067-messagebox-v4/decision-records/parity-decisions.md": {
+      "baselineSha256": "504c8548134572f5359bfa251125f19ddd29296c48b8d01f12b1f8596909a91a",
+      "sha256": "c85fb6bef15e108877e4064d01846e1378a76c50e6a590dfd90b10f0c88849a3"
+    }
+  }
+}

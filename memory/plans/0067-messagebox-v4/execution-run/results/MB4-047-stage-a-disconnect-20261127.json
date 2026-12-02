@@ -1,0 +1,81 @@
+{
+  "taskId": "MB4-047",
+  "result": "BLOCKED_STAGE_A_PREREQUISITES",
+  "fullTaskDone": false,
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+/prog",
+  "staticChecks": {
+    "owner_approval_retains_stage_and_authority_gates": "PASS",
+    "sending_boundary_increments_revision_and_count_before_dispatch": "PASS",
+    "temporary_defer_can_return_to_queued_after_admission": "PASS",
+    "attempt_has_no_permanent_dispatch_marker_and_outbox_has_job_level_fields": "PASS",
+    "initial_send_does_not_store_original_native_identity_on_attempt": "PASS",
+    "worker_unavailability_is_untyped_for_disconnect": "PASS",
+    "owner_stop_status_requires_admin_and_enable_changes_generation": "PASS",
+    "receipt_requires_mutation_headers_and_exact_original_generation_identity": "PASS",
+    "registry_slot_exists_without_messaging_startup_registration": "PASS",
+    "current_fixture_batch_matches_neither_historical_child": "PASS"
+  },
+  "dependencyUnitRuns": {
+    "registrySpec": {
+      "runId": "stage-a-disconnect-registry-20261127",
+      "status": "PASS",
+      "selectedCases": 8,
+      "executedCases": 8,
+      "passedCases": 8,
+      "failedCases": 0,
+      "skippedCases": 0,
+      "sourceDrift": []
+    },
+    "validationSpec": {
+      "runId": "stage-a-disconnect-validation-20261127",
+      "status": "PASS",
+      "selectedCases": 9,
+      "executedCases": 9,
+      "passedCases": 9,
+      "failedCases": 0,
+      "skippedCases": 0,
+      "sourceDrift": []
+    }
+  },
+  "fixtureBatch": "048_004",
+  "expectedFixtureBatches": {
+    "workerChild": "047_004",
+    "deliveryChild": "041_001"
+  },
+  "sourceFilesChanged": [],
+  "newWorkerAndRetryBehavior": "NOT_RUN",
+  "productionChecks": "DEFERRED",
+  "inputsSha256": {
+    "memory/status.md": "80940805a459f239d1c5ef716f7ba87df37944bb2306e362552fb408e8ce2000",
+    "memory/plans/0067-messagebox-v4/execution-run/continuation-20261115-sequential/owner-stage-a-api-worker-20261126.json": "a2c70064aa2165a23a5541ec9e74dbf1299e2fd01892dfefcd42caa3c67d0b04",
+    ".cache/messagebox-v4/MB4-047/dispatch-no-initiation-20261126/report.md": "6697271a565d3d5d5eeedd28232c12398350a4ee6783664aea27e9e0910ec806",
+    "apps/api/src/modules/messaging/application/outbound-worker.ts": "a645c58188d49f04ac8cc8ba2fce73eaf21feeeda317c250e4c22436701b696a",
+    "apps/api/src/modules/messaging/infrastructure/outbound-outbox-adapter.ts": "816b482539d0f1949bbdc8fc4da289f47551516fc854c7869c1c52bd5ca2f823",
+    "apps/api/src/modules/messaging/infrastructure/outbound-worker.repository.ts": "8fee9bee4170b2bf34a7cd05b87e477e2c731c2d4dbdce01e16ea61839d28cff",
+    "apps/api/src/modules/messaging/application/outbound-worker-account.ts": "3b1e84d4327248d297414eb91f487ae795ce8965f1de3c57ad677cf5b11c0f24",
+    "apps/api/src/modules/messaging/infrastructure/persistence/outgoing-command.table.ts": "b6c3cfe8de5b372fd9c6fb827655a49afce134cbdc1c05ac60233f313b80f284",
+    "apps/api/src/modules/messaging/infrastructure/persistence/outbound-outbox.table.ts": "9202a85bb877321ef78da55de30faba0969fd90924dc1772e22153cede301b6a",
+    "apps/api/src/modules/messaging/infrastructure/outgoing-command-adapter.ts": "b5e50783babfcab18d78e999d9cc510467b23447b64c7a780d44cf4cb6ccaa2d",
+    "apps/api/src/modules/messaging/infrastructure/delivery-retry-write.ts": "d4bc36a24f90567c19cc26a3ee11b9789303637d29ea5f2ffe9d4b30d95d39c3",
+    "apps/api/src/modules/connections/domain/provider-accounts.ts": "9bd508cdbd06f6ab0b463695efbf7c5d952b550336892823601455888e342abf",
+    "apps/api/src/modules/connections/infrastructure/provider-account-lifecycle.facade.ts": "fd40c9aebd064e1cd5c1c45c507a0fd95dd59c25973f8065269afad2880a5723",
+    "apps/api/src/modules/messaging/application/delivery-recovery.facade.ts": "8c368fcdaf40d3694e8570a07f88eae9235fb73dc38befa07b15ec24ecb56d4b",
+    "apps/api/src/modules/messaging/infrastructure/delivery-observation-correlation.ts": "4d46bae94d775c1e70a16440e0093400f053a3a7f22959402be1bdd4132275c9",
+    "apps/api/src/modules/messaging/infrastructure/delivery-observation-projection.ts": "0bd7a31264ca89b3e4b6b9250b246e8cdf737ef1445c8fba1215fcd39043bbf0",
+    "apps/api/src/modules/messaging/messaging.module.ts": "da755ef49a1f70907d5afcb2ef2615a2978a4eed1ab1f158e7a88ffe62d49ed0",
+    "apps/api/src/modules/connections/application/provider-outbound-registration.ts": "0d83acf89c141b094dc36814dcd9f7a924798479ce6db5cb7fc7ec27398cdd08",
+    "apps/api/test/fixtures/outbound-worker-child.mjs": "e83a4011ca93d5f38fbf18926a8b758f38deb0d63b4ea0efbf39e96833d14845",
+    "apps/api/test/fixtures/delivery-native-child.mjs": "59b8b26e1b74ccaae408ea13ae558e32ae796664ee433cb2477e8e184c189888",
+    ".cache/messagebox-v4/MB4-047/stage-a-disconnect-registry-20261127/summary.json": "c89b69366eb731b541d43445dce7edf68707faa041d49bda9d2b4ff90372dcf4",
+    ".cache/messagebox-v4/MB4-047/stage-a-disconnect-validation-20261127/summary.json": "5e263637a147d3c2f4f535f8f01bfc7418d81bbc01363837af4ac8d996937d75"
+  },
+  "task": "MB4-047",
+  "report": {
+    "path": ".cache/messagebox-v4/MB4-047/stage-a-disconnect-20261127/report.md",
+    "sha256": "eb592507e088b6ce07cdee466d99512846d6ae73dc7d08e452deb37facebdf10"
+  },
+  "terminal": "term_4d2d51e8-386f-4f58-b62a-0c783b7d5107",
+  "ptyKilled": true,
+  "liveChecksDeferred": true
+}

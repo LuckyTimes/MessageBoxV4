@@ -1,0 +1,144 @@
+{
+  "taskId": "MB4-023",
+  "authorAgent": "/root/describe_mb4_023",
+  "requestedModel": "gpt-6-astra",
+  "requestedEffort": "ultra",
+  "actualModelAttestation": "not_available",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "changedFiles": [
+    "prog/memory/plans/0067-messagebox-v4/tasks/MB4-023.md",
+    "prog/memory/plans/0067-messagebox-v4/description-run/results/MB4-023.json"
+  ],
+  "artifactSha256": {
+    "prog/memory/plans/0067-messagebox-v4/tasks/MB4-023.md": "5e9c806c71cb541e82b9d752ea557ea45bf092519ecd4b572250baa2190613b2"
+  },
+  "checks": [
+    {
+      "name": "required_sections",
+      "status": "PASS",
+      "evidence": [
+        "Goal",
+        "Scope",
+        "Constraints",
+        "Done when"
+      ]
+    },
+    {
+      "name": "identity_and_status",
+      "status": "PASS",
+      "evidence": "Title and implementation status match immutable tasks.json"
+    },
+    {
+      "name": "direct_dependencies",
+      "status": "PASS",
+      "evidence": [
+        "MB4-003",
+        "MB4-004",
+        "MB4-020",
+        "MB4-022"
+      ]
+    },
+    {
+      "name": "requirements_and_capabilities",
+      "status": "PASS",
+      "evidence": {
+        "requirements": [
+          "FR-014",
+          "FR-015"
+        ],
+        "capabilities": [
+          "INT-001"
+        ]
+      }
+    },
+    {
+      "name": "future_write_scope",
+      "status": "PASS",
+      "evidence": {
+        "registryPaths": 14,
+        "missing": []
+      }
+    },
+    {
+      "name": "milestone_boundaries",
+      "status": "PASS",
+      "evidence": {
+        "A": 10,
+        "B": 4
+      }
+    },
+    {
+      "name": "audit_criterion_INT-001",
+      "status": "PASS",
+      "evidence": "Verbatim criterion retained from tasks.json and original task baseline"
+    },
+    {
+      "name": "local_markdown_links",
+      "status": "PASS",
+      "evidence": {
+        "checked": 12,
+        "missing": []
+      }
+    },
+    {
+      "name": "whitespace",
+      "status": "PASS",
+      "evidence": {
+        "trailingWhitespaceLines": [],
+        "finalNewline": true
+      }
+    },
+    {
+      "name": "immutable_registry_sha256",
+      "status": "PASS",
+      "evidence": "95f65fea9b8c47c44611cc5f4d17d28ec50dddabd6fe9d4de0a9d518c93e1068"
+    },
+    {
+      "name": "baseline_unchanged",
+      "status": "PASS",
+      "evidence": "8bbae40d073b9e346d276e03bd3d6433984dcb238dbed802b3b88587d3d280ad"
+    },
+    {
+      "name": "authorization_separation",
+      "status": "PASS",
+      "evidence": "Document acceptance separated from NOT RUN implementation, provider and cutover gates"
+    },
+    {
+      "name": "host_and_cwd",
+      "status": "PASS",
+      "evidence": {
+        "host": "vladimir-CompName",
+        "cwd": "/home/vladimir/Documents/MessageBoxV4+"
+      }
+    }
+  ],
+  "validationAttempts": [
+    {
+      "attempt": 1,
+      "result": "validator_error",
+      "detail": "FR matching initially counted repeated occurrences in the context sentence; no document mismatch. Restricted parser to explicit metadata sentence."
+    },
+    {
+      "attempt": 2,
+      "result": "PASS",
+      "detail": "All document checks passed; product verification NOT RUN."
+    }
+  ],
+  "limitations": [
+    "Проверена документация; продукт, сборки, тесты, БД, Docker, providers и migrations не запускались.",
+    "the-playbook-v3.md и the-playbook-v3.1.md отсутствуют в target ROOT; фактическая модель не аттестована.",
+    "D01 technical topology, D02 authority, D10 suspension jobs/resume и D13 transaction boundaries остаются gates; решения за владельца не приняты.",
+    "Из 14 будущих WRITE путей существует только packages/contracts/src/index.ts. Makefile объявляет Bash; MB4-015 и MB4-021 должны обеспечить разрешённые recipes и реальный HTTP/DB harness.",
+    "Полный INT-001 требует downstream evidence MB4-024/025/029/030 и функциональных задач; local persistence не доказывает полную изоляцию всех поверхностей.",
+    "Provisioning/failed ownership и production authentication integration требуют согласования без изменения DAG; тестовые principals не доказывают real login/SSO.",
+    "Предложенные имена application/adapter из неизменяемого writeScope требуют сверки с naming/layout правилами prog перед реализацией; пути автоматически не менялись."
+  ],
+  "proposals": [
+    "Монотонная lifecycle revision с conditional update/owning-row lock в общем transaction context — proposal для D13, не принятый контракт.",
+    "Согласовать state ownership lifecycle и provisioning перед schema: частичный tenant никогда не выдаётся как active; MB4-024 владеет workspace+owner orchestration.",
+    "Утвердить точные method/path/DTO/errors и repeated-suspend outcome через MB4-019/D02; не вводить resume/delete без D10."
+  ],
+  "productVerification": "NOT RUN",
+  "documentResult": "PASS"
+}

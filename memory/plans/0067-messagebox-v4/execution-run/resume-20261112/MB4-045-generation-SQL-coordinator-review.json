@@ -1,0 +1,37 @@
+{
+  "task": "MB4-045",
+  "status": "GENERATED_SQL_REVIEW_ACCEPTED_APPLY_NOT_YET_RUN",
+  "at": "2026-11-12T15:24:23.015942+00:00",
+  "reviewer": "/root",
+  "host": "vladimir-CompName",
+  "root": "/home/vladimir/Documents/MessageBoxV4+",
+  "generationReport": {
+    "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-045-generation-045_001-result.json",
+    "sha256": "df1a9217e98015457218b039ce17dc4af6e9febffe94d8a098be13a9bd50557a"
+  },
+  "verified": {
+    "reportRefs": 18,
+    "snapshotPins": 1090,
+    "approvedSourceMetadataDelta": {
+      "prog/apps/api/drizzle/meta/_journal.json": "2f99d82e269beec38a9b087eab7325795a2132b5a5de63f3423052b94e44a1bc",
+      "prog/scripts/database/security-inventory.json": "a1ccaffd822f09cfad18555cc8b35ea1cb41f2ce3e02b221ab56d82fe3e03d79"
+    },
+    "receiptFiles": 33,
+    "schemaSources": 21,
+    "old14JournalPrefix": true,
+    "old32SnapshotDefinitionsUnchanged": true,
+    "newTables": [
+      "connections.accounts",
+      "connections.stop_intents"
+    ],
+    "securityAll34TablesByteExactReviewedInventory": true,
+    "onlyOwnCompositeFk": true,
+    "compiled486AndAuxUnchanged": true
+  },
+  "sqlReview": "Read entire native DDL and all security statements. Own accounts/stop_intents only. Counters0..MAX_SAFE. Tenant/control-purpose policies. Forced RLS in generated security. Accounts SELECT/INSERT plus exactly6 mutable columns; stop_intents SELECT/INSERT, no runtime completion/native binding update. Old32 admissions exact. No foreign FK or destructive SQL. CREATE SCHEMA connections absent; existing guarded bootstrap needed before migration.",
+  "limitations": [
+    "Generated code is not DB acceptance. No database queries/apply/tests yet.",
+    "Stop intents update policy grants no actual UPDATE privilege; completion writer remains future owning change.",
+    "Full045 HTTP/producer/native/lifecycle/UI still pending."
+  ]
+}

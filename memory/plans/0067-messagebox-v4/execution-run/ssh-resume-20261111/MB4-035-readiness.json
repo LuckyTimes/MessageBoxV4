@@ -1,0 +1,326 @@
+{
+  "task": "MB4-035",
+  "stage": "read-only recovery and finite responsibility read contract proposal",
+  "status": "READY_FOR_COORDINATOR_SCOPE_REVIEW_NO_SOURCE_RUNTIME_LEASE",
+  "fullTaskDone": false,
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "sshHost": "taskstree-local",
+  "agent": "/root/ssh_mb4_035",
+  "createdAt": "2026-11-11T17:22:40.555679+00:00",
+  "instructions": {
+    "selfVerifiedHostnamePwd": true,
+    "read": [
+      "/home/vladimir/AGENTS.md",
+      "prog/AGENTS.md"
+    ],
+    "scopedNestedAgents": "none found within explicit memory/messaging/access/test/contracts roots",
+    "playbooks": "v3/v3.1 absent in root and prog",
+    "shell": "/bin/sh",
+    "login": false,
+    "projectExecution": "only direct SSH local; no VM project files, runtime, copies or sandbox",
+    "runtimeOwner": "MB4-020"
+  },
+  "priorEvidence": {
+    "acceptedLintMilestone": {
+      "domainCases": 20,
+      "status": "PASS",
+      "scope": "pure session state transitions/command matching, not HTTP/DB behavior",
+      "evidence": "prog/memory/plans/0067-messagebox-v4/execution-run/continuation-20261111/MB4-035-lint-result.json",
+      "currentReferenceChecks": [
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-035/MB4-035-domain-continuation-01/summary.json",
+          "match": true
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-035/continuation-lint.log",
+          "match": true
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-035/continuation-domain.log",
+          "match": true
+        },
+        {
+          "path": "prog/apps/api/src/modules/messaging/domain/dialog-sessions.spec.ts",
+          "match": true
+        }
+      ]
+    },
+    "historicalProducer": {
+      "path": "prog/.cache/messagebox-v4/MB4-035/producer-stage.json",
+      "domain": "20/20 historical accepted; latest domain lint source change consumed from continuation result",
+      "contracts": "7 historical exact resource contract cases; no new runtime performed",
+      "errors": "21 historical checks; prior proposal notes source closure drift, not claimed current",
+      "state": "partial, never full Done"
+    },
+    "attemptHistory": {
+      "registryAttemptsUsed": 1,
+      "attemptLimit": 3,
+      "newRuntimeAttempts": 0,
+      "newFailures": 0,
+      "preserved": true
+    }
+  },
+  "observedCurrent": {
+    "productionPresent": [
+      "pure domain transitions + command match",
+      "DialogSessionsUseCase with original local proof, T10S/S30X/command50X complete planned locks",
+      "DialogSessionsOperation with replay authority, same-scope repository and change intents",
+      "DrizzleDialogSessionsRepository actual own-table SQL, registered owning resource issuer",
+      "generated0010/0011 schemas/security files including responsibility/ledger/intents",
+      "MessageBoxSessionCommandRequest resource schema"
+    ],
+    "notWired": [
+      "MessagingModule currently registers contacts only; no DialogSessionRepository/usecase/operation/PendingSessionAttachment binding or controller",
+      "messaging public index exports MessagingModule only",
+      "contracts root index does not export dialog-sessions resource request; no response schema implemented",
+      "no dialog-sessions.controller.ts and no integration/dialog-sessions.spec.ts"
+    ],
+    "knownPendingOrdering": "Current operation calls pending.attach before sessions.apply. Current apply inserts opened responsibility; pending foreign-key/initial history attachment must occur after insert and before current facts are reloaded/reminted.",
+    "pendingFailClosed": "UnavailablePendingSessionAttachment always rejects opening with DatabaseUnavailableError. Preserve; no no-op participant or mock advertised as production acceptance.",
+    "resourceAuthorityBoundary": "SessionResourceAuthorityFacade permits session_replay/start/takeover/close/mark_read only; CurrentSessionResourceAuthority requires rank30X and registered latest resource proof. It is not a contact read disclosure authority.",
+    "repositoryBoundary": "Existing DialogSessionRepository.load needs rank30X, does three queries and mints mutation resource proof. Do not expose it directly as a read-details DTO or merely relax lock requirement.",
+    "schemaBoundary": "Existing tool-generated0010/0011 and accepted020 schema evidence should be consumed before any new migration. Presence/hash checked only; no DB opened or migrations run in this turn."
+  },
+  "responsibilityReadProposal": {
+    "ownership": "035 owns responsibility rows/projection; same Messaging module internal read query consumed by033. Access owns current grants; historical responsibility.groupId is Messaging-owned immutable fact.",
+    "finiteSignature": "ContactResponsibilityRead.find(scope:TransactionScope, opaquePlan:unknown, subjectId:UUID):Promise<ContactResponsibilityView|null>",
+    "outerNull": "Requested subject missing, foreign, or disallowed by current-subject ACL; no existence/owner/version disclosure.",
+    "view": {
+      "subjectId": "current authorized subject UUID",
+      "subjectVersion": "canonical current number",
+      "assignmentVersion": "canonical current number",
+      "dialogGeneration": "canonical current number",
+      "responsibility": "optional read summary or null; unavailable historical visibility is never converted to none"
+    },
+    "readableSummaryAlternatives": [
+      {
+        "state": "none",
+        "meaning": "authorized current subject with actual zero endedAt=NULL responsibility rows"
+      },
+      {
+        "state": "active",
+        "fields": [
+          "sessionId",
+          "ownerUserId",
+          "groupId"
+        ],
+        "meaning": "actual active row, and actor is tenant_admin in same tenant OR active.groupId is in checked userGroupIds"
+      }
+    ],
+    "redactedSummary": "When subject is currently readable but active responsibility group is historically inaccessible, return responsibility:null (or agreed omitted field), with no owner/session/group IDs and no fabricated none/claimability.033/071 must treat this as unavailable, not unassigned. Exact wire spelling is separate reviewed DTO scope; no new general role/policy is introduced.",
+    "authority": [
+      "AccessReadFacade.revalidate exact opaque same-scope plan before and after owning SQL",
+      "rank10 tenant-authority shared plus preplanned rank30 messaging-subject shared/exclusive asserted before SQL and result publication",
+      "same actual currentSubjectAccess predicate used by033 contact list/card; extract/reuse approved helper through033N2, no duplicated simplified ACL",
+      "tenant filter and current subject predicate before responsibility fields; actual own subjects/responsibilities in one SQL statement",
+      "historical visibility is checked against active immutable responsibility.groupId, not currentGroupId or owner equality; platform admin has no content bypass"
+    ],
+    "negativeDecisions": [
+      "Do not call authorize(start/takeover/close/mark_read) merely to disclose read details",
+      "Do not mint a session resource proof or confer mutate/send/history authority from this view",
+      "No lazy lock upgrade, nested transaction, caller role/tenant/group claims, raw repository row export, Access-to-Messaging reverse dependency",
+      "No implicit start/claim on read and no inference that read-visible owner allows composer or all historical messages"
+    ],
+    "proposedWritePaths": [
+      {
+        "path": "prog/apps/api/src/modules/messaging/application/contact-responsibility.repository.ts",
+        "reason": "internal finite035 owning read port/value projection"
+      },
+      {
+        "path": "prog/apps/api/src/modules/messaging/infrastructure/persistence/contact-responsibility.query.ts",
+        "reason": "one-statement owning SQL with current and historical projection filtering"
+      },
+      {
+        "path": "prog/apps/api/src/modules/messaging/messaging.module.ts",
+        "reason": "internal provider registration only when033 consumer stage is installed"
+      },
+      {
+        "path": "prog/apps/api/test/integration/contact-responsibility-read.spec.ts",
+        "reason": "real DB/auth read and lock-order matrix"
+      }
+    ],
+    "sharedPrerequisite": "033N2 exact currentSubjectAccess extraction/reuse path and033 consumer injection must be agreed before implementation; if033 owns a larger one-statement details query035 can instead contribute exact SQL projection there without duplicate independent read registry.",
+    "checks": [
+      "none versus readable active versus redacted active; no fake none after historical revoke",
+      "tenantA/B and platform admin/tenant_admin/manager/supervisor; current-denied and history-only denied",
+      "original user own active with historically denied group remains redacted: prior ownership is not history authority",
+      "closed/copied/cross-scope plan and missing rank10/rank30 reject before content",
+      "read never inserts responsibility, command or intent; actual row counts unchanged",
+      "barrier-held subject read versus035 claim/close yields coherent before/after summary; rank30 mutation waits; unrelated tenant proceeds",
+      "group revoke waits rank10 read then blocks subsequent read/late fresh plan; no stale owner/group returned",
+      "multiple active row impossible by existing DB unique constraint; malformed result cannot silently choose arbitrary row"
+    ],
+    "scopeLimit": "Proposal only; requires exact path approval and source/runtimeGO, not approval of broader read policy or HTTP DTO."
+  },
+  "nextSessionImplementationProposal": {
+    "stage": "035-M1 finite production composition + real HTTP/DB close/no-op/fail-closed opening; not full035 acceptance",
+    "proposedWritePaths": [
+      "prog/apps/api/src/modules/messaging/application/dialog-sessions.operation.ts",
+      "prog/apps/api/src/modules/messaging/presentation/dialog-sessions.controller.ts",
+      "prog/apps/api/src/modules/messaging/messaging.module.ts",
+      "prog/packages/contracts/src/messagebox/dialog-sessions.ts",
+      "prog/packages/contracts/src/index.ts",
+      "prog/apps/api/test/fixtures/dialog-sessions.ts",
+      "prog/apps/api/test/integration/dialog-sessions.spec.ts"
+    ],
+    "operationOrdering": [
+      "resolve original admitted local context; load locked own resource; current+replay authorization and ledger handling remain",
+      "authorize/revalidate exact current mutation permission; derive pure transition; final old grant revalidation before writes",
+      "sessions.apply same scope: close old, insert new responsibility, CAS subject version/assignment/generation and durable change intent",
+      "if opened, invoke mandatory finite pending attachment same scope after new row exists; unavailable/errors propagate and rollback all prior writes",
+      "only then reload fresh resource facts/remint proof and persist same command outcome; never revalidate stale proof after issuing replacement",
+      "safe response uses fresh current projection and historical responsibility filtering; cleanup/commit outcome stays owning TransactionRunner"
+    ],
+    "routeDecision": "Controller path and versioned request/response spelling require exact coordinator decision first. Existing contacts controller demonstrates URI version1 and cookie mutation verification; do not invent a V3 alias or infer a previously accepted session route.",
+    "authAndContracts": "Use LocalCookieAuthenticationFacade.verifyMutation existing cookie/origin/CSRF/Bearer-denial boundary; authoritative params/body Zod schemas from@app/contracts. Preserve optional expected_assignment_version and separate subject/session/assignment/generation; response adds exact authorized current snapshot, no raw rows.",
+    "di": "Bind DialogSessionRepository to DrizzleDialogSessionsRepository once, wire DialogSessionsUseCase/Operation and PendingSessionAttachment to explicit unavailable implementation until real mandatory participants exist; do not create second SessionResourceRegistration owner. No messaging index export needed for internal controllers.",
+    "schema": "No new table/column migration proposed; reuse existing tool-generated0010/0011 and real accepted synthetic DB after exact current catalog/grants checks by020 evidence. New schema delta only if concrete failing invariant proves need, separately scoped.",
+    "checks": [
+      "real compiled AppModule controller parse/auth/CSRF and error mapping, no fake guard injection",
+      "seeded own active close positive, foreign owner denial, stale version/generation/assignment rollback",
+      "already-own start no-op at current versions; no second row or history/intent",
+      "new-key vs same-key close/start replay and conflict after revoke; must not return cached unauthorized owner projection",
+      "two concurrent close requests same original version yield one successful close and current conflict; unique state preserved",
+      "opening with unavailable mandatory participant returns safe503, zero rows/closed-old/version/ledger/intent deltas after actual attempted transition",
+      "actual post-insert failure rollback before proof remint; no falsepostcommit success",
+      "request optional assignment backward compatibility and new response schema exports; targeted types/lint; prior unchanged domain20 not repeated"
+    ],
+    "mustNotClaim": [
+      "No positive start/takeover acceptance until actual pending participants installed",
+      "No real send/outbox race acceptance until040 concrete mechanism",
+      "No browser072 UI acceptance",
+      "No new read authority granted by session command replay permissions"
+    ]
+  },
+  "contactFacadeReview": {
+    "find": "033 finite same-scope card find with opaque read plan and currentSubjectAccess is reasonable for actual contact consumer. It cannot replace035 resource load: sessions also apply to non-contact subjects, active responsibility and conversation routes.",
+    "create": "035 current start/takeover/close must not create contacts implicitly; no035 consumer of ContactFacade.create exists.037 bind/new-contact workflow owns real need/ID planning; no approval inferred for037 from035.",
+    "scopeAndExports": "033ContactFacade can remain internal Messaging; no public index export solely for035/037 same-module usage. Any cross-module consumer must be named before export.",
+    "noNewGrant": "Card find/create success is not session mutation, historical ACL, owner/read-summary or send authority; consumer retains independently acquired subject scope and owning authorization."
+  },
+  "remainingFull035": [
+    "real start/takeover/close HTTP and productionDI",
+    "mandatory pending-message and durable-call-history attachment participants, preserve immutable history and initialNULL fill only",
+    "real unassigned claim group selection from account/user group intersection and same current authority",
+    "actual same-key concurrent/lost-response ledger replay with reauthorization",
+    "claim/claim/revoke and fault atomicity at real DB and applied owning migration",
+    "QA003 takeover/send and close/send both orders with real040outbox",
+    "UI008 current response/preconditions and related072 browser action/composer evidence"
+  ],
+  "verification": {
+    "newRuntimeExecuted": false,
+    "testsRun": 0,
+    "providerImports": false,
+    "sourceChanged": false,
+    "sharedMemoryChanged": false,
+    "ownReportOnly": true,
+    "newInputHashes": 24,
+    "priorArtifactChecks": 4,
+    "priorMismatches": []
+  },
+  "inputs": [
+    {
+      "path": "prog/AGENTS.md",
+      "sha256": "8238291d5d17f7565f19b4fc86ba0f4ded887d0c81bcf617641dab54ee27c1a6"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/continuation-20261111/MB4-035-lint-result.json",
+      "sha256": "b213b75dcb8c096c7beb47214145606d7b6fab2e1afc3991d4f18c89defc069b"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/continuation-20261111/MB4-035-proposal.md",
+      "sha256": "0ddb3f8bffe94c130dcfb2789ea3bb4563bb9b128735a3eef0c5d4ac20439a4b"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-035/producer-stage.json",
+      "sha256": "20f8eca992eeeb6c5dc1e4bfbd783a277c38ecc2ae237a500407460eb6ce8ad5"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/decision-records/module-boundaries.md",
+      "sha256": "5af9f16c3105aaa911a12391ad17c81ef48a7084985f4b69837c6bedda434bea"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/decision-records/parity-decisions.md",
+      "sha256": "504c8548134572f5359bfa251125f19ddd29296c48b8d01f12b1f8596909a91a"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/ssh-resume-20261111/MB4-033-next-stage-proposal.json",
+      "sha256": "dedcc68c713f5a3ff893faa13627e38a46b73dc3560ff1482d9354abd7c94afc"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/domain/dialog-sessions.ts",
+      "sha256": "e6e12c9ee0f3b33d3003ec8493c22e3216b1257ee23ed53fc9e700c30afdc7f1"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/domain/dialog-sessions.spec.ts",
+      "sha256": "973fd3f74d2990fd356b71a6a5780e33885c303d9b8a960a0181f5d4b68c999d"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/dialog-sessions.ts",
+      "sha256": "e19ceb3b760f1fe5c51d279fdac98eb9fd51e2717d4a1f91eee8c31606dcf614"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/dialog-sessions.operation.ts",
+      "sha256": "1eae6e5d1aebd9122d859d1aa0eb1ecf3a4ead5644015fc0d5fd4028656def5e"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/dialog-session.repository.ts",
+      "sha256": "53ae8bfb5f7eff1cd285871256f795ec5ed6c7bf6e0e773a90e5b198ca585aa2"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/infrastructure/persistence/drizzle-dialog-sessions.repository.ts",
+      "sha256": "1f251877e82ab767ffcdde518b8e24cbe33dc0dc72c9280160312779f2799ce7"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/infrastructure/persistence/dialog-sessions.table.ts",
+      "sha256": "62e37def6610abb1a2f4ea9b3bdff8ba8f16706b7c162a1fbf28ef562204c1c6"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/infrastructure/persistence/contact-list.query.ts",
+      "sha256": "68e485627cabc2313daab326e33b08ad8f77aa4d5facf79d2b44ca44fea82b8a"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/messaging.module.ts",
+      "sha256": "8b072848320fff38d3b9dd4e3ea95532c7d6c77c1583211352f4bc22f9c37584"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/index.ts",
+      "sha256": "e48f8082aa59ee8a40acb1dc12bd0a5c9b5772c29214964b8fe9e47be8ef03c7"
+    },
+    {
+      "path": "prog/packages/contracts/src/messagebox/dialog-sessions.ts",
+      "sha256": "ae1b136fbc17a2259b9b2b4dd31a04fea52ee7a70d73dc15b02e11cc8b082d2a"
+    },
+    {
+      "path": "prog/packages/contracts/src/index.ts",
+      "sha256": "6dd29cef7ebeb5a13005870ae9fffdca42294e137bdba877fc0d0e1db825d27d"
+    },
+    {
+      "path": "prog/apps/api/src/modules/access/application/access-read-plan.ts",
+      "sha256": "537b7612fee6e87abd84f3280b5e66afbfafe2690aad1ffeea66a8f4418a1330"
+    },
+    {
+      "path": "prog/apps/api/src/modules/access/application/session-resource-authority.ts",
+      "sha256": "7cc8cc353809a7935780fa80a2a70d697d7c4179f90b34d24af1de47bd9f487f"
+    },
+    {
+      "path": "prog/apps/api/src/modules/access/infrastructure/current-session-resource-authority.ts",
+      "sha256": "befc7c9dd0b5cfc8bc0568cf397a1aaea267bbb6851d6c87f881dd963f3abcb9"
+    },
+    {
+      "path": "prog/apps/api/drizzle/0010_mb4_foundation_025_026_034_035_038.sql",
+      "sha256": "12fea2acd275d3dfe2d33d77892a6bce57683e2893b1d58d80e342b47d90b4c6"
+    },
+    {
+      "path": "prog/apps/api/drizzle/0011_mb4_security_025_026_034_035_038.sql",
+      "sha256": "6f491b6548f90ce5ea92edabf8665f6cc8f9bfaf2ad6c362b354a12a92c3fecc"
+    }
+  ],
+  "limitations": [
+    "Read-only readiness proves no production/runtime behavior;20cases are accepted prior domain evidence, not a new test run.",
+    "Historical taskfile planning-only statements superseded by approved project brief/owner execution; preserved unedited.",
+    "Actual mandatory pending ownership038/065 is stated by existing code/producer;037 bind attachment contract and full037 completion are separate. Never require full037 as a blanket reverse dependency.",
+    "Proposed paths and wire contract await coordinator decision/source lease; no new dependencies/config/API/migrations created."
+  ]
+}

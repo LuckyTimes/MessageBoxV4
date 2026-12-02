@@ -1,0 +1,71 @@
+{
+  "taskId": "MB4-018",
+  "authorAgent": "/root/describe_mb4_018",
+  "requestedModel": "gpt-6-astra",
+  "requestedEffort": "ultra",
+  "actualModelAttestation": "not_available",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "changedFiles": [
+    "prog/memory/plans/0067-messagebox-v4/tasks/MB4-018.md",
+    "prog/memory/plans/0067-messagebox-v4/description-run/results/MB4-018.json"
+  ],
+  "artifactPath": "prog/memory/plans/0067-messagebox-v4/tasks/MB4-018.md",
+  "artifactSha256": "bde4270087a539496b325b430a4f4dc7d507844230e5d9544c89cf6fe1b9e6be",
+  "checks": [
+    {
+      "name": "required_sections",
+      "status": "passed",
+      "details": "Ровно четыре H2: Goal / Scope / Constraints / Done when."
+    },
+    {
+      "name": "registry_identity_traceability",
+      "status": "passed",
+      "details": "ID/title/planned/dependencies/FR/capabilities совпадают с tasks.json."
+    },
+    {
+      "name": "audit_criteria_verbatim",
+      "status": "passed",
+      "details": "TARGET-003 и UI-002 сохранены дословно из tasks.json и сверены с baseline."
+    },
+    {
+      "name": "future_write_scope",
+      "status": "passed",
+      "details": "Все 10 будущих путей совпадают с реестром; их отсутствие проверено, роли и milestones A/B указаны."
+    },
+    {
+      "name": "local_markdown_links",
+      "status": "passed",
+      "details": "Все 7 локальных Markdown-ссылок существуют."
+    },
+    {
+      "name": "registry_baseline_unchanged",
+      "status": "passed",
+      "details": "SHA-256 tasks.json и baseline/tasks/MB4-018.md не изменились между чтением и проверкой."
+    },
+    {
+      "name": "honest_verification_boundary",
+      "status": "passed",
+      "details": "Документная приёмка отделена; будущие check/build NOT RUN, missing harness и downstream MB4-021 указаны без изменения DAG."
+    },
+    {
+      "name": "result_json_and_final_readback",
+      "status": "passed",
+      "details": "JSON разобран; обязательные поля присутствуют, итоговый SHA-256 taskfile совпадает. После редакторской правки повторно проверены H2, auditCriteria, ссылки и WRITE scope."
+    }
+  ],
+  "limitations": [
+    "Проверены только документы; продуктовые check/build/tests/browser/Docker/DB не запускались.",
+    "Все 10 будущих WRITE paths отсутствуют; dependency artifacts и D02–D13 не объявлены принятыми.",
+    "MB4-021 зависит от MB4-018: behavioral evidence закрывается после harness; отсутствуют конкретные spec files/target в scope MB4-018, нужен согласованный handoff без обратного DAG edge.",
+    "Финальный UI-002 parity требует browser evidence с реальными downstream pages; skeleton placeholders недостаточны.",
+    "Source navigation.ts не перечитывался: использованы аудит UI-002 и его инвентарь маршрутов; live V3 поведение не проверено.",
+    "the-playbook-v3.md и the-playbook-v3.1.md в target root отсутствуют.",
+    "Фактическая модель и reasoning не аттестованы."
+  ],
+  "proposals": [
+    "Разделить будущие 10 файлов на milestone A transport/query (4) и B browser/build wiring (6), сериализовать общие entry/index/router.",
+    "Точную форму validated context/key/generation fence и safe error discriminants принять из reviewed dependencies до реализации; не утверждать новую модель auth в shell.",
+    "MB4-021 регистрирует именованные targeted cases и Docker/browser invocation для данной матрицы; координатор согласует закрытие evidence без изменения текущего DAG."
+  ]
+}

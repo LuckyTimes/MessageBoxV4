@@ -1,0 +1,18 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    // Resolves own "#platform/*", "#shared/*", "#modules/*" imports to sources (package.json#imports).
+    // Runtime (node) uses the "default" condition → dist.
+    "customConditions": ["development"],
+    // Required by NestJS DI (ADR 0001). Do NOT enable erasableSyntaxOnly here.
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+    "types": ["node"],
+    "rootDir": ".",
+    "outDir": "./dist",
+    "noEmit": true
+  },
+  "include": ["src", "*.config.ts"]
+}

@@ -1,0 +1,107 @@
+{
+  "taskId": "MB4-090",
+  "authorAgent": "/root/describe_mb4_090",
+  "requestedModel": "gpt-6-astra",
+  "requestedEffort": "ultra",
+  "actualModelAttestation": "not_available",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "changedFiles": [
+    "prog/memory/plans/0067-messagebox-v4/tasks/MB4-090.md",
+    "prog/memory/plans/0067-messagebox-v4/description-run/results/MB4-090.json"
+  ],
+  "artifactSha256": "8898d93f35a699627a0ba6a05e31f7e2921a391c3ef53c5c98dca209ec779ae9",
+  "checks": [
+    {
+      "name": "required_sections",
+      "status": "PASS",
+      "detail": "Ровно четыре требуемых заголовка второго уровня."
+    },
+    {
+      "name": "identity_title_status",
+      "status": "PASS",
+      "detail": "ID, исходное название и planned сохранены."
+    },
+    {
+      "name": "fr_capabilities_dependencies",
+      "status": "PASS",
+      "detail": "FR-023; 23 capabilities; 17 immediate dependencies; исходные списки сохранены."
+    },
+    {
+      "name": "audit_criteria_exact",
+      "status": "PASS",
+      "detail": "Все 23 auditCriteria из tasks.json сохранены дословно."
+    },
+    {
+      "name": "audit_block_preserved",
+      "status": "PASS",
+      "detail": "Исходный audit block сохранён; изменена только вложенность заголовков ID."
+    },
+    {
+      "name": "acceptance_preserved",
+      "status": "PASS",
+      "detail": "Все 4 исходных acceptance присутствуют дословно."
+    },
+    {
+      "name": "future_scope_preserved",
+      "status": "PASS",
+      "detail": "Все 4 future writeScope сохранены и отмечены proposed/absent."
+    },
+    {
+      "name": "relative_links_exist",
+      "status": "PASS",
+      "detail": {
+        "checked": 50,
+        "missing": []
+      }
+    },
+    {
+      "name": "no_trailing_whitespace",
+      "status": "PASS",
+      "detail": "Проверены строки taskfile."
+    },
+    {
+      "name": "tasks_registry_unchanged",
+      "status": "PASS",
+      "detail": "95f65fea9b8c47c44611cc5f4d17d28ec50dddabd6fe9d4de0a9d518c93e1068"
+    },
+    {
+      "name": "future_artifacts_not_created",
+      "status": "PASS",
+      "detail": "Четыре future artifacts отсутствуют; не создавались."
+    },
+    {
+      "name": "host_cwd",
+      "status": "PASS",
+      "detail": "Собственная SSH проверка host/cwd выполнена."
+    },
+    {
+      "name": "scoped_git_diff_check",
+      "status": "PASS",
+      "detail": {
+        "command": "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && git -C prog diff --check -- memory/plans/0067-messagebox-v4/tasks/MB4-090.md'",
+        "output": "",
+        "limitation": "Проверяет tracked diff; дополнительно проверен весь taskfile на trailing whitespace."
+      }
+    },
+    {
+      "name": "final_metadata_baseline_and_json_recheck",
+      "status": "PASS",
+      "detail": "Повторно прочитаны оба файла: точные ordered FR/capabilities/dependencies сверены с tasks.json; audit block сравнен с description-run/baseline/tasks/MB4-090.md; SHA256 taskfile соответствует result; tasks.json SHA неизменён; scoped git diff --check обоих файлов exit 0."
+    }
+  ],
+  "limitations": [
+    "Текущая работа — только детализация описания. Реализация, migration tooling, product tests, services, DB, Docker и live provider traffic не выполнялись.",
+    "В target ROOT отсутствуют the-playbook-v3.md и the-playbook-v3.1.md; DRAFT не изменён, onboarding не запускался.",
+    "D02/D03/D07/D13 остаются открытыми; cabinet-session retention/origin/CSRF/expiry требует явного D03/D07. Права owner и module mapping не утверждены автором.",
+    "Все четыре future writeScope paths отсутствуют; будущие схемы и harness не объявлены существующими. Конкретный migration target должен быть создан MB4-021 и согласован с MB4-091/092.",
+    "Архитектура использует conversations, DAG именует messaging/access/calls: окончательное ownership — D13/MB4-013, реестр не менялся.",
+    "Source code и runtime напрямую не читались: использованы аудит и immutable tasks.json; live schema/counts/provider validity неизвестны.",
+    "JSON/whitespace/link checks подтверждают документы, не перенос данных или успешность QA-040; исходный PASS ревью baseline на новую revision не переносится."
+  ],
+  "proposals": [
+    "Согласовать versioned JSON layout mapping.json и provider-state-manifest.json с MB4-091/092; перечисленные поля — proposal, не новый утверждённый контракт.",
+    "Два bounded milestone: A mapping.json + data-inventory.md; B tenant-bootstrap.md + provider-state-manifest.json после отдельного поручения.",
+    "В inventory фиксировать per-audit coverage, synthetic input/expected outcome и blocked decisions без дополнительного файла или изменений реестра."
+  ]
+}

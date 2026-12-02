@@ -1,0 +1,168 @@
+{
+  "task": "MB4-030",
+  "status": "READONLY_IMPLEMENTATION_PROPOSAL",
+  "acceptanceComplete": false,
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "assignmentSha256": "3f5b9a4a84dd5a87c0fbac342a53accfe4ba039bc16a6a799cdf36f87ae4d2e2",
+  "sourceLease": false,
+  "runtimeLease": false,
+  "testsRun": [],
+  "inputs": {
+    "rules": "Current home AGENTS and prog/AGENTS; Playbooks v3/v3.1 absent root/prog; rg unavailable, bounded grep/find used.",
+    "ready": [
+      "020 opaque transaction/session lock scopes",
+      "023 WorkspaceFacade.requireActive includes immutable namespaceId and lifecycleRevision",
+      "027 AccessContextResolver/AccessReadFacade local_cookie live authority and revisions"
+    ],
+    "missing": [
+      "No Connections module/account registry exists; ACL account IDs explicitly do not establish account existence",
+      "No trusted integration-purpose context in current AccessContextResolver; nonlocal purpose fails closed",
+      "Actual provider service-auth/egress and native credentials remain consumer-owned, not supplied by generic namespace primitives"
+    ]
+  },
+  "decisionsRequested": [
+    "Approve finite namespace protocol below and Stage A exact 7 paths; do not label this full-task acceptance.",
+    "Approve D13 route ownership amendment: administration application/controller rather than originally proposed access controller; Stage B exact paths below.",
+    "Accept immutable single-producer account/resource evidence port with current revalidation, fail closed if absent; fixture producer proves the port, never a production provider.",
+    "Keep Connections registry, secret refs, profile policy and actual dispatch gateway in their D13 owner; do not add duplicate access table or registry. No new persisted state/migration in Stage A.",
+    "Full030 CH-001 private service auth and egress evidence requires a finite Connections bridge milestone after Stage A; select exact owner contract rather than pretend namespace construction authenticates a service."
+  ],
+  "protocol": {
+    "version": "mb4-infra-v1",
+    "identity": "Use actual WorkspaceFacade.namespaceId plus tenantId from live scope; neither may be supplied as authority by HTTP. Provider enum telegram|whatsapp|max. Account ID and immutable generation come only from current registered owning producer.",
+    "encoding": "For each opaque string, require nonempty well-formed Unicode, at most 256 UTF-8 bytes, no NUL; preserve exact bytes/no NFC/no Number. Encode every tuple field as lowercase UTF-8 hex; delimit hex segments with slash. Fixed literal version/resource-kind/provider segments only. Do not decode constructed keys. Encoded slash, dots, percent, colon, URL delimiters remain data.",
+    "namespace": "mb4-infra-v1/{tenantHex}/{namespaceHex}/{provider}/{accountHex}/{generationDecimal}/{kind}/{resourceHex}; allowed kind cache|storage|job|connector-state|cursor|event. Reject empty/invalid kind, generation outside positive safe integer. Existing state generations must not be silently remapped on account recreation.",
+    "cache": "Append actorHex, auth-kind, current lifecycle/membership/credential/auth/access/config revisions and exact owning resource projection-scope fingerprint. Cache access requires current opaque permission before hit and after await, before fill/publication. Infrastructure binding is not a dialogue/history/media permission. Failure is safe unavailable; no global/stale fallback.",
+    "storage": "Generated relative key only; caller cannot pass root/prefix/path/filename to resolver. Filename is metadata never key. Physical local adapter must pin configured root, reject symlink escape at open/delete, prove canonical containment; this primitive does not authorize raw filesystem operations. Test ports operate on opaque identities; real media058 must apply containment at I/O.",
+    "jobs": "Serializable identity is data, not authority. Stable command key tuple tenant+actor+clientKey excludes operation; fingerprint includes operation+canonical payload. Job owner durably stores exact tenant/account/generation/actor/purpose/revisions; recovery reissues evidence under live current context. Copied envelope or old in-memory token is rejected. Claim/CAS uniqueness belongs durable owner, not an in-process Map pretending restart durability.",
+    "connector": "Profile ID/secret reference are private owner facts; no arbitrary endpoint input. Routing uses exact tenant/provider/account; unknown/foreign return same RESOURCE_NOT_FOUND. No auto provider search. Native path/state and private Bearer value never enter DTO/logs.",
+    "authority": "Live rank10 tenant-authority shared fence and rank20 account fence where owning registration needs account facts. Opaque evidence bound to exact TransactionScope and resolver instance; immutable snapshots; after every await current revisions/binding revalidated. Token export is not dispatch permission. No callbacks that do remote I/O while a DB transaction is open.",
+    "dispatch": "Actual egress must use existing020 withSessionLocks/runWithSessionLocks plus distinct one-use handle-bound DispatchPermit per D13; revoke-first means zero initiation, admitted-before-revoke may remain unknown. Stage A never claims external-effect protection solely from TransactionScope."
+  },
+  "stageA": {
+    "goal": "Usable finite tenant-bound identity/permission facade with observable fixture resource ports; no synthetic business API or duplicate registry.",
+    "paths": [
+      "prog/apps/api/src/modules/access/domain/tenant-infrastructure.ts",
+      "prog/apps/api/src/modules/access/application/tenant-infrastructure.ts",
+      "prog/apps/api/src/modules/access/infrastructure/tenant-infrastructure-adapter.ts",
+      "prog/apps/api/src/modules/access/index.ts",
+      "prog/apps/api/src/modules/access/access.module.ts",
+      "prog/apps/api/src/modules/access/domain/tenant-infrastructure.spec.ts",
+      "prog/apps/api/test/integration/tenant-infrastructure.spec.ts"
+    ],
+    "interface": "TenantInfrastructureFacade.resolve(scope, context, resourceProof, request) -> opaque handle; revalidate(scope,handle) -> checked immutable identity. TenantInfrastructureRegistration.registerProducer(producer) once at bootstrap; producer obtains issuer issuing same-scope immutable account/resource evidence after owning authorization; producer must revalidate current evidence on use. request finite resource kind+opaque local ID; caller cannot override tenant/namespace/provider/account/generation. No arbitrary operation callback exposed.",
+    "tests": [
+      "Tuple collision/path cases including A/B same local ID, provider difference, Unicode exactness, %2f/%252f, dot segments, huge numeric IDs and empty malformed strings",
+      "Real DB current local auth/workspace/access with issuer fixture; reject forged/copied/foreign/closed scope, fake resource proof, missing/second producer and wrong binding",
+      "Cache hit current auth and late-fill revoke barrier; unavailable cache denial, no fallback; namespace state independent for A/B",
+      "Suspended/provisioning/failed workspace denies; repeated same workspace yields same namespace and new workspace has no prior port contents",
+      "Account binding generation/config mismatch rejects before observable port call"
+    ],
+    "commands": [
+      "make -C prog SHELL=/bin/sh test F=apps/api/src/modules/access/domain/tenant-infrastructure.spec.ts TASK_ID=MB4-030 RUN_ID=completion030-domain-1 SEED=MB4-D10-1",
+      "make -C prog SHELL=/bin/sh test F=apps/api/test/integration/tenant-infrastructure.spec.ts TASK_ID=MB4-030 RUN_ID=completion030-infra-1 SEED=MB4-D10-1",
+      "make -C prog SHELL=/bin/sh mb4-api-check"
+    ],
+    "persistedDelta": "None. NamespaceId is existing Workspaces-owned persisted identity; registry/state/jobs/cache/media remain owning ports. No access table/migration."
+  },
+  "stageB": {
+    "goal": "Actual root-composed safe own binding projection, no secret/namespace/path endpoint and no platform mutation API.",
+    "routeProposal": "GET /api/v1/administration/tenant-infrastructure/:provider/:accountId. Local current tenant_admin only; explicit Authorization header denies without cookie fallback. Inputs validated provider enum and UUID account; unknown query/body/tenant override rejected. Exact own binding returns {provider,accountId,bindingRevision}; no internal namespace, credentials, paths, URL or content. Own/foreign/unknown must be checked by registered owner, not ACL account list. No mutation route; unsupported verbs denied without effect.",
+    "paths": [
+      "prog/apps/api/src/modules/administration/application/manage-tenant-infrastructure.use-case.ts",
+      "prog/apps/api/src/modules/administration/presentation/tenant-infrastructure.controller.ts",
+      "prog/apps/api/src/modules/administration/administration.module.ts",
+      "prog/packages/contracts/src/messagebox/tenant-infrastructure.ts",
+      "prog/packages/contracts/src/index.ts",
+      "prog/apps/api/test/integration/tenant-infrastructure.spec.ts"
+    ],
+    "composition": "AdministrationModule already in AppModule; AccessModule reachable through administration. No fake direct root import or migration needed. Actual compiled AppModule HTTP evidence, real synthetic DB plus explicitly named fixture owner port.",
+    "tests": [
+      "Safe own200, unknown/foreign404 identical, manager/supervisor403, no auth401; platform and embed bearer denied without cookie fallback",
+      "Tenant/user/role/provider/account IDOR query/path/header/body matrix before port effect",
+      "Unsupported verbs and shared endpoint/service-token URL fields cannot mutate any fixture state",
+      "Current real lifecycle/revoke races and dependency unavailable safe errors; root AppModule DI/build provenance"
+    ]
+  },
+  "fullAcceptanceMap": [
+    {
+      "id": "A1",
+      "criterion": "A/B identical local IDs",
+      "plan": "StageA actual resource adapter calls with distinct trusted identities; compare cache/storage/job/state/cursor fixtures before/after",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "A2",
+      "criterion": "Platform/tenant ownership",
+      "plan": "StageB role/override/unsupported mutation tests; private platform profile remains owner-only, no implicit content grant",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "A3",
+      "criterion": "Own/foreign/unknown registry; CH-001",
+      "plan": "Same-scope owner-binding fixture and identical404; actual private service Bearer boundary requires finite Connections gateway evidence, not namespace alone",
+      "status": "NOT_RUN_REQUIRES_GATEWAY"
+    },
+    {
+      "id": "A4",
+      "criterion": "Route/verb/nested IDOR; INT-007",
+      "plan": "StageB exact route fields negative matrix; no dialogue/media request fields or permission inferred; integration purpose absent denies",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "A5",
+      "criterion": "Cache hit/late fill revoke",
+      "plan": "Real DB authority revision/revoke barriers plus observable cache calls; recheck before publication",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "A6",
+      "criterion": "Enqueue/dispatch revoke",
+      "plan": "Fixture persisted job binding rehydrated only through current authority; distinct handle-bound gateway and real session-lock races for final effect proof",
+      "status": "NOT_RUN_REQUIRES_GATEWAY"
+    },
+    {
+      "id": "A7",
+      "criterion": "Concurrent creation/retry",
+      "plan": "Deterministic namespace identity; authoritative owning claim/CAS fixture with same/different fingerprint and restart; do not claim in-memory claim is durable product",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "A8",
+      "criterion": "Unavailable/corrupt/stale",
+      "plan": "Port faults and binding/generation mismatch produce safe no-effect errors; no global fallback",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "A9",
+      "criterion": "Storage path abuse",
+      "plan": "Opaque key encoding/ownership and actual fixture filesystem containment with symlink/encoded traversal; media upload remains058",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "A10",
+      "criterion": "Fresh tenant copy",
+      "plan": "Actual023 namespaces plus fixture empty resource stores; re-provision stable, A credentials/state not copied toB",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "A11",
+      "criterion": "Composition/persistence",
+      "plan": "StageB actual root compiledHTTP + real applied synthetic DB migration identity; no-own-persisted-delta rationale",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "A12",
+      "criterion": "Architecture/secrets; TARGET-007",
+      "plan": "No foreign SQL/deep imports/domain frameworks; check exports/graph and fixture redaction; current scopes and fences required",
+      "status": "NOT_RUN"
+    }
+  ],
+  "observations": [
+    "Current030 task is new, no prior source implementation found; registry remains planned.",
+    "028 currently owns shared runtime; all inspection remained read-only except this report.",
+    "Full private provider routing and durable claim implementation must not be fabricated as generic in-memory infrastructure; next finite gateway milestone requires exact D09/provider interface review and coordinator scope decision."
+  ],
+  "next": "Coordinator review StageA protocol/interface/path lease; then same030 agent implements and verifies. No other task and no children."
+}

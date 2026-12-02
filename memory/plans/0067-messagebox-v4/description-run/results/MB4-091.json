@@ -1,0 +1,103 @@
+{
+  "taskId": "MB4-091",
+  "authorAgent": "/root/describe_mb4_091",
+  "requestedModel": "gpt-6-astra",
+  "requestedEffort": "ultra",
+  "actualModelAttestation": "not_available",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "changedFiles": [
+    "prog/memory/plans/0067-messagebox-v4/tasks/MB4-091.md",
+    "prog/memory/plans/0067-messagebox-v4/description-run/results/MB4-091.json"
+  ],
+  "artifactSha256": {
+    "prog/memory/plans/0067-messagebox-v4/tasks/MB4-091.md": "5e12c79813160aeb93b06d3fc063d2c714629e7ea1ed5c0025b55f64aed893c5"
+  },
+  "checks": [
+    {
+      "name": "required_h2_sections",
+      "status": "PASS",
+      "detail": "Ровно четыре требуемых H2, проверено Python re."
+    },
+    {
+      "name": "id_title_status",
+      "status": "PASS",
+      "detail": "ID/название/статус совпадают с tasks.json."
+    },
+    {
+      "name": "preserve_dependencies",
+      "status": "PASS",
+      "detail": "Точная исходная последовательность: MB4-015, MB4-020, MB4-021, MB4-090."
+    },
+    {
+      "name": "preserve_requirements",
+      "status": "PASS",
+      "detail": "Точная исходная последовательность: FR-023, FR-024."
+    },
+    {
+      "name": "preserve_capabilities",
+      "status": "PASS",
+      "detail": "Точная исходная последовательность: OPS-007, OPS-008, OPS-009, OPS-010, OPS-016, OPS-020, QA-045."
+    },
+    {
+      "name": "audit_criteria_verbatim",
+      "status": "PASS",
+      "detail": "Все 7 текстов auditCriteria сохранены дословно; IDs: OPS-007, OPS-008, OPS-009, OPS-010, OPS-016, OPS-020, QA-045"
+    },
+    {
+      "name": "future_write_scope",
+      "status": "PASS",
+      "detail": "Пять путей совпадают с writeScope реестра; роли и A/B указаны."
+    },
+    {
+      "name": "relative_markdown_links",
+      "status": "PASS",
+      "detail": "Проверены 27 локальных ссылок; отсутствующих нет."
+    },
+    {
+      "name": "late_authorization_preserved",
+      "status": "PASS",
+      "detail": "Сохранены отдельные implementation/live/production/cutover/provider activation gates."
+    },
+    {
+      "name": "registry_unchanged",
+      "status": "PASS",
+      "detail": "Содержимое tasks.json проверено до/после подготовки; реестр не записывался."
+    },
+    {
+      "name": "future_paths_and_target_absence",
+      "status": "PASS",
+      "detail": "Четыре будущих migration файла и target отсутствуют; Makefile прочитан статически, команды не запущены."
+    },
+    {
+      "name": "ssh_host_cwd",
+      "status": "PASS",
+      "detail": "Первым SSH вызовом получены hostname=vladimir-CompName и pwd=/home/vladimir/Documents/MessageBoxV4+; все операции через прямой SSH, shell=/bin/sh login=false."
+    },
+    {
+      "name": "write_readback",
+      "status": "PASS",
+      "detail": "Taskfile повторно прочитан после записи; байты совпадают."
+    },
+    {
+      "name": "final_json_and_sha256",
+      "status": "PASS",
+      "detail": "python3 -m json.tool RESULT > /dev/null; sha256sum TASK; inline Python сравнил фактический SHA-256 с artifactSha256 и подтвердил четыре H2 после записи. Все проверки через SSH на local."
+    }
+  ],
+  "limitations": [
+    "Только документная проверка. Make/tests/build/DB/Docker/restore/live/provider egress не запускались; продуктовый PASS не заявлен.",
+    "В корне отсутствуют the-playbook-v3.md и the-playbook-v3.1.md; project brief остаётся DRAFT по явно разрешённому description brief.",
+    "MB4-015/020/021/090 planned; mapping, inventory, provider manifest и verification-harness сейчас отсутствуют. Текущий Makefile содержит Bash; это blocker будущего исполнения, не исправлялось.",
+    "D07 backup protocol, manifest wire format, RPO/RTO, ownership/session policy и операционный допуск не утверждались этим описанием.",
+    "Синтетический restore не доказывает валидность live provider session или возможность rollback после новых V4 side effects.",
+    "Фактическая модель/effort инструментально не аттестованы; requested значения сохранены.",
+    "SHA-256 относится к taskfile; результат JSON не содержит рекурсивный self-hash.",
+    "Первый inline writer завершился SyntaxError до записи из-за shell quoting документируемых SSH-команд; исправлен безопасным single-quote escaping всего remote argument. Продуктовых команд не выполнено."
+  ],
+  "proposals": [
+    "Версионный manifest и explicit incomplete/completed output semantics согласуются с MB4-090/021 до реализации; schema здесь не утверждается.",
+    "Milestone A: четыре proposed migration пути реестра; milestone B: сериализованный Makefile wiring mb4-restore-rehearsal после готовности runner MB4-021.",
+    "Будущие fixture evidence хранятся в prog/.cache/messagebox-v4/MB4-091/; каталог сейчас не создавался."
+  ]
+}

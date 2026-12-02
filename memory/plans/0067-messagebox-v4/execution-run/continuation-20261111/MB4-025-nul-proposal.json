@@ -1,0 +1,52 @@
+{
+  "task": "MB4-025",
+  "status": "CONFIRMED_COMPATIBILITY_DEFECT_REQUEST_SCOPED_AMENDMENT",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "evidence": {
+    "path": "prog/.cache/messagebox-v4/MB4-025/php-reference-1/summary.json",
+    "sha256": "01a45fa6c458e7ab5efc3ab1bc46477dfc041bbd7fa96a7dab33fd0c8cfa701f",
+    "executed": 252,
+    "passed": 251,
+    "failed": 1,
+    "skipped": 0,
+    "sourceDrift": []
+  },
+  "reproduction": {
+    "native": "PHP8.5.12 password_verify(\"short\\u0000suffix\", crypt(\"short\", \"$2a$10$abcdefghijklmnopqrstuu\")) = true",
+    "currentAdapter": "verify same input/hash = mismatch",
+    "syntheticOnly": true,
+    "otherDiagnostic": "leading NUL returns false in PHP and mismatch in current adapter"
+  },
+  "proposedChange": {
+    "path": "prog/apps/api/src/modules/identity/infrastructure/password-codec.adapter.ts",
+    "scope": "Legacy bcrypt branch only, after format/cost validation, before compare",
+    "algorithm": "const nul = password.indexOf('\\0'); const legacyPassword = nul < 0 ? password : password.slice(0, nul); compare(legacyPassword, encoded)",
+    "explanation": "Match native PHP bcrypt C-string terminator semantics; exact remaining input/codepoints unchanged. No trim, Unicode normalization, prehash, creation-rule change or automatic rehash.",
+    "policyAmendment": "Explicit exception to approved original-string legacy input rule for first NUL; delegated technical acceptance required",
+    "unchanged": [
+      "new password rejection of NUL",
+      "scrypt verification",
+      "algorithms/costs/dependencies",
+      "maxActive2 queue0",
+      "abort/cancellation behavior",
+      "platform credential ownership"
+    ]
+  },
+  "verificationPlan": [
+    "Retain failed reference-1 unchanged.",
+    "Refresh source-linked native snapshot because adapter and supplemental Make changed; preserve native-1 and all hashes.",
+    "Rerun full252 comparison including failing NUL regression at exact new source.",
+    "Rerun11 resource cases at exact new source; existing thresholds unchanged.",
+    "Scoped lint/types for changed adapter/specs; preserve aggregate unrelated lint findings."
+  ],
+  "resourceEvidence": {
+    "path": "prog/.cache/messagebox-v4/MB4-025/kdf-resource-1/summary.json",
+    "sha256": "bd4d185659c5bacf2451d74bda0b036f8332d9526fd62f75e4ecd94fa56b2d15",
+    "passed": 11,
+    "maxHeartbeatGapMs": 414.602593,
+    "maxRoundMs": 966.296689,
+    "peakObservedRssBytes": 160698368
+  },
+  "productionChanges": false
+}

@@ -1,0 +1,673 @@
+{
+  "task": "MB4-040",
+  "at": "2026-11-14T05:42:18.031973+00:00",
+  "authorization": "E2_EXPANDED_EXACT10_CASE_SOURCE_GO",
+  "executor": "/root/finish_mb4_040_here",
+  "supersedes": "MB4-040-E2-source-go.json sixpaths by namedresponsibilitysplit only; matrix/requirementsretained except honestAUTH004label",
+  "E2preAccepted": {
+    "reportSha256": "14f56ba9de7ce7dfb291202bcb0c754be09af64c5be721f7c97e7edfd263d252",
+    "refsVerified": 50,
+    "preservedUntouchedPins": 31,
+    "rootReview": "Read actualowning-control originalcurrentfacade undergenuineLocalMutation T10X/T20X expectedVersion/currentactor, safeprojection. Receiptobserver originaltakefirst ->actualrequestId/bytesonly. Types/lint/syntax/boundsPASS; noruntime."
+  },
+  "exactSourcePaths": [
+    "prog/apps/api/test/integration/outgoing-native-command.spec.ts",
+    "prog/apps/api/test/integration/outgoing-native-authority.spec.ts",
+    "prog/apps/api/test/integration/outgoing-native-race.spec.ts",
+    "prog/apps/api/test/integration/outgoing-native-fault.spec.ts",
+    "prog/apps/api/test/fixtures/outgoing-native-payload-cases.ts",
+    "prog/apps/api/test/fixtures/outgoing-native-idempotency-cases.ts",
+    "prog/apps/api/test/fixtures/outgoing-native-case.ts",
+    "prog/apps/api/test/fixtures/outgoing-native-authority-cases.ts",
+    "prog/apps/api/test/fixtures/outgoing-native-namespace.ts",
+    "prog/apps/api/test/fixtures/outgoing-native-race-support.ts"
+  ],
+  "caseMatrix": {
+    "outgoing-native-command.spec.ts": [
+      {
+        "id": "COMMAND-001",
+        "scenario": "first literal CRLF/combining text creates exactly message+outbox+initial attempt+send command+change intent; subject version unchanged",
+        "evidence": "Actual native HTTP response + scoped persisted effects/counts/hashes; no test body alone counted as PASS"
+      },
+      {
+        "id": "COMMAND-002",
+        "scenario": "65536 Unicode scalar literal accepted202",
+        "evidence": "Actual native HTTP response + scoped persisted effects/counts/hashes; no test body alone counted as PASS"
+      },
+      {
+        "id": "COMMAND-003",
+        "scenario": "65536 escaped astral scalar JSON accepted202 below1MiB",
+        "evidence": "Actual native HTTP response + scoped persisted effects/counts/hashes; no test body alone counted as PASS"
+      },
+      {
+        "id": "COMMAND-004",
+        "scenario": "65537 scalars rejected400 before persistence",
+        "evidence": "Actual native HTTP response + scoped persisted effects/counts/hashes; no test body alone counted as PASS"
+      },
+      {
+        "id": "COMMAND-005",
+        "scenario": "UTF8 key8 bytes accepted; literal preserved",
+        "evidence": "Actual native HTTP response + scoped persisted effects/counts/hashes; no test body alone counted as PASS"
+      },
+      {
+        "id": "COMMAND-006",
+        "scenario": "UTF8 key128 bytes accepted",
+        "evidence": "Actual native HTTP response + scoped persisted effects/counts/hashes; no test body alone counted as PASS"
+      },
+      {
+        "id": "COMMAND-007",
+        "scenario": "UTF8 key7 bytes rejected400",
+        "evidence": "Actual native HTTP response + scoped persisted effects/counts/hashes; no test body alone counted as PASS"
+      },
+      {
+        "id": "COMMAND-008",
+        "scenario": "UTF8 key129 bytes rejected400",
+        "evidence": "Actual native HTTP response + scoped persisted effects/counts/hashes; no test body alone counted as PASS"
+      },
+      {
+        "id": "COMMAND-009",
+        "scenario": "Unicode key byte length differs from scalar count; exact bytes and no normalization",
+        "evidence": "Actual native HTTP response + scoped persisted effects/counts/hashes; no test body alone counted as PASS"
+      },
+      {
+        "id": "COMMAND-010",
+        "scenario": "NUL key rejected400",
+        "evidence": "Actual native HTTP response + scoped persisted effects/counts/hashes; no test body alone counted as PASS"
+      },
+      {
+        "id": "COMMAND-011",
+        "scenario": "NUL text rejected400",
+        "evidence": "Actual native HTTP response + scoped persisted effects/counts/hashes; no test body alone counted as PASS"
+      },
+      {
+        "id": "COMMAND-012",
+        "scenario": "unpaired surrogate rejected400",
+        "evidence": "Actual native HTTP response + scoped persisted effects/counts/hashes; no test body alone counted as PASS"
+      },
+      {
+        "id": "COMMAND-013",
+        "scenario": "PHP whitespace-only text without attachment rejected422",
+        "evidence": "Actual native HTTP response + scoped persisted effects/counts/hashes; no test body alone counted as PASS"
+      },
+      {
+        "id": "COMMAND-014",
+        "scenario": "formfeed-only text is nonempty and accepted",
+        "evidence": "Actual native HTTP response + scoped persisted effects/counts/hashes; no test body alone counted as PASS"
+      },
+      {
+        "id": "COMMAND-015",
+        "scenario": "NBSP/BOM literal text is nonempty and accepted",
+        "evidence": "Actual native HTTP response + scoped persisted effects/counts/hashes; no test body alone counted as PASS"
+      },
+      {
+        "id": "COMMAND-016",
+        "scenario": "omitted text and null replay same intent",
+        "evidence": "Actual native HTTP response + scoped persisted effects/counts/hashes; no test body alone counted as PASS"
+      },
+      {
+        "id": "COMMAND-017",
+        "scenario": "omitted attachments and empty array replay same intent",
+        "evidence": "Actual native HTTP response + scoped persisted effects/counts/hashes; no test body alone counted as PASS"
+      },
+      {
+        "id": "COMMAND-018",
+        "scenario": "null and empty literal text semantic difference gives409 when both accepted through controlled attachment",
+        "evidence": "Actual native HTTP response + scoped persisted effects/counts/hashes; no test body alone counted as PASS"
+      },
+      {
+        "id": "COMMAND-019",
+        "scenario": "partial/null consent pair rejected400",
+        "evidence": "Actual native HTTP response + scoped persisted effects/counts/hashes; no test body alone counted as PASS"
+      },
+      {
+        "id": "COMMAND-020",
+        "scenario": "unknown body/query fields rejected400",
+        "evidence": "Actual native HTTP response + scoped persisted effects/counts/hashes; no test body alone counted as PASS"
+      },
+      {
+        "id": "COMMAND-021",
+        "scenario": "malformed JSON rejected400 by shared exported parser",
+        "evidence": "Actual native HTTP response + scoped persisted effects/counts/hashes; no test body alone counted as PASS"
+      },
+      {
+        "id": "COMMAND-022",
+        "scenario": "over1MiB outgoing JSON rejected413 safe envelope",
+        "evidence": "Actual native HTTP response + scoped persisted effects/counts/hashes; no test body alone counted as PASS"
+      },
+      {
+        "id": "COMMAND-023",
+        "scenario": "ordinary JSON route retains100kb rejection behavior without global relaxation",
+        "evidence": "Actual native HTTP response + scoped persisted effects/counts/hashes; no test body alone counted as PASS"
+      },
+      {
+        "id": "COMMAND-024",
+        "scenario": "provider receipt route retains16KiB own boundary behavior",
+        "evidence": "Actual native HTTP response + scoped persisted effects/counts/hashes; no test body alone counted as PASS"
+      },
+      {
+        "id": "COMMAND-025",
+        "scenario": "production nonempty attachment fails503",
+        "evidence": "Actual native HTTP response + scoped persisted effects/counts/hashes; no test body alone counted as PASS"
+      },
+      {
+        "id": "COMMAND-026",
+        "scenario": "unknown limits use65536 fallback independently for text",
+        "evidence": "Actual native HTTP response + scoped persisted effects/counts/hashes; no test body alone counted as PASS"
+      },
+      {
+        "id": "COMMAND-027",
+        "scenario": "actual limits producer error503 never fallback",
+        "evidence": "Actual native HTTP response + scoped persisted effects/counts/hashes; no test body alone counted as PASS"
+      },
+      {
+        "id": "COMMAND-028",
+        "scenario": "known unsupported payload rejected422",
+        "evidence": "Actual native HTTP response + scoped persisted effects/counts/hashes; no test body alone counted as PASS"
+      },
+      {
+        "id": "COMMAND-029",
+        "scenario": "known smaller text maximum rejected422",
+        "evidence": "Actual native HTTP response + scoped persisted effects/counts/hashes; no test body alone counted as PASS"
+      },
+      {
+        "id": "COMMAND-030",
+        "scenario": "controlled document accepted; stored attachment ID literal and immutable association",
+        "evidence": "Actual native HTTP response + scoped persisted effects/counts/hashes; no test body alone counted as PASS"
+      },
+      {
+        "id": "COMMAND-031",
+        "scenario": "controlled voice plus caption accepted",
+        "evidence": "Actual native HTTP response + scoped persisted effects/counts/hashes; no test body alone counted as PASS"
+      },
+      {
+        "id": "COMMAND-032",
+        "scenario": "controlled document over50MiB rejected422",
+        "evidence": "Actual native HTTP response + scoped persisted effects/counts/hashes; no test body alone counted as PASS"
+      },
+      {
+        "id": "COMMAND-033",
+        "scenario": "controlled voice over20MiB rejected422",
+        "evidence": "Actual native HTTP response + scoped persisted effects/counts/hashes; no test body alone counted as PASS"
+      },
+      {
+        "id": "COMMAND-034",
+        "scenario": "controlled voice over600seconds rejected422",
+        "evidence": "Actual native HTTP response + scoped persisted effects/counts/hashes; no test body alone counted as PASS"
+      },
+      {
+        "id": "COMMAND-035",
+        "scenario": "controlled WA attachment over16MiB rejected422",
+        "evidence": "Actual native HTTP response + scoped persisted effects/counts/hashes; no test body alone counted as PASS"
+      },
+      {
+        "id": "COMMAND-036",
+        "scenario": "controlled attachment tenant mismatch fails closed",
+        "evidence": "Actual native HTTP response + scoped persisted effects/counts/hashes; no test body alone counted as PASS"
+      },
+      {
+        "id": "COMMAND-037",
+        "scenario": "controlled attachment actor mismatch fails closed",
+        "evidence": "Actual native HTTP response + scoped persisted effects/counts/hashes; no test body alone counted as PASS"
+      },
+      {
+        "id": "COMMAND-038",
+        "scenario": "controlled attachment subject mismatch fails closed",
+        "evidence": "Actual native HTTP response + scoped persisted effects/counts/hashes; no test body alone counted as PASS"
+      },
+      {
+        "id": "COMMAND-039",
+        "scenario": "controlled attachment generation mismatch fails closed",
+        "evidence": "Actual native HTTP response + scoped persisted effects/counts/hashes; no test body alone counted as PASS"
+      },
+      {
+        "id": "COMMAND-040",
+        "scenario": "controlled attachment account/conversation/ID mismatch fails closed",
+        "evidence": "Actual native HTTP response + scoped persisted effects/counts/hashes; no test body alone counted as PASS"
+      },
+      {
+        "id": "COMMAND-041",
+        "scenario": "controlled payload receipt reused in closed/reconnected scope fails closed",
+        "evidence": "Actual native HTTP response + scoped persisted effects/counts/hashes; no test body alone counted as PASS"
+      },
+      {
+        "id": "COMMAND-042",
+        "scenario": "controlled payload receipt reused under different actor fails closed",
+        "evidence": "Actual native HTTP response + scoped persisted effects/counts/hashes; no test body alone counted as PASS"
+      },
+      {
+        "id": "COMMAND-043",
+        "scenario": "multiple attachments rejected400",
+        "evidence": "Actual native HTTP response + scoped persisted effects/counts/hashes; no test body alone counted as PASS"
+      },
+      {
+        "id": "COMMAND-044",
+        "scenario": "same key changed literal text409 and unchanged database",
+        "evidence": "Actual native HTTP response + scoped persisted effects/counts/hashes; no test body alone counted as PASS"
+      },
+      {
+        "id": "COMMAND-045",
+        "scenario": "same key changed selected route409 after current resource access",
+        "evidence": "Actual native HTTP response + scoped persisted effects/counts/hashes; no test body alone counted as PASS"
+      },
+      {
+        "id": "COMMAND-046",
+        "scenario": "same key changed expected versions409",
+        "evidence": "Actual native HTTP response + scoped persisted effects/counts/hashes; no test body alone counted as PASS"
+      },
+      {
+        "id": "COMMAND-047",
+        "scenario": "same key changed attachment ID409",
+        "evidence": "Actual native HTTP response + scoped persisted effects/counts/hashes; no test body alone counted as PASS"
+      },
+      {
+        "id": "COMMAND-048",
+        "scenario": "same key changed consent reference409",
+        "evidence": "Actual native HTTP response + scoped persisted effects/counts/hashes; no test body alone counted as PASS"
+      },
+      {
+        "id": "COMMAND-049",
+        "scenario": "send key then genuine035 session operation samekey409",
+        "evidence": "Actual native HTTP response + scoped persisted effects/counts/hashes; no test body alone counted as PASS"
+      },
+      {
+        "id": "COMMAND-050",
+        "scenario": "genuine035 session operation key then send samekey409",
+        "evidence": "Actual native HTTP response + scoped persisted effects/counts/hashes; no test body alone counted as PASS"
+      },
+      {
+        "id": "COMMAND-051",
+        "scenario": "send key then genuine036 transfer operation samekey409",
+        "evidence": "Actual native HTTP response + scoped persisted effects/counts/hashes; no test body alone counted as PASS"
+      },
+      {
+        "id": "COMMAND-052",
+        "scenario": "genuine036 transfer operation key then send samekey409",
+        "evidence": "Actual native HTTP response + scoped persisted effects/counts/hashes; no test body alone counted as PASS"
+      },
+      {
+        "id": "COMMAND-053",
+        "scenario": "send key then genuine036 consent operation samekey409",
+        "evidence": "Actual native HTTP response + scoped persisted effects/counts/hashes; no test body alone counted as PASS"
+      },
+      {
+        "id": "COMMAND-054",
+        "scenario": "genuine036 consent operation key then send samekey409",
+        "evidence": "Actual native HTTP response + scoped persisted effects/counts/hashes; no test body alone counted as PASS"
+      },
+      {
+        "id": "COMMAND-055",
+        "scenario": "send key then genuine037 binding operation samekey409",
+        "evidence": "Actual native HTTP response + scoped persisted effects/counts/hashes; no test body alone counted as PASS"
+      },
+      {
+        "id": "COMMAND-056",
+        "scenario": "genuine037 binding operation key then send samekey409",
+        "evidence": "Actual native HTTP response + scoped persisted effects/counts/hashes; no test body alone counted as PASS"
+      },
+      {
+        "id": "COMMAND-057",
+        "scenario": "JSON property reordering and escaped/literal same decoded Unicode replay identical intent",
+        "evidence": "Actual native outcome/own persisted effects; labelled controlled setup when no owning mutation exists, never fake owning HTTP claim."
+      },
+      {
+        "id": "COMMAND-058",
+        "scenario": "same literal key different genuine actor creates independent accepted intent under each own active session",
+        "evidence": "Actual native outcome/own persisted effects; labelled controlled setup when no owning mutation exists, never fake owning HTTP claim."
+      },
+      {
+        "id": "COMMAND-059",
+        "scenario": "same literal key different genuine tenant creates independent accepted intent with no leakage",
+        "evidence": "Actual native outcome/own persisted effects; labelled controlled setup when no owning mutation exists, never fake owning HTTP claim."
+      },
+      {
+        "id": "COMMAND-060",
+        "scenario": "same key changed currently-authorized subject409, winner immutable",
+        "evidence": "Actual native outcome/own persisted effects; labelled controlled setup when no owning mutation exists, never fake owning HTTP claim."
+      },
+      {
+        "id": "COMMAND-061",
+        "scenario": "same key changed session409 after current resource authorization",
+        "evidence": "Actual native outcome/own persisted effects; labelled controlled setup when no owning mutation exists, never fake owning HTTP claim."
+      },
+      {
+        "id": "COMMAND-062",
+        "scenario": "controlled attachment accountGeneration mismatch fails closed",
+        "evidence": "Actual native outcome/own persisted effects; labelled controlled setup when no owning mutation exists, never fake owning HTTP claim."
+      },
+      {
+        "id": "COMMAND-063",
+        "scenario": "limits producer fails on final preinsert revalidation:503 and zero durable effects",
+        "evidence": "Actual native outcome/own persisted effects; labelled controlled setup when no owning mutation exists, never fake owning HTTP claim."
+      },
+      {
+        "id": "COMMAND-064",
+        "scenario": "authorized payload metadata changes between prepare and final revalidation:deny and zero effects",
+        "evidence": "Actual native outcome/own persisted effects; labelled controlled setup when no owning mutation exists, never fake owning HTTP claim."
+      }
+    ],
+    "outgoing-native-authority.spec.ts": [
+      {
+        "id": "AUTHORITY-001",
+        "scenario": "no local cookie401",
+        "evidence": "Actual native HTTP response + scoped persisted effects/counts/hashes; no test body alone counted as PASS"
+      },
+      {
+        "id": "AUTHORITY-002",
+        "scenario": "missing/invalid CSRF denied",
+        "evidence": "Actual native HTTP response + scoped persisted effects/counts/hashes; no test body alone counted as PASS"
+      },
+      {
+        "id": "AUTHORITY-003",
+        "scenario": "bearer plus valid cookie never falls back",
+        "evidence": "Actual native HTTP response + scoped persisted effects/counts/hashes; no test body alone counted as PASS"
+      },
+      {
+        "id": "AUTHORITY-004",
+        "scenario": "Bearer-only/claimed integration transport without localcookie denied. Existing inprocess history scope is an additional resource restriction, not principal admission. Genuine history-bearer producer absent: this case must not claim it was exercised; forward SDK/integration acceptance unverified underD0406.",
+        "evidence": "Actual native HTTP response + scoped persisted effects/counts/hashes; no test body alone counted as PASS"
+      },
+      {
+        "id": "AUTHORITY-005",
+        "scenario": "foreign tenant route IDs404 and no effects",
+        "evidence": "Actual native HTTP response + scoped persisted effects/counts/hashes; no test body alone counted as PASS"
+      },
+      {
+        "id": "AUTHORITY-006",
+        "scenario": "no active working session409",
+        "evidence": "Actual native HTTP response + scoped persisted effects/counts/hashes; no test body alone counted as PASS"
+      },
+      {
+        "id": "AUTHORITY-007",
+        "scenario": "other owner active session409",
+        "evidence": "Actual native HTTP response + scoped persisted effects/counts/hashes; no test body alone counted as PASS"
+      },
+      {
+        "id": "AUTHORITY-008",
+        "scenario": "stale expected_version409",
+        "evidence": "Actual native HTTP response + scoped persisted effects/counts/hashes; no test body alone counted as PASS"
+      },
+      {
+        "id": "AUTHORITY-009",
+        "scenario": "stale assignment_version409",
+        "evidence": "Actual native HTTP response + scoped persisted effects/counts/hashes; no test body alone counted as PASS"
+      },
+      {
+        "id": "AUTHORITY-010",
+        "scenario": "stale generation409",
+        "evidence": "Actual native HTTP response + scoped persisted effects/counts/hashes; no test body alone counted as PASS"
+      },
+      {
+        "id": "AUTHORITY-011",
+        "scenario": "selected policy empty denies including admin",
+        "evidence": "Actual native HTTP response + scoped persisted effects/counts/hashes; no test body alone counted as PASS"
+      },
+      {
+        "id": "AUTHORITY-012",
+        "scenario": "selected account not permitted denies",
+        "evidence": "Actual native HTTP response + scoped persisted effects/counts/hashes; no test body alone counted as PASS"
+      },
+      {
+        "id": "AUTHORITY-013",
+        "scenario": "disabled account denied",
+        "evidence": "Actual native HTTP response + scoped persisted effects/counts/hashes; no test body alone counted as PASS"
+      },
+      {
+        "id": "AUTHORITY-014",
+        "scenario": "native disconnected account denied",
+        "evidence": "Actual native HTTP response + scoped persisted effects/counts/hashes; no test body alone counted as PASS"
+      },
+      {
+        "id": "AUTHORITY-015",
+        "scenario": "requiresAck missing consent409",
+        "evidence": "Actual native HTTP response + scoped persisted effects/counts/hashes; no test body alone counted as PASS"
+      },
+      {
+        "id": "AUTHORITY-016",
+        "scenario": "stale/superseded consent409",
+        "evidence": "Actual native HTTP response + scoped persisted effects/counts/hashes; no test body alone counted as PASS"
+      },
+      {
+        "id": "AUTHORITY-017",
+        "scenario": "replay after genuine035 close returns same intent with current permitted history",
+        "evidence": "Actual native HTTP response + scoped persisted effects/counts/hashes; no test body alone counted as PASS"
+      },
+      {
+        "id": "AUTHORITY-018",
+        "scenario": "replay after genuine036 transfer with old request versions returns permitted outcome without new owner/consent admission",
+        "evidence": "Actual native HTTP response + scoped persisted effects/counts/hashes; no test body alone counted as PASS"
+      },
+      {
+        "id": "AUTHORITY-019",
+        "scenario": "replay after group revoke denied without current_version/content leak",
+        "evidence": "Actual native HTTP response + scoped persisted effects/counts/hashes; no test body alone counted as PASS"
+      },
+      {
+        "id": "AUTHORITY-020",
+        "scenario": "replay after historical group eligibility revoke denied",
+        "evidence": "Actual native HTTP response + scoped persisted effects/counts/hashes; no test body alone counted as PASS"
+      },
+      {
+        "id": "AUTHORITY-021",
+        "scenario": "replay after account disable/archive denied",
+        "evidence": "Actual native HTTP response + scoped persisted effects/counts/hashes; no test body alone counted as PASS"
+      },
+      {
+        "id": "AUTHORITY-022",
+        "scenario": "replay after route detach denied",
+        "evidence": "Actual native HTTP response + scoped persisted effects/counts/hashes; no test body alone counted as PASS"
+      },
+      {
+        "id": "AUTHORITY-023",
+        "scenario": "replay after cutoff excludes message denied",
+        "evidence": "Actual native HTTP response + scoped persisted effects/counts/hashes; no test body alone counted as PASS"
+      },
+      {
+        "id": "AUTHORITY-024",
+        "scenario": "replay after subject archive denied; no resurrection",
+        "evidence": "Actual native HTTP response + scoped persisted effects/counts/hashes; no test body alone counted as PASS"
+      },
+      {
+        "id": "AUTHORITY-025",
+        "scenario": "replay after payload producer unavailable does not call producer",
+        "evidence": "Actual native HTTP response + scoped persisted effects/counts/hashes; no test body alone counted as PASS"
+      },
+      {
+        "id": "AUTHORITY-026",
+        "scenario": "replay after payload limit changes does not call producer",
+        "evidence": "Actual native HTTP response + scoped persisted effects/counts/hashes; no test body alone counted as PASS"
+      },
+      {
+        "id": "AUTHORITY-027",
+        "scenario": "current failed outcome returned without second enqueue",
+        "evidence": "Actual native HTTP response + scoped persisted effects/counts/hashes; no test body alone counted as PASS"
+      },
+      {
+        "id": "AUTHORITY-028",
+        "scenario": "current unknown outcome returned without second enqueue",
+        "evidence": "Actual native HTTP response + scoped persisted effects/counts/hashes; no test body alone counted as PASS"
+      },
+      {
+        "id": "AUTHORITY-029",
+        "scenario": "current_attempt_id can differ from stable initial_attempt_id using labelled future-state fixture; no worker/retry claim",
+        "evidence": "Actual native HTTP response + scoped persisted effects/counts/hashes; no test body alone counted as PASS"
+      },
+      {
+        "id": "AUTHORITY-030",
+        "scenario": "restart native child and replay durable intent with reused genuine principal",
+        "evidence": "Actual native HTTP response + scoped persisted effects/counts/hashes; no test body alone counted as PASS"
+      },
+      {
+        "id": "AUTHORITY-031",
+        "scenario": "current sending outcome exactly projected without enqueue",
+        "evidence": "Actual native outcome/own persisted effects; labelled controlled setup when no owning mutation exists, never fake owning HTTP claim."
+      },
+      {
+        "id": "AUTHORITY-032",
+        "scenario": "current accepted outcome exactly projected without enqueue, no delivered claim",
+        "evidence": "Actual native outcome/own persisted effects; labelled controlled setup when no owning mutation exists, never fake owning HTTP claim."
+      },
+      {
+        "id": "AUTHORITY-033",
+        "scenario": "current delivered outcome exactly projected without enqueue",
+        "evidence": "Actual native outcome/own persisted effects; labelled controlled setup when no owning mutation exists, never fake owning HTTP claim."
+      },
+      {
+        "id": "AUTHORITY-034",
+        "scenario": "labelled missing-message/purge-equivalent fixture preserving commonledger:replay denied/no resurrection, not042purgeimplementationclaim",
+        "evidence": "Actual native outcome/own persisted effects; labelled controlled setup when no owning mutation exists, never fake owning HTTP claim."
+      },
+      {
+        "id": "AUTHORITY-035",
+        "scenario": "blocked current user denied/no effects",
+        "evidence": "Actual native outcome/own persisted effects; labelled controlled setup when no owning mutation exists, never fake owning HTTP claim."
+      },
+      {
+        "id": "AUTHORITY-036",
+        "scenario": "inactive current workspace denied/no effects",
+        "evidence": "Actual native outcome/own persisted effects; labelled controlled setup when no owning mutation exists, never fake owning HTTP claim."
+      },
+      {
+        "id": "AUTHORITY-037",
+        "scenario": "inactive current membership denied/no effects",
+        "evidence": "Actual native outcome/own persisted effects; labelled controlled setup when no owning mutation exists, never fake owning HTTP claim."
+      },
+      {
+        "id": "AUTHORITY-038",
+        "scenario": "Actual admin-to-manager downgrade removes effective access absent required group/policy; prior admin causalcontrol. Preserve another active admin. Current roles do not include blanket nonsending manager/viewer. Label synthetic role setup honestly if no existing owning mutation API.",
+        "evidence": "Actual native outcome/own persisted effects; labelled controlled setup when no owning mutation exists, never fake owning HTTP claim."
+      },
+      {
+        "id": "AUTHORITY-039",
+        "scenario": "archived selected account denies new command",
+        "evidence": "Actual native outcome/own persisted effects; labelled controlled setup when no owning mutation exists, never fake owning HTTP claim."
+      }
+    ],
+    "outgoing-native-race.spec.ts": [
+      {
+        "id": "RACE-001",
+        "scenario": "same key same payload concurrent requests: exactly one durable set and same IDs",
+        "evidence": "Actual native HTTP response + scoped persisted effects/counts/hashes; no test body alone counted as PASS"
+      },
+      {
+        "id": "RACE-002",
+        "scenario": "same key different payload concurrent requests: one winner one409",
+        "evidence": "Actual native HTTP response + scoped persisted effects/counts/hashes; no test body alone counted as PASS"
+      },
+      {
+        "id": "RACE-003",
+        "scenario": "enqueue wins before genuine035 takeover",
+        "evidence": "Actual native HTTP response + scoped persisted effects/counts/hashes; no test body alone counted as PASS"
+      },
+      {
+        "id": "RACE-004",
+        "scenario": "genuine035 takeover wins before stale enqueue",
+        "evidence": "Actual native HTTP response + scoped persisted effects/counts/hashes; no test body alone counted as PASS"
+      },
+      {
+        "id": "RACE-005",
+        "scenario": "enqueue wins before genuine035 finish(close action)",
+        "evidence": "Actual native HTTP response + scoped persisted effects/counts/hashes; no test body alone counted as PASS"
+      },
+      {
+        "id": "RACE-006",
+        "scenario": "genuine035 finish wins before stale enqueue",
+        "evidence": "Actual native HTTP response + scoped persisted effects/counts/hashes; no test body alone counted as PASS"
+      },
+      {
+        "id": "RACE-007",
+        "scenario": "enqueue wins before genuine036 transfer",
+        "evidence": "Actual native HTTP response + scoped persisted effects/counts/hashes; no test body alone counted as PASS"
+      },
+      {
+        "id": "RACE-008",
+        "scenario": "genuine036 transfer wins before stale enqueue",
+        "evidence": "Actual native HTTP response + scoped persisted effects/counts/hashes; no test body alone counted as PASS"
+      },
+      {
+        "id": "RACE-009",
+        "scenario": "enqueue wins before actual authority group revoke",
+        "evidence": "Actual native HTTP response + scoped persisted effects/counts/hashes; no test body alone counted as PASS"
+      },
+      {
+        "id": "RACE-010",
+        "scenario": "authority group revoke wins before enqueue",
+        "evidence": "Actual native HTTP response + scoped persisted effects/counts/hashes; no test body alone counted as PASS"
+      },
+      {
+        "id": "RACE-011",
+        "scenario": "enqueue wins before account disable",
+        "evidence": "Actual native HTTP response + scoped persisted effects/counts/hashes; no test body alone counted as PASS"
+      },
+      {
+        "id": "RACE-012",
+        "scenario": "account disable wins before enqueue",
+        "evidence": "Actual native HTTP response + scoped persisted effects/counts/hashes; no test body alone counted as PASS"
+      }
+    ],
+    "outgoing-native-fault.spec.ts": [
+      {
+        "id": "FAULT-001",
+        "scenario": "fault after message insert rolls entire transaction back",
+        "evidence": "Actual native HTTP response + scoped persisted effects/counts/hashes; no test body alone counted as PASS"
+      },
+      {
+        "id": "FAULT-002",
+        "scenario": "fault after initial attempt insert rolls entire transaction back",
+        "evidence": "Actual native HTTP response + scoped persisted effects/counts/hashes; no test body alone counted as PASS"
+      },
+      {
+        "id": "FAULT-003",
+        "scenario": "fault after outbox insert rolls entire transaction back",
+        "evidence": "Actual native HTTP response + scoped persisted effects/counts/hashes; no test body alone counted as PASS"
+      },
+      {
+        "id": "FAULT-004",
+        "scenario": "fault after common command insert rolls entire transaction back",
+        "evidence": "Actual native HTTP response + scoped persisted effects/counts/hashes; no test body alone counted as PASS"
+      },
+      {
+        "id": "FAULT-005",
+        "scenario": "fault after change intent insert before COMMIT rolls entire transaction back",
+        "evidence": "Actual native HTTP response + scoped persisted effects/counts/hashes; no test body alone counted as PASS"
+      },
+      {
+        "id": "FAULT-006",
+        "scenario": "real COMMIT response observed on scope PID then HTTP ACK/socket dropped; fresh-connection durability and authorized replay same IDs",
+        "evidence": "Actual native HTTP response + scoped persisted effects/counts/hashes; no test body alone counted as PASS"
+      },
+      {
+        "id": "FAULT-007",
+        "scenario": "pre-COMMIT connection failure preserves zero effects and safe outcome",
+        "evidence": "Actual native HTTP response + scoped persisted effects/counts/hashes; no test body alone counted as PASS"
+      },
+      {
+        "id": "FAULT-008",
+        "scenario": "scope/proof substituted or reused through separate actualscope denied; no foreign effects",
+        "evidence": "Actual native HTTP response + scoped persisted effects/counts/hashes; no test body alone counted as PASS"
+      }
+    ]
+  },
+  "plannedCount": 123,
+  "counts": {
+    "command": 64,
+    "authority": 39,
+    "race": 12,
+    "fault": 8
+  },
+  "required": [
+    "All123 IDs actually registered as Vitest cases; helper functions invoked by command.spec using samefixture getter. Table-driven permitted; no dormantlist/doc-as-test. SourceIDs and concreteassertions map required; report actualsource count if subvariants differ.",
+    "Four sequentialchild/spec plans and16cumulativebootstrapbudget retained; helpercasefiles notindependentspecs. No rate reset/rebootstrap onrestart; realcap+stable040key+ledger no secretoutput.",
+    "Per-case isolation/restore for account/user/membership/workspace/role/groups/policy/nativecontrols evenFAIL. Prefer fresh own subject/context+reusedgenuineprincipals; session state/versions fromactual035/036HTTP, neverrewind realversions as operationproof.",
+    "AfterEach finitecontrols reset/release and boundeddrain/settle ownpendingHTTP before nextcase/cleanup. Failure/timeout cannot silentlyleave laterwrites or count auth/setupfailure asproofPASS.",
+    "Assertions mustprove actualeffects/currentauth/no leakage/no secondqueue. Exactcurrentstate status-six, initial/currentattempt distinction, no cachedtext/version, payloadproducer notcalled onreplay. Finalpayloadrevalidate failuresdrift no durableeffect.",
+    "Nativecontention actualfalsepgtry+independentpg_locksgrantedholder PID/key/mode, notpg_blocking_pids. Genuine035takeover+close bothorders and036transfer/revoke/account operations with actualwinner and immutableoriginalauthor/session.",
+    "FAULT001..005 labelledinjectedapplicationfailure afteractualSQLcheckpoint ->rollbackall5records; not fabricatedSQLSTATEclaim. FAULT006 actualsuccessfulCOMMITresponse requestbounddrop +independentnewDBconnectiondurability/replay. FAULT007 realclient.end beforecommit actualtransportfailure. FAULT008 actualscope/proof provenance.",
+    "AUTH038 technicalclarification above; role setup labelledsynthetic and otheradminpreserved. No inventroles/grants/newproductionAPI. Media metadata controlledfixture, no realupload/decodedsize/nativeprovider/browserclaim."
+  ],
+  "scope": "Onlyexact10 test/spec/casehelpers, owncacheE2report, targetedMakeDocker testtypes/strictlint/format. NoE1/E2pre/production/sharedsource edits without exactamendment. NoAPIbuild/server/native/DBwrites/authallocations.",
+  "accountRace": "RACE011/012 actualowningfiniteIPC accountcontrol withgenuineadmin/newscope, notHTTP claim and notSQLsubstitute. Enqueue remains actualHTTP. Restoreviaowner and labellednativeConnectedmetadata only; no version/generationrewind.",
+  "providerParser": "COMMAND024actualsmall-correctlyframedunsignedbody<=16KiB401 plus ORIGINALtakeobserver requestId/byteLength; oversized401 nooriginaltake foritscorrelationId. Statusalone notboundaryproof. COMMAND023 existingordinary100kb500 ispreserved, outgoingtyped413 only.",
+  "isolation": "Actualsession/transfer/consent/bind/revoke APIs wherepresent, sharedprincipals16budget, freshowncasecontext+fullrestore/controlreset/drain evenfailure; don'tmutateforeignrows orresetIP/ledgerbudget.",
+  "next": "Return actualregistered123sourceIDs/assertioncoverage/pins/quality+finiteAPIbuild/nativecommands/runIDs/budget/closure/cleanup evidenceplan. Rootthenreviews andissuesbuild/runtimegate. No furtherbroadpreflightneeded.",
+  "canonical": "040_00144tables35SQL71refs27admissions/privatehash7dda9c143cea3abf8847de70e682a56705b9a64231af0d369b61ebe1d9ba4789 frozen"
+}

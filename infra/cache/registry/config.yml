@@ -1,0 +1,30 @@
+# CNCF Distribution (registry:3) as a Docker Hub pull-through cache.
+# Docs: https://distribution.github.io/distribution/recipes/mirror/
+version: 0.1
+
+log:
+  level: warn
+  formatter: text
+
+storage:
+  filesystem:
+    rootdirectory: /var/lib/registry
+  delete:
+    enabled: true # required for the proxy scheduler to evict expired content
+  cache:
+    blobdescriptor: inmemory
+
+http:
+  addr: :5000
+  headers:
+    X-Content-Type-Options: [nosniff]
+
+proxy:
+  remoteurl: https://registry-1.docker.io
+  ttl: 168h
+
+health:
+  storagedriver:
+    enabled: true
+    interval: 10s
+    threshold: 3

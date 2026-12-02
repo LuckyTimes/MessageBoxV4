@@ -1,0 +1,284 @@
+{
+  "task": "MB4-028",
+  "stage": "TARGET_POLICY_READER_EXACT4_PRIMARY_SOURCE_QUALITY",
+  "status": "SOURCE_QUALITY_BUILD_PASS_AWAIT_COORDINATOR_REVIEW",
+  "acceptanceComplete": false,
+  "verifiedHost": "vladimir-CompName",
+  "verifiedCwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "transport": "direct SSH taskstree-local /bin/sh login=false; no project artifacts or runtime on CLI machine",
+  "approvedPaths": [
+    "prog/apps/api/src/modules/access/application/user-group-policy.facade.ts",
+    "prog/apps/api/src/modules/access/application/current-user-group-policy.facade.ts",
+    "prog/apps/api/src/modules/access/access.module.ts",
+    "prog/apps/api/src/modules/access/index.ts"
+  ],
+  "sourcePins": [
+    {
+      "path": "prog/apps/api/src/modules/access/application/user-group-policy.facade.ts",
+      "sha256": "8a6b7153a08f9d25aad0a4d7bf87c45f6eef6b82ef18099daf925773a974d5c9",
+      "bytes": 725
+    },
+    {
+      "path": "prog/apps/api/src/modules/access/application/current-user-group-policy.facade.ts",
+      "sha256": "e25bf6c346906b370e4409b800fc5f6c7b686fc44a766fdf0097d999dab7863c",
+      "bytes": 3431
+    },
+    {
+      "path": "prog/apps/api/src/modules/access/access.module.ts",
+      "sha256": "cb7bd904be8a11d68650d69742941f7894a224058c206d75e605de9d15c1a2c5",
+      "bytes": 6535
+    },
+    {
+      "path": "prog/apps/api/src/modules/access/index.ts",
+      "sha256": "d5f098822455ae0506d1e020299eb1a7ab95ca653ed8258288ae9b637fe2a061",
+      "bytes": 2622
+    }
+  ],
+  "predecessor": "prog/.cache/messagebox-v4/MB4-032/resume-20261112/P0-primary/after.json",
+  "predecessorPinsVerifiedBeforeMutation": 1220,
+  "counts": {
+    "inputsBefore": 684,
+    "inputsAfter": 686,
+    "compiledBefore": 501,
+    "compiledAfter": 503,
+    "auxiliaryAfter": 1,
+    "migrationOutputs": 33,
+    "physicalSchemaSources": 23
+  },
+  "publicABI": {
+    "export": "#modules/access UserGroupPolicyFacade, UserGroupPolicyRequest, UserGroupPolicySnapshot",
+    "method": "read(scope: TransactionScope, permission: unknown, request: Readonly<{userId:string}>): Promise<UserGroupPolicySnapshot>",
+    "result": "Readonly<{userId:string;identityConfigVersion:string;accessConfigVersion:number;accessRevision:number;groupIds:readonly string[];policy:SendPolicySnapshot}>",
+    "requiredPermission": "Actual opaque AccessFacade user_group_policy_read, exactlyone canonical target, same live scope and tenant, rank10shared-or-stronger. Caller obtains current context and target permission through AccessFacade; no public privatefacts export.",
+    "behavior": [
+      "Canonical UUID target snapshotted before firstawait; permission exactoperation/targetcount/tenant/id validated before and after owning factsawait.",
+      "CurrentAccessFactsPort reads real target groups/fullpolicy/Accessversion; permission target supplies Identitybigint decimal string; actor Accessversion never substituted.",
+      "Before/after actor,lifecycle,membership,credential,auth,Accessrevision/config coherence and targetIdentityversion checked; missing/wrongtenant/wrongtarget denies.",
+      "Selected-empty remains selected, nestedcollections/policy/result frozen; no private Identity/account fields projected.",
+      "Protectedowner GET inherits actual027 read authorization; no writepermission or Identity update/audit/revision effects."
+    ],
+    "di": "AccessModule binds UserGroupPolicyFacade -> CurrentUserGroupPolicyFacade; exports abstract token; index exports token and DTO types only."
+  },
+  "quality": {
+    "format1": {
+      "exitCode": 2,
+      "reason": "Remote shell quoting removed TS string literal quotes in newly written code; syntax errors preserved in receipt/log and before-format-fix1 exact source copies."
+    },
+    "correction": "Added missing literal quotes in exact4 only; format2 passed. No source rule weakening, testexpectation changes, or additional paths.",
+    "format2": "PASS",
+    "productiontypes1": "PASS",
+    "testtypes1": "PASS",
+    "lint1": "PASS scoped4",
+    "build1": "PASS API build",
+    "behaviorTests": "NOT_RUN per lease",
+    "oldAcceptedCatalog12": "NOT_RERUN"
+  },
+  "deltas": {
+    "inputs": {
+      "changed": [
+        "prog/apps/api/src/modules/access/access.module.ts",
+        "prog/apps/api/src/modules/access/index.ts"
+      ],
+      "added": [
+        "prog/apps/api/src/modules/access/application/current-user-group-policy.facade.ts",
+        "prog/apps/api/src/modules/access/application/user-group-policy.facade.ts"
+      ],
+      "deleted": []
+    },
+    "generatedAfter": {
+      "changed": [
+        "prog/apps/api/dist/modules/access/access.module.js",
+        "prog/apps/api/dist/modules/access/index.js"
+      ],
+      "added": [
+        "prog/apps/api/dist/modules/access/application/current-user-group-policy.facade.js",
+        "prog/apps/api/dist/modules/access/application/user-group-policy.facade.js"
+      ],
+      "deleted": []
+    },
+    "auxiliaryAfter": {
+      "changed": [],
+      "added": [],
+      "deleted": []
+    },
+    "migrationOutputs": {
+      "changed": [],
+      "added": [],
+      "deleted": []
+    }
+  },
+  "unexpectedSourceChanges": [],
+  "schemaDrift": [],
+  "fixtureUnchanged": true,
+  "sizeLines": {
+    "prog/apps/api/src/modules/access/application/user-group-policy.facade.ts": 22,
+    "prog/apps/api/src/modules/access/application/current-user-group-policy.facade.ts": 98,
+    "prog/apps/api/src/modules/access/access.module.ts": 115,
+    "prog/apps/api/src/modules/access/index.ts": 93
+  },
+  "artifacts": [
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-028/resume-20261112/target-reader-primary/build1.exit.json",
+      "sha256": "d3f47540cafaaf7f0ab8d0638daf691a811683264136c206eb390e894cd28cb8",
+      "bytes": 353
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-028/resume-20261112/target-reader-primary/format1.exit.json",
+      "sha256": "10ecb293bac16821796e454ccba63b56616fb32ec8ee67ca04cbdc5a7635830b",
+      "bytes": 344
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-028/resume-20261112/target-reader-primary/format2.exit.json",
+      "sha256": "5d1f03cafd87411265e72ed1a03d32fa342105602de4542e23479e35f7e96ad6",
+      "bytes": 344
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-028/resume-20261112/target-reader-primary/lint1.exit.json",
+      "sha256": "c9480373ce4baf70e5527becefc52700e0e3717c3966322cf896e347251c8ff2",
+      "bytes": 340
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-028/resume-20261112/target-reader-primary/productiontypes1.exit.json",
+      "sha256": "90870b924f6395617fd1aca6569c87fbe1b5ca4558e0801c2d3372dbe3e70a70",
+      "bytes": 362
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-028/resume-20261112/target-reader-primary/testtypes1.exit.json",
+      "sha256": "e2a29455ba8716a52980b683bd9bedf847da7e0d2e02ed9cad8ee7f3d1109c92",
+      "bytes": 350
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-028/resume-20261112/target-reader-primary/build1.log",
+      "sha256": "33cebd3722146f36501d1accda703cb5ea6237cfaac2870ee9d04448161cf62c",
+      "bytes": 628
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-028/resume-20261112/target-reader-primary/format1.log",
+      "sha256": "b05566ad5a8c3271e3474abfa6fa538d19d6d3205deb43e67ab7e5c49b61c4ae",
+      "bytes": 2175
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-028/resume-20261112/target-reader-primary/format2.log",
+      "sha256": "8e70142cea9da700f21af2c600155015c1d5bbf8a2075b946e0513135ca394ad",
+      "bytes": 816
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-028/resume-20261112/target-reader-primary/lint1.log",
+      "sha256": "a93617423ef080b97114eb835a44edfb101d8d87a77b775c40e56a79e6358c19",
+      "bytes": 571
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-028/resume-20261112/target-reader-primary/productiontypes1.log",
+      "sha256": "63e756ec83616914eecf020f51fe8d2d064e6d65ef1fc0fea22d0f1347eba6fd",
+      "bytes": 603
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-028/resume-20261112/target-reader-primary/testtypes1.log",
+      "sha256": "de92043bf0924b304f03c025d52883725bb98ca985edf65150b24b6612d650bb",
+      "bytes": 571
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-028/resume-20261112/target-reader-primary/build1.stdin",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "bytes": 1
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-028/resume-20261112/target-reader-primary/format1.stdin",
+      "sha256": "f9dd4d89d15e019772ce35cc4b8abd064c5f8be4dbc5364c491759584a679ee3",
+      "bytes": 253
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-028/resume-20261112/target-reader-primary/format2.stdin",
+      "sha256": "f9dd4d89d15e019772ce35cc4b8abd064c5f8be4dbc5364c491759584a679ee3",
+      "bytes": 253
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-028/resume-20261112/target-reader-primary/lint1.stdin",
+      "sha256": "75b34747a3af667df4b5002f4f55c99c08da413ad1038c1670f43966616a9e5f",
+      "bytes": 243
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-028/resume-20261112/target-reader-primary/productiontypes1.stdin",
+      "sha256": "017cce2998668d8a72f879f6c0fc97cfda672f2e5700ba21c3ef18c636777c76",
+      "bytes": 56
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-028/resume-20261112/target-reader-primary/testtypes1.stdin",
+      "sha256": "d95ef5b8c1aa7a1ffeb8f103aca335bef5674a268a3f401b322da9e2906f8a35",
+      "bytes": 54
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-028/resume-20261112/target-reader-primary/before.json",
+      "sha256": "c298abb5ae8f27b2eb6e54421d98a478fe55dcb94b68b1fb32bd5aa45c296c3b",
+      "bytes": 240550
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-028/resume-20261112/target-reader-primary/after.json",
+      "sha256": "89704393e29bb0f3f6b22da4f702c700544e97860df8d6747c7ed71f96949b60",
+      "bytes": 259881
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-028/resume-20261112/target-reader-primary/preimages.json",
+      "sha256": "63607d46e629c15b8b1c704058092971935c661c98479d3fb37d2a127afa0d4e",
+      "bytes": 417
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-028/resume-20261112/target-reader-primary/final-diffs/access.module.ts.diff",
+      "sha256": "67f881b86538d22a5f8496a66e32c1dd09ad94b6e68e7ae65f00409f7df2c6ec",
+      "bytes": 1075
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-028/resume-20261112/target-reader-primary/final-diffs/current-user-group-policy.facade.ts.diff",
+      "sha256": "e43df6b4310afbbb8a6b632b8733470bcbbfc6654d0624ff68bdf9fd75ff7634",
+      "bytes": 3723
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-028/resume-20261112/target-reader-primary/final-diffs/index.ts.diff",
+      "sha256": "e1e132c18298566346a320ade758f02feb9ebedc10e4b9dd25dd6024acf456ef",
+      "bytes": 383
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-028/resume-20261112/target-reader-primary/final-diffs/user-group-policy.facade.ts.diff",
+      "sha256": "9957d951d78f749ac719a800b6577ff5328076e65f02f5c9605b5b720f0c3b28",
+      "bytes": 925
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-028/resume-20261112/target-reader-primary/preimages/prog/apps/api/src/modules/access/access.module.ts",
+      "sha256": "aec29b2ca8adb32e1380031cb0dde74ab4410a6361decbabbf23e0c102d1b6be",
+      "bytes": 6247
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-028/resume-20261112/target-reader-primary/preimages/prog/apps/api/src/modules/access/index.ts",
+      "sha256": "d80be72f5c14a6fd4248ec9a0ebd4b1df934c9afa7f7868d5944497b526ae485",
+      "bytes": 2472
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-028/resume-20261112/target-reader-primary/before-format-fix1/prog/apps/api/src/modules/access/access.module.ts",
+      "sha256": "71f203584f0b3b52bf56c45c254561577d44da06d7cb86601dcc9f481a12d92a",
+      "bytes": 6531
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-028/resume-20261112/target-reader-primary/before-format-fix1/prog/apps/api/src/modules/access/application/current-user-group-policy.facade.ts",
+      "sha256": "9e1d532a498040c7819c663f5f862437ee8e4af68d995da56c345bf6e2b5ed42",
+      "bytes": 3395
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-028/resume-20261112/target-reader-primary/before-format-fix1/prog/apps/api/src/modules/access/application/user-group-policy.facade.ts",
+      "sha256": "343663e70de716010820cf32cbff511788a2387d657568fc927133615b5e8a84",
+      "bytes": 721
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-028/resume-20261112/target-reader-primary/before-format-fix1/prog/apps/api/src/modules/access/index.ts",
+      "sha256": "f124de017b62696f2a65beb2c4b0c82ba732fc42804186bc245f5b3e9c094032",
+      "bytes": 2620
+    }
+  ],
+  "noActions": [
+    "DB/DDL/migration generation/application",
+    "provider/browser traffic",
+    "Git",
+    "other owner/source/config/sharedmetadata writes",
+    "new task/delegation or wholeproduct integrationphase"
+  ],
+  "remainingScope": "Reader partialmilestone only; target mutations/assignments/nonempty selection/deletion/eligibility and meaningful runtime acceptance remain own028 work documented in remaining-own-scope preflight.032 can consume actual ABI after root review; no full028Done claimed."
+}

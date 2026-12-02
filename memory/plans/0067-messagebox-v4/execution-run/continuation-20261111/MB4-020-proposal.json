@@ -1,0 +1,11 @@
+{
+  "task": "MB4-020",
+  "status": "scope_decision_needed",
+  "finding": "platform-provisioning.spec.ts imports private workspaces provisioning SQL; lint rejects this. Runtime fixture needs actual pinned owning statements.",
+  "proposal": "Authorize test fixture seam in owning workspaces test infrastructure or narrowly relocate technical spec to authorized integration test path with test-only composition. Do not weaken production import lint, duplicate SQL or expose private SQL via module public API.",
+  "blockedOtherTasks": [
+    "MB4-026 platform auth write executors/DI absent; four operations remain typed fail closed and no writes are activated.",
+    "MB4-023 actual platform workspace lifecycle integration must pass owner tests."
+  ],
+  "current": "API source/test tsc PASS; unrelated module lint failures remain; own purpose complexity and void callback corrected. Serial core DB reruns in progress."
+}

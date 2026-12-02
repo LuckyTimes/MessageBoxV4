@@ -1,0 +1,421 @@
+{
+  "taskId": "MB4-022",
+  "revision": "astra-medium-2026-11-09-security-account-storage",
+  "status": "http_security_and_account_storage_verified_pending_connections_authority",
+  "acceptanceComplete": false,
+  "artifactReadyForDownstream": false,
+  "host": "vladimir-CompName",
+  "sshHost": "taskstree-local",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "shell": "/bin/sh",
+  "login": false,
+  "timestamp": "2026-11-09T19:46:26.154711+00:00",
+  "authority": "Parent /root current-session approved A1+A2 and standard A3 only; original named scope and prior mapper/spec amendments. B, global security four paths and account-log throttle not implemented.; same-task continuation approved apps/api/test/integration/audit.spec.ts test-only assembly; production source freeze preserved.",
+  "implemented": [
+    "Safe own-data-field diagnostic projection with closed enums; descriptor/proxy failure containment; no nested serialization or raw Error forwarding",
+    "Explicit server correlation context and Nest sink; sink failure result and nonrecursive bounded counter",
+    "Bounded aggregate metrics with 1022 dimension series plus two reserved counters; no identifiers as dimensions; finite measurements only",
+    "Append-only public AuditFacade.execute(scope,binding,event), owning same-transaction savepoint; staged never means committed; fatal transaction errors propagate",
+    "Tenant-bound occurrence dedupe/conflict repository, safe fixed-field mapping, owned audit.events table, tenant INSERT/SELECT policies; no UPDATE/DELETE policy",
+    "Public module DI is defined; app composition and migration not touched"
+  ],
+  "checks": [
+    {
+      "name": "scoped_eslint",
+      "status": "PASS",
+      "command": "make -C prog SHELL=/bin/sh sh (Docker pnpm exec eslint apps/api/src/platform/logging apps/api/src/modules/audit)",
+      "evidence": ".cache/messagebox-v4/MB4-022/static-final.log"
+    },
+    {
+      "name": "redaction",
+      "status": "PASS",
+      "command": "make -C prog SHELL=/bin/sh test F=apps/api/src/platform/logging/redaction.spec.ts TASK_ID=MB4-022 RUN_ID=redaction-4 SEED=mb4-022",
+      "selected": 6,
+      "executed": 6,
+      "passed": 6,
+      "skipped": 0,
+      "evidence": ".cache/messagebox-v4/MB4-022/redaction-4/summary.json"
+    },
+    {
+      "name": "audit_stage",
+      "status": "PASS",
+      "selected": 5,
+      "executed": 5,
+      "passed": 5,
+      "skipped": 0,
+      "evidence": ".cache/messagebox-v4/MB4-022/audit-stage-2/summary.json",
+      "command": "make -C prog SHELL=/bin/sh test F=apps/api/src/modules/audit/application/record-event.spec.ts TASK_ID=MB4-022 RUN_ID=audit-stage-2 SEED=mb4-022"
+    },
+    {
+      "name": "api_typecheck",
+      "status": "BLOCKED_OTHER_ACTIVE_SCOPE",
+      "command": "make -C prog SHELL=/bin/sh sh (Docker pnpm exec tsc -p apps/api/tsconfig.json --noEmit)",
+      "evidence": ".cache/messagebox-v4/MB4-022/static-final.log",
+      "error": "Only workspaces/application/workspace-lifecycle.facade.ts unused WorkspaceVersionConflictError at final snapshot; owner023 notified. Earlier active027/025/020 WIP failures retained in logs. No022 diagnostic in final snapshot."
+    },
+    {
+      "name": "real_database_audit",
+      "status": "PASS",
+      "command": "make -C prog SHELL=/bin/sh test F=apps/api/test/integration/audit.spec.ts TASK_ID=MB4-022 RUN_ID=real-db-2 SEED=mb4-022-generated",
+      "selected": 10,
+      "executed": 10,
+      "passed": 10,
+      "failed": 0,
+      "skipped": 0,
+      "evidence": ".cache/messagebox-v4/MB4-022/real-db-2/summary.json",
+      "assertions": [
+        "persist only after caller commit",
+        "caller rollback removes staged event",
+        "concurrent duplicate yields exactly one row",
+        "conflicting occurrence reuse preserves original",
+        "equal ids in A/B remain tenant isolated",
+        "RLS rejects cross-tenant insertion",
+        "runtime UPDATE denied",
+        "runtime DELETE denied",
+        "23505 optional insert rolls back savepoint and outer transaction can commit",
+        "FORCE+ENABLE RLS, runtime nonowner/nonbypass, migrator owner"
+      ]
+    },
+    {
+      "name": "integration_static",
+      "status": "PASS",
+      "command": "make -C prog SHELL=/bin/sh sh (Docker pnpm exec eslint apps/api/test/integration/audit.spec.ts; pnpm exec tsc -p apps/api/tsconfig.test.json --noEmit)",
+      "evidence": ".cache/messagebox-v4/MB4-022/db-static-2.log",
+      "note": "After replacing test helper alias by direct source import, repeated ESLint PASS in db-static-3.log; no production edit."
+    },
+    {
+      "name": "generated_batch_hash_verification",
+      "status": "PASS",
+      "evidence": ".cache/messagebox-v4/MB4-020/generated-batch.json",
+      "note": "All five file hashes independently compared to actual files; source audit table hash unchanged701d7f654a02414913a3518e58d5b0697a5f7071ae25a2ab6c3cd948b60b0e1b"
+    }
+  ],
+  "limitations": [
+    "No HTTP error/logger wiring or end-to-end correlation proof;017 owns bootstrap/filter lease.",
+    "No account-log nullable explicit dedupe/30s bucket plus rolling throttle implementation; only standard business audit occurrence identity exists.",
+    "No platform-security global INSERT path: exact sealed-purpose020 executor and four-path scope still pending.",
+    "No real send/revoke/migration/SSO producer integration, live providers, cutover, retention, monitoring exporter or browse routes.",
+    "Synchronous Nest/stdout sink may block; no cancellation or finite output latency guarantee.",
+    "Diagnostic metrics currently expose operation/surface/outcome/reason, not provider-specific labels.",
+    "RealDB tests cover standard audit only. Unknown-commit/connection-loss behavior remains020 evidence, not new022 fault injection; no global/security/account-log parity acceptance claimed.",
+    "Vitest #platform helper import initially resolved stale dist while TypeScript saw source; test assembly now imports helper explicitly from source. Owner021 notified to audit general alias behavior; standard audit repository/usecase/table and020 fixture are direct source imports in this integration spec."
+  ],
+  "next": [
+    "Review HTTP error/logger wiring and correlation evidence with017/021",
+    "Review unresolved global append and account-log throttle semantics and exact code scopes",
+    "Complete remaining task-specific acceptance before marking done"
+  ],
+  "changedPaths": [
+    "prog/apps/api/src/platform/logging/logger.ts",
+    "prog/apps/api/src/platform/logging/metrics.ts",
+    "prog/apps/api/src/platform/logging/redaction.spec.ts",
+    "prog/apps/api/src/platform/logging/redaction.ts",
+    "prog/apps/api/src/modules/audit/application/audit.facade.ts",
+    "prog/apps/api/src/modules/audit/application/record-event.spec.ts",
+    "prog/apps/api/src/modules/audit/application/record-event.ts",
+    "prog/apps/api/src/modules/audit/audit.module.ts",
+    "prog/apps/api/src/modules/audit/domain/audit-event.ts",
+    "prog/apps/api/src/modules/audit/index.ts",
+    "prog/apps/api/src/modules/audit/infrastructure/persistence/audit-event.mapper.ts",
+    "prog/apps/api/src/modules/audit/infrastructure/persistence/audit-event.table.ts",
+    "prog/apps/api/src/modules/audit/infrastructure/persistence/drizzle-audit.repository.ts",
+    "prog/apps/api/test/integration/audit.spec.ts"
+  ],
+  "fileHashes": [
+    {
+      "path": "prog/apps/api/src/platform/logging/logger.ts",
+      "sha256": "9966f2011f903b0a47e9e67eb519e4184dda6c1fe494865ea8721699ceab06ee"
+    },
+    {
+      "path": "prog/apps/api/src/platform/logging/metrics.ts",
+      "sha256": "23e078071e87c007ae8bfd50eaae053fbfdad682eaf6d798dab1a178846c17ed"
+    },
+    {
+      "path": "prog/apps/api/src/platform/logging/redaction.spec.ts",
+      "sha256": "852fa5763fb17a598cf436badeb6c4eb3f9ad7a12d97c0645f1ee56a6394e1c5"
+    },
+    {
+      "path": "prog/apps/api/src/platform/logging/redaction.ts",
+      "sha256": "74cd1e9dbc5d119c20c42a1ccb4a18eca60cf9665639cb67097aa732f7c5bc74"
+    },
+    {
+      "path": "prog/apps/api/src/modules/audit/application/audit.facade.ts",
+      "sha256": "047df955bcf174e0ff2564ac1d3079c04c826053b6863fb1f58ecfe747f70400"
+    },
+    {
+      "path": "prog/apps/api/src/modules/audit/application/record-event.spec.ts",
+      "sha256": "0198554ca69262c7495b7d86af3ad5db9171778920f3087cd001055159d31aab"
+    },
+    {
+      "path": "prog/apps/api/src/modules/audit/application/record-event.ts",
+      "sha256": "d8d3d76c54422adad51c55dfbd61148ac7abfa406de810676a23cc7ba7ae0c5e"
+    },
+    {
+      "path": "prog/apps/api/src/modules/audit/audit.module.ts",
+      "sha256": "d03e13c8101d14b4aee1ccb4f4084336d79cbc72e9866493460b089ff8c19972"
+    },
+    {
+      "path": "prog/apps/api/src/modules/audit/domain/audit-event.ts",
+      "sha256": "0b10190ee10bc9c1c58673fbc32c68205183be2336f18928e51a9237203d4c6c"
+    },
+    {
+      "path": "prog/apps/api/src/modules/audit/index.ts",
+      "sha256": "062cbf0a9ff5b678ee9459510eff3d0cc8ae1cdf979a3d1658630d5b9f69e4fb"
+    },
+    {
+      "path": "prog/apps/api/src/modules/audit/infrastructure/persistence/audit-event.mapper.ts",
+      "sha256": "6a41b7d36a2dd3640d4894a8ba18a837c5d217b0d6fb5fc47835e9acc88e47ed"
+    },
+    {
+      "path": "prog/apps/api/src/modules/audit/infrastructure/persistence/audit-event.table.ts",
+      "sha256": "701d7f654a02414913a3518e58d5b0697a5f7071ae25a2ab6c3cd948b60b0e1b"
+    },
+    {
+      "path": "prog/apps/api/src/modules/audit/infrastructure/persistence/drizzle-audit.repository.ts",
+      "sha256": "18d703d78355f0cc92766c2d415d5a7c42e120ed6b8e7977a08fcca22b2ef58b"
+    },
+    {
+      "path": "prog/apps/api/test/integration/audit.spec.ts",
+      "sha256": "093e8a5ac927549ae0480941221f76c874d025e4c92f1ca8d0c42d3e4ea2ba0c"
+    }
+  ],
+  "memoryUpdated": "Own task report only; shared status/registry/dashboard owned by coordinator",
+  "attempts": {
+    "lintFailed": 1,
+    "lintFinal": "PASS",
+    "apiTypecheckFailed": 3,
+    "apiTypecheckFailures": "Other active tasks; owners notified. No rules weakened.",
+    "testHarnessSetupRejected": 2,
+    "testAssertionsFailed": 0,
+    "realDBFailures": 1,
+    "realDBFailureCause": "Three assertions blocked by sqlState helper stale-dist import; corrected direct source import; all10passed second run.",
+    "integrationStaticFailures": 1
+  },
+  "playbooks": "Absent per verified parent/project context; no other project rules substituted",
+  "generationInputs": {
+    "tableDefinition": "apps/api/src/modules/audit/infrastructure/persistence/audit-event.table.ts",
+    "sha256": "701d7f654a02414913a3518e58d5b0697a5f7071ae25a2ab6c3cd948b60b0e1b",
+    "objects": [
+      "audit schema",
+      "audit.events table",
+      "tenant_id+id primary key",
+      "events_tenant_time_id_idx",
+      "events_tenant_actor_idx",
+      "events_tenant_entity_idx",
+      "events_tenant_select policy",
+      "events_tenant_insert policy"
+    ],
+    "additionalRequiredGeneratedDdl": "FORCE ROW LEVEL SECURITY; runtime-role INSERT/SELECT only, no UPDATE/DELETE. Tool support pending020; never hand-edit generated SQL.",
+    "notIncluded": [
+      "global platform security table",
+      "account diagnostics journal/throttle"
+    ],
+    "generationExecuted": true,
+    "compositionExecuted": false,
+    "lease": "022_023_028 batch applied by020; no migration edits by022",
+    "generationOwner": "MB4-020 under coordinator batch lease",
+    "evidence": ".cache/messagebox-v4/MB4-020/generated-batch.json",
+    "verification": ".cache/messagebox-v4/MB4-020/migration-verification.json"
+  },
+  "dependencyMessages": [
+    "023 reports removing last observed unused import; no new typecheck result claimed.",
+    "020 accepted explicit binding pass and confirms savepoint250ms timer implementation; behavior remains020-owned."
+  ],
+  "evidenceHashes": [
+    {
+      "path": ".cache/messagebox-v4/MB4-022/redaction-4/summary.json",
+      "sha256": "4d77078c4c4cfd9d4c0e10f810c159c9e11e6329bdcb48de428ba1434e027666"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-022/audit-stage-2/summary.json",
+      "sha256": "b106a3cd956739130f0026559f1090b134143c1c0567ce06082eef163306e31b"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-022/static-final.log",
+      "sha256": "66feb3785c7f8c856f04fd2c6b37b2b5bb8f4785305a5f2117a919f52732dedd"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-022/real-db-2/summary.json",
+      "sha256": "76923a042cd4064a790b0738251c2f21d76370eac9baa6db3ed9fe9bc9d83ca2"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-022/db-static-2.log",
+      "sha256": "23b853f07ddc1c29f0bcded9724e955daf2a63a57f96006535dd428f220dbf43"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-022/db-static-3.log",
+      "sha256": "b559beac003a36028677a6faa0f820c12cfe0a6ca76b084a2f58bf9d2649c63f"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-020/generated-batch.json",
+      "sha256": "a7f255fc7d7af5ee7b59768d72be936b34a5d1888b074372e05e8590b468dda4"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-020/migration-verification.json",
+      "sha256": "e37302bd29fa4bba4c682eafa81d2c6ccc12e9ea0c8318e1b6b56e61aa2eacf3"
+    }
+  ],
+  "testOnlyScopeMove": "Own new untested infrastructure spec removed after explicit parent approval; final single integration/audit.spec.ts placement preserves production layer restrictions.",
+  "astraMediumContinuation": {
+    "at": "2026-11-09T20:46:43.568535+00:00",
+    "host": "vladimir-CompName",
+    "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+    "status": "authorized_stages_implemented_verified_with_remaining_fulltask_dependencies",
+    "http": {
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0,
+      "evidence": "prog/.cache/messagebox-v4/MB4-022/http-astra-3/summary.json",
+      "command": "make -C prog SHELL=/bin/sh test F=apps/api/test/integration/audit-http.spec.ts TASK_ID=MB4-022 RUN_ID=http-astra-3 SEED=MB4-D10-1",
+      "initialRejectedSeed": "mb4-022; no cases executed",
+      "postRunDrift": [
+        "packages/contracts/src/messagebox/workspace-lifecycle.ts"
+      ],
+      "currentSourceAcceptance": "Root accepts component snapshotPASS with exacthash and postrun workspace-lifecycle.ts drift; no further rerun solelysharedchanges. Finalaggregate requires stablefeature."
+    },
+    "security": {
+      "adapterWired": true,
+      "databaseTests": {
+        "passed": 8,
+        "failed": 0,
+        "skipped": 0,
+        "sourceDrift": [],
+        "evidence": "prog/.cache/messagebox-v4/MB4-022/security-astra-2/summary.json",
+        "command": "make -C prog SHELL=/bin/sh test F=apps/api/test/integration/platform-security-audit.spec.ts TASK_ID=MB4-022 RUN_ID=security-astra-2 SEED=MB4-D10-1",
+        "revisionNote": "Second run improves status-rejection test by registering valid pinned SQL first, eliminating missing-registry false positive."
+      },
+      "oldSqlProposalHash": "ed6a1d2cfe79d8ba2ab7526a7f36eb78f3e59b63c761602e9088bbd8d9732676",
+      "oldProposalStatus": "Exact text not persisted by prior agents; superseded with explicit root approval",
+      "newSqlHash": "c4c766f07c0fe390a4bca34dddc6b0bf57eb5f58f99c4e227d3b818565c86e5f",
+      "sql": "INSERT INTO audit.platform_security_failures (id,action,reason,http_status,correlation_id) VALUES ($1,$2,$3,$4,$5)",
+      "identityInvariant": "tenant_id/actor_id default NULL; CHECK both NULL; runtime INSERT only; no UPDATE DELETE SELECT grants"
+    },
+    "static": {
+      "eslint": "PASS all audit production+HTTP+security+account specs; latest account spec evidence astra-account-spec-static-1.log",
+      "types": "PASS full apps/api/tsconfig.test.json --noEmit; astra-types-final.log",
+      "priorFailuresPreserved": [
+        "initialwrongseed_noexecution",
+        "bootstrap WIP syntax026",
+        "control020 index signature",
+        "access028 identity facade WIP",
+        "access027 race callback WIP",
+        "account mapper missing return+appendlinecount corrected",
+        "account test inferred literal bindings corrected"
+      ]
+    },
+    "accountStorage": {
+      "status": "storage_only_verified11_of11",
+      "authority": "No public callable account facade until actual Connections owning account proof; no account existence inference",
+      "sourceRoot": "/home/vladimir/Documents/MessageBox/worktrees/v3",
+      "sourceReadOnly": true,
+      "callSites": [
+        "Store.php82,84-96,229,250",
+        "Api.php49,171",
+        "Worker.php14,20-39,108,115,117",
+        "Transport.php23,26"
+      ],
+      "catalogue": [
+        "account_create",
+        "account_update",
+        "account_delete",
+        "message_history",
+        "message_live",
+        "message_status",
+        "account_state",
+        "auth_command",
+        "account_stop",
+        "media_load",
+        "pipeline_refresh",
+        "pipeline_events",
+        "pipeline_ack",
+        "pipeline_media"
+      ],
+      "sourceOperation": "Unrestricted source string; target closed catalogue is only observed internal producers, not full source arbitrary input parity",
+      "sourceThrottle": "nullable md5 explicitdedupe; throttle replaces with sha256(operation:code:floor(time/30)); rolling NOT EXISTS newer than30seconds; scoped account unique dedupe",
+      "limitations": "Storagetests synthetic authority only. RealConnections proof, authorized producers and own250ms production orchestrator remain pending.",
+      "canonicalLock": "Root approved rank20 exclusive namespace account with tenant+account; acquire10S then20X. No50 used. Future Connections must share namespace. Never retain business lock into separate diagnostic transaction.",
+      "duration": "Storage test callers start separate250ms TransactionRunner request dbOnlyAttempts1 after known outcome; production orchestration intentionally absent until Connections owning account grant",
+      "dedupe": "MD5 exact source explicit occurrence; null remains null; SHA256 throttle bucket from fresh DB clock; rolling30s predicate serialized by accountX",
+      "tableSha256": "eca0307165103905c4befe9dcf645e76de66b7b8a60d415d5700e92cc977f4be",
+      "grants": "FORCE/ENABLE RLS runtime INSERT/SELECT only; tenant SELECT/INSERT policies; no UPDATE DELETE",
+      "sourceHead": "c5148946340d06c9549ea3a539daab723c88fad5",
+      "sourceHashes": {
+        "solutions/messagebox/service/src/Store.php": "499c22253a4b3d31cd8f6445b7f93a5129efba89e4ed87d4712baf9d1091beb8",
+        "solutions/messagebox/service/src/Api.php": "9f574df458f66cf69cb91afec31ae10433b9c40dfcb865e6fdc89c90971b53d2",
+        "solutions/messagebox/service/src/Worker.php": "0bdafa596d25977fc88d6dc6c21b28aa70abb928882dc1a7f423660268cb2cc7",
+        "solutions/messagebox/service/src/Transport.php": "8d19ce79a92e18b7523a0e0077012f0a23335b3bd3ff5160a1a1498e346791e8"
+      },
+      "tests": {
+        "passed": 11,
+        "failed": 0,
+        "skipped": 0,
+        "sourceDrift": [],
+        "evidence": "prog/.cache/messagebox-v4/MB4-022/account-astra-1/summary.json",
+        "command": "make -C prog SHELL=/bin/sh test F=apps/api/test/integration/account-log.spec.ts TASK_ID=MB4-022 RUN_ID=account-astra-1 SEED=MB4-D10-1"
+      },
+      "migration": "020 applied0008/0009 synthetic account_logs; generated migrations untouched022"
+    },
+    "fileHashes": {
+      "prog/apps/api/src/main.ts": "8bf6f10bf1fd36cf19c65d89ab7dca3e266275e0ac7faf71dbe4a25b9dde1065",
+      "prog/apps/api/src/app.module.ts": "84617a2814f4f48177a34b3916ba41dce4d011571ddcf7b9b539a258dc2a73df",
+      "prog/apps/api/src/platform/http/errors.ts": "5cbfdc2a196dba2c76745e9c82993beadf434ec22e64b70568b53e9869c7bdbe",
+      "prog/apps/api/src/platform/logging/logger.ts": "dbc8ceec6b4772e5700bc6e771ad6fc9b9d1e4c42847b8121ff094eeaa9029cb",
+      "prog/apps/api/test/integration/audit-http.spec.ts": "47be29caa55f45cb6ae1574dafe53099345557bf27fc20a7f553a6e5fc481267",
+      "prog/apps/api/src/modules/audit/application/platform-security-audit.port.ts": "879afea32b28d968f6fd6315e6e5a042f3a84733597d24f2b5bcb5e5f9d273d6",
+      "prog/apps/api/src/modules/audit/infrastructure/persistence/platform-security-failure.mapper.ts": "1b2676205114c5ae95f592cdd5b4fca6f00010bad61b14e16495d34f933e529a",
+      "prog/apps/api/src/modules/audit/infrastructure/persistence/platform-security-failure.table.ts": "44c1991b54c589083ed44639b27e9ccf2231de3a72a1b857807566e7ea4b3418",
+      "prog/apps/api/src/modules/audit/infrastructure/persistence/drizzle-platform-security.repository.ts": "fb490bfbbdb02abb45cd1bfc0449757055927ac63d35b75705de1d440b70269c",
+      "prog/apps/api/src/modules/audit/audit.module.ts": "639eba77a475eaba71a94132ff81a10de1621909f869147d4b1d090625e132da",
+      "prog/apps/api/src/modules/audit/index.ts": "e2b6670cd9d60c459cac6c5ad1b26061c9d6d46f462ef4f12cc2c1bc7e1de974",
+      "prog/apps/api/test/integration/platform-security-audit.spec.ts": "1d4894d13c314839556f3dbaa099554fa11db01e0f14655b2bcf6e2e77ded732",
+      "prog/apps/api/src/modules/audit/application/account-log.facade.ts": "8c47fbd1eaa90df5eb829cf32f60af837e86c5aaaf3b0f85033488c535c155fd",
+      "prog/apps/api/src/modules/audit/infrastructure/persistence/account-log.table.ts": "eca0307165103905c4befe9dcf645e76de66b7b8a60d415d5700e92cc977f4be",
+      "prog/apps/api/src/modules/audit/infrastructure/persistence/account-log.mapper.ts": "2c62f583f41bec2b3f4659291c05f3d97f062fa592764fe06ca6922c989ed51c",
+      "prog/apps/api/src/modules/audit/infrastructure/persistence/drizzle-account-log.repository.ts": "e4b2cf94032b3e2a3c60def505782bf14833b271907115f32837e79d5a557dce",
+      "prog/apps/api/test/integration/account-log.spec.ts": "4122f702bc896f1d32b51a1640741661d19cd3473c26f9170b901ee5b356b233"
+    },
+    "limitations": [
+      "Actual HTTP test runs real Nest synthetic module with production filter/logger, not full AppModule auth routes or compiled production image.",
+      "No real send/revoke/migration/SSO producer integration claimed.",
+      "Account storage has no public module export, module provider or callable façade: genuine Connections tenant/account authority absent.",
+      "No production accountlog own250ms orchestration before genuine authority; no stale usersession authority invented.",
+      "No account-log read API, retention, cleanup, or imported source-provider identity; other producers not inspected.",
+      "Task acceptanceComplete false; partial behavior only."
+    ],
+    "currentAuthority": "Root approved HTTPwiring+four securitypaths+module/index+securityspec and five account storagepaths; root approved canonical account rank20X and020 generated storage migration; earlier authority field is preserved historical stage.",
+    "evidenceHashes": {
+      "prog/.cache/messagebox-v4/MB4-022/http-astra-3/summary.json": "256c4b7dbb23ddd089b9b8a3b8bc38ac02c706be79ed8d3aa14dd68c1cf85da8",
+      "prog/.cache/messagebox-v4/MB4-022/security-astra-2/summary.json": "ae0eef77e1c034f9dc75e37fd121edf1a8717c1aec5b47df9426c6e2ffa250f6",
+      "prog/.cache/messagebox-v4/MB4-022/account-astra-1/summary.json": "a9bf08b6b93a6ae77f79fcb8fa5d16a9b51eafe798f5dea3e9ef0b6ffb607db8"
+    },
+    "componentReady": {
+      "httpSnapshot": true,
+      "securityActualStorage": true,
+      "accountInternalStorage": true,
+      "fullAccountAuthorization": false
+    },
+    "leases": "Released main/app/errors and audit/module/index; only same-task defect corrections require renewedcoordination."
+  },
+  "contactProducerContinuation": {
+    "sourceConfirmation": "033 confirmed V3 Store.php30 audit($u,contact:create,$id); sourceSHA499c22253a4b3d31cd8f6445b7f93a5129efba89e4ed87d4712baf9d1091beb8",
+    "enum": "contact.create",
+    "projection": "Existing copyAuditEvent only knownmetadata, no displayName/phones; existing record-event first test checks extraPII removed",
+    "unit": "contact-enum-1:5/5 PASS",
+    "reader": "readHttpCorrelation(request) exports only serverUUID from privateSymbol nonenumerable immutable own data; assignCorrelation idempotent; noheaders/getters",
+    "http": "correlation-reader-2:6/6 PASS,zero skipped,sourceDrift empty; frozen033contacts and024barrel edits precededcapture",
+    "sourceFrozen": true,
+    "hashes": {
+      "prog/apps/api/src/platform/http/errors.ts": "50e2cb5c1f236ad901de9420561ef97de344aea694c28f4065c96789c6444e1d",
+      "prog/apps/api/src/modules/audit/domain/audit-event.ts": "f3b204d303381bc354702f91b9517ca5e7759777442b23ec67e09f6fb1a65c82",
+      "prog/apps/api/src/modules/audit/application/record-event.spec.ts": "4753be0f3c467c0c38137036803c65ff3bc0b6f1225b1a3ff091a05fe44b3f54",
+      "prog/apps/api/test/integration/audit-http.spec.ts": "b8c2c12873eb6fb816995671d9acc005ba012d9a86a296c166883248fe762514"
+    },
+    "httpEvidence": "prog/.cache/messagebox-v4/MB4-022/correlation-reader-2/summary.json",
+    "initialHttpDrift": "correlation-reader-1:6assertionsPASS aggregateFAIL due033contacts duringrun preserved",
+    "leases": "All022source frozen and released for027compiledDIbuild; no moreproduction/spec edits planned",
+    "evidenceHashes": {
+      "prog/.cache/messagebox-v4/MB4-022/contact-enum-1/summary.json": "f27b25e4dd73ca59a8410172ff6350364ff5b097fe50c800a9b8f2d40ba45c9b",
+      "prog/.cache/messagebox-v4/MB4-022/correlation-reader-2/summary.json": "389532824c7e8f6cdbc45a62d9615640911d4f0deb4c07d37a495d3a9db3f517"
+    }
+  }
+}

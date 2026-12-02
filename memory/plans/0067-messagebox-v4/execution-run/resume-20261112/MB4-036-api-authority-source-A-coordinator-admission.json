@@ -1,0 +1,79 @@
+{
+  "task": "MB4-036",
+  "at": "2026-11-13T04:30:26.497614+00:00",
+  "status": "APPROVED_CONCRETE_API_DATA_AUTHORITY_AND_SOURCE_A",
+  "decisionMaker": "/root delegatedcoordinator; no inventedownersignature",
+  "sourceA": [
+    {
+      "path": "packages/contracts/src/messagebox/dialog-transfer.ts",
+      "preimage_sha256": null
+    },
+    {
+      "path": "apps/api/src/modules/messaging/domain/dialog-transfer.ts",
+      "preimage_sha256": null
+    },
+    {
+      "path": "apps/api/src/modules/messaging/infrastructure/persistence/dialog-transfer.table.ts",
+      "preimage_sha256": null
+    },
+    {
+      "path": "apps/api/src/modules/access/application/session-resource-authority.ts",
+      "preimage_sha256": "7cc8cc353809a7935780fa80a2a70d697d7c4179f90b34d24af1de47bd9f487f"
+    },
+    {
+      "path": "apps/api/src/modules/access/infrastructure/current-session-resource-authority.ts",
+      "preimage_sha256": "befc7c9dd0b5cfc8bc0568cf397a1aaea267bbb6851d6c87f881dd963f3abcb9"
+    },
+    {
+      "path": "apps/api/src/modules/access/infrastructure/session-resource-policy.ts",
+      "preimage_sha256": null
+    },
+    {
+      "path": "apps/api/src/modules/messaging/application/dialog-transfer.ts",
+      "preimage_sha256": null
+    }
+  ],
+  "api": {
+    "base": "/api/v1/subjects/:id",
+    "get": "GET /transfer-state strictUUID/emptyquery/nopayload200no-store; currentversions/targets{id,name}/requires_ack andeligibleactualconversation/accountcandidate IDs only; noadminmetadata",
+    "transfer": "POST /transfers strictbody{idempotency_key,expected_version,expected_assignment_version,dialog_generation,target_group_id},200no-store discriminated transferred{outcome:subject_id/version,current:freshsafestate} or access_revoked withnoresource/versions/target",
+    "consent": "POST /channel-consents strictbody{idempotency_key,expected_assignment_version,dialog_generation,session_id,conversation_id,account_id};200no-store acknowledgementreference consent_id/consent_version/assignment_version/account_id, dataonlynotpermit",
+    "auth": "OriginalLocalMutationSessionFacade rawheaders+CSRF capturedbeforeawait/finalrevalidate/finallyfinish; noBearer/bodytenant/roleauthority"
+  },
+  "authority": {
+    "producer": "ExistingDrizzleDialogSessionsRepository.load remainssoleopaqueSessionResourceIssuer; no secondissuer/mockproof",
+    "transfer": "Addtransfer action; currentACL/existing same-tenantdestination; manager/supervisor/admin, noownactive/admin gate andtargetnotactor membershiplimited",
+    "consent": "Addchannel_consent; currentACL+exactownactivesession/assignment/generation; actualconversation/account/subject linkage andfreshReplyPolicy mandatory",
+    "targets": "DataonlyAccessownedGroupCatalog query viaopaquegenuinereplaypermission revalidatebeforeafter; no foreignSQL/deepimports",
+    "capExtraction": "Newsession-resource-policy internalhelper; existingaccess/claim/close/markread algorithms unchanged, declaration/importextractiondiff auditable"
+  },
+  "data": {
+    "newTables": [
+      "messaging.transfer_reply_accounts append-only tenant/subject/assignment/conversation/account actualsnapshot",
+      "messaging.channel_consents latest tenant/subject/actor row + id/version/assignment/generation/session/conversation/account; id/versionrotate evenA-B-A"
+    ],
+    "security": "RLSFORCE;SELECTINSERT plusonlynamedUPDATEcolumnsforlatestconsent; noDELETE/wholetableUPDATE/foreignAccessFK/unusedindexesorfields; subjectsrequires_send_acknowledgement newcolumnUPDATEonly",
+    "ackFlag": "Remains true aftertransfer; oneactorconsent mustnotgloballyclear; not neededtoforceconsentbeforefirsttransfer"
+  },
+  "parityDecisions": {
+    "nullHistory": "Preserve exactV3Groups.php78 andacceptedD12ACL003/008 exception: onlysession_idNULL AND history_group_idNULL → targetG2 foroldcurrentNULLorG1. EstablishednonNULLhistory/session neverreassigned. ExplicitlyacknowledgepreviousassignedNULLhistorybecomesvisibletoG2; thisisacceptedlegacyexceptionnotnewbypass.",
+    "sameTarget": "PreserveV3no-op: authenticate/CAS/currentACL first; ledgerrecordoneoutcome; noassignment/versionincrement,sessionclose,intent,snapshot. Changedpayloadsamekey conflict.",
+    "noActive": "TransferpermittedunderD08currentACL withoutactiveresponsibility; nonecreated",
+    "replySnapshot": "Exactoriginal subject/conversation/account bindings; newchannelmeansanotheralreadylinkedconversation, no newbind."
+  },
+  "consumerContract": {
+    "signature": "requireCurrent(scope,context,{subjectId,dialogGeneration,assignmentVersion,sessionId,conversationId,accountId,consentId?,consentVersion?})",
+    "required": "Insidefacade actualownrequiresAck flag checked. Iftrue missing/mismatchedID/versiondeny; iffalse noackreference required. Alwaysownactive/currentACL/realLinkage/currentSendPolicy. Do not delegate flagtruth tocaller or forceackforlegacyuntransferredsubjects.",
+    "fences": "GenuinecallerT10shared/T30exclusive opaque scope; no nestedTX; fresh resource/policybeforeeffect; dataonly reference noDispatchPermit/sideeffect authority",
+    "replay": "Oldconsentkey iflatestsuperseded→CONSENT_SUPERSEDED withoutrewritereinstall; samecurrentkeynoincrement; revoke/foreignACLdenial beforedisclosure; A-B-A newID/incrementversion forbidsoldqueuedref",
+    "future": "Actualconsumer040/047/063 calls atenqueue/dispatch/providerfence; globalproofremainsforwardUNVERIFIED"
+  },
+  "laterScopedAmendments": {
+    "ports": "ExistingSessionPersistenceChange reasontransfer, subjectackflag, DialogTransferRepository sameopaquescope; no secondaggregate/nestedsessioncommand",
+    "ledger": "ExtendtypedownDialogCommandOutcomeJSON union onlyifneeded, preservealloldrows/decoders; resulttransferfromGroupId/currentGroupId/assignmentVersion minimal durablemetadata",
+    "groupReference": "PreferextendexistingMessagingowned group-references query toincludeactualtransferfromGroupId (targetalreadycurrentGroupId) ratherthannewaudit/eventtable; exactpathinlaterplan",
+    "intent": "Checkexistingchangeintent reasonCHECK actual beforeproposingtransfer. AnyrequiredschemaCHECKchange declared/generated only."
+  },
+  "gates": "Aonly≤7paths; subsequentexactpathphase rootreview; generatedSQL/snapshot/security reviewedandpinnedbeforeactualAPPLY; no dependency/runtimePASS reruns; no unrelatedcode/config/deps/UI/provider/producerwork.",
+  "sourcePreflightDeviation": "Workerreported sourceGroups.php read occurredafterhost/cwdbutbefore sourceAGENTS; sourceAGENTSreadnext, no sourcewrites. Recordtruthfully, futurepreflightbeforeanysourceoperation."
+}

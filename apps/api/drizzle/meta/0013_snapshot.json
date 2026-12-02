@@ -1,0 +1,4658 @@
+{
+  "id": "b673d7ec-49a3-4c57-9924-cfda2114cf28",
+  "prevId": "a31423d6-cf3a-4f55-a68b-210c07810ab2",
+  "version": "7",
+  "dialect": "postgresql",
+  "tables": {
+    "audit.events": {
+      "name": "events",
+      "schema": "audit",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "actor_id": {
+          "name": "actor_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "entity_id": {
+          "name": "entity_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "correlation_id": {
+          "name": "correlation_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "schema_version": {
+          "name": "schema_version",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "occurred_at": {
+          "name": "occurred_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "action": {
+          "name": "action",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "level": {
+          "name": "level",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "outcome": {
+          "name": "outcome",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "reason": {
+          "name": "reason",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "events_tenant_time_id_idx": {
+          "name": "events_tenant_time_id_idx",
+          "columns": [
+            {
+              "expression": "tenant_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "occurred_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "with": {},
+          "method": "btree",
+          "concurrently": false
+        },
+        "events_tenant_actor_idx": {
+          "name": "events_tenant_actor_idx",
+          "columns": [
+            {
+              "expression": "tenant_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "actor_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "with": {},
+          "method": "btree",
+          "concurrently": false
+        },
+        "events_tenant_entity_idx": {
+          "name": "events_tenant_entity_idx",
+          "columns": [
+            {
+              "expression": "tenant_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "entity_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "with": {},
+          "method": "btree",
+          "concurrently": false
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {
+        "events_tenant_id_id_pk": {
+          "name": "events_tenant_id_id_pk",
+          "columns": [
+            "tenant_id",
+            "id"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {
+        "events_tenant_select": {
+          "name": "events_tenant_select",
+          "as": "PERMISSIVE",
+          "for": "SELECT",
+          "to": [
+            "public"
+          ],
+          "using": "\"audit\".\"events\".\"tenant_id\"::text = current_setting('messagebox.tenant_id', true)"
+        },
+        "events_tenant_insert": {
+          "name": "events_tenant_insert",
+          "as": "PERMISSIVE",
+          "for": "INSERT",
+          "to": [
+            "public"
+          ],
+          "withCheck": "\"audit\".\"events\".\"tenant_id\"::text = current_setting('messagebox.tenant_id', true)"
+        }
+      },
+      "checkConstraints": {},
+      "isRLSEnabled": true
+    },
+    "workspaces.workspaces": {
+      "name": "workspaces",
+      "schema": "workspaces",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "provisioning_operation_id": {
+          "name": "provisioning_operation_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "display_name": {
+          "name": "display_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "state": {
+          "name": "state",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "lifecycle_revision": {
+          "name": "lifecycle_revision",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "workspaces_provisioning_operation_id_unique": {
+          "name": "workspaces_provisioning_operation_id_unique",
+          "columns": [
+            "provisioning_operation_id"
+          ],
+          "nullsNotDistinct": false
+        }
+      },
+      "policies": {
+        "workspace_target": {
+          "name": "workspace_target",
+          "as": "PERMISSIVE",
+          "for": "ALL",
+          "to": [
+            "public"
+          ],
+          "using": "\"workspaces\".\"workspaces\".\"id\"::text = current_setting('messagebox.tenant_id', true)",
+          "withCheck": "\"workspaces\".\"workspaces\".\"id\"::text = current_setting('messagebox.tenant_id', true)"
+        }
+      },
+      "checkConstraints": {
+        "workspace_state_valid": {
+          "name": "workspace_state_valid",
+          "value": "\"workspaces\".\"workspaces\".\"state\" IN ('provisioning', 'active', 'suspended')"
+        },
+        "workspace_revision_safe": {
+          "name": "workspace_revision_safe",
+          "value": "\"workspaces\".\"workspaces\".\"lifecycle_revision\" BETWEEN 1 AND 9007199254740991"
+        }
+      },
+      "isRLSEnabled": true
+    },
+    "access.account_assignment_states": {
+      "name": "account_assignment_states",
+      "schema": "access",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "account_id": {
+          "name": "account_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "config_version": {
+          "name": "config_version",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 1
+        }
+      },
+      "indexes": {
+        "account_assignment_states_account_idx": {
+          "name": "account_assignment_states_account_idx",
+          "columns": [
+            {
+              "expression": "account_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "with": {},
+          "method": "btree",
+          "concurrently": false
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "account_assignment_states_tenant_account_unique": {
+          "name": "account_assignment_states_tenant_account_unique",
+          "columns": [
+            "tenant_id",
+            "account_id"
+          ],
+          "nullsNotDistinct": false
+        }
+      },
+      "policies": {
+        "account_assignment_states_tenant_policy": {
+          "name": "account_assignment_states_tenant_policy",
+          "as": "PERMISSIVE",
+          "for": "ALL",
+          "to": [
+            "public"
+          ],
+          "using": "\"access\".\"account_assignment_states\".\"tenant_id\" = nullif(current_setting('messagebox.tenant_id', true), '')::uuid",
+          "withCheck": "\"access\".\"account_assignment_states\".\"tenant_id\" = nullif(current_setting('messagebox.tenant_id', true), '')::uuid"
+        }
+      },
+      "checkConstraints": {
+        "account_assignment_states_version_valid": {
+          "name": "account_assignment_states_version_valid",
+          "value": "\"access\".\"account_assignment_states\".\"config_version\" between 1 and 9007199254740991"
+        }
+      },
+      "isRLSEnabled": true
+    },
+    "access.account_groups": {
+      "name": "account_groups",
+      "schema": "access",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "account_id": {
+          "name": "account_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "group_id": {
+          "name": "group_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "account_groups_account_idx": {
+          "name": "account_groups_account_idx",
+          "columns": [
+            {
+              "expression": "account_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "with": {},
+          "method": "btree",
+          "concurrently": false
+        },
+        "account_groups_group_idx": {
+          "name": "account_groups_group_idx",
+          "columns": [
+            {
+              "expression": "tenant_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "group_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "with": {},
+          "method": "btree",
+          "concurrently": false
+        }
+      },
+      "foreignKeys": {
+        "account_groups_tenant_id_group_id_groups_tenant_id_id_fk": {
+          "name": "account_groups_tenant_id_group_id_groups_tenant_id_id_fk",
+          "tableFrom": "account_groups",
+          "columnsFrom": [
+            "tenant_id",
+            "group_id"
+          ],
+          "tableTo": "groups",
+          "schemaTo": "access",
+          "columnsTo": [
+            "tenant_id",
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "restrict"
+        },
+        "account_groups_tenant_id_account_id_account_assignment_states_tenant_id_account_id_fk": {
+          "name": "account_groups_tenant_id_account_id_account_assignment_states_tenant_id_account_id_fk",
+          "tableFrom": "account_groups",
+          "columnsFrom": [
+            "tenant_id",
+            "account_id"
+          ],
+          "tableTo": "account_assignment_states",
+          "schemaTo": "access",
+          "columnsTo": [
+            "tenant_id",
+            "account_id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "restrict"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "account_groups_tenant_account_group_unique": {
+          "name": "account_groups_tenant_account_group_unique",
+          "columns": [
+            "tenant_id",
+            "account_id",
+            "group_id"
+          ],
+          "nullsNotDistinct": false
+        }
+      },
+      "policies": {
+        "account_groups_tenant_policy": {
+          "name": "account_groups_tenant_policy",
+          "as": "PERMISSIVE",
+          "for": "ALL",
+          "to": [
+            "public"
+          ],
+          "using": "\"access\".\"account_groups\".\"tenant_id\" = nullif(current_setting('messagebox.tenant_id', true), '')::uuid",
+          "withCheck": "\"access\".\"account_groups\".\"tenant_id\" = nullif(current_setting('messagebox.tenant_id', true), '')::uuid"
+        }
+      },
+      "checkConstraints": {},
+      "isRLSEnabled": true
+    },
+    "access.authority_revisions": {
+      "name": "authority_revisions",
+      "schema": "access",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "access_revision": {
+          "name": "access_revision",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 1
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "authority_revisions_tenant_unique": {
+          "name": "authority_revisions_tenant_unique",
+          "columns": [
+            "tenant_id"
+          ],
+          "nullsNotDistinct": false
+        }
+      },
+      "policies": {
+        "authority_revisions_tenant_policy": {
+          "name": "authority_revisions_tenant_policy",
+          "as": "PERMISSIVE",
+          "for": "ALL",
+          "to": [
+            "public"
+          ],
+          "using": "\"access\".\"authority_revisions\".\"tenant_id\" = nullif(current_setting('messagebox.tenant_id', true), '')::uuid",
+          "withCheck": "\"access\".\"authority_revisions\".\"tenant_id\" = nullif(current_setting('messagebox.tenant_id', true), '')::uuid"
+        }
+      },
+      "checkConstraints": {
+        "authority_revisions_version_valid": {
+          "name": "authority_revisions_version_valid",
+          "value": "\"access\".\"authority_revisions\".\"access_revision\" between 1 and 9007199254740991"
+        }
+      },
+      "isRLSEnabled": true
+    },
+    "access.groups": {
+      "name": "groups",
+      "schema": "access",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "config_version": {
+          "name": "config_version",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 1
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "groups_tenant_id_unique": {
+          "name": "groups_tenant_id_unique",
+          "columns": [
+            "tenant_id",
+            "id"
+          ],
+          "nullsNotDistinct": false
+        }
+      },
+      "policies": {
+        "groups_tenant_policy": {
+          "name": "groups_tenant_policy",
+          "as": "PERMISSIVE",
+          "for": "ALL",
+          "to": [
+            "public"
+          ],
+          "using": "\"access\".\"groups\".\"tenant_id\" = nullif(current_setting('messagebox.tenant_id', true), '')::uuid",
+          "withCheck": "\"access\".\"groups\".\"tenant_id\" = nullif(current_setting('messagebox.tenant_id', true), '')::uuid"
+        }
+      },
+      "checkConstraints": {
+        "groups_config_version_valid": {
+          "name": "groups_config_version_valid",
+          "value": "\"access\".\"groups\".\"config_version\" between 1 and 9007199254740991"
+        }
+      },
+      "isRLSEnabled": true
+    },
+    "access.user_groups": {
+      "name": "user_groups",
+      "schema": "access",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "user_id": {
+          "name": "user_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "group_id": {
+          "name": "group_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "user_groups_user_idx": {
+          "name": "user_groups_user_idx",
+          "columns": [
+            {
+              "expression": "user_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "with": {},
+          "method": "btree",
+          "concurrently": false
+        },
+        "user_groups_group_idx": {
+          "name": "user_groups_group_idx",
+          "columns": [
+            {
+              "expression": "tenant_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "group_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "with": {},
+          "method": "btree",
+          "concurrently": false
+        }
+      },
+      "foreignKeys": {
+        "user_groups_tenant_id_group_id_groups_tenant_id_id_fk": {
+          "name": "user_groups_tenant_id_group_id_groups_tenant_id_id_fk",
+          "tableFrom": "user_groups",
+          "columnsFrom": [
+            "tenant_id",
+            "group_id"
+          ],
+          "tableTo": "groups",
+          "schemaTo": "access",
+          "columnsTo": [
+            "tenant_id",
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "restrict"
+        },
+        "user_groups_tenant_id_user_id_user_send_policies_tenant_id_user_id_fk": {
+          "name": "user_groups_tenant_id_user_id_user_send_policies_tenant_id_user_id_fk",
+          "tableFrom": "user_groups",
+          "columnsFrom": [
+            "tenant_id",
+            "user_id"
+          ],
+          "tableTo": "user_send_policies",
+          "schemaTo": "access",
+          "columnsTo": [
+            "tenant_id",
+            "user_id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "restrict"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "user_groups_tenant_user_group_unique": {
+          "name": "user_groups_tenant_user_group_unique",
+          "columns": [
+            "tenant_id",
+            "user_id",
+            "group_id"
+          ],
+          "nullsNotDistinct": false
+        }
+      },
+      "policies": {
+        "user_groups_tenant_policy": {
+          "name": "user_groups_tenant_policy",
+          "as": "PERMISSIVE",
+          "for": "ALL",
+          "to": [
+            "public"
+          ],
+          "using": "\"access\".\"user_groups\".\"tenant_id\" = nullif(current_setting('messagebox.tenant_id', true), '')::uuid",
+          "withCheck": "\"access\".\"user_groups\".\"tenant_id\" = nullif(current_setting('messagebox.tenant_id', true), '')::uuid"
+        }
+      },
+      "checkConstraints": {},
+      "isRLSEnabled": true
+    },
+    "access.user_send_accounts": {
+      "name": "user_send_accounts",
+      "schema": "access",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "user_id": {
+          "name": "user_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "account_id": {
+          "name": "account_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "user_send_accounts_user_idx": {
+          "name": "user_send_accounts_user_idx",
+          "columns": [
+            {
+              "expression": "user_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "with": {},
+          "method": "btree",
+          "concurrently": false
+        },
+        "user_send_accounts_account_idx": {
+          "name": "user_send_accounts_account_idx",
+          "columns": [
+            {
+              "expression": "tenant_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "account_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "with": {},
+          "method": "btree",
+          "concurrently": false
+        }
+      },
+      "foreignKeys": {
+        "user_send_accounts_tenant_id_user_id_user_send_policies_tenant_id_user_id_fk": {
+          "name": "user_send_accounts_tenant_id_user_id_user_send_policies_tenant_id_user_id_fk",
+          "tableFrom": "user_send_accounts",
+          "columnsFrom": [
+            "tenant_id",
+            "user_id"
+          ],
+          "tableTo": "user_send_policies",
+          "schemaTo": "access",
+          "columnsTo": [
+            "tenant_id",
+            "user_id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "restrict"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "user_send_accounts_tenant_user_account_unique": {
+          "name": "user_send_accounts_tenant_user_account_unique",
+          "columns": [
+            "tenant_id",
+            "user_id",
+            "account_id"
+          ],
+          "nullsNotDistinct": false
+        }
+      },
+      "policies": {
+        "user_send_accounts_tenant_policy": {
+          "name": "user_send_accounts_tenant_policy",
+          "as": "PERMISSIVE",
+          "for": "ALL",
+          "to": [
+            "public"
+          ],
+          "using": "\"access\".\"user_send_accounts\".\"tenant_id\" = nullif(current_setting('messagebox.tenant_id', true), '')::uuid",
+          "withCheck": "\"access\".\"user_send_accounts\".\"tenant_id\" = nullif(current_setting('messagebox.tenant_id', true), '')::uuid"
+        }
+      },
+      "checkConstraints": {},
+      "isRLSEnabled": true
+    },
+    "access.user_send_policies": {
+      "name": "user_send_policies",
+      "schema": "access",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "user_id": {
+          "name": "user_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "config_version": {
+          "name": "config_version",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 1
+        },
+        "mode": {
+          "name": "mode",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "user_send_policies_user_idx": {
+          "name": "user_send_policies_user_idx",
+          "columns": [
+            {
+              "expression": "user_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "with": {},
+          "method": "btree",
+          "concurrently": false
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "user_send_policies_tenant_user_unique": {
+          "name": "user_send_policies_tenant_user_unique",
+          "columns": [
+            "tenant_id",
+            "user_id"
+          ],
+          "nullsNotDistinct": false
+        }
+      },
+      "policies": {
+        "user_send_policies_tenant_policy": {
+          "name": "user_send_policies_tenant_policy",
+          "as": "PERMISSIVE",
+          "for": "ALL",
+          "to": [
+            "public"
+          ],
+          "using": "\"access\".\"user_send_policies\".\"tenant_id\" = nullif(current_setting('messagebox.tenant_id', true), '')::uuid",
+          "withCheck": "\"access\".\"user_send_policies\".\"tenant_id\" = nullif(current_setting('messagebox.tenant_id', true), '')::uuid"
+        }
+      },
+      "checkConstraints": {
+        "user_send_policies_mode_valid": {
+          "name": "user_send_policies_mode_valid",
+          "value": "\"access\".\"user_send_policies\".\"mode\" in ('inherit', 'selected')"
+        },
+        "user_send_policies_version_valid": {
+          "name": "user_send_policies_version_valid",
+          "value": "\"access\".\"user_send_policies\".\"config_version\" between 1 and 9007199254740991"
+        }
+      },
+      "isRLSEnabled": true
+    },
+    "access.change_intents": {
+      "name": "change_intents",
+      "schema": "access",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "kind": {
+          "name": "kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "access_revision": {
+          "name": "access_revision",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "delivery_state": {
+          "name": "delivery_state",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'pending'"
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "change_intents_pending_idx": {
+          "name": "change_intents_pending_idx",
+          "columns": [
+            {
+              "expression": "tenant_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "delivery_state",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "created_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "with": {},
+          "method": "btree",
+          "concurrently": false
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {
+        "change_intents_tenant_policy": {
+          "name": "change_intents_tenant_policy",
+          "as": "PERMISSIVE",
+          "for": "ALL",
+          "to": [
+            "public"
+          ],
+          "using": "\"access\".\"change_intents\".\"tenant_id\" = nullif(current_setting('messagebox.tenant_id', true), '')::uuid",
+          "withCheck": "\"access\".\"change_intents\".\"tenant_id\" = nullif(current_setting('messagebox.tenant_id', true), '')::uuid"
+        }
+      },
+      "checkConstraints": {
+        "change_intents_kind_valid": {
+          "name": "change_intents_kind_valid",
+          "value": "\"access\".\"change_intents\".\"kind\" in ('access_changed', 'group_catalog_changed')"
+        },
+        "change_intents_delivery_valid": {
+          "name": "change_intents_delivery_valid",
+          "value": "\"access\".\"change_intents\".\"delivery_state\" in ('pending', 'acked', 'dead_letter')"
+        },
+        "change_intents_revision_valid": {
+          "name": "change_intents_revision_valid",
+          "value": "(\"access\".\"change_intents\".\"kind\" = 'access_changed' and \"access\".\"change_intents\".\"access_revision\" is not null and \"access\".\"change_intents\".\"access_revision\" between 1 and 9007199254740991) or (\"access\".\"change_intents\".\"kind\" = 'group_catalog_changed' and \"access\".\"change_intents\".\"access_revision\" is null)"
+        }
+      },
+      "isRLSEnabled": true
+    },
+    "identity.password_credentials": {
+      "name": "password_credentials",
+      "schema": "identity",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "user_id": {
+          "name": "user_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "encoded_hash": {
+          "name": "encoded_hash",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "credential_revision": {
+          "name": "credential_revision",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "credentials_tenant_user_idx": {
+          "name": "credentials_tenant_user_idx",
+          "columns": [
+            {
+              "expression": "tenant_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "user_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "with": {},
+          "method": "btree",
+          "concurrently": false
+        }
+      },
+      "foreignKeys": {
+        "credentials_tenant_user": {
+          "name": "credentials_tenant_user",
+          "tableFrom": "password_credentials",
+          "columnsFrom": [
+            "tenant_id",
+            "user_id"
+          ],
+          "tableTo": "users",
+          "schemaTo": "identity",
+          "columnsTo": [
+            "tenant_id",
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "password_credentials_user_id_unique": {
+          "name": "password_credentials_user_id_unique",
+          "columns": [
+            "user_id"
+          ],
+          "nullsNotDistinct": false
+        }
+      },
+      "policies": {
+        "identity_credentials_credential_lookup": {
+          "name": "identity_credentials_credential_lookup",
+          "as": "PERMISSIVE",
+          "for": "SELECT",
+          "to": [
+            "public"
+          ],
+          "using": "current_setting('messagebox.control_purpose', true) = 'identity.local_credentials.lookup'\n          AND \"identity\".\"password_credentials\".\"tenant_id\"::text = current_setting('messagebox.lookup_tenant_id', true)\n          AND EXISTS (SELECT 1 FROM identity.users lookup_user\n            WHERE lookup_user.tenant_id = \"identity\".\"password_credentials\".\"tenant_id\" AND lookup_user.id = \"identity\".\"password_credentials\".\"user_id\")"
+        },
+        "identity_credentials_tenant": {
+          "name": "identity_credentials_tenant",
+          "as": "PERMISSIVE",
+          "for": "ALL",
+          "to": [
+            "public"
+          ],
+          "using": "tenant_id::text = current_setting('messagebox.tenant_id', true) AND COALESCE(current_setting('messagebox.control_purpose', true), '') = ''",
+          "withCheck": "tenant_id::text = current_setting('messagebox.tenant_id', true) AND COALESCE(current_setting('messagebox.control_purpose', true), '') = ''"
+        }
+      },
+      "checkConstraints": {
+        "credentials_revision": {
+          "name": "credentials_revision",
+          "value": "\"identity\".\"password_credentials\".\"credential_revision\" >= 1"
+        }
+      },
+      "isRLSEnabled": true
+    },
+    "identity.memberships": {
+      "name": "memberships",
+      "schema": "identity",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "user_id": {
+          "name": "user_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "role": {
+          "name": "role",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "enabled": {
+          "name": "enabled",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "has_owner_grant": {
+          "name": "has_owner_grant",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "config_version": {
+          "name": "config_version",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "membership_revision": {
+          "name": "membership_revision",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "auth_revision": {
+          "name": "auth_revision",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "memberships_tenant_user_idx": {
+          "name": "memberships_tenant_user_idx",
+          "columns": [
+            {
+              "expression": "tenant_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "user_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "with": {},
+          "method": "btree",
+          "concurrently": false
+        }
+      },
+      "foreignKeys": {
+        "memberships_tenant_user": {
+          "name": "memberships_tenant_user",
+          "tableFrom": "memberships",
+          "columnsFrom": [
+            "tenant_id",
+            "user_id"
+          ],
+          "tableTo": "users",
+          "schemaTo": "identity",
+          "columnsTo": [
+            "tenant_id",
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "memberships_user_id_unique": {
+          "name": "memberships_user_id_unique",
+          "columns": [
+            "user_id"
+          ],
+          "nullsNotDistinct": false
+        },
+        "memberships_tenant_id_user": {
+          "name": "memberships_tenant_id_user",
+          "columns": [
+            "tenant_id",
+            "id",
+            "user_id"
+          ],
+          "nullsNotDistinct": false
+        }
+      },
+      "policies": {
+        "identity_memberships_credential_lookup": {
+          "name": "identity_memberships_credential_lookup",
+          "as": "PERMISSIVE",
+          "for": "SELECT",
+          "to": [
+            "public"
+          ],
+          "using": "current_setting('messagebox.control_purpose', true) = 'identity.local_credentials.lookup'\n          AND \"identity\".\"memberships\".\"tenant_id\"::text = current_setting('messagebox.lookup_tenant_id', true)\n          AND EXISTS (SELECT 1 FROM identity.users lookup_user\n            WHERE lookup_user.tenant_id = \"identity\".\"memberships\".\"tenant_id\" AND lookup_user.id = \"identity\".\"memberships\".\"user_id\")"
+        },
+        "identity_memberships_tenant": {
+          "name": "identity_memberships_tenant",
+          "as": "PERMISSIVE",
+          "for": "ALL",
+          "to": [
+            "public"
+          ],
+          "using": "tenant_id::text = current_setting('messagebox.tenant_id', true) AND COALESCE(current_setting('messagebox.control_purpose', true), '') = ''",
+          "withCheck": "tenant_id::text = current_setting('messagebox.tenant_id', true) AND COALESCE(current_setting('messagebox.control_purpose', true), '') = ''"
+        }
+      },
+      "checkConstraints": {
+        "memberships_role": {
+          "name": "memberships_role",
+          "value": "\"identity\".\"memberships\".\"role\" IN ('manager', 'supervisor', 'tenant_admin')"
+        },
+        "memberships_owner_role": {
+          "name": "memberships_owner_role",
+          "value": "NOT \"identity\".\"memberships\".\"has_owner_grant\" OR \"identity\".\"memberships\".\"role\" = 'tenant_admin'"
+        },
+        "memberships_revisions": {
+          "name": "memberships_revisions",
+          "value": "\"identity\".\"memberships\".\"config_version\" >= 1 AND \"identity\".\"memberships\".\"membership_revision\" >= 1 AND \"identity\".\"memberships\".\"auth_revision\" >= 1"
+        }
+      },
+      "isRLSEnabled": true
+    },
+    "identity.users": {
+      "name": "users",
+      "schema": "identity",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "email": {
+          "name": "email",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "enabled": {
+          "name": "enabled",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "users_tenant_email": {
+          "name": "users_tenant_email",
+          "columns": [
+            {
+              "expression": "tenant_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "lower(\"email\" COLLATE pg_catalog.\"und-x-icu\")",
+              "isExpression": true,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "with": {},
+          "method": "btree",
+          "concurrently": false
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "users_tenant_id_id": {
+          "name": "users_tenant_id_id",
+          "columns": [
+            "tenant_id",
+            "id"
+          ],
+          "nullsNotDistinct": false
+        }
+      },
+      "policies": {
+        "identity_users_credential_lookup": {
+          "name": "identity_users_credential_lookup",
+          "as": "PERMISSIVE",
+          "for": "SELECT",
+          "to": [
+            "public"
+          ],
+          "using": "current_setting('messagebox.control_purpose', true) = 'identity.local_credentials.lookup'\n          AND \"identity\".\"users\".\"tenant_id\"::text = current_setting('messagebox.lookup_tenant_id', true)\n          AND lower(\"identity\".\"users\".\"email\" COLLATE pg_catalog.\"und-x-icu\") = current_setting('messagebox.lookup_email_normalized', true)"
+        },
+        "identity_users_tenant": {
+          "name": "identity_users_tenant",
+          "as": "PERMISSIVE",
+          "for": "ALL",
+          "to": [
+            "public"
+          ],
+          "using": "tenant_id::text = current_setting('messagebox.tenant_id', true) AND COALESCE(current_setting('messagebox.control_purpose', true), '') = ''",
+          "withCheck": "tenant_id::text = current_setting('messagebox.tenant_id', true) AND COALESCE(current_setting('messagebox.control_purpose', true), '') = ''"
+        }
+      },
+      "checkConstraints": {},
+      "isRLSEnabled": true
+    },
+    "identity.change_intents": {
+      "name": "change_intents",
+      "schema": "identity",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "actor_user_id": {
+          "name": "actor_user_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "user_id": {
+          "name": "user_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "reason": {
+          "name": "reason",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "config_version": {
+          "name": "config_version",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "membership_revision": {
+          "name": "membership_revision",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "credential_revision": {
+          "name": "credential_revision",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "auth_revision": {
+          "name": "auth_revision",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "identity_intents_pending": {
+          "name": "identity_intents_pending",
+          "columns": [
+            {
+              "expression": "tenant_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "created_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "with": {},
+          "method": "btree",
+          "concurrently": false
+        },
+        "identity_intents_user": {
+          "name": "identity_intents_user",
+          "columns": [
+            {
+              "expression": "tenant_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "user_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "with": {},
+          "method": "btree",
+          "concurrently": false
+        },
+        "identity_intents_actor": {
+          "name": "identity_intents_actor",
+          "columns": [
+            {
+              "expression": "tenant_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "actor_user_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "with": {},
+          "method": "btree",
+          "concurrently": false
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "identity_intents_tenant_event": {
+          "name": "identity_intents_tenant_event",
+          "columns": [
+            "tenant_id",
+            "id"
+          ],
+          "nullsNotDistinct": false
+        }
+      },
+      "policies": {
+        "identity_intents_tenant": {
+          "name": "identity_intents_tenant",
+          "as": "PERMISSIVE",
+          "for": "ALL",
+          "to": [
+            "public"
+          ],
+          "using": "tenant_id::text = current_setting('messagebox.tenant_id', true) AND COALESCE(current_setting('messagebox.control_purpose', true), '') = ''",
+          "withCheck": "tenant_id::text = current_setting('messagebox.tenant_id', true) AND COALESCE(current_setting('messagebox.control_purpose', true), '') = ''"
+        }
+      },
+      "checkConstraints": {
+        "identity_intent_reason": {
+          "name": "identity_intent_reason",
+          "value": "\"identity\".\"change_intents\".\"reason\" IN ('membership_created', 'membership_changed', 'credential_changed', 'authentication_revoked')"
+        }
+      },
+      "isRLSEnabled": true
+    },
+    "identity.change_intent_receipts": {
+      "name": "change_intent_receipts",
+      "schema": "identity",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "event_id": {
+          "name": "event_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "consumer": {
+          "name": "consumer",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "identity_receipt_event": {
+          "name": "identity_receipt_event",
+          "tableFrom": "change_intent_receipts",
+          "columnsFrom": [
+            "tenant_id",
+            "event_id"
+          ],
+          "tableTo": "change_intents",
+          "schemaTo": "identity",
+          "columnsTo": [
+            "tenant_id",
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "identity_receipt_delivery": {
+          "name": "identity_receipt_delivery",
+          "columns": [
+            "tenant_id",
+            "event_id",
+            "consumer"
+          ],
+          "nullsNotDistinct": false
+        }
+      },
+      "policies": {
+        "identity_receipts_tenant": {
+          "name": "identity_receipts_tenant",
+          "as": "PERMISSIVE",
+          "for": "ALL",
+          "to": [
+            "public"
+          ],
+          "using": "tenant_id::text = current_setting('messagebox.tenant_id', true) AND COALESCE(current_setting('messagebox.control_purpose', true), '') = ''",
+          "withCheck": "tenant_id::text = current_setting('messagebox.tenant_id', true) AND COALESCE(current_setting('messagebox.control_purpose', true), '') = ''"
+        }
+      },
+      "checkConstraints": {
+        "identity_receipt_consumer": {
+          "name": "identity_receipt_consumer",
+          "value": "\"identity\".\"change_intent_receipts\".\"consumer\" = 'realtime'"
+        }
+      },
+      "isRLSEnabled": true
+    },
+    "identity.local_auth_sessions": {
+      "name": "local_auth_sessions",
+      "schema": "identity",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "user_id": {
+          "name": "user_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "membership_id": {
+          "name": "membership_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "token_hash": {
+          "name": "token_hash",
+          "type": "bytea",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "csrf_hash": {
+          "name": "csrf_hash",
+          "type": "bytea",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "credential_revision": {
+          "name": "credential_revision",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "auth_revision": {
+          "name": "auth_revision",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "membership_revision": {
+          "name": "membership_revision",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "row_version": {
+          "name": "row_version",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "expires_at": {
+          "name": "expires_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "revoked_at": {
+          "name": "revoked_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "local_auth_sessions_tenant_user": {
+          "name": "local_auth_sessions_tenant_user",
+          "columns": [
+            {
+              "expression": "tenant_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "user_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "with": {},
+          "method": "btree",
+          "concurrently": false
+        },
+        "local_auth_sessions_membership_idx": {
+          "name": "local_auth_sessions_membership_idx",
+          "columns": [
+            {
+              "expression": "tenant_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "membership_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "user_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "with": {},
+          "method": "btree",
+          "concurrently": false
+        },
+        "local_auth_sessions_expiry": {
+          "name": "local_auth_sessions_expiry",
+          "columns": [
+            {
+              "expression": "expires_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "with": {},
+          "method": "btree",
+          "concurrently": false
+        }
+      },
+      "foreignKeys": {
+        "local_auth_sessions_membership": {
+          "name": "local_auth_sessions_membership",
+          "tableFrom": "local_auth_sessions",
+          "columnsFrom": [
+            "tenant_id",
+            "membership_id",
+            "user_id"
+          ],
+          "tableTo": "memberships",
+          "schemaTo": "identity",
+          "columnsTo": [
+            "tenant_id",
+            "id",
+            "user_id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "local_auth_sessions_tenant_hash": {
+          "name": "local_auth_sessions_tenant_hash",
+          "columns": [
+            "tenant_id",
+            "token_hash"
+          ],
+          "nullsNotDistinct": false
+        }
+      },
+      "policies": {
+        "local_auth_sessions_lookup": {
+          "name": "local_auth_sessions_lookup",
+          "as": "PERMISSIVE",
+          "for": "SELECT",
+          "to": [
+            "public"
+          ],
+          "using": "current_setting('messagebox.control_purpose', true) = 'identity.session.lookup'\n          AND tenant_id::text = current_setting('messagebox.lookup_tenant_id', true)\n          AND encode(token_hash, 'hex') = current_setting('messagebox.lookup_credential_sha256', true)"
+        },
+        "local_auth_sessions_tenant": {
+          "name": "local_auth_sessions_tenant",
+          "as": "PERMISSIVE",
+          "for": "SELECT",
+          "to": [
+            "public"
+          ],
+          "using": "tenant_id::text = current_setting('messagebox.tenant_id', true) AND coalesce(current_setting('messagebox.control_purpose', true), '') = ''"
+        },
+        "local_auth_sessions_activate": {
+          "name": "local_auth_sessions_activate",
+          "as": "PERMISSIVE",
+          "for": "INSERT",
+          "to": [
+            "public"
+          ],
+          "withCheck": "tenant_id::text = current_setting('messagebox.tenant_id', true) AND coalesce(current_setting('messagebox.control_purpose', true), '') = ''\n          AND current_setting('messagebox.session_action', true) = 'activate'\n          AND encode(token_hash, 'hex') = current_setting('messagebox.session_write_sha256', true)"
+        },
+        "local_auth_sessions_revoke": {
+          "name": "local_auth_sessions_revoke",
+          "as": "PERMISSIVE",
+          "for": "UPDATE",
+          "to": [
+            "public"
+          ],
+          "using": "tenant_id::text = current_setting('messagebox.tenant_id', true) AND coalesce(current_setting('messagebox.control_purpose', true), '') = '' AND (\n          (current_setting('messagebox.session_action', true) = 'activate'\n            AND encode(token_hash, 'hex') = current_setting('messagebox.session_predecessor_sha256', true))\n          OR (current_setting('messagebox.session_action', true) = 'terminate'\n            AND encode(token_hash, 'hex') = current_setting('messagebox.session_write_sha256', true)))",
+          "withCheck": "tenant_id::text = current_setting('messagebox.tenant_id', true) AND coalesce(current_setting('messagebox.control_purpose', true), '') = '' AND (\n          (current_setting('messagebox.session_action', true) = 'activate'\n            AND encode(token_hash, 'hex') = current_setting('messagebox.session_predecessor_sha256', true))\n          OR (current_setting('messagebox.session_action', true) = 'terminate'\n            AND encode(token_hash, 'hex') = current_setting('messagebox.session_write_sha256', true)))"
+        }
+      },
+      "checkConstraints": {
+        "local_auth_sessions_hash_lengths": {
+          "name": "local_auth_sessions_hash_lengths",
+          "value": "octet_length(\"identity\".\"local_auth_sessions\".\"token_hash\") = 32 AND octet_length(\"identity\".\"local_auth_sessions\".\"csrf_hash\") = 32"
+        },
+        "local_auth_sessions_revisions": {
+          "name": "local_auth_sessions_revisions",
+          "value": "\"identity\".\"local_auth_sessions\".\"credential_revision\" >= 1 AND \"identity\".\"local_auth_sessions\".\"auth_revision\" >= 1 AND \"identity\".\"local_auth_sessions\".\"membership_revision\" >= 1 AND \"identity\".\"local_auth_sessions\".\"row_version\" >= 1"
+        },
+        "local_auth_sessions_expiry_bounds": {
+          "name": "local_auth_sessions_expiry_bounds",
+          "value": "\"identity\".\"local_auth_sessions\".\"expires_at\" > \"identity\".\"local_auth_sessions\".\"created_at\" AND \"identity\".\"local_auth_sessions\".\"expires_at\" <= \"identity\".\"local_auth_sessions\".\"created_at\" + interval '12 hours'"
+        },
+        "local_auth_sessions_revocation_time": {
+          "name": "local_auth_sessions_revocation_time",
+          "value": "\"identity\".\"local_auth_sessions\".\"revoked_at\" IS NULL OR \"identity\".\"local_auth_sessions\".\"revoked_at\" >= \"identity\".\"local_auth_sessions\".\"created_at\""
+        }
+      },
+      "isRLSEnabled": true
+    },
+    "audit.platform_security_failures": {
+      "name": "platform_security_failures",
+      "schema": "audit",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "actor_id": {
+          "name": "actor_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "action": {
+          "name": "action",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "reason": {
+          "name": "reason",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "http_status": {
+          "name": "http_status",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "correlation_id": {
+          "name": "correlation_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {
+        "platform_security_insert": {
+          "name": "platform_security_insert",
+          "as": "PERMISSIVE",
+          "for": "INSERT",
+          "to": [
+            "public"
+          ],
+          "withCheck": "current_setting('messagebox.control_purpose', true) = 'platform-security-denial-v1' AND \"audit\".\"platform_security_failures\".\"tenant_id\" IS NULL AND \"audit\".\"platform_security_failures\".\"actor_id\" IS NULL"
+        }
+      },
+      "checkConstraints": {
+        "platform_security_unknown_identity": {
+          "name": "platform_security_unknown_identity",
+          "value": "\"audit\".\"platform_security_failures\".\"tenant_id\" IS NULL AND \"audit\".\"platform_security_failures\".\"actor_id\" IS NULL"
+        },
+        "platform_security_action": {
+          "name": "platform_security_action",
+          "value": "\"audit\".\"platform_security_failures\".\"action\" IN ('authentication_denied','sso_denied','embed_denied')"
+        },
+        "platform_security_reason_status": {
+          "name": "platform_security_reason_status",
+          "value": "(\"audit\".\"platform_security_failures\".\"reason\" IN ('AUTHENTICATION_REQUIRED','SESSION_UNAVAILABLE') AND \"audit\".\"platform_security_failures\".\"http_status\" = 401) OR (\"audit\".\"platform_security_failures\".\"reason\" = 'ACCESS_DENIED' AND \"audit\".\"platform_security_failures\".\"http_status\" = 403) OR (\"audit\".\"platform_security_failures\".\"reason\" = 'LAUNCH_UNAVAILABLE' AND \"audit\".\"platform_security_failures\".\"http_status\" = 410 AND \"audit\".\"platform_security_failures\".\"action\" <> 'authentication_denied') OR (\"audit\".\"platform_security_failures\".\"reason\" = 'RATE_LIMITED' AND \"audit\".\"platform_security_failures\".\"http_status\" = 429)"
+        }
+      },
+      "isRLSEnabled": true
+    },
+    "workspaces.provisioning_intents": {
+      "name": "provisioning_intents",
+      "schema": "workspaces",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "deployment_id": {
+          "name": "deployment_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "platform_principal_id": {
+          "name": "platform_principal_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "intent_key": {
+          "name": "intent_key",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "owner_id": {
+          "name": "owner_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "fingerprint_key_id": {
+          "name": "fingerprint_key_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "fingerprint_digest": {
+          "name": "fingerprint_digest",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "state": {
+          "name": "state",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "provisioning_intents_actor_idx": {
+          "name": "provisioning_intents_actor_idx",
+          "columns": [
+            {
+              "expression": "platform_principal_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "with": {},
+          "method": "btree",
+          "concurrently": false
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "provisioning_intents_tenant_id_unique": {
+          "name": "provisioning_intents_tenant_id_unique",
+          "columns": [
+            "tenant_id"
+          ],
+          "nullsNotDistinct": false
+        },
+        "provisioning_intents_owner_id_unique": {
+          "name": "provisioning_intents_owner_id_unique",
+          "columns": [
+            "owner_id"
+          ],
+          "nullsNotDistinct": false
+        },
+        "provisioning_intents_actor_key": {
+          "name": "provisioning_intents_actor_key",
+          "columns": [
+            "deployment_id",
+            "platform_principal_id",
+            "intent_key"
+          ],
+          "nullsNotDistinct": false
+        }
+      },
+      "policies": {
+        "provisioning_intents_select": {
+          "name": "provisioning_intents_select",
+          "as": "PERMISSIVE",
+          "for": "SELECT",
+          "to": [
+            "public"
+          ],
+          "using": "\"workspaces\".\"provisioning_intents\".\"deployment_id\" = current_setting('messagebox.provisioning_deployment_id',true)\nAND \"workspaces\".\"provisioning_intents\".\"platform_principal_id\"::text = current_setting('messagebox.provisioning_actor_id',true)\nAND \"workspaces\".\"provisioning_intents\".\"intent_key\" = current_setting('messagebox.provisioning_intent_key',true) AND current_setting('messagebox.control_purpose',true)\nIN ('workspaces.provisioning.reserve','workspaces.provisioning.apply','workspaces.provisioning.replay')"
+        },
+        "provisioning_intents_insert": {
+          "name": "provisioning_intents_insert",
+          "as": "PERMISSIVE",
+          "for": "INSERT",
+          "to": [
+            "public"
+          ],
+          "withCheck": "\"workspaces\".\"provisioning_intents\".\"deployment_id\" = current_setting('messagebox.provisioning_deployment_id',true)\nAND \"workspaces\".\"provisioning_intents\".\"platform_principal_id\"::text = current_setting('messagebox.provisioning_actor_id',true)\nAND \"workspaces\".\"provisioning_intents\".\"intent_key\" = current_setting('messagebox.provisioning_intent_key',true) AND \"workspaces\".\"provisioning_intents\".\"state\" = 'reserved'\nAND current_setting('messagebox.control_purpose',true) = 'workspaces.provisioning.reserve'"
+        },
+        "provisioning_intents_complete": {
+          "name": "provisioning_intents_complete",
+          "as": "PERMISSIVE",
+          "for": "UPDATE",
+          "to": [
+            "public"
+          ],
+          "using": "\"workspaces\".\"provisioning_intents\".\"deployment_id\" = current_setting('messagebox.provisioning_deployment_id',true)\nAND \"workspaces\".\"provisioning_intents\".\"platform_principal_id\"::text = current_setting('messagebox.provisioning_actor_id',true)\nAND \"workspaces\".\"provisioning_intents\".\"intent_key\" = current_setting('messagebox.provisioning_intent_key',true) AND \"workspaces\".\"provisioning_intents\".\"state\" = 'reserved'\nAND current_setting('messagebox.control_purpose',true) = 'workspaces.provisioning.apply'",
+          "withCheck": "\"workspaces\".\"provisioning_intents\".\"deployment_id\" = current_setting('messagebox.provisioning_deployment_id',true)\nAND \"workspaces\".\"provisioning_intents\".\"platform_principal_id\"::text = current_setting('messagebox.provisioning_actor_id',true)\nAND \"workspaces\".\"provisioning_intents\".\"intent_key\" = current_setting('messagebox.provisioning_intent_key',true) AND \"workspaces\".\"provisioning_intents\".\"state\" = 'completed'\nAND current_setting('messagebox.control_purpose',true) = 'workspaces.provisioning.apply'"
+        }
+      },
+      "checkConstraints": {
+        "provisioning_intents_state": {
+          "name": "provisioning_intents_state",
+          "value": "\"workspaces\".\"provisioning_intents\".\"state\" IN ('reserved','completed')"
+        },
+        "provisioning_intents_deployment_length": {
+          "name": "provisioning_intents_deployment_length",
+          "value": "length(\"workspaces\".\"provisioning_intents\".\"deployment_id\") BETWEEN 1 AND 128"
+        },
+        "provisioning_intents_key_length": {
+          "name": "provisioning_intents_key_length",
+          "value": "length(\"workspaces\".\"provisioning_intents\".\"intent_key\") BETWEEN 1 AND 128"
+        },
+        "provisioning_intents_fingerprint_key": {
+          "name": "provisioning_intents_fingerprint_key",
+          "value": "\"workspaces\".\"provisioning_intents\".\"fingerprint_key_id\" ~ '^[A-Za-z0-9][A-Za-z0-9_-]{0,31}$'"
+        },
+        "provisioning_intents_fingerprint_digest": {
+          "name": "provisioning_intents_fingerprint_digest",
+          "value": "\"workspaces\".\"provisioning_intents\".\"fingerprint_digest\" ~ '^[A-Za-z0-9_-]{43}$'"
+        }
+      },
+      "isRLSEnabled": true
+    },
+    "identity.local_login_attempts": {
+      "name": "local_login_attempts",
+      "schema": "identity",
+      "columns": {
+        "bucket_digest": {
+          "name": "bucket_digest",
+          "type": "bytea",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "attempts": {
+          "name": "attempts",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "window_started": {
+          "name": "window_started",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "local_login_attempt_expiry": {
+          "name": "local_login_attempt_expiry",
+          "columns": [
+            {
+              "expression": "window_started",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "with": {},
+          "method": "btree",
+          "concurrently": false
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {
+        "local_login_attempt_read": {
+          "name": "local_login_attempt_read",
+          "as": "PERMISSIVE",
+          "for": "SELECT",
+          "to": [
+            "public"
+          ],
+          "using": "current_setting('messagebox.control_purpose', true) = 'identity.login_attempt.reserve'\n AND encode(bucket_digest, 'hex') = current_setting('messagebox.login_bucket_sha256', true) OR current_setting('messagebox.control_purpose', true) = 'identity.login_attempt.maintenance'"
+        },
+        "local_login_attempt_insert": {
+          "name": "local_login_attempt_insert",
+          "as": "PERMISSIVE",
+          "for": "INSERT",
+          "to": [
+            "public"
+          ],
+          "withCheck": "current_setting('messagebox.control_purpose', true) = 'identity.login_attempt.reserve'\n AND encode(bucket_digest, 'hex') = current_setting('messagebox.login_bucket_sha256', true)"
+        },
+        "local_login_attempt_update": {
+          "name": "local_login_attempt_update",
+          "as": "PERMISSIVE",
+          "for": "UPDATE",
+          "to": [
+            "public"
+          ],
+          "using": "current_setting('messagebox.control_purpose', true) = 'identity.login_attempt.reserve'\n AND encode(bucket_digest, 'hex') = current_setting('messagebox.login_bucket_sha256', true)",
+          "withCheck": "current_setting('messagebox.control_purpose', true) = 'identity.login_attempt.reserve'\n AND encode(bucket_digest, 'hex') = current_setting('messagebox.login_bucket_sha256', true)"
+        },
+        "local_login_attempt_cleanup": {
+          "name": "local_login_attempt_cleanup",
+          "as": "PERMISSIVE",
+          "for": "DELETE",
+          "to": [
+            "public"
+          ],
+          "using": "current_setting('messagebox.control_purpose', true) = 'identity.login_attempt.maintenance' AND \"identity\".\"local_login_attempts\".\"window_started\" < clock_timestamp() - interval '15 minutes'"
+        }
+      },
+      "checkConstraints": {
+        "local_login_attempt_digest": {
+          "name": "local_login_attempt_digest",
+          "value": "octet_length(\"identity\".\"local_login_attempts\".\"bucket_digest\") = 32"
+        },
+        "local_login_attempt_count": {
+          "name": "local_login_attempt_count",
+          "value": "\"identity\".\"local_login_attempts\".\"attempts\" BETWEEN 1 AND 16"
+        }
+      },
+      "isRLSEnabled": true
+    },
+    "messaging.subjects": {
+      "name": "subjects",
+      "schema": "messaging",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "kind": {
+          "name": "kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "display_name": {
+          "name": "display_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "current_group_id": {
+          "name": "current_group_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "version": {
+          "name": "version",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "assignment_version": {
+          "name": "assignment_version",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "dialog_generation": {
+          "name": "dialog_generation",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "archived_at": {
+          "name": "archived_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "requires_send_acknowledgement": {
+          "name": "requires_send_acknowledgement",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "subjects_tenant_name_id_idx": {
+          "name": "subjects_tenant_name_id_idx",
+          "columns": [
+            {
+              "expression": "tenant_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "display_name",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "with": {},
+          "method": "btree",
+          "concurrently": false
+        },
+        "subjects_tenant_group_idx": {
+          "name": "subjects_tenant_group_idx",
+          "columns": [
+            {
+              "expression": "tenant_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "current_group_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "with": {},
+          "method": "btree",
+          "concurrently": false
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "subjects_tenant_id_unique": {
+          "name": "subjects_tenant_id_unique",
+          "columns": [
+            "tenant_id",
+            "id"
+          ],
+          "nullsNotDistinct": false
+        }
+      },
+      "policies": {
+        "subjects_tenant_select": {
+          "name": "subjects_tenant_select",
+          "as": "PERMISSIVE",
+          "for": "SELECT",
+          "to": [
+            "public"
+          ],
+          "using": "\"messaging\".\"subjects\".\"tenant_id\" = nullif(current_setting('messagebox.tenant_id', true), '')::uuid"
+        },
+        "subjects_tenant_update": {
+          "name": "subjects_tenant_update",
+          "as": "PERMISSIVE",
+          "for": "UPDATE",
+          "to": [
+            "public"
+          ],
+          "using": "\"messaging\".\"subjects\".\"tenant_id\" = nullif(current_setting('messagebox.tenant_id', true), '')::uuid",
+          "withCheck": "\"messaging\".\"subjects\".\"tenant_id\" = nullif(current_setting('messagebox.tenant_id', true), '')::uuid"
+        },
+        "subjects_tenant_insert": {
+          "name": "subjects_tenant_insert",
+          "as": "PERMISSIVE",
+          "for": "INSERT",
+          "to": [
+            "public"
+          ],
+          "withCheck": "\"messaging\".\"subjects\".\"tenant_id\" = nullif(current_setting('messagebox.tenant_id', true), '')::uuid"
+        }
+      },
+      "checkConstraints": {
+        "subjects_kind_valid": {
+          "name": "subjects_kind_valid",
+          "value": "\"messaging\".\"subjects\".\"kind\" in ('contact', 'conversation')"
+        },
+        "subjects_version_valid": {
+          "name": "subjects_version_valid",
+          "value": "\"messaging\".\"subjects\".\"version\" between 0 and 9007199254740991"
+        },
+        "subjects_assignment_version_valid": {
+          "name": "subjects_assignment_version_valid",
+          "value": "\"messaging\".\"subjects\".\"assignment_version\" between 0 and 9007199254740991"
+        },
+        "subjects_dialog_generation_valid": {
+          "name": "subjects_dialog_generation_valid",
+          "value": "\"messaging\".\"subjects\".\"dialog_generation\" between 0 and 9007199254740991"
+        }
+      },
+      "isRLSEnabled": true
+    },
+    "messaging.contacts": {
+      "name": "contacts",
+      "schema": "messaging",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "phones": {
+          "name": "phones",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "contacts_subject_tenant_fk": {
+          "name": "contacts_subject_tenant_fk",
+          "tableFrom": "contacts",
+          "columnsFrom": [
+            "tenant_id",
+            "id"
+          ],
+          "tableTo": "subjects",
+          "schemaTo": "messaging",
+          "columnsTo": [
+            "tenant_id",
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "restrict"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "contacts_tenant_id_unique": {
+          "name": "contacts_tenant_id_unique",
+          "columns": [
+            "tenant_id",
+            "id"
+          ],
+          "nullsNotDistinct": false
+        }
+      },
+      "policies": {
+        "contacts_tenant_select": {
+          "name": "contacts_tenant_select",
+          "as": "PERMISSIVE",
+          "for": "SELECT",
+          "to": [
+            "public"
+          ],
+          "using": "\"messaging\".\"contacts\".\"tenant_id\" = nullif(current_setting('messagebox.tenant_id', true), '')::uuid"
+        },
+        "contacts_tenant_insert": {
+          "name": "contacts_tenant_insert",
+          "as": "PERMISSIVE",
+          "for": "INSERT",
+          "to": [
+            "public"
+          ],
+          "withCheck": "\"messaging\".\"contacts\".\"tenant_id\" = nullif(current_setting('messagebox.tenant_id', true), '')::uuid"
+        }
+      },
+      "checkConstraints": {
+        "contacts_phones_container": {
+          "name": "contacts_phones_container",
+          "value": "jsonb_typeof(\"messaging\".\"contacts\".\"phones\") in ('array', 'object')"
+        }
+      },
+      "isRLSEnabled": true
+    },
+    "identity.local_auth_bootstraps": {
+      "name": "local_auth_bootstraps",
+      "schema": "identity",
+      "columns": {
+        "token_hash": {
+          "name": "token_hash",
+          "type": "bytea",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "csrf_hash": {
+          "name": "csrf_hash",
+          "type": "bytea",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "ip_digest": {
+          "name": "ip_digest",
+          "type": "bytea",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "expires_at": {
+          "name": "expires_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "consumed_at": {
+          "name": "consumed_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "local_auth_bootstrap_ip": {
+          "name": "local_auth_bootstrap_ip",
+          "columns": [
+            {
+              "expression": "ip_digest",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "created_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "with": {},
+          "method": "btree",
+          "concurrently": false
+        },
+        "local_auth_bootstrap_expiry_idx": {
+          "name": "local_auth_bootstrap_expiry_idx",
+          "columns": [
+            {
+              "expression": "expires_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "with": {},
+          "method": "btree",
+          "concurrently": false
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {
+        "local_auth_bootstrap_read": {
+          "name": "local_auth_bootstrap_read",
+          "as": "PERMISSIVE",
+          "for": "SELECT",
+          "to": [
+            "public"
+          ],
+          "using": "current_setting('messagebox.control_purpose', true) = 'identity.bootstrap.allocate' OR (encode(token_hash, 'hex') = current_setting('messagebox.bootstrap_sha256', true) AND (current_setting('messagebox.control_purpose', true) = 'identity.bootstrap.restore' OR coalesce(current_setting('messagebox.control_purpose', true), '') = ''\n  AND coalesce(current_setting('messagebox.tenant_id', true), '') <> ''))"
+        },
+        "local_auth_bootstrap_insert": {
+          "name": "local_auth_bootstrap_insert",
+          "as": "PERMISSIVE",
+          "for": "INSERT",
+          "to": [
+            "public"
+          ],
+          "withCheck": "current_setting('messagebox.control_purpose', true) = 'identity.bootstrap.allocate' AND encode(token_hash, 'hex') = current_setting('messagebox.bootstrap_sha256', true)\n    AND encode(ip_digest, 'hex') = current_setting('messagebox.bootstrap_ip_sha256', true)"
+        },
+        "local_auth_bootstrap_consume": {
+          "name": "local_auth_bootstrap_consume",
+          "as": "PERMISSIVE",
+          "for": "UPDATE",
+          "to": [
+            "public"
+          ],
+          "using": "encode(token_hash, 'hex') = current_setting('messagebox.bootstrap_sha256', true) AND coalesce(current_setting('messagebox.control_purpose', true), '') = ''\n  AND coalesce(current_setting('messagebox.tenant_id', true), '') <> ''",
+          "withCheck": "encode(token_hash, 'hex') = current_setting('messagebox.bootstrap_sha256', true) AND coalesce(current_setting('messagebox.control_purpose', true), '') = ''\n  AND coalesce(current_setting('messagebox.tenant_id', true), '') <> ''"
+        },
+        "local_auth_bootstrap_cleanup": {
+          "name": "local_auth_bootstrap_cleanup",
+          "as": "PERMISSIVE",
+          "for": "DELETE",
+          "to": [
+            "public"
+          ],
+          "using": "current_setting('messagebox.control_purpose', true) = 'identity.bootstrap.allocate' AND \"identity\".\"local_auth_bootstraps\".\"expires_at\" <= clock_timestamp()"
+        },
+        "local_auth_bootstrap_platform_read": {
+          "name": "local_auth_bootstrap_platform_read",
+          "as": "PERMISSIVE",
+          "for": "SELECT",
+          "to": [
+            "public"
+          ],
+          "using": "encode(token_hash, 'hex') = current_setting('messagebox.bootstrap_sha256', true) AND current_setting('messagebox.control_purpose', true) IN ('identity.platform-bootstrap.current', 'identity.platform-bootstrap.consume')"
+        },
+        "local_auth_bootstrap_platform_consume": {
+          "name": "local_auth_bootstrap_platform_consume",
+          "as": "PERMISSIVE",
+          "for": "UPDATE",
+          "to": [
+            "public"
+          ],
+          "using": "encode(token_hash, 'hex') = current_setting('messagebox.bootstrap_sha256', true) AND current_setting('messagebox.control_purpose', true) = 'identity.platform-bootstrap.consume'",
+          "withCheck": "encode(token_hash, 'hex') = current_setting('messagebox.bootstrap_sha256', true) AND current_setting('messagebox.control_purpose', true) = 'identity.platform-bootstrap.consume'"
+        }
+      },
+      "checkConstraints": {
+        "local_auth_bootstrap_hashes": {
+          "name": "local_auth_bootstrap_hashes",
+          "value": "octet_length(\"identity\".\"local_auth_bootstraps\".\"token_hash\") = 32\n    AND octet_length(\"identity\".\"local_auth_bootstraps\".\"csrf_hash\") = 32 AND octet_length(\"identity\".\"local_auth_bootstraps\".\"ip_digest\") = 32"
+        },
+        "local_auth_bootstrap_expiry": {
+          "name": "local_auth_bootstrap_expiry",
+          "value": "\"identity\".\"local_auth_bootstraps\".\"expires_at\" = \"identity\".\"local_auth_bootstraps\".\"created_at\" + interval '15 minutes'"
+        },
+        "local_auth_bootstrap_consumed": {
+          "name": "local_auth_bootstrap_consumed",
+          "value": "\"identity\".\"local_auth_bootstraps\".\"consumed_at\" IS NULL OR \"identity\".\"local_auth_bootstraps\".\"consumed_at\" >= \"identity\".\"local_auth_bootstraps\".\"created_at\""
+        }
+      },
+      "isRLSEnabled": true
+    },
+    "audit.account_logs": {
+      "name": "account_logs",
+      "schema": "audit",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "account_id": {
+          "name": "account_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "operation": {
+          "name": "operation",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "direction": {
+          "name": "direction",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "outcome": {
+          "name": "outcome",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "level": {
+          "name": "level",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "code": {
+          "name": "code",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "http_status": {
+          "name": "http_status",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "dedupe_key": {
+          "name": "dedupe_key",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "account_logs_dedupe_idx": {
+          "name": "account_logs_dedupe_idx",
+          "columns": [
+            {
+              "expression": "tenant_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "account_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "dedupe_key",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "with": {},
+          "method": "btree",
+          "concurrently": false
+        },
+        "account_logs_time_idx": {
+          "name": "account_logs_time_idx",
+          "columns": [
+            {
+              "expression": "tenant_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "account_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "created_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "with": {},
+          "method": "btree",
+          "concurrently": false
+        },
+        "account_logs_throttle_idx": {
+          "name": "account_logs_throttle_idx",
+          "columns": [
+            {
+              "expression": "tenant_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "account_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "operation",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "code",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "created_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "with": {},
+          "method": "btree",
+          "concurrently": false
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {
+        "account_logs_tenant_id_id_pk": {
+          "name": "account_logs_tenant_id_id_pk",
+          "columns": [
+            "tenant_id",
+            "id"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {
+        "account_logs_select": {
+          "name": "account_logs_select",
+          "as": "PERMISSIVE",
+          "for": "SELECT",
+          "to": [
+            "public"
+          ],
+          "using": "\"audit\".\"account_logs\".\"tenant_id\"::text = current_setting('messagebox.tenant_id', true)"
+        },
+        "account_logs_insert": {
+          "name": "account_logs_insert",
+          "as": "PERMISSIVE",
+          "for": "INSERT",
+          "to": [
+            "public"
+          ],
+          "withCheck": "\"audit\".\"account_logs\".\"tenant_id\"::text = current_setting('messagebox.tenant_id', true)"
+        }
+      },
+      "checkConstraints": {},
+      "isRLSEnabled": true
+    },
+    "identity.platform_credentials": {
+      "name": "platform_credentials",
+      "schema": "identity",
+      "columns": {
+        "principal_id": {
+          "name": "principal_id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "encoded_hash": {
+          "name": "encoded_hash",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "platform_credentials_principal": {
+          "name": "platform_credentials_principal",
+          "tableFrom": "platform_credentials",
+          "columnsFrom": [
+            "principal_id"
+          ],
+          "tableTo": "platform_principals",
+          "schemaTo": "identity",
+          "columnsTo": [
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {
+        "platform_credentials_lookup": {
+          "name": "platform_credentials_lookup",
+          "as": "PERMISSIVE",
+          "for": "SELECT",
+          "to": [
+            "public"
+          ],
+          "using": "current_setting('messagebox.control_purpose', true) = 'identity.platform-credential.lookup'\n      AND EXISTS (SELECT 1 FROM identity.platform_principals lookup_principal\n        WHERE lookup_principal.id = \"identity\".\"platform_credentials\".\"principal_id\"\n        AND lower(lookup_principal.email COLLATE pg_catalog.\"und-x-icu\") = current_setting('messagebox.platform_email_normalized', true))"
+        },
+        "platform_credentials_current": {
+          "name": "platform_credentials_current",
+          "as": "PERMISSIVE",
+          "for": "SELECT",
+          "to": [
+            "public"
+          ],
+          "using": "current_setting('messagebox.control_purpose', true) = 'identity.platform-authority.current' AND \"identity\".\"platform_credentials\".\"principal_id\"::text = current_setting('messagebox.platform_principal_id', true)"
+        }
+      },
+      "checkConstraints": {},
+      "isRLSEnabled": true
+    },
+    "identity.platform_grants": {
+      "name": "platform_grants",
+      "schema": "identity",
+      "columns": {
+        "principal_id": {
+          "name": "principal_id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "role": {
+          "name": "role",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "enabled": {
+          "name": "enabled",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "grant_revision": {
+          "name": "grant_revision",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "platform_grants_principal": {
+          "name": "platform_grants_principal",
+          "tableFrom": "platform_grants",
+          "columnsFrom": [
+            "principal_id"
+          ],
+          "tableTo": "platform_principals",
+          "schemaTo": "identity",
+          "columnsTo": [
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {
+        "platform_grants_lookup": {
+          "name": "platform_grants_lookup",
+          "as": "PERMISSIVE",
+          "for": "SELECT",
+          "to": [
+            "public"
+          ],
+          "using": "current_setting('messagebox.control_purpose', true) = 'identity.platform-credential.lookup'\n      AND EXISTS (SELECT 1 FROM identity.platform_principals lookup_principal\n        WHERE lookup_principal.id = \"identity\".\"platform_grants\".\"principal_id\"\n        AND lower(lookup_principal.email COLLATE pg_catalog.\"und-x-icu\") = current_setting('messagebox.platform_email_normalized', true))"
+        },
+        "platform_grants_current": {
+          "name": "platform_grants_current",
+          "as": "PERMISSIVE",
+          "for": "SELECT",
+          "to": [
+            "public"
+          ],
+          "using": "current_setting('messagebox.control_purpose', true) = 'identity.platform-authority.current' AND \"identity\".\"platform_grants\".\"principal_id\"::text = current_setting('messagebox.platform_principal_id', true)"
+        }
+      },
+      "checkConstraints": {
+        "platform_grants_role": {
+          "name": "platform_grants_role",
+          "value": "\"identity\".\"platform_grants\".\"role\" = 'platform_admin'"
+        },
+        "platform_grants_revision": {
+          "name": "platform_grants_revision",
+          "value": "\"identity\".\"platform_grants\".\"grant_revision\" >= 1"
+        }
+      },
+      "isRLSEnabled": true
+    },
+    "identity.platform_principals": {
+      "name": "platform_principals",
+      "schema": "identity",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "email": {
+          "name": "email",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "enabled": {
+          "name": "enabled",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "credential_revision": {
+          "name": "credential_revision",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "auth_revision": {
+          "name": "auth_revision",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "platform_principals_email": {
+          "name": "platform_principals_email",
+          "columns": [
+            {
+              "expression": "lower(\"email\" COLLATE pg_catalog.\"und-x-icu\")",
+              "isExpression": true,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "with": {},
+          "method": "btree",
+          "concurrently": false
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {
+        "platform_principals_lookup": {
+          "name": "platform_principals_lookup",
+          "as": "PERMISSIVE",
+          "for": "SELECT",
+          "to": [
+            "public"
+          ],
+          "using": "current_setting('messagebox.control_purpose', true) = 'identity.platform-credential.lookup'\n      AND lower(\"identity\".\"platform_principals\".\"email\" COLLATE pg_catalog.\"und-x-icu\") = current_setting('messagebox.platform_email_normalized', true)"
+        },
+        "platform_principals_current": {
+          "name": "platform_principals_current",
+          "as": "PERMISSIVE",
+          "for": "SELECT",
+          "to": [
+            "public"
+          ],
+          "using": "current_setting('messagebox.control_purpose', true) = 'identity.platform-authority.current' AND \"identity\".\"platform_principals\".\"id\"::text = current_setting('messagebox.platform_principal_id', true)"
+        }
+      },
+      "checkConstraints": {
+        "platform_principals_revisions": {
+          "name": "platform_principals_revisions",
+          "value": "\"identity\".\"platform_principals\".\"credential_revision\" >= 1 AND \"identity\".\"platform_principals\".\"auth_revision\" >= 1"
+        }
+      },
+      "isRLSEnabled": true
+    },
+    "identity.platform_auth_sessions": {
+      "name": "platform_auth_sessions",
+      "schema": "identity",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "principal_id": {
+          "name": "principal_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "token_hash": {
+          "name": "token_hash",
+          "type": "bytea",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "csrf_hash": {
+          "name": "csrf_hash",
+          "type": "bytea",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "credential_revision": {
+          "name": "credential_revision",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "auth_revision": {
+          "name": "auth_revision",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "grant_revision": {
+          "name": "grant_revision",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "row_version": {
+          "name": "row_version",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "expires_at": {
+          "name": "expires_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "revoked_at": {
+          "name": "revoked_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "platform_auth_sessions_principal": {
+          "name": "platform_auth_sessions_principal",
+          "columns": [
+            {
+              "expression": "principal_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "with": {},
+          "method": "btree",
+          "concurrently": false
+        },
+        "platform_auth_sessions_expiry": {
+          "name": "platform_auth_sessions_expiry",
+          "columns": [
+            {
+              "expression": "expires_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "with": {},
+          "method": "btree",
+          "concurrently": false
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "platform_auth_sessions_token_hash_unique": {
+          "name": "platform_auth_sessions_token_hash_unique",
+          "columns": [
+            "token_hash"
+          ],
+          "nullsNotDistinct": false
+        }
+      },
+      "policies": {
+        "platform_auth_sessions_lookup": {
+          "name": "platform_auth_sessions_lookup",
+          "as": "PERMISSIVE",
+          "for": "SELECT",
+          "to": [
+            "public"
+          ],
+          "using": "principal_id::text = current_setting('messagebox.platform_principal_id', true)\n AND encode(token_hash, 'hex') = current_setting('messagebox.platform_session_sha256', true)\n    AND current_setting('messagebox.control_purpose', true) IN ('identity.platform-session.lookup', 'identity.platform-session.current')"
+        },
+        "platform_auth_sessions_write_read": {
+          "name": "platform_auth_sessions_write_read",
+          "as": "PERMISSIVE",
+          "for": "SELECT",
+          "to": [
+            "public"
+          ],
+          "using": "principal_id::text = current_setting('messagebox.platform_principal_id', true)\n AND encode(token_hash, 'hex') = current_setting('messagebox.platform_write_session_sha256', true)\n    AND current_setting('messagebox.control_purpose', true) IN ('identity.platform-session.issue', 'identity.platform-session.revoke')"
+        },
+        "platform_auth_sessions_issue": {
+          "name": "platform_auth_sessions_issue",
+          "as": "PERMISSIVE",
+          "for": "INSERT",
+          "to": [
+            "public"
+          ],
+          "withCheck": "principal_id::text = current_setting('messagebox.platform_principal_id', true)\n AND encode(token_hash, 'hex') = current_setting('messagebox.platform_write_session_sha256', true)\n    AND current_setting('messagebox.control_purpose', true) = 'identity.platform-session.issue'"
+        },
+        "platform_auth_sessions_revoke": {
+          "name": "platform_auth_sessions_revoke",
+          "as": "PERMISSIVE",
+          "for": "UPDATE",
+          "to": [
+            "public"
+          ],
+          "using": "principal_id::text = current_setting('messagebox.platform_principal_id', true)\n AND encode(token_hash, 'hex') = current_setting('messagebox.platform_write_session_sha256', true)\n    AND current_setting('messagebox.control_purpose', true) = 'identity.platform-session.revoke'",
+          "withCheck": "principal_id::text = current_setting('messagebox.platform_principal_id', true)\n AND encode(token_hash, 'hex') = current_setting('messagebox.platform_write_session_sha256', true) AND current_setting('messagebox.control_purpose', true) = 'identity.platform-session.revoke'"
+        }
+      },
+      "checkConstraints": {
+        "platform_auth_sessions_hashes": {
+          "name": "platform_auth_sessions_hashes",
+          "value": "octet_length(\"identity\".\"platform_auth_sessions\".\"token_hash\") = 32 AND octet_length(\"identity\".\"platform_auth_sessions\".\"csrf_hash\") = 32"
+        },
+        "platform_auth_sessions_revisions": {
+          "name": "platform_auth_sessions_revisions",
+          "value": "\"identity\".\"platform_auth_sessions\".\"credential_revision\" >= 1 AND \"identity\".\"platform_auth_sessions\".\"auth_revision\" >= 1 AND \"identity\".\"platform_auth_sessions\".\"grant_revision\" >= 1 AND \"identity\".\"platform_auth_sessions\".\"row_version\" >= 1"
+        },
+        "platform_auth_sessions_expiry_bounds": {
+          "name": "platform_auth_sessions_expiry_bounds",
+          "value": "\"identity\".\"platform_auth_sessions\".\"expires_at\" > \"identity\".\"platform_auth_sessions\".\"created_at\" AND \"identity\".\"platform_auth_sessions\".\"expires_at\" <= \"identity\".\"platform_auth_sessions\".\"created_at\" + interval '12 hours'"
+        },
+        "platform_auth_sessions_revocation_time": {
+          "name": "platform_auth_sessions_revocation_time",
+          "value": "\"identity\".\"platform_auth_sessions\".\"revoked_at\" IS NULL OR \"identity\".\"platform_auth_sessions\".\"revoked_at\" >= \"identity\".\"platform_auth_sessions\".\"created_at\""
+        }
+      },
+      "isRLSEnabled": true
+    },
+    "messaging.conversations": {
+      "name": "conversations",
+      "schema": "messaging",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "subject_id": {
+          "name": "subject_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "account_id": {
+          "name": "account_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "external_id": {
+          "name": "external_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "identity": {
+          "name": "identity",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "kind": {
+          "name": "kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'unknown'"
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "conversations_tenant_subject_id_idx": {
+          "name": "conversations_tenant_subject_id_idx",
+          "columns": [
+            {
+              "expression": "tenant_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "subject_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "with": {},
+          "method": "btree",
+          "concurrently": false
+        },
+        "conversations_tenant_account_id_idx": {
+          "name": "conversations_tenant_account_id_idx",
+          "columns": [
+            {
+              "expression": "tenant_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "account_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "with": {},
+          "method": "btree",
+          "concurrently": false
+        }
+      },
+      "foreignKeys": {
+        "conversations_subject_tenant_fk": {
+          "name": "conversations_subject_tenant_fk",
+          "tableFrom": "conversations",
+          "columnsFrom": [
+            "tenant_id",
+            "subject_id"
+          ],
+          "tableTo": "subjects",
+          "schemaTo": "messaging",
+          "columnsTo": [
+            "tenant_id",
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "restrict"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "conversations_tenant_id_unique": {
+          "name": "conversations_tenant_id_unique",
+          "columns": [
+            "tenant_id",
+            "id"
+          ],
+          "nullsNotDistinct": false
+        },
+        "conversations_tenant_id_account_unique": {
+          "name": "conversations_tenant_id_account_unique",
+          "columns": [
+            "tenant_id",
+            "id",
+            "account_id"
+          ],
+          "nullsNotDistinct": false
+        },
+        "conversations_tenant_account_external_unique": {
+          "name": "conversations_tenant_account_external_unique",
+          "columns": [
+            "tenant_id",
+            "account_id",
+            "external_id"
+          ],
+          "nullsNotDistinct": false
+        }
+      },
+      "policies": {
+        "conversations_tenant_select": {
+          "name": "conversations_tenant_select",
+          "as": "PERMISSIVE",
+          "for": "SELECT",
+          "to": [
+            "public"
+          ],
+          "using": "\"messaging\".\"conversations\".\"tenant_id\" = nullif(current_setting('messagebox.tenant_id', true), '')::uuid"
+        },
+        "conversations_tenant_insert": {
+          "name": "conversations_tenant_insert",
+          "as": "PERMISSIVE",
+          "for": "INSERT",
+          "to": [
+            "public"
+          ],
+          "withCheck": "\"messaging\".\"conversations\".\"tenant_id\" = nullif(current_setting('messagebox.tenant_id', true), '')::uuid"
+        },
+        "conversations_tenant_update": {
+          "name": "conversations_tenant_update",
+          "as": "PERMISSIVE",
+          "for": "UPDATE",
+          "to": [
+            "public"
+          ],
+          "using": "\"messaging\".\"conversations\".\"tenant_id\" = nullif(current_setting('messagebox.tenant_id', true), '')::uuid",
+          "withCheck": "\"messaging\".\"conversations\".\"tenant_id\" = nullif(current_setting('messagebox.tenant_id', true), '')::uuid"
+        }
+      },
+      "checkConstraints": {
+        "conversations_kind_valid": {
+          "name": "conversations_kind_valid",
+          "value": "\"messaging\".\"conversations\".\"kind\" in ('direct', 'group', 'channel', 'unknown')"
+        }
+      },
+      "isRLSEnabled": true
+    },
+    "messaging.responsibilities": {
+      "name": "responsibilities",
+      "schema": "messaging",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "subject_id": {
+          "name": "subject_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "owner_user_id": {
+          "name": "owner_user_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "started_by_user_id": {
+          "name": "started_by_user_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "ended_by_user_id": {
+          "name": "ended_by_user_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "group_id": {
+          "name": "group_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "started_at": {
+          "name": "started_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "ended_at": {
+          "name": "ended_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "close_reason": {
+          "name": "close_reason",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "responsibilities_one_active": {
+          "name": "responsibilities_one_active",
+          "columns": [
+            {
+              "expression": "tenant_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "subject_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "with": {},
+          "method": "btree",
+          "where": "\"messaging\".\"responsibilities\".\"ended_at\" is null",
+          "concurrently": false
+        },
+        "responsibilities_subject_history_idx": {
+          "name": "responsibilities_subject_history_idx",
+          "columns": [
+            {
+              "expression": "tenant_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "subject_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "started_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "with": {},
+          "method": "btree",
+          "concurrently": false
+        },
+        "responsibilities_owner_idx": {
+          "name": "responsibilities_owner_idx",
+          "columns": [
+            {
+              "expression": "tenant_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "owner_user_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "with": {},
+          "method": "btree",
+          "concurrently": false
+        },
+        "responsibilities_group_idx": {
+          "name": "responsibilities_group_idx",
+          "columns": [
+            {
+              "expression": "tenant_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "group_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "with": {},
+          "method": "btree",
+          "concurrently": false
+        },
+        "responsibilities_started_by_idx": {
+          "name": "responsibilities_started_by_idx",
+          "columns": [
+            {
+              "expression": "tenant_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "started_by_user_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "with": {},
+          "method": "btree",
+          "concurrently": false
+        },
+        "responsibilities_ended_by_idx": {
+          "name": "responsibilities_ended_by_idx",
+          "columns": [
+            {
+              "expression": "tenant_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "ended_by_user_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "with": {},
+          "method": "btree",
+          "concurrently": false
+        }
+      },
+      "foreignKeys": {
+        "responsibilities_subject_tenant_fk": {
+          "name": "responsibilities_subject_tenant_fk",
+          "tableFrom": "responsibilities",
+          "columnsFrom": [
+            "tenant_id",
+            "subject_id"
+          ],
+          "tableTo": "subjects",
+          "schemaTo": "messaging",
+          "columnsTo": [
+            "tenant_id",
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "restrict"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "responsibilities_tenant_id_unique": {
+          "name": "responsibilities_tenant_id_unique",
+          "columns": [
+            "tenant_id",
+            "id"
+          ],
+          "nullsNotDistinct": false
+        },
+        "responsibilities_tenant_subject_id_unique": {
+          "name": "responsibilities_tenant_subject_id_unique",
+          "columns": [
+            "tenant_id",
+            "subject_id",
+            "id"
+          ],
+          "nullsNotDistinct": false
+        }
+      },
+      "policies": {
+        "responsibilities_tenant_select": {
+          "name": "responsibilities_tenant_select",
+          "as": "PERMISSIVE",
+          "for": "SELECT",
+          "to": [
+            "public"
+          ],
+          "using": "\"messaging\".\"responsibilities\".\"tenant_id\" = nullif(current_setting('messagebox.tenant_id', true), '')::uuid"
+        },
+        "responsibilities_tenant_insert": {
+          "name": "responsibilities_tenant_insert",
+          "as": "PERMISSIVE",
+          "for": "INSERT",
+          "to": [
+            "public"
+          ],
+          "withCheck": "\"messaging\".\"responsibilities\".\"tenant_id\" = nullif(current_setting('messagebox.tenant_id', true), '')::uuid"
+        },
+        "responsibilities_tenant_update": {
+          "name": "responsibilities_tenant_update",
+          "as": "PERMISSIVE",
+          "for": "UPDATE",
+          "to": [
+            "public"
+          ],
+          "using": "\"messaging\".\"responsibilities\".\"tenant_id\" = nullif(current_setting('messagebox.tenant_id', true), '')::uuid",
+          "withCheck": "\"messaging\".\"responsibilities\".\"tenant_id\" = nullif(current_setting('messagebox.tenant_id', true), '')::uuid"
+        }
+      },
+      "checkConstraints": {
+        "responsibilities_boundary_valid": {
+          "name": "responsibilities_boundary_valid",
+          "value": "(\"messaging\".\"responsibilities\".\"ended_at\" is null and \"messaging\".\"responsibilities\".\"close_reason\" is null and \"messaging\".\"responsibilities\".\"ended_by_user_id\" is null)\n      or (\"messaging\".\"responsibilities\".\"ended_at\" is not null and \"messaging\".\"responsibilities\".\"close_reason\" is not null and \"messaging\".\"responsibilities\".\"ended_at\" >= \"messaging\".\"responsibilities\".\"started_at\")"
+        }
+      },
+      "isRLSEnabled": true
+    },
+    "messaging.messages": {
+      "name": "messages",
+      "schema": "messaging",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "subject_id": {
+          "name": "subject_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "conversation_id": {
+          "name": "conversation_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "account_id": {
+          "name": "account_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "external_id": {
+          "name": "external_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "session_id": {
+          "name": "session_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "history_group_id": {
+          "name": "history_group_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "direction": {
+          "name": "direction",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "source": {
+          "name": "source",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "author": {
+          "name": "author",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "sender": {
+          "name": "sender",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "content": {
+          "name": "content",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "occurred_at": {
+          "name": "occurred_at",
+          "type": "timestamp(6) with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "text": {
+          "name": "text",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "status": {
+          "name": "status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "error": {
+          "name": "error",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "messages_subject_time_idx": {
+          "name": "messages_subject_time_idx",
+          "columns": [
+            {
+              "expression": "tenant_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "subject_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "occurred_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "with": {},
+          "method": "btree",
+          "concurrently": false
+        },
+        "messages_conversation_idx": {
+          "name": "messages_conversation_idx",
+          "columns": [
+            {
+              "expression": "tenant_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "conversation_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "with": {},
+          "method": "btree",
+          "concurrently": false
+        },
+        "messages_session_idx": {
+          "name": "messages_session_idx",
+          "columns": [
+            {
+              "expression": "tenant_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "session_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "with": {},
+          "method": "btree",
+          "concurrently": false
+        },
+        "messages_history_group_idx": {
+          "name": "messages_history_group_idx",
+          "columns": [
+            {
+              "expression": "tenant_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "history_group_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "with": {},
+          "method": "btree",
+          "concurrently": false
+        }
+      },
+      "foreignKeys": {
+        "messages_subject_tenant_fk": {
+          "name": "messages_subject_tenant_fk",
+          "tableFrom": "messages",
+          "columnsFrom": [
+            "tenant_id",
+            "subject_id"
+          ],
+          "tableTo": "subjects",
+          "schemaTo": "messaging",
+          "columnsTo": [
+            "tenant_id",
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "restrict"
+        },
+        "messages_conversation_account_tenant_fk": {
+          "name": "messages_conversation_account_tenant_fk",
+          "tableFrom": "messages",
+          "columnsFrom": [
+            "tenant_id",
+            "conversation_id",
+            "account_id"
+          ],
+          "tableTo": "conversations",
+          "schemaTo": "messaging",
+          "columnsTo": [
+            "tenant_id",
+            "id",
+            "account_id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "restrict"
+        },
+        "messages_session_tenant_fk": {
+          "name": "messages_session_tenant_fk",
+          "tableFrom": "messages",
+          "columnsFrom": [
+            "tenant_id",
+            "session_id"
+          ],
+          "tableTo": "responsibilities",
+          "schemaTo": "messaging",
+          "columnsTo": [
+            "tenant_id",
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "restrict"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "messages_tenant_id_unique": {
+          "name": "messages_tenant_id_unique",
+          "columns": [
+            "tenant_id",
+            "id"
+          ],
+          "nullsNotDistinct": false
+        },
+        "messages_tenant_provider_identity_unique": {
+          "name": "messages_tenant_provider_identity_unique",
+          "columns": [
+            "tenant_id",
+            "account_id",
+            "conversation_id",
+            "external_id"
+          ],
+          "nullsNotDistinct": false
+        }
+      },
+      "policies": {
+        "messages_tenant_select": {
+          "name": "messages_tenant_select",
+          "as": "PERMISSIVE",
+          "for": "SELECT",
+          "to": [
+            "public"
+          ],
+          "using": "\"messaging\".\"messages\".\"tenant_id\" = nullif(current_setting('messagebox.tenant_id', true), '')::uuid"
+        },
+        "messages_tenant_insert": {
+          "name": "messages_tenant_insert",
+          "as": "PERMISSIVE",
+          "for": "INSERT",
+          "to": [
+            "public"
+          ],
+          "withCheck": "\"messaging\".\"messages\".\"tenant_id\" = nullif(current_setting('messagebox.tenant_id', true), '')::uuid"
+        }
+      },
+      "checkConstraints": {
+        "messages_direction_valid": {
+          "name": "messages_direction_valid",
+          "value": "\"messaging\".\"messages\".\"direction\" in ('inbound', 'outbound')"
+        }
+      },
+      "isRLSEnabled": true
+    },
+    "messaging.message_reads": {
+      "name": "message_reads",
+      "schema": "messaging",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "session_id": {
+          "name": "session_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "reader_id": {
+          "name": "reader_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "message_id": {
+          "name": "message_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "read_at": {
+          "name": "read_at",
+          "type": "timestamp(6) with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "message_reads_message_idx": {
+          "name": "message_reads_message_idx",
+          "columns": [
+            {
+              "expression": "tenant_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "message_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "with": {},
+          "method": "btree",
+          "concurrently": false
+        },
+        "message_reads_reader_idx": {
+          "name": "message_reads_reader_idx",
+          "columns": [
+            {
+              "expression": "tenant_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "reader_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "with": {},
+          "method": "btree",
+          "concurrently": false
+        }
+      },
+      "foreignKeys": {
+        "message_reads_session_tenant_fk": {
+          "name": "message_reads_session_tenant_fk",
+          "tableFrom": "message_reads",
+          "columnsFrom": [
+            "tenant_id",
+            "session_id"
+          ],
+          "tableTo": "responsibilities",
+          "schemaTo": "messaging",
+          "columnsTo": [
+            "tenant_id",
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "cascade"
+        },
+        "message_reads_message_tenant_fk": {
+          "name": "message_reads_message_tenant_fk",
+          "tableFrom": "message_reads",
+          "columnsFrom": [
+            "tenant_id",
+            "message_id"
+          ],
+          "tableTo": "messages",
+          "schemaTo": "messaging",
+          "columnsTo": [
+            "tenant_id",
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "cascade"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "message_reads_exact_unique": {
+          "name": "message_reads_exact_unique",
+          "columns": [
+            "tenant_id",
+            "session_id",
+            "reader_id",
+            "message_id"
+          ],
+          "nullsNotDistinct": false
+        }
+      },
+      "policies": {
+        "message_reads_tenant_select": {
+          "name": "message_reads_tenant_select",
+          "as": "PERMISSIVE",
+          "for": "SELECT",
+          "to": [
+            "public"
+          ],
+          "using": "\"messaging\".\"message_reads\".\"tenant_id\" = nullif(current_setting('messagebox.tenant_id', true), '')::uuid"
+        },
+        "message_reads_tenant_insert": {
+          "name": "message_reads_tenant_insert",
+          "as": "PERMISSIVE",
+          "for": "INSERT",
+          "to": [
+            "public"
+          ],
+          "withCheck": "\"messaging\".\"message_reads\".\"tenant_id\" = nullif(current_setting('messagebox.tenant_id', true), '')::uuid"
+        }
+      },
+      "checkConstraints": {},
+      "isRLSEnabled": true
+    },
+    "messaging.provider_read_watermarks": {
+      "name": "provider_read_watermarks",
+      "schema": "messaging",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "account_id": {
+          "name": "account_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "external_conversation_id": {
+          "name": "external_conversation_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "max_message_id": {
+          "name": "max_message_id",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "observed_at": {
+          "name": "observed_at",
+          "type": "timestamp(6) with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "provider_read_watermarks_peer_unique": {
+          "name": "provider_read_watermarks_peer_unique",
+          "columns": [
+            "tenant_id",
+            "account_id",
+            "external_conversation_id"
+          ],
+          "nullsNotDistinct": false
+        }
+      },
+      "policies": {
+        "provider_read_watermarks_tenant_select": {
+          "name": "provider_read_watermarks_tenant_select",
+          "as": "PERMISSIVE",
+          "for": "SELECT",
+          "to": [
+            "public"
+          ],
+          "using": "\"messaging\".\"provider_read_watermarks\".\"tenant_id\" = nullif(current_setting('messagebox.tenant_id', true), '')::uuid"
+        },
+        "provider_read_watermarks_tenant_insert": {
+          "name": "provider_read_watermarks_tenant_insert",
+          "as": "PERMISSIVE",
+          "for": "INSERT",
+          "to": [
+            "public"
+          ],
+          "withCheck": "\"messaging\".\"provider_read_watermarks\".\"tenant_id\" = nullif(current_setting('messagebox.tenant_id', true), '')::uuid"
+        },
+        "provider_read_watermarks_tenant_update": {
+          "name": "provider_read_watermarks_tenant_update",
+          "as": "PERMISSIVE",
+          "for": "UPDATE",
+          "to": [
+            "public"
+          ],
+          "using": "\"messaging\".\"provider_read_watermarks\".\"tenant_id\" = nullif(current_setting('messagebox.tenant_id', true), '')::uuid",
+          "withCheck": "\"messaging\".\"provider_read_watermarks\".\"tenant_id\" = nullif(current_setting('messagebox.tenant_id', true), '')::uuid"
+        }
+      },
+      "checkConstraints": {
+        "provider_read_watermarks_message_bound": {
+          "name": "provider_read_watermarks_message_bound",
+          "value": "\"messaging\".\"provider_read_watermarks\".\"max_message_id\" between 1 and 2147483647"
+        },
+        "provider_read_watermarks_peer_bound": {
+          "name": "provider_read_watermarks_peer_bound",
+          "value": "\"messaging\".\"provider_read_watermarks\".\"external_conversation_id\" ~ '^[1-9][0-9]{0,18}$' and (length(\"messaging\".\"provider_read_watermarks\".\"external_conversation_id\") < 19 or \"messaging\".\"provider_read_watermarks\".\"external_conversation_id\" collate \"C\" <= '9223372036854775807')"
+        }
+      },
+      "isRLSEnabled": true
+    }
+  },
+  "enums": {},
+  "schemas": {
+    "identity": "identity"
+  },
+  "views": {},
+  "sequences": {},
+  "roles": {},
+  "policies": {},
+  "_meta": {
+    "columns": {},
+    "schemas": {},
+    "tables": {}
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "task": "MB4-039",
+  "at": "2026-11-14T02:27:36.215928+00:00",
+  "status": "N2B_SOURCE_REVIEW_CAUSAL_TEST_FIX2_GO_NO_RUNTIME",
+  "priorReport": {
+    "sha256": "6721de0151bb4a9e49c06bd9c373c39c82baa6b9ff19818ff41eccfb3207d0d9",
+    "refsVerified": 19
+  },
+  "paths": [
+    "apps/api/test/fixtures/provider-receipt-storage-support.ts",
+    "apps/api/test/integration/provider-receipt-state.spec.ts"
+  ],
+  "fixes": [
+    "CAS helper currently snapshots winner after releaseStorage; capture actualeffects snapshot AFTERadminwinnercommit WHILErealproviderstore stillpaused, beforefinallyrelease. Assert finalexactwinner/effects equals thatpre-release baseline, avoid race hidingunexpected writes.",
+    "PS03 currently only asserts observedAt>oldfixtureconstant. Sign realrequest withvalidtimestamp deliberately120s old; bound persisted observedAt between actualPGclock reads before/afterrealHTTP and assert hintcount1. Do not raise timeout or inject/mockclock; actualserver observedAt, notsignedtimestamp. Keep PS03same logicalcase."
+  ],
+  "guards": "Onlysame2 existingN2Bpaths, targeted testtypes+strictlint changedpaths, updatecurrent report/hash. No production/APIbuild/runtime/seed/canonicalchanges. Rootstillreviews otherN2source; runtimegate later."
+}

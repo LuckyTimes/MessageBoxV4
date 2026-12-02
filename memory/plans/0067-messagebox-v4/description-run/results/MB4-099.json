@@ -1,0 +1,149 @@
+{
+  "taskId": "MB4-099",
+  "authorAgent": "/root/describe_mb4_099",
+  "requestedModel": "gpt-6-astra",
+  "requestedEffort": "ultra",
+  "actualModelAttestation": "not_available",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "changedFiles": [
+    "prog/memory/plans/0067-messagebox-v4/tasks/MB4-099.md",
+    "prog/memory/plans/0067-messagebox-v4/description-run/results/MB4-099.json"
+  ],
+  "artifactSha256": "4d823052b679577fb671cb876d0d5cde4bb728dfc309b220897a74e84ed7b511",
+  "checks": [
+    {
+      "name": "host_and_cwd",
+      "status": "PASS",
+      "details": {
+        "host": "vladimir-CompName",
+        "cwd": "/home/vladimir/Documents/MessageBoxV4+"
+      }
+    },
+    {
+      "name": "required_h2_sections",
+      "status": "PASS",
+      "details": [
+        "Goal",
+        "Scope",
+        "Constraints",
+        "Done when"
+      ]
+    },
+    {
+      "name": "id_title_status",
+      "status": "PASS",
+      "details": {
+        "id": "MB4-099",
+        "title": "Подготовить release bundle и запросить разрешение cutover",
+        "status": "planned"
+      }
+    },
+    {
+      "name": "canonical_traceability",
+      "status": "PASS",
+      "details": {
+        "dependencies": [
+          "MB4-095",
+          "MB4-096",
+          "MB4-097",
+          "MB4-098"
+        ],
+        "requirements": [
+          "FR-024",
+          "FR-028"
+        ],
+        "capabilities": [
+          "QA-045"
+        ]
+      }
+    },
+    {
+      "name": "audit_criteria_verbatim",
+      "status": "PASS",
+      "details": {
+        "auditIds": [
+          "QA-045"
+        ]
+      }
+    },
+    {
+      "name": "future_write_scope",
+      "status": "PASS",
+      "details": {
+        "paths": [
+          "release/messagebox/manifest.json",
+          "release/messagebox/evidence-index.md",
+          "release/messagebox/rollback-index.md",
+          "release/messagebox/authorization.md"
+        ],
+        "all_currently_absent": true
+      }
+    },
+    {
+      "name": "relative_markdown_links",
+      "status": "PASS",
+      "details": {
+        "count": 6,
+        "targets": [
+          "../../0067-messagebox-v4.md",
+          "../requirements-confirmed.md",
+          "../specification.md",
+          "../architecture.md",
+          "../tasks.json",
+          "../audit/07-acceptance.md"
+        ]
+      }
+    },
+    {
+      "name": "protected_file_hashes_unchanged",
+      "status": "PASS",
+      "details": {
+        "tasks.json": "95f65fea9b8c47c44611cc5f4d17d28ec50dddabd6fe9d4de0a9d518c93e1068",
+        "specification.md": "c6abbab4e572c2e1642e6965223db062a0b96befbefaa16d9bec384904b203ef",
+        "architecture.md": "22e037f3f20653b41a06bef214df0ed25151abb5f4f1cf7f15b2a4b4711534c2"
+      }
+    },
+    {
+      "name": "separate_future_authorization_gates",
+      "status": "PASS",
+      "details": "Preserved implementation/live/cutover/publication boundaries; no owner approval claimed"
+    },
+    {
+      "name": "full_file_whitespace",
+      "status": "PASS",
+      "details": {
+        "trailingWhitespaceLines": [],
+        "endsWithNewline": true
+      }
+    },
+    {
+      "name": "scoped_git_diff_check",
+      "status": "PASS",
+      "details": {
+        "remoteCommand": "git -C prog diff --check -- memory/plans/0067-messagebox-v4/tasks/MB4-099.md memory/plans/0067-messagebox-v4/description-run/results/MB4-099.json",
+        "exitCode": 0,
+        "output": "",
+        "limitation": "Git diff may omit untracked files; full taskfile whitespace and content were independently checked above."
+      }
+    },
+    {
+      "name": "result_json_readback_and_final_diff",
+      "status": "PASS",
+      "details": "Result JSON parsed after creation, taskfile digest matches, eleven preceding checks PASS; final scoped git diff --check exit 0 after both writes."
+    }
+  ],
+  "limitations": [
+    "Only document validation completed. Product runtime/tests/builds/Docker/DB/provider calls/deploy/cutover/publication were not run; no release authorization granted.",
+    "Root the-playbook-v3.md and the-playbook-v3.1.md are absent; project brief remains DRAFT as authorized by the authoring brief.",
+    "All four future release files and verification-harness.md are absent; actual runner/Make targets must be supplied by MB4-021 and relevant acceptance tasks before future execution.",
+    "D02–D13 remain open in the source specification; required decisions, owner-approved exceptions, RPO/RTO, actual readiness and later exact-scope authorization remain future gates.",
+    "No direct source V3 or deployed/runtime/secret data were read; preserved QA-045 and upstream evidence requirements derive from the planning package.",
+    "Requested model and reasoning are recorded, but actual model attestation is unavailable."
+  ],
+  "proposals": [
+    "Future manifest/authorization schema and digest format are explicitly proposals; bind owner decision to exact non-circular manifest/evidence/rollback identity without introducing a signing service.",
+    "Future document milestones A (manifest/evidence/rollback indexes) and B (owner response) serialize release edits; changed inputs invalidate applicability of prior approval.",
+    "No DAG, public contract, paths in tasks.json, decision status or product code changed."
+  ]
+}

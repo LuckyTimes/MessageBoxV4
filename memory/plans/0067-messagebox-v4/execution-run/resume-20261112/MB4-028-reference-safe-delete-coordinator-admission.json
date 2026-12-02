@@ -1,0 +1,51 @@
+{
+  "task": "MB4-028",
+  "at": "2026-11-12T23:57:43.571347+00:00",
+  "decision": "APPROVE_OWN_REFERENCE_SAFE_GROUP_DELETE_AND_LOOKUP_INDEX_SOURCE_GENERATION",
+  "decisionMaker": "root/delegatedtechnical",
+  "proposal": {
+    "path": "prog/.cache/messagebox-v4/MB4-028/sequential-20261112/D-delete/proposal.json",
+    "sha256": "4010438507fc8e2399b1905349faa0743e75fa8194da71612d313dc79d617609"
+  },
+  "exactNextPaths": [
+    "prog/packages/contracts/src/messagebox/groups-policy.ts",
+    "prog/packages/contracts/src/index.ts",
+    "prog/apps/api/src/modules/messaging/application/group-references.facade.ts",
+    "prog/apps/api/src/modules/messaging/infrastructure/persistence/group-references.query.ts",
+    "prog/apps/api/src/modules/messaging/messaging.module.ts",
+    "prog/apps/api/src/modules/messaging/index.ts",
+    "prog/apps/api/src/modules/messaging/infrastructure/persistence/dialog-commands.table.ts"
+  ],
+  "wire": {
+    "method": "DELETE",
+    "route": "/api/v1/groups/:groupId",
+    "body": {
+      "expectedVersion": "existingMessageBoxConfigVersion.min1"
+    },
+    "success": "204 no-store",
+    "stale": "409 VERSION_CONFLICT",
+    "missing": "404 RESOURCE_UNAVAILABLE",
+    "referenced": "409 ASSIGNMENT_CONFLICT fixedsafe message; existingcontractenum, no refkind/count/foreignmetadata"
+  },
+  "chosenMinimalFlow": "TrustedAdministration immutablecommand/currentgroup_delete permission under one genuineT10X. Access.preflightDelete verifiescurrentCAS/ownuser-accountrefs beforeMessaging. Messaging.assertGroupUnreferenced checksown4persistedreferencefamilies in sameopaqueTX. Access.delete recheckspermission/CAS/ownrefs thenSQLdelete+catalogintent, audit, originalfinalCSRF/finish. No redundantopaque token or browserbooleanproof. Accesscomponent documented aspart oftopworkflow, not standaloneallowner-safeAPI.",
+  "graph": "Administration->Messaging andAccess; Messaging->Access existingdirection unchanged. No Access->Messaging, forwardRef/deepimport/foreignSQL.",
+  "ownerReadWriteScope": "MinimumMessaging definition/query/currentwriter inspections approved. Neededcurrentproducer group-existence validation changes under commonT10S must have exactpaths+rationale recordedbeforeedit; no futuretransfer/worker implementation/generalrefactor.",
+  "referenceContract": [
+    "subjects.currentGroupId",
+    "responsibilities.groupId includinghistory",
+    "messages.historyGroupId",
+    "dialog_commands.result.currentGroupId acrossALLoperationstrings includingretainedtransferreferences"
+  ],
+  "fences": "GenuineT10X fromstart fordeletion; currentproducersT10S andvalidatecurrentgroup beforereference, sharedsameconnection/TX. Unknown/DBfailure never interpretedunused.",
+  "versions": "Preserveexistingcatalog finalization semantics; no unrelateduser/accountversion bumps. Allreferences/oldhistory unchanged ondenial; successfulfreegroup delete emitsonecatalogintent/audit inatomictransaction.",
+  "schema": {
+    "approvedSourceDelta": "Only dialog_commands_group_idx on (tenant_id, (result->>currentGroupId))",
+    "reason": "ActualownerJSONlookup has onlytenant-subject andtenant-result indexes; targetgroup lookup requires ownindex whileholdingboundedauthorityX.",
+    "noNew": "No table/column/FK/mirror/datarewrite or unrelatedgrants/DDL",
+    "generator": "make -C prog SHELL=/bin/sh db-generate name=mb4_group_reference_lookup",
+    "generation": "Approvedsource+toolgeneration only; preserveoldgeneratedfiles bytehistory; unexpectedDDL stopforreview.",
+    "apply": "NOT_YET_APPROVED: sendactualnewSQL/snapshot/journalpaths+hashes+index-onlydelta. Rootreviewbeforecanonicalsyntheticapply. No manualSQL/snapshot/journal, no secondDB/globalreset/defaultdbmigrate/production."
+  },
+  "additionalMilestones": "AccessownDelete<=6 andAdminHTTP<=5 exactpaths recordedbeforeapply, own targetedrefkind/stale/auth/race/rollback fixtures existingharness; account28/old43 retained.",
+  "authority": "execution-run/resume-20261112/owner-unlimited-attempts-sequential-20261112.json"
+}

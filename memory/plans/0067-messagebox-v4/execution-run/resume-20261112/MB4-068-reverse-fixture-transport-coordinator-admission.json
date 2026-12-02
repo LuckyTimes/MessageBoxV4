@@ -1,0 +1,36 @@
+{
+  "task": "MB4-068",
+  "at": "2026-11-12T21:59:37.475637+00:00",
+  "decision": "APPROVED_DELEGATED_OWN_FIXTURE_REVERSE_DIRECTION_CORRECTION",
+  "decisionMaker": "coordinator/root under owner authorized scoped development",
+  "ownerAuthority": "execution-run/resume-20261112/owner-unlimited-attempts-sequential-20261112.json",
+  "reason": "Actual API14->hostgateway15434 connect timeouts while exact host relay bound/ready and accepted0. No privileged firewall authorization available. Preserve firewall; use host-initiated project transport within same existing internal network.",
+  "priorRelayProof": {
+    "path": "prog/.cache/messagebox-v4/MB4-068/recovery-runtime-20261112/relay-bind-proof.json",
+    "sha256": "cb4d3419adf29ce5162c2b159ead60ad09d1daaaf996a797860422bc4162d50c"
+  },
+  "exactPaths": [
+    "prog/docker/verification/messagebox-local-auth-db-proxy.mjs",
+    "prog/docker/verification/messagebox-local-auth-db-relay.mjs",
+    "prog/docker/verification/compose.local-auth-browser.yaml",
+    "prog/docker/verification/messagebox-local-auth-database.mjs",
+    "prog/docker/verification/messagebox-local-auth-fixture.mjs",
+    "prog/docker/verification/messagebox-local-auth-browser.mk"
+  ],
+  "design": "New nonroot/capdrop/readonly proxy service shares only captured newly-owned API network namespace using same pinned API image. Proxy binds14:15435 accepting only gateway1 host-initiated connections and APIlocal127:15434 for genuine pg clients. Hostrelay has no listener; exactsource1 connects only newAPI14:15435 plus solecanonicalDB127:15433. OneTCPpair perPGconnection, no arbitrary destinations, no multiplex/authmint/providerpatch.",
+  "invariants": [
+    "Validate exact new API/proxy IDs,image,project/run/service, networkID/static14, proxy network_mode container:<capturednewAPIID>. No oldresource namespace use.",
+    "Pool/maxlive16, socket deadlines/idle, overall360s, explicit bounded replenishment. Require readiness16 before productionmain permit.",
+    "Finite actual runtime-role/collation/same canonicalDB proof before auth. If reverse direction unreachable, stop transport; no repeated auth attempts.",
+    "Preserve productionmain/DB admission/roles/security; no new DB, firewall changes, privileges, publishedports, gateway/egress changes.",
+    "Capture own ordered cleanup of API/proxy/hostrelay with resource exits and observed residualcounts. Preserve all failed attempts.",
+    "Own temporary startup diagnostic helpers may be removed only after cause resolved, their cache copies/logs preserved. Sourcequality for changed paths only."
+  ],
+  "acceptanceMeaning": "Fixture transport correction, not user-visible feature or full task Done. Existing source/A31/B19 evidence retained where unchanged.",
+  "necessaryCapsSplit": {
+    "path": "prog/docker/verification/messagebox-local-auth-network-admission.mjs",
+    "reason": "Previously282line controller cannot contain new exact network readiness/identity logic within prog300line cap. Own helper split recorded by executor beforecreation, no behavior/guard weakening.",
+    "result": "Controller193/helper154; wholechange maxfile287/maxfunction47 per executor measuredASTcaps. Sevenpaths total<=10milestone limit.",
+    "at": "2026-11-12T22:07:39.144804+00:00"
+  }
+}

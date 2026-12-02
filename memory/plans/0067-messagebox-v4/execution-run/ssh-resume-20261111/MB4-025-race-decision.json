@@ -1,0 +1,18 @@
+{
+  "task": "MB4-025",
+  "stage": "FINAL_ORDERED_RACES",
+  "status": "SOURCE_APPROVED_WAIT021_STABLEMAKE",
+  "paths": [
+    "prog/apps/api/test/fixtures/membership-self-mutation-race.ts",
+    "prog/apps/api/test/integration/membership-self-mutation-race.spec.ts"
+  ],
+  "orderings": [
+    "self-passwordT10beforelogout",
+    "logoutT10beforeself-password",
+    "self-passwordT10beforeactualplatformsuspend",
+    "actualplatformsuspendT10beforeself-password"
+  ],
+  "requires": "Actual compiledHTTP auth+platformgrant, tenant-specific benign SQLbarrier, observed actualT10lockwait; authoritative state/credential/audit/intent assertions; boundedfinallycleanup",
+  "expectedContracts": "SESSION_UNAVAILABLE401; WorkspaceInactive RESOURCE_UNAVAILABLE404; verify actual mappings not guessedstatus",
+  "runtime": "SingleDBowner025 after021sharedactivation stable; scopedlint/testtypes first thenfourcases; productionfrozen"
+}

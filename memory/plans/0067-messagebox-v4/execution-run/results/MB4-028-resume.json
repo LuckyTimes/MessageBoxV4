@@ -1,0 +1,564 @@
+{
+  "taskId": "MB4-028",
+  "agent": "/root/resume_mb4_028",
+  "updatedAt": "2026-11-09T20:28:33.518058+00:00",
+  "host": "vladimir-CompName",
+  "sshHost": "taskstree-local",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "status": "storage_stages_realdb_pass_authorized_workflow_pending",
+  "acceptanceComplete": false,
+  "artifactReadyForDownstream": false,
+  "scopeAuthority": "Coordinator explicitly approved groups-policy.ts plus colocated spec only for independent domain stage.",
+  "changedPaths": [
+    "prog/apps/api/src/modules/access/domain/groups-policy.ts",
+    "prog/apps/api/src/modules/access/domain/groups-policy.spec.ts",
+    "prog/apps/api/src/modules/access/infrastructure/persistence/groups-policy.table.ts",
+    "prog/apps/api/src/modules/access/infrastructure/persistence/change-intents.table.ts",
+    "prog/apps/api/src/modules/access/infrastructure/groups-policy-adapter.ts",
+    "prog/apps/api/src/modules/access/application/groups-policy.ts",
+    "prog/apps/api/src/modules/access/infrastructure/persistence/groups-policy.mapper.ts",
+    "prog/apps/api/src/modules/access/infrastructure/persistence/drizzle-groups.repository.ts",
+    "prog/apps/api/test/integration/groups-policy.spec.ts",
+    "prog/apps/api/src/modules/access/infrastructure/persistence/drizzle-grants.repository.ts",
+    "prog/apps/api/test/integration/access-initialization.spec.ts",
+    "prog/apps/api/src/modules/access/infrastructure/persistence/group-grants.mapper.ts",
+    "prog/apps/api/src/modules/access/infrastructure/persistence/drizzle-group-grants.repository.ts",
+    "prog/apps/api/src/modules/access/infrastructure/persistence/account-group-grants.writer.ts",
+    "prog/apps/api/test/fixtures/access-grants.ts",
+    "prog/apps/api/test/integration/group-grants.spec.ts",
+    "prog/apps/api/test/integration/send-policy.spec.ts",
+    "packages/contracts/src/messagebox/groups-policy.ts",
+    "packages/contracts/src/messagebox/groups-policy.spec.ts",
+    "packages/contracts/src/index.ts",
+    "apps/api/test/fixtures/access-grants.ts",
+    "apps/api/test/integration/groups-policy.spec.ts",
+    "apps/api/test/integration/access-initialization.spec.ts",
+    "apps/api/src/modules/access/application/groups-catalog.facade.ts",
+    "apps/api/src/modules/access/application/current-groups-catalog.facade.ts",
+    "apps/api/src/modules/access/access.module.ts",
+    "apps/api/src/modules/access/index.ts",
+    "apps/api/src/modules/administration/application/manage-groups.use-case.ts",
+    "apps/api/test/fixtures/access.ts",
+    "apps/api/test/integration/administration-groups.spec.ts"
+  ],
+  "implementation": "Domain SendPolicy;8 tenant-RLS table sources; scoped current-facts read; catalog create/find/list/rename+intent/CAS; explicit initialization/finalization; complete user/account group delta staging with bulk CAS/pruning; explicit sendpolicy staging. Internal storage only, no public authority or routes.",
+  "checks": [
+    {
+      "command": "make -C prog SHELL=/bin/sh NPM_REGISTRY=https://registry.npmjs.org/ mb4-file-format F=<each named source/spec>",
+      "result": "PASS"
+    },
+    {
+      "command": "make -C prog SHELL=/bin/sh NPM_REGISTRY=https://registry.npmjs.org/ test F=apps/api/src/modules/access/domain/groups-policy.spec.ts TASK_ID=MB4-028 RUN_ID=resume028-domain-1 SEED=MB4-D10-1",
+      "result": "PASS",
+      "selected": 11,
+      "executed": 11,
+      "passed": 11,
+      "skipped": 0,
+      "aggregateGatePassed": true
+    },
+    {
+      "command": "make -C prog SHELL=/bin/sh NPM_REGISTRY=https://registry.npmjs.org/ mb4-file-lint F=<each named source/spec>",
+      "result": "PASS"
+    },
+    {
+      "command": "make -C prog SHELL=/bin/sh NPM_REGISTRY=https://registry.npmjs.org/ sh; stdin pnpm --filter @app/api typecheck",
+      "result": "FAIL unrelated active022 fixture",
+      "detail": "record-event.spec.ts(32,7) FixtureTransactions does not implement assertActive; owner022 notified. No028 diagnostics."
+    },
+    {
+      "command": "make -C prog SHELL=/bin/sh NPM_REGISTRY=https://registry.npmjs.org/ sh; stdin pnpm --filter @app/api typecheck",
+      "result": "FAIL unrelated active023 unused import after022 corrected",
+      "detail": "workspace-lifecycle.facade.ts(15,3) WorkspaceVersionConflictError unused;023 notified. No028 diagnostics."
+    },
+    {
+      "command": "make mb4-file-format and mb4-file-lint for both exact table files through SSH/local Docker",
+      "result": "PASS",
+      "note": "Source definitions only, no generated/applied schema or RLS runtime claim."
+    },
+    {
+      "command": "make mb4-file-format/mb4-file-lint exact current-facts adapter and three catalog paths via SSH/local Docker",
+      "result": "PASS"
+    },
+    {
+      "command": "make -C prog SHELL=/bin/sh NPM_REGISTRY=https://registry.npmjs.org/ sh; stdin pnpm --filter @app/api typecheck",
+      "result": "PASS after table/read-adapter/catalog implementation and other owner corrections"
+    },
+    {
+      "command": "make mb4-file-format F=apps/api/test/integration/groups-policy.spec.ts",
+      "result": "PASS formatting only; 289 lines; runtime NOT RUN"
+    },
+    {
+      "command": "make mb4-file-lint F=apps/api/test/integration/groups-policy.spec.ts",
+      "result": "PASS after one test-only correction",
+      "priorFailure": "Promise.withResolvers<void> invalid void type; nested matcher any assignment",
+      "correction": "undefined barrier; rejected reason typed unknown then VERSION_CONFLICT assertion. No weakening or source change."
+    },
+    {
+      "command": "make -C prog SHELL=/bin/sh NPM_REGISTRY=https://registry.npmjs.org/ test F=apps/api/test/integration/groups-policy.spec.ts TASK_ID=MB4-028 RUN_ID=resume028-generated-1 SEED=MB4-D10-1",
+      "result": "PASS",
+      "selected": 9,
+      "executed": 9,
+      "passed": 9,
+      "skipped": 0,
+      "aggregateGatePassed": true,
+      "database": "Actual020 generated schema, FORCE RLS/nonprivileged runtime role; no mocked persistence"
+    },
+    {
+      "command": "make scoped format/lint on grants repository, extended app port, initialization spec",
+      "result": "PASS"
+    },
+    {
+      "command": "make test F=apps/api/test/integration/access-initialization.spec.ts TASK_ID=MB4-028 RUN_ID=resume028-init-1 SEED=MB4-D10-1 via SSH/local Docker",
+      "result": "PASS",
+      "selected": 6,
+      "executed": 6,
+      "passed": 6,
+      "skipped": 0,
+      "aggregateGatePassed": true
+    },
+    {
+      "command": "make test F=apps/api/test/integration/groups-policy.spec.ts TASK_ID=MB4-028 RUN_ID=resume028-generated-src-1 SEED=MB4-D10-1 via SSH/local Docker",
+      "result": "PASS",
+      "selected": 9,
+      "executed": 9,
+      "passed": 9,
+      "skipped": 0,
+      "aggregateGatePassed": true,
+      "reason": "Rerun required after021 fixed aliases to src instead of stale dist."
+    },
+    {
+      "command": "Scoped Make format/lint on group grants mapper/repository/account writer, ports, init/sendpolicy repository and own fixture/specs",
+      "result": "PASS after cohesive file/function splits and fixture string conversion",
+      "priorFailures": "account repository304nonblank lines; init sendpolicy method77lines; fixture string+number; no suppressions"
+    },
+    {
+      "command": "make test F=apps/api/test/integration/group-grants.spec.ts TASK_ID=MB4-028 RUN_ID=resume028-grants-1 SEED=MB4-D10-1 via SSH/local Docker",
+      "result": "PASS",
+      "selected": 7,
+      "executed": 7,
+      "passed": 7,
+      "skipped": 0,
+      "aggregateGatePassed": true
+    },
+    {
+      "command": "make test F=apps/api/test/integration/send-policy.spec.ts TASK_ID=MB4-028 RUN_ID=resume028-policy-1 SEED=MB4-D10-1 via SSH/local Docker",
+      "result": "PASS",
+      "selected": 4,
+      "executed": 4,
+      "passed": 4,
+      "skipped": 0,
+      "aggregateGatePassed": true
+    },
+    {
+      "command": "make sh; stdin pnpm --filter @app/api typecheck via SSH/local Docker",
+      "result": "PASS latest grants/sendpolicy source"
+    },
+    {
+      "stage": "contracts-tests",
+      "runId": "resume028-contracts-1",
+      "status": "PASS",
+      "passedCases": 17,
+      "failedCases": 0,
+      "skippedCases": 0,
+      "sourceDrift": [],
+      "log": "prog/.cache/messagebox-v4/MB4-028/contracts-tests.log",
+      "sha256": "66cb3825446db1f8a615eda47466a18a06471238f14578cead1d33db7688c719"
+    },
+    {
+      "stage": "admission-groups-policy",
+      "runId": "resume028-admission-groups-policy-1",
+      "status": "PASS",
+      "passedCases": 9,
+      "failedCases": 0,
+      "skippedCases": 0,
+      "sourceDrift": [],
+      "log": "prog/.cache/messagebox-v4/MB4-028/admission-groups-policy.log",
+      "sha256": "5c6123e26f529e63b0e24e28e7563ecd14e9e42f223e4f5ad0be9a37580e499a"
+    },
+    {
+      "stage": "admission-access-initialization",
+      "runId": "resume028-admission-access-initialization-1",
+      "status": "PASS",
+      "passedCases": 6,
+      "failedCases": 0,
+      "skippedCases": 0,
+      "sourceDrift": [],
+      "log": "prog/.cache/messagebox-v4/MB4-028/admission-access-initialization.log",
+      "sha256": "c96d3180484e31df3535f7bd29c5af9a949e206e675c6fdb4ee7be303e1a50c3"
+    },
+    {
+      "stage": "admission-group-grants",
+      "runId": "resume028-admission-group-grants-1",
+      "status": "PASS",
+      "passedCases": 7,
+      "failedCases": 0,
+      "skippedCases": 0,
+      "sourceDrift": [],
+      "log": "prog/.cache/messagebox-v4/MB4-028/admission-group-grants.log",
+      "sha256": "a940e37be2da8901852045f704ac737904f9ff9d3034e2cfbf63bd724fcd66f2"
+    },
+    {
+      "stage": "admission-send-policy",
+      "runId": "resume028-admission-send-policy-1",
+      "status": "PASS",
+      "passedCases": 4,
+      "failedCases": 0,
+      "skippedCases": 0,
+      "sourceDrift": [],
+      "log": "prog/.cache/messagebox-v4/MB4-028/admission-send-policy.log",
+      "sha256": "6084085e7473766ac08208bc4e2830fd0fd59b4332210a24d8f7efcad090fee1"
+    },
+    {
+      "stage": "admission-static",
+      "appTypecheck": "PASS",
+      "ownThreeFileLint": "PASS",
+      "contractsCheckBuild": "PASS",
+      "aggregateTestTypecheck": "BLOCKED_OTHER_OWNER",
+      "blocker": "026 test/fixtures/local-auth.ts unused imports lines19-21 and4arg ctor line46; owner notified",
+      "log": "prog/.cache/messagebox-v4/MB4-028/admission-typecheck.log"
+    },
+    {
+      "stage": "admission-static-final",
+      "appTypecheck": "PASS",
+      "aggregateTestTypecheck": "PASS",
+      "log": "prog/.cache/messagebox-v4/MB4-028/admission-typecheck-final.log"
+    },
+    {
+      "stage": "catalog-administration",
+      "runId": "resume028-admin-catalog-1",
+      "status": "PASS",
+      "passedCases": 10,
+      "sourceDrift": [],
+      "log": "prog/.cache/messagebox-v4/MB4-028/catalog-workflow-tests.log"
+    }
+  ],
+  "dependencies": {
+    "MB4-020": "Generated0000+0001 batch applied; FORCE+ENABLE+exact grants verified by020; generated fixture used successfully.",
+    "MB4-027": "Pure predicates implemented independently; full current-facts facade pending.",
+    "MB4-025/026": "025 reports actual public facade absent, approved domain+codec only; next memberships facade/schema still in progress. No placeholder consumed.",
+    "Connections/Messaging": "Real owner facts for account authorization/delete references unavailable; no permissive substitutes."
+  },
+  "limitations": [
+    "Full028 not complete: actual AccessFacade/current-auth Administration workflow, routes/contracts/DI and owner-target checks remain pending; no public endpoint wired.",
+    "Group deletion remains intentionally unavailable until actual Messaging reference-proof and writer-fence coverage exist.",
+    "Storage stages accept plans computed by future authorized owning workflow; passing own-account existence checks is not an authorization grant.",
+    "Explicit initialization/finalize primitives require future workflow protocol guard to prevent omitted finalization; composed realDB tests do not make arbitrary caller safe.",
+    "Durable producer rows are written but consumer delivery/ACK runtime not implemented here.",
+    "37 distinct passed cases prove named domain/storage behaviors only, not full UI/worker dispatch or V3 parity.",
+    "Shared registry/dashboard/status/Make/manifests/composition untouched; generated migration ownership remains020.",
+    "Playbooks absent; no substitution."
+  ],
+  "attempts": {
+    "domainTestFailures": 0,
+    "scopedLintFailures": 0,
+    "globalTypecheckFailures": 2,
+    "integrationSpecLintFailures": 1,
+    "accountWriterSizeFailures": 1,
+    "sendPolicyMethodLintFailures": 1,
+    "fixtureLintFailures": 1,
+    "realDatabaseTestFailures": 0
+  },
+  "hashes": {
+    "prog/apps/api/src/modules/access/domain/groups-policy.ts": "fc9103afa202ea62ae99e9e5c13d4e7c1eac9547ddea7c7498e7b5dfd5c13dfd",
+    "prog/apps/api/src/modules/access/domain/groups-policy.spec.ts": "7f8120195fa1c92d8c87ba83d811fa8098e6b16b776b4abd50319c5f7c99986d",
+    "prog/apps/api/src/modules/access/infrastructure/persistence/groups-policy.table.ts": "14909315737a09749319af5035dbcff1c187d0e3b1acb5161a9bbf8fe758447f",
+    "prog/apps/api/src/modules/access/infrastructure/persistence/change-intents.table.ts": "e9c9c015dcd6244f06d009a18cbee4b6cdad4fa529f0a5d52e921c2a36fe613b",
+    "prog/apps/api/src/modules/access/infrastructure/groups-policy-adapter.ts": "dc1e346ad0742e4e54724401811397f570424ee9ab31a1cdc8b6900b1f251272",
+    "prog/apps/api/src/modules/access/application/groups-policy.ts": "65e202cae3082fbf70d1a5728220a7fdebc35def81ada2247e02201eb824a5a0",
+    "prog/apps/api/src/modules/access/infrastructure/persistence/groups-policy.mapper.ts": "a533f560e19514ac7b79cd4d23de87a74f27ee68fab96fd71a0a9236c116107b",
+    "prog/apps/api/src/modules/access/infrastructure/persistence/drizzle-groups.repository.ts": "cdc0d111c88d08f210d07b07f53979684bb6ff6cc565acad6c2d5c71d13d60bc",
+    "prog/apps/api/test/integration/groups-policy.spec.ts": "6d15f96d9e1ebb6483e32059a0759c9a9d2be800bbd7937aa734879f3fb5696e",
+    "prog/apps/api/src/modules/access/infrastructure/persistence/drizzle-grants.repository.ts": "91d8b5381fe03094ecc054bed637c05a3c26edc7868eb080a72e2ac89a050e23",
+    "prog/apps/api/test/integration/access-initialization.spec.ts": "abcbefcd374c9b35803cc5588408005683824523077a183dbba3fa829d83f186",
+    "prog/apps/api/src/modules/access/infrastructure/persistence/group-grants.mapper.ts": "9c36c83ef883334b9e94defd4bd28da08dfe053659b73a423c86f90cb067237b",
+    "prog/apps/api/src/modules/access/infrastructure/persistence/drizzle-group-grants.repository.ts": "5ec9198dd895403669e702fb8c28f255df6e4847b48061160290be150dfa48c8",
+    "prog/apps/api/src/modules/access/infrastructure/persistence/account-group-grants.writer.ts": "d77a203a1d6b1a2e08d7b25a6cd17af2ea25aee552c0a3ab680a86ffd872cbc3",
+    "prog/apps/api/test/fixtures/access-grants.ts": "3bbdb5769e89ab3d6d880078269019899d4e48a74d7e94e3609df186ca77374c",
+    "prog/apps/api/test/integration/group-grants.spec.ts": "9094e0bf2e1b42e925ec588bd3b27aeeff6e2d3f812190504d4dde9cbbc6e993",
+    "prog/apps/api/test/integration/send-policy.spec.ts": "0fae8cfd2993e143a332f2944bde0a6a9a798c3514d7c4c2040ca3cb22e2baab",
+    "packages/contracts/src/messagebox/groups-policy.ts": "01240e6d96a24d58d64ba71f3c660eba5fcef49c6b734d68ec8112011e480545",
+    "packages/contracts/src/messagebox/groups-policy.spec.ts": "73c96e78bb2a967e2e0ef1c907c736df1746e0c1a3296cfc56aae7c26f45d88f",
+    "packages/contracts/src/index.ts": "4c21f93f011109f2c58f3416e4859e3320625ceb5afd6de722952707d6028f93",
+    "apps/api/test/fixtures/access-grants.ts": "bf89f43ef3ee36b26b2978679f969ae163fe583727d44edba6eb8639c9675458",
+    "apps/api/test/integration/groups-policy.spec.ts": "1c7ce0c4a50e2a132f8a46b8b6663155d0abe2cc7f19ee429cc0d1a6274e9d3b",
+    "apps/api/test/integration/access-initialization.spec.ts": "64e62b56f9ffdb20d13296f016f0ced167ce178ca0873b9e7b9180c279b94c09",
+    "apps/api/src/modules/access/application/groups-catalog.facade.ts": "4efcd92ea00545232d7dea84d948d80f87d81b1766da1a41ad29e0ff7435873b",
+    "apps/api/src/modules/access/application/current-groups-catalog.facade.ts": "74732a64c6e1ca86e04b6b4459d7eb4d6c4f5b171da6cfab52957fc4c3a6d21d",
+    "apps/api/src/modules/access/access.module.ts": "729ec4a1e30b92f6fc6f76a5b091356d11fa5cb203f555786947a3d825a17aa5",
+    "apps/api/src/modules/access/index.ts": "f3d87735247a35ebb3aba6b6811eabe801cc59d96032d30d301b2d8162c494a7",
+    "apps/api/src/modules/administration/application/manage-groups.use-case.ts": "4d8201c1001e01618f4fdf081f59d7cd010af712180b1caaf6eeca7408be89c3",
+    "apps/api/test/fixtures/access.ts": "fff9ec33becda7f12af0c46465d4b9ab0cb9bb89174fd17c6f492fd344c4da8c",
+    "apps/api/test/integration/administration-groups.spec.ts": "e76b157bf9632ccae66df034c7899757722de2f62a5445571c4939b151a95676"
+  },
+  "evidence": {
+    "prog/.cache/messagebox-v4/MB4-028/format.log": "12174865de1d05d487c8608a320f5c8d89a8cc5b8b8de4b5b8e6ca39d92f41c3",
+    "prog/.cache/messagebox-v4/MB4-028/test-1.log": "fd34ba3435f10b8a7e7e1d399aa638c3236b228af9aa1f5de6f8e172680280b5",
+    "prog/.cache/messagebox-v4/MB4-028/lint-source.log": "fb403facaa883bef7a79ea5c37318cc5b9eb0dbc88e7b6f17944f7528e87cd43",
+    "prog/.cache/messagebox-v4/MB4-028/lint-spec.log": "8962b1398d0c06266be7ed7129344efc0b75b5d7a09a2b26af631594c546520a",
+    "prog/.cache/messagebox-v4/MB4-028/typecheck.log": "f27f3bb3efb9e4ff385cd8fcfd8ec83f272e3a4b0f6727d87f04853c3eda3bf1",
+    "prog/.cache/messagebox-v4/MB4-028/typecheck-2.log": "1969abf2655d6b0fa72f28fc50d642a87170a4c0cdad8cb186025bf25f33b5e0",
+    "prog/.cache/messagebox-v4/MB4-028/tables-static.log": "a5637a1119835e76576d4d20c643b19e220ccaee13005da0a3a2f72bea5c2b13",
+    "prog/.cache/messagebox-v4/MB4-028/adapter-static.log": "31e2dde76d58621329f607aab7d0ad499f36cfbf52f685de603a94b933a14970",
+    "prog/.cache/messagebox-v4/MB4-028/catalog-static.log": "62e501e676412171fa159b8cff963f8d9710e36a3fb261551a9613f19e79d188",
+    "prog/.cache/messagebox-v4/MB4-028/typecheck-3.log": "3860a8f32f5f3d76cdff599785bb625fb5dcfeff286f87c3d9dce14a0fc48183",
+    "prog/.cache/messagebox-v4/MB4-028/integration-lint-1.log": "01cdb5b28ad7486dfaead948a6867a8b6b71cadc7688bf6d417edb2d7bbc81d0",
+    "prog/.cache/messagebox-v4/MB4-028/integration-lint-2.log": "3d4362935a344ed739e23c5bd78b10b5fbbf1b9930fadbbe79cd1faf81551ee2",
+    "prog/.cache/messagebox-v4/MB4-028/integration-1.log": "9f4d986f8b3b7d1ac6e3955e90340cbd40e16ca2bcf8fb0a68c037ab3f9d0db5",
+    "prog/.cache/messagebox-v4/MB4-028/grants-static.log": "313cbda0e968c18f5f8b805dfd66950786bb4b25571a50ddaf936a1fbd908e85",
+    "prog/.cache/messagebox-v4/MB4-028/initialization-static.log": "b7a9857fb046e83c0f18426f208a816f770f9f826e18c058631483c18a19234d",
+    "prog/.cache/messagebox-v4/MB4-028/resume028-init-1.log": "51a22aaeddcce48164fb3c3709a02b64d4a5d4b6506ecbb9fa3c6d43f34a50ad",
+    "prog/.cache/messagebox-v4/MB4-028/resume028-generated-src-1.log": "01fd136bf2c469062955dbd3808ec9ec24a0520b6398fb1e45fd024fbfd83670",
+    "prog/.cache/messagebox-v4/MB4-028/group-grants-static-1.log": "22737e5f89f7ca6d457abbeed97cdddc406db9aca9a104a1faa8c82434a84ac1",
+    "prog/.cache/messagebox-v4/MB4-028/group-grants-static-2.log": "b4359bbd5ce78ecb67186e3aa2810577750a0faf1d77a1b194cacea7a5465acd",
+    "prog/.cache/messagebox-v4/MB4-028/group-grants-static-3.log": "50f07978240f53e552d668cf23f0eb61bcc1da4c3b824ecf0f7c0c6cafeaff03",
+    "prog/.cache/messagebox-v4/MB4-028/group-grants-tests-static.log": "2cf7cb106c369b5406ebe4680fcbd21efce388703b6ffeecd53c8563f43ca363",
+    "prog/.cache/messagebox-v4/MB4-028/send-policy-static-2.log": "e1502fafaf6e5ee3ff611e9c8d9f23452d880dfba55fa02ce1d175fe35131122",
+    "prog/.cache/messagebox-v4/MB4-028/resume028-grants-1.log": "128e5b114f5cfa65a6170f5b161d62cd3bf576a89031eedadc4b131dee2b3ea7",
+    "prog/.cache/messagebox-v4/MB4-028/resume028-policy-1.log": "dc77350fd5bf422c47dc047657d835b1651ef3a486d34746910cf5255648b451",
+    "prog/.cache/messagebox-v4/MB4-028/grants-typecheck.log": "5ed634fb9b8a70dc08d55169ce3894b702c1192eb95dfdf814c469eafdf4053e"
+  },
+  "persistenceStageProposal": {
+    "status": "accepted_by_coordinator_for_table_source_stage; no migration lease",
+    "paths": [
+      "apps/api/src/modules/access/infrastructure/persistence/groups-policy.table.ts",
+      "apps/api/src/modules/access/infrastructure/persistence/change-intents.table.ts",
+      "apps/api/src/modules/access/infrastructure/groups-policy-adapter.ts",
+      "apps/api/src/modules/access/application/groups-policy.ts",
+      "apps/api/src/modules/access/application/change-intents.facade.ts"
+    ],
+    "tables": {
+      "groups": "id UUID PK,tenant_id UUID,name text,config_version bigint safe-integer positive; unique(tenant_id,id)",
+      "user_groups": "id UUID PK,tenant_id,user_id,group_id; unique(tenant_id,user_id,group_id); composite own group FK",
+      "account_groups": "id UUID PK,tenant_id,account_id,group_id; unique(tenant_id,account_id,group_id); composite own group FK",
+      "user_send_policies": "id UUID PK,tenant_id,user_id,config_version bigint positive,mode inherit|selected; unique(tenant_id,user_id); owning config covers user groups and send policy",
+      "user_send_accounts": "id UUID PK,tenant_id,user_id,account_id; unique(tenant_id,user_id,account_id); composite own policy FK",
+      "account_assignment_states": "NEW proposed table required for empty-assignment CAS: id UUID PK,tenant_id,account_id,config_version bigint positive; unique(tenant_id,account_id)",
+      "authority_revisions": "id UUID PK,tenant_id,access_revision bigint positive; unique(tenant_id); explicit provisioning initialize, no silent missing default",
+      "change_intents": "id UUID event PK,tenant_id,kind access_changed|group_catalog_changed,access_revision optional for catalog-only change,delivery_state pending|acked|dead_letter; exact consumer ACK ownership pending057; minimal private invalidation only"
+    },
+    "common": "created_at/updated_at timestamptz defaults; tenant RLS FORCE required; nonowner role; indexed external user/account keys; no cross-schema FK/join; no invented unique group name.",
+    "cas": "Check current owner/auth and whole referenced set under T10X, then expected config before even no-op. Stale fails VERSION_CONFLICT; effective mutation increments config, no-op unchanged. No partial rows.",
+    "revision": "One tenant access revision increment for effective authorization mutation of an atomic workflow; affected users whose selected rows prune increment policy config. Rename changes group config and catalog intent only; no access revision because authority unchanged. Limits reject safe-int overflow.",
+    "atomicity": "Assignment/policy changes, selection pruning, own configs, authority revision and producer intent same physical transaction. Unknown commit never success/replay. Post-commit wake optional; journal durable.",
+    "delete": "Own references plus Messaging references checked under same rank10X; all reference creators must share fence. Absent owner proof blocks deletion, no pretend unused.",
+    "currentFactsPort": "CurrentAccessFactsPort proposed in access/application/access-policy.ts owned027, found|missing|unavailable distinction; accessRevision,userGroupIds,explicit SendPolicySnapshot,requestedAccountGroupIds map; no auth/role duplicated; no missing-as-inherit.",
+    "peer027": "Agrees preferred port location and explicit result distinction; parent must accept config ownership. Source port not implemented yet.",
+    "initialization": "Explicit workflow initializes tenant revision and user policy; default mode must be specified by approved provisioning policy, never fallback from missing row.",
+    "pending": "Exact schema/source lease, domain contract names/shape, actual027 port,020 runtime RLS and generated migration mechanism,025 current membership and026 proof,Connections/Messaging owner facts.",
+    "authority": "Coordinator /root message accepted account_assignment_states, policy config ownership, proposed version/CAS/no-op/revision/intent semantics; T10X actual registered scope mandatory. Two table paths implemented."
+  },
+  "currentFactsAdapter": {
+    "portOwner": "027 access/application/access-policy.ts exact found|missing; DB failures typed DEPENDENCY_UNAVAILABLE",
+    "validation": "snapshots request before await; max100 unique nonempty account IDs; zero allowed",
+    "scope": "actual TransactionRunner.assertActive T10S then same registered TenantDatabase.resolve; no reconstructed proof",
+    "queries": "four fixed-count own-schema query shapes; all required rows or missing; existing empty groups valid; full selected accounts/frozen projections",
+    "acceptance": "source lint/typecheck PASS; realDB relevant cases PASS in9-case suite"
+  },
+  "catalogRepository": {
+    "scope": "parent approved application/groups-policy.ts,mapper,drizzle repo split; internal not public auth facade",
+    "implemented": [
+      "find",
+      "list",
+      "create",
+      "rename"
+    ],
+    "semantics": "Actual shared/exclusive tenant fence; CAS before no-op, safeint overflow reject; catalog intent sameTX, no authority revision bump for name-only change",
+    "delete": "Explicitly deferred by coordinator until actual Messaging reference-proof; no runnable delete with caller promise",
+    "acceptance": "source lint/typecheck PASS; realDB tenant/CAS/concurrency/intent rollback relevant cases PASS"
+  },
+  "realDatabaseTestPlan": {
+    "status": "9 authored cases actually executed PASS; no mandatory skips",
+    "path": "apps/api/test/integration/groups-policy.spec.ts",
+    "fixture": "020 owns database.ts extension verifying applied Drizzle migration/generation marker; no synthetic-record substitute or handwritten access DDL",
+    "cases": [
+      "Create catalog group via actual registered tenant T10X; tenantB find cannot observe it",
+      "Rename increments config only, tenant access revision unchanged, catalog intent commits atomically",
+      "Same name/current version no-op creates no new intent; stale version fails even if name equals current",
+      "Two concurrent rename commands at expectedVersion1 produce exactly one winner and one VERSION_CONFLICT, final version2",
+      "Injected throw after create stages group+intent rolls back both",
+      "Current facts missing policy/revision or one requested account state returns entire missing; present empty groups remains found",
+      "Full selected-empty restored as selected, not inherit; only requested account facts returned",
+      "Request duplicate/empty/>100 IDs rejects before database read, never truncates",
+      "Foreign/closed/reconstructed scope and missing T10 fence fail closed",
+      "Selected policies and group assignments never read rows from tenantB"
+    ],
+    "dataSafety": "Fresh UUID tenants per case; parameterized own schema seed; cleanup only created synthetic tenants; no shared TRUNCATE.",
+    "acceptance": "Only these real executed cases can prove repository behavior. HTTP/admin authorization/foreign-owner deletion/grants/revoke dispatch remain separately pending.",
+    "fixtureApi": "020 confirmed openDatabaseFixture('generated'),max4; helper in progress",
+    "implementedCases": 9
+  },
+  "verificationConfig": {
+    "path": "prog/apps/api/vitest.config.ts",
+    "sha256": "606f2b7202e08022ddb5b3896a1b83a6a6400987dfbd495068cea3a0ee6c5789",
+    "authority": "021 owns explicit src aliases; production imports untouched"
+  },
+  "initializationRepository": {
+    "authority": "Coordinator approved internal init+explicit once-per-workflow finalize, no WeakMap dedup",
+    "methods": [
+      "initializeTenant",
+      "initializeUser",
+      "initializeAccount",
+      "findUserConfig",
+      "findUsersSelectingAccount",
+      "finalizeAuthorityChange"
+    ],
+    "invariants": "Actual registeredT10X for writes, existing-row conflict, explicit SendPolicy value input, no missing->inherit; only finalize bumps revision+intent. Selected accounts must have own tenant state.",
+    "testEvidence": "6 actual generatedDB cases PASS including full batch onebump/oneintent, duplicate conflict, stale finalize whole rollback, explicit selection, foreign account denial, shared-fence refusal.",
+    "limitation": "Lowlevel methods alone do not enforce caller always finalizes. Public workflow must use protocol guard and verify exactlyonce completion before feature readiness; no endpoints expose partial init."
+  },
+  "storageGrantDeltas": {
+    "authority": "Coordinator approved exact repository/mapper/accountwriter split and ports; actual registeredT10X required",
+    "inputBoundary": "No role fields, inferred authentication or public authority. Authorized Administration must compute plans from actual025/027 current facts.",
+    "invariants": "Validate complete delta before first write; all target IDs own tenant; staleCAS before no-op; account mutation covers every selected affected user, validates all versions, bulk updates only pruned configs; no N+1/mirrored roles or silently dropped users. Existing selected mode preserved by group changes; explicit policy setter alone changes mode.",
+    "queryShape": "Account affected policy+selection loads use fixed-count same-schema subqueries; updates bulk. Caller snapshots before await.",
+    "finalization": "Separate once-per-workflow finalize commits one accessRevision+mandatory intent; caller protocol guard still required before public workflow readiness."
+  },
+  "distinctVerifiedCases": {
+    "domain": 11,
+    "catalogAndCurrentFactsRealDB": 9,
+    "initializationRealDB": 6,
+    "groupDeltasRealDB": 7,
+    "sendPolicyRealDB": 4,
+    "total": 64,
+    "note": "11domain+36distinct actual PostgreSQL+17transport DTO. Repeated suite reruns count once.",
+    "transportContracts": 17,
+    "catalogAdministrationRealDB": 10
+  },
+  "transportContracts": {
+    "authority": "Coordinator approved six strict schema exports plus targeted tests and exclusive additive index lease; lease released after checks",
+    "semantics": "No browser tenant/role/auth fields; positive safe configVersion; UUID-valued local DTO IDs lowercase before whole-array duplicate rejection; opaque legacy/external IDs untouched. Empty group set and selected-empty valid; inherit rejects accountIds. Standalone Access CAS plus current Identity recheck; combined032 edit requires both CAS.",
+    "cases": 17,
+    "checks": "contracts typecheck, test typecheck, lint and build PASS",
+    "publicWorkflow": "Not wired; needs actual027 opaque authorization and approved Administration owner"
+  },
+  "transactionAdmissionMigration": {
+    "api": "TransactionRequest.admission; test factories use020 mintTestAdmission, no permissive fallback; repository registered scope binding unchanged",
+    "verification": "All four own realDB suites rerun against new admission API:26PASS,0failed,0skip,0sourceDrift. Three edited fixture/spec files lint PASS. Final app and aggregate test typecheck PASS after026 own helper fix.",
+    "limitations": "Test minting is explicit fixture-only admission; not production authority proof."
+  },
+  "catalogAdministrationWorkflow": {
+    "scope": "Coordinator-approved narrow GroupsCatalogFacade and CurrentGroupsCatalogFacade, ownAccessModule/index wiring, ManageGroupsUseCase and10realDB tests; fixture027 only additive actual scoped TenantDatabase property",
+    "boundary": "Administration imports only Access public abstract facades; private repositories/IDs remain internal. Single execute command group_list/create/rename; snapshot before await. Facade itself fresh revalidates opaque permission, exact operation/tenant/zero-targets before storage.",
+    "semantics": "Actual local cookie admission, group_list sharedT10; writes exclusiveT10; internalUUIDs, catalogCAS before no-op, catalogintent atomic, name change preserves authorityRevision.",
+    "verification": "10 realDB PASS zero drift/skip;7 scopedfiles lintPASS. Aggregateapp types pending025/027 membership_update closed operation.",
+    "wiring": "AccessModule exports GroupsCatalogFacade;025 owns AdministrationModule composition importing AccessModule/providing ManageGroupsUseCase. No HTTP routes added.",
+    "limitations": "No delete until Messaging references proof. No user/accountpolicy workflows or finalizerprotocol closure in this slice."
+  },
+  "astraMediumContinuation": {
+    "agent": "/root/astra_medium_mb4_028",
+    "at": "2026-11-09T20:46:54.748942+00:00",
+    "host": "vladimir-CompName",
+    "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+    "model": "requested gpt-6-astra medium; independent runtime attestation unavailable",
+    "scope": "Coordinator approved initial facade/implementation/spec, private writer, existing group port/repository initial insertion preserving configVersion1.",
+    "readFacts": {
+      "run": "astra028-readfacts-3",
+      "status": "PASS",
+      "cases": 4,
+      "priorFailures": [
+        "astra028-readfacts-1",
+        "astra028-readfacts-2"
+      ],
+      "fix": "Empty lock plans reject at runner admission with TRANSACTION_BUSY; spec corrected from DEPENDENCY_UNAVAILABLE. First attempted replacement did not apply; second failure preserved.",
+      "sourceDrift": []
+    },
+    "catalog": {
+      "run": "astra028-catalog-1",
+      "status": "PASS",
+      "cases": 10,
+      "note": "Subsequent new initializer port additions change shared static closure; snapshot evidence only until next targeted rerun."
+    },
+    "initializer": {
+      "status": "actual_sameTX_workflow_6_cases_PASS",
+      "semantics": "Actual025 IdentityMembershipCreationFacade proof minted after actual row writes and027sameT10X membership_create permission. Validate actual sameT groups + absent Access state; initialize policy then group rows respecting FK and version1; exactlyone authorityCAS+intent. Actual foreign group/selectedunsupported/doubleinit failures roll back owningIdentity+Access. Nonemptyselected remains explicit unavailable until Connections authority.",
+      "checks": "astra028-memberinit-3:6 executed6 PASS0 skip0 drift; first run blocked missing023migration, second5PASS/1 rawPGbigint assertion failure ('1' vs1), third corrected spec PASS. Initializer/source/spec scoped lint PASS; application+test types PASS at recorded aggregate snapshot."
+    },
+    "hashes": {
+      "apps/api/src/modules/access/infrastructure/current-read-access-facts.ts": "7f0f1554b975b89ec8eacadcc8cb40aed4180e9c53e9fd0fa695c70a558d529d",
+      "apps/api/test/integration/current-read-access-facts.spec.ts": "3f85dfd966616076ba5f867b21c60e186da5e8873b711285ca0b44c50d02c206",
+      "apps/api/src/modules/access/application/access-initialization.facade.ts": "df98ee73fdc858393204f608aa6633eaf7b62ab60ea795db91b87bdefc8d0d01",
+      "apps/api/src/modules/access/application/current-access-initialization.facade.ts": "1f04730c083940251adc522b052fc48c90cc691a4b3f6c80c49ab49a8a4e1aaf",
+      "apps/api/src/modules/access/application/initial-user-access-writer.ts": "e1cc5be23c0d24f81dbffe0378e10cf678bb5ea97f4492e2c8243ff54fc512f0",
+      "apps/api/src/modules/access/application/groups-policy.ts": "6b403597da53f0408b68baf4c0f1b8dbf721b255b9f497fd3f2cd6f38ac8526e",
+      "apps/api/src/modules/access/infrastructure/persistence/drizzle-group-grants.repository.ts": "45eba3818543f6d0f136705b0dc341dc53f4c35eb3918945ffbf988af82594e3",
+      "apps/api/test/integration/member-access-initialization.spec.ts": "15fdc892ebb110253b76114ff2247e5509225b790a601463fccdfee6fb665703"
+    },
+    "limitations": [
+      "Not full028 Done; delete needs actual Messaging reference proof",
+      "User/account group replacement and send workflow authorization still pending",
+      "No HTTP/enduser UI/worker acceptance claim",
+      "Provisioning owner Access proof separate unresolved protocol; membership_create not platform authority"
+    ],
+    "fullReadMap": {
+      "scope": "root approved current readfacts adapter/existing spec +027port changes",
+      "semantics": "All sameT account-group assignment relations, no cap, deeply frozen. Existing permittedAccountIds derived from user intersection. Admin consumers use all own assigned groups, S/M user intersection. Not account existence proof; subject conversation bindings remain Messaging-owned.",
+      "checks": "astra028-readmap-2:5 executed5PASS0 skip0 drift. Scoped format/lint PASS. Raw relation counterexample and102accounts verified. Earlier readmap-1 stopped before execution at transient sharedMake syntax; repaired by021."
+    },
+    "aggregateChecks": {
+      "command": "make -C prog SHELL=/bin/sh NPM_REGISTRY=https://registry.npmjs.org/ mb4-api-check",
+      "result": "Application and test types PASS; lint failed only025membership-creation complexity/optional-chain and026local-auth.table max-lines; owners notified",
+      "log": "prog/.cache/messagebox-v4/MB4-028/astra028-api-check.log"
+    },
+    "readySlices": [
+      "full current facts and complete account-group relation for027/034",
+      "sameTX subordinate membership access initialization for025",
+      "catalog list/create/rename snapshot10PASS (astra028-catalog-1)"
+    ],
+    "pendingFullTask": [
+      "Reference-safe delete needs actual Messaging reference authority",
+      "Authorized existing user/account group and send-policy replacement workflows pending actual account authority",
+      "Provisioning owner Access receipt protocol requires020/024 coordination",
+      "HTTP/UI/worker composite acceptance remains downstream"
+    ],
+    "verificationEvidence": {
+      "astra028-readmap-2": {
+        "path": "prog/.cache/messagebox-v4/MB4-028/astra028-readmap-2/summary.json",
+        "sha256": "c1309fb5e032ffbcf6becc7541f5c024cc8cc2944f91067630b5dd4887ffca6d",
+        "summary": {
+          "status": "PASS",
+          "executedCases": 5,
+          "passedCases": 5,
+          "failedCases": 0,
+          "skippedCases": 0,
+          "sourceDrift": []
+        }
+      },
+      "astra028-memberinit-3": {
+        "path": "prog/.cache/messagebox-v4/MB4-028/astra028-memberinit-3/summary.json",
+        "sha256": "0a439f6c749efeef090b6cf722b9661bc59f73131a83a003f39f3f65092d5a7c",
+        "summary": {
+          "status": "PASS",
+          "executedCases": 6,
+          "passedCases": 6,
+          "failedCases": 0,
+          "skippedCases": 0,
+          "sourceDrift": []
+        }
+      }
+    },
+    "postVerificationDependencyChange": "025 notified membership-creation.ts optional-chain lint fix after astra028-memberinit-3 snapshot. Six-case evidence remains exact prior closure; current aggregate must use025 planned actual create-usecase rerun. No repeated028 run requested by025; own028 source unchanged.",
+    "provisioningAccess": {
+      "at": "2026-11-09T21:05:02.082528+00:00",
+      "status": "producer_wired_scoped_lint_and_two_negativeDB_cases_PASS_waiting024_actualfullapply_fixture",
+      "public": "ProvisioningAccessFacade.initialize(scope):Promise<ProvisioningCompletion>",
+      "semantics": "020requireProvisioning derives exactT/op/owner; actualIdentity eligible owner; no caller IDs/groups/selected policy. InitializeTenant1+ownerinheritpolicy1; finalizeauthority2+oneintent; fresh verifier checks solepolicy/emptyselection/groups/exactintent; private020issuer receipt and WeakMap exactscope reference. Revalidation checks currentowner revisions and Access rows then activeapply binding. Registeredonly once using ProvisioningAccessRegistration startup provider.",
+      "pending": [
+        "actual compiledHTTP/platformapply integration via024 fixture and migration020; not fulltask acceptance"
+      ],
+      "hashes": {
+        "apps/api/src/modules/access/application/provisioning-access.facade.ts": "269c71ca6288df48cf84fc3cdfde9e6fc2eba19ad7dde6aa3cb52fe99d08c8d5",
+        "apps/api/src/modules/access/infrastructure/provisioning-access.adapter.ts": "ba857ce4596c95a5868172928e74c412f5562746c6e246d29ec22984af740e8f",
+        "apps/api/test/integration/provisioning-access.spec.ts": "955e3ff517935e20a6c93f748af5a4a7d0903754356d90bf0f8e9ec6001aa18d"
+      },
+      "checks": {
+        "formatLint": "new facade,adapter,provisioning-access.spec.ts PASS",
+        "negativeRun": "astra028-provisioning-negative-1",
+        "executed": 2,
+        "passed": 2,
+        "skipped": 0,
+        "sourceDrift": [],
+        "meaning": "Actual local-cookie owner tenant transaction cannot initialize platform provisioning; forged receipt rejected. No successful fake provisioning admission."
+      }
+    }
+  }
+}

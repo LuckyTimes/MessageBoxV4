@@ -1,0 +1,786 @@
+{
+  "at": "2026-11-16T23:41:51.441165+00:00",
+  "task": "MB4-058",
+  "terminal": "term_b5041b05-f2e1-485b-9824-cf53fdc3d119",
+  "command": "codex-vm28",
+  "model": "gpt-6.1-sol",
+  "reasoning": "medium",
+  "attestation": "FreshTUI GPT-6.1-Sol medium zero context observed; backend unavailable",
+  "dispatchPath": "prog/.cache/messagebox-v4/MB4-058/document-producer-20261116/dispatch-prompt.txt",
+  "dispatchSha256": "52fccef8bc4292b0451edc94782d24c9191c7a24f92cd129c685fae7998ce313",
+  "previousTask": "MB4-047",
+  "previousTerminal": "term_c0db2b23-064a-4925-bec1-1c9315441315",
+  "previousTerminalClosed": true,
+  "ptyKilled": true,
+  "previousExecutorReport": {
+    "path": "prog/.cache/messagebox-v4/MB4-047/worker-implementation-20261116/report.json",
+    "sha256": "15d01b4291d4a317bee8543b49efb57f3c3b47a962d50e7d8a49f6fcd9ca1812",
+    "status": "PARTIAL_OWNING_PREREQUISITES",
+    "fullTaskDone": false,
+    "ownCoreImplemented": true,
+    "ownCoreVerified": "PASS_LOCAL_QUALIFIED",
+    "uniquePass": 49,
+    "appliedSQL": 66,
+    "remainingOwners": [
+      {
+        "id": "NATIVE-NEGATIVE",
+        "status": "BLOCKED_OWNING_PREREQUISITE",
+        "owner": "MB4-044, native source-profile owners MB4-049/050/051/056",
+        "api": "captureBackendOutcome / BackendSendResult.proven_not_accepted",
+        "files": [
+          "apps/api/src/modules/connections/infrastructure/provider-outbound-validation.ts",
+          "apps/api/src/modules/connections/domain/provider-outbound.ts"
+        ],
+        "correction": "Admit a reviewed, exact before-native-initiation source profile bound to admission ID/key/payload/native identity/generation/runtime epoch; preserve registry consumption and source provenance. Current source explicitly admits none. Matching but unadmitted evidence is unknown (RECOVERY-006), so MAX qualified native upload/network pre-send recovery cannot truthfully be PASS."
+      },
+      {
+        "id": "TG-MAX-VOICE-LIMIT",
+        "status": "BLOCKED_OWNING_PREREQUISITE",
+        "owner": "MB4-044/060 capability contract",
+        "api": "ProviderObservationResult.mediaLimits / providerMediaLimits",
+        "files": [
+          "apps/api/src/modules/connections/domain/provider-media-limits.ts"
+        ],
+        "correction": "Supply reviewed or advertised voice byte-limit provenance for TG/MAX. Only reviewed WA16MiB is present. Do not copy the generic structural20MiB ceiling as proof."
+      },
+      {
+        "id": "DOCUMENT-PRODUCER",
+        "status": "BLOCKED_OWNING_PREREQUISITE",
+        "owner": "MB4-040/058 MediaEntryPoints outgoing payload producer",
+        "api": "OutgoingAttachmentPayload / registered outgoing payload participant",
+        "files": [
+          "apps/api/src/modules/media-entrypoints/application/voice-recording-registration.ts",
+          "apps/api/src/modules/media-entrypoints/application/voice-recording-payload.ts",
+          "apps/api/src/modules/media-entrypoints/application/voice-recording-source.ts",
+          "apps/api/src/modules/media-entrypoints/application/attachments.use-case.ts",
+          "apps/api/src/modules/media-entrypoints/media-entrypoints.module.ts"
+        ],
+        "correction": "Provide genuine production DOCUMENT enqueue participant with atomic uploaded attachment/message association and original command fingerprint, parallel to installed voice producer. Current stored prepared source reads voice_preparations; upload availability alone does not create outgoing command authority.047/044 document byte branch exists but no fake producer was substituted as end-to-end evidence."
+      },
+      {
+        "id": "INTEGRATION-ORIGIN",
+        "status": "FORWARD_QUALIFICATION",
+        "owner": "MB4-082/083 +040 producer",
+        "api": "Durable integration original-auth launch/session/mapping/scope/expiry/revoke provenance",
+        "files": [
+          "apps/api/src/modules/integration-entrypoints",
+          "apps/api/src/modules/integrations",
+          "apps/api/src/modules/messaging/application/outgoing-command.ts"
+        ],
+        "correction": "Install and adopt a genuine integration enqueue provenance producer before background jobs can use integration identities. Existing LOCAL026 origin cannot upgrade cabinet/dialog/integration privileges; no integration producer was removed."
+      },
+      {
+        "id": "NATIVE-LIVE-PARITY",
+        "status": "OWNER_DEFERRED_UNVERIFIED",
+        "owner": "MB4-021/049/050/051/056/060 native and parity owners",
+        "api": "Physical SDK/native provider ledger, codec and browser/parity proof",
+        "files": [],
+        "correction": "Execute separately authorized native bindings/codec/browser/full harness and parity acceptance. Controlled047 transport proves actual application byte/recovery paths only; no real traffic or cutover was executed."
+      }
+    ]
+  },
+  "priorTaskRecords": {
+    "MB4-047": {
+      "id": "MB4-047",
+      "epic": "E05",
+      "title": "Реализовать durable outbound outbox и worker claims",
+      "status": "in_progress",
+      "kind": "feature",
+      "priority": "P0",
+      "effort": "L",
+      "dependencies": [
+        "MB4-020",
+        "MB4-030",
+        "MB4-040",
+        "MB4-044"
+      ],
+      "requirements": [
+        "FR-006",
+        "FR-027"
+      ],
+      "capabilities": [
+        "BE-013",
+        "BE-016",
+        "CH-013",
+        "OPS-005",
+        "QA-008",
+        "UI-015",
+        "UI-017"
+      ],
+      "scope": [
+        "apps/api/src/modules/messaging/domain/outbound-outbox.ts",
+        "apps/api/src/modules/messaging/application/outbound-outbox.ts",
+        "apps/api/src/modules/messaging/infrastructure/outbound-outbox-adapter.ts",
+        "apps/api/src/modules/messaging/presentation/outbound-outbox.controller.ts",
+        "apps/api/test/integration/outbound-outbox.spec.ts",
+        "apps/api/src/modules/messaging/index.ts",
+        "apps/api/src/modules/messaging/messaging.module.ts",
+        "apps/api/src/modules/messaging/infrastructure/persistence/outbound-outbox.table.ts",
+        "packages/contracts/src/messagebox/outbound-outbox.ts",
+        "packages/contracts/src/index.ts",
+        "apps/api/src/app.module.ts",
+        "apps/api/drizzle/<tool-generated-SQL-for-MB4-047>",
+        "apps/api/drizzle/meta/<tool-generated-snapshot-for-MB4-047>",
+        "apps/api/drizzle/meta/_journal.json"
+      ],
+      "summary": "Обеспечить durable send intent/claim/dispatch с tenant fences и retry budget.",
+      "acceptance": [
+        "Worker crash восстанавливается без потери intent; state transitions проверены.",
+        "Suspended/disabled/revoked tenant не dispatch; unknown provider outcome не blind retry.",
+        "Принятие локальным outbox не выдаётся за provider delivered.",
+        "Worker повторно проверяет active tenant/user/session/assignment/send policy перед dispatch; SKIP LOCKED/lease не означает exactly-once. После remote accept и потери ответа восстановление только по прежнему provider key, unknown не reset в queued.",
+        "Функция подключена к messaging.module.ts и API composition root, resource Zod DTO экспортируется только через @app/contracts, owning table/indices/tenant keys определены и миграция сгенерирована инструментом. Реальный /api/v1 route покрыт integration spec: positive/negative/race outcome, не только unit stub. Если у задачи нет новых persisted данных, это явно доказать и table файл не создавать.",
+        "Generated-artifact scope этой schema-owning задачи: apps/api/drizzle/<tool-generated-SQL-for-MB4-047>, apps/api/drizzle/meta/<tool-generated-snapshot-for-MB4-047>, apps/api/drizzle/meta/_journal.json. SQL/snapshot/journal создаёт только approved db-generate в Docker; journal updates сериализуются. Milestone A≤10 named source files; B≤4 generated/composition files. Не выполнять B автоматически. После B targeted HTTP/DB integration должна использовать фактически применённую миграцию; без неё done невозможно."
+      ],
+      "file": "../tasks/MB4-047.md",
+      "decisionGate": false,
+      "readScope": [
+        "AGENTS.md",
+        "rules/workflow.md",
+        "rules/architecture.md",
+        "memory/plans/0067-messagebox-v4/specification.md",
+        "memory/plans/0067-messagebox-v4/architecture.md",
+        "memory/plans/0067-messagebox-v4/audit/01-ui.md",
+        "memory/plans/0067-messagebox-v4/audit/02-backend.md",
+        "memory/plans/0067-messagebox-v4/audit/03-connectors.md",
+        "memory/plans/0067-messagebox-v4/audit/05-data-operations.md",
+        "memory/plans/0067-messagebox-v4/audit/07-acceptance.md",
+        "rules/database.md",
+        "rules/contracts.md",
+        "rules/backend.md"
+      ],
+      "writeScope": [
+        "apps/api/src/modules/messaging/domain/outbound-outbox.ts",
+        "apps/api/src/modules/messaging/application/outbound-outbox.ts",
+        "apps/api/src/modules/messaging/infrastructure/outbound-outbox-adapter.ts",
+        "apps/api/src/modules/messaging/presentation/outbound-outbox.controller.ts",
+        "apps/api/test/integration/outbound-outbox.spec.ts",
+        "apps/api/src/modules/messaging/index.ts",
+        "apps/api/src/modules/messaging/messaging.module.ts",
+        "apps/api/src/modules/messaging/infrastructure/persistence/outbound-outbox.table.ts",
+        "packages/contracts/src/messagebox/outbound-outbox.ts",
+        "packages/contracts/src/index.ts",
+        "apps/api/src/app.module.ts",
+        "apps/api/drizzle/<tool-generated-SQL-for-MB4-047>",
+        "apps/api/drizzle/meta/<tool-generated-snapshot-for-MB4-047>",
+        "apps/api/drizzle/meta/_journal.json"
+      ],
+      "scopeBase": "/home/vladimir/Documents/MessageBoxV4+/prog",
+      "proposedPaths": true,
+      "deliverables": [
+        "Обеспечить durable send intent/claim/dispatch с tenant fences и retry budget.",
+        "Изменения только в перечисленных будущих WRITE путях (имена предложены, не факт существования).",
+        "Evidence positive/negative/regression и всех перечисленных audit criteria; незакрытые ограничения отмечены явно."
+      ],
+      "steps": [
+        "Прочитать READ scope и результаты непосредственных зависимостей; сверить baseline и актуальные правила до работы.",
+        "Зафиксировать наблюдаемое поведение и ограничения: Обеспечить durable send intent/claim/dispatch с tenant fences и retry budget.",
+        "Выполнить минимальную согласованную дельту только WRITE scope; предложенные пути уточнить перед будущим milestone без расширения цели.",
+        "Проверить positive: Worker crash восстанавливается без потери intent; state transitions проверены.",
+        "Проверить negative: Suspended/disabled/revoked tenant не dispatch; unknown provider outcome не blind retry.",
+        "Проверить regression: Принятие локальным outbox не выдаётся за provider delivered.",
+        "Выполнить будущие targeted команды только после разрешения реализации; записать PASS/FAIL/SKIP/blocked_external и точные artifacts без secrets."
+      ],
+      "verification": [
+        {
+          "stage": "future_only_not_run",
+          "command": "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -C prog SHELL=/bin/sh db-generate name=mb4-047'",
+          "purpose": "Tool-generate SQL/snapshot/journal after schema approved; existing db-generate target, no manual SQL edit."
+        },
+        {
+          "stage": "future_only_not_run",
+          "command": "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -C prog SHELL=/bin/sh check'",
+          "purpose": "После approved tooling охватить lint/types api+web+contracts; не считать поведенческой приёмкой."
+        },
+        {
+          "stage": "future_only_not_run",
+          "command": "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -C prog SHELL=/bin/sh test F=apps/api/test/integration/outbound-outbox.spec.ts'",
+          "purpose": "Явно запрошенные данным будущим task targeted behavioral fixtures; файл предложен, сейчас отсутствует."
+        }
+      ],
+      "risks": [
+        "Double dispatch при lease expiry"
+      ],
+      "auditCriteria": [
+        {
+          "id": "BE-013",
+          "report": "audit/02-backend.md",
+          "criterion": "Send policy пользователя inherit/selected, selected-empty остаётся запретом, revoked memberships вычищают IDs; send_candidates только enabled connected nondeleted accounts с разрешением. `Groups.php:27`, `:54`–`:74`. | Сохранить различие read и send. selected не превращается в inherit при опустевшем наборе. При изменении доступа после enqueue worker повторно проверяет actor/session/assignment/current rights."
+        },
+        {
+          "id": "BE-016",
+          "report": "audit/02-backend.md",
+          "criterion": "Долговечный outbox worker: SKIP LOCKED claim, sending/unknown recovery через by-key, запрет blind resend; queued job повторно авторизуется перед HTTP send. MAX доказанные pre-send network/media upload failures ждут сеть как queued. `Worker.php:42`–`:57`; `Groups.php:85`. | Crash после remote accept до local response не создаёт второй provider POST. Unknown остаётся неизвестным до сверки. MAX waiting_network не выдаётся за неопределённую попытку. Transfer/revoke/close/delete между enqueue и dispatch прекращают отправку."
+        },
+        {
+          "id": "CH-013",
+          "report": "audit/03-connectors.md",
+          "criterion": "Durable send key+fingerprint до native send; конфликт payload, unknown без blind resend | telegram/worker.py:867; whatsapp/service.go:588; max/service.py:843 | Перенести ledger и сохранить unknown как самостоятельное состояние"
+        },
+        {
+          "id": "OPS-005",
+          "report": "audit/05-data-operations.md",
+          "criterion": "outbox/provider_key и send_attempt: migrations/001.sql:12,33–35. Worker.php:42–48 фиксирует claim, а sending/unknown проверяет GET messages/by-key вместо новой отправки. | Сохранить queued/sending/unknown, attempts/claimed_at/provider_key, command(actor,key)/request_hash/response и connector sends. Не сбрасывать все задания в queued. Потеря ledgers может дублировать реальную отправку."
+        },
+        {
+          "id": "QA-008",
+          "report": "audit/07-acceptance.md",
+          "criterion": "Unknown не означает resend, ordered statuses. S solutions/connectors/contracts/README.md:22; invariants.json:35,39 | Timeout до/после provider acceptance и restart: durable ledger, exact key replay, changed payload409, by-key reconciliation без повторного POST; поздний accepted/failed не отменяет delivered."
+        },
+        {
+          "id": "UI-015",
+          "report": "audit/01-ui.md",
+          "criterion": "Входящие/исходящие сообщения: автор, sender identity, messenger/account, время, статусы; код | UI/DialogMessage.tsx:5–17 | Сохраняются queued/sending/accepted/delivered/failed/unknown; sender не теряется в групповом чате; неподдерживаемое содержимое имеет fallback."
+        },
+        {
+          "id": "UI-017",
+          "report": "audit/01-ui.md",
+          "criterion": "Повтор retryable failed исходящего при своей сессии; код | UI/DialogMessage.tsx:17; UI/App.tsx:230 | Retry доступен только при нужных правах и retryable=true; неопределённый исход не вызывает автоматический дубликат."
+        }
+      ],
+      "execution": {
+        "authorized": true,
+        "implementationAuthorized": true,
+        "autoStart": false,
+        "attemptLimit": 3,
+        "attemptsUsed": 2,
+        "attemptHistory": [
+          {
+            "at": "2026-11-16T19:11:29.083060+00:00",
+            "agent": "term_cc3a8258-9e7f-464b-b11d-f971d7e3bf3d",
+            "phase": "whole_task_current044_handoff",
+            "requestedModel": "gpt-6.1-sol",
+            "requestedReasoning": "medium",
+            "dispatch": "prog/.cache/messagebox-v4/MB4-047/whole-task-20261116/dispatch-prompt.txt",
+            "previousFailuresRetained": true
+          },
+          {
+            "at": "2026-11-16T21:33:20.601216+00:00",
+            "agent": "term_c0db2b23-064a-4925-bec1-1c9315441315",
+            "phase": "actual_worker_after_original_session_prerequisites",
+            "requestedModel": "gpt-6.1-sol",
+            "requestedReasoning": "medium",
+            "dispatch": "prog/.cache/messagebox-v4/MB4-047/worker-implementation-20261116/dispatch-prompt.txt",
+            "previousEvidenceRetained": true
+          }
+        ],
+        "role": "программист",
+        "complexity": "complex",
+        "modelProposal": {
+          "model": "gpt-6-astra",
+          "reasoning": "high",
+          "status": "proposal_not_execution",
+          "actualAttestation": "unknown"
+        },
+        "acceptanceOwnershipAmendments": [
+          {
+            "path": "execution-run/resume-20261112/MB4-035-send-race-ownership-amendment.json",
+            "sha256": "f895ce49b8556d05fe65076fa02c2a9e5bfc14503aae3d47864b2ee5a7b21a41",
+            "at": "2026-11-13T02:57:03.069889+00:00",
+            "scope": "QA003 real send evidence assigned forward040/047, no fake035 PASS."
+          }
+        ],
+        "ownerExtraAttemptsAuthorization": "execution-run/queue.json#/extraAttemptsAuthorization",
+        "currentAgentConfiguration": {
+          "model": "gpt-6.1-sol",
+          "reasoning": "medium",
+          "actualAttestation": "FreshTUI observed; backend unavailable"
+        },
+        "taskDone": false,
+        "artifactReadyForDownstream": false
+      },
+      "explicitLaterAuthorization": false,
+      "details": "# MB4-047 — Реализовать durable outbound outbox и worker claims\n\nСтатус: **planned**. Будущая задача; выполнение не поручено. Авторизация реализации отсутствует; автозапуск запрещён.\n\n## Цель\n\nОбеспечить durable send intent/claim/dispatch с tenant fences и retry budget.\n\n## Baseline и условия выполнения\n\nSource read-only: /home/vladimir/Documents/MessageBox/worktrees/v3 @ c5148946340d06c9549ea3a539daab723c88fad5. Target: /home/vladimir/Documents/MessageBoxV4+/prog @ 5d2f32ef0ca42d7582840528a91cba08a749be0f; owner dirty changes сохраняются. SSH host taskstree-local → vladimir-CompName. Перед первой проектной операцией проверить hostname/pwd и актуальные AGENTS. shell=/bin/sh, login=false; direct SSH с cd в target ROOT; всё исполнение/артефакты только local внутри target. Никакого Bash, VM project work, дополнительного sandbox, чтения secrets в отчёт. Нет commit/push/cleanup/restore.\n\n## Зависимости и трассировка\n\nНепосредственные зависимости: MB4-020, MB4-030, MB4-040, MB4-044. FR: FR-006, FR-027.\nAudit capabilities: BE-013, BE-016, CH-013, OPS-005, QA-008, UI-015, UI-017.\n\n## READ scope\n\nПути относительно target prog, кроме явно названного source ROOT. Сами отчёты содержат точные source path:line для чтения исходников без записи.\n\n- AGENTS.md\n- rules/workflow.md\n- rules/architecture.md\n- memory/plans/0067-messagebox-v4/specification.md\n- memory/plans/0067-messagebox-v4/architecture.md\n- memory/plans/0067-messagebox-v4/audit/01-ui.md\n- memory/plans/0067-messagebox-v4/audit/02-backend.md\n- memory/plans/0067-messagebox-v4/audit/03-connectors.md\n- memory/plans/0067-messagebox-v4/audit/05-data-operations.md\n- memory/plans/0067-messagebox-v4/audit/07-acceptance.md\n\n- Read-only source paths, на которые ссылаются критерии аудита ниже, внутри проверенного source ROOT.\n\nДополнительный обязательный READ: rules/database.md, rules/contracts.md, rules/backend.md.\n\n## WRITE scope\n\nПредложенные будущие paths. Generated-artifact scope этой schema-owning задачи: apps/api/drizzle/<tool-generated-SQL-for-MB4-047>, apps/api/drizzle/meta/<tool-generated-snapshot-for-MB4-047>, apps/api/drizzle/meta/_journal.json. SQL/snapshot/journal создаёт только approved db-generate в Docker; journal updates сериализуются. Milestone A≤10 named source files; B≤4 generated/composition files. Не выполнять B автоматически. После B targeted HTTP/DB integration должна использовать фактически применённую миграцию; без неё done невозможно.\n\n- apps/api/src/modules/messaging/domain/outbound-outbox.ts\n- apps/api/src/modules/messaging/application/outbound-outbox.ts\n- apps/api/src/modules/messaging/infrastructure/outbound-outbox-adapter.ts\n- apps/api/src/modules/messaging/presentation/outbound-outbox.controller.ts\n- apps/api/test/integration/outbound-outbox.spec.ts\n- apps/api/src/modules/messaging/index.ts\n- apps/api/src/modules/messaging/messaging.module.ts\n- apps/api/src/modules/messaging/infrastructure/persistence/outbound-outbox.table.ts\n- packages/contracts/src/messagebox/outbound-outbox.ts\n- packages/contracts/src/index.ts\n- apps/api/src/app.module.ts\n- apps/api/drizzle/<tool-generated-SQL-for-MB4-047>\n- apps/api/drizzle/meta/<tool-generated-snapshot-for-MB4-047>\n- apps/api/drizzle/meta/_journal.json\n\n## Результат и шаги\n\n- Обеспечить durable send intent/claim/dispatch с tenant fences и retry budget.\n- Изменения только в перечисленных будущих WRITE путях (имена предложены, не факт существования).\n- Evidence positive/negative/regression и всех перечисленных audit criteria; незакрытые ограничения отмечены явно.\n\n1. Прочитать READ scope и результаты непосредственных зависимостей; сверить baseline и актуальные правила до работы.\n2. Зафиксировать наблюдаемое поведение и ограничения: Обеспечить durable send intent/claim/dispatch с tenant fences и retry budget.\n3. Выполнить минимальную согласованную дельту только WRITE scope; предложенные пути уточнить перед будущим milestone без расширения цели.\n4. Проверить positive: Worker crash восстанавливается без потери intent; state transitions проверены.\n5. Проверить negative: Suspended/disabled/revoked tenant не dispatch; unknown provider outcome не blind retry.\n6. Проверить regression: Принятие локальным outbox не выдаётся за provider delivered.\n7. Выполнить будущие targeted команды только после разрешения реализации; записать PASS/FAIL/SKIP/blocked_external и точные artifacts без secrets.\n\n## Конкретная приёмка\n\n- **Positive:** Worker crash восстанавливается без потери intent; state transitions проверены.\n- **Negative:** Suspended/disabled/revoked tenant не dispatch; unknown provider outcome не blind retry.\n- **Regression:** Принятие локальным outbox не выдаётся за provider delivered.\n\n- **Дополнительный инвариант:** Worker повторно проверяет active tenant/user/session/assignment/send policy перед dispatch; SKIP LOCKED/lease не означает exactly-once. После remote accept и потери ответа восстановление только по прежнему provider key, unknown не reset в queued.\n\n- **Integration acceptance:** Функция подключена к messaging.module.ts и API composition root, resource Zod DTO экспортируется только через @app/contracts, owning table/indices/tenant keys определены и миграция сгенерирована инструментом. Реальный /api/v1 route покрыт integration spec: positive/negative/race outcome, не только unit stub. Если у задачи нет новых persisted данных, это явно доказать и table файл не создавать.\n\n- **Migration integration:** Generated-artifact scope этой schema-owning задачи: apps/api/drizzle/<tool-generated-SQL-for-MB4-047>, apps/api/drizzle/meta/<tool-generated-snapshot-for-MB4-047>, apps/api/drizzle/meta/_journal.json. SQL/snapshot/journal создаёт только approved db-generate в Docker; journal updates сериализуются. Milestone A≤10 named source files; B≤4 generated/composition files. Не выполнять B автоматически. После B targeted HTTP/DB integration должна использовать фактически применённую миграцию; без неё done невозможно.\n\n## Обязательные критерии исходного аудита\n\nСледующие критерии являются частью done-when этой задачи, а не только поисковыми тегами. При противоречии более поздние подтверждённые ответы владельца/requirements-confirmed/specification имеют приоритет над историческими предложениями аудита: логически изолированные кабинеты одной платформы уже подтверждены; отдельные установки на клиента не выбраны. Сохранить все описанные инварианты и ограничения; обновлять source не разрешено. Для каждого audit ID записать собственное evidence либо явно утверждённое исключение.\n\n### BE-013\n\nИсточник: [отчёт](../audit/02-backend.md).\n\nSend policy пользователя inherit/selected, selected-empty остаётся запретом, revoked memberships вычищают IDs; send_candidates только enabled connected nondeleted accounts с разрешением. `Groups.php:27`, `:54`–`:74`. | Сохранить различие read и send. selected не превращается в inherit при опустевшем наборе. При изменении доступа после enqueue worker повторно проверяет actor/session/assignment/current rights.\n\n### BE-016\n\nИсточник: [отчёт](../audit/02-backend.md).\n\nДолговечный outbox worker: SKIP LOCKED claim, sending/unknown recovery через by-key, запрет blind resend; queued job повторно авторизуется перед HTTP send. MAX доказанные pre-send network/media upload failures ждут сеть как queued. `Worker.php:42`–`:57`; `Groups.php:85`. | Crash после remote accept до local response не создаёт второй provider POST. Unknown остаётся неизвестным до сверки. MAX waiting_network не выдаётся за неопределённую попытку. Transfer/revoke/close/delete между enqueue и dispatch прекращают отправку.\n\n### CH-013\n\nИсточник: [отчёт](../audit/03-connectors.md).\n\nDurable send key+fingerprint до native send; конфликт payload, unknown без blind resend | telegram/worker.py:867; whatsapp/service.go:588; max/service.py:843 | Перенести ledger и сохранить unknown как самостоятельное состояние\n\n### OPS-005\n\nИсточник: [отчёт](../audit/05-data-operations.md).\n\noutbox/provider_key и send_attempt: migrations/001.sql:12,33–35. Worker.php:42–48 фиксирует claim, а sending/unknown проверяет GET messages/by-key вместо новой отправки. | Сохранить queued/sending/unknown, attempts/claimed_at/provider_key, command(actor,key)/request_hash/response и connector sends. Не сбрасывать все задания в queued. Потеря ledgers может дублировать реальную отправку.\n\n### QA-008\n\nИсточник: [отчёт](../audit/07-acceptance.md).\n\nUnknown не означает resend, ordered statuses. S solutions/connectors/contracts/README.md:22; invariants.json:35,39 | Timeout до/после provider acceptance и restart: durable ledger, exact key replay, changed payload409, by-key reconciliation без повторного POST; поздний accepted/failed не отменяет delivered.\n\n### UI-015\n\nИсточник: [отчёт](../audit/01-ui.md).\n\nВходящие/исходящие сообщения: автор, sender identity, messenger/account, время, статусы; код | UI/DialogMessage.tsx:5–17 | Сохраняются queued/sending/accepted/delivered/failed/unknown; sender не теряется в групповом чате; неподдерживаемое содержимое имеет fallback.\n\n### UI-017\n\nИсточник: [отчёт](../audit/01-ui.md).\n\nПовтор retryable failed исходящего при своей сессии; код | UI/DialogMessage.tsx:17; UI/App.tsx:230 | Retry доступен только при нужных правах и retryable=true; неопределённый исход не вызывает автоматический дубликат.\n\n## Планируемая проверка — НЕ ВЫПОЛНЕНА\n\nБудущая генерация (не запускалась):\n\n```sh\nssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -C prog SHELL=/bin/sh db-generate name=mb4-047'\n```\n\n\nКоманды приведены для будущей разрешённой реализации. Runtime/build/tests сейчас не запускались; наличие команды/файла не означает PASS. До запуска проверить make recipes POSIX (MB4-015), harness (MB4-021), exact files и версии. Все node/pnpm/DB/browser операции — внутри Docker через approved Make. Не запускать make sh (сейчас Bash), destructive make clean или весь suite автоматически.\n\n- **future_only_not_run**: После approved tooling охватить lint/types api+web+contracts; не считать поведенческой приёмкой.\n\n  ```sh\nssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -C prog SHELL=/bin/sh check'\n  ```\n\n- **future_only_not_run**: Явно запрошенные данным будущим task targeted behavioral fixtures; файл предложен, сейчас отсутствует.\n\n  ```sh\nssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -C prog SHELL=/bin/sh test F=apps/api/test/integration/outbound-outbox.spec.ts'\n  ```\n\nДля browser/native/provider/restore cases targeted Vitest не заменяет профильную проверку. Соответствующий approved Make target и Docker runner добавить до её запуска; PASS/FAIL/SKIP/blocked_external фиксировать отдельно. Артефакты будущих запусков: prog/.cache/messagebox-v4/MB4-047/ на local; это предложенный путь, сейчас не создан. Решения проверяются содержательно и записью владельца, не тестом документа.\n\n## Риски и управление выполнением\n\n- Double dispatch при lease expiry\n\nРоль: программист. Сложность: complex. **Предложение**, не аттестованный запуск: gpt-6-astra / high. Поддержку и действующий Playbook проверить при будущей передаче. Фактическая модель/effort не аттестованы. N=3, attempts=0, история попыток пуста; после трёх неуспешных попыток остановить зависимую работу и доложить, не обнулять счётчик.\n\nПосле задачи записать точную дельту/evidence/ограничения и memory status в отдельном разрешённом handoff. Не переходить автоматически к следующей задаче. Утверждение текущего аудита не является разрешением реализации.\n",
+      "milestones": [
+        {
+          "id": "A",
+          "files": [
+            "apps/api/src/modules/messaging/domain/outbound-outbox.ts",
+            "apps/api/src/modules/messaging/application/outbound-outbox.ts",
+            "apps/api/src/modules/messaging/infrastructure/outbound-outbox-adapter.ts",
+            "apps/api/src/modules/messaging/presentation/outbound-outbox.controller.ts",
+            "apps/api/test/integration/outbound-outbox.spec.ts",
+            "apps/api/src/modules/messaging/index.ts",
+            "apps/api/src/modules/messaging/messaging.module.ts",
+            "apps/api/src/modules/messaging/infrastructure/persistence/outbound-outbox.table.ts",
+            "packages/contracts/src/messagebox/outbound-outbox.ts",
+            "packages/contracts/src/index.ts"
+          ],
+          "goal": "≤10 named source/schema/contract/test files; lint/types; do not execute next milestone automatically."
+        },
+        {
+          "id": "B",
+          "files": [
+            "apps/api/src/app.module.ts",
+            "apps/api/drizzle/<tool-generated-SQL-for-MB4-047>",
+            "apps/api/drizzle/meta/<tool-generated-snapshot-for-MB4-047>",
+            "apps/api/drizzle/meta/_journal.json"
+          ],
+          "goal": "≤4 composition/tool-generated SQL/snapshot/journal outputs; generate migrations, verify HTTP/DB acceptance; explicit milestone go-ahead."
+        }
+      ],
+      "generatedWriteScope": {
+        "paths": [
+          "apps/api/drizzle/<tool-generated-SQL-for-MB4-047>",
+          "apps/api/drizzle/meta/<tool-generated-snapshot-for-MB4-047>",
+          "apps/api/drizzle/meta/_journal.json"
+        ],
+        "mode": "tool_generated_only",
+        "ownerTask": "MB4-047",
+        "command": "make -C prog SHELL=/bin/sh db-generate name=mb4-047",
+        "note": "Run only after approved Docker tooling; inspect generated diff, never manually edit SQL/journal. Shared journal generation serialized."
+      },
+      "progress": {
+        "updatedAt": "2026-11-16T21:33:20.601216+00:00",
+        "assignee": "term_c0db2b23-064a-4925-bec1-1c9315441315",
+        "requestedModel": "gpt-6.1-sol",
+        "requestedReasoning": "medium",
+        "actualAttestation": "unavailable",
+        "taskDone": false,
+        "note": "Fresh047worker executes whole original durable worker task using completed026/020/027/040 contracts, real committed origin/intent readback/current locks/private044issuer/dispatch/reconciliation and required A-J/QA003. Minimal exact named Media/Connections byte interop authorized only if necessary. No Rootreview gates; old storage17PASS and all failures retained.",
+        "evidence": "execution-run/continuation-20261115-sequential/MB4-047-worker-implementation-launch-20261116.json",
+        "history": [
+          {
+            "updatedAt": "2026-11-14T11:18:37.208400+00:00",
+            "assignee": "/root/finish_mb4_047_here",
+            "requestedModel": "gpt-6-astra",
+            "requestedReasoning": "medium",
+            "actualAttestation": "unavailable",
+            "taskDone": false,
+            "result": "BLOCKED_DEPENDENCY",
+            "note": "НЕ ПРИНЯТА: исходный047требует publicsend/by-key/pre-sendProviderPort044, фактически естьтолькоcapabilities/STOP/unavailablelookup.13pinsпроверены; A–J+QA003NOT_RUN, code/DB/runtime/auth0. Это missingcontract, не новыйliveSDKgate. Scope044нерасширяется,047ТЗ/DAGнепереписаны.",
+            "evidence": "execution-run/continuation-20261113-here/MB4-047-review-blocked-001.json"
+          },
+          {
+            "updatedAt": "2026-11-16T19:11:29.083060+00:00",
+            "assignee": "term_cc3a8258-9e7f-464b-b11d-f971d7e3bf3d",
+            "requestedModel": "gpt-6.1-sol",
+            "requestedReasoning": "medium",
+            "actualAttestation": "unavailable",
+            "taskDone": false,
+            "note": "Fresh codex-vm28 single047 worker executes whole original task perprog with current044 partialcore handoff and genuine worker/Media authority requirement; no intermediate Root review. OriginalDAG/spec unchanged, all attempts retained.",
+            "evidence": "execution-run/continuation-20261115-sequential/MB4-047-whole-task-launch-20261116.json"
+          },
+          {
+            "updatedAt": "2026-11-16T19:38:54.173016+00:00",
+            "assignee": "term_cc3a8258-9e7f-464b-b11d-f971d7e3bf3d",
+            "result": "BLOCKED_OWNING_PREREQUISITE_WITH_INDEPENDENT_STORAGE_IMPLEMENTED",
+            "taskDone": false,
+            "note": "Executor completed independent durable claim/lease/CAS17/17PASS; generated/applied047_00157tables57SQL. Original auth-session provenance absent from Identity/040, genuine worker/dispatch/native-target/media/A-JQA003remainNOTDONE. TerminalclosedptyKilledtrue; no extra Rootreview.026owningcorrectionnext.",
+            "evidence": "prog/.cache/messagebox-v4/MB4-047/whole-task-20261116/report.json"
+          }
+        ]
+      }
+    },
+    "MB4-058": {
+      "id": "MB4-058",
+      "epic": "E06",
+      "title": "Перенести attachment upload/storage/authorization",
+      "status": "done",
+      "kind": "feature",
+      "priority": "P1",
+      "effort": "M",
+      "dependencies": [
+        "MB4-007",
+        "MB4-020",
+        "MB4-027",
+        "MB4-030",
+        "MB4-038"
+      ],
+      "requirements": [
+        "FR-006",
+        "FR-026"
+      ],
+      "capabilities": [
+        "BE-025",
+        "CH-007",
+        "CH-009",
+        "CH-022",
+        "CH-026",
+        "INT-007",
+        "OPS-007",
+        "QA-011",
+        "QA-015",
+        "UI-020",
+        "UI-024"
+      ],
+      "scope": [
+        "apps/api/src/modules/media/domain/attachments.ts",
+        "apps/api/src/modules/media/application/attachments.ts",
+        "apps/api/src/modules/media/infrastructure/attachments-adapter.ts",
+        "apps/api/src/modules/media/presentation/attachments.controller.ts",
+        "apps/api/test/integration/attachments.spec.ts",
+        "apps/api/src/modules/media/index.ts",
+        "apps/api/src/modules/media/media.module.ts",
+        "apps/api/src/modules/media/infrastructure/persistence/attachments.table.ts",
+        "packages/contracts/src/messagebox/attachments.ts",
+        "packages/contracts/src/index.ts",
+        "apps/api/src/app.module.ts",
+        "apps/api/drizzle/<tool-generated-SQL-for-MB4-058>",
+        "apps/api/drizzle/meta/<tool-generated-snapshot-for-MB4-058>",
+        "apps/api/drizzle/meta/_journal.json"
+      ],
+      "summary": "Ввести tenant-bound media metadata/upload/type/size validation и protected storage.",
+      "acceptance": [
+        "Допустимый файл сохраняет metadata и association с сообщением.",
+        "Foreign path/attachment/upload ticket, oversized/invalid type не обходят ACL.",
+        "Отклонённый upload не отправляет сообщение автоматически.",
+        "Функция подключена к media.module.ts и API composition root, resource Zod DTO экспортируется только через @app/contracts, owning table/indices/tenant keys определены и миграция сгенерирована инструментом. Реальный /api/v1 route покрыт integration spec: positive/negative/race outcome, не только unit stub. Если у задачи нет новых persisted данных, это явно доказать и table файл не создавать.",
+        "Generated-artifact scope этой schema-owning задачи: apps/api/drizzle/<tool-generated-SQL-for-MB4-058>, apps/api/drizzle/meta/<tool-generated-snapshot-for-MB4-058>, apps/api/drizzle/meta/_journal.json. SQL/snapshot/journal создаёт только approved db-generate в Docker; journal updates сериализуются. Milestone A≤10 named source files; B≤4 generated/composition files. Не выполнять B автоматически. После B targeted HTTP/DB integration должна использовать фактически применённую миграцию; без неё done невозможно."
+      ],
+      "file": "../tasks/MB4-058.md",
+      "decisionGate": false,
+      "readScope": [
+        "AGENTS.md",
+        "rules/workflow.md",
+        "rules/architecture.md",
+        "memory/plans/0067-messagebox-v4/specification.md",
+        "memory/plans/0067-messagebox-v4/architecture.md",
+        "memory/plans/0067-messagebox-v4/audit/01-ui.md",
+        "memory/plans/0067-messagebox-v4/audit/02-backend.md",
+        "memory/plans/0067-messagebox-v4/audit/03-connectors.md",
+        "memory/plans/0067-messagebox-v4/audit/04-integration-security.md",
+        "memory/plans/0067-messagebox-v4/audit/05-data-operations.md",
+        "memory/plans/0067-messagebox-v4/audit/07-acceptance.md",
+        "rules/database.md",
+        "rules/contracts.md",
+        "rules/backend.md"
+      ],
+      "writeScope": [
+        "apps/api/src/modules/media/domain/attachments.ts",
+        "apps/api/src/modules/media/application/attachments.ts",
+        "apps/api/src/modules/media/infrastructure/attachments-adapter.ts",
+        "apps/api/src/modules/media/presentation/attachments.controller.ts",
+        "apps/api/test/integration/attachments.spec.ts",
+        "apps/api/src/modules/media/index.ts",
+        "apps/api/src/modules/media/media.module.ts",
+        "apps/api/src/modules/media/infrastructure/persistence/attachments.table.ts",
+        "packages/contracts/src/messagebox/attachments.ts",
+        "packages/contracts/src/index.ts",
+        "apps/api/src/app.module.ts",
+        "apps/api/drizzle/<tool-generated-SQL-for-MB4-058>",
+        "apps/api/drizzle/meta/<tool-generated-snapshot-for-MB4-058>",
+        "apps/api/drizzle/meta/_journal.json"
+      ],
+      "scopeBase": "/home/vladimir/Documents/MessageBoxV4+/prog",
+      "proposedPaths": true,
+      "deliverables": [
+        "Ввести tenant-bound media metadata/upload/type/size validation и protected storage.",
+        "Изменения только в перечисленных будущих WRITE путях (имена предложены, не факт существования).",
+        "Evidence positive/negative/regression и всех перечисленных audit criteria; незакрытые ограничения отмечены явно."
+      ],
+      "steps": [
+        "Прочитать READ scope и результаты непосредственных зависимостей; сверить baseline и актуальные правила до работы.",
+        "Зафиксировать наблюдаемое поведение и ограничения: Ввести tenant-bound media metadata/upload/type/size validation и protected storage.",
+        "Выполнить минимальную согласованную дельту только WRITE scope; предложенные пути уточнить перед будущим milestone без расширения цели.",
+        "Проверить positive: Допустимый файл сохраняет metadata и association с сообщением.",
+        "Проверить negative: Foreign path/attachment/upload ticket, oversized/invalid type не обходят ACL.",
+        "Проверить regression: Отклонённый upload не отправляет сообщение автоматически.",
+        "Выполнить будущие targeted команды только после разрешения реализации; записать PASS/FAIL/SKIP/blocked_external и точные artifacts без secrets."
+      ],
+      "verification": [
+        {
+          "stage": "future_only_not_run",
+          "command": "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -C prog SHELL=/bin/sh db-generate name=mb4-058'",
+          "purpose": "Tool-generate SQL/snapshot/journal after schema approved; existing db-generate target, no manual SQL edit."
+        },
+        {
+          "stage": "future_only_not_run",
+          "command": "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -C prog SHELL=/bin/sh check'",
+          "purpose": "После approved tooling охватить lint/types api+web+contracts; не считать поведенческой приёмкой."
+        },
+        {
+          "stage": "future_only_not_run",
+          "command": "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -C prog SHELL=/bin/sh test F=apps/api/test/integration/attachments.spec.ts'",
+          "purpose": "Явно запрошенные данным будущим task targeted behavioral fixtures; файл предложен, сейчас отсутствует."
+        }
+      ],
+      "risks": [
+        "Path traversal/SSRF/malicious файл"
+      ],
+      "auditCriteria": [
+        {
+          "id": "BE-025",
+          "report": "audit/02-backend.md",
+          "criterion": "Upload/download: document или voice upload только owner active subject/generation; file вне webroot; defaults documents 50MiB, voice/audio20MiB; outbound проверяет provider bytes/MIME/capabilities. Download — current message ACL либо свой unattached upload+subject ACL; no-store/безопасный disposition. `Api.php:80`–`:85`, `:153`–`:154`; `Store.php:34`, `:178`; `MediaLimits.php:7`. | Сохранить transactional rollback file cleanup, доступ после revoke, unavailable→503, download URL только uploaded/available. Не менять серверный лимит документа на browser-only. Входящие kind=image/video/audio/sticker не превращать в новые поддержанные исходящие типы без отдельного требования."
+        },
+        {
+          "id": "CH-007",
+          "report": "audit/03-connectors.md",
+          "criterion": "Исходящий один document либо voice + caption/text | telegram/worker.py:736; whatsapp/service.go:554; max/service.py:824 | Одно вложение, base64 с фактическим размером, нативная голосовая семантика"
+        },
+        {
+          "id": "CH-009",
+          "report": "audit/03-connectors.md",
+          "criterion": "Входящие файлы/аудио/изображения/видео/стикеры и unsupported placeholders | telegram/worker.py:550; whatsapp/content.go:169; max/service.py:548 | Сохранить реальные различия каналов, не считать schema видом реально поддержанного контента"
+        },
+        {
+          "id": "CH-022",
+          "report": "audit/03-connectors.md",
+          "criterion": "MAX media jobs, отложенная загрузка и provenance/cutoff | max/service.py:548; :621; :750 | Descriptor/job durable до ACK; pending не уничтожает текст; старое/защищённое media недоступно"
+        },
+        {
+          "id": "CH-026",
+          "report": "audit/03-connectors.md",
+          "criterion": "Privacy/control fences и исторические quarantine tombstones | whatsapp/content.go:235; :393; whatsapp/history_refresh_guard.go:10; max/service.py:714 | Защищённое/view-once/control не становится обычной downloadable bubble"
+        },
+        {
+          "id": "INT-007",
+          "report": "audit/04-integration-security.md",
+          "criterion": "Scope allowlist проверяет method/path, subject и вложенные conversation/message/attachment/call associations; current session повторно проверяет integration revision, mapping version, enabled user и dialog ACL. DialogIntegration.php:105–114,180–206. | Переиспользовать deny-by-default server scope. Каждый новый маршрут включает tenant+principal+scope enforcement до вызова домена/коннектора. | Подставить ID другого диалога той же организации и ID B во всех body/query/path/nested IDs, cursors/uploads/downloads. Нет чужих данных/мутаций/коннекторных вызовов; cookie fallback отсутствует. Ошибка не раскрывает существование чужого объекта."
+        },
+        {
+          "id": "OPS-007",
+          "report": "audit/05-data-operations.md",
+          "criterion": "attachment.path абсолютный; Worker.php:82–83 формирует путь document-dir/UUID, :100–107 пишет .pending и rename. TelegramAppSettings.php:10,25–36,75 хранит секретный company JSON в document-dir/.telegram-app по умолчанию (override MESSAGEBOX_TELEGRAM_APP_DIR). | Перенести байты и path mapping, скрытые каталоги, незавершённые transfers и retry metadata. Выделить app credentials из публичного медиа-экспорта; оставить приватными mode0700/0600. Если путь меняется — явная проверяемая трансформация path, не простая замена строк во всей БД."
+        },
+        {
+          "id": "QA-011",
+          "report": "audit/07-acceptance.md",
+          "criterion": "Документы 50 MiB и отдельный voice limit. S service/tests/documents-limit.php:9,10,33,42,55 | Через HTTP/gateway/backend/connector проверить 52 428 800 байт и +1, slash-heavy base64, заниженный descriptor, MIME mismatch, owner-only pending upload, double attach, имя/Range/Content-Disposition/nosniff. Сравнить hash фактических байтов."
+        },
+        {
+          "id": "QA-015",
+          "report": "audit/07-acceptance.md",
+          "criterion": "Durable media pending→available/failed/unsupported. S service/tests/incoming-pipeline.php:69,75,76; solutions/max/tests/test_media_jobs.py:13 | Медленное media не блокирует следующие сообщения/ACK; restart продолжает тот же job/id, неполный файл не доступен, backoff bounded, sibling attachment/caption сохранены. Проверить CDN DNS/private-address/redirect deny по solutions/max/tests/test_download.py:7,10."
+        },
+        {
+          "id": "UI-020",
+          "report": "audit/01-ui.md",
+          "criterion": "Черновик текста/файла в памяти пользователя и сессии; код | UI/drafts.ts:3–23 | Черновик переживает безопасный refresh/навигацию; очищается при logout, revoke, смене владельца/session/generation и не попадает другому пользователю. Не обещать сохранение после перезагрузки браузера."
+        },
+        {
+          "id": "UI-024",
+          "report": "audit/01-ui.md",
+          "criterion": "Вложения: документ-ссылка, image, video, audio, voice, sticker; код | UI/MessageContent.tsx:8–27; UI/VoiceMessage.tsx:7–9 | Закрытая выдача медиа; whitelist MIME; loading/unavailable/unsupported/retry_at видны. Встроенные плееры не начинают произвольное autoplay."
+        }
+      ],
+      "execution": {
+        "authorized": true,
+        "implementationAuthorized": true,
+        "autoStart": false,
+        "attemptLimit": 3,
+        "attemptsUsed": 0,
+        "attemptHistory": [],
+        "role": "программист",
+        "complexity": "medium",
+        "modelProposal": {
+          "model": "gpt-6.1-sol",
+          "reasoning": "high",
+          "status": "proposal_not_execution",
+          "actualAttestation": "unknown"
+        }
+      },
+      "explicitLaterAuthorization": false,
+      "details": "# MB4-058 — Перенести attachment upload/storage/authorization\n\nСтатус: **planned**. Будущая задача; выполнение не поручено. Авторизация реализации отсутствует; автозапуск запрещён.\n\n## Цель\n\nВвести tenant-bound media metadata/upload/type/size validation и protected storage.\n\n## Baseline и условия выполнения\n\nSource read-only: /home/vladimir/Documents/MessageBox/worktrees/v3 @ c5148946340d06c9549ea3a539daab723c88fad5. Target: /home/vladimir/Documents/MessageBoxV4+/prog @ 5d2f32ef0ca42d7582840528a91cba08a749be0f; owner dirty changes сохраняются. SSH host taskstree-local → vladimir-CompName. Перед первой проектной операцией проверить hostname/pwd и актуальные AGENTS. shell=/bin/sh, login=false; direct SSH с cd в target ROOT; всё исполнение/артефакты только local внутри target. Никакого Bash, VM project work, дополнительного sandbox, чтения secrets в отчёт. Нет commit/push/cleanup/restore.\n\n## Зависимости и трассировка\n\nНепосредственные зависимости: MB4-007, MB4-020, MB4-027, MB4-030, MB4-038. FR: FR-006, FR-026.\nAudit capabilities: BE-025, CH-007, CH-009, CH-022, CH-026, INT-007, OPS-007, QA-011, QA-015, UI-020, UI-024.\n\n## READ scope\n\nПути относительно target prog, кроме явно названного source ROOT. Сами отчёты содержат точные source path:line для чтения исходников без записи.\n\n- AGENTS.md\n- rules/workflow.md\n- rules/architecture.md\n- memory/plans/0067-messagebox-v4/specification.md\n- memory/plans/0067-messagebox-v4/architecture.md\n- memory/plans/0067-messagebox-v4/audit/01-ui.md\n- memory/plans/0067-messagebox-v4/audit/02-backend.md\n- memory/plans/0067-messagebox-v4/audit/03-connectors.md\n- memory/plans/0067-messagebox-v4/audit/04-integration-security.md\n- memory/plans/0067-messagebox-v4/audit/05-data-operations.md\n- memory/plans/0067-messagebox-v4/audit/07-acceptance.md\n\n- Read-only source paths, на которые ссылаются критерии аудита ниже, внутри проверенного source ROOT.\n\nДополнительный обязательный READ: rules/database.md, rules/contracts.md, rules/backend.md.\n\n## WRITE scope\n\nПредложенные будущие paths. Generated-artifact scope этой schema-owning задачи: apps/api/drizzle/<tool-generated-SQL-for-MB4-058>, apps/api/drizzle/meta/<tool-generated-snapshot-for-MB4-058>, apps/api/drizzle/meta/_journal.json. SQL/snapshot/journal создаёт только approved db-generate в Docker; journal updates сериализуются. Milestone A≤10 named source files; B≤4 generated/composition files. Не выполнять B автоматически. После B targeted HTTP/DB integration должна использовать фактически применённую миграцию; без неё done невозможно.\n\n- apps/api/src/modules/media/domain/attachments.ts\n- apps/api/src/modules/media/application/attachments.ts\n- apps/api/src/modules/media/infrastructure/attachments-adapter.ts\n- apps/api/src/modules/media/presentation/attachments.controller.ts\n- apps/api/test/integration/attachments.spec.ts\n- apps/api/src/modules/media/index.ts\n- apps/api/src/modules/media/media.module.ts\n- apps/api/src/modules/media/infrastructure/persistence/attachments.table.ts\n- packages/contracts/src/messagebox/attachments.ts\n- packages/contracts/src/index.ts\n- apps/api/src/app.module.ts\n- apps/api/drizzle/<tool-generated-SQL-for-MB4-058>\n- apps/api/drizzle/meta/<tool-generated-snapshot-for-MB4-058>\n- apps/api/drizzle/meta/_journal.json\n\n## Результат и шаги\n\n- Ввести tenant-bound media metadata/upload/type/size validation и protected storage.\n- Изменения только в перечисленных будущих WRITE путях (имена предложены, не факт существования).\n- Evidence positive/negative/regression и всех перечисленных audit criteria; незакрытые ограничения отмечены явно.\n\n1. Прочитать READ scope и результаты непосредственных зависимостей; сверить baseline и актуальные правила до работы.\n2. Зафиксировать наблюдаемое поведение и ограничения: Ввести tenant-bound media metadata/upload/type/size validation и protected storage.\n3. Выполнить минимальную согласованную дельту только WRITE scope; предложенные пути уточнить перед будущим milestone без расширения цели.\n4. Проверить positive: Допустимый файл сохраняет metadata и association с сообщением.\n5. Проверить negative: Foreign path/attachment/upload ticket, oversized/invalid type не обходят ACL.\n6. Проверить regression: Отклонённый upload не отправляет сообщение автоматически.\n7. Выполнить будущие targeted команды только после разрешения реализации; записать PASS/FAIL/SKIP/blocked_external и точные artifacts без secrets.\n\n## Конкретная приёмка\n\n- **Positive:** Допустимый файл сохраняет metadata и association с сообщением.\n- **Negative:** Foreign path/attachment/upload ticket, oversized/invalid type не обходят ACL.\n- **Regression:** Отклонённый upload не отправляет сообщение автоматически.\n\n- **Integration acceptance:** Функция подключена к media.module.ts и API composition root, resource Zod DTO экспортируется только через @app/contracts, owning table/indices/tenant keys определены и миграция сгенерирована инструментом. Реальный /api/v1 route покрыт integration spec: positive/negative/race outcome, не только unit stub. Если у задачи нет новых persisted данных, это явно доказать и table файл не создавать.\n\n- **Migration integration:** Generated-artifact scope этой schema-owning задачи: apps/api/drizzle/<tool-generated-SQL-for-MB4-058>, apps/api/drizzle/meta/<tool-generated-snapshot-for-MB4-058>, apps/api/drizzle/meta/_journal.json. SQL/snapshot/journal создаёт только approved db-generate в Docker; journal updates сериализуются. Milestone A≤10 named source files; B≤4 generated/composition files. Не выполнять B автоматически. После B targeted HTTP/DB integration должна использовать фактически применённую миграцию; без неё done невозможно.\n\n## Обязательные критерии исходного аудита\n\nСледующие критерии являются частью done-when этой задачи, а не только поисковыми тегами. При противоречии более поздние подтверждённые ответы владельца/requirements-confirmed/specification имеют приоритет над историческими предложениями аудита: логически изолированные кабинеты одной платформы уже подтверждены; отдельные установки на клиента не выбраны. Сохранить все описанные инварианты и ограничения; обновлять source не разрешено. Для каждого audit ID записать собственное evidence либо явно утверждённое исключение.\n\n### BE-025\n\nИсточник: [отчёт](../audit/02-backend.md).\n\nUpload/download: document или voice upload только owner active subject/generation; file вне webroot; defaults documents 50MiB, voice/audio20MiB; outbound проверяет provider bytes/MIME/capabilities. Download — current message ACL либо свой unattached upload+subject ACL; no-store/безопасный disposition. `Api.php:80`–`:85`, `:153`–`:154`; `Store.php:34`, `:178`; `MediaLimits.php:7`. | Сохранить transactional rollback file cleanup, доступ после revoke, unavailable→503, download URL только uploaded/available. Не менять серверный лимит документа на browser-only. Входящие kind=image/video/audio/sticker не превращать в новые поддержанные исходящие типы без отдельного требования.\n\n### CH-007\n\nИсточник: [отчёт](../audit/03-connectors.md).\n\nИсходящий один document либо voice + caption/text | telegram/worker.py:736; whatsapp/service.go:554; max/service.py:824 | Одно вложение, base64 с фактическим размером, нативная голосовая семантика\n\n### CH-009\n\nИсточник: [отчёт](../audit/03-connectors.md).\n\nВходящие файлы/аудио/изображения/видео/стикеры и unsupported placeholders | telegram/worker.py:550; whatsapp/content.go:169; max/service.py:548 | Сохранить реальные различия каналов, не считать schema видом реально поддержанного контента\n\n### CH-022\n\nИсточник: [отчёт](../audit/03-connectors.md).\n\nMAX media jobs, отложенная загрузка и provenance/cutoff | max/service.py:548; :621; :750 | Descriptor/job durable до ACK; pending не уничтожает текст; старое/защищённое media недоступно\n\n### CH-026\n\nИсточник: [отчёт](../audit/03-connectors.md).\n\nPrivacy/control fences и исторические quarantine tombstones | whatsapp/content.go:235; :393; whatsapp/history_refresh_guard.go:10; max/service.py:714 | Защищённое/view-once/control не становится обычной downloadable bubble\n\n### INT-007\n\nИсточник: [отчёт](../audit/04-integration-security.md).\n\nScope allowlist проверяет method/path, subject и вложенные conversation/message/attachment/call associations; current session повторно проверяет integration revision, mapping version, enabled user и dialog ACL. DialogIntegration.php:105–114,180–206. | Переиспользовать deny-by-default server scope. Каждый новый маршрут включает tenant+principal+scope enforcement до вызова домена/коннектора. | Подставить ID другого диалога той же организации и ID B во всех body/query/path/nested IDs, cursors/uploads/downloads. Нет чужих данных/мутаций/коннекторных вызовов; cookie fallback отсутствует. Ошибка не раскрывает существование чужого объекта.\n\n### OPS-007\n\nИсточник: [отчёт](../audit/05-data-operations.md).\n\nattachment.path абсолютный; Worker.php:82–83 формирует путь document-dir/UUID, :100–107 пишет .pending и rename. TelegramAppSettings.php:10,25–36,75 хранит секретный company JSON в document-dir/.telegram-app по умолчанию (override MESSAGEBOX_TELEGRAM_APP_DIR). | Перенести байты и path mapping, скрытые каталоги, незавершённые transfers и retry metadata. Выделить app credentials из публичного медиа-экспорта; оставить приватными mode0700/0600. Если путь меняется — явная проверяемая трансформация path, не простая замена строк во всей БД.\n\n### QA-011\n\nИсточник: [отчёт](../audit/07-acceptance.md).\n\nДокументы 50 MiB и отдельный voice limit. S service/tests/documents-limit.php:9,10,33,42,55 | Через HTTP/gateway/backend/connector проверить 52 428 800 байт и +1, slash-heavy base64, заниженный descriptor, MIME mismatch, owner-only pending upload, double attach, имя/Range/Content-Disposition/nosniff. Сравнить hash фактических байтов.\n\n### QA-015\n\nИсточник: [отчёт](../audit/07-acceptance.md).\n\nDurable media pending→available/failed/unsupported. S service/tests/incoming-pipeline.php:69,75,76; solutions/max/tests/test_media_jobs.py:13 | Медленное media не блокирует следующие сообщения/ACK; restart продолжает тот же job/id, неполный файл не доступен, backoff bounded, sibling attachment/caption сохранены. Проверить CDN DNS/private-address/redirect deny по solutions/max/tests/test_download.py:7,10.\n\n### UI-020\n\nИсточник: [отчёт](../audit/01-ui.md).\n\nЧерновик текста/файла в памяти пользователя и сессии; код | UI/drafts.ts:3–23 | Черновик переживает безопасный refresh/навигацию; очищается при logout, revoke, смене владельца/session/generation и не попадает другому пользователю. Не обещать сохранение после перезагрузки браузера.\n\n### UI-024\n\nИсточник: [отчёт](../audit/01-ui.md).\n\nВложения: документ-ссылка, image, video, audio, voice, sticker; код | UI/MessageContent.tsx:8–27; UI/VoiceMessage.tsx:7–9 | Закрытая выдача медиа; whitelist MIME; loading/unavailable/unsupported/retry_at видны. Встроенные плееры не начинают произвольное autoplay.\n\n## Планируемая проверка — НЕ ВЫПОЛНЕНА\n\nБудущая генерация (не запускалась):\n\n```sh\nssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -C prog SHELL=/bin/sh db-generate name=mb4-058'\n```\n\n\nКоманды приведены для будущей разрешённой реализации. Runtime/build/tests сейчас не запускались; наличие команды/файла не означает PASS. До запуска проверить make recipes POSIX (MB4-015), harness (MB4-021), exact files и версии. Все node/pnpm/DB/browser операции — внутри Docker через approved Make. Не запускать make sh (сейчас Bash), destructive make clean или весь suite автоматически.\n\n- **future_only_not_run**: После approved tooling охватить lint/types api+web+contracts; не считать поведенческой приёмкой.\n\n  ```sh\nssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -C prog SHELL=/bin/sh check'\n  ```\n\n- **future_only_not_run**: Явно запрошенные данным будущим task targeted behavioral fixtures; файл предложен, сейчас отсутствует.\n\n  ```sh\nssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -C prog SHELL=/bin/sh test F=apps/api/test/integration/attachments.spec.ts'\n  ```\n\nДля browser/native/provider/restore cases targeted Vitest не заменяет профильную проверку. Соответствующий approved Make target и Docker runner добавить до её запуска; PASS/FAIL/SKIP/blocked_external фиксировать отдельно. Артефакты будущих запусков: prog/.cache/messagebox-v4/MB4-058/ на local; это предложенный путь, сейчас не создан. Решения проверяются содержательно и записью владельца, не тестом документа.\n\n## Риски и управление выполнением\n\n- Path traversal/SSRF/malicious файл\n\nРоль: программист. Сложность: medium. **Предложение**, не аттестованный запуск: gpt-6.1-sol / high. Поддержку и действующий Playbook проверить при будущей передаче. Фактическая модель/effort не аттестованы. N=3, attempts=0, история попыток пуста; после трёх неуспешных попыток остановить зависимую работу и доложить, не обнулять счётчик.\n\nПосле задачи записать точную дельту/evidence/ограничения и memory status в отдельном разрешённом handoff. Не переходить автоматически к следующей задаче. Утверждение текущего аудита не является разрешением реализации.\n",
+      "milestones": [
+        {
+          "id": "A",
+          "files": [
+            "apps/api/src/modules/media/domain/attachments.ts",
+            "apps/api/src/modules/media/application/attachments.ts",
+            "apps/api/src/modules/media/infrastructure/attachments-adapter.ts",
+            "apps/api/src/modules/media/presentation/attachments.controller.ts",
+            "apps/api/test/integration/attachments.spec.ts",
+            "apps/api/src/modules/media/index.ts",
+            "apps/api/src/modules/media/media.module.ts",
+            "apps/api/src/modules/media/infrastructure/persistence/attachments.table.ts",
+            "packages/contracts/src/messagebox/attachments.ts",
+            "packages/contracts/src/index.ts"
+          ],
+          "goal": "≤10 named source/schema/contract/test files; lint/types; do not execute next milestone automatically."
+        },
+        {
+          "id": "B",
+          "files": [
+            "apps/api/src/app.module.ts",
+            "apps/api/drizzle/<tool-generated-SQL-for-MB4-058>",
+            "apps/api/drizzle/meta/<tool-generated-snapshot-for-MB4-058>",
+            "apps/api/drizzle/meta/_journal.json"
+          ],
+          "goal": "≤4 composition/tool-generated SQL/snapshot/journal outputs; generate migrations, verify HTTP/DB acceptance; explicit milestone go-ahead."
+        }
+      ],
+      "generatedWriteScope": {
+        "paths": [
+          "apps/api/drizzle/<tool-generated-SQL-for-MB4-058>",
+          "apps/api/drizzle/meta/<tool-generated-snapshot-for-MB4-058>",
+          "apps/api/drizzle/meta/_journal.json"
+        ],
+        "mode": "tool_generated_only",
+        "ownerTask": "MB4-058",
+        "command": "make -C prog SHELL=/bin/sh db-generate name=mb4-058",
+        "note": "Run only after approved Docker tooling; inspect generated diff, never manually edit SQL/journal. Shared journal generation serialized."
+      },
+      "progress": {
+        "updatedAt": "2026-11-14T19:57:42.901872+00:00",
+        "history": [
+          {
+            "updatedAt": "2026-11-14T11:48:32.813799+00:00",
+            "note": "Не принята: отсутствуют необходимые входные контракты. Подтверждён дефект 030; исправляет прежний исполнитель 030. Пробелы upload/attach scope 027 и association 038 требуют повторной проверки после исправления. Runtime-тесты не запускались.",
+            "assignee": "/root/finish_mb4_058_here",
+            "evidence": "prog/memory/plans/0067-messagebox-v4/execution-run/continuation-20261113-here/MB4-058-review-blocked-001.json",
+            "taskDone": false,
+            "requestedModel": "gpt-6-astra",
+            "requestedReasoning": "medium",
+            "actualAttestation": "unavailable"
+          },
+          {
+            "updatedAt": "2026-11-14T12:14:01.980312+00:00",
+            "taskDone": false,
+            "note": "Новая сессия продолжает исходную задачу 058 после исправления входа 030. Предыдущий отчёт сохранён; входы 027/038 подлежат сверке с утверждённым scope.",
+            "assignee": "/root/continue_mb4_058_20261114",
+            "evidence": "prog/memory/plans/0067-messagebox-v4/execution-run/continuation-20261113-here/MB4-058-continuation-dispatch-20261114.json",
+            "requestedModel": "gpt-6-astra",
+            "requestedReasoning": "medium",
+            "actualAttestation": "unavailable"
+          },
+          {
+            "updatedAt": "2026-11-14T12:18:21.028781+00:00",
+            "taskDone": false,
+            "assignee": "/root/continue_mb4_058_20261114",
+            "evidence": "prog/memory/plans/0067-messagebox-v4/execution-run/continuation-20261113-here/MB4-058-second-review-blocked-001.json",
+            "note": "Повторно не принята: B030 устранён, B027/B038 подтверждены. 43 current pins verified; продуктовые сценарии NOT_RUN. Следующая owning correction — 027.",
+            "requestedModel": "gpt-6-astra",
+            "requestedReasoning": "medium",
+            "actualAttestation": "unavailable"
+          },
+          {
+            "updatedAt": "2026-11-14T12:53:36.019827+00:00",
+            "taskDone": false,
+            "assignee": "/root/implement_mb4_058_20261114",
+            "evidence": "prog/memory/plans/0067-messagebox-v4/execution-run/continuation-20261113-here/MB4-058-implementation-third-dispatch-20261114.json",
+            "note": "Новый единственный исполнитель полной исходной058; входы030/027/038 исправлены и приняты, прежние отчёты сохранены.",
+            "requestedModel": "gpt-6-astra",
+            "requestedReasoning": "medium",
+            "actualAttestation": "unavailable"
+          },
+          {
+            "updatedAt": "2026-11-14T12:58:47.453601+00:00",
+            "taskDone": false,
+            "assignee": "/root/implement_mb4_058_20261114",
+            "evidence": "prog/memory/plans/0067-messagebox-v4/execution-run/continuation-20261113-here/MB4-058-third-readiness-review-20261114.json",
+            "note": "Входы027/038 и singleton030 исправлены; новый B030_SUBJECT_ONLY_STORAGE подтверждён21pins. Реализация058 не начата;14criteriaNOTRUN.",
+            "requestedModel": "gpt-6-astra",
+            "requestedReasoning": "medium",
+            "actualAttestation": "unavailable"
+          },
+          {
+            "updatedAt": "2026-11-14T13:19:53.515180+00:00",
+            "taskDone": false,
+            "assignee": "/root/complete_mb4_058_storage_20261114",
+            "evidence": "prog/memory/plans/0067-messagebox-v4/execution-run/continuation-20261113-here/MB4-058-implementation-fourth-dispatch-20261114.json",
+            "note": "Новый единственный исполнитель058: вход030subject-onlystorage исправлен и принят; ранее027/038исправлены. ИсходноеТЗнеизменено.",
+            "requestedModel": "gpt-6-astra",
+            "requestedReasoning": "medium",
+            "actualAttestation": "unavailable"
+          },
+          {
+            "updatedAt": "2026-11-14T13:42:07.737180+00:00",
+            "taskDone": false,
+            "assignee": "/root/complete_mb4_058_storage_20261114",
+            "evidence": "prog/memory/plans/0067-messagebox-v4/execution-run/continuation-20261113-here/MB4-058-implementation-fourth-dispatch-20261114.json",
+            "note": "Исходники и wiring готовы; quality003/APItypes/testtypes/lint и contractsbuild PASS. Canonical058_001 generated/applied:46tables39SQL. RealHTTP/DB/storage tests готовятся; taskDonefalse.",
+            "requestedModel": "gpt-6-astra",
+            "requestedReasoning": "medium",
+            "actualAttestation": "unavailable"
+          },
+          {
+            "updatedAt": "2026-11-14T14:02:39.946374+00:00",
+            "taskDone": false,
+            "assignee": "/root/finish_mb4_058_own_scope",
+            "evidence": "prog/memory/plans/0067-messagebox-v4/execution-run/continuation-20261113-here/MB4-058-own-completion-attempt2-dispatch-20261114.json",
+            "note": "Implementation attempt1 NOT_DONE после3runtimeFAIL(1unique negativePASS). Own nested checkout и незавершённые owncriteria признаны; новый единственный исполнитель завершает полную058. Схема058_00146tables39SQLсохранена;failuresнеобнулены.",
+            "requestedModel": "gpt-6-astra",
+            "requestedReasoning": "medium",
+            "actualAttestation": "unavailable"
+          },
+          {
+            "updatedAt": "2026-11-14T14:28:44.119516+00:00",
+            "taskDone": false,
+            "assignee": "/root/finish_mb4_058_own_scope",
+            "evidence": "prog/memory/plans/0067-messagebox-v4/execution-run/continuation-20261113-here/MB4-058-own-completion-attempt2-dispatch-20261114.json",
+            "note": "Attempt2: runtime0049/11(no drift), nestedcheckout fixed; own read/integration/recovery/availability additions unaccepted. Canonical058_002 applied46tables41SQL/verificationPASS. Nextquality/build+fullownmatrix; taskDonefalse.",
+            "requestedModel": "gpt-6-astra",
+            "requestedReasoning": "medium",
+            "actualAttestation": "unavailable"
+          },
+          {
+            "updatedAt": "2026-11-14T14:43:34.240080+00:00",
+            "taskDone": false,
+            "assignee": "/root/finish_mb4_058_own_scope",
+            "evidence": "prog/memory/plans/0067-messagebox-v4/execution-run/continuation-20261113-here/MB4-058-own-completion-attempt2-dispatch-20261114.json",
+            "note": "Runtime00522/23PASS,1timestamp-formatFAIL,1437pins drift0; clean child/tenants/storage. Timestamp fix и оставшаяся исходнаяrole/revoke/race/pathматрица написаны, quality/build перед006; NOT_DONE. Canonical058_00246tables41SQL.",
+            "requestedModel": "gpt-6-astra",
+            "requestedReasoning": "medium",
+            "actualAttestation": "unavailable"
+          },
+          {
+            "updatedAt": "2026-11-14T14:55:38.486372+00:00",
+            "taskDone": false,
+            "assignee": "/root/complete_mb4_058_final_own_attempt",
+            "evidence": "prog/memory/plans/0067-messagebox-v4/execution-run/continuation-20261113-here/MB4-058-own-completion-attempt3-dispatch-20261114.json",
+            "note": "Implementation attempt2NOT_DONE:00522/23,00644collected0executed44pending/startupfailure. Новый единственный исполнительattempt3 завершает исходную058;probablepgESM cause не выдаётся за observedstderr.48currenthashesverified,allfailurespreserved.",
+            "requestedModel": "gpt-6-astra",
+            "requestedReasoning": "medium",
+            "actualAttestation": "unavailable"
+          },
+          {
+            "updatedAt": "2026-11-14T15:08:35.158322+00:00",
+            "taskDone": false,
+            "assignee": "/root/complete_mb4_058_final_own_attempt",
+            "evidence": "prog/memory/plans/0067-messagebox-v4/execution-run/continuation-20261113-here/MB4-058-own-completion-attempt3-dispatch-20261114.json",
+            "note": "Attempt3 runtime00744executed43PASS1timeoutFAIL0pending;startupfixed,cleanupdone. Документlimit/+1разделяетсябезtimeoutincrease; owninboundread/privacy/recovery/sourcecriteria завершаются. Provider input constraint оценивается отдельно; taskNOT_DONE, canonical058_00246tables41SQL.",
+            "requestedModel": "gpt-6-astra",
+            "requestedReasoning": "medium",
+            "actualAttestation": "unavailable"
+          },
+          {
+            "updatedAt": "2026-11-14T15:32:28.384305+00:00",
+            "taskDone": false,
+            "assignee": "/root/complete_mb4_058_final_own_attempt",
+            "evidence": "prog/memory/plans/0067-messagebox-v4/execution-run/continuation-20261113-here/MB4-058-implementation-attempt3-notdone-20261114.json",
+            "note": "NOT_DONE после исходногоN=3. Currentunion79:77PASS2pending,52currentchangedpathshashesverified,1850pinsnodrift. Ownpurgefixturegap/directstreamcancelunverified; productionproviderlimit/capabilityinputopen. Cleanupcomplete. Доп.058attemptнуждаетсявновомуказаниивладельца; критерии/ТЗнеизменены.",
+            "requestedModel": "gpt-6-astra",
+            "requestedReasoning": "medium",
+            "actualAttestation": "unavailable"
+          },
+          {
+            "updatedAt": "2026-11-14T18:39:35.667250+00:00",
+            "taskDone": false,
+            "assignee": "/root/finish_mb4_058_owner_extra4",
+            "evidence": "prog/memory/plans/0067-messagebox-v4/execution-run/continuation-20261113-here/MB4-058-owner-extra-attempt4-dispatch.json",
+            "note": "Владелец «доделывай» разрешил дополнительную попытку сверх N3. Новый единственный исполнитель завершает исходную058;77/79historicalcurrentPASS/2pending,streamcancel/providerinput остаются открыты. Счётчики/неудачи сохранены.",
+            "requestedModel": "gpt-6-astra",
+            "requestedReasoning": "medium",
+            "actualAttestation": "unavailable"
+          },
+          {
+            "updatedAt": "2026-11-14T19:37:07.334889+00:00",
+            "taskDone": false,
+            "artifactReady": true,
+            "assignee": "/root/finish_mb4_058_owner_extra4",
+            "evidence": "prog/memory/plans/0067-messagebox-v4/execution-run/continuation-20261113-here/MB4-058-own-backend-review-provider-input.json",
+            "note": "Ownbackend80distinct/80PASS подтвержденыrawresults,53currenthashesverified. Artifactready,whole058NOT_DONE:mandatoryproviderinput row2 unavailable. Currentinputпереданowner044. Всеfailures/cleanup/clockqualificationсохранены.",
+            "requestedModel": "gpt-6-astra",
+            "requestedReasoning": "medium",
+            "actualAttestation": "unavailable"
+          }
+        ],
+        "taskDone": true,
+        "assignee": "/root/finish_mb4_058_owner_extra4",
+        "evidence": "prog/memory/plans/0067-messagebox-v4/execution-run/continuation-20261113-here/MB4-058-own-backend-owner-deferred-connections-acceptance.json",
+        "note": "Own058backend accepted80unique/80PASS; owning044contract35PASS. По прямому указанию владельца только оставшиеся подключения проверяются позже; integration/providerpolicyuse не выдаётся заPASS.",
+        "requestedModel": "gpt-6-astra",
+        "requestedReasoning": "medium",
+        "actualAttestation": "unavailable",
+        "deferredConnections": true,
+        "ownerDeferral": "prog/memory/plans/0067-messagebox-v4/execution-run/continuation-20261113-here/owner-defer-connections-accept-own-tasks.json"
+      }
+    }
+  },
+  "coordinatorExtraCodeReview": false,
+  "noRelay": true,
+  "ownerExtraAttemptsPreserved": true,
+  "reason": "047 reported concrete DOCUMENT-PRODUCER prerequisite owned040/058; fresh058 supplies genuine upload/atomic outgoing producer, preserving prior upload acceptance"
+}

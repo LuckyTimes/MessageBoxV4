@@ -1,0 +1,207 @@
+{
+  "task": "MB4-029",
+  "status": "D5_SOURCE_READY_FROZEN_17_HTTP_CASES_NOT_RUN",
+  "at": "2026-11-12T11:55:33.548358+00:00",
+  "agent": "/root/mb4_029",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "sshHost": "taskstree-local",
+  "shell": "/bin/sh",
+  "login": false,
+  "authority": [
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-029-D-source-go.json",
+      "sha256": "dd4410b489d93a1db22c355b9409d21b61ada65e039f9d3930b47520e0385c18"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-029-D-split-go.json",
+      "sha256": "5165d94324deb08325446b512bf8f839f06976501573854db54778dd8f306f82"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-029-D-shared-workflow-control.json",
+      "sha256": "1691fdcd88c27e70527757385529916fa27c894a8615a9cc1bf7c7566ee856ab"
+    }
+  ],
+  "changedPaths": [
+    {
+      "path": "prog/apps/api/test/fixtures/revocation-http.ts",
+      "sha256": "7cb8b99e47588b2e1e3105ef45484f4d671261548e44e1d07803ceea3e8b9ae7",
+      "beforeSha256": null,
+      "physicalLines": 252
+    },
+    {
+      "path": "prog/apps/api/test/fixtures/revocation-http-child.mjs",
+      "sha256": "ac25335580ad83d3ebfca32e5ac6c75587a16621cfc2da743fda43a2a58ec954",
+      "beforeSha256": null,
+      "physicalLines": 68
+    },
+    {
+      "path": "prog/apps/api/test/integration/revocation-http.spec.ts",
+      "sha256": "ab880e0d806fbd7d5a7ec5eb491f1f87454928f48629900d90650f4f32fbe136",
+      "beforeSha256": null,
+      "physicalLines": 272
+    },
+    {
+      "path": "prog/apps/api/test/fixtures/revocation-http-auth.ts",
+      "sha256": "c782607ee27c18ddc9f695f18b6c70392d74ac0d6e9b4fbbf27d0e0f302b8395",
+      "beforeSha256": null,
+      "physicalLines": 263
+    },
+    {
+      "path": "prog/apps/api/test/fixtures/revocation-http-hooks.mjs",
+      "sha256": "7392306877d8b4515d07cd812bd4803178d3c6fbf305be547cf2223142e6083c",
+      "beforeSha256": null,
+      "physicalLines": 205
+    }
+  ],
+  "intendedPrimaryCases": 17,
+  "executedPrimaryCases": 0,
+  "inventory": [
+    {
+      "cases": 2,
+      "behavior": "manager/supervisor own Identity config1 distinct from Access77; strict empty GET query, no-store, denied admin directory"
+    },
+    {
+      "cases": 2,
+      "behavior": "uppercase own admin/manager UUID; genuine 2 sessions revoked; cookie expiry; owner/password/other revisions preserved; fresh login succeeds"
+    },
+    {
+      "cases": 1,
+      "behavior": "authorized other target only; actor and tenant B unaffected"
+    },
+    {
+      "cases": 1,
+      "behavior": "nonowner admin cannot owner; foreign/missing indistinguishable"
+    },
+    {
+      "cases": 1,
+      "behavior": "bearer shadow403, missing cookie401, browser authority fields400"
+    },
+    {
+      "cases": 1,
+      "behavior": "missing/cross-session CSRF denied without mutation"
+    },
+    {
+      "cases": 1,
+      "behavior": "wrong Origin denied without session cookie clearing"
+    },
+    {
+      "cases": 1,
+      "behavior": "stale Identity CAS409; parallel expected1 =>200/409 and one increment"
+    },
+    {
+      "cases": 1,
+      "behavior": "actual login issue under T10X, actual failed revoke X lock observed, then revoke commits; old issued session denies; record actual restore200/401 ordering"
+    },
+    {
+      "cases": 1,
+      "behavior": "genuine old prepared password proof before revoke then late activation denied403 ACCESS_DENIED; no new session row; fresh whole login succeeds"
+    },
+    {
+      "cases": 2,
+      "behavior": "actual SQL1/0 after poststate or inside real audit savepoint, complete rollback503 and unarmed stable-version retry"
+    },
+    {
+      "cases": 1,
+      "behavior": "actual stored CSRF tamper after fifth real receipt check; final original session verifier denies/rolls back; unarmed retry"
+    },
+    {
+      "cases": 1,
+      "behavior": "actual DB-clock expiry during fifth real receipt barrier; original finalSession denies401 and rollback"
+    },
+    {
+      "cases": 1,
+      "behavior": "same database child restart retains committed revoke; fresh login succeeds; stale replay409 leaves fresh session usable"
+    }
+  ],
+  "supportingRegression": {
+    "route": "PATCH /api/v1/memberships/:ownUserId",
+    "within": "existing self tenant_admin positive primary case",
+    "behavior": "name-only expected1 -> known200/config2, same original cookie usable, no expiry, exact unchanged owner/role/enabled/password/auth/membership/credential fields; one intent/audit. Following revoke uses actual post-name baseline expected2 ->config3/auth2. Not an additional primary case or old025 whole-suite rerun."
+  },
+  "sourceFacts": {
+    "activationLocks": "Production local activation holds T10 exclusive X; revoke X truly observes pg_try_advisory_xact_lock acquired=false. No fabricated lock result/COMMIT response/proof/receipt.",
+    "lateActivation": "Identity.revalidateCredential after prepared proof sees old auth revision and throws MembershipDeniedError403 ACCESS_DENIED; fresh whole login works. This is source-derived expected status, not observed runtime yet.",
+    "receiptBoundary": "2 real receipts applyPoststate +1 SelfMembershipWorkflow execute +2 revalidateAfter =5; fault hook awaits original fifth receipt then tamper/pause immediately before original finalSession. No production verifier change.",
+    "actualFixture": "Compiled actual AppModule, real DB/auth/bootstrap/login/CSRF/Origin, own synthetic accounts. Exact finite child IPC modes only; original real methods/SQL retained. No generic injected callbacks/receipt/permission/commit overrides.",
+    "isolation": "Fixture-specific random auth rate key, retained across sameDB child restart. Secrets/cookies/password/raw hashes absent from events/reports. Safe own identity/state hashes only.",
+    "lifecycle": "4-second barrier failure deadline, 10-second markers, child SIGTERM plus5s SIGKILL fallback; race promises settled in finally and gates released; own AccessFixture cleanup closes connections."
+  },
+  "preservation": {
+    "B9": 9,
+    "C10": 10,
+    "oldMembershipSpec": 1,
+    "terminalRlsOwner": 5,
+    "unchanged": true,
+    "ref": {
+      "path": "prog/.cache/messagebox-v4/MB4-029/resume-20261112/D-production-preservation.json",
+      "sha256": "baffc614798d8c1cdd830c8edefd4096b208fc6674a89577ba60eab7a27f5369"
+    }
+  },
+  "format": {
+    "status": "PASS",
+    "command": "make -C prog SHELL=/bin/sh mb4-file-format F=<exactD5pathwithoutprog/>",
+    "logs": [
+      {
+        "path": "prog/.cache/messagebox-v4/MB4-029/resume-20261112/D-format-1.log",
+        "sha256": "7cacf89928e984ad1cd1db2e782dc2c40846cbc04452efea25928df039c1ae9e"
+      },
+      {
+        "path": "prog/.cache/messagebox-v4/MB4-029/resume-20261112/D-format-2.log",
+        "sha256": "7f94120c1ec2c69003e9e63e6ba8c5b2abfbaa869ee21cfbb1313fdda8ddd970"
+      },
+      {
+        "path": "prog/.cache/messagebox-v4/MB4-029/resume-20261112/D-format-3.log",
+        "sha256": "890e2b2229066faef78922b1240b07ac3ba9c4cf3dff2c5688aa12b147af9124"
+      },
+      {
+        "path": "prog/.cache/messagebox-v4/MB4-029/resume-20261112/D-format-4.log",
+        "sha256": "fbe9e1519d1b25adbc10bf24022dd16ca70a6bff12325aa660f2cde44b75319f"
+      }
+    ]
+  },
+  "qualityLimits": {
+    "maxPhysicalLines": 272,
+    "filesAtMost300": true,
+    "functionsAtMost50": "source reviewed; common ESLint pending",
+    "complexityAtMost10": "source reviewed; common ESLint pending",
+    "noSuppressionsCastsAny": true
+  },
+  "notRun": [
+    "API/common contracts quality",
+    "API build",
+    "D17 actual HTTP/DB",
+    "oldA18",
+    "oldB19",
+    "old025wholefile"
+  ],
+  "verificationPrerequisite": "Parent current common production build recorded in memory; D5 testtypes/ESLint remain pending. Root freezes exact candidate, owns sole API/runtime lease and assigns targeted D17 separately.",
+  "attempts": {
+    "runtime": 0,
+    "quality": 0,
+    "formatFailures": 0,
+    "sourceDiscovery": "Remote rg unavailable exit127; used explicit paths/find. No project action moved to VM."
+  },
+  "limits": [
+    "No source-only report is behavioral PASS.",
+    "020 uncertain COMMIT evidence retained; no new fakeACK HTTP case.",
+    "Downstream durable jobs/media/streams/microphone/integration/UI consumers remain separate; full029/product notDone.",
+    "Playbooks v3/v3.1 absent root/prog; no neighboring project substituted."
+  ],
+  "fullTaskDone": false,
+  "lease": "D5 source frozen. Await separate root exact common check/build/runtime GO.",
+  "refs": [
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-029/resume-20261112/D-source-before.json",
+      "sha256": "16b203a8e0c4c0211bebec2eec22c3831d27d7c207fb84c4dbefae5200737182"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-029-C-source-ready.json",
+      "sha256": "831aa292ef91c7727796ece686ee3c486daad51ac3e9c4da4b9f59892ad2650e"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-029-B-domain19-result.json",
+      "sha256": "0fc9748d0cc6c4f3d16977c1920bb2267fcdbfbe1d341d5163d39eba2ac898fe"
+    }
+  ]
+}

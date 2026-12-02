@@ -1,0 +1,3 @@
+ALTER TABLE "messaging"."outgoing_outbox" ADD COLUMN "prepared_dispatch" jsonb;--> statement-breakpoint
+ALTER TABLE "messaging"."outgoing_outbox" ADD COLUMN "next_run_at" timestamp with time zone DEFAULT now() NOT NULL;--> statement-breakpoint
+CREATE POLICY "outgoing_outbox_worker_routing" ON "messaging"."outgoing_outbox" AS PERMISSIVE FOR SELECT TO public USING (current_setting('messagebox.control_purpose', true) = 'outbound-worker-routing');

@@ -1,0 +1,34 @@
+{
+  "status": "CODE_INSPECTION_FINDING_PENDING_TARGETED_OWNER_IMPLEMENTATION_AND_REGRESSION",
+  "at": "2026-11-12T15:25:50.121314+00:00",
+  "author": "/root",
+  "host": "vladimir-CompName",
+  "root": "/home/vladimir/Documents/MessageBoxV4+",
+  "sourceRefs": [
+    {
+      "path": "prog/apps/api/src/modules/identity/application/local-auth.ts",
+      "sha256": "2a124a5fdb0480f6736db06044a2d7345e621451aebee5855e692410755ae30e"
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/presentation/local-auth.transport.ts",
+      "sha256": "dc5fef9bf086f62b28b54aac6544fe85ea130777ae3b2534670f691c0dccade4"
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/infrastructure/persistence/drizzle-local-auth.repository.ts",
+      "sha256": "00756530582626686a2fbb63fe5fee04c96fef26135ab99b9dbc8340b84569e9"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/create-contact.operation.ts",
+      "sha256": "ad74550b312770926826242bb87062afd9c36a44d0be988626add77452b5db51"
+    }
+  ],
+  "relatedPreflight": {
+    "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-045-HTTP-contract-preflight.json",
+    "sha256": "9238385a32252b844270777dacc65132f6248e1d08484b03b8ce31bfce9c95c4"
+  },
+  "finding": "Ordinary LocalCookieAuthenticationFacade.verifyMutation validates Origin/cookie/CSRF before creating a normal authentication proof. Public proof does not capture the original CSRF hash for final same-scope validation. Transaction admission verifies session/revisions/DB clock. Existing private requireCurrentCsrf is available but ordinary CreateContactOperation finishes with Access group revalidation, not a final original-CSRF comparison. Terminal membership facade is workflow-specific and must not be forged or reused for ordinary mutations.",
+  "evidenceLevel": "Source inspection only; no new runtime attack or regression execution. Existing25 contact HTTP cases did not test final ordinary CSRF replacement between initial check and commit. They remain truthful finite evidence, not proof of this untested requirement.",
+  "requiredNext": "Dedicated Identity026 same-task recovery to propose finite public ordinary mutation intent prepare/proof/revalidate/finish ABI bound private original session and csrf reference, real transaction scope and DBclock. No generic callbacks/foreign SQL/grant widening/terminal receipts. Concrete consumer033 create and future administration account045 workflow must call final revalidation after all SQL/audit awaits inside transaction, then finish intent in finally. Exact paths and source/runtime leases need root approval.",
+  "regressionRequirement": "New targeted original-CSRF replacement barrier with controlled synthetic admin only (runtime cannotUPDATEcsrf), actual rollback/no contact/audit side effects and valid retry. Genuine revoke/expiry and copied/closed/wrong-scope cases for new public intent. No repeat of successful unchanged25.",
+  "currentRestrictions": "No source changes under this finding.045 exclusive migration/apply thenregistry12;034cache/071readonly. No consumers claim complete ordinary mutation finalCSRF until implemented and proven."
+}

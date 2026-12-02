@@ -1,0 +1,152 @@
+{
+  "taskId": "MB4-042",
+  "authorAgent": "/root/describe_mb4_042",
+  "requestedModel": "gpt-6-astra",
+  "requestedEffort": "ultra",
+  "actualModelAttestation": "not_available",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "changedFiles": [
+    "prog/memory/plans/0067-messagebox-v4/tasks/MB4-042.md",
+    "prog/memory/plans/0067-messagebox-v4/description-run/results/MB4-042.json"
+  ],
+  "artifactSha256": {
+    "prog/memory/plans/0067-messagebox-v4/tasks/MB4-042.md": "25ec85fd4e647228185cd9f468608fd2b29361cd33c27fa0003ebc79c5a0caa1"
+  },
+  "checks": [
+    {
+      "name": "required_sections",
+      "status": "PASS",
+      "evidence": [
+        "Goal",
+        "Scope",
+        "Constraints",
+        "Done when"
+      ]
+    },
+    {
+      "name": "identity_and_status",
+      "status": "PASS",
+      "evidence": {
+        "id": "MB4-042",
+        "title": "Перенести archive/purge/delete/resume диалога",
+        "status": "planned"
+      }
+    },
+    {
+      "name": "preserved_dependencies",
+      "status": "PASS",
+      "evidence": [
+        "MB4-035",
+        "MB4-037",
+        "MB4-038",
+        "MB4-040"
+      ]
+    },
+    {
+      "name": "preserved_requirements",
+      "status": "PASS",
+      "evidence": [
+        "FR-005",
+        "FR-022"
+      ]
+    },
+    {
+      "name": "preserved_capabilities",
+      "status": "PASS",
+      "evidence": [
+        "BE-030",
+        "OPS-011",
+        "QA-027",
+        "UI-032"
+      ]
+    },
+    {
+      "name": "audit_criteria_verbatim",
+      "status": "PASS",
+      "evidence": [
+        "BE-030",
+        "OPS-011",
+        "QA-027",
+        "UI-032"
+      ]
+    },
+    {
+      "name": "future_write_paths",
+      "status": "PASS",
+      "evidence": {
+        "count": 14,
+        "all_registry_paths_present": true
+      }
+    },
+    {
+      "name": "milestone_A",
+      "status": "PASS",
+      "evidence": {
+        "registry_paths": 10,
+        "preserved": true
+      }
+    },
+    {
+      "name": "milestone_B",
+      "status": "PASS",
+      "evidence": {
+        "registry_paths": 4,
+        "preserved": true
+      }
+    },
+    {
+      "name": "relative_links",
+      "status": "PASS",
+      "evidence": {
+        "checked": 14,
+        "missing": []
+      }
+    },
+    {
+      "name": "registry_unchanged",
+      "status": "PASS",
+      "evidence": "95f65fea9b8c47c44611cc5f4d17d28ec50dddabd6fe9d4de0a9d518c93e1068"
+    },
+    {
+      "name": "baseline_unchanged",
+      "status": "PASS",
+      "evidence": "original description baseline preserved"
+    },
+    {
+      "name": "future_only_gates",
+      "status": "PASS",
+      "evidence": "Product, browser, live and cutover gates explicit; document PASS only"
+    },
+    {
+      "name": "execution_host",
+      "status": "PASS",
+      "evidence": {
+        "host": "vladimir-CompName",
+        "cwd": "/home/vladimir/Documents/MessageBoxV4+"
+      }
+    },
+    {
+      "name": "whitespace",
+      "status": "PASS",
+      "command": "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && git -C prog diff --check -- memory/plans/0067-messagebox-v4/tasks/MB4-042.md'",
+      "evidence": "exit 0, no output"
+    }
+  ],
+  "limitations": [
+    "Product implementation, tests, services, DB, Docker, migrations and live traffic NOT RUN; documentation only.",
+    "Actual model attestation unavailable; requested parameters recorded only.",
+    "Root the-playbook-v3.md and the-playbook-v3.1.md absent; project brief remains DRAFT.",
+    "Target apps directory absent; Makefile uses Bash; MB4-015 POSIX tooling and MB4-021 HTTP/DB/race/browser harness are prerequisites, not completed evidence.",
+    "D02 role mapping, D10 retention/delete and D13 ownership/atomicity/fences remain open; architecture conversations versus registry messaging path mismatch is not resolved here.",
+    "UI-032 full browser evidence and QA-027 confirmation UI belong to MB4-072; no frontend WRITE added.",
+    "Source V3 not directly read in this authoring run; behavior grounded in exact four audit criteria and package specification.",
+    "Shared repository has concurrent authors; this agent wrote only its two authorized paths. No global status or other taskfiles were changed by this agent."
+  ],
+  "proposals": [
+    "Preserve registry A (10 files) and B (4 files); serialize shared messaging wiring/contracts index/composition/migration journal.",
+    "Review exact route, DTO, deletion snapshot canonicalization and error mapping before future implementation; this description does not approve them.",
+    "Resolve D13 ownership and required cleanup/ingest/media/call consumer ports before claiming cross-module race PASS; absent consumers stay BLOCKED without silently expanding WRITE/DAG.",
+    "Use separately owned MB4-072 browser evidence to close UI audit coverage; document contract-level evidence separately."
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "task": "MB4-042",
+  "at": "2026-11-14T10:37:25.114993+00:00",
+  "decision": "NOT_ACCEPTED_BLOCKED_DEPENDENCY",
+  "taskDone": false,
+  "executor": "/root/finish_mb4_042_here",
+  "report": {
+    "path": "prog/.cache/messagebox-v4/MB4-042/continuation-20261114-here/dependency-blocked-001.json",
+    "sha256": "852645da3ab393d6e02fa78227ca4e14617f6b18c1a1f7bc30f5a6dc7980c98d"
+  },
+  "verification": {
+    "path": "prog/.cache/messagebox-v4/MB4-042/continuation-20261114-here/evidence-verification-002.json",
+    "sha256": "fe6058e54b1d8a8601fa0fafbde051ee20386b59e77098fc9618ab2d214b4d0c"
+  },
+  "rootVerifiedStablePins": 27,
+  "sourceTaskUnchanged": true,
+  "registryDrift": "Root planned→in_progress/status+progress/dashboard update only; task definitions/criteria/DAG unchanged; original check failure retained.",
+  "blockers": [
+    {
+      "id": "B042-MEDIA",
+      "ownerTask": "MB4-058",
+      "state": "BLOCKED_DEPENDENCY",
+      "required": "Real module-owned attachment storage/cleanup participant, ownership-bound durable cleanup and recovery after commit, late completion generation fence.",
+      "observed": "Media public API and Nest wiring expose only descriptor stage/consume/relocateBinding and history read. attachments table stores references/kind/generation, no bytes locator or cleanup job. No media storage/cleanup application implementation exists.",
+      "normativeSources": [
+        "tasks/MB4-042.md:110",
+        "tasks/MB4-042.md:135",
+        "tasks/MB4-042.md:136",
+        "tasks/MB4-042.md:140",
+        "memory/decisions/0067-messagebox-module-boundaries.md:25",
+        "memory/decisions/0067-messagebox-module-boundaries.md:37"
+      ],
+      "implementationSources": [
+        "apps/api/src/modules/media/index.ts",
+        "apps/api/src/modules/media/media.module.ts",
+        "apps/api/src/modules/media/application/attachment-reference.facade.ts",
+        "apps/api/src/modules/media/application/history-attachments.facade.ts",
+        "apps/api/src/modules/media/infrastructure/persistence/attachments.table.ts"
+      ],
+      "affected": [
+        "positive purge",
+        "late media completion/upload fences",
+        "rollback/no unlink",
+        "post-commit crash cleanup recovery",
+        "retry or missing file cannot delete a new/foreign object"
+      ],
+      "whyNotImplementHere": "042 owns purge orchestration and deletion state; accepted D13 forbids Messaging owning file paths/second attachment tables. Creating real Media storage and lifecycle would implement neighboring058, not a routine042 responsibility split."
+    },
+    {
+      "id": "B042-WORKER",
+      "ownerTask": "MB4-047",
+      "state": "BLOCKED_DEPENDENCY",
+      "required": "Actual claim/dispatch worker consumes current subject generation and serializes with deletion; distinguish proven-unsent versus unknown.",
+      "observed": "040 provides enqueue/outbox storage, not dispatch. Its accepted ADR explicitly excludes dispatch/retry/lease implementation.047 remains planned; exported messaging API has no outbound worker.",
+      "normativeSources": [
+        "tasks/MB4-042.md:134",
+        "memory/decisions/0067-messagebox-outgoing-command-contract.md:9",
+        "memory/plans/0067-messagebox-v4/decision-records/module-boundaries.md:135"
+      ],
+      "affected": [
+        "race queued/sending/claim/send against deletion",
+        "late worker result no resurrection"
+      ],
+      "whyNotImplementHere": "Implementing047 dispatcher/lease/permit bridge is outside042; a fake worker cannot prove the required owned runtime race."
+    },
+    {
+      "id": "B042-INGEST",
+      "ownerTask": "MB4-048",
+      "state": "BLOCKED_DEPENDENCY",
+      "required": "Actual new-inbound lifecycle and old identity replay suppression consumer.",
+      "observed": "048 planned, its application entrypoint absent and Messaging public API exports no inbound ingestion. A deletion tombstone producer alone cannot prove real ingest consumption.",
+      "normativeSources": [
+        "tasks/MB4-042.md:129",
+        "tasks/MB4-042.md:135",
+        "tasks/MB4-042.md:140"
+      ],
+      "affected": [
+        "new inbound opens admissible lifecycle",
+        "old replay/status/echo distinguished from genuinely new inbound"
+      ],
+      "whyNotImplementHere": "Do not implement048 persist-before-ACK/dedup/cursor inside042."
+    },
+    {
+      "id": "B042-CALLS",
+      "ownerTask": "MB4-065",
+      "state": "BLOCKED_DEPENDENCY",
+      "required": "Actual durable call history participant and late-call publication input for scoped purge/tombstones.",
+      "observed": "Accepted038 ADR lines62-64 explicitly says include_calls=1 fails dependency unavailable while065 participant absent.065 remains planned.",
+      "normativeSources": [
+        "tasks/MB4-042.md:128",
+        "tasks/MB4-042.md:135",
+        "memory/decisions/0067-038-history-timeline.md:62"
+      ],
+      "affected": [
+        "scoped calls purge",
+        "late calls do not resurrect purged content"
+      ],
+      "whyNotImplementHere": "Do not invent empty call history success or implement065 provider call history lifecycle inside042."
+    }
+  ],
+  "runtime": "NOT_STARTED",
+  "testsExecuted": 0,
+  "codeSchemaDbChanged": false,
+  "matrixRowsNotRun": 12,
+  "next": "Review/finish existing030: direct020023027DONE; it gates047048058. Its old report predates accepted044045 outputs. Do not change DAG or prerequisite acceptance."
+}

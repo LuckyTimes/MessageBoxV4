@@ -1,0 +1,675 @@
+{
+  "taskId": "MB4-017",
+  "agent": "/root/resume_mb4_017",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "state": "completed_pending_coordinator_acceptance",
+  "artifactReadyForDownstream": true,
+  "acceptanceComplete": true,
+  "updatedAt": "2026-11-09T19:52:52.156973+00:00",
+  "authorization": "parent authorized A1+B1+A2 and exclusive main/app.module; B2 after checked020 handoff",
+  "implemented": [
+    "typed validated singleton config with sanitized startup error",
+    "framework-free DomainError and global safe MessageBox error mapping",
+    "server-owned correlation at ingress",
+    "version-neutral liveness and fail-closed readiness with late-shutdown fence",
+    "bootstrap/prefix/version/CORS/shutdown",
+    "pinned multi-stage Dockerfile",
+    "three scoped behavioral specs",
+    "B2 DatabaseModule wired after020 source lint handoff; temporary unavailable binding removed"
+  ],
+  "checks": [
+    {
+      "command": "make -C prog sh: pnpm --filter @app/contracts build; pnpm --filter @app/api typecheck",
+      "status": "PASS",
+      "scope": "early foundation source before concurrent modules were added"
+    },
+    {
+      "command": "make -C prog sh: scoped pnpm exec eslint on 017 TypeScript paths",
+      "status": "PASS"
+    },
+    {
+      "command": "make -C prog sh: pnpm --filter @app/api build",
+      "status": "PASS",
+      "note": "after peer020/025/027 fixes; image build and B2 still pending"
+    },
+    {
+      "owner": "MB4-021",
+      "status": "PASS",
+      "scope": "compiled liveness200, unavailable readiness503, unknown404 safe JSON, exact CORS allow/deny, SIGTERM termination only",
+      "path": "prog/.cache/messagebox-v4/MB4-021/http-smoke-2/results.json",
+      "sha256": "54176a3361704001a3de4ef6f9984a9c1ea20473187e3e24a4f0c61d5827ec05",
+      "limitations": "not proof of real database/pool shutdown, invalid startup or versioned fixture route"
+    },
+    {
+      "command": "make -C prog mb4-api-image",
+      "status": "PASS",
+      "path": "prog/.cache/messagebox-v4/MB4-017/image-build-3.log",
+      "sha256": "f6b5ed55da25aa53cc90c3991356bb08924d6b6ad3d9dadfff56cfb2cd3b361b",
+      "scope": "frozen install, actual contracts/API build, production deploy and pinned non-root image assembly"
+    },
+    {
+      "command": "make -C prog sh: scoped ESLint app.module.ts; pnpm --filter @app/api build",
+      "status": "PASS",
+      "scope": "B2 source"
+    },
+    {
+      "owner": "MB4-021",
+      "status": "PASS",
+      "scope": "missing/invalid config, version-only routing, actual403/500/404 safe boundaries, authority fields ignored, CORS, unavailable503",
+      "path": "prog/.cache/messagebox-v4/MB4-021/http-smoke-4/results.json",
+      "sha256": "3e9f6312ff67d3bdbf241e979e564c0b3859e36dcbeb28149dd78fd59b86171b"
+    },
+    {
+      "owner": "MB4-021",
+      "status": "PASS",
+      "scope": "actual DB-ready200 and in-flight SIGTERM503 fence with pool-closed marker, same real bootstrap",
+      "path": "prog/.cache/messagebox-v4/MB4-021/http-realdb-shutdown-1/results.json",
+      "sha256": "2dafaee91f75adda711219653cb0cc1e37ad2cd2f334fb54f23c895df27e0bd1"
+    },
+    {
+      "owner": "MB4-020",
+      "status": "PASS",
+      "scope": "7 actual DB lifecycle tests: bounded16slot exhaustion/recovery/24parallelprobes/shutdown/unsafe roles",
+      "path": "prog/.cache/messagebox-v4/MB4-020/mb4020_lifecycle_2/summary.json",
+      "sha256": "70fc0fe2af80218eb89e3932ee61b1a83537adaf52e0a91edd2836cf3ee218ba",
+      "historicalSnapshot": true,
+      "currentSourceAcceptance": "use fresh lifecycle source_3 for017 readiness; prior evidence retained, not reused as fresh source proof"
+    },
+    {
+      "owner": "MB4-020",
+      "status": "PASS",
+      "scope": "8 actual DB transaction tests after wrappedSQLSTATE fix",
+      "path": "prog/.cache/messagebox-v4/MB4-020/mb4020_tx_3/summary.json",
+      "sha256": "2c33650c0c01fcc51124455c03f78cdfb1d6d544d59b8e3aa69b97a91499d6df",
+      "historicalSnapshot": true,
+      "currentSourceAcceptance": "use fresh lifecycle source_3 for017 readiness; prior evidence retained, not reused as fresh source proof"
+    },
+    {
+      "command": "make -C prog mb4-api-image-verify MB4_API_IMAGE=sha256:16b3f7b84ae586684ca9b42b43b33410134c6f9d69da3a2ffe17ea15a2ba5c52",
+      "status": "PASS",
+      "result": {
+        "uid": 1000,
+        "node": "v26.13.0",
+        "cwd": "/app",
+        "contracts": true,
+        "ownSourceAbsent": true,
+        "typescriptVitestNestCliAbsent": true
+      }
+    },
+    {
+      "status": "PASS",
+      "command": "make -C prog mb4-api-image",
+      "scope": "final immutable image build including corrected020 implementation",
+      "path": "prog/.cache/messagebox-v4/MB4-017/image-build-4.log",
+      "sha256": "4f367ebbfd48b1633cd037260a50949e1b0975255a13da4bb4520804efe89331"
+    },
+    {
+      "status": "PASS",
+      "command": "make -C prog mb4-api-check",
+      "scope": "API source typecheck, explicit tsconfig.test nonemit compiler, full apps/api ESLint",
+      "path": "prog/.cache/messagebox-v4/MB4-017/final-api-check-1.log",
+      "sha256": "3e11ee5f7d0ad9def585022378344303b4e4edb2ecf22dc834af05db76a6f22d"
+    },
+    {
+      "status": "PASS",
+      "command": "make -C prog mb4-api-image-verify MB4_API_IMAGE=sha256:757207d430b8ed6f3b74b5cfcd7c06c51b671686af43b6f674b06950d6c0bcee",
+      "scope": "uid1000 /app, compiled entrypoint present, own source absent, typescript/vitest/NestCLI absent, contracts import succeeds",
+      "path": "prog/.cache/messagebox-v4/MB4-017/image-verify-4.log",
+      "sha256": "c30ebe2dbdb0560835427a6cd45731e1af6cb8529646e86dfbbb147f91197d86"
+    },
+    {
+      "status": "PASS",
+      "command": "021 owned gateway HTTP target; exact command recorded in log",
+      "scope": "final packaged API liveness200/readiness503/unknown404 through actual gateway; actual web response also observed",
+      "path": "prog/.cache/messagebox-v4/MB4-021/gateway-http-final2.log",
+      "sha256": "4cfdcc35cc55bbb6464a483e7d9f71eb32f9d58ec084d75ea062ebe64d1d5199"
+    },
+    {
+      "status": "PASS",
+      "command": "021 owned fixture prepare; exact command recorded in log",
+      "scope": "final immutable API container healthy; coordinator-owned fixture web recreated after API to refresh DNS",
+      "path": "prog/.cache/messagebox-v4/MB4-021/browser-prepare-final2.log",
+      "sha256": "56e381f6a707f3ea35568c719cfae843b96e4e07850439f63995fb2ccafe44b7"
+    },
+    {
+      "owner": "MB4-020",
+      "status": "PASS",
+      "scope": "fresh current-source readiness/lifecycle7 after corrected Vitest aliases",
+      "path": "prog/.cache/messagebox-v4/MB4-020/mb4020_lifecycle_source_3/summary.json",
+      "sha256": "7ff9c6489cb9c01fcf9c8e651b8af4c91b3d27d844c9f74a3b7a5e4dab295342",
+      "result": {
+        "schemaVersion": "messagebox-verification-v1",
+        "taskId": "MB4-020",
+        "runId": "mb4020_lifecycle_source_3",
+        "seed": "MB4-D10-1",
+        "project": "api",
+        "file": "apps/api/src/platform/database/database.module.spec.ts",
+        "specSha256": "8aa1224f680a94e354794c0bf6c8fff1ee08c52d8d9e3a6cd14e0a7cadc809a7",
+        "node": "v26.13.0",
+        "cwd": "/workspace",
+        "startedAt": "2026-11-09T19:50:57.690Z",
+        "argv": [
+          "run",
+          "apps/api/src/platform/database/database.module.spec.ts",
+          "--project",
+          "api",
+          "--maxWorkers=1",
+          "--passWithNoTests=false",
+          "--allowOnly=false"
+        ],
+        "selectedCases": 7,
+        "executedCases": 7,
+        "passedCases": 7,
+        "failedCases": 0,
+        "skippedCases": 0,
+        "rawChildExitCode": 0,
+        "signal": null,
+        "aggregateGatePassed": true,
+        "status": "PASS",
+        "reason": "",
+        "finishedAt": "2026-11-09T19:51:03.465Z"
+      }
+    }
+  ],
+  "attemptHistory": [
+    {
+      "check": "scoped lint",
+      "result": "initial health shutdown property narrowing failure; corrected with ensureRunning method; later needless Number(status) conversion removed; final PASS"
+    },
+    {
+      "check": "API build",
+      "result": "first failure on020/025 then second on027 in-progress source; their owners fixed; next build PASS"
+    },
+    {
+      "check": "config spec",
+      "result": "attempts1/2 failed two cases because z.url refinement called new URL on invalid input; second command accidentally skipped edit when preparatory grep mismatched; corrected URL.canParse guard; attempt3 PASS"
+    },
+    {
+      "check": "API image attempt1",
+      "result": "frozen install and532 supply-chain entries PASS; build failed on transient023 unused WorkspaceVersionConflictError in captured context; owner subsequently fixed, rebuild pending B2"
+    }
+  ],
+  "tests": [
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-017/resume017-source-config-20261109-1/summary.json",
+      "sha256": "d9fb8dae412a9bc5cab0c80f050681f5aeb1d225799a4c347f6b5d161d1447e4",
+      "result": {
+        "schemaVersion": "messagebox-verification-v1",
+        "taskId": "MB4-017",
+        "runId": "resume017-source-config-20261109-1",
+        "seed": "MB4-D10-1",
+        "project": "api",
+        "file": "apps/api/src/platform/config/env.schema.spec.ts",
+        "specSha256": "105de4273f16a5286fc9686b4995a515e3ca33cbb8aac8fad6ff952b56dff0f2",
+        "node": "v26.13.0",
+        "cwd": "/workspace",
+        "startedAt": "2026-11-09T19:47:35.195Z",
+        "argv": [
+          "run",
+          "apps/api/src/platform/config/env.schema.spec.ts",
+          "--project",
+          "api",
+          "--maxWorkers=1",
+          "--passWithNoTests=false",
+          "--allowOnly=false"
+        ],
+        "selectedCases": 15,
+        "executedCases": 15,
+        "passedCases": 15,
+        "failedCases": 0,
+        "skippedCases": 0,
+        "rawChildExitCode": 0,
+        "signal": null,
+        "aggregateGatePassed": true,
+        "status": "PASS",
+        "reason": "",
+        "finishedAt": "2026-11-09T19:47:37.899Z"
+      }
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-017/resume017-source-errors-20261109-1/summary.json",
+      "sha256": "eab4e6093226827b4ef7d9d2057f48b4e9e15ca04de62b1709c10ffc9702c00e",
+      "result": {
+        "schemaVersion": "messagebox-verification-v1",
+        "taskId": "MB4-017",
+        "runId": "resume017-source-errors-20261109-1",
+        "seed": "MB4-D10-1",
+        "project": "api",
+        "file": "apps/api/src/platform/http/errors.spec.ts",
+        "specSha256": "05c2322df808bb27c947c84a10b837ae3992a003ee8141b2da88f53e8696fffc",
+        "node": "v26.13.0",
+        "cwd": "/workspace",
+        "startedAt": "2026-11-09T19:47:35.207Z",
+        "argv": [
+          "run",
+          "apps/api/src/platform/http/errors.spec.ts",
+          "--project",
+          "api",
+          "--maxWorkers=1",
+          "--passWithNoTests=false",
+          "--allowOnly=false"
+        ],
+        "selectedCases": 13,
+        "executedCases": 13,
+        "passedCases": 13,
+        "failedCases": 0,
+        "skippedCases": 0,
+        "rawChildExitCode": 0,
+        "signal": null,
+        "aggregateGatePassed": true,
+        "status": "PASS",
+        "reason": "",
+        "finishedAt": "2026-11-09T19:47:39.974Z"
+      }
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-017/resume017-source-health-20261109-1/summary.json",
+      "sha256": "766b5b522c46f81823694930ccdb0691d556d1c2fd8e68a429c1548bce106692",
+      "result": {
+        "schemaVersion": "messagebox-verification-v1",
+        "taskId": "MB4-017",
+        "runId": "resume017-source-health-20261109-1",
+        "seed": "MB4-D10-1",
+        "project": "api",
+        "file": "apps/api/src/platform/health/health.controller.spec.ts",
+        "specSha256": "c84d789879d21b21893b0fcba63a6a7c82cb3be31249666e8acaf85cb7b81e34",
+        "node": "v26.13.0",
+        "cwd": "/workspace",
+        "startedAt": "2026-11-09T19:47:35.183Z",
+        "argv": [
+          "run",
+          "apps/api/src/platform/health/health.controller.spec.ts",
+          "--project",
+          "api",
+          "--maxWorkers=1",
+          "--passWithNoTests=false",
+          "--allowOnly=false"
+        ],
+        "selectedCases": 4,
+        "executedCases": 4,
+        "passedCases": 4,
+        "failedCases": 0,
+        "skippedCases": 0,
+        "rawChildExitCode": 0,
+        "signal": null,
+        "aggregateGatePassed": true,
+        "status": "PASS",
+        "reason": "",
+        "finishedAt": "2026-11-09T19:47:39.154Z"
+      }
+    }
+  ],
+  "pending": [],
+  "limitations": [
+    "Completion covers MB4-017 technical API foundation only; no full MessageBox product/provider/authentication/migration parity claimed.",
+    "HTTP lifecycle fixture adds synthetic controller and loopback listen/barrier instrumentation only in its isolated test process, not product source.",
+    "Database timeout/recovery evidence is from real DatabaseRuntime/pool tests; HTTP state and late-result fence are separately observed through actual bootstrap.",
+    "Historical planning/owner-dirty history preserved; no commit/push/cleanup/deployment/live traffic.",
+    "Playbook v3/v3.1 absent; no other project rules substituted.",
+    "Requested/factual model attestation not provided by the inherited subagent tool session; no model attestation claimed."
+  ],
+  "changedFiles": [
+    {
+      "path": "prog/apps/api/src/platform/config/env.schema.ts",
+      "sha256": "fbfc170c2cf7dab9a8028c393be88a0cd6e86e2f5d840720035cc0297b06ef1c"
+    },
+    {
+      "path": "prog/apps/api/src/platform/config/app-config.ts",
+      "sha256": "7d37232ac95ef708becadb41c0b0745848b1eb33e29d36b941ff293be3cc32ed"
+    },
+    {
+      "path": "prog/apps/api/src/platform/config/config.module.ts",
+      "sha256": "5b7f19fae3dbac59f86d1f079b71c21eeb06acde1b3c1327ab30f481ddb02a55"
+    },
+    {
+      "path": "prog/apps/api/src/shared/domain/domain-error.ts",
+      "sha256": "b5370245f922a0996e7c6f0ae7658865a269c8b1bf4da9a2553ad305f839614c"
+    },
+    {
+      "path": "prog/apps/api/src/platform/http/errors.ts",
+      "sha256": "756e7fcc6171f48c2867af4478b3efde4ad81f887070e97bf7a286922c58f96d"
+    },
+    {
+      "path": "prog/apps/api/src/platform/health/readiness.port.ts",
+      "sha256": "058a5529dc100c43e0861c3bc2875cb7d34e3c397d62f2250bf70a0258ff7318"
+    },
+    {
+      "path": "prog/apps/api/src/platform/health/health.controller.ts",
+      "sha256": "1bf3e4d2b0277cd706f76dc80148f7a7e8989ed1c4ccec4698681dcd55e9ef46"
+    },
+    {
+      "path": "prog/apps/api/tsconfig.json",
+      "sha256": "5cd30d9d83ebebd1d01b907bc913c15fa56718389bab87eee3d32a2f00dae950"
+    },
+    {
+      "path": "prog/apps/api/tsconfig.build.json",
+      "sha256": "5ae18aa093ee48f3a89154422aab518206f0e23d4473c83eb74d0a6febaddc51"
+    },
+    {
+      "path": "prog/apps/api/nest-cli.json",
+      "sha256": "ef8182c340b6e0ecaff4186357e0d53db0c7fe81dc237c4aa5a19662ce100270"
+    },
+    {
+      "path": "prog/apps/api/src/main.ts",
+      "sha256": "6142a08597d4e5af159ad5df815cd99fca51a36c1fccc90ff89e5472cda0b429"
+    },
+    {
+      "path": "prog/apps/api/src/app.module.ts",
+      "sha256": "364e6ba82ad65a9aeea3172f06e0db65295fe5d8f385a0f091e2d49353f4fa3c"
+    },
+    {
+      "path": "prog/apps/api/Dockerfile",
+      "sha256": "d5e64812a161a5993d8a6fdc2dddcf23fc1026a6e35a1477cfb5bc9c34ee4315"
+    },
+    {
+      "path": "prog/apps/api/src/platform/config/env.schema.spec.ts",
+      "sha256": "105de4273f16a5286fc9686b4995a515e3ca33cbb8aac8fad6ff952b56dff0f2"
+    },
+    {
+      "path": "prog/apps/api/src/platform/http/errors.spec.ts",
+      "sha256": "05c2322df808bb27c947c84a10b837ae3992a003ee8141b2da88f53e8696fffc"
+    },
+    {
+      "path": "prog/apps/api/src/platform/health/health.controller.spec.ts",
+      "sha256": "c84d789879d21b21893b0fcba63a6a7c82cb3be31249666e8acaf85cb7b81e34"
+    }
+  ],
+  "image": {
+    "id": "sha256:757207d430b8ed6f3b74b5cfcd7c06c51b671686af43b6f674b06950d6c0bcee",
+    "tag": "messageboxv4-api:verification",
+    "build": "PASS",
+    "runtimeInspection": "PASS",
+    "packagedEntrypointHttp": "PASS",
+    "phase": "B2 with final020 transaction correction",
+    "containerObserved": "messageboxv4-fixture-api-1 running same image ID",
+    "scope": "Verified MB4-017 closure snapshot, not a claim that this immutable image contains subsequent downstream code changes."
+  },
+  "checked020Input": {
+    "path": "prog/apps/api/src/platform/database/database.module.ts",
+    "sha256": "cdbc24820d73156668f15afe14a1ed917b838bd13a2fe5140a4a52efa29817ab",
+    "check": "020 source-lint-3.log PASS +017 API build"
+  },
+  "acceptanceMatrix": [
+    {
+      "case": "valid startup",
+      "status": "PASS",
+      "evidence": [
+        "image-build-4.log",
+        "image-verify-4.log",
+        "MB4-021/gateway-http-final2.log",
+        "MB4-021/http-realdb-shutdown-1/results.json"
+      ]
+    },
+    {
+      "case": "invalid and missing startup config",
+      "status": "PASS",
+      "evidence": [
+        "config15 targeted tests",
+        "MB4-021/http-smoke-4/results.json"
+      ],
+      "observation": "nonzero safe startup; raw marker and DSN not reflected"
+    },
+    {
+      "case": "liveness/readiness separation and real dependency",
+      "status": "PASS",
+      "evidence": [
+        "MB4-021/http-smoke-4/results.json",
+        "MB4-021/http-realdb-shutdown-1/results.json",
+        "MB4-020/mb4020_lifecycle_source_3/summary.json"
+      ],
+      "observation": "unavailable HTTP503, actual DB HTTP200; real pool timeout/recovery and parallel probes tested via same readiness port"
+    },
+    {
+      "case": "HTTP prefix/version/unknown route",
+      "status": "PASS",
+      "evidence": [
+        "MB4-021/http-smoke-4/results.json"
+      ],
+      "observation": "real bootstrap synthetic fixture versioned only; no duplicate prefix/unversioned alias; safe JSON404"
+    },
+    {
+      "case": "safe error envelope",
+      "status": "PASS",
+      "evidence": [
+        "errors13 targeted tests",
+        "MB4-021/http-realdb-shutdown-1/results.json"
+      ],
+      "observation": "all approved status mappings unit-tested; actual HTTP403/500/404 safe fixed messages and server correlations"
+    },
+    {
+      "case": "security/redaction",
+      "status": "PASS",
+      "evidence": [
+        "config15/errors13 tests",
+        "MB4-021/http-smoke-4/results.json"
+      ],
+      "observation": "config/error canaries excluded; authority fields ignored by technical health; exact Origin allow/deny"
+    },
+    {
+      "case": "concurrency timeout recovery",
+      "status": "PASS",
+      "evidence": [
+        "health4 targeted tests",
+        "MB4-020/mb4020_lifecycle_source_3/summary.json"
+      ],
+      "observation": "real16slot exhaustion bounded with measured1500ms tolerance for1000ms admission budget; recovery and24parallel probes; no business code in probes"
+    },
+    {
+      "case": "shutdown/race",
+      "status": "PASS",
+      "evidence": [
+        "health4 targeted tests",
+        "MB4-021/http-realdb-shutdown-1/results.json"
+      ],
+      "observation": "actual successful DB probe held acrossSIGTERM, real controller fence yields503, actual pool shutdown completes; armed/held/closing/pool-closed markers"
+    },
+    {
+      "case": "packaging",
+      "status": "PASS",
+      "evidence": [
+        "image-build-4.log",
+        "image-verify-4.log",
+        "MB4-021/gateway-http-final2.log"
+      ],
+      "observation": "pinned Node/pnpm deps-build-runtime, frozen lock and prod deploy; nonroot runtime actual entrypoint; named COPY and dockerignore exclude app source/store/secrets"
+    },
+    {
+      "case": "architecture and strictness",
+      "status": "PASS",
+      "evidence": [
+        "final-api-check-1.log"
+      ],
+      "observation": "bootstrap/composition only, platform no business imports, contracts-only shared dependency, ESM metadata and inherited strict settings preserved"
+    },
+    {
+      "case": "honest readiness/harness scope",
+      "status": "PASS",
+      "evidence": [
+        "all checks above"
+      ],
+      "observation": "actual API compiler/test gates, nonzero named tests, real DB and HTTP/image evidence; not product/provider parity"
+    }
+  ],
+  "consumedInputs": [
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-019-resume.json",
+      "sha256": "92e9a09ed750ca2d992bb12f6367924dac3af11ae3060f15fd6d458c75906e1e"
+    },
+    {
+      "path": "prog/apps/api/src/platform/database/database.module.ts",
+      "sha256": "179884dffe975e9b227158bd06acbcb787ad6f9db7e2a3c75b317030c785de26"
+    },
+    {
+      "path": "prog/apps/api/src/platform/database/transaction.ts",
+      "sha256": "8ef4ea1b193b4803c0e5af4dd50cae2fae15aa1f291d54472e488a0da06f6b94"
+    },
+    {
+      "path": "prog/apps/api/src/platform/database/transaction-runner.adapter.ts",
+      "sha256": "b6879e559ebcb7e6f12f783773c871f85c62bc2f6095ac90b1c82c582b526eac"
+    },
+    {
+      "path": "prog/apps/api/package.json",
+      "sha256": "d0dc854857983d666f5d8a12961d3ee36dcf9bb0f53385f0901f707e3952f4dc"
+    },
+    {
+      "path": "prog/pnpm-lock.yaml",
+      "sha256": "8cfaf7db374337887f5cec9608998bcce749cf78fe9ae611d5a4cb19eaa22a21"
+    },
+    {
+      "path": "prog/apps/api/tsconfig.test.json",
+      "sha256": "08d1ccf7d822d0de361fb72e74cfc0f5ab559cedd78d1ede6d6f4250ed769cd3"
+    }
+  ],
+  "leaseRelease": "017 main.ts/app.module.ts/config files ready to release after coordinator accepts this exact report; subsequent owners must preserve current bytes and reverify their changes.",
+  "reviewHistory": [
+    {
+      "previousReportSha256": "d5d35aa946e344ad708f986d5e5de5d78f29b18f278be79dca430f139f9b2e1a",
+      "decision": "coordinator held full acceptance due to Vitest transitive #platform/#shared resolving stale dist; image/compiled HTTP evidence remains valid",
+      "requiredAction": "preserve old test evidence and rerun named32 tests with corrected source aliases"
+    },
+    {
+      "decision": "own32 source-alias rerun PASS; own16 source hashes unchanged",
+      "remaining": "consume020 fresh readiness/lifecycle evidence, then acceptance"
+    },
+    {
+      "decision": "coordinator hold resolved: own source32PASS and consumed fresh DB lifecycle7PASS; compiled HTTP/image evidence remains pinned to intended immutable closure snapshot",
+      "scope": "MB4-017 only, no completion claimed for020 identity admissions or unrelated tasks"
+    }
+  ],
+  "historicalTests": [
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-017/resume017-config-20261109-3/summary.json",
+      "sha256": "582429106a452b39a88775a12338a92c5075b1b229f759dd45c3d3d814bfe9db",
+      "result": {
+        "schemaVersion": "messagebox-verification-v1",
+        "taskId": "MB4-017",
+        "runId": "resume017-config-20261109-3",
+        "seed": "MB4-D10-1",
+        "project": "api",
+        "file": "apps/api/src/platform/config/env.schema.spec.ts",
+        "specSha256": "105de4273f16a5286fc9686b4995a515e3ca33cbb8aac8fad6ff952b56dff0f2",
+        "node": "v26.13.0",
+        "cwd": "/workspace",
+        "startedAt": "2026-11-09T19:21:35.612Z",
+        "argv": [
+          "run",
+          "apps/api/src/platform/config/env.schema.spec.ts",
+          "--project",
+          "api",
+          "--maxWorkers=1",
+          "--passWithNoTests=false"
+        ],
+        "selectedCases": 15,
+        "executedCases": 15,
+        "passedCases": 15,
+        "failedCases": 0,
+        "skippedCases": 0,
+        "rawChildExitCode": 0,
+        "signal": null,
+        "aggregateGatePassed": true,
+        "status": "PASS",
+        "reason": "",
+        "finishedAt": "2026-11-09T19:21:38.535Z"
+      }
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-017/resume017-errors-20261109-1/summary.json",
+      "sha256": "cfb69079cefaf8fcf641a2af576237fa48da6eed4844042e0861a6537093d654",
+      "result": {
+        "schemaVersion": "messagebox-verification-v1",
+        "taskId": "MB4-017",
+        "runId": "resume017-errors-20261109-1",
+        "seed": "MB4-D10-1",
+        "project": "api",
+        "file": "apps/api/src/platform/http/errors.spec.ts",
+        "specSha256": "05c2322df808bb27c947c84a10b837ae3992a003ee8141b2da88f53e8696fffc",
+        "node": "v26.13.0",
+        "cwd": "/workspace",
+        "startedAt": "2026-11-09T19:20:37.505Z",
+        "argv": [
+          "run",
+          "apps/api/src/platform/http/errors.spec.ts",
+          "--project",
+          "api",
+          "--maxWorkers=1",
+          "--passWithNoTests=false"
+        ],
+        "selectedCases": 13,
+        "executedCases": 13,
+        "passedCases": 13,
+        "failedCases": 0,
+        "skippedCases": 0,
+        "rawChildExitCode": 0,
+        "signal": null,
+        "aggregateGatePassed": true,
+        "status": "PASS",
+        "reason": "",
+        "finishedAt": "2026-11-09T19:20:43.349Z"
+      }
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-017/resume017-health-20261109-1/summary.json",
+      "sha256": "dbb4424b5ca0f471518c57a06960bf6d6993904a33285233114eb634703c2795",
+      "result": {
+        "schemaVersion": "messagebox-verification-v1",
+        "taskId": "MB4-017",
+        "runId": "resume017-health-20261109-1",
+        "seed": "MB4-D10-1",
+        "project": "api",
+        "file": "apps/api/src/platform/health/health.controller.spec.ts",
+        "specSha256": "c84d789879d21b21893b0fcba63a6a7c82cb3be31249666e8acaf85cb7b81e34",
+        "node": "v26.13.0",
+        "cwd": "/workspace",
+        "startedAt": "2026-11-09T19:20:37.614Z",
+        "argv": [
+          "run",
+          "apps/api/src/platform/health/health.controller.spec.ts",
+          "--project",
+          "api",
+          "--maxWorkers=1",
+          "--passWithNoTests=false"
+        ],
+        "selectedCases": 4,
+        "executedCases": 4,
+        "passedCases": 4,
+        "failedCases": 0,
+        "skippedCases": 0,
+        "rawChildExitCode": 0,
+        "signal": null,
+        "aggregateGatePassed": true,
+        "status": "PASS",
+        "reason": "",
+        "finishedAt": "2026-11-09T19:20:42.366Z"
+      }
+    }
+  ],
+  "sourceAliasVerification": {
+    "configPath": "prog/apps/api/vitest.config.ts",
+    "configSha256AtRun": "1295a6b96fe2b460adcb8d3218c13f2eb69a939b4a7d7676fd8950ce7a6c3425",
+    "status": "PASS",
+    "cases": 32,
+    "meaning": "#platform/#shared/#modules and @app/contracts resolve current source; historical results preserved separately",
+    "currentFormattedConfigSha256": "606f2b7202e08022ddb5b3896a1b83a6a6400987dfbd495068cea3a0ee6c5789",
+    "formatReview": "Current config read; only wrapping compared with run hash, same four source aliases/test options."
+  },
+  "freshReadinessInputs": [
+    {
+      "path": "prog/apps/api/src/platform/database/database.module.ts",
+      "sha256": "d47542742f35fc515c22d2a27367b1a0ebbce8bcb6f9af77f8ccba86438ba81a"
+    },
+    {
+      "path": "prog/apps/api/src/platform/database/transaction.ts",
+      "sha256": "6c6c5105a867ca99cf779e72cca3c845ec235e61f8ca1b123d0d71f93a1f1eae"
+    },
+    {
+      "path": "prog/apps/api/src/platform/database/database.module.spec.ts",
+      "sha256": "8aa1224f680a94e354794c0bf6c8fff1ee08c52d8d9e3a6cd14e0a7cadc809a7"
+    },
+    {
+      "path": "prog/apps/api/vitest.config.ts",
+      "sha256": "606f2b7202e08022ddb5b3896a1b83a6a6400987dfbd495068cea3a0ee6c5789"
+    }
+  ],
+  "inputSnapshotScope": "consumedInputs and immutable image identify the verified19:41 closure snapshot. Later downstream DB control-plane guard revisions do not replace that image identity; fresh source lifecycle evidence separately recorded."
+}

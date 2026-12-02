@@ -1,0 +1,259 @@
+{
+  "task": "MB4-026",
+  "status": "ORDINARY_MUTATION8_RUNTIME2_PASS_EXACT8_EXECUTED_DB_LEASE_RELEASED",
+  "at": "2026-11-12T16:55:58.930719+00:00",
+  "agent": "/root/recover_mb4_026_mutation",
+  "host": "vladimir-CompName",
+  "sshHost": "taskstree-local",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "shell": "/bin/sh",
+  "login": false,
+  "authority": {
+    "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-026-ordinary-mutation8-runtime2-go.json",
+    "sha256": "b4116776b10a900e152336ddc96c9fb9a4189425015125803fa3421d44150555"
+  },
+  "command": "make -C prog SHELL=/bin/sh test F=apps/api/test/integration/local-mutation-session.spec.ts TASK_ID=MB4-026 RUN_ID=r026mutation8-2 SEED=MB4-D10-1",
+  "execution": {
+    "runId": "r026mutation8-2",
+    "runtimeAttempts": 2,
+    "thisCommandInvocations": 1,
+    "makeExit": 0,
+    "node": "v26.13.0",
+    "vitest": "5.0.5",
+    "selectedCases": 8,
+    "executedCases": 8,
+    "passedCases": 8,
+    "failedCases": 0,
+    "skippedCases": 0,
+    "rawVitestExit": 0,
+    "signal": null,
+    "aggregateGatePassed": true,
+    "actualStatus": "PASS",
+    "noFiltersOnlyOrPassWithNoTests": true
+  },
+  "priorFailureRetained": {
+    "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-026-ordinary-mutation8-runtime-result.json",
+    "sha256": "295180f9754a004034578e3bee5ed034464b8a14aa94e8ffa101731e59459801",
+    "runId": "r026mutation8-1",
+    "selected": 8,
+    "executed": 0,
+    "skipped": 8,
+    "reason": "beforeAll AppConfig omitted DATABASE_URL; no case had passed so currentexact8 does not repeat a successful unchanged set.",
+    "unchangedRawArtifacts": true
+  },
+  "fixtureCorrection": {
+    "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-026-ordinary-mutation-fixture-config-correction.json",
+    "sha256": "1ced8e2c04fc6211bf8788e26356d6e33f4c85f6fd6c3cb43347def6aa3a6432",
+    "scope": "Two guarded runtimeURL AppConfig values plus actual wrapper setup-error base.close/rethrow; testtypes/scopedESLint passed before this newrun. No protocol/assertions weakened."
+  },
+  "cases": [
+    {
+      "name": "M01 commits an ordinary mutation with its original session and scoped CSRF intact",
+      "status": "passed",
+      "failureMessages": []
+    },
+    {
+      "name": "M02 rolls back when CSRF changes during runner final admission after the consumer check",
+      "status": "passed",
+      "failureMessages": []
+    },
+    {
+      "name": "M03 denies a prepared mutation after another actual administrator revokes its sessions",
+      "status": "passed",
+      "failureMessages": []
+    },
+    {
+      "name": "M04 rolls back when the unchanged original expiry crosses the actual database clock",
+      "status": "passed",
+      "failureMessages": []
+    },
+    {
+      "name": "M05 rejects copied, serialized, ordinary, foreign-instance and wrong-tenant evidence",
+      "status": "passed",
+      "failureMessages": []
+    },
+    {
+      "name": "M06 rejects its exact proof after scope closure even before explicit finish",
+      "status": "passed",
+      "failureMessages": []
+    },
+    {
+      "name": "M07 denies reuse in a second genuinely active transaction while the first scope is live",
+      "status": "passed",
+      "failureMessages": []
+    },
+    {
+      "name": "M08 rejects late revalidation completion after the owning intent was finished",
+      "status": "passed",
+      "failureMessages": []
+    }
+  ],
+  "observedMeaningfulEvidence": [
+    {
+      "case": "M01",
+      "observed": "Genuine registered Identity proof + actual T10S transaction and public AuditFacade savepoint write commit one exact event. Session row version/revocation/auth/membership/credential revisions unchanged. Opaque intent has no enumerable claims."
+    },
+    {
+      "case": "M02",
+      "observed": "Runtime csrf_hash UPDATE privilege actually false. Actual audit write stages, explicit consumer revalidate completes, then ORIGINAL current-session SQL during runner FINAL admission completes and controlled fixture-admin swaps CSRF. Existing final same-scope original-CSRF query denies ACCESS_DENIED; durable event count0. Own CSRF restored; fresh intent/retry commits event count1.",
+      "assertedTrace": [
+        "business_staged",
+        "consumer_checked",
+        "runner_final_session_read",
+        "controlled_admin_csrf_replaced",
+        "rollback_observed"
+      ],
+      "traceEvidence": "Exact order asserted in passing testcase, not a separate raw trace artifact.",
+      "boundary": "Controlled synthetic fixture-admin fault, not a legitimate production CSRF writer, no grant widening, no provider send or network ACK claim."
+    },
+    {
+      "case": "M03",
+      "observed": "Separate existing same-tenant administrator has a real synthetic session checked by genuine CurrentLocalAuthentication. Actual IdentityFacade.revokeSessions under T10X commits. Old prepared actor proof fails SESSION_UNAVAILABLE before callback; entered=false and exact audit event count0. No terminal receipt forged/reused."
+    },
+    {
+      "case": "M04",
+      "observed": "Exact session expiry is shortened BEFORE prepare and remains immutable. Actual PostgreSQL clock crosses it during business await; final admission fails SESSION_UNAVAILABLE and exact staged audit event rolls back0. No JavaScript-clock-only assumption."
+    },
+    {
+      "case": "M05",
+      "observed": "Copied/serialized proof and normal read-proof substitution rejected by mutation registry. Other verifier genuinely accepts its own intent as positive control, current verifier rejects it. Actual wrong-tenant scope and missing-T10 runner admission fail closed."
+    },
+    {
+      "case": "M06",
+      "observed": "Successful real transaction leaves a closed scope; retained intent resolve/proof and authentic verifier revalidation/re-run reject before explicit finish. Finish twice stays safe. One intended event committed."
+    },
+    {
+      "case": "M07",
+      "observed": "First genuine shared-authority transaction remains live at barrier. Second real transaction cannot reuse its scope-bound intent. First event commits1, second event remains0; first authority not replaced."
+    },
+    {
+      "case": "M08",
+      "observed": "Real audit write stages and ORIGINAL current-session query completes, then intent finishes while awaited read is held. After release, exact SESSION_UNAVAILABLE rejection, originalReadCompleted=true and exact trace outside rejects all PASS; event count0 and retained proof unavailable. Early unrelated rejection cannot satisfy these assertions.",
+      "assertedTrace": [
+        "business_staged",
+        "original_query_completed",
+        "intent_finished_while_await_pending",
+        "original_read_released"
+      ],
+      "traceEvidence": "Exact order asserted by passing testcase, no separate raw trace file."
+    }
+  ],
+  "provenance": {
+    "beforeCurrentSourceInputs": 681,
+    "compiledOutputs": 499,
+    "auxiliary": 1,
+    "overlappingMigrationOutputs": 33,
+    "allBeforeAfterPinsUnchanged": true,
+    "runtimeFixtureHashUnchanged": true,
+    "staticCausalSourceHashes": 152,
+    "runnerConfigHashes": 9,
+    "causalAndConfigHashesStillCurrent": true,
+    "harnessSourceDrift": [],
+    "closureScope": "declared static import closure; package runtime and computed imports not instrumented",
+    "compiledUseBoundary": "Owner protocol spec imports actual TypeScript Identity/PG services.499 current compiled artifacts are pinned/unchanged, not all executed by this spec. Actual compiledHTTP consumer remains033.",
+    "appliedSchemaEvidence": {
+      "path": "prog/.cache/messagebox-v4/MB4-020/migration-verification-045_001.json",
+      "sha256": "e1d18c818c1c45728563980efb80d94811737b1fb4d8e1dcf0748c1d9040ecf4",
+      "migrations": 16,
+      "tables": 34,
+      "claim": "Existing exact apply verification; no fresh catalog query by this preflight."
+    },
+    "databaseBoundary": "Existing generated fixture guards literal synthetic database, loopback15433 and exactadmin/runtime users. Exact045_001receipt +all33migrationfiles+21schemasource hashes verified precommand; runtime pool actually validates role/RLS sanity. Complete16migration/34table catalog counts are retained exact applyverification, not a fresh full catalog query here."
+  },
+  "cleanup": {
+    "originalMakeAwaitedToCompletion": true,
+    "rawVitestChildAwaitedAndExited": true,
+    "rawVitestExit": 0,
+    "suiteAndAfterAll": "PASS. afterAll awaited LocalMutationFixture.close, which finishes tracked intents then awaits existing MembershipTerminalFixture.close -> LocalAuthFixture.close actual ownedtenant row cleanup, runtime.shutdown and DatabaseFixture.close pool/admin end. No hook failure recorded.",
+    "independentCloseObserver": "NOT_INSTRUMENTED. Successful awaited hook/source path, not an independent pool/process log receipt.",
+    "postCleanupSqlCounts": "NOT_RUN; no invented all-table0/tenant-total assertions. Only exact event counters in cases above actually asserted.",
+    "pidAndWorkerSignal": "NOT_RECORDED; raw runner child signal=null; no numericPID/worker exit details invented.",
+    "dbLease": "RELEASED after awaited successful original command/afterAll; no active owned test process remains."
+  },
+  "refs": [
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-026/resume-20261112/ordinary-mutation8-run2/before.json",
+      "sha256": "0748f8ba1c1395910d9f222903f0b3f21fa97af7dc8b975e0506990637f38863",
+      "bytes": 239846
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-026/resume-20261112/ordinary-mutation8-run2/runtime-start.json",
+      "sha256": "29e86c02b8176441a57055bc2d29907da1fcf3a4c79b5a1aae678eb8f1179d86",
+      "bytes": 356
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-026/resume-20261112/ordinary-mutation8-run2/command.stdout.log",
+      "sha256": "0e2fc246c592ca968c9bb03959b2e3f97a52bf2b36bcf08351597c7a744ddf1e",
+      "bytes": 40736
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-026/resume-20261112/ordinary-mutation8-run2/command.stderr.log",
+      "sha256": "2bf1299bf51c19f3e1fd7084560b007d6fbd78e2741ba6cc970345062edf5ff0",
+      "bytes": 317
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-026/resume-20261112/ordinary-mutation8-run2/command.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-026/resume-20261112/ordinary-mutation8-run2/after.json",
+      "sha256": "cc35453c09d4446d89e6213195b6def7597f21488e5f4a1b27a9bd49b04c4d6b",
+      "bytes": 239530
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-026/r026mutation8-2/run-manifest.json",
+      "sha256": "d0939ab89fc43bbfc508d3f03656cba52f63c915d6faa485ad148b2da55d5d71",
+      "bytes": 42565
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-026/r026mutation8-2/selection.json",
+      "sha256": "5127572e034147172a75fa4e8e834ea42531873bbf1114c601c87dd78a7e75bf",
+      "bytes": 1870
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-026/r026mutation8-2/selection.stdout.log",
+      "sha256": "60c6ee582a01ce909f70151847ce6e87ddf6ba4c5792a3406149737976711bbd",
+      "bytes": 1727
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-026/r026mutation8-2/selection.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-026/r026mutation8-2/results.json",
+      "sha256": "4a9e25b872c659595c2271a86aaba77f0310afe94771c9f7f1a01c1902462edb",
+      "bytes": 3190
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-026/r026mutation8-2/stdout.log",
+      "sha256": "63299f43a0b4d56e6a34696f374e34edc6af1df207bc11001fc94f422e8b0ed9",
+      "bytes": 92
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-026/r026mutation8-2/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-026/r026mutation8-2/summary.json",
+      "sha256": "7a0a2e112a4726734fb1f836f664f33a59d0463803392f2950951298c53a4ac0",
+      "bytes": 42911
+    }
+  ],
+  "afterSnapshot": {
+    "path": "prog/.cache/messagebox-v4/MB4-026/resume-20261112/ordinary-mutation8-run2/after.json",
+    "sha256": "cc35453c09d4446d89e6213195b6def7597f21488e5f4a1b27a9bd49b04c4d6b"
+  },
+  "defects": [],
+  "limitations": [
+    "New8 ordinarymutation owner-protocol evidence only; no sum with old026 tests and no currentwhole026/backendHTTP/terminal reacceptance.",
+    "Actual contact API consumer/compiledHTTP2 is033 next, not inferred from owner proof. Account045 Administration workflow and other ordinary mutation consumers remain separately pending.",
+    "CSRF mutation barrier uses controlled fixture-admin side channel; runtime cannot UPDATEcsrf. No claim every privileged administrator mutation after final validation is prevented.",
+    "Validation point beforeCOMMIT, not network/socket ACK. commitUnknown and non-idempotent business retry policy unchanged.",
+    "No new quality/build/browser/SDK/provider/schema execution in this runtime window. Failedfirstattempt/8skips and its rawlogs remain intact."
+  ],
+  "actualModelAttestation": "not_available",
+  "next": "Root mechanical exact-reference/pin acceptance; then033new2 and034new49 soleDB windows. Do not rerun these unchanged passed8."
+}

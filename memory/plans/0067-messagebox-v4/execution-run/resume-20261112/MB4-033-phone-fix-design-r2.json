@@ -1,0 +1,437 @@
+{
+  "task": "MB4-033",
+  "status": "EXACT_PHONE_FIX_DESIGN_R2_EXPLICIT_DEPENDENCY_SEAM_REVIEW_REQUIRED",
+  "at": "2026-11-12T09:22:42.894764+00:00",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "authorization": {
+    "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-033-phone-fix-design-go.json",
+    "sha256": "06e8e21612f96ddbb07ca4a9a2223fb92c8cf72e03656200c150cbd7f147af37",
+    "bytes": 3428
+  },
+  "priorMeasurement": {
+    "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-033-phone-oracle-result.json",
+    "sha256": "e7ff1fc55f9eda85030a5110ee140c91567b526624919a67f19fecdf2b871721",
+    "bytes": 34244
+  },
+  "productionEdits": 0,
+  "newDependencies": 0,
+  "runtimeAttempts": 1,
+  "failedRuns": 0,
+  "expectedCapabilityRejections": "rawJSON container SyntaxError and Drizzle bigint TypeError are successful observed API limitations, not failed probe runs.",
+  "probe": {
+    "command": "make -C prog -f Makefile -f .cache/messagebox-v4/MB4-033/resume-20261112-n3/phone-fix-design/verification.mk SHELL=/bin/sh mb4-contact-phone-native-probe RUN_ID=native-api-1",
+    "runtime": {
+      "node": "v26.13.0",
+      "capabilities": {
+        "rawJSON": "function",
+        "isRawJSON": "function"
+      },
+      "checks": [
+        {
+          "name": "reviver-token-context",
+          "status": "ok",
+          "value": [
+            {
+              "key": "0",
+              "type": "number",
+              "source": "9007199254740993"
+            },
+            {
+              "key": "1",
+              "type": "number",
+              "source": "9223372036854775807"
+            },
+            {
+              "key": "2",
+              "type": "number",
+              "source": "1e0"
+            },
+            {
+              "key": "3",
+              "type": "number",
+              "source": "-0"
+            },
+            {
+              "key": "4",
+              "type": "number",
+              "source": "9223372036854775808"
+            },
+            {
+              "key": "phones",
+              "type": "object",
+              "source": null
+            },
+            {
+              "key": "",
+              "type": "object",
+              "source": null
+            }
+          ]
+        },
+        {
+          "name": "native-raw-int64-wire",
+          "status": "ok",
+          "value": "{\"phones\":[9223372036854775807]}"
+        },
+        {
+          "name": "raw-only-primitives",
+          "status": "error",
+          "class": "SyntaxError",
+          "message": "Unexpected token '{', \"{\"0\":\"a\",\"1\":\"b\"}\" is not valid JSON"
+        },
+        {
+          "name": "zod-raw-wrapper",
+          "status": "ok",
+          "value": {
+            "nativeBefore": true,
+            "nativeAfter": false,
+            "wire": "[{\"rawJSON\":\"9223372036854775807\"}]"
+          }
+        },
+        {
+          "name": "zod-bigint",
+          "status": "ok",
+          "value": false
+        },
+        {
+          "name": "zod-shape-validation-copy",
+          "status": "ok",
+          "value": {
+            "unknown": false,
+            "cloned": true
+          }
+        },
+        {
+          "name": "lossless-int64-native-reviver",
+          "status": "ok",
+          "value": {
+            "types": [
+              "bigint",
+              "bigint",
+              "number",
+              "number"
+            ],
+            "wire": "[9007199254740993,9223372036854775807,9223372036854776000,1]"
+          }
+        },
+        {
+          "name": "object-key-reviver-order",
+          "status": "ok",
+          "value": {
+            "keys": [
+              {
+                "key": "0",
+                "source": "\"zero\""
+              },
+              {
+                "key": "1",
+                "source": "\"one\""
+              },
+              {
+                "key": "2",
+                "source": "\"two\""
+              },
+              {
+                "key": "",
+                "source": null
+              }
+            ],
+            "wire": "{\"0\":\"zero\",\"1\":\"one\",\"2\":\"two\"}"
+          }
+        },
+        {
+          "name": "drizzle-jsonb-raw-wrapper",
+          "status": "ok",
+          "value": "[9223372036854775807]"
+        },
+        {
+          "name": "drizzle-jsonb-bigint",
+          "status": "error",
+          "class": "TypeError",
+          "message": "Do not know how to serialize a BigInt"
+        },
+        {
+          "name": "drizzle-jsonb-default-read-rounding",
+          "status": "ok",
+          "value": [
+            9223372036854776000
+          ]
+        },
+        {
+          "name": "nestjs-adapter-reply-string",
+          "status": "ok",
+          "value": [
+            [
+              "status",
+              201
+            ],
+            [
+              "send",
+              "{\"phones\":[9223372036854775807]}"
+            ]
+          ]
+        }
+      ],
+      "casesHashSource": 3497
+    },
+    "containerRemoved": true,
+    "security": "exact existing pinned Node image; Linux amd64; uid1000; networknone; readonly root and all binds; no-new-privileges/capdropALL; memory128MiB/cpu1/pids32/time60s+kill2s/file8MiB; stdout only syntheticvalues; inspected before start.",
+    "keyEvidence": [
+      "Node26.13.0 has native rawJSON/isRawJSON and primitive reviver context.source. Exact signed-int64 raw number emission works.",
+      "Native rawJSON accepts primitives only; not whole JSON containers.",
+      "Actual installed Zod accepts rawJSON as ordinary object then CLONES AWAY its native identity, producing wire [{rawJSON:\"9223372036854775807\"}]. Passing native wrappers through contracts is specifically unsafe and rejected by design.",
+      "Actual installed Zod .json rejects bigint. Public contracts remain standard JSON numbers; private domain bigint must be adapted at boundary, not made public zod bigint ABI.",
+      "Actual Drizzle default JSONB encoding throws on bigint, default decode loses int64 precision. Explicit field SQL text input/output is required; no global PG parser.",
+      "JSON.parse reviver visits integer keys in JS enumeration order and has no container context.source; cannot recover source insertion order required for preDB PHP list detection.",
+      "Actual Nest ExpressAdapter sends a string with send(), not json(); exact unquoted JSON response string is viable with explicit application/json."
+    ]
+  },
+  "decision": "Propose internal bigint for unsafe signed-int64 integers, ordinary finite number otherwise, with native rawJSON only transient in final fixed encoder. Public contracts stay unmodified; parsed public DTO validates/strips incoming metadata but its rounded phone values are not authority. Persist/read only phones via parameterized encoded JSON/::text. No broad JSON rewrites, raw carriers or BigInt.prototype.toJSON mutation.",
+  "semantics": {
+    "integerTokens": "Bare integer lexemes within PHP64 signedrange are exact. Keep safely representable values number to minimize internal churn; unsafe ones bigint. Bare integers outside signed64 and decimal/exponent forms follow native binary64 as measured PHP. Reject nonfinite. No quoting/rejection/rounding valid signed64 values.",
+    "objectKeys": "Scanner validates source token structure using native JSON token parsing, tracks first insertion order in Map, last duplicate value wins without moving first key. Convert an object to list iff PHP-decoded keys appear as exact 0..n-1 in insertion order, recursively; {} becomes []. Noncontiguous/reversed associative objects stay objects at store stage. Escape-decoded duplicate key identity respected; __proto__ uses safe own properties.",
+    "whyScanner": "Lossless reviver alone cannot preserve original integer-key order. A bounded contact-only recursive scanner delegates scalar/key JSON grammar/escapes to native JSON.parse and uses BigInt only for integerlexemes; no regex replacement of numbers in arbitrary text. Entire already-bodyparser-validated rawrequest traversed to enforce PHP fullrequest depth and Unicode, but ONLY phones extracted/replaced. Other DTO fields come from existing schema result.",
+    "storedResponse": "PostgreSQL ::text provides actual canonicalJSON, decoded independently with same PHP assoc/list rules and numeric conversion. Reread create in own admitted transaction; reverse numeric-key object is stored as object, then response becomes list after actual PostgreSQL canonical ordering. Do not fake storage as array just because final response matches.",
+    "depth": "Track opencontainers including full rootrequest. Reject at depth>=512, matching request-depth511 rejection and505/509/510 acceptance; test exact existing31 and unknown-field nesting. Domain internal copy depth remains separately bounded; no widening.",
+    "unicode": "Native decoded strings/key tokens must be wellformed UTF-16; reject unpaired surrogate and embedded NUL safely as badrequest VALIDATION_FAILED for route input. Persisted malformed or unexpected decodedfield maps existing DatabaseUnavailableError, never logs raw JSON. This changes rejection phase for existing both-rejected invalid inputs and is explicitly NOT source HTTP error parity claim; review before implementation.",
+    "headersAndAuthority": "Capture predicate must match actual accepted route forms: POST /api/v1/contacts with optional trailing slash/query and existing Express case semantics. Verify future compiledHTTP accepted aliases. Unknown fields still stripped; trusted group/tenant/admission remain existing auth fields, never raw body authority. No fallback to request.rawBody/user headers if private capture missing."
+  },
+  "frameworkProvenance": {
+    "installed": "Nest12.3.2/Express5.3.0; inspected local sources/types; no network docs needed.",
+    "ordering": "Nest default jsonParser is registered before module middleware/hooks. Must app.use direct approved body-parser.json({verify}) before app.init/listen, after existing correlation/CORS setup. Same jsonParser function name is detected by installed isMiddlewareApplied() router.stack; default urlencoded remains.",
+    "options": "Only verify callback changes. Direct promotion of exact existing body-parser and iconv-lite is necessary to access its typed verify hook and match its own charset decode, rather than bypass reserved Nest verify typing or reimplement every supportedencoding. Capture buffer+encoding only; never throw from verify, preserving default error wrapping. Native body-parser owns decoding/inflation/contenttype/size/strictJSON. Controller decodes same capturedbuffer/encoding through exact same iconv implementation after standard DTO parse succeeds.",
+    "publicSourceNeed": "One bootstrap-only Messaging installer export plus main call is needed before Nest parser registration; no public wire or authority API change. Explicit dependency promotion means legal imports instead of reaching through @nestjs private node_modules. Dependency source/versions remain unchanged.",
+    "nativeNestSeamRejected": "NestExpressBodyParserOptionsFor<ParserType> is Omit<...,'verify'>; documented reserved for rawBody. rawBody:true captures every route and does not meet narrow provenance design. Do not use custom options casts, any or reliance on missing transitive Express types."
+  },
+  "milestones": [
+    {
+      "id": "P1_DOMAIN_CODEC",
+      "paths": [
+        {
+          "path": "prog/apps/api/src/modules/messaging/domain/contact.entity.ts",
+          "mode": "modify",
+          "reason": "Extend internal ContactJson with bounded signed-int64 bigint; preserve primitive checks, deep-copy/freeze/descriptor/cycle invariants. No rawJSON carriers in domain snapshots."
+        },
+        {
+          "path": "prog/apps/api/src/modules/messaging/domain/contact-json.decoder.ts",
+          "mode": "new",
+          "reason": "New bounded field-specific source-compatible JSON scanner/decoder, PHP key-list normalization, int64/float conversion, fullrequest depth/Unicode guard and storedJSONB decode."
+        },
+        {
+          "path": "prog/apps/api/src/modules/messaging/domain/contact-json.encoder.ts",
+          "mode": "new",
+          "reason": "Bigint-aware fixed encoder; transient native JSON.rawJSON for exact finite int64 numeric tokens only. Local typed declaration for verified rawJSON API; no change to global parse signature, no prototype patches."
+        },
+        {
+          "path": "prog/apps/api/src/modules/messaging/domain/contact-phones.codec.spec.ts",
+          "mode": "new",
+          "reason": "Single focused defect-regression suite against exact measured31 raw strings and source expected stage strings; checks duplicate-key order/fullrequest depth and wrapper non-leak."
+        },
+        {
+          "path": "prog/apps/api/test/fixtures/contact-phone-parity.json",
+          "mode": "new",
+          "reason": "Checked-in finite synthetic31 vector fixture: rawBody and source expected preDB/canonical/final strings plus rejection phases and frozenPHP/source/image hashes; strings preserve number lexemes."
+        }
+      ],
+      "gates": "No new dependency. Existing Node pinned tools/owncache static checks, exact one new spec. <=300 lines/file <=50/function <=10 complexity. Decoder needs explicit syntax/native token delegation, not unsafe text replacement. Does not claim HTTP parity yet."
+    },
+    {
+      "id": "P2_PERSISTENCE_READ_AND_CURSOR",
+      "paths": [
+        {
+          "path": "prog/apps/api/src/modules/messaging/infrastructure/persistence/drizzle-contact.repository.ts",
+          "mode": "modify",
+          "reason": "Bind encoded phones as parameterized SQL ::jsonb to bypass default JSONB encoder only for this field. Select phones::text on find; decode before existing restoreContact. After insert reread same admitted subject inside same transaction so create response reflects actual storedJSONB+source response conversion."
+        },
+        {
+          "path": "prog/apps/api/src/modules/messaging/infrastructure/persistence/contact-card.query.ts",
+          "mode": "modify",
+          "reason": "Select phones::text in same existingACL/lock query; validate metadata and decode field losslessly before Contact.restore. Preserve all AccessRead/T10+30 barriers."
+        },
+        {
+          "path": "prog/apps/api/src/modules/messaging/infrastructure/persistence/contact-list.query.ts",
+          "mode": "modify",
+          "reason": "Only nested phones value projected as ::text; aggregation/identities/query/sorting/access/clock unchanged. Standard PG parser sees encoded phones string; no global type parser."
+        },
+        {
+          "path": "prog/apps/api/src/modules/messaging/infrastructure/persistence/contact-list.mapper.ts",
+          "mode": "modify",
+          "reason": "Private Zod row schema validates metadata/identities and phone text, then owning lossless decoder; public wire contracts unchanged."
+        },
+        {
+          "path": "prog/apps/api/src/modules/messaging/application/list-contacts.operation.ts",
+          "mode": "modify",
+          "reason": "Use fixed lossless encoder for visible item hash; bigint must never reach default JSON.stringify. Same content and bytes for current ordinary JSON values; integer exactness binds cursor snapshot."
+        }
+      ],
+      "gates": "API typecheck/test typecheck/lint/build as required after bounded changes; add no schema/migration/table/policy/access broadening. Reread before audit commit; any failure rolls back complete transaction. No historic suite rerun solely for reassurance; target identified affected query/cursor tests only if changed behaviors or new failures justify."
+    },
+    {
+      "id": "P3_CONTACT_HTTP_BOUNDARY",
+      "paths": [
+        {
+          "path": "prog/apps/api/src/main.ts",
+          "mode": "modify",
+          "reason": "Keep existing factory unless typing useful; call sole public registerContactJsonBodyParser(app) after correlation/CORS and before init/listen. app.use accepts verified native body-parser middleware. No rawBody:true global buffering."
+        },
+        {
+          "path": "prog/apps/api/src/modules/messaging/index.ts",
+          "mode": "modify",
+          "reason": "One bootstrap-only registerContactJsonBodyParser export required because Nest parser registration precedes module middleware/hooks. No facade/query/mutation/auth exports or wire endpoint added."
+        },
+        {
+          "path": "prog/apps/api/src/modules/messaging/presentation/contact-json-body.ts",
+          "mode": "new",
+          "reason": "Explicit approved direct body-parser2.4.0 json({verify}) creates exact standard jsonParser. Private WeakMap stores owned buffer+charset only for matching POST contacts. On controller consumption decode via exact existing body-parser charset codec iconv-lite0.7.3, preserving current BOM/UTF16/UTF32 behavior. Verify itself onlycaptures and never performs phone validation."
+        },
+        {
+          "path": "prog/apps/api/src/modules/messaging/presentation/contact-json-response.ts",
+          "mode": "new",
+          "reason": "Contact-only presenter validates envelope metadata/identities with existing omitted-phone publicschemas, domain-checks phones, then exact encoder. No wrapper fields/new wire types; return JSON string with application/json, retain 201/200 statuses."
+        },
+        {
+          "path": "prog/apps/api/src/modules/messaging/presentation/contacts.controller.ts",
+          "mode": "modify",
+          "reason": "Continue existing safeParse(body) and field stripping; lossless phones come from private capture scanner, not rounded parsed.data. All other fields/auth/origin/CSRF/order/group handling retained. GET/POST return owning presenter string and explicit JSON content-type."
+        },
+        {
+          "path": "prog/apps/api/package.json",
+          "mode": "modify",
+          "reason": "Proposed explicit exact direct dependencies body-parser2.4.0 and iconv-lite0.7.3, alreadyinstalled as Express/body-parser transitives. No new package implementation/version. Separate root approval mandatory."
+        },
+        {
+          "path": "prog/pnpm-lock.yaml",
+          "mode": "generated",
+          "reason": "Only pnpm approved lock update inside pinned Docker Make; no hand edits. Expected importer-only direct dependency promotion; inspect exact dependency graph diff and reject unrelated resolution."
+        },
+        {
+          "path": "prog/apps/api/src/modules/messaging/presentation/body-parser.d.ts",
+          "mode": "new",
+          "reason": "Precise declaration for verified actual body-parser json/verify IncomingMessage+ServerResponse+Buffer+charset signature; package has no bundledtypes and no @types/body-parser installed. No any, ignore or disabled rule; declares only used verified public surface."
+        }
+      ],
+      "gates": "Dependency promotion and local precise type declaration need root approval first. Native body-parser JSON default factory equals existing Express json alias; preserve limit100kb/strictJSON/type/inflate/charset/reviver defaults and default urlencoded registration. jsonParser name lets Nest avoid duplicate install. No transitive-package production imports, unsafe casts, application JSON monkey patches or encoding fallback. Nonmatching routes get no capture/rewrite. Controller phase may validate/decode only trusted WeakMap entry."
+    },
+    {
+      "id": "P4_ACTUAL_HTTP_EVIDENCE",
+      "paths": [
+        {
+          "path": "prog/apps/api/test/integration/contact-phone-parity-http.spec.ts",
+          "mode": "new",
+          "reason": "New finite compiled-root rawHTTP proof using existing genuine contacts/access fixture; raw request/response and DB canonical phones strings recorded, no JSON Number comparison of both sides."
+        }
+      ],
+      "ownCacheOnlyArtifacts": "prog/.cache/messagebox-v4/MB4-033/resume-20261112-n3/phone-http-parity/<unique-run>; exact driver/comparison Make paths to be named before runtimeGO. Existing Python Decimal comparator logic independent of implementation; preserve raw full envelopes and accepted source stage strings. Do not overwrite initial measurement artifacts.",
+      "gates": "Actual current compiled bootstrap/AppModule, password login/cookie/CSRF/current groups/tenant/RLS/audit transaction; exact source/dist pins before/after. Independent networknone Python Decimal+dict/list comparison of raw response phones and SQL canonicaltext; no using target decoder as correctness oracle."
+    }
+  ],
+  "verificationPlan": {
+    "original31": "Drive exact31 synthetic rawBody strings at real compiled POST. For accepted cases compare response phones to frozen PHP final semanticJSON with independent Decimal+distinct containers; compare stored canonical JSON to measured PHP preDB->actualSQL canonical stage. Measure rejections honestly with existing public error envelopes/correlation and zero rows/audits; no generic 31-pass status if any mismatch.",
+    "criticalCases": [
+      "Empty {} and nested empties",
+      "Ordered numeric keys and reversed numeric keys with stored-object vs final-array distinction",
+      "9007199254740993 and signed64 max/min as unquoted raw number tokens in request/SQL/rawresponse",
+      "Outside64 decimal/exponent forms remain measuredbinary64",
+      "Depth510 accepted and511 rejected, fullbodyincludingstrippedunknownfield",
+      "Duplicatekeys/escapedkeys/Unicode/surrogate/NUL/nonfinite and invalid JSON",
+      "Same contact returns exactphones through GET list; bound cursorhash for largeinteger changes, no globalparser override"
+    ],
+    "security": [
+      "Missingauth, foreign tenant/cookie, group hidden, Origin mismatch, missing/incorrectCSRF retain existing actual status/envelope and zerowrites.",
+      "Body size at normal100kb boundary, wrong content-type, strict rootJSON, compressed/charset parser paths retain default behavior; collect bounded baseline first for touched parser compatibility if status uncertain.",
+      "Noncontact identity/login and health normal JSON handling unchanged; no leaked bigint/rawJSON wrapper property/phone_json/raw fields.",
+      "Transaction fault after insert/read and audit failure rolls back subject/contact/audit, no invented new facade transaction/lock/autogrant.",
+      "UTF8 BOM, UTF16LE/BE, UTF32LE/BE and compressedUTF8 baseline/after requests: preserve installed parser decoding/error/status behavior. Matching route aliases and unknown-field depth included. Capture must not throw verify403 for ordinary validation; phone rejection occurs controller BadRequest400."
+    ],
+    "quality": "Run exact new domaincodec regression and exact new compiledHTTP spec plus required API check/build once per completed relevant milestone. Preserve all earlier52+6+4+23 successes and failure counters; do not repeat unrelated ones. Fresh run IDs, exact pins/versions/CIDcleanup; independent outputcomparison inside existing pinnedPython container."
+  },
+  "currentPins": {
+    "count": 778,
+    "mismatches": [],
+    "priorManifest": {
+      "path": "prog/.cache/messagebox-v4/MB4-033/resume-20261112-n3/php-phone-oracle/input-manifest.json",
+      "sha256": "68766d027d49bbb9b938dc61de74bc2445ca71bcb8b337c6d892f5a542abced3",
+      "bytes": 155780
+    }
+  },
+  "artifacts": [
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-033/resume-20261112-n3/phone-fix-design/native-json-probe.mjs",
+      "sha256": "a41aad932ce1b308f342b993a94e32fa74e9886719342a89505281c78a801227",
+      "bytes": 3497
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-033/resume-20261112-n3/phone-fix-design/verification.mk",
+      "sha256": "a4758f8b40588b00c88cf0c62c27fdca7e385ceb5cc25d3a0629d51125b7bca9",
+      "bytes": 1740
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-033/resume-20261112-n3/phone-fix-design/native-api-1/cid",
+      "sha256": "4725cafd6b8045736772649346baf81ae3a9fe6ce5544c2e732e0b9157403d63",
+      "bytes": 65
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-033/resume-20261112-n3/phone-fix-design/native-api-1/cleanup.txt",
+      "sha256": "4725cafd6b8045736772649346baf81ae3a9fe6ce5544c2e732e0b9157403d63",
+      "bytes": 65
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-033/resume-20261112-n3/phone-fix-design/native-api-1/exit.txt",
+      "sha256": "a10461a1eb6c1aed955a8b0ca2b1274f113b9ff3574c0ca069ce065164bbfb3d",
+      "bytes": 14
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-033/resume-20261112-n3/phone-fix-design/native-api-1/image.txt",
+      "sha256": "4aeb6a78f5d6263ff3f38af1ddd48c276893a28269a2614968ae4fdd748ae04e",
+      "bytes": 84
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-033/resume-20261112-n3/phone-fix-design/native-api-1/inspect.json",
+      "sha256": "d93ab6de7a87ac254d81e4cabeb446d2c3f73f83cdd5b0b421c5b07b1bdd0943",
+      "bytes": 2416
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-033/resume-20261112-n3/phone-fix-design/native-api-1/stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-033/resume-20261112-n3/phone-fix-design/native-api-1/stdout.json",
+      "sha256": "44bc7dfd5e8f2d31d381278b267ab802cbf2bd3684ceced16ec3836e70365cfe",
+      "bytes": 3211
+    }
+  ],
+  "stillOpen": "All seven measured shape/value/depth defects; any errorphase/status compatibility beyond componentdata remains unproven. N3A/B source still not approved. No root metadata changed. Playbookv3.1 absent from both V4 root/prog; permanent SSH rules retained.",
+  "previousDesign": {
+    "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-033-phone-fix-design.json",
+    "sha256": "07d2cf9bd18a92fbf06b76adb1368444db172dc3b24b393a4dd8a5065bcce61f",
+    "bytes": 23611
+  },
+  "correctionHistory": [
+    "Original design artifact write succeeded; its metadata-only shell ended127 because duplicate heredoc terminator was interpreted as command PY. No project code/runtime affected. This revision records the error; no probe rerun.",
+    "Final installed-type review found NestExpressBodyParserOptionsFor explicitly OMITS verify. Original proposed app.useBodyParser(json,{verify}) is NOT an acceptable typed implementation. No cast, any loophole or private import to bypass framework typing.",
+    "Installed body-parser decodes rawverify buffers with iconv-lite, including UTF-16BE/UTF-32 and BOM handling. Buffer.toString is insufficient and cannot preserve all current charset behavior. Revision proposes explicit direct promotion of alreadyinstalled packages, requires separate rootGO. No dependencies added."
+  ],
+  "dependencyProposal": {
+    "status": "NOT_APPROVED_NOT_INSTALLED",
+    "directRuntime": {
+      "body-parser": "2.4.0",
+      "iconv-lite": "0.7.3"
+    },
+    "justification": "No new JSON library: native JSON/BigInt sufficient for scalarcodec. Existing parser middleware required because Nest public json options reserve verify; exact existing iconv codec required for current accepted UTF charset/BOM semantics. Promote both alreadyinstalled versions to direct approved imports; no fetch/version upgrade expected.",
+    "typeDependency": "No new @types package proposed; local precise .d.ts for verified tiny body-parser surface, iconv-lite ships its own types. If review requires @types/body-parser, name/version/installation must be separately proposed, never silently fetched.",
+    "alternativeRejected": [
+      "Global rawBody:true broad buffering",
+      "Importing transitive Express/body-parser via private framework path in production",
+      "Unsafe casts bypassing reserved Nest verify options",
+      "Native Buffer/TextDecoder subset that rejects or changes existing UTF32/otheraccepted charset behavior"
+    ],
+    "exactAdditionalPaths": [
+      "prog/apps/api/package.json",
+      "prog/pnpm-lock.yaml",
+      "prog/apps/api/src/modules/messaging/presentation/body-parser.d.ts"
+    ]
+  },
+  "nextDecision": "Root review explicit direct-package promotion and exact19 proposedsource/test/manifest paths. No production edits while pending; all seven measured defects remain open."
+}

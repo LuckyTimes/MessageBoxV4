@@ -1,0 +1,156 @@
+{
+  "taskId": "MB4-088",
+  "authorAgent": "/root/describe_mb4_088",
+  "requestedModel": "gpt-6-astra",
+  "requestedEffort": "ultra",
+  "actualModelAttestation": "not_available",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "changedFiles": [
+    "prog/memory/plans/0067-messagebox-v4/tasks/MB4-088.md",
+    "prog/memory/plans/0067-messagebox-v4/description-run/results/MB4-088.json"
+  ],
+  "artifactSha256": "cc943fc4272052b95778902d6915b57964e7d4daf1bacbf6b24c1e6103a385e2",
+  "checks": [
+    {
+      "name": "host_cwd",
+      "status": "PASS",
+      "details": {
+        "host": "vladimir-CompName",
+        "cwd": "/home/vladimir/Documents/MessageBoxV4+"
+      }
+    },
+    {
+      "name": "four_required_h2_sections",
+      "status": "PASS",
+      "details": [
+        "Goal",
+        "Scope",
+        "Constraints",
+        "Done when"
+      ]
+    },
+    {
+      "name": "id_title_status",
+      "status": "PASS",
+      "details": {
+        "id": "MB4-088",
+        "title": "Создать integration setup/mappings/SSO UI",
+        "status": "planned"
+      }
+    },
+    {
+      "name": "immutable_traceability",
+      "status": "PASS",
+      "details": {
+        "dependencies": [
+          "MB4-069",
+          "MB4-081",
+          "MB4-082",
+          "MB4-087"
+        ],
+        "requirements": [
+          "FR-012",
+          "FR-017",
+          "FR-018"
+        ],
+        "capabilities": [
+          "INT-008",
+          "INT-010",
+          "UI-040"
+        ]
+      }
+    },
+    {
+      "name": "original_acceptance_preserved",
+      "status": "PASS",
+      "details": {
+        "count": 4
+      }
+    },
+    {
+      "name": "original_audit_criteria_preserved",
+      "status": "PASS",
+      "details": {
+        "ids": [
+          "INT-008",
+          "INT-010",
+          "UI-040"
+        ]
+      }
+    },
+    {
+      "name": "future_write_scope_exact",
+      "status": "PASS",
+      "details": {
+        "paths": [
+          "apps/web/src/features/integration-ui/index.ts",
+          "apps/web/src/features/integration-ui/ui/View.tsx",
+          "apps/web/src/features/integration-ui/ui/View.module.css",
+          "apps/web/src/features/integration-ui/model/use-state.ts",
+          "apps/web/src/features/integration-ui/api/requests.ts",
+          "apps/web/src/features/integration-ui/ui/View.spec.tsx",
+          "apps/web/src/pages/integration-ui/index.ts",
+          "apps/web/src/pages/integration-ui/Page.tsx",
+          "apps/web/src/app/router.tsx"
+        ],
+        "milestoneA": 6,
+        "milestoneB": 3
+      }
+    },
+    {
+      "name": "relative_markdown_links",
+      "status": "PASS",
+      "details": {
+        "checked": 14,
+        "missing": []
+      }
+    },
+    {
+      "name": "registry_unchanged",
+      "status": "PASS",
+      "details": {
+        "sha256": "95f65fea9b8c47c44611cc5f4d17d28ec50dddabd6fe9d4de0a9d518c93e1068"
+      }
+    },
+    {
+      "name": "baseline_audit_preserved",
+      "status": "PASS",
+      "details": {
+        "baselineSha256": "33424c844de830a6131040ffe090e6e7e6406058136d5ac3cc53753484d8a8a2"
+      }
+    },
+    {
+      "name": "future_paths_absent_and_not_run",
+      "status": "PASS",
+      "details": "apps absent; Makefile read statically; product commands not executed"
+    },
+    {
+      "name": "markdown_code_delimiters",
+      "status": "PASS",
+      "details": {
+        "fencedBlocks": 1,
+        "unbalancedInlineLines": []
+      }
+    },
+    {
+      "name": "result_json_required_fields",
+      "status": "PASS",
+      "details": "taskId/authorAgent/requestedModel/requestedEffort/actualModelAttestation/host/cwd/changedFiles/artifactSha256/checks/limitations/proposals present; SHA checked against saved taskfile"
+    }
+  ],
+  "limitations": [
+    "Проверена документация; product runtime/tests/build/DB/Docker/live traffic не запускались.",
+    "Playbook v3/v3.1 отсутствует в target; применены актуальные AGENTS и прямое поручение.",
+    "D02/D03/D04/D06 и upstream contracts не утверждены; readiness DTO, errors/revisions и disabled-mapping transition требуют согласованных входов.",
+    "prog/apps, contracts/reference inputs и browser harness отсутствуют; browser Make target должен задать MB4-021, POSIX tooling — MB4-015.",
+    "WRITE ограничен исходными 9 будущими путями; отдельный browser test file при необходимости является scope blocker для B.",
+    "Readiness/reference не доказывают production IdP; live/release/cutover gates сохранены отдельно.",
+    "Фактическая аттестация модели/effort недоступна."
+  ],
+  "proposals": [
+    "A: шесть feature файлов; B: три page/router файла, отдельный разрешённый milestone и сериализация router.",
+    "Readiness показывает server facts и unknown/unavailable; exact DTO/state names только после upstream contract.",
+    "One-time secret view отделён от browser SDK; timeout rotation приводит к reconcile без blind retry."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "task": "MB4-102",
+  "status": "SOURCE_REVIEW_CORRECTION_REQUIRED_BEFORE_THIRD_ATTEMPT",
+  "at": "2026-11-12T07:51:21.244376+00:00",
+  "source": {
+    "path": "prog/.cache/messagebox-v4/MB4-102/resume-20261112/whatsapp/wa_acquire.py",
+    "sha256": "ec80944df0cc27c2403a8e5cd6da3b3f4ef85f28e07e61906752e97b0664fed8"
+  },
+  "defect": "parse_headers line: bytes literals contain doubled backslashes (b\"\\\\r\\\\n\" / b\"\\\\n\\\\n\") and match literal slash sequences, not real HTTP CRLF/header-block separators. A multiple-response header stream (e.g. informational then final200) would parse firststatus instead of finalstatus.",
+  "required": "Within same approvedwa_acquire.py fix real CRLF->LF and actual double-LF headerblock splitting; one bounded stdlib regression sample HTTP103 thenHTTP200 should produce final200 and reject duplicateLocation, no network. Revalidate/reseal and submit exactnew hashes before thirdattempt. Othertransport endpoints/limits/h1/scope unchanged; no acquisition attempt consumed/reset by staticfix.",
+  "authority": "Supervisor exact source review; owncache transportdraft amendment only."
+}

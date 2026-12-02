@@ -1,0 +1,84 @@
+{
+  "task": "MB4-026",
+  "revision": "terminal-r1",
+  "status": "PROPOSAL_ONLY_WAIT_SCOPE_AND_LEASE",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "requestedModel": "gpt-6-astra/medium",
+  "actualRuntimeAttestation": false,
+  "history": "Original readiness, decision, all accepted reports and failed attempts remain unchanged. Prior five test/fixture acceptance scope remains queued; this terminal integration does not complete026.",
+  "authorization": "Only direct SSH reads and this own report. No source/runtime, commits, cleanup, live provider traffic or external-source reads.033 holds lease.",
+  "ownedPaths": [
+    "prog/apps/api/src/modules/identity/application/local-membership-terminal-session.facade.ts",
+    "prog/apps/api/src/modules/identity/infrastructure/local-membership-terminal-session.adapter.ts",
+    "prog/apps/api/src/modules/identity/identity.module.ts",
+    "prog/apps/api/src/modules/identity/index.ts",
+    "prog/apps/api/test/integration/local-membership-terminal-session.spec.ts"
+  ],
+  "requestedAdditionalPaths": [
+    {
+      "path": "prog/apps/api/src/modules/identity/application/local-auth.facade.ts",
+      "reason": "CurrentLocalAuthentication owns private original proofs but provides no invalidation. Add a separate terminal-proof WeakMap and narrowly scoped createTerminalProof(scope, originalProof)/finishTerminalProof(proof) concrete owning methods; never add generic retire/refresh/bypass to ordinary public authentication abstraction."
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/infrastructure/persistence/drizzle-local-auth.repository.ts",
+      "reason": "findCurrent returns no csrf_hash. Add requireCurrentCsrf(scope,binding,reference,expectedCsrfHash):Promise<void>, parameterized SELECT of exact tenant/id/token_hash/expiry plus csrf_hash equality and clock_timestamp()<expires_at. No changed ordinary result projection, no schema/grant change or duplicate SQL in facade."
+    }
+  ],
+  "abi": {
+    "facade": "LocalMembershipTerminalSessionFacade",
+    "declarations": [
+      "prepare(headers: LocalMutationHeaders, signal?: AbortSignal): Promise<object>",
+      "resolve(intent: unknown): TrustedTenantBinding",
+      "sessionDigest(intent: unknown): string",
+      "revalidateBefore(scope: TransactionScope, intent: unknown): Promise<void>",
+      "originalProof(scope: TransactionScope, intent: unknown): object",
+      "applyPoststate(scope: TransactionScope, intent: unknown, receipt: unknown): Promise<void>",
+      "revalidateAfter(scope: TransactionScope, intent: unknown, receipt: unknown): Promise<void>",
+      "finish(intent: unknown): void"
+    ],
+    "receiptContract": "025 MembershipSelfChangeFacade.requireTerminalContext(scope,receipt) must itself revalidate its exact live own-produced receipt/poststate and return frozen {tenantId,userId,membershipId,authorityChanged}. Name is proposed for025 agreement. No caller bool, revision, role, enabled flag, or arbitrary verifier/callback.026 compares exact binding/member and pins the same receipt identity at applyPoststate.025 owns receipt finish.026 does not expose applied phase or success cookie decision.",
+    "composition": "025 owns020 workflow intent and same singleton registration. Its initial revalidate delegates026.revalidateBefore; execute obtains originalProof for actual027 checks before identity mutation, obtains025 receipt, appends022 mandatory audit, calls026.applyPoststate, then marks its own phase applied. Final workflow revalidation validates025 receipt and026.revalidateAfter on same scope.025 safe response/authorityChanged projection lives separately and is published only after020.execute resolves known COMMIT.",
+    "prepare": "Snapshot accepted header scalar values; use existing LocalCookieAuthenticationFacade.verifyMutation for actual forbidden Authorization, exact Origin, unique mb_session cookie and stored CSRF validation. New adapter privately extracts the same unique mb_session value under identical strict rules (no presentation-layer import), computes expected CSRF hash from reader.csrfToken(cookie) using existing hashLocalCsrf, resolves proof through CurrentLocalAuthentication, rereads session evidence and compares binding, stores immutable snapshot. Reject revoked evidence, abort after each await; no intent published until preparation completes. Raw credential/headers are never exported or logged, and are not retained in state after hash/evidence construction. Race across lookup calls is caught by exact before validation under X fence.",
+    "originalAuthority": "Private original ordinary proof never escapes adapter. First before validation pins exact live scope and exclusive rank10 tenant-authority fence with actor/tenant equal original; original CurrentLocalAuthentication.revalidate plus exact session/CSRF/workspace checks required. Only then create separate scoped terminal proof from privately retained original proof. originalProof requires initialized initial phase, same live scope and no in-flight/finished transition; returns only this scoped proof for027.",
+    "terminalProofAddition": "CurrentLocalAuthentication keeps its existing ordinary WeakMap and semantics. Separate private terminal WeakMap entries contain immutable original evidence, exact scope, active flag. createTerminalProof accepts only an existing ordinary registered proof, checks X fence and original revalidate, then rechecks original/liveness/scope after await before allocating. resolve recognizes terminal entries only while their pinned scope remains live/X-bound; revalidate additionally rejects any scope other than pinned exact object and checks active/map identity after each await. Original session/member verification still applies. finishTerminalProof is synchronous/no-throw/idempotent: mark entry inactive then delete. After create resolves,026 checks its own intent liveness; if finished meanwhile it immediately retires returned proof without installing it. Scoped proof is retired before poststate application starts, so it cannot authorize after own mutation or escape into another transaction. No new proof source accepted by generic registry.",
+    "sessionInvariant": "findCurrent must return DB-unexpired row with exact original sessionId, tenantId,userId,membershipId,credentialHash,expiresAt and original credential/auth/membership revisions; SQL already selects exact tenant/id/digest. Before: revokedAt null and original rowVersion. After authorityChanged: exact original rowVersion+1 and nonnull revokedAt; capture successful post-revoke revokedAt and require exact timestamp on final reread. Unchanged name-only: original rowVersion and null revokedAt. Always call requireCurrentCsrf for same pinned row/hash/expiry; no mutation allowed to rewrite stored CSRF or extend expiry.",
+    "workspaceInvariant": "Capture requireActive result tenantId,namespaceId,lifecycleRevision during before validation; compare all three during final validation, in addition to still active. Check intent/map identity and same X scope immediately after each await.",
+    "applyPoststate": "Atomically set private transition-in-progress before first await; repeated/concurrent apply rejected. Retire scoped original proof immediately. Validate025 receipt live/current and binding; determine authorityChanged only from owner result. If changed use guarded revokePredecessor exact original digest, then reread current session and verify rowVersion+1/revocation/expiry/identities/revisions/CSRF. No assumed success from void UPDATE. If unchanged, assert unchanged original session. Revalidate receipt after awaited work; only then capture receipt and terminal/no-change state. Any throw leaves no applied state and runner rolls back. Never increment an expected version blindly.",
+    "liveness": "Every awaited owner/repository operation is followed immediately by check that WeakMap still maps intent to same state, !finished, same scope, active X fence, and correct phase before next query/state write. Receipt owner must implement equivalent checks. No method recreates deleted state; no late continuation can return proof/result after finish. Database SQL is still scope guarded. Concurrent second before/apply calls are rejected by synchronous private operation state.",
+    "finish": "Accept unknown safely; for object lookup own state, mark finished before delete; retire terminal proof idempotently and remove reference/receipt associations. No await/DB calls or externally supplied callback. Retained state sees finished and cannot be revived.025 finishes its receipt separately.020 defensive finish catch remains mandatory, so cleanup cannot mask known COMMIT, original error or CommitUnknownError.",
+    "errors": "Precommit rejection rolls back and retires capabilities. Unknown COMMIT remains unchanged, no replay, no cookie success publication or old-session resurrection.026 returns no credentials or success headers;025 owns confirmed-commit expiry and authoritative reload/login recovery.",
+    "layering": "026 adapter injects same-module CurrentLocalAuthentication concrete instance for narrowly owned lifecycle methods; application abstract facade only exposes opaque DTO/signatures.025 receipt facade is same Identity module and must not depend on026. Identity has no Access import. Public index exports only facade and required types. identity.module/index changes serialized against025."
+  },
+  "tests": [
+    "Real application-role DB: actual cookie+CSRF prepared session, actual original027 context permission in exact scope, own authority-changing025 receipt, exact one-row revoke and final validation; commit publication exercised in025 owning compiled HTTP.",
+    "Name-only owner receipt keeps session rowVersion/null revoke/expiry/CSRF and remains usable; no expiry publication by025.",
+    "Reject absent/malformed/duplicate cookie, any Authorization, missing/wrong/cross-session CSRF, malformed/wrong Origin using real existing transport, plus CSRF hash changed on pinned DB row after preparation and before final validation.",
+    "Exact row invariants: wrong digest/id/tenant/member/actor/expiry, changed original revisions/rowVersion, pre-revoked or expired session, expiration during awaited work; final unchanged or revoked row mismatch denies and rolls back.",
+    "Proof lifecycle: forged and ordinary-lookalike objects; scope clone/different/closed/aborted/shared/child; finish during each awaited prepare-before/apply/final owner read; retained terminal proof fails resolve/revalidate after finish; proof from create finishing late retired immediately.",
+    "Receipt boundary: forged/stale/crossscope/wrong actor/wrong membership/replayed/finished receipts; caller authorityChanged cannot select branch; concurrent/repeated apply denied; actual025 receipt validation not accepting arbitrary mock poststate in acceptance.",
+    "Void revoke/no matching row or unexpected extra rowVersion must fail postcheck; definite SQL failure after revoke rolls back original state. Actual own changed member allowed only with current025 receipt.",
+    "Workspace active→suspended or lifecycleRevision/namespace drift invalidates; controlled owner lock ordering in025 tests (no unsafe concurrent SQL bypass presented as owning-race evidence).",
+    "finish unknown/duplicate is no-throw; finish after normal/failed/unknown020 outcomes retires proof.020 owns commit fault classification tests;026 asserts no late capability resurrection and025 owns cookie outcome.",
+    "Targeted ordinary login/logout and original generic proof semantics unchanged; reuse exact accepted evidence unless amended local-auth.facade closure changes require narrow affected admission/logout regression."
+  ],
+  "verification": {
+    "run": "NOT RUN: no source/runtime lease",
+    "plannedCommand": "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -C prog test F=apps/api/test/integration/local-membership-terminal-session.spec.ts TASK_ID=MB4-026 RUN_ID=terminal-r1-1 SEED=MB4-026-terminal-r1'",
+    "gate": "Scoped API lint/types and focused Make/Docker spec after approved seven-path scope, actual020 implementation,025 receipt API agreement and exclusive lease. No blanket accepted suites or codec repeats."
+  },
+  "inputHashes": {
+    "prog/apps/api/src/modules/identity/application/local-auth.facade.ts": "228b97cb765397c556b0f557aa3dcc7ae5b73909ad4cdd774b12c3d1cd90cbda",
+    "prog/apps/api/src/modules/identity/infrastructure/persistence/drizzle-local-auth.repository.ts": "ad3f5d77826afd0e43e84f6d79911ab44d51cab85d1a0267dfeb918998519c41",
+    "prog/apps/api/src/modules/identity/identity.module.ts": "e8692752056c493119e9b3342f0184d8ab3e1028f7b84929fb41687c10503b7a",
+    "prog/apps/api/src/modules/identity/index.ts": "59d079e9c47685dc350072f492ecf9cdcd4c0f0a1b7762b254fb8e28dd74cf4e",
+    "prog/memory/plans/0067-messagebox-v4/execution-run/completion-20261111/MB4-020-terminal-abi-proposal.json": "ad13e3383c8e5bacbe7d6c94fad69d338f610fdd5aa93c8e873394cc6805e8ab",
+    "prog/memory/plans/0067-messagebox-v4/execution-run/completion-20261111/MB4-025-self-mutation-proposal.json": "f179a05b1db849d595a015598f9a4e78738d5b05bf60dde6cf11435dc68e2eea"
+  },
+  "limitations": [
+    "Playbook v3/v3.1 absent in root, also recorded in brief for prog.",
+    "rg unavailable; used targeted cat/sed and ls after failed search. One overly broad filename listing traversed cache; no cache files read/changed.",
+    "Seven-path proposal requires coordinator acceptance; no source change presumed authorized by report.",
+    "Scoped proof lifecycle and exact025 receipt signature require review before implementation."
+  ]
+}

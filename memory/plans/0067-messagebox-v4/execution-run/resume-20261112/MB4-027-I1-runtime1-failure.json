@@ -1,0 +1,18 @@
+{
+  "task": "MB4-027",
+  "status": "FIXTURE_CORRECTED_RETRY2_RUNNING",
+  "at": "2026-11-12T07:52:15.453079+00:00",
+  "observed": "Runtime1:39selected/executed,37PASS2FAIL0skip,0sourceDrift. Production/testtypes+wholeAPIlint finalPASS before run.",
+  "failures": [
+    {
+      "case": "other-subject nested IDs",
+      "cause": "Synthetic helper moved original valid message to another subject before genuine bound scope was prepared; setup failed during actual association mint. Corrected by separate nested message without changing valid baseline."
+    },
+    {
+      "case": "hidden nested IDs",
+      "cause": "Fixture changed history_group_id of a message still linked to actual visible session; existing canonical query correctly uses session's historical group in that case. Corrected by separate sessionless historical message with hidden history_group_id, retaining production query and rejection expectation."
+    }
+  ],
+  "correction": "Only approved fixture nestedIds helper changed; actual repository checks and test assertions unchanged. No production fix or pass reinterpretation. Runtime1FAIL retained; scopedformatter/lint then retry2 under new uniqueRUN_ID.",
+  "checks": "No existing73accepted suite rerun. Source6I1only; no I2/sharedfiles touched."
+}

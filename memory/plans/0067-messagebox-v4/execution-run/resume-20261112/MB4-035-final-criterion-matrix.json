@@ -1,0 +1,149 @@
+{
+  "task": "MB4-035",
+  "status": "OWN_BACKEND_CRITERIA_COMPLETE",
+  "evidenceIndex": {
+    "path": "memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-035-final-evidence-index.json",
+    "sha256": "89497242da8a71d5f034d9eaba5d75332432e67b546c7d875dc94e97595392e9"
+  },
+  "criteria": [
+    {
+      "criterion": "BE-011 roles/startclaim",
+      "evidence": "manager/supervisor/admin actual currentACL; selected-empty doesnotblockclaim; actualaccount/usergroupintersection/noarbitrarygroup",
+      "phaseTags": [
+        "main",
+        "protocol"
+      ],
+      "status": "PASS_OWN_SCOPE"
+    },
+    {
+      "criterion": "BE-011 state/claim immutability",
+      "evidence": "none/visible/hidden GET; no implicitclaim; existingnonNULLsessions/authors/historygroups preserved; initialNULL and matchingpending only",
+      "phaseTags": [
+        "main",
+        "recovery",
+        "protocol"
+      ],
+      "status": "PASS_OWN_SCOPE"
+    },
+    {
+      "criterion": "BE-011 takeover/close",
+      "evidence": "takeover closesoldreason, closeonlyown evenadmin, staleversion/generation/assignment denied, ownactive noop checkedafterexpectations",
+      "phaseTags": [
+        "main",
+        "recovery",
+        "protocol"
+      ],
+      "status": "PASS_OWN_SCOPE"
+    },
+    {
+      "criterion": "BE-011 atomicity",
+      "evidence": "pendingSQL/ledgerSQL/oldclose-before-newinsert SQLerrors fullrollback andfreshretry; actualactive uniqueindex",
+      "phaseTags": [
+        "faults",
+        "fault-recovery",
+        "close-rollback"
+      ],
+      "status": "PASS_OWN_SCOPE"
+    },
+    {
+      "criterion": "BE-011 idempotency",
+      "evidence": "one durablecommand/session/intent; originaloutcome+freshcurrent; lostack/response recovered; actor/tenant/keyscoped",
+      "phaseTags": [
+        "main",
+        "recovery",
+        "fault-recovery",
+        "races",
+        "revocation"
+      ],
+      "status": "PASS_OWN_SCOPE"
+    },
+    {
+      "criterion": "QA-003 ownclaim/CAS",
+      "evidence": "genuine twoconnection claimclaim andtakeoverclose bothorders with8actualdenial/holderwitnesses; exactloser/outcome/sideeffects",
+      "phaseTags": [
+        "races",
+        "revocation"
+      ],
+      "status": "PASS_OWN_SCOPE"
+    },
+    {
+      "criterion": "Security HTTP",
+      "evidence": "strictZod/UUID/query/body; no clienttenant/role; originalCSRF/finalCSRF; foreigntenant/ACLdenial beforedisclosure/replay; capturerawheaders/commandbeforeawait",
+      "phaseTags": [
+        "main",
+        "recovery",
+        "faults",
+        "protocol"
+      ],
+      "status": "PASS_OWN_SCOPE"
+    },
+    {
+      "criterion": "Security read boundary",
+      "evidence": "genuineT10S/T30S readplan; missinglock/copied/crossscope/closedplan rejected; readDTO neverstart/replayauthority",
+      "phaseTags": [
+        "read-boundary"
+      ],
+      "status": "PASS_OWN_SCOPE"
+    },
+    {
+      "criterion": "Revocation coherency",
+      "evidence": "realAccess grouprevoke bothorders versusclaim/read, laterreadsandreplaydeny; unrelatedtenant unaffected",
+      "phaseTags": [
+        "races",
+        "revocation"
+      ],
+      "status": "PASS_OWN_SCOPE"
+    },
+    {
+      "criterion": "Composition/schema",
+      "evidence": "realcompiledAppModule GET/POST wired, source/contracts/testtypes/lint/APIbuildPASS; canonical035_00122SQL37tables",
+      "phaseTags": [
+        "source-quality",
+        "canonical"
+      ],
+      "status": "PASS_OWN_SCOPE"
+    },
+    {
+      "criterion": "Pending call physicalstore guard",
+      "evidence": "realphysicalcatalogpresence failclosed with scopedemptyprobe exactDROP; actual065participant obligation forward",
+      "phaseTags": [
+        "faults"
+      ],
+      "status": "PASS_OWN_SCOPE"
+    },
+    {
+      "criterion": "UI-008 ownserver contract",
+      "evidence": "explicitcurrent version/generation/assignment/idempotency andsafe currentresponsibility/claimgroups; actualbrowser/composer belongsfutureUI",
+      "phaseTags": [
+        "main",
+        "protocol"
+      ],
+      "status": "PASS_OWN_SCOPE"
+    }
+  ],
+  "unverifiedForward": [
+    {
+      "owner": [
+        "MB4-040",
+        "MB4-047"
+      ],
+      "criterion": "QA-003 genuineenqueue/dispatch vs035takeover/close bothorders; globalactualsendpartNOTPASS",
+      "authority": {
+        "path": "memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-035-send-race-ownership-amendment.json",
+        "sha256": "f895ce49b8556d05fe65076fa02c2a9e5bfc14503aae3d47864b2ee5a7b21a41"
+      }
+    },
+    {
+      "owner": [
+        "MB4-065"
+      ],
+      "criterion": "Replace physicalcallstore readinessguard withactualsame-scope pendingcallparticipant beforeinstallingcallstore/producer/data"
+    },
+    {
+      "owner": [
+        "downstreamUI"
+      ],
+      "criterion": "ActualUIrendering/composeravailability notprovedbyservercases"
+    }
+  ]
+}

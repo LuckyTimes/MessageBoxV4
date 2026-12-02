@@ -1,0 +1,229 @@
+{
+  "taskId": "MB4-018",
+  "revision": "MB4-018-resume-r2-browser-complete",
+  "status": "complete_pending_coordinator_acceptance",
+  "artifactReadyForDownstream": true,
+  "taskAcceptanceComplete": true,
+  "host": "vladimir-CompName",
+  "sshHost": "taskstree-local",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "execution": {
+    "shell": "/bin/sh",
+    "login": false,
+    "projectOperations": "direct SSH local only",
+    "runtime": "Make/Docker on local only",
+    "subagents": 0
+  },
+  "authorization": "Owner autonomous execution and current coordinator A/B/C exclusive lease; no shared manifests or Make writes",
+  "changedPaths": [
+    "prog/apps/web/src/shared/api/http-client.ts",
+    "prog/apps/web/src/shared/api/index.ts",
+    "prog/apps/web/src/app/providers.tsx",
+    "prog/apps/web/tsconfig.json",
+    "prog/apps/web/src/main.tsx",
+    "prog/apps/web/src/app/router.tsx",
+    "prog/apps/web/vite.config.ts",
+    "prog/apps/web/Dockerfile",
+    "prog/apps/web/nginx.conf",
+    "prog/apps/web/index.html",
+    "prog/apps/web/src/shared/api/http-client.spec.ts",
+    "prog/apps/web/src/app/providers.spec.tsx",
+    "prog/apps/web/src/app/router.spec.tsx"
+  ],
+  "hashes": {
+    "prog/apps/web/src/shared/api/http-client.ts": "aa965ec0dd94824540988bd983c38cc3d65a7f5174da53a6433ca13543596066",
+    "prog/apps/web/src/shared/api/index.ts": "8f4e511f1c5448c01c42e26c108742148a0397dc56bd7ba4466db41ee5721b5c",
+    "prog/apps/web/src/app/providers.tsx": "6fadc3da4fca4b90d9a45805d33982bcaee38449e0a6bdde198cf3ab87e39892",
+    "prog/apps/web/tsconfig.json": "5396edb42b514757686968b0ed6109893160fc3a04bd979e5dc5cf03eaf81846",
+    "prog/apps/web/src/main.tsx": "181789c18fd4dd1532756d979d6f29bd61dbc60a0f6f3e8b11de614f7853aa13",
+    "prog/apps/web/src/app/router.tsx": "44683c14933f818359ded6bba602b40fe70edce99f3d13818b56aa3c6001d96a",
+    "prog/apps/web/vite.config.ts": "03da776cfeb37f3347af3063f1c07608ea36d1b785a07603c4d44600e1215c24",
+    "prog/apps/web/Dockerfile": "acfc8ae6b7cfdeb0f8a68423743805411dbf993d952e4fdd2706a7b75f70fed7",
+    "prog/apps/web/nginx.conf": "5fa11ea023da28d9e6ea8f2fcf554d4cbfe971acccb9614c2b7412c33bf15f76",
+    "prog/apps/web/index.html": "e51792a3285c583fe51194aae195b7c418cbe6c91baa0a636c2322568ff6f276",
+    "prog/apps/web/src/shared/api/http-client.spec.ts": "baf41da22bba5919f27749a9f818ea4bde4df7a44cb0c1b1a40eb71d5d5276ef",
+    "prog/apps/web/src/app/providers.spec.tsx": "6301abf871d02803899d763a76ce5e46dcc7e5d7a09f8295992053e05a8678e7",
+    "prog/apps/web/src/app/router.spec.tsx": "7408be7bb65b42dac8b6efbe87f5710a5f6a4bff0a15c41d3cda09588c29c316"
+  },
+  "checks": [
+    {
+      "command": "make -C prog SHELL=/bin/sh mb4-web-check",
+      "result": "PASS typecheck and ESLint",
+      "log": "prog/.cache/messagebox-v4/MB4-018/check.log"
+    },
+    {
+      "command": "make -C prog SHELL=/bin/sh mb4-web-build",
+      "result": "PASS Vite production build",
+      "log": "prog/.cache/messagebox-v4/MB4-018/build.log"
+    },
+    {
+      "command": "make -C prog SHELL=/bin/sh test F=apps/web/src/shared/api/http-client.spec.ts TASK_ID=MB4-018 RUN_ID=018-http-2 SEED=MB4-D10-1",
+      "result": "17/17 PASS",
+      "log": "prog/.cache/messagebox-v4/MB4-018/http-test-2.log"
+    },
+    {
+      "command": "make -C prog SHELL=/bin/sh test F=apps/web/src/app/providers.spec.tsx TASK_ID=MB4-018 RUN_ID=018-provider-1 SEED=MB4-D10-1",
+      "result": "3/3 PASS",
+      "log": "prog/.cache/messagebox-v4/MB4-018/provider-test.log"
+    },
+    {
+      "command": "make -C prog SHELL=/bin/sh test F=apps/web/src/app/router.spec.tsx TASK_ID=MB4-018 RUN_ID=018-router-1 SEED=MB4-D10-1",
+      "result": "6/6 PASS",
+      "log": "prog/.cache/messagebox-v4/MB4-018/router-test.log"
+    },
+    {
+      "command": "make -C prog SHELL=/bin/sh mb4-file-lint F=apps/web/src/shared/api/http-client.spec.ts",
+      "result": "PASS after adding error/credential cases",
+      "log": "prog/.cache/messagebox-v4/MB4-018/http-lint.log"
+    },
+    {
+      "command": "make -C prog SHELL=/bin/sh mb4-web-image",
+      "result": "PASS clean frozen install, contracts/web build, pinned nginx production image",
+      "log": "prog/.cache/messagebox-v4/MB4-018/image.log"
+    },
+    {
+      "command": "make -C prog SHELL=/bin/sh mb4-web-check",
+      "result": "PASS after including021 Playwright config in typed web project",
+      "log": "prog/.cache/messagebox-v4/MB4-018/check-harness.log"
+    },
+    {
+      "command": "make -C prog SHELL=/bin/sh mb4-gateway-http-smoke",
+      "executedBy": "/root/resume_mb4_021",
+      "reviewedBy": "/root/resume_mb4_018",
+      "result": "PASS five synthetic production gateway requests: route200HTML,asset404,API404JSON,health200,ready503",
+      "log": "prog/.cache/messagebox-v4/MB4-021/gateway-http.log",
+      "logSha256": "4cfdcc35cc55bbb6464a483e7d9f71eb32f9d58ec084d75ea062ebe64d1d5199"
+    },
+    {
+      "command": "make -C prog SHELL=/bin/sh mb4-browser-test MB4_RUN_DIR=.cache/messagebox-v4/MB4-021/browser-prod-1 F=apps/web/test/browser/messagebox-harness.spec.ts",
+      "result": "2/2 PASS, no skipped/flaky/console errors",
+      "evidence": "prog/.cache/messagebox-v4/MB4-021/browser-prod-1/browser-summary.json"
+    },
+    {
+      "command": "make -C prog SHELL=/bin/sh mb4-browser-test MB4_RUN_DIR=.cache/messagebox-v4/MB4-018/browser-context-1 F=apps/web/test/browser/messagebox-harness.spec.ts",
+      "result": "1/1 PASS, no skipped/flaky/console errors",
+      "evidence": "prog/.cache/messagebox-v4/MB4-018/browser-context-1/browser-summary.json"
+    }
+  ],
+  "attempts": {
+    "webCheckFailures": 2,
+    "finalWebCheck": "PASS third execution; first style/complexity/config inclusion, second async-act test callback types; no relaxations",
+    "testsFailures": 0,
+    "browserProductFailures": 0
+  },
+  "handoff": {
+    "provider": "AccessContext(identity) owns scope signal, QueryClient, queryKey prefix and retire(); Providers(context|null) is closed by default; identity must change on validated tenant/user/session/purpose/scope/revision change.",
+    "router": "MessageBoxRouter; parseRoute/serializeRoute preserve messages[/subject], contacts, accounts[/account], employees; current invalid route notice, replace canonicalization, normal Link pushes.",
+    "transport": "requestJson(options+schema), requestEmpty(options), HttpFailure(kind,status,code); scope required, explicit cookie+CSRF or bearer omit, cancellation fence, no retries.",
+    "downstream": "067 may consume exact hashes after coordinator selective lease release; no auth DTO or appearance purpose minted by URL.",
+    "leaseRelease": "Coordinator assigned067 composition lease after stable018 snapshot; frozen018 production image remains acceptance target. Later067 provider/router composition belongs067 evidence."
+  },
+  "limitations": [
+    "Foundation and synthetic context behavior only: true authentication/session/tenant/server ACL flows remain026/027 and feature owners; client interception is not server authorization evidence.",
+    "Production navigation/gateway browser evidence uses immutable018 image7047... with original source hashes. Dev context browser evidence uses exact current source hashes recorded in browserEvidence, including067 theme/Shell composition.",
+    "Full UI/page/visual parity belongs067/080 and feature owners; production main remains closed null context. No real provider/customer traffic.",
+    "Unit/provider/router runs are26/26; real Chromium runs are3/3 with zero skips/flaky/unexpected results. HTTP5 separate; no count inflated by image preflight.",
+    "No commit/push/cleanup/public deployment/live migration/auth transfer/VM project files performed.",
+    "Playbook v3/v3.1 absent in project root and prog; applicable project rules used."
+  ],
+  "updatedAt": "2026-11-09T20:00:31.435814+00:00",
+  "productionImage": {
+    "tag": "messageboxv4-web:verification",
+    "manifestListDigest": "sha256:7047bbec6146644b3d2331ee6fab648772b606753972d60f85e8966c711d1b8d",
+    "configDigest": "sha256:903b0f49325d30ca86db3fa5a59c372a56b5753bab87cd5c9fa76172be97733e",
+    "port": 8080,
+    "browserGatewayEvidence": "PASS production2/2 browser + HTTP5; dev context1/1 on explicit separately hashed current067-composed workspace",
+    "sourceHashes": {
+      "prog/apps/web/src/shared/api/http-client.ts": "aa965ec0dd94824540988bd983c38cc3d65a7f5174da53a6433ca13543596066",
+      "prog/apps/web/src/shared/api/index.ts": "8f4e511f1c5448c01c42e26c108742148a0397dc56bd7ba4466db41ee5721b5c",
+      "prog/apps/web/src/app/providers.tsx": "6fadc3da4fca4b90d9a45805d33982bcaee38449e0a6bdde198cf3ab87e39892",
+      "prog/apps/web/tsconfig.json": "0b599a81f3ca52f218ff4b4da984afead0a18da95ab4a6356fc1aeeb5e2053fa",
+      "prog/apps/web/src/main.tsx": "181789c18fd4dd1532756d979d6f29bd61dbc60a0f6f3e8b11de614f7853aa13",
+      "prog/apps/web/src/app/router.tsx": "44683c14933f818359ded6bba602b40fe70edce99f3d13818b56aa3c6001d96a",
+      "prog/apps/web/vite.config.ts": "03da776cfeb37f3347af3063f1c07608ea36d1b785a07603c4d44600e1215c24",
+      "prog/apps/web/Dockerfile": "acfc8ae6b7cfdeb0f8a68423743805411dbf993d952e4fdd2706a7b75f70fed7",
+      "prog/apps/web/nginx.conf": "5fa11ea023da28d9e6ea8f2fcf554d4cbfe971acccb9614c2b7412c33bf15f76",
+      "prog/apps/web/index.html": "e51792a3285c583fe51194aae195b7c418cbe6c91baa0a636c2322568ff6f276",
+      "prog/apps/web/src/shared/api/http-client.spec.ts": "baf41da22bba5919f27749a9f818ea4bde4df7a44cb0c1b1a40eb71d5d5276ef",
+      "prog/apps/web/src/app/providers.spec.tsx": "6301abf871d02803899d763a76ce5e46dcc7e5d7a09f8295992053e05a8678e7",
+      "prog/apps/web/src/app/router.spec.tsx": "7408be7bb65b42dac8b6efbe87f5710a5f6a4bff0a15c41d3cda09588c29c316"
+    }
+  },
+  "postImageChanges": [
+    "tsconfig includes021 playwright.config.ts for typed harness checks; no production behavior delta"
+  ],
+  "scopeOfCompletion": "MB4-018 web transport/query/navigation foundation and its named synthetic runtime/browser acceptance; not full product visual parity or live server authorization.",
+  "coordinatorAcceptance": "pending review; no coordinator approval fabricated",
+  "resolvedBlockers": [
+    {
+      "id": "B018-BROWSER-ENV",
+      "owner": "MB4-021",
+      "result": "Pinned Chromium launch with chromiumSandbox:true fails No usable sandbox!, SIGABRT. Browser cases NOT_RUN; no disabled sandbox or repeated launch by018.",
+      "evidence": "prog/.cache/messagebox-v4/MB4-021/image-probe-2.log",
+      "sha256": "c11f30d785be3b3bcbba9a6ff56d27b0402d36b7888f6b62882aa499f309a2cc",
+      "resolution": "021 strict r6 actual sandboxed launch PASS after scoped browser seccomp configuration and exact dual-version/binary admission; old failure retained."
+    }
+  ],
+  "blockers": [],
+  "browserEvidence": [
+    {
+      "scenario": "production history/reload and gateway",
+      "summary": "prog/.cache/messagebox-v4/MB4-021/browser-prod-1/browser-summary.json",
+      "summarySha256": "b4b0a9046d38ade92aa1416e97453c52fff160f89621f71fdb8df31515b20e7d",
+      "results": "prog/.cache/messagebox-v4/MB4-021/browser-prod-1/browser-results.json",
+      "resultsSha256": "c4e1fd676e038c2f0f46d8cf294e386d71c5fd2284c98858fd1e0b41687ed634",
+      "selected": 2,
+      "executed": 2,
+      "passed": 2,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0,
+      "testedSource": "immutable production images; workspace hashes not image inputs",
+      "fixture": {
+        "synthetic": true,
+        "origin": "http://web:8080",
+        "apiImage": "sha256:757207d430b8ed6f3b74b5cfcd7c06c51b671686af43b6f674b06950d6c0bcee",
+        "webImage": "sha256:7047bbec6146644b3d2331ee6fab648772b606753972d60f85e8966c711d1b8d"
+      },
+      "workspaceSourceHashes": {
+        "apps/web/src/app/providers.tsx": "b3a4acd294c0f6e1bffcdffcca9ae839e161bd1d188a26c853cd8ccd2c3b0a2e",
+        "apps/web/src/app/router.tsx": "7f692bd0b7ddf8e759d5724530167191822994cabfdc418bc7a09a6d1adb5453",
+        "apps/web/src/shared/api/http-client.ts": "aa965ec0dd94824540988bd983c38cc3d65a7f5174da53a6433ca13543596066",
+        "apps/web/src/shared/ui/Dialog.tsx": "b541b6b66a337cde8e70f7121e31105b485441f5e482d1d94f78019d22e67402",
+        "apps/web/src/app/theme/ThemeProvider.tsx": "e6b026e761a395b0511f273812349b0e06cadbe063d9a05dad1aa3612ee68d1f",
+        "apps/web/test/browser/context-harness.html": "06d30ab1fc22f46e172083fe3b9dbf7d251f734cfde09a93086afe304861e215",
+        "apps/web/test/browser/messagebox-harness.spec.ts": "01f0b0add10bb676562bad037d6ec1346ea9b97d6a7615d3294193d919820a27"
+      }
+    },
+    {
+      "scenario": "dev synthetic provider/cache/context late-result and revoke",
+      "summary": "prog/.cache/messagebox-v4/MB4-018/browser-context-1/browser-summary.json",
+      "summarySha256": "c6bf9303ce5ba87043443797caa48c1258feae10bcb0cc8d0cce5e7236f37a08",
+      "results": "prog/.cache/messagebox-v4/MB4-018/browser-context-1/browser-results.json",
+      "resultsSha256": "3127eae90a2e84832368b2cbd3d885f5a1e3fb8201812cb84f1bc8dfd36e461f",
+      "selected": 1,
+      "executed": 1,
+      "passed": 1,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0,
+      "testedSource": "workspace source",
+      "fixture": {
+        "synthetic": true,
+        "origin": "http://web-dev:5173",
+        "apiImage": "sha256:757207d430b8ed6f3b74b5cfcd7c06c51b671686af43b6f674b06950d6c0bcee",
+        "webImage": "sha256:6d00ca9c1018b4f1cc45e11bb27439472e62c9fba9682a8a3b2f931b21c9fb53"
+      },
+      "workspaceSourceHashes": {
+        "apps/web/src/app/providers.tsx": "b3a4acd294c0f6e1bffcdffcca9ae839e161bd1d188a26c853cd8ccd2c3b0a2e",
+        "apps/web/src/app/router.tsx": "7f692bd0b7ddf8e759d5724530167191822994cabfdc418bc7a09a6d1adb5453",
+        "apps/web/src/shared/api/http-client.ts": "aa965ec0dd94824540988bd983c38cc3d65a7f5174da53a6433ca13543596066",
+        "apps/web/src/shared/ui/Dialog.tsx": "b541b6b66a337cde8e70f7121e31105b485441f5e482d1d94f78019d22e67402",
+        "apps/web/src/app/theme/ThemeProvider.tsx": "e6b026e761a395b0511f273812349b0e06cadbe063d9a05dad1aa3612ee68d1f",
+        "apps/web/test/browser/context-harness.html": "06d30ab1fc22f46e172083fe3b9dbf7d251f734cfde09a93086afe304861e215",
+        "apps/web/test/browser/messagebox-harness.spec.ts": "01f0b0add10bb676562bad037d6ec1346ea9b97d6a7615d3294193d919820a27"
+      }
+    }
+  ],
+  "browserRuntimeAdmission": "prog/memory/plans/0067-messagebox-v4/execution-run/admissions/MB4-009-browser-r6/admission.json"
+}

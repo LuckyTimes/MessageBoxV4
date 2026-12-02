@@ -1,0 +1,77 @@
+{
+  "taskId": "MB4-016",
+  "agent": "/root/resume_mb4_016",
+  "updatedAt": "2026-11-09T19:14:52.763828+00:00",
+  "host": "vladimir-CompName",
+  "sshHost": "taskstree-local",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "result": "PASS scoped manifests/catalog/generated-lock acceptance; coordinator review required",
+  "implementationChangedThisSession": false,
+  "summary": "Existing approved reconciliation verified by two sequential frozen installs, unchanged seven input hashes, runtime version checks, and direct inventory comparison.",
+  "checks": [
+    {
+      "command": "make -C prog SHELL=/bin/sh NPM_REGISTRY=https://registry.npmjs.org/ mb4-lock-verify",
+      "runs": 2,
+      "exitCodes": [
+        0,
+        0
+      ],
+      "hashesUnchanged": true
+    },
+    {
+      "command": "make -C prog SHELL=/bin/sh NPM_REGISTRY=https://registry.npmjs.org/ tools-verify",
+      "exitCode": 0,
+      "node": "26.13.0",
+      "pnpm": "12.16.1",
+      "uid": 1000,
+      "containerCwd": "/workspace"
+    },
+    {
+      "kind": "static installed dependency inventory and frozen recipe",
+      "result": "PASS",
+      "directEntries": 36
+    }
+  ],
+  "hashes": {
+    "prog/package.json": "39868d384a3d813ca97ca7e384e7aac81cb59233b135a4aafe28cff0057ec347",
+    "prog/pnpm-workspace.yaml": "2a3b03000ee98a5467e06918716b981b1ac8e544d08910d9dbd892d9d5ddd5fe",
+    "prog/pnpm-lock.yaml": "da43c9a892cc56e89d74df6e8bf726dc43456438e5ee7d369f018c49265428fb",
+    "prog/apps/api/package.json": "f2d891b0ff928ead4a890fe65f355a47f114daff0385e39c0158ef32bc8f30a9",
+    "prog/apps/web/package.json": "5e4b624d337088a7e169c15f48a01b1afc027e8e49cf284657d7fa13f88fb1de",
+    "prog/packages/contracts/package.json": "e61be22d00d48a00cbe5a5ab6f0e2a42193d786153f42cf7c92507fa28c3453d",
+    "prog/Makefile": "d221062eb2c8318ea1127f2bbdaec9b129253e57bdf9321f221197cdbd062065"
+  },
+  "priorEvidence": {
+    "inventory": "prog/.cache/messagebox-v4/MB4-016/dependency-inventory.json",
+    "audit": "prog/.cache/messagebox-v4/MB4-016/audit-2.json",
+    "callerSmoke": "prog/.cache/messagebox-v4/MB4-016/final-caller-smoke.json",
+    "scriptPolicy": "prog/.cache/messagebox-v4/MB4-016/final-script-review.json",
+    "note": "Prior evidence read, not rerun or attributed to this session. Current versions compared to inventory; audit-2 reports zero advisories."
+  },
+  "attempts": {
+    "inheritedFailedProductChecks": 1,
+    "resumeFrozenFailures": 0
+  },
+  "limitations": [
+    "Full application build/check and tenant/V3/browser behavior belong to downstream tasks; not run here.",
+    "Cold/offline install, injected frozen mismatch, concurrent writer interruption, registry/auth/integrity faults NOT RUN; no fabricated PASS.",
+    "Prior installed-license inventory lacks package.json license metadata for busboy@1.6.0 and streamsearch@1.1.0; no legal or redistribution approval claimed.",
+    "Historical MB4-016.json preserved; coordinator should reference this completion evidence alongside original report.",
+    "Playbooks absent; no substitution from other projects."
+  ],
+  "changedPaths": [
+    "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-016-resume.json",
+    "prog/.cache/messagebox-v4/MB4-016/resume/"
+  ],
+  "evidence": {
+    "prog/.cache/messagebox-v4/MB4-016/resume/after-1.sha256": "a813c5615e8faecbe985e4a01801f46b547978f51ff3858da30b3d74e4b640fb",
+    "prog/.cache/messagebox-v4/MB4-016/resume/after-2.sha256": "a813c5615e8faecbe985e4a01801f46b547978f51ff3858da30b3d74e4b640fb",
+    "prog/.cache/messagebox-v4/MB4-016/resume/before.sha256": "a813c5615e8faecbe985e4a01801f46b547978f51ff3858da30b3d74e4b640fb",
+    "prog/.cache/messagebox-v4/MB4-016/resume/frozen-1.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "prog/.cache/messagebox-v4/MB4-016/resume/frozen-1.log": "a262f49f5bd150f6f170629b1c3b5a8ddb30166910e6bcb16f000aef2604a5be",
+    "prog/.cache/messagebox-v4/MB4-016/resume/frozen-2.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "prog/.cache/messagebox-v4/MB4-016/resume/frozen-2.log": "d1c6174e2992e1e3e09cac2ec255810a8594e029274db7e748542446780e0146",
+    "prog/.cache/messagebox-v4/MB4-016/resume/static-inventory.json": "d1272b1f5cb9ac7db96c93fbae360120ebd4afb6f102c05b19c8a11062bea7cd",
+    "prog/.cache/messagebox-v4/MB4-016/resume/tools-verify.log": "9591b6f1f1e2169b39062a44b0fa585359105e57645d10ad1c94e39cb397d9ea"
+  }
+}

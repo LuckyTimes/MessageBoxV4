@@ -1,0 +1,30 @@
+name: messageboxv4-db-verification
+services:
+  database:
+    image: postgres:18-trixie@sha256:e3d24f6906d0760bf4da0dae872415391ededefad23fd471c47dc53b0ddf3c42
+    platform: linux/amd64
+    environment:
+      POSTGRES_USER: mb4_fixture_admin
+      POSTGRES_PASSWORD: mb4_fixture_admin_only
+      POSTGRES_DB: mb4_synthetic_verify
+    network_mode: host
+    command: [postgres, -c, listen_addresses=127.0.0.1, -p, '15433']
+    volumes:
+      - fixture-data:/var/lib/postgresql
+    healthcheck:
+      test:
+        [CMD-SHELL, 'pg_isready -h 127.0.0.1 -p 15433 -U mb4_fixture_admin -d mb4_synthetic_verify']
+      interval: 1s
+      timeout: 2s
+      retries: 30
+    labels:
+      messagebox.fixture: synthetic
+      messagebox.owner: MB4-020
+      messagebox.run: ${MB4_DB_RUN_ID:?set a unique fixture run id}
+volumes:
+  fixture-data:
+    name: messageboxv4_db_verify_${MB4_DB_RUN_ID:?set a unique fixture run id}
+    labels:
+      messagebox.fixture: synthetic
+      messagebox.owner: MB4-020
+      messagebox.run: ${MB4_DB_RUN_ID:?set a unique fixture run id}

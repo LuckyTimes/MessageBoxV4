@@ -1,0 +1,154 @@
+{
+  "task": "MB4-075",
+  "at": "2026-11-30T00:46:29.314510+00:00",
+  "status": "blocked",
+  "executorOutcome": "PASS_G02_BROWSER_NATIVE_FIXTURE_RUNTIME_G01_AND_SCOPED_MEDIA_PENDING",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "worker": {
+    "requestedModel": "gpt-6.2-sol",
+    "requestedReasoning": "high",
+    "requestedTier": "standard",
+    "profileAttestation": "unavailable",
+    "selfReview": "passed"
+  },
+  "g02": {
+    "scope": "local_browser_native_fixture",
+    "status": "pass",
+    "chromium": "156.0.8078.80",
+    "browserScenarios": {
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0
+    },
+    "httpPgScenarios": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "workerBusy": 429,
+    "workerDeadline": 504,
+    "apiBusyAndTimeout": 503,
+    "timeoutFaultInput": "admitted 590-second WAV from MB4-060",
+    "nativeSuccessInput": "exact MediaRecorder WebM/Opus",
+    "captureSha256": "86e3dd9e0d06fd6c8e5763f8e193e47a3949def2d1c6125b8d6b5c6038e5cb6c",
+    "codec": {
+      "nativeBytes": 3634,
+      "outputSha256": "c38cb9e4bc97da3412203a053c39b08eb52dcae3c78dc550b5873f5336cbdd35",
+      "deadlineCliExits": [
+        137,
+        255,
+        137
+      ]
+    },
+    "preparedHttp": 200,
+    "preparedAttempt": 3,
+    "sameRecordingKey": true,
+    "sendHttp": 202,
+    "sendCount": 1,
+    "previewCleanup": true,
+    "dryNoDelivery": "isolated synthetic outbox",
+    "database": {
+      "migrations": 74,
+      "checkedTables": 60,
+      "effects": {
+        "messages": 1,
+        "outgoing_outbox": 1,
+        "dialog_commands": 1,
+        "change_intents": 2,
+        "send_attempts": 1,
+        "voice_descriptors": 1,
+        "voice_associations": 1
+      }
+    }
+  },
+  "blockers": [
+    {
+      "ids": [
+        "G02",
+        "UI-023",
+        "BE-026",
+        "V05",
+        "V10",
+        "V11"
+      ],
+      "owners": [
+        "MB4-060",
+        "MB4-021",
+        "MB4-009",
+        "MB4-102"
+      ],
+      "criterion": "Штатный private API→worker, полный допущенный native runtime, отмена и восстановление после гибели супервизора"
+    },
+    {
+      "ids": [
+        "G01",
+        "UI-025"
+      ],
+      "owners": [
+        "MB4-061",
+        "MB4-059"
+      ],
+      "criterion": "Owning TGS/WAS parser corpus и допуск защищённой выдачи"
+    },
+    {
+      "ids": [
+        "M01"
+      ],
+      "owners": [
+        "MB4-059",
+        "MB4-082"
+      ],
+      "criterion": "Штатная full-iframe scoped выдача describe, HEAD, GET и Range"
+    },
+    {
+      "ids": [
+        "M02"
+      ],
+      "owners": [
+        "MB4-059",
+        "MB4-083"
+      ],
+      "criterion": "Штатная dialog-iframe выдача с проверкой чужих ID и предыдущего scope"
+    },
+    {
+      "ids": [
+        "M03"
+      ],
+      "owners": [
+        "MB4-059",
+        "MB4-082",
+        "MB4-083"
+      ],
+      "criterion": "Выдача байтов по owning grant при expiry и revoke"
+    }
+  ],
+  "evidence": {
+    "path": "prog/.cache/messagebox-v4/MB4-075/browser-voice-g02-native-fixture-20261130/report.md",
+    "sha256": "71d615455ab9118a36a73107d65fb91d7c3486ad3efe6586871a7b1868ad19cb",
+    "verification": {
+      "path": "prog/.cache/messagebox-v4/MB4-075/browser-voice-g02-native-fixture-20261130/verification.json",
+      "sha256": "16dbd81e059405d526f00c60b788715e6bced1e65627a762d1c98bbcb992807f"
+    },
+    "manifest": {
+      "path": "prog/.cache/messagebox-v4/MB4-075/browser-voice-g02-native-fixture-20261130/evidence.sha256",
+      "sha256": "16d147f517169db80923927db488bca04896ccb97c6bf867ded01f55e409a3ca"
+    }
+  },
+  "publication": {
+    "productPaths": [],
+    "fixtureAndEvidence": "prog/.cache/messagebox-v4/MB4-075/browser-voice-g02-native-fixture-20261130",
+    "runs": [
+      "g02-01",
+      "g02-02",
+      "g02-03",
+      "g02-04"
+    ]
+  },
+  "priorEvidence": {
+    "G03": "prog/.cache/messagebox-v4/MB4-075/protected-media-current-g03-owning-20261130/report.md",
+    "G05": "prog/.cache/messagebox-v4/MB4-075/native-tab-visibility-g05-20261130/report.md"
+  },
+  "workflow": "execution-run/owner-executor-self-review-20261129.md",
+  "realChecks": "deferred_to_owner"
+}

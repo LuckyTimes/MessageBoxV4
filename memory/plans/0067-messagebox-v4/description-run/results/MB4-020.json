@@ -1,0 +1,122 @@
+{
+  "taskId": "MB4-020",
+  "authorAgent": "/root/describe_mb4_020",
+  "requestedModel": "gpt-6-astra",
+  "requestedEffort": "ultra",
+  "actualModelAttestation": "not_available",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "changedFiles": [
+    "prog/memory/plans/0067-messagebox-v4/tasks/MB4-020.md",
+    "prog/memory/plans/0067-messagebox-v4/description-run/results/MB4-020.json"
+  ],
+  "artifactSha256": {
+    "prog/memory/plans/0067-messagebox-v4/tasks/MB4-020.md": "5cccd35b214a5d02ddd0db1c3840a97cccf9db6e9993ce2dda7f82454d7492e4"
+  },
+  "checks": [
+    {
+      "name": "host_cwd_and_instructions",
+      "status": "PASS",
+      "details": "SSH hostname=vladimir-CompName; pwd=/home/vladimir/Documents/MessageBoxV4+; current /home/vladimir/AGENTS.md and prog/AGENTS.md read; applicable intermediate AGENTS absent."
+    },
+    {
+      "name": "exact_four_sections",
+      "status": "PASS",
+      "details": [
+        "Goal",
+        "Scope",
+        "Constraints",
+        "Done when"
+      ]
+    },
+    {
+      "name": "immutable_registry_traceability",
+      "status": "PASS",
+      "details": {
+        "id": "MB4-020",
+        "title": "Ввести persistence/transactions и tenant repository ports",
+        "status": "planned",
+        "dependencies": [
+          "MB4-003",
+          "MB4-013",
+          "MB4-017",
+          "MB4-019"
+        ],
+        "requirements": [
+          "FR-015",
+          "FR-025"
+        ],
+        "capabilities": [
+          "INT-001",
+          "OPS-001",
+          "TARGET-007"
+        ],
+        "registrySha256": "95f65fea9b8c47c44611cc5f4d17d28ec50dddabd6fe9d4de0a9d518c93e1068"
+      }
+    },
+    {
+      "name": "audit_criteria_verbatim",
+      "status": "PASS",
+      "details": [
+        "INT-001",
+        "OPS-001",
+        "TARGET-007"
+      ]
+    },
+    {
+      "name": "relative_markdown_links",
+      "status": "PASS",
+      "details": {
+        "checked": 13,
+        "allExisting": true
+      }
+    },
+    {
+      "name": "future_write_paths_marked_missing",
+      "status": "PASS",
+      "details": [
+        "apps/api/src/platform/database/database.module.ts",
+        "apps/api/src/platform/database/transaction.ts",
+        "apps/api/src/platform/database/tenant-repository.ts",
+        "apps/api/drizzle.config.ts"
+      ]
+    },
+    {
+      "name": "document_semantic_review",
+      "status": "PASS",
+      "details": "Explicit foundation scope, input/output handoff, bounded A/B milestones, tenant/ACL and transaction race cases, safe error paths, migration scope blockers and separate implementation/live/cutover gates."
+    },
+    {
+      "name": "product_verification",
+      "status": "NOT_RUN",
+      "details": "No product tests/builds/services/Docker/DB/dependency operations; all future commands explicitly NOT RUN."
+    },
+    {
+      "name": "final_document_integrity",
+      "status": "PASS",
+      "details": "Readback JSON parse; task SHA256 matches manifest; exact four headings; no trailing whitespace; changedFiles contains only the two authorized paths."
+    },
+    {
+      "name": "git_diff_check",
+      "status": "INCONCLUSIVE",
+      "details": "git diff --check -- <two authorized paths> returned exit 1 with empty stdout/stderr on two invocations. Not counted as PASS; independent document whitespace and structural checks passed. No third attempt or unrelated Git diagnosis."
+    }
+  ],
+  "limitations": [
+    "Current task edits documentation only; implementation remains planned and unauthorized.",
+    "the-playbook-v3.md and the-playbook-v3.1.md are absent in target root; no other project Playbook applied.",
+    "Technical D01 and D13 decisions and future persistence files are absent; architecture details remain proposal.",
+    "Original future scope lacks owning tables, generated Drizzle metadata/journal, composition-root change and behavioral spec; do not silently extend.",
+    "MB4-021 must establish a concrete DB/transaction verification target/spec; it is not a direct dependency in immutable DAG, which was preserved.",
+    "Full INT-001 provisioning/service coverage and TARGET-007 endpoint/revoke propagation require downstream implementations; no product PASS claimed.",
+    "Runtime/source data and actual server version were not inspected; source conclusions rely on cited static audit.",
+    "Actual model/effort attestation is unavailable; requested parameters do not attest runtime.",
+    "git diff --check produced exit 1 without diagnostics; document acceptance rests on explicit Python structure/traceability/links/hash/whitespace checks, not a claimed Git PASS."
+  ],
+  "proposals": [
+    "Before implementation, explicitly resolve generated migration/meta paths and table ownership; omit invented migration if no approved schema delta exists.",
+    "Before behavioral acceptance, approve exact persistence case/spec scope and MB4-021 DB runner without silently changing task dependencies.",
+    "Serialize database wiring/config/migration journal; composition root remains with its owning milestone.",
+    "Bind transaction lifecycle, nested semantics, lock order, retry and optional RLS/pool behavior to approved D01/D13 decisions."
+  ]
+}

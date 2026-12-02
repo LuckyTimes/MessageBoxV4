@@ -1,0 +1,13 @@
+{
+  "task": "MB4-045",
+  "status": "APPROVED_CAUSAL_STAGE_B_CLEANUP2",
+  "at": "2026-11-13T19:23:43.607937+00:00",
+  "paths": [
+    "apps/api/test/fixtures/access.ts",
+    "apps/api/test/fixtures/provider-account-resource.ts"
+  ],
+  "reason": "New native accountcreate writes access.change_intents; existing shared045fixture cleanup/observer omit it and table has no tenantcascade. Spec-only cleanup would hide future nativecreate leaks.",
+  "change": "Add access.change_intents to finite ownfixture tenant deletion list and to existing resource cleanup observation. Existing IDs only, no broad cleanup; new regression should exercise shared cleanup and may remove duplicated explicit spec cleanup within approved scope.",
+  "stage": "Separate sequential stageB2 aftersource10; preserves perstage<=10.",
+  "verification": "Affected targeted types/lint then actualnewregression checks cleanup observer. No new test/fullsuite."
+}

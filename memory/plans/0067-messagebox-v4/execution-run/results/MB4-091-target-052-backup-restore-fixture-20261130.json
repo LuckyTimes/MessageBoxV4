@@ -1,0 +1,110 @@
+{
+  "task": "MB4-091",
+  "at": "2026-11-30T02:12:58.484155+00:00",
+  "status": "blocked",
+  "executorOutcome": "completed_with_limitations",
+  "requestedScopeStatus": "done",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "worker": {
+    "requestedModel": "gpt-6.2-sol",
+    "requestedReasoning": "high",
+    "requestedTier": "standard",
+    "runtimeAttestation": "unavailable",
+    "execution": "same_terminal"
+  },
+  "result": "Синтетическая дельта preflight/backup/restore для опубликованного 052_001 завершена. Успешно восстановлены журнал, логическое состояние и права. Сохранены принятые portable A/B и исходные результаты.",
+  "scope": {
+    "batch": "052_001",
+    "inventoryRevision": "MB4-090-target-052_001-static-r1",
+    "postgres": "18.6",
+    "journalEntries": 82,
+    "forceRlsTables": 64,
+    "targetTables": 6,
+    "sqlProbesPassed": 14,
+    "archiveBytes": 376599,
+    "portableParent": "mb4-091-portable-final-01",
+    "portableBackupSpecPassedByPriorEvidence": 31,
+    "preservedEvidencePins": 145,
+    "readyForImport": false,
+    "activationAllowed": false
+  },
+  "evidence": {
+    "path": "prog/.cache/messagebox-v4/MB4-091/current-052-backup-restore-fixture-delta-20261130/report.md",
+    "sha256": "be30d27aab535f5dc7586abb0910d3e33f7264b35986b5c1c7166f904722b8e1"
+  },
+  "selfReview": {
+    "path": "prog/.cache/messagebox-v4/MB4-091/current-052-backup-restore-fixture-delta-20261130/self-review.md",
+    "sha256": "8685c42d87a83459a38ea39d373c8903bdb323cb37187e0ef73c225e137b3196"
+  },
+  "publishedInputs": {
+    "path": "prog/.cache/messagebox-v4/MB4-091/current-052-backup-restore-fixture-delta-20261130/approved-inputs.sha256",
+    "sha256": "b88629e100b8703c8dd15833926b08f8c7f100297d9039ab475c81c1c5d099eb"
+  },
+  "runEvidence": [
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-091/current-052-backup-restore-fixture-delta-20261130/runs/published-01/exit-status",
+      "sha256": "69cff886edb290789ec03d020063f04a32c85bb9851427e139a84d1447c30b3b"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-091/current-052-backup-restore-fixture-delta-20261130/runs/published-01/timing.tsv",
+      "sha256": "fb4ba3a893db6eea9d7fa121547f4fd9aef03bab0d66a93b7696c9a159b73b88"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-091/current-052-backup-restore-fixture-delta-20261130/runs/published-01/destination.ledger",
+      "sha256": "44b6f46f792273cd2110ed06a43d98e0a8a48e099f6d81f23d75d6bddc06a71c"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-091/current-052-backup-restore-fixture-delta-20261130/runs/published-01/destination.probes",
+      "sha256": "150ca50ad3d93ca0459e6922924e20fb8f3a4c707e08a93b163dbd830c3ec435"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-091/current-052-backup-restore-fixture-delta-20261130/runs/published-01/schema-comparison.log",
+      "sha256": "35bd0b0a40311f126915aefa80e9e881f21f2466db915a73bfeb92f7a9c144b2"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-091/current-052-backup-restore-fixture-delta-20261130/runs/published-01/refusals.log",
+      "sha256": "f77e952612b858f199d4bdc926b0d6d26956892779fe5cc18354f54679590e6f"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-091/current-052-backup-restore-fixture-delta-20261130/runs/published-01/resources-after",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "preservation": {
+    "path": "prog/.cache/messagebox-v4/MB4-091/current-052-backup-restore-fixture-delta-20261130/preserved-evidence.sha256",
+    "sha256": "8ca3d638300b146578852e9869df8021074d256dca00e1a5ea1301f152ee9c2a"
+  },
+  "initialResults": [
+    {
+      "run": "candidate-01",
+      "exit": 66,
+      "cause": "Docker tmpfs inspect representation"
+    },
+    {
+      "run": "candidate-02",
+      "exit": 1,
+      "cause": "Eight PostgreSQL CHECK conjunction groups changed in the raw DDL"
+    }
+  ],
+  "priorEvidence": "execution-run/results/MB4-091-portable-backup-test-fixture-20261129.json",
+  "workflow": "execution-run/owner-executor-self-review-20261129.md",
+  "blockedCriteria": [
+    {
+      "code": "QA-045",
+      "owners": [
+        "MB4-094",
+        "MB4-097",
+        "MB4-099"
+      ],
+      "requiredEvidence": "Exact versioned release bundle and component-level upgrade, smoke, rollback/restore with measured fences."
+    }
+  ],
+  "realChecks": "deferred_to_owner",
+  "operational": {
+    "owner": "Владелец MessageBox",
+    "backupRestore": "deferred_to_owner",
+    "cutover": "deferred_to_owner",
+    "rpoRto": "pending_release"
+  }
+}

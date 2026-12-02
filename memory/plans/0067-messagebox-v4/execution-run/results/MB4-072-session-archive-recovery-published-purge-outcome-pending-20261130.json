@@ -1,0 +1,92 @@
+{
+  "task": "MB4-072",
+  "at": "2026-11-30T00:32:30.874886+00:00",
+  "status": "blocked",
+  "fullTaskDone": false,
+  "executorOutcome": "DONE_SESSION_ARCHIVE_BROWSER_RECOVERY_PUBLISHED",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "workflow": "execution-run/owner-executor-self-review-20261129.md",
+  "result": "Применены шесть проверенных путей session-ui. На применённых байтах 7/7 Chromium→AppModule→PG, 16/16 Chromium с fixture и 9/9 Vitest, make check и демонтаж. Подтверждены чтение после 409, новый archive intent только после отдельного подтверждения и блокировка при unknown. Полная карточка ждёт public purge, owning archive-outcome read и совместную transfer/Calls приёмку.",
+  "evidence": {
+    "path": "prog/.cache/messagebox-v4/MB4-072/session-archive-browser-recovery-20261130/report.md",
+    "sha256": "58b9de3b465ade697d2a35fabc2762e58fb20dcf9d7e0c92b89e97b06af3daee"
+  },
+  "priorEvidence": "execution-run/results/MB4-072-current-session-archive-acceptance-20261128.json",
+  "synthetic": {
+    "migrationBatch": "052_001",
+    "appliedMigrations": 82,
+    "proxySerializes": false,
+    "peakBrowserApiRequests": 6,
+    "browserAppModule": {
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0,
+      "file": "browser-live-published/browser-results.json"
+    },
+    "browserFixture": {
+      "passed": 16,
+      "failed": 0,
+      "skipped": 0,
+      "file": "browser-browser-published/browser-results.json"
+    },
+    "vitest": {
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0,
+      "file": "unit-output/published/summary.json"
+    },
+    "makeCheck": {
+      "exit": 0,
+      "file": "candidate-check-004.log"
+    },
+    "baselineUncontrolled": {
+      "passed": 3,
+      "failed": 3,
+      "makeExit": 2,
+      "file": "browser-live-baseline/browser-results.json"
+    },
+    "baselineHeldWriter": {
+      "passed": 0,
+      "failed": 1,
+      "makeExit": 2,
+      "file": "browser-live-baseline-transfer-002/browser-results.json"
+    }
+  },
+  "publication": {
+    "workingTreePaths": {
+      "apps/web/src/features/session-ui/api/requests.ts": "64ecc93b8fae782178315ffeac5fe673eee79e6c54434230a6436311203f7be0",
+      "apps/web/src/features/session-ui/index.ts": "8e29fea622d6b7454f954db1bbfa901df55cef95848994ec4db38ced4f0cf355",
+      "apps/web/src/features/session-ui/model/use-state.ts": "36931ab6b6c1d6f3f002c6ea2d04734e4998fd03d89ba90c73c5042328ec4c03",
+      "apps/web/src/features/session-ui/ui/View.spec.tsx": "d34a84ad3aebd6c714e7561cac2d63f2de3c7a5926a1221f9151e83150c9d81d",
+      "apps/web/src/features/session-ui/ui/View.tsx": "f7f9314228bc71119356559e072fb22071af20d3a85bd0a4b481fc69e4ff3add",
+      "apps/web/src/pages/session-ui/Page.tsx": "040b2c41f4431fa0d4c595b4c3bec1f11c77076c8531ef6b2a25ecc759afc627"
+    },
+    "sourcePathsVerified": 1261,
+    "reverseCheckExit": 0,
+    "file": "publication.log"
+  },
+  "remaining": [
+    {
+      "criteria": "D1/D3 UI-032 FR-022",
+      "owner": "MB4-042/D13 и владелец",
+      "blocker": "Публичный purge возвращает 400 VALIDATION_FAILED и ждёт штатной композиции и допуска."
+    },
+    {
+      "criteria": "D2 UI-032 FR-022",
+      "owner": "Messaging/MB4-042 и владелец",
+      "blocker": "Авторизованное durable чтение исхода archive/delete по исходному ключу требует отдельного контракта."
+    },
+    {
+      "criteria": "T1/T2 UI-009/010 FR-011",
+      "owner": "MB4-036/077",
+      "blocker": "Совместный сквозной transfer, исторический ACL и первый Calls после нового channel consent."
+    }
+  ],
+  "realChecks": "deferred_to_owner",
+  "runtimeResourcesRemaining": {
+    "containers": 0,
+    "networks": 0,
+    "volumes": 0
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "lib": ["es2024", "dom", "dom.iterable"],
+    "jsx": "react-jsx",
+    "types": ["vite/client", "node"],
+    // Use @app/contracts sources directly (its "source" export condition).
+    "customConditions": ["source"],
+    // CSS Modules are typed as index signatures; allow `styles.form`.
+    "noPropertyAccessFromIndexSignature": false,
+    "erasableSyntaxOnly": true,
+    "noEmit": true
+  },
+  "include": ["src", "vite.config.ts"]
+}

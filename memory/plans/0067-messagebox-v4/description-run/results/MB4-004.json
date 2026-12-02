@@ -1,0 +1,158 @@
+{
+  "taskId": "MB4-004",
+  "authorAgent": "/root/describe_mb4_004",
+  "requestedModel": "gpt-6-astra",
+  "requestedEffort": "ultra",
+  "actualModelAttestation": "not_available",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "changedFiles": [
+    "prog/memory/plans/0067-messagebox-v4/tasks/MB4-004.md",
+    "prog/memory/plans/0067-messagebox-v4/description-run/results/MB4-004.json"
+  ],
+  "artifactSha256": {
+    "prog/memory/plans/0067-messagebox-v4/tasks/MB4-004.md": "e2b976460cd6f24ecb286dd957c7b658d40e83d31d9fc79c8c41989cb0485a17"
+  },
+  "checks": [
+    {
+      "name": "ssh_host_cwd",
+      "status": "PASS",
+      "evidence": {
+        "host": "vladimir-CompName",
+        "cwd": "/home/vladimir/Documents/MessageBoxV4+"
+      }
+    },
+    {
+      "name": "applicable_instructions",
+      "status": "PASS",
+      "evidence": "Read /home/vladimir/AGENTS.md and prog/AGENTS.md; checked ancestor/nested AGENTS paths; read brief, workflow, task template, project/status, active plan, relevant architecture/database/security rules."
+    },
+    {
+      "name": "four_exact_sections",
+      "status": "PASS",
+      "evidence": [
+        "Goal",
+        "Scope",
+        "Constraints",
+        "Done when"
+      ]
+    },
+    {
+      "name": "registry_identity_traceability",
+      "status": "PASS",
+      "evidence": {
+        "id": "MB4-004",
+        "title": "Утвердить роли, организации и пересечение dialog scope",
+        "status": "awaiting_decision",
+        "dependencies": [
+          "MB4-002",
+          "MB4-003"
+        ],
+        "requirements": [
+          "FR-003",
+          "FR-011",
+          "FR-016",
+          "FR-021"
+        ],
+        "capabilities": [
+          "INT-002",
+          "INT-004",
+          "TARGET-007"
+        ]
+      }
+    },
+    {
+      "name": "complete_audit_criteria_verbatim",
+      "status": "PASS",
+      "evidence": [
+        "INT-002",
+        "INT-004",
+        "TARGET-007"
+      ]
+    },
+    {
+      "name": "markdown_local_links",
+      "status": "PASS",
+      "evidence": {
+        "checkedLinks": 20,
+        "missing": []
+      }
+    },
+    {
+      "name": "own_baseline_precondition",
+      "status": "PASS",
+      "evidence": "Original MB4-004.md matched description-run/baseline/tasks/MB4-004.md before write."
+    },
+    {
+      "name": "tasks_registry_unchanged",
+      "status": "PASS",
+      "evidence": {
+        "sha256Before": "95f65fea9b8c47c44611cc5f4d17d28ec50dddabd6fe9d4de0a9d518c93e1068",
+        "sha256After": "95f65fea9b8c47c44611cc5f4d17d28ec50dddabd6fe9d4de0a9d518c93e1068"
+      }
+    },
+    {
+      "name": "write_readback",
+      "status": "PASS",
+      "evidence": "Saved task matches authored content exactly."
+    },
+    {
+      "name": "document_whitespace",
+      "status": "PASS",
+      "evidence": "Every Markdown line has no trailing whitespace; file ends with newline; checked actual content including untracked file."
+    },
+    {
+      "name": "scoped_git_diff_check",
+      "status": "PASS",
+      "command": "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && git -C prog diff --check -- memory/plans/0067-messagebox-v4/tasks/MB4-004.md memory/plans/0067-messagebox-v4/description-run/results/MB4-004.json'",
+      "evidence": {
+        "exitCode": 0,
+        "output": "",
+        "limitation": "git diff alone omits untracked content; explicit document whitespace check also performed"
+      }
+    },
+    {
+      "name": "receipt_json_and_sha256",
+      "status": "PASS",
+      "evidence": {
+        "requiredFields": [
+          "taskId",
+          "authorAgent",
+          "requestedModel",
+          "requestedEffort",
+          "actualModelAttestation",
+          "host",
+          "cwd",
+          "changedFiles",
+          "artifactSha256",
+          "checks",
+          "limitations",
+          "proposals"
+        ],
+        "taskSha256": "e2b976460cd6f24ecb286dd957c7b658d40e83d31d9fc79c8c41989cb0485a17"
+      }
+    },
+    {
+      "name": "future_paths_not_existing",
+      "status": "PASS",
+      "evidence": [
+        "memory/decisions/0067-messagebox-role-scope.md",
+        "memory/plans/0067-messagebox-v4/decision-records/role-scope.md"
+      ]
+    }
+  ],
+  "limitations": [
+    "D02 remains awaiting_decision; owner approval and implementation authorization are absent.",
+    "Future role-scope ADR and decision-record are absent; dependency outputs MB4-002/003 are future inputs, not assumed accepted.",
+    "the-playbook-v3.md and the-playbook-v3.1.md are absent in target ROOT.",
+    "No source re-audit, product/runtime/Docker/DB/tests/live traffic/commit/cleanup performed; acceptance is document-only.",
+    "Product harness/Make targets are not verified; MB4-021 and MB4-015 gates are stated for later implementation.",
+    "Actual model/effort attestation is unavailable."
+  ],
+  "proposals": [
+    "Future two-file D02 structure: canonical ADR plus detailed role/action/ACL matrix and owner approval record.",
+    "Tenant-organization cardinality, owner representation, legacy admin mapping, membership cardinality and connector-admin boundary are options for owner decision, not accepted contracts.",
+    "Role, revoke and last-owner race cases define expected semantics; exact locking/API/error contracts remain downstream decisions.",
+    "No DAG, paths in immutable registry, business scope, or approval gates were changed."
+  ]
+}

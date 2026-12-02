@@ -1,0 +1,35 @@
+{
+  "task": "MB4-037",
+  "at": "2026-11-13T10:15:04.539542+00:00",
+  "status": "ACCEPTED_OWN_BACKEND_CONSUMER_HANDOFF",
+  "publicPorts": {
+    "localHTTP": "POST /api/v1/conversations/:conversationId/bind; strict source/account/sourceCAS+existingtargetCAS OR new display_name/phones, idempotency_key; no-store",
+    "contracts": "@app/contracts MessageBoxContactBindingParams/Request/Response; phones exact existing signed64 Contacts codec",
+    "sameScope": "Messaging public ContactBindingFacade.executeInScope +prepareContactBinding +BindingExecution. Planning immutableDATAONLY, no grant/permit. Allocate targetID beforecompleteouterplan; genuine same-scopeAccessContext, T10S/T20selectedAccountS/sortedSourceTargetT30X/T50actorKeyX mandatory. Outerworkflowowns terminalauthentication/commit/lifecycle, no nestedTX/cookiefallback."
+  },
+  "semantics": [
+    "Initialsamegroup manager/supervisor/admin bind; contactrebind/crossgroup ADMINONLY even dualgroupmanager",
+    "Firsteffect source+existingtarget freshACL; newcontact same originalscope sourceboundgenuinegrant exactsourcegroup INCLUDINGNULL",
+    "Replay ownactorledger/fingerprint +actualroute→savedtarget +freshTARGETACL, no naturallylostsourceACL; hidden currenttarget denies withoutstoredprojection",
+    "Bothsubject version/assignment/generation increment; requiresAcktrue and actualpostmove route snapshots bothsubjects; original036consumer newexactack required, notDispatchPermit",
+    "Conversation/currentmessage subject move only; canonicalIDs/accountScopedexternalIDs/author/time/attachmentIDs/establishedsession/historygroups immutable",
+    "Only sourceunassignedNULL plusmessage sessionNULL/historyNULL gets targethistorygroup (narrowbindexception); compatible ACTIVE sourceconversation session relocates sameID/group/owner, otherwiseclosesbinding iftargetactive/differentgroup; closedhistory neverrelocates; contactsource unrelatedactive remains",
+    "Media ownscope relocatesselectedroute descriptors and updatesbothcurrentgenerations preservingIDs/message/conversation/account/kind/time",
+    "Audit conversation.bind/rebind optionalSAVEPOINT D13failed_safe truthful; ledger+2changeintents mandatorysamecommit/replaynoextraeffects",
+    "COMMITunknown recovery sameoriginalkey, no automaticfresh-keymutation. Response safeoutcome onlyconversation/target/version +freshcurrent+contact ORaccess_revokedonly"
+  ],
+  "forwardOwners": {
+    "MB4-042": "Archive/purge must preserve command/provenance/replay semantics and affectedhistory/media boundaries",
+    "MB4-043/048": "Actualingestroute rediscovery andbind/ingestrace proof UNVERIFIED; no fakeproducer",
+    "MB4-040/047": "Actualenqueue/dispatch must validate fresh generation/assignment/session/consent; actualstalequeuedSend proofUNVERIFIED",
+    "MB4-065": "Realcallhistory/liveparticipant absent; currentphysicalcallcatalogguard intentionallyfailclosed untilgenuineparticipant. Probe onlyreadiness evidence.",
+    "MB4-071/083": "Actualcabinet/embedUX, atomicexternalmapping/scope revision andlatecursor/media/draft/response cleanup UNVERIFIED. PublicinScope isonlybackend primitive, restrictedoldcontext cannotupgrade byselectors."
+  },
+  "canonical": {
+    "batch": "037_001",
+    "tables": 39,
+    "migrations": 26,
+    "receiptSha256": "86ff8f3641d4674c5cc58c96e7cf2c11cf8ecd64f9f3fb5816066ec36c088eaa"
+  },
+  "noReverseConsumerDoneGate": true
+}

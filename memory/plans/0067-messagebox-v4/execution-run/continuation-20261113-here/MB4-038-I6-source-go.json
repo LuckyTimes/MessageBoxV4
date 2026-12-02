@@ -1,0 +1,83 @@
+{
+  "task": "MB4-038",
+  "at": "2026-11-13T21:45:47.780225+00:00",
+  "status": "I6_SOURCE_AND_TARGETED_QUALITY_APPROVED",
+  "executor": "/root/finish_mb4_038_here",
+  "decisionMaker": "root delegated scopedtechnicalapproval",
+  "proposal": {
+    "path": "prog/.cache/messagebox-v4/MB4-038/continuation-20261113-here/preflight-001.json",
+    "sha256": "520ed860042f48c05c3d35a63312c5115a86f147f6ecfb3c1210eca85701a9df"
+  },
+  "paths": [
+    {
+      "path": "prog/apps/api/test/fixtures/history-http.ts",
+      "exists": true,
+      "sha256": "e133a5fce5a9462228f2a3553c8cd24f1c9e23a7cf875f75cf4e60a72d9c57f2"
+    },
+    {
+      "path": "prog/apps/api/test/fixtures/history-closure.ts",
+      "exists": true,
+      "sha256": "574a2b3b58f37c2050791eef8851cd074e7f1c05d4da18731fa1aa4ca4e32285"
+    },
+    {
+      "path": "prog/apps/api/test/fixtures/history-access-fixtures.ts",
+      "exists": false,
+      "sha256": null
+    },
+    {
+      "path": "prog/apps/api/test/fixtures/history-context-writer.ts",
+      "exists": false,
+      "sha256": null
+    },
+    {
+      "path": "prog/apps/api/test/integration/history-http-privacy.spec.ts",
+      "exists": false,
+      "sha256": null
+    },
+    {
+      "path": "prog/apps/api/test/integration/history-http-cursor-context.spec.ts",
+      "exists": false,
+      "sha256": null
+    }
+  ],
+  "cases": [
+    "manager allowed current and historical group",
+    "supervisor allowed current and historical group",
+    "tenant admin historical access",
+    "closed disallowed session omits messages and both markers",
+    "current group transfer does not grant old group history",
+    "linked old-subject session retains original group ACL",
+    "other tenant subject uniform denial",
+    "same external ID across accounts stays distinct",
+    "ungrouped current subject requires permitted account",
+    "sessionless history group remains constrained",
+    "hidden-only history gives empty metadata",
+    "hidden >50 facts do not consume visible page quotas",
+    "other tenant",
+    "other user",
+    "other subject",
+    "role change",
+    "access revision",
+    "workspace lifecycle revision",
+    "membership revision",
+    "credential revision",
+    "authentication revision",
+    "subject version",
+    "dialog generation",
+    "messenger filter",
+    "include_calls mode",
+    "Access config version",
+    "subject assignment version",
+    "account provider",
+    "account config version",
+    "account generation",
+    "effective cutoff",
+    "local session revoke",
+    "membership disable",
+    "workspace disable",
+    "current resource denial precedes stale cursor"
+  ],
+  "constraints": "No product/schema/shared exports writes. No DDL, new config/dependency, build or functional runtime. Existing5000ms test/hook/HTTP/lock/retry limits preserved. Exact assertions/status derived from current contracts and real authority; no fake authorization. Malformed cursor already covered primary, not repeated.",
+  "guards": "Finite tracked synthetic ownIDs only; contextwriter requires genuineauthoritylocks,rowCount1 and revalidation; no authstub. Historical retainedPASS not currentallpins claim. Root source+quality review before native runtime. No priorpassingcase repeat, no skip/only/bounds weakening; causal sourcecorrections in exact6 permitted.",
+  "remaining": "J native races/fault/inScope separatestage required; downstreamUI/calls not reversegate."
+}

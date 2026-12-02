@@ -1,0 +1,122 @@
+{
+  "taskId": "MB4-014",
+  "authorAgent": "/root/describe_mb4_014",
+  "requestedModel": "gpt-6-astra",
+  "requestedEffort": "ultra",
+  "actualModelAttestation": "not_available",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "completedAt": "2026-11-09T14:10:31.159019+00:00",
+  "changedFiles": [
+    "prog/memory/plans/0067-messagebox-v4/tasks/MB4-014.md",
+    "prog/memory/plans/0067-messagebox-v4/description-run/results/MB4-014.json"
+  ],
+  "artifactPath": "prog/memory/plans/0067-messagebox-v4/tasks/MB4-014.md",
+  "artifactSha256": "985d5268e3195228204839251030ac872d95ff6c99b01e4bb23b2dfe807f98a0",
+  "checks": [
+    {
+      "name": "ssh_host_cwd_and_rules",
+      "status": "PASS",
+      "scope": "documentation_only",
+      "evidence": "Direct SSH verified hostname/pwd; full /home/vladimir/AGENTS.md, prog/AGENTS.md and description brief read. Applicable intermediate AGENTS absent."
+    },
+    {
+      "name": "required_sections",
+      "status": "PASS",
+      "method": "Inline Python3 over SSH: exact H2 sequence equality",
+      "evidence": [
+        "Goal",
+        "Scope",
+        "Constraints",
+        "Done when"
+      ]
+    },
+    {
+      "name": "immutable_metadata",
+      "status": "PASS",
+      "method": "Inline Python3 assertions against tasks.json",
+      "evidence": {
+        "id": "MB4-014",
+        "title": "Подготовить утверждённый MessageBox brief и scoped foundation",
+        "status": "planned",
+        "dependencies": [
+          "MB4-001",
+          "MB4-002",
+          "MB4-013"
+        ],
+        "requirements": [
+          "FR-001",
+          "FR-025"
+        ],
+        "capabilities": [
+          "TARGET-001",
+          "TARGET-002"
+        ],
+        "futureWriteScope": [
+          "memory/project.md",
+          "memory/status.md",
+          "memory/plans/0067-messagebox-v4/implementation-foundation.md"
+        ]
+      }
+    },
+    {
+      "name": "original_audit_criteria",
+      "status": "PASS",
+      "method": "Every auditCriteria.criterion is a verbatim substring; original entire audit block retained with heading depth changed",
+      "evidence": [
+        "TARGET-001",
+        "TARGET-002"
+      ]
+    },
+    {
+      "name": "markdown_links",
+      "status": "PASS",
+      "method": "Resolve every relative Markdown target from taskfile directory and assert exists",
+      "evidence": {
+        "checked": 8,
+        "missing": []
+      }
+    },
+    {
+      "name": "future_paths_honest",
+      "status": "PASS",
+      "method": "Path.exists on six dependency decision artifacts and foundation path",
+      "evidence": "All seven absent and explicitly identified as future artifacts; project.md/status.md already exist."
+    },
+    {
+      "name": "registry_unchanged",
+      "status": "PASS",
+      "method": "SHA-256 equality to pre-edit registry digest",
+      "evidence": "95f65fea9b8c47c44611cc5f4d17d28ec50dddabd6fe9d4de0a9d518c93e1068"
+    },
+    {
+      "name": "document_whitespace_and_fences",
+      "status": "PASS",
+      "method": "Inline Python3 checks every taskfile line for trailing whitespace, final newline and balanced code fences; includes untracked file contents"
+    },
+    {
+      "name": "scoped_git_diff_check",
+      "status": "PASS",
+      "command": "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && git -C prog diff --check -- memory/plans/0067-messagebox-v4/tasks/MB4-014.md memory/plans/0067-messagebox-v4/description-run/results/MB4-014.json'",
+      "exitCode": 0,
+      "evidence": "No output; untracked content separately checked by Python."
+    },
+    {
+      "name": "product_execution",
+      "status": "NOT RUN",
+      "evidence": "No implementation, services, Docker, DB, test suites, live providers, dependency installation, commit or cleanup. Future brief approval remains unverified."
+    }
+  ],
+  "limitations": [
+    "Actual model/reasoning attestation is not available; only requested parameters recorded.",
+    "the-playbook-v3.md and the-playbook-v3.1.md absent in ROOT and prog; no external project rules substituted.",
+    "MB4-001/002/013 future decision files and implementation-foundation.md absent; no dependency decisions or approval gates closed.",
+    "Current project brief remains DRAFT, implementation status planned; document checks do not constitute product acceptance or owner approval.",
+    "Historical V3 SHA/target HEAD/dirty counts retained as audit evidence, not presented as a new runtime validation.",
+    "Only assigned taskfile and result JSON written by this agent; shared status and registry are coordinator-owned."
+  ],
+  "proposals": [
+    "Future implementation-foundation.md remains a proposed path from immutable task scope, with document-only evidence and bounded milestones.",
+    "Record explicit approval source/revision, single writer for shared status, and input revision comparison before final document synchronization; no new DAG edge or architecture decision."
+  ]
+}

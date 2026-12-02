@@ -1,0 +1,22 @@
+{
+  "task": "MB4-045",
+  "at": "2026-11-13T19:20:39.615340+00:00",
+  "status": "APPROVED_CAUSAL_SOURCE7_AND_TARGETED_QUALITY",
+  "executor": "/root/finish_mb4_045_here",
+  "pathsRelativeProg": [
+    "apps/api/src/modules/administration/application/provider-account-administration.use-case.ts",
+    "apps/api/src/modules/access/application/access-initialization.facade.ts",
+    "apps/api/src/modules/access/application/current-access-initialization.facade.ts",
+    "apps/api/src/modules/access/application/initial-account-access-writer.ts",
+    "apps/api/src/modules/access/access.module.ts",
+    "apps/api/test/integration/provider-account-initialization.spec.ts",
+    "apps/api/test/fixtures/provider-account-administration-closure.ts"
+  ],
+  "decisionMaker": "root delegated routine technical scope approval under ownercompletionrequest",
+  "contract": "Native publiccreate must initialize initial account Access state atomically in same existing scope. Access owner handles ownstate; no cycle/deepimport/foreignSQL/schema/endpoint. Validate genuine current cookie/tenant_admin/tenant, accountID and T10X/T20X; finalize authority change exactlyonce with capturedrevision. Existing GET stays failclosed.",
+  "regression": "ONE actualHTTP regression create201 -> immediate policyGET200 initialversion1 emptygroups -> actualgroupassignmentsuccess; injected failure after real initialization rolls back both owners including authority revision. No synthetic browserseed workaround.",
+  "limits": "Preserve existing bounds/guards/failurehistory/owncleanup; immutable logs under owncache. Targeted quality permitted; submit source review and proposed exactbuild/runtime command before runtime. No globalcheck until069finished.",
+  "priorEvidence": "Historical51logicalPASS retained; productiondelta invalidates affectedcreate proof only; do not blindlyrerun unchanged cases.",
+  "sharedMemory": "rootonly",
+  "next": "Corrected045 acceptance then resume069"
+}

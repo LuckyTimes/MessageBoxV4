@@ -1,0 +1,77 @@
+{
+  "task": "MB4-027",
+  "status": "MEMBERSHIP_LIST_PERMISSION_READY",
+  "acceptanceComplete": false,
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "decisionSha256": "4d33c1d6ae621f25bde3b9f246dfd1e98955b62c0f79a56912fbd31d2d2d1d83",
+  "changedPaths": {
+    "prog/apps/api/src/modules/access/application/access-policy.ts": "6929397ce88bbc5deec4ac93661a8479c73451cc751ec8993ec4f7dd838d6184",
+    "prog/apps/api/src/modules/access/infrastructure/access-policy-adapter.ts": "fd4c6d60020d2b39a4cc208be0f36b72da89b8d6c951b8c41b390aa5fa1bbc28",
+    "prog/apps/api/test/integration/membership-list-permission.spec.ts": "a69a0d7782ac5834b06eb6086fac1c19cc2669ffdf750079ce129761f3272633"
+  },
+  "preservedPath": {
+    "prog/apps/api/test/integration/access-policy.spec.ts": "b919945b3cde1137f1b6c75ed774b649401efb988ce1ffdd4c47811060d65289"
+  },
+  "contract": {
+    "operation": "membership_list",
+    "targets": "empty",
+    "mode": "rank10 shared",
+    "role": "current tenant_admin owner or nonowner; actual current local_cookie only",
+    "permission": "opaque same live scope; revalidate after downstream I/O before releasing projection",
+    "denials": "unknown/prototype operation, manager/supervisor, stale disabled/revoked/suspended state, foreign/copied/closed scope or reconstructed context/token",
+    "invariants": "Membership mutation exclusive lock and protected owner gate preserved",
+    "directory": "025 owns implementation; coordinator explicitly approved safe directory login email in decision, not implicit DTO authority. No credential/revision/session disclosure."
+  },
+  "checks": [
+    {
+      "command": "make -C prog SHELL=/bin/sh test F=apps/api/test/integration/membership-list-permission.spec.ts TASK_ID=MB4-027 RUN_ID=completion-directory-final SEED=MB4-D10-1",
+      "status": "PASS",
+      "passed": 13,
+      "failed": 0,
+      "skipped": 0,
+      "sourceDrift": [],
+      "summary": "prog/.cache/messagebox-v4/MB4-027/completion-directory-final/summary.json",
+      "sha256": "ebab5273b0b9d0f47ce99127422ca1398a2d028f82172ce69d726baa27421b70"
+    },
+    {
+      "command": "make -C prog SHELL=/bin/sh test F=apps/api/test/integration/access-policy.spec.ts TASK_ID=MB4-027 RUN_ID=completion-admin-regression SEED=MB4-D10-1",
+      "status": "PASS",
+      "passed": 15,
+      "failed": 0,
+      "skipped": 0,
+      "sourceDrift": [],
+      "summary": "prog/.cache/messagebox-v4/MB4-027/completion-admin-regression/summary.json",
+      "sha256": "0f05750d3ec5160bec203cc8f49b646a6633b3a8d907eb9f93283532b9647cf0"
+    },
+    {
+      "command": "make -C prog SHELL=/bin/sh mb4-api-check",
+      "status": "PASS",
+      "exitCode": 0,
+      "scope": "API production/test types + full API eslint",
+      "log": "prog/.cache/messagebox-v4/MB4-027/completion-20261111/api-check-2.log",
+      "sha256": "92eb9d90601123ef93fcb48ec061a05f2a7fc413307c52a8e6d4c697ba805c5a"
+    },
+    {
+      "command": "git -C prog diff --check -- exact four approved paths",
+      "status": "PASS"
+    }
+  ],
+  "attemptHistory": [
+    "First added suite23/26: disabled/revoked inner denial expected correctly but surrounding runner commit also denied; corrected outer expectation and explicit expect.fail if revalidation accepts. Suspend error corrected from ACCESS_DENIED to owning RESOURCE_UNAVAILABLE. No production behavior weakening.",
+    "Intermediate corrected26/26 PASS zero drift preserved completion-directory-2.",
+    "First API gate types PASS, lint failed complexity11 and spec432lines. Approved split preserved original spec exact hash; finite typed own-key map replaces switch. Added prototype key cases. Final13+15 PASS."
+  ],
+  "limits": [
+    "Permission milestone only; GET directory/pagination/email projection belongs025 and not yet proved by this suite",
+    "Direct synthetic administration SQL fault injection demonstrates fresh lookup after await, not a claim of legitimate write under shared fence or new two-order concurrency evidence",
+    "Full027 session-resource acceptance, platform workflow and trusted integration seam remain per proposal acceptanceMap",
+    "No migration/025/028 source edits, shared metadata edits, commits, real traffic or customer data"
+  ],
+  "lease": {
+    "source": "RELEASED",
+    "runtime": "RELEASED",
+    "activeCommands": 0
+  },
+  "inputManifest": "prog/.cache/messagebox-v4/MB4-027/completion-20261111/final-inputs.sha256"
+}

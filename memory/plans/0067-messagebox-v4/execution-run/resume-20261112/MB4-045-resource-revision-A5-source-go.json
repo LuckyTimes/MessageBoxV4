@@ -1,0 +1,46 @@
+{
+  "task": "MB4-045",
+  "status": "A5_SOURCE_AND_TARGETED_QUALITY_AUTHORIZED",
+  "at": "2026-11-13T13:56:09.317221+00:00",
+  "decisionMaker": "coordinator /root under approved brief and owner scoped completion request",
+  "preflight": {
+    "path": "prog/.cache/messagebox-v4/MB4-045/finish-20261113/preflight.json",
+    "sha256": "33167a8f540075ec9b0259ddbeaed217521d269b825e1cd8c7f8f17a27117c34"
+  },
+  "paths": [
+    {
+      "path": "prog/apps/api/src/modules/connections/domain/provider-accounts.ts",
+      "sha256": "bb27f109057cb9725db31576df242d13a91ee191a5a55b841e59cb667f0c5d37"
+    },
+    {
+      "path": "prog/apps/api/src/modules/connections/infrastructure/persistence/provider-accounts.table.ts",
+      "sha256": "f4b04bc9180c8dd0e1713dad728683dd9cccbdcebbd581164cb2d86526f56ed2"
+    },
+    {
+      "path": "prog/apps/api/src/modules/connections/infrastructure/persistence/provider-accounts.mapper.ts",
+      "sha256": "e058c76b3285193c665fc42350b9a14cb4a0317521f18b5679f121c696f06ea2"
+    },
+    {
+      "path": "prog/apps/api/src/modules/connections/infrastructure/persistence/drizzle-provider-accounts.repository.ts",
+      "sha256": "8d6d980f5d69d1cf8716e4bd57d2657549b598205d2602cc13e330cdaf6e4d25"
+    },
+    {
+      "path": "prog/memory/decisions/0067-045-account-resource-revision.md",
+      "sha256": null
+    }
+  ],
+  "approvedContract": [
+    "Required private ProviderAccount.resourceRevision, safe positive integer. Genuine creation config0/generation0/resource1; no runtime default or config+1/generation+1/hash/timestamp.",
+    "Schema bigint number notNull default1 plus CHECK 1..9007199254740991. Actual default/backfill creation is later tool-generated reviewed migration, not hand SQL; source phase does not alter DB.",
+    "Effective enabled/archive transition advances resourceRevision with config/generation and stop intent in same current T10X/T20X owning transaction. Rename changes config only because protected resource projection excludes name. No-op/rollback unchanged.",
+    "Repository UPDATE includes current resourceRevision CAS alongside config/generation and writes next revision. Overflow failclosed before writes; mapper rejects absent/invalid revision without coercion.",
+    "Future genuine connector/company/nativeAccount/credentialRef/profile/nativeConnected mutations must advance revision atomically; no fake writer or synthetic seed claimed production transition.",
+    "Preserve038 acceptMessagesAfter, old policy/current-send/history reader behavior, all unrelated dirty files and existing acceptance history."
+  ],
+  "commands": [
+    "make -C prog SHELL=/bin/sh mb4-api-check"
+  ],
+  "ownCache": "prog/.cache/messagebox-v4/MB4-045/finish-20261113/",
+  "limits": "<=300physical/file, <=50function, complexity<=10,depth<=3,params<=4; no unsafe casts/any/suppressions; no test or runtime bound changes",
+  "laterGate": "No build/runtime/GEN/APPLY yet; source-only DB remains038_001. Return source receipt exactbefore/afterpins/qualitylogwhitelist and concrete newfixture/spec proposal. Preserve oldfailures and do not rerun unchanged suites."
+}

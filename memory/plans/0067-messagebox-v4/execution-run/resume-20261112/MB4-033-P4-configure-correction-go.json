@@ -1,0 +1,15 @@
+{
+  "task": "MB4-033",
+  "status": "GO_REAL_MODULE_CONFIGURE_MIDDLEWARE_WITHOUT_DECORATOR_SYNTAX",
+  "at": "2026-11-12T12:06:55.388139+00:00",
+  "priorFailure": {
+    "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-033-P4-capture-runtime-3-result.json",
+    "sha256": "7ae3a11b4282838c429b316f26807db21645616d32eca02986645cec0f7db50f"
+  },
+  "sourcePath": "prog/apps/api/test/fixtures/contact-phone-capture.ts",
+  "verifiedFacts": "Root read actual ESLint config allowWithDecorator:true and actualrule defaults allowStaticOnly:false, allowEmpty:false; purestatic DynamicModule.register class would fail, do NOTuse it. Root read installedNest NestModule.configure, MiddlewareConsumer.apply(...functions).forRoutes(controller) types; realconfigure is supported, meaningful instancebehavior.",
+  "correction": "Use genuine module instance configure(consumer:MiddlewareConsumer):void to register the REAL bodyreplacement observationmiddleware through consumer.apply(...).forRoutes(CaptureProbeController). Moduleclass has realconfigure implementation used byNest, no dummy members/noop lifecycle/static-only wrapper. Define per-fixturemoduleclass within open function closing over thatfixtureobservation or equivalent genuinelyDIowned observation; imperatively apply Module({controllers:[CaptureProbeController]})(Moduleclass), no decorator syntax. Controller/method/parameter imperativedecorators stay as successfulv2. Remove global app.use(replaceBody(...)) so observation appliedonce.",
+  "middlewarePath": "ForRoutes alreadyrestricts targetcontactroute; module-mountedmiddleware maysee strippedrequest.url. Do not falselyskip observation on itsglobalexactURLguard; bind routeonly via installedNestcontroller mapping and retain POSTguard ifneeded. Public nativeparser/capture/bodybinder still installedglobally BEFORE app.init/listen, then replacement actual middleware, thencontroller helper. Positivecapture mustbeobserved before replacement denial; no fakeprivate markers.",
+  "commands": "Sameonefixtureexactsinglefileformat+lint, then freshcapturerun4 with same2assertions. NoBuild/DB/globalconfig/otherpath changes. Verify installedmiddleware registration implementation if ordering unclear before actualrun; no APIguessing.",
+  "history": "Preserve1selectionFAIL,2PASS actualbeforelintfix,3classsyntaxselectionFAIL. No successfulunchangednewscenario counting. Report actualnewsource/causalpins/prod398dist451 stable. Stop onactualfailure; no unassignedautoretry. AllpermanentSSHlocal and<=300/50/10 rules unchanged."
+}

@@ -1,0 +1,50 @@
+{
+  "task": "MB4-034",
+  "status": "APPROVED_B_CANONICAL_RECORDED_ATTACHMENT_PRESENCE",
+  "at": "2026-11-13T01:35:50.117393+00:00",
+  "proposal": {
+    "path": "prog/.cache/messagebox-v4/MB4-034/sequential-20261113/attachment-presence-proposal.json",
+    "sha256": "4b24e370f7eee13bd1cebb763f4114b605c9f2a4c6a52c34e89a508803348fdc"
+  },
+  "decision": {
+    "path": "prog/memory/decisions/0067-034-attachment-reference-preview.md",
+    "sha256": "279b2e733d0153f697550aae9ffff2f9e5973539769683d071785afe2c50d277"
+  },
+  "choice": "B; reference presence is not bytes availability/permission; single SQL ACL snapshot retained.",
+  "approvedMilestones": [
+    {
+      "name": "B1-owner-schema-public",
+      "paths": [
+        "apps/api/src/modules/media/domain/attachment-descriptors.ts",
+        "apps/api/src/modules/media/application/attachment-reference.facade.ts",
+        "apps/api/src/modules/media/infrastructure/attachment-reference.adapter.ts",
+        "apps/api/src/modules/media/infrastructure/persistence/attachments.table.ts",
+        "apps/api/src/modules/media/media.module.ts",
+        "apps/api/src/modules/media/index.ts",
+        "apps/api/src/modules/messaging/infrastructure/persistence/messages.table.ts",
+        "scripts/database/security-inventory.json"
+      ]
+    },
+    {
+      "name": "B2-reference-writer-and-preview",
+      "paths": [
+        "apps/api/src/modules/messaging/application/message-attachment-references.facade.ts",
+        "apps/api/src/modules/messaging/infrastructure/message-attachment-references.adapter.ts",
+        "apps/api/src/modules/messaging/messaging.module.ts",
+        "apps/api/src/modules/messaging/index.ts",
+        "apps/api/src/modules/messaging/application/dialog-list.ts",
+        "apps/api/src/modules/messaging/infrastructure/persistence/dialog-list.query.ts",
+        "apps/api/src/modules/messaging/infrastructure/persistence/dialog-list.mapper.ts",
+        "packages/contracts/src/messagebox/dialog-list.ts"
+      ]
+    }
+  ],
+  "requiredComposition": "Messaging loads actual locked owner binding BEFORE Media stage, then actual owner INSERT+private same-scope one-use receipt consume+one-time empty-to-nonempty canonical ref CAS in same genuine transaction/connection. No caller IDs alone or new auth proof.",
+  "generatorReview": "Installed scripts/database/generate.mjs supports updateColumns and exact securityChanges hashes. No generator change required/approved.",
+  "security": "Media SELECT/INSERT only RLS/FORCE; messages SELECT/INSERT plus UPDATE(attachment_ids) column-only and tenant UPDATE policy. No table-wide UPDATE/history fields privilege, foreignFK/SQL, new authority issuer.",
+  "generation": "034_001 expected20SQL36tables; only neededMedia+messagecolumn/policy delta. Source stage approved; tool generation and generated review permitted, actual canonical apply requires root exact generated review first. Never admit unrelated Messaging.change_intents.",
+  "preservation": "Existing35 table old-column/count fingerprints must remain exact; message newcolumn is intended additive delta, do not compare full-row JSON and falsely claim unchanged. All other34table privileges unchanged; messages expected exact column privilege change only.",
+  "verification": "Actual owning facade/SQL refs/rollback/receipt negatives and realHTTP visible/hidden/foreign/cursor tests. No blanket rerun49; only necessary affected/new checks. Code/config/runtime bounds not weakened.",
+  "limitations": "Full058 lifecycle/048ingest real producer/bytes/download/native/UI remain downstream, not reverse gates.",
+  "rules": "Owner unlimited corrections; all project operations directSSHlocal rooted /home/vladimir/Documents/MessageBoxV4+, /bin/sh loginfalse, MakeDocker; noVMfiles/authtransfer/destructiveforeigncleanup."
+}

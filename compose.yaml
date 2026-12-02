@@ -1,0 +1,305 @@
+# Local development stack. Run through `make` (see `make help`).
+# Dev servers run from the tools image with the repo bind-mounted (watch mode).
+name: messageboxv4
+
+x-node-env: &node-env
+  HOME: /tmp/home
+  XDG_CACHE_HOME: /workspace/.cache
+  pnpm_config_registry: ${NPM_REGISTRY:-https://registry.npmjs.org/}
+  npm_config_registry: ${NPM_REGISTRY:-https://registry.npmjs.org/}
+  pnpm_config_store_dir: /workspace/.pnpm-store
+  CHOKIDAR_USEPOLLING: ${CHOKIDAR_USEPOLLING:-false}
+
+x-node: &node
+  image: messageboxv4-tools:local
+  platform: linux/amd64
+  user: '${HOST_UID:-1000}:${HOST_GID:-1000}'
+  working_dir: /workspace
+  volumes:
+    - .:/workspace
+  extra_hosts:
+    - host.docker.internal:host-gateway
+  init: true
+
+# Local synthetic profile. Use --env-file /dev/null and explicitly target dialog-gateway.
+# Supply DIALOG_INGRESS_INPUT_DIR with the generated TLS pair and asset list.
+x-dialog-node: &dialog-node
+  image: sha256:6d00ca9c1018b4f1cc45e11bb27439472e62c9fba9682a8a3b2f931b21c9fb53
+  platform: linux/amd64
+  profiles: [dialog-ingress-b]
+  pull_policy: never
+  init: true
+  user: '${HOST_UID:-1000}:${HOST_GID:-1000}'
+  volumes:
+    - ./node_modules:/workspace/node_modules:ro
+    - ./packages/contracts/dist:/workspace/packages/contracts/dist:ro
+    - ./packages/contracts/node_modules:/workspace/packages/contracts/node_modules:ro
+    - ./packages/contracts/package.json:/workspace/packages/contracts/package.json:ro
+    - ./apps/api/dist:/workspace/apps/api/dist:ro
+    - ./apps/api/node_modules:/workspace/apps/api/node_modules:ro
+    - ./apps/api/package.json:/workspace/apps/api/package.json:ro
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+
+x-dialog-nginx: &dialog-nginx
+  image: registry-1.docker.io/library/nginx@sha256:583b7f2fce1cdb8da5ad5c39ebd3c33b98b87d493190e548bdee1fa8c619c311
+  platform: linux/amd64
+  profiles: [dialog-ingress-b]
+  pull_policy: never
+  entrypoint: [nginx, -c, /fixture/nginx.conf]
+  command: ['-g', 'daemon off;']
+  logging:
+    driver: none
+  read_only: true
+  tmpfs: [/var/run, /var/cache/nginx]
+
+services:
+  dialog-gateway:
+    <<: *dialog-nginx
+    volumes:
+      - ./docker/gateway/dialog-ingress.conf:/fixture/nginx.conf:ro
+      - ./docker/gateway/dialog-request-admission.js:/fixture/dialog-request-admission.js:ro
+      - type: bind
+        source: ${DIALOG_INGRESS_INPUT_DIR:-./.dialog-ingress-input-required}/fixture.crt
+        target: /fixture/tls/fixture.crt
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ${DIALOG_INGRESS_INPUT_DIR:-./.dialog-ingress-input-required}/fixture.key
+        target: /fixture/tls/fixture.key
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ${DIALOG_INGRESS_INPUT_DIR:-./.dialog-ingress-input-required}/assets.json
+        target: /fixture/assets.json
+        read_only: true
+        bind: {create_host_path: false}
+    networks:
+      dialog-edge:
+        aliases: [gateway084.test, parent-a084.test, parent-b084.test, foreign084.test]
+      dialog-web-hop: {}
+      dialog-render-hop: {}
+      dialog-read-hop: {}
+    depends_on:
+      dialog-web:
+        condition: service_started
+      dialog-renderer:
+        condition: service_healthy
+      dialog-api:
+        condition: service_healthy
+
+  dialog-web:
+    <<: *dialog-nginx
+    volumes:
+      - ./apps/web/dist:/mounted-web:ro
+      - ./docker/gateway/dialog-web.conf:/fixture/nginx.conf:ro
+    networks: [dialog-web-hop]
+
+  dialog-renderer:
+    <<: *dialog-node
+    working_dir: /workspace
+    command: [node, docker/gateway/dialog-renderer.mjs]
+    volumes:
+      - ./node_modules:/workspace/node_modules:ro
+      - ./packages/contracts/dist:/workspace/packages/contracts/dist:ro
+      - ./packages/contracts/node_modules:/workspace/packages/contracts/node_modules:ro
+      - ./packages/contracts/package.json:/workspace/packages/contracts/package.json:ro
+      - ./apps/web/dist:/workspace/apps/web/dist:ro
+      - ./docker/gateway/dialog-renderer.mjs:/workspace/docker/gateway/dialog-renderer.mjs:ro
+    healthcheck:
+      test: [CMD, node, -e, "const s=require('node:net').connect(18080,'127.0.0.1');s.once('connect',()=>s.end());s.once('error',()=>process.exitCode=1)"]
+      interval: 1s
+      timeout: 2s
+      retries: 25
+    networks: [dialog-render-hop, dialog-validation-hop]
+    depends_on:
+      dialog-frame-validator:
+        condition: service_healthy
+
+  dialog-frame-validator:
+    <<: *dialog-node
+    working_dir: /workspace/apps/api
+    command: [node, dist/dialog-frame-validation.main.js]
+    environment:
+      NODE_ENV: test
+      PORT: '18080'
+      DATABASE_URL: postgres://mb4_runtime:mb4_fixture_runtime_only@dialog-db:15433/mb4_synthetic_verify?application_name=mb4084-frame
+    healthcheck:
+      test: [CMD, node, -e, "const s=require('node:net').connect(18080,'127.0.0.1');s.once('connect',()=>s.end());s.once('error',()=>process.exitCode=1)"]
+      interval: 1s
+      timeout: 2s
+      retries: 25
+    networks: [dialog-validation-hop, dialog-validator-db]
+    depends_on:
+      dialog-db:
+        condition: service_healthy
+
+  dialog-api:
+    <<: *dialog-node
+    working_dir: /workspace/apps/api
+    command: [node, dist/main.js]
+    tmpfs:
+      - /synthetic-media:rw,noexec,nosuid,nodev,mode=0700,uid=${HOST_UID:-1000},gid=${HOST_GID:-1000}
+    environment:
+      MESSAGEBOX_MEDIA_STORAGE_ROOT: /synthetic-media
+      NODE_ENV: test
+      PORT: '18081'
+      DATABASE_URL: postgres://mb4_runtime:mb4_fixture_runtime_only@dialog-db:15433/mb4_synthetic_verify?application_name=mb4084-api
+      LOCAL_AUTH_PUBLIC_ORIGIN: https://gateway084.test:8443
+      HISTORY_CURSOR_KEY: AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:18081/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 1s
+      timeout: 2s
+      retries: 25
+    networks: [dialog-read-hop, dialog-api-db]
+    depends_on:
+      dialog-db:
+        condition: service_healthy
+
+  dialog-db:
+    image: postgres:18-trixie@sha256:e3d24f6906d0760bf4da0dae872415391ededefad23fd471c47dc53b0ddf3c42
+    platform: linux/amd64
+    profiles: [dialog-ingress-b]
+    pull_policy: never
+    command: [postgres, -c, 'port=15433']
+    environment:
+      POSTGRES_USER: mb4_fixture_admin
+      POSTGRES_PASSWORD: mb4_fixture_admin_only
+      POSTGRES_DB: mb4_synthetic_verify
+    volumes:
+      - dialog-db-data:/var/lib/postgresql
+    healthcheck:
+      test: [CMD, pg_isready, -h, 127.0.0.1, -p, '15433', -U, mb4_fixture_admin, -d, mb4_synthetic_verify]
+      interval: 1s
+      timeout: 2s
+      retries: 30
+    networks: [dialog-api-db, dialog-validator-db]
+
+  tools:
+    <<: *node
+    profiles: [tools]
+    pull_policy: never
+    # Local bridge egress and address-pool blockers; tooling only (MB4-015).
+    network_mode: host
+    build:
+      context: .
+      dockerfile: docker/tools.Dockerfile
+      # Local Docker bridge cannot reach npm; scoped build-only network (MB4-015).
+      network: host
+      args:
+        NPM_REGISTRY: ${NPM_REGISTRY:-https://registry.npmjs.org/}
+      extra_hosts:
+        - host.docker.internal:host-gateway
+    environment:
+      <<: *node-env
+      DATABASE_URL: postgres://mb4_runtime:${MB4_RUNTIME_PASSWORD:-mb4_local_runtime}@127.0.0.1:${DB_PORT:-15432}/${POSTGRES_DB:-mb4_synthetic_dev}
+      DATABASE_MIGRATION_URL: postgres://mb4_migrator:${MB4_MIGRATION_PASSWORD:-mb4_local_migrator}@127.0.0.1:${DB_PORT:-15432}/${POSTGRES_DB:-mb4_synthetic_dev}
+
+  db:
+    image: messageboxv4-postgres:18.7-trixie-security
+    build:
+      context: .
+      dockerfile: docker/postgres.Dockerfile
+      network: host
+    pull_policy: build
+    platform: linux/amd64
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-app}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-app}
+      POSTGRES_DB: ${POSTGRES_DB:-mb4_synthetic_dev}
+    volumes:
+      # Postgres 18+: mount the PARENT dir (PGDATA is /var/lib/postgresql/18/docker).
+      - db-data:/var/lib/postgresql
+    ports:
+      - 127.0.0.1:${DB_PORT:-15432}:5432
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  api:
+    <<: *node
+    pull_policy: never
+    command:
+      - sh
+      - -c
+      - pnpm --filter @app/contracts run build && pnpm --filter @app/api run dev
+    environment:
+      <<: *node-env
+      NODE_ENV: development
+      PORT: '3000'
+      DATABASE_URL: postgres://mb4_runtime:${MB4_RUNTIME_PASSWORD:-mb4_local_runtime}@db:5432/${POSTGRES_DB:-mb4_synthetic_dev}
+      CORS_ORIGINS: ${CORS_ORIGINS:-}
+      PUBLIC_ORIGIN:
+      LOCAL_AUTH_PUBLIC_ORIGIN:
+      LOCAL_AUTH_RATE_KEY:
+      PROVISIONING_DEPLOYMENT_ID:
+      PROVISIONING_FINGERPRINT_ACTIVE_KEY_ID:
+      PROVISIONING_FINGERPRINT_KEYS:
+      MESSAGEBOX_PROVIDER_CAPABILITY_CONNECTORS: ${MESSAGEBOX_PROVIDER_CAPABILITY_CONNECTORS:-[]}
+      MESSAGEBOX_PROVIDER_RECEIPT_KEYS: ${MESSAGEBOX_PROVIDER_RECEIPT_KEYS:-}
+      LIST_CURSOR_KEY:
+      MESSAGEBOX_PROVIDER_AUTH_STORAGE_ROOT:
+      MESSAGEBOX_MEDIA_STORAGE_ROOT:
+      HISTORY_CURSOR_KEY:
+    ports:
+      - 127.0.0.1:${API_PORT:-13000}:3000
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+      interval: 10s
+      timeout: 3s
+      retries: 30
+      start_period: 30s
+
+  web:
+    <<: *node
+    pull_policy: never
+    command: [pnpm, --filter, '@app/web', run, dev]
+    environment:
+      <<: *node-env
+      API_PROXY_TARGET: http://api:3000
+      VITE_API_URL: ${VITE_API_URL:-/api}
+    ports:
+      - 127.0.0.1:${WEB_PORT:-15173}:5173
+    depends_on:
+      - api
+
+  # Public demo URL (https://*.trycloudflare.com). `make tunnel`.
+  tunnel:
+    image: cloudflare/cloudflared:2026.10.6@sha256:004d843fa5fdc3103983fd580ee19fab4a8fa98add31f87249c1659e848c98e0
+    platform: linux/amd64
+    profiles: [tunnel]
+    command: [tunnel, --no-autoupdate, --url, '${TUNNEL_TARGET:-http://web:5173}']
+    depends_on:
+      - web
+
+volumes:
+  dialog-db-data: {}
+
+  db-data:
+
+networks:
+  dialog-edge:
+    internal: true
+  dialog-web-hop:
+    internal: true
+  dialog-render-hop:
+    internal: true
+  dialog-validation-hop:
+    internal: true
+  dialog-read-hop:
+    internal: true
+  dialog-api-db:
+    internal: true
+  dialog-validator-db:
+    internal: true

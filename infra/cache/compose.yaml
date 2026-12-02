@@ -1,0 +1,41 @@
+# Machine-wide caches shared by ALL projects. Start once: `make cache-up` (from any project).
+# Data survives restarts in named volumes. See README.md for one-time Docker daemon setup.
+name: devcache
+
+services:
+  # npm registry proxy: http://host.docker.internal:4873/ from containers, http://localhost:4873/ from host.
+  verdaccio:
+    image: verdaccio/verdaccio:6.11
+    restart: unless-stopped
+    ports:
+      # Containers reach it through host-gateway, so it cannot be bound to 127.0.0.1 on Linux.
+      # It is a read-only proxy (registration disabled). Restrict with a firewall or CACHE_BIND if needed.
+      - ${CACHE_BIND:-0.0.0.0}:4873:4873
+    volumes:
+      - ./verdaccio/config.yaml:/verdaccio/conf/config.yaml:ro
+      - verdaccio-storage:/verdaccio/storage
+    healthcheck:
+      test: [CMD-SHELL, 'wget --quiet --tries=1 --spider http://127.0.0.1:4873/-/ping || exit 1']
+      interval: 30s
+      timeout: 5s
+      start_period: 10s
+      retries: 3
+
+  # Docker Hub pull-through cache. Used by the Docker daemon via `registry-mirrors`.
+  registry-mirror:
+    image: registry:3.1
+    restart: unless-stopped
+    ports:
+      - 127.0.0.1:5000:5000
+    # Optional: authenticated pulls raise Docker Hub rate limits (use an access token, not a password).
+    # Uncomment only when both values are set — empty credentials break anonymous pulls.
+    # environment:
+    #   REGISTRY_PROXY_USERNAME: ${DOCKERHUB_USERNAME}
+    #   REGISTRY_PROXY_PASSWORD: ${DOCKERHUB_TOKEN}
+    volumes:
+      - ./registry/config.yml:/etc/distribution/config.yml:ro
+      - registry-storage:/var/lib/registry
+
+volumes:
+  verdaccio-storage:
+  registry-storage:

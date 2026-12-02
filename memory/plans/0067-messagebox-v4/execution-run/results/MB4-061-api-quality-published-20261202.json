@@ -1,0 +1,261 @@
+{
+  "task": "MB4-061",
+  "taskDone": false,
+  "status": "blocked",
+  "executorOutcome": "quality_gate_pass",
+  "at": "2026-12-01T23:02:52.065400+00:00",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+/prog",
+  "gitHead": "5d2f32ef0ca42d7582840528a91cba08a749be0f",
+  "ssh": {
+    "alias": "taskstree-local",
+    "systemConfig": "bad_owner_or_permissions",
+    "checkedOptions": [
+      "-F",
+      "/home/vladimir/.ssh/config",
+      "-o",
+      "StrictHostKeyChecking=yes",
+      "-o",
+      "BatchMode=yes"
+    ]
+  },
+  "playbookV31Present": false,
+  "production": "owner_deferred",
+  "dispatch": {
+    "path": "memory/plans/0067-messagebox-v4/execution-run/queue.json",
+    "event": {
+      "at": "2026-12-01T22:55:05.459960+00:00",
+      "task": "MB4-061",
+      "from": "blocked",
+      "to": "in_progress",
+      "note": "Свежий Codex High Standard, только ссылка на карточку. Проверяем итог API quality gate на ранее опубликованных точных байтах. Боевые подключения отложены владельцем.",
+      "evidence": {
+        "path": "execution-run/results/MB4-061-story-read-expiry-after-commit-20261202.json",
+        "sha256": "59b7a711e43a7651d06f345bfd74885445bd360da9dc20f0516c42949b8a3ce2"
+      },
+      "agent": "term_009817a1-6665-4540-930d-59d03546a4f6"
+    },
+    "dependencies": {
+      "MB4-044": "done",
+      "MB4-049": "done",
+      "MB4-050": "done",
+      "MB4-051": "done",
+      "MB4-059": "done"
+    }
+  },
+  "previousReceipt": {
+    "path": "memory/plans/0067-messagebox-v4/execution-run/results/MB4-061-story-read-expiry-after-commit-20261202.json",
+    "sha256": "59b7a711e43a7651d06f345bfd74885445bd360da9dc20f0516c42949b8a3ce2"
+  },
+  "previousPublishedAcceptance": {
+    "path": "memory/plans/0067-messagebox-v4/execution-run/results/MB4-061-story-committed-readback-expiry-20261201.json",
+    "sha256": "a4d738b724faf7492e89ba9aaefe318c8dad0461856186cbe555e87b66a61969"
+  },
+  "previousReceiptRefsVerified": 17,
+  "published": [
+    {
+      "path": "apps/api/src/modules/media/application/rich-content.ts",
+      "sha256": "304f448772ed30b96b5714d97152874a496001e19bae1d6f0eb02488f50df5a9"
+    },
+    {
+      "path": "apps/api/test/integration/rich-content.spec.ts",
+      "sha256": "7032ec173dfde4ab01779113e4ba9154bcfe15b6ebba585236bc1aa27c058a1a"
+    }
+  ],
+  "productChanges": [],
+  "report": {
+    "path": ".cache/messagebox-v4/MB4-061/api-quality-published-20261202/report.md",
+    "sha256": "d4d206fa06c20d6c64f6edf20b842e85dceafe618738a5027fe8b4dfb8c4d6d6"
+  },
+  "runner": {
+    "command": "docker compose --env-file /dev/null --project-name mb4-061-api-quality-20261202 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-061/was-and-owned-evidence-20261201/offline.compose.yaml -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-061/story-readback-expiry-20261201/offline-quality.compose.yaml run --rm --no-deps -T tools",
+    "composeFiles": [
+      {
+        "path": ".cache/messagebox-v4/MB4-061/was-and-owned-evidence-20261201/offline.compose.yaml",
+        "sha256": "c421cb4d496a703ffdf71aa6c4bd3faf2da3e2cadcd421f573ffce3144138d86"
+      },
+      {
+        "path": ".cache/messagebox-v4/MB4-061/story-readback-expiry-20261201/offline-quality.compose.yaml",
+        "sha256": "e1f9cb9da5db83c9c8b6353d6bfd34e4eb13fd86bd73460dd7aa6e78d9e5dbf0"
+      }
+    ],
+    "environment": {
+      "MB4_VERIFY_WORKSPACE": "/home/vladimir/Documents/MessageBoxV4+/prog",
+      "MB4_VERIFY_SCRATCH": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-061/api-quality-published-20261202/scratch",
+      "MB4_VERIFY_USER": "1000:1000"
+    },
+    "config": {
+      "path": ".cache/messagebox-v4/MB4-061/api-quality-published-20261202/runner.json",
+      "sha256": "044490f3f578afe531ddab21d2363c543d05263cf26237d8f62d9c739bcdc45c"
+    },
+    "offline": true
+  },
+  "checks": {
+    "check": {
+      "command": "make --no-print-directory SHELL=/bin/sh RUN=\"$runner\" check",
+      "status": "pass",
+      "exitCode": 0,
+      "coverage": [
+        "Migration TypeScript",
+        "Contracts, API, Web TypeScript",
+        "Workspace ESLint"
+      ],
+      "log": {
+        "path": ".cache/messagebox-v4/MB4-061/api-quality-published-20261202/check.log",
+        "sha256": "c0e51de4c38c1b62eff2574fbf20e577ed738f19c3d9d4d18c7412c7c3acde6a"
+      },
+      "exitEvidence": {
+        "path": ".cache/messagebox-v4/MB4-061/api-quality-published-20261202/check.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      }
+    },
+    "api-check": {
+      "command": "make --no-print-directory SHELL=/bin/sh RUN=\"$runner\" mb4-api-check",
+      "status": "pass",
+      "exitCode": 0,
+      "coverage": [
+        "API TypeScript",
+        "API test TypeScript",
+        "API ESLint"
+      ],
+      "log": {
+        "path": ".cache/messagebox-v4/MB4-061/api-quality-published-20261202/api-check.log",
+        "sha256": "081c67b81d9896938d76caf64796a46c87eade8c06403f8859140c39fa3fa381"
+      },
+      "exitEvidence": {
+        "path": ".cache/messagebox-v4/MB4-061/api-quality-published-20261202/api-check.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      }
+    },
+    "format": {
+      "command": "$runner pnpm exec prettier --check -- apps/api/src/modules/media/application/rich-content.ts apps/api/test/integration/rich-content.spec.ts",
+      "status": "pass",
+      "exitCode": 0,
+      "coverage": [
+        "Prettier on the two published paths"
+      ],
+      "log": {
+        "path": ".cache/messagebox-v4/MB4-061/api-quality-published-20261202/format.log",
+        "sha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+      },
+      "exitEvidence": {
+        "path": ".cache/messagebox-v4/MB4-061/api-quality-published-20261202/format.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      }
+    }
+  },
+  "inheritedFunctionalAcceptance": {
+    "status": "pass",
+    "passed": 37,
+    "postgresCases": 12,
+    "migration": "078_001",
+    "rerunInThisExecution": false,
+    "receipt": {
+      "path": "memory/plans/0067-messagebox-v4/execution-run/results/MB4-061-story-read-expiry-after-commit-20261202.json",
+      "sha256": "59b7a711e43a7651d06f345bfd74885445bd360da9dc20f0516c42949b8a3ce2"
+    }
+  },
+  "evidence": [
+    {
+      "path": ".cache/messagebox-v4/MB4-061/api-quality-published-20261202/published.before.sha256",
+      "sha256": "fede9ad797d9b99e5c117a4d47f51691a22df93574a967e99f35f8df29e289c8"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-061/api-quality-published-20261202/published.after.sha256",
+      "sha256": "fede9ad797d9b99e5c117a4d47f51691a22df93574a967e99f35f8df29e289c8"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-061/api-quality-published-20261202/tooling.before.sha256",
+      "sha256": "b66ddb6e5de32512d426de87df7a1c7fe2821ed4fd04c85dc517621fd1411ca0"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-061/api-quality-published-20261202/tooling.after.log",
+      "sha256": "cbb7b40e57dbf8a73276812e01503616087369b57b8753f9a11c50984855611f"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-061/api-quality-published-20261202/containers.after",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-061/api-quality-published-20261202/networks.after",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-061/api-quality-published-20261202/volumes.after",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "remaining": [
+    {
+      "criteria": [
+        "BE-037",
+        "CH-017",
+        "OPS-012",
+        "QA-018",
+        "UI-027"
+      ],
+      "owners": [
+        "MB4-048 Messaging",
+        "Connections MB4-049",
+        "Access",
+        "Media MB4-059/061",
+        "MB4-076/066",
+        "MB4-090"
+      ],
+      "blocker": "CurrentRichContentSource has no production binding for exact native event and canonical WA PN/LID author. Inbound story media still throws before Media can join the transaction. ACK integration, private bytes, retry/GC, migration and browser proof are outstanding.",
+      "paths": [
+        "prog/apps/api/src/modules/media/infrastructure/rich-content-adapter.ts:23",
+        "prog/apps/api/src/modules/messaging/infrastructure/inbound-event-adapter.ts:173",
+        "prog/apps/api/src/modules/messaging/infrastructure/inbound-event-effects.ts:143"
+      ]
+    },
+    {
+      "criteria": [
+        "BE-036",
+        "CH-015",
+        "QA-017",
+        "UI-027"
+      ],
+      "owners": [
+        "Connections MB4-049/051",
+        "Media and D05/D09",
+        "MB4-076/066"
+      ],
+      "blocker": "Stock account-bound WA/MAX avatar fetch, bounded JPEG/PNG decoding and private endpoint are absent. PostgreSQL authority scenarios use a controlled fixture source. Browser revoke/late-response parity is outstanding."
+    },
+    {
+      "criteria": [
+        "BE-028",
+        "QA-014",
+        "G01"
+      ],
+      "owners": [
+        "Connections MB4-049/050/051",
+        "Messaging MB4-048",
+        "Media MB4-059/061",
+        "MB4-075/076",
+        "D05/D09"
+      ],
+      "blocker": "Stock sticker descriptors do not bind authoritative TGS/WAS provenance to the exact attachment storage digest and current access scope. Positive private animated delivery and an admitted renderer are outstanding.",
+      "paths": [
+        "prog/apps/api/src/modules/connections/infrastructure/provider-inbound-schema-1.ts:36",
+        "prog/apps/api/src/modules/media/infrastructure/media-delivery-adapter.ts:32"
+      ]
+    },
+    {
+      "criteria": [
+        "BE-027",
+        "CH-009",
+        "CH-010",
+        "CH-026",
+        "QA-013",
+        "UI-026"
+      ],
+      "owners": [
+        "Connections MB4-049/050/051",
+        "MB4-066/076"
+      ],
+      "blocker": "End-to-end current native rich inbound matrix (including mixed MAX) and complete browser read-only acceptance are outstanding."
+    }
+  ]
+}

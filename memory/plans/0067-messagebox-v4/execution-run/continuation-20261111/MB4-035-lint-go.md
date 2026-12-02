@@ -1,0 +1,2 @@
+# MB4-035 narrow lint milestone GO
+025 source/runtime released, final proof verified. Execute MB4-035-lint-decision.json exactly: four braced void callbacks in one existing spec, scoped lint and existing20targeted cases. Exclusive source/runtime window, no production source/other tasks. No full API check yet (038two errors remain and will be fixed next). Preserve current failures/history and exact report; release window promptly after checks. Same035task agent, SSH/local/Make/Docker constraints unchanged.

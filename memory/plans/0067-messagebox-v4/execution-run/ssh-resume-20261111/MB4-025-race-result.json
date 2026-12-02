@@ -1,0 +1,175 @@
+{
+  "task": "MB4-025",
+  "stage": "M3 ordered HTTPlogout/platformsuspend races",
+  "status": "FOUR_REAL_ORDERINGS_PASS",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "sshHost": "taskstree-local",
+  "agent": "/root/ssh_mb4_025",
+  "createdAt": "2026-11-11T18:43:05.602249+00:00",
+  "quality": {
+    "scopedLint": "PASS twoexactnewtestfiles",
+    "testTypes": "PASS one supplemental existingRUN target",
+    "productionChanged": false,
+    "history": "Precheck1 failed only timeoutcallback no-confusing-void-expression,0DBcases; bracesfix in ownfixture thenformatter/scopedlint/testtypesPASS."
+  },
+  "runtime": {
+    "summary": {
+      "path": "prog/.cache/messagebox-v4/MB4-025/ssh-m3-order-1/summary.json",
+      "sha256": "815e728451825ac39e1332a6163e3d79314893389f2cda33871b2ea8eae15a8a"
+    },
+    "selectedCases": 4,
+    "executedCases": 4,
+    "passedCases": 4,
+    "failedCases": 0,
+    "skippedCases": 0,
+    "rawChildExitCode": 0,
+    "makeExitCode": 0,
+    "sourceDrift": [],
+    "currentSourceConfigMismatches": [],
+    "sourceFiles": 213,
+    "configFiles": 9,
+    "compiledClosure": [
+      {
+        "directory": "prog/.cache/messagebox-v4/MB4-025/race-compiled-46bf41a6-c879-4e8b-b038-96508adbeecb",
+        "files": 806,
+        "drift": []
+      }
+    ],
+    "fixture": {
+      "marker": "messagebox-synthetic-database-v1",
+      "runId": "mb4020_20261109_2225",
+      "database": "mb4_synthetic_verify",
+      "seed": "MB4-D10-1"
+    }
+  },
+  "orderings": [
+    {
+      "id": "A",
+      "winner": "actual compiled self-password HTTP",
+      "loser": "actual compiled logout HTTP",
+      "wait": "OwnerrealnormalizedT10ExclusiveLock+auxwait, repeatedotheractualpg_try observed",
+      "result": "self200/logout401SESSION_UNAVAILABLE;credential/auth/config2,sessionrow2revoked,oneidentityintent/adminaudit"
+    },
+    {
+      "id": "B",
+      "winner": "actual compiled logout HTTP",
+      "loser": "actual compiled self-password HTTP",
+      "result": "logout200/self401SESSION_UNAVAILABLE;credential/auth/config1,revokedrow2,zero selfintent/adminaudit,no speculativecookieclear"
+    },
+    {
+      "id": "C",
+      "winner": "actual compiled self-password HTTP",
+      "loser": "actual compiled platformlifecycle suspension HTTP",
+      "wait": "CanonicalT10 owner plus exactexistingplatformacquired=false observer and repeatedDBattempts",
+      "result": "self200/suspend200;credential/config2 andoneadminaudit/intent;workspaceUUIDunchanged,state suspended/revision2/onesuspendaudit"
+    },
+    {
+      "id": "D",
+      "winner": "actual compiled platformlifecycle suspension HTTP",
+      "loser": "actual compiled self-password HTTP",
+      "result": "suspend200/self404RESOURCE_UNAVAILABLE;identity/credential/config1,sessionrow1notrevoked,zero selfintent/adminaudit,workspaceUUIDunchanged suspended2/onesuspendaudit"
+    }
+  ],
+  "cleanup": "Auxlockrelease, boundedallSettledHTTP/observerpromises, droptrigger/function in casefinally. DDLsetuptransaction rollback+unlock onfailure. Ownplatformprincipal/session/grant/credential fixture records removed; allcompiledchildrenandDBconnectionsclosed aftersuite. Existing sharedsyntheticDBservice left running.",
+  "scope": "Onlytwoapprovedrace testfiles created. Benign triggeronlydelays realSQLwrite; no productionpause/authmock/directSQLsubstituteforsuspend. RealcompiledAppModuleroutes andrealplatformauth/grants used.",
+  "sharedActivation": {
+    "Makefile": {
+      "path": "prog/Makefile",
+      "sha256": "5789ed6a42711ea181e2420374c2d794b2c2657d07516d90b9758ffa930f43e6"
+    },
+    "runners": {
+      "path": "prog/docker/verification/messagebox-runners.sh",
+      "sha256": "53a2b26c014868ce6e216817d212f50e15b5a9914ad4ab93a38d5ac693a39bfd"
+    },
+    "boundaries": "New021nativeinclude/branch frozen beforeexecution; oldunitdispatch preserved. M1/M2oldconfigsnapshots retained unchanged, not silently relabeled current."
+  },
+  "source": [
+    {
+      "path": "prog/apps/api/test/fixtures/membership-self-mutation-race.ts",
+      "sha256": "0075521279dfd2179108801b7b5c8d39096f459e7f02f6da819c95aff3083df9",
+      "lines": 217
+    },
+    {
+      "path": "prog/apps/api/test/integration/membership-self-mutation-race.spec.ts",
+      "sha256": "771ef4209eb9882f04e6ddc66cc3233db11aa18d5e2a3a8a18ee09dae84187d2",
+      "lines": 172
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-025/ssh-m3-order-1/results.json",
+      "sha256": "fb7bce2b3955a6c6d9692dca0c4319633a9db287a2a55d8734af157c8cc10b53"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-025/ssh-m3-order-1/run-manifest.json",
+      "sha256": "3eab41b183a0cc6677533810aa2f2c668ec931118ee20bba44d89e56f675e00c"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-025/ssh-m3-order-1/selection.json",
+      "sha256": "654b8b47da458c87f7ba4f7421c6712d52d21b18d21bad494b76175768cc3870"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-025/ssh-m3-order-1/selection.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-025/ssh-m3-order-1/selection.stdout.log",
+      "sha256": "687e656266870e4bfa0178ef84ed38f35274c96303ddad79f89471160562dcf3"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-025/ssh-m3-order-1/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-025/ssh-m3-order-1/stdout.log",
+      "sha256": "69558b0c668b82190fd198e882d8d5249dc00df3e50dfdf5ed90e35546979448"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-025/ssh-m3-order-1/summary.json",
+      "sha256": "815e728451825ac39e1332a6163e3d79314893389f2cda33871b2ea8eae15a8a"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-025/ssh-resume-20261111/race-config-before.json",
+      "sha256": "35691661f354537cd5d3a4140d1fa0a91749538883ae6730acbe424357f03456"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-025/ssh-resume-20261111/race-correction-format-1.log",
+      "sha256": "4ff57d188a098a10b8332738b084f89ee25c1f460a31250455a76f093fdb8660"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-025/ssh-resume-20261111/race-format.log",
+      "sha256": "478bc2fc2e4e5390a6ff86618f057c7777ba20623636b86fe5c6762904d92ba2"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-025/ssh-resume-20261111/race-http-1.log",
+      "sha256": "d6488f02729bbbf7072d0fa4b3eeb9aba48fb1aa3f2840c5b40293435758dbda"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-025/ssh-resume-20261111/race-lint-1.log",
+      "sha256": "29669a6c09fce8a92ccadaf935cd8f8d1254fc8c422c34cb37f135c29be864e9"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-025/ssh-resume-20261111/race-lint-2.log",
+      "sha256": "e86844dad52b3593c48a5db30c0567869a120e2435ff8a89f24898a42e639d48"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-025/ssh-resume-20261111/race-test-types-2.log",
+      "sha256": "50fc5d207c40f132f834455eb38e28cadbf7268d016d86f7d550638dbdc6ee6d"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-025/race-compiled-46bf41a6-c879-4e8b-b038-96508adbeecb/before.json",
+      "sha256": "c1a322430e29d35a803641eb7b63ea6c0e73e9241e799f4b3242ea0211386bc3"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-025/race-compiled-46bf41a6-c879-4e8b-b038-96508adbeecb/after.json",
+      "sha256": "c1a322430e29d35a803641eb7b63ea6c0e73e9241e799f4b3242ea0211386bc3"
+    }
+  ],
+  "lease": {
+    "database": "RELEASED",
+    "make": "notmodified",
+    "source": "FROZEN/RELEASED",
+    "activeCommands": 0
+  }
+}

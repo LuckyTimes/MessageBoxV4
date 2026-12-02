@@ -1,0 +1,314 @@
+{
+  "taskId": "MB4-033",
+  "taskComplete": false,
+  "status": "LIST_HTTP_AND_AUTHORITY_FAULT_STAGES_PASS_FULL_TASK_REMAINS_REVIEW",
+  "agent": "/root/ssh_mb4_033",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "sshHost": "taskstree-local",
+  "recordedAt": "2026-11-11T17:16:26.705816+00:00",
+  "model": "inherited runtime; no independent attestation",
+  "changedFiles": [
+    {
+      "path": "prog/apps/api/test/integration/contacts-authority-race.spec.ts",
+      "sha256": "1108295dd5a1753bf8ad9404a5c0737ded701424a41dec9a3cf2f09d0387c513",
+      "lines": 294,
+      "reason": "Six realDB authority race and second-insert atomic rollback cases"
+    }
+  ],
+  "stageReport": {
+    "path": "prog/memory/plans/0067-messagebox-v4/execution-run/ssh-resume-20261111/MB4-033-list-http-acceptance.json",
+    "sha256": "e2ace1c27389265056c66d3533f0b39cc1b508dde5c63860e302429f3b6c4de1"
+  },
+  "checks": [
+    {
+      "command": "ssh taskstree-local quoted cd root && make -C prog SHELL=/bin/sh mb4-api-check",
+      "exitCode": 0,
+      "path": "prog/.cache/messagebox-v4/MB4-033/ssh-resume-20261111/api-check-race-2.log",
+      "sha256": "47e78955d9bf78598be93598e8e40ba5e0f58777032becff3b0331b7275987e9"
+    },
+    {
+      "command": "ssh taskstree-local quoted cd root && make -C prog SHELL=/bin/sh test F=apps/api/test/integration/contacts-authority-race.spec.ts TASK_ID=MB4-033 RUN_ID=ssh-race-4 SEED=MB4-D10-1",
+      "exitCode": 0,
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0
+    }
+  ],
+  "attempts": [
+    {
+      "runId": "ssh-race-1",
+      "path": "prog/.cache/messagebox-v4/MB4-033/ssh-race-1/summary.json",
+      "sha256": "44cf35fe37cac24afe2c3537f98fd6b90e38a9d9b6523ebf381a70b69692188d",
+      "status": "FAIL",
+      "executed": 0,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 6,
+      "sourceDrift": [],
+      "classification": "setup_failure"
+    },
+    {
+      "runId": "ssh-race-2",
+      "path": "prog/.cache/messagebox-v4/MB4-033/ssh-race-2/summary.json",
+      "sha256": "0fc00c38520b94a27da3b6419b0ac754af53cd7fd0c4da3fc5159062be4ae674",
+      "status": "FAIL",
+      "executed": 6,
+      "passed": 4,
+      "failed": 2,
+      "skipped": 0,
+      "sourceDrift": [],
+      "classification": "fixture_defects_corrected"
+    },
+    {
+      "runId": "ssh-race-3",
+      "path": "prog/.cache/messagebox-v4/MB4-033/ssh-race-3/summary.json",
+      "sha256": "af4b51ccb4e3caea56ed02372367728aa82cb496fe052bc254c2e306e2b8befb",
+      "status": "FAIL",
+      "executed": 6,
+      "passed": 5,
+      "failed": 1,
+      "skipped": 0,
+      "sourceDrift": [],
+      "classification": "fixture_defects_corrected"
+    },
+    {
+      "runId": "ssh-race-4",
+      "path": "prog/.cache/messagebox-v4/MB4-033/ssh-race-4/summary.json",
+      "sha256": "b41c88183d71c41fb7b97ede907e0434689c26e21c80be8bd4119c2908e71a85",
+      "status": "PASS",
+      "executed": 6,
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "sourceDrift": [],
+      "classification": "PASS"
+    }
+  ],
+  "exactSourceClosure": {
+    "files": 212,
+    "drift": []
+  },
+  "preexistingRuntimeClosure": {
+    "files": 790,
+    "drift": []
+  },
+  "evidenceScope": [
+    "Existing52case listHTTP stage accepted by current-source/config hash verification; successful unchanged cases not repeated",
+    "New6cases executed against actual synthetic PostgreSQL runtime roles and real authentication/access/transaction/repositories",
+    "DB pg_stat_activity and repeated pg_try_advisory attempts prove opposing request was waiting under held authority lock",
+    "Actual subject/contact SQL writes held before commit, then queued exclusive revoke; fresh create denied after grant removal",
+    "Fault trigger targets unique synthetic tenant; actual second contact insert fails; subject/contact/audit counts zero; trigger and function dropped in finally"
+  ],
+  "testCorrections": [
+    "ssh-race-1: existing dedicated synthetic container was stopped;0executed/6skipped ECONNREFUSED, resumed exact label+manifest matching run via Make. Not counted as product correction",
+    "ssh-race-2:4PASS/2FAIL. New test wrapper replaced fresh auth proof with original scope-bound proof; raw application insertion error is driver failure, not HTTP error code",
+    "ssh-race-3:5PASS/1FAIL; intended raw-query assertion correction had not applied; corrected actual line without weakening rollback assertions",
+    "ssh-race-4:6PASS/0FAIL/0SKIP, no source drift",
+    "New test gate annotation corrected tsc inference; first scoped lint arrow-body defects corrected. Final API production/test types and wholeAPI lint PASS"
+  ],
+  "runtimeFixture": {
+    "runId": "mb4020_20261109_2225",
+    "database": "mb4_synthetic_verify",
+    "scope": "existing dedicated synthetic fixture; no production DB",
+    "state": "running; released to coordinator",
+    "resumeLog": "prog/.cache/messagebox-v4/MB4-033/ssh-resume-20261111/fixture-resume.log"
+  },
+  "remainingOwn": [
+    "Reviewed public ContactFacade for minimal contact/card same-scope composition with037",
+    "UI012 ACL-filtered channel kind/current responsibility/history explanation projection requires reviewed035/037/038 interfaces; no fabricated DTO",
+    "Coherent list projection under concurrent identity/history changes beyond tested authority ordering",
+    "Explicit independent Telegram/WhatsApp/MAX account namespace evidence and unresolved PHP number/key-order parity before full compatibility claim"
+  ],
+  "remainingDownstream": [
+    "071 browser UI006/UI012 acceptance, late-query response handling; backend-only PASS is not visual completion"
+  ],
+  "history": "Preserved all prior failing runs, stage reports and original dirty changes. No production source edits in this session, no commits/push/live/provider/cutover.",
+  "lease": "All source/runtime ownership released after final checks. No background project process owned by this task remains except existing synthetic fixture left running for next task.",
+  "artifacts": [
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-033/ssh-race-1/results.json",
+      "sha256": "3bec06097c0e61302930735f5cd5ff6aadb3a8e1c9d984aacef7ccd2fd134142"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-033/ssh-race-1/run-manifest.json",
+      "sha256": "6ee966948d9b11f30a9ebeae4115c2b48eb85eb42a6ad55679dce1084efaec29"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-033/ssh-race-1/selection.json",
+      "sha256": "5d3fbd81512dcd98719ca2940d4474bdfc8df9536e62d77522979d09f8d0f700"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-033/ssh-race-1/selection.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-033/ssh-race-1/selection.stdout.log",
+      "sha256": "16305262604cbd4fb8baa661c40d74d0827928a0ba2c9b06ab011df23bc7a985"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-033/ssh-race-1/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-033/ssh-race-1/stdout.log",
+      "sha256": "b6c0fd20e5f96361152b064192c1697b74dde9dd68f1548760c9e40bc320288d"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-033/ssh-race-1/summary.json",
+      "sha256": "44cf35fe37cac24afe2c3537f98fd6b90e38a9d9b6523ebf381a70b69692188d"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-033/ssh-race-2/results.json",
+      "sha256": "b82dc2e2cf9ae8e369ac9f83cb8d0fda10ba9209caeafd32412977285e8b2aed"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-033/ssh-race-2/run-manifest.json",
+      "sha256": "45540da6d230b9ffaa2b14ae721cf475b73d39a05560c68826a72691c4051ed1"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-033/ssh-race-2/selection.json",
+      "sha256": "5d3fbd81512dcd98719ca2940d4474bdfc8df9536e62d77522979d09f8d0f700"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-033/ssh-race-2/selection.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-033/ssh-race-2/selection.stdout.log",
+      "sha256": "16305262604cbd4fb8baa661c40d74d0827928a0ba2c9b06ab011df23bc7a985"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-033/ssh-race-2/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-033/ssh-race-2/stdout.log",
+      "sha256": "abd6bdb68d755a9e475efe6499d73f85ae41963f7b3eab86d17de29b223d976f"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-033/ssh-race-2/summary.json",
+      "sha256": "0fc00c38520b94a27da3b6419b0ac754af53cd7fd0c4da3fc5159062be4ae674"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-033/ssh-race-3/results.json",
+      "sha256": "8ab9a5f06d7ad300514b40233368b0ee14770e7a7f620095cb8589b80c0dc5d5"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-033/ssh-race-3/run-manifest.json",
+      "sha256": "11121a6ea21d1943d581ca7dd6cf72c31ba52d459dd27325d74ee8c03b2c1961"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-033/ssh-race-3/selection.json",
+      "sha256": "5d3fbd81512dcd98719ca2940d4474bdfc8df9536e62d77522979d09f8d0f700"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-033/ssh-race-3/selection.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-033/ssh-race-3/selection.stdout.log",
+      "sha256": "16305262604cbd4fb8baa661c40d74d0827928a0ba2c9b06ab011df23bc7a985"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-033/ssh-race-3/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-033/ssh-race-3/stdout.log",
+      "sha256": "805b3b9f01102c835a85479aa46b9709ca7ca88613697bc2970af1b1ce5ee381"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-033/ssh-race-3/summary.json",
+      "sha256": "af4b51ccb4e3caea56ed02372367728aa82cb496fe052bc254c2e306e2b8befb"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-033/ssh-race-4/results.json",
+      "sha256": "6587d2090959b97f18545b1674fb07d3246104d4723322327023cb9b7a5beb62"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-033/ssh-race-4/run-manifest.json",
+      "sha256": "112f236b16f73e231090e2e058a6d822114d48281c8fbe5bf3f316ac59f47df4"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-033/ssh-race-4/selection.json",
+      "sha256": "5d3fbd81512dcd98719ca2940d4474bdfc8df9536e62d77522979d09f8d0f700"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-033/ssh-race-4/selection.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-033/ssh-race-4/selection.stdout.log",
+      "sha256": "16305262604cbd4fb8baa661c40d74d0827928a0ba2c9b06ab011df23bc7a985"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-033/ssh-race-4/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-033/ssh-race-4/stdout.log",
+      "sha256": "d5414469a5e26c26bdc1e0ebcc40c199e611eede17fa148780bf947670a0891e"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-033/ssh-race-4/summary.json",
+      "sha256": "b41c88183d71c41fb7b97ede907e0434689c26e21c80be8bd4119c2908e71a85"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-033/ssh-resume-20261111/api-check-race-2.log",
+      "sha256": "47e78955d9bf78598be93598e8e40ba5e0f58777032becff3b0331b7275987e9"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-033/ssh-resume-20261111/api-check-race.log",
+      "sha256": "900123a0cf8efcfd8f42b84af64266b5985161edf6c6963e64990491bebb7d58"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-033/ssh-resume-20261111/api-check.log",
+      "sha256": "1862b4b9aae4a3851b4cf77519a50d3d2531ef1c8fc7baf7baa5dd03bf923161"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-033/ssh-resume-20261111/fixture-resume.log",
+      "sha256": "54c4e281c90b5321a6e0c61412dc70731429f20d980ea906aa4589c035ff8a36"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-033/ssh-resume-20261111/race-1.log",
+      "sha256": "376bd458ad30ad15d177fdcb4ac28b4841b1e62404718301a203bb55c01808b9"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-033/ssh-resume-20261111/race-2.log",
+      "sha256": "5848375ca46f3bfe4adfde6a89c147425e3899aeb58e670a3c8599dfe10d8d9f"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-033/ssh-resume-20261111/race-3.log",
+      "sha256": "501432126d4429f6441b2a9d8bd4df81d45f8e039760b15dfd03382f7a4deb9f"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-033/ssh-resume-20261111/race-4.log",
+      "sha256": "7c5f91176ffd9b7e662efb7886b8e5adffa482498ca76100fe1b9dde2ac22429"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-033/ssh-resume-20261111/race-format-2.log",
+      "sha256": "101f3775f54f459ebfb7514bf6e2a5f2f886cacc9a91136321e1b991801918cd"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-033/ssh-resume-20261111/race-format-3.log",
+      "sha256": "d098f9896638cd403428101b27149b3c478224a6566c95239a451c55bbbcc7e4"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-033/ssh-resume-20261111/race-format-4.log",
+      "sha256": "11cfdd6757f131e663d894ad0305e567596c69a7f0927d29bc82fb293cdce1dc"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-033/ssh-resume-20261111/race-format.log",
+      "sha256": "6d77c0172afff858ee3688d685f54d5475d8078b6c0738fd0a45feae2bd711b7"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-033/ssh-resume-20261111/race-lint-2.log",
+      "sha256": "334281ba0acae6761daefe04c1f67f94aaa8e04baa74dfc0dcefd3ed7d9a3b50"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-033/ssh-resume-20261111/race-lint.log",
+      "sha256": "8363de432877ec204dc52eb5d6a718f7942d74fb7b907ed429150b404c3e7087"
+    }
+  ]
+}

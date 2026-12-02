@@ -1,0 +1,225 @@
+{
+  "task": "MB4-026",
+  "stage": "B identity composition and compiled synthetic HTTP",
+  "status": "STAGE_B_VERIFIED",
+  "fullTaskAcceptance": false,
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "sshHost": "taskstree-local",
+  "execution": "All project operations direct SSH with project cd, shell=/bin/sh login=false. Runtimes only Make/Docker on local. No commits, production data/providers, migrations, dependency changes, VM artifacts or platform executor edits.",
+  "requestedModel": "gpt-6-astra",
+  "requestedReasoning": "medium",
+  "independentModelAttestation": false,
+  "sourceRuntimeLease": "RELEASED; every command completed, HTTP child servers closed by fixture; no background work",
+  "authority": [
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/continuation-20261111/MB4-026-stage-b-go.md",
+      "sha256": "8d49a244e0d9b5675b9e19761e4a138dd56298cea4e970e7ec411eb2e0f2a55b"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/continuation-20261111/MB4-026-fixture-decision.json",
+      "sha256": "6b9481da31596a3d2d6ba72e3ed795a0ccb3a270d2cc1c6db91cb3e006da2233"
+    }
+  ],
+  "inputStageA": {
+    "path": "prog/memory/plans/0067-messagebox-v4/execution-run/continuation-20261111/MB4-020-platform-result.json",
+    "sha256": "ee4bc4a647f5018fcd1efb9347f0e87017963ebcc94de01471746f8aa17ec613",
+    "currentSourceMismatch": []
+  },
+  "changed": [
+    {
+      "path": "prog/apps/api/src/modules/identity/identity.module.ts",
+      "sha256": "8c10ce2ebce98f5f1b848f1ff5b5595f9f16ef4eeb8639f66bae42a06b7e692c"
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/infrastructure/platform-auth-activation.adapter.ts",
+      "sha256": "18aeb3d149cd9a7ccc05bd7e0e24ea2ea3ebdbe62d05f5c70f535b2a8d8878df"
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/infrastructure/local-auth-termination.adapter.ts",
+      "sha256": "f004cbce1ae23144b253b92a1c5e35b5f250cb28b0baf5341911817beb27234d"
+    },
+    {
+      "path": "prog/apps/api/test/integration/platform-auth-http.spec.ts",
+      "sha256": "42713384c1d02b1b06a89d6799cc420749c29e27a10febee64b3e908bb58520e"
+    },
+    {
+      "path": "prog/apps/api/test/fixtures/platform-auth-http.ts",
+      "sha256": "4b8e518140b60706d5a3a760950b0177df3cdc1d97b5f0bd5b90fad552000201"
+    }
+  ],
+  "implementation": [
+    "IdentityModule composes existing platform bootstrap/login/logout/controller/reader with actual finite020 session-write ports and all four fixed SQL registrations.",
+    "PlatformAuthActivationWorkflow.resolve annotated with existing PlatformSessionActivationIdentity; no workflow predicate or SQL changes.",
+    "LocalAuthTerminationWorkflow decomposes membership/session/revision checks; all former enabled, usable-credential, membership-ID, expiry, row-version, revoked-state, session/user identity and revision predicates retained.",
+    "Dedicated platform HTTP fixture uses compiled IdentityModule and only synthetic AppConfig override; actual password codec, DB and owner services. Synthetic principals cleaned by exact IDs.",
+    "18 platform HTTP behaviors plus8 existing local HTTP regressions executed against same fresh API build."
+  ],
+  "checks": [
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-026/platform-http-b2/summary.json",
+      "sha256": "849b24a70ce96125c9e35d97bcdf2a7661b4f402fe2783e9d481ba5dd6575928",
+      "status": "PASS",
+      "selectedCases": 18,
+      "executedCases": 18,
+      "passedCases": 18,
+      "failedCases": 0,
+      "skippedCases": 0,
+      "sourceDrift": [],
+      "aggregateGatePassed": true
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-026/local-http-b1/summary.json",
+      "sha256": "dd2e5b1e5ef833390e982a7ae9e088411f72a0a8c25c648985a8cbea04addd1a",
+      "status": "PASS",
+      "selectedCases": 8,
+      "executedCases": 8,
+      "passedCases": 8,
+      "failedCases": 0,
+      "skippedCases": 0,
+      "sourceDrift": [],
+      "aggregateGatePassed": true
+    }
+  ],
+  "types": {
+    "production": "PASS",
+    "test": "PASS",
+    "log": {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/continuation-20261111/MB4-026-types-final.log",
+      "sha256": "bc6637ca0ca254dd4447666794697cc7dfd8e1b28522fb2eef6af4b8a64a76cb"
+    }
+  },
+  "lint": {
+    "status": "PASS all five source/spec/fixture paths",
+    "logs": [
+      {
+        "path": "prog/memory/plans/0067-messagebox-v4/execution-run/continuation-20261111/MB4-026-lint-1.log",
+        "sha256": "e8fb42bc9f0ac4ab661dcf6d29915fbae48d135adad0fd6f9446168642ef4347"
+      },
+      {
+        "path": "prog/memory/plans/0067-messagebox-v4/execution-run/continuation-20261111/MB4-026-lint-2.log",
+        "sha256": "ec572b7e9d59382dfb634926b7ce4856c064b3af078bb64e3e09789f35c14b5e"
+      },
+      {
+        "path": "prog/memory/plans/0067-messagebox-v4/execution-run/continuation-20261111/MB4-026-spec-lint-final.log",
+        "sha256": "d5d56595ee32be673d966b17797ace080d60afc470e24479d570e4a4ccbfc384"
+      }
+    ],
+    "note": "lint1 production files PASS then fixture max function lines failed; lint2 fixture/spec PASS; final spec PASS after timestamp fixture fix. No whole API lint run."
+  },
+  "build": {
+    "path": "prog/memory/plans/0067-messagebox-v4/execution-run/continuation-20261111/MB4-026-build-1.log",
+    "sha256": "167bebea992bf8ce3a0049942a5d686f57dfb77f0167c5b11e575e841b0c46ad"
+  },
+  "compiledProvenance": {
+    "before": {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/continuation-20261111/MB4-026-http-provenance-before.json",
+      "sha256": "382cc698db0a4446d0b5975c51b22afa38ebb0b94a9dc0f020c1b42592b3a55d"
+    },
+    "after": {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/continuation-20261111/MB4-026-http-provenance-check.json",
+      "sha256": "94a72e4dc077b2a77a2482250fea2db6816194b2fd728cf3ed1e403f8cceb5f8"
+    },
+    "checkedFiles": 661,
+    "drift": [],
+    "scope": "All API src and dist files plus contracts dist hashed after fresh Make build and checked unchanged through both HTTP suites; dynamic child imports are not claimed covered by runner static import closure."
+  },
+  "coverage": [
+    "Anonymous bootstrap restore no rotation or authority; p1 cookie flags/path and bootstrap clear; current restore projection/expiry; persisted12h bound.",
+    "Logout revoke/denied restore/repeated logout; atomic same-principal predecessor rotation; different-principal predecessor preserved; concurrent same-bootstrap consumption gives exactly one session.",
+    "Wrong password safe error/no cookie; missing/cross-bootstrap/stale-session CSRF denied without unauthorized revoke; foreign/null Origin and missing POST Origin denied.",
+    "Invalid/comma-duplicate Authorization and duplicate cookie denied without fallback; pb1/b1/c1 invalid platform-session namespace denied.",
+    "Committed disabled principal, revoked grant, credential/auth revision change and expired session denied on next restore.",
+    "Existing8 actual compiled local HTTP cases including tenant-selected login, logout, Origin/CSRF and credential confusion remain PASS."
+  ],
+  "failures": [
+    "Initial fixture lint: openPlatformHttpFixture57 lines >50. Extracted closeServer; second scoped lint PASS, no suppression.",
+    "platform-http-b1:18 executed,17 passed,1 failed in synthetic expiry UPDATE before request; two clock_timestamp calls exceeded12h check by microseconds. Changed fixture UPDATE to same statement_timestamp. Second run18/18 PASS. First evidence preserved.",
+    "Earlier whole-API lint failure history retained; no unchanged retry."
+  ],
+  "commands": [
+    "make -C prog SHELL=/bin/sh mb4-file-format F=<five exact changed paths>",
+    "make -C prog SHELL=/bin/sh mb4-file-lint F=<five exact changed paths>",
+    "make -C prog SHELL=/bin/sh -f Makefile -f memory/plans/0067-messagebox-v4/execution-run/continuation-20261111/MB4-026-check.mk mb4026-types",
+    "make -C prog SHELL=/bin/sh mb4-api-build",
+    "make -C prog SHELL=/bin/sh test F=apps/api/test/integration/platform-auth-http.spec.ts TASK_ID=MB4-026 RUN_ID=platform-http-b2 SEED=MB4-D10-1",
+    "make -C prog SHELL=/bin/sh test F=apps/api/test/integration/local-auth-http.spec.ts TASK_ID=MB4-026 RUN_ID=local-http-b1 SEED=MB4-D10-1"
+  ],
+  "limitations": [
+    "Stage B server composition verified; full MB4-026 audit acceptance not asserted. UI/browser, WS/media/call revocation and legacy migration obligations still require029/068/082/090/092 evidence.",
+    "020 Stage A technical tests cover transaction failure, ambiguous COMMIT acknowledgement, expiry during work and lock ordering; these are not falsely claimed as owning HTTP fault/race tests here.",
+    "HTTP current-authority tests mutate synthetic DB and then request; no new HTTP concurrent disable/revoke race or password-reset/revoke-all workflow coverage claimed.",
+    "HTTP rate-limit full15/15min/concurrency and cookie Secure under HTTPS not exercised by this HTTP fixture; preserve historical limiter evidence and require audit mapping before full Done.",
+    "Playbooks v3/v3.1 absent. Other messaging/workspace lint failures not modified. No full suite, live traffic or operational acceptance."
+  ],
+  "artifacts": [
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/continuation-20261111/MB4-026-build-1.log",
+      "sha256": "167bebea992bf8ce3a0049942a5d686f57dfb77f0167c5b11e575e841b0c46ad"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/continuation-20261111/MB4-026-check.mk",
+      "sha256": "fd49f0a50c14e14f04239a9519b572a681cd943068d44a69b532f61f1e61b5cf"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/continuation-20261111/MB4-026-fixture-decision.json",
+      "sha256": "6b9481da31596a3d2d6ba72e3ed795a0ccb3a270d2cc1c6db91cb3e006da2233"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/continuation-20261111/MB4-026-format-1.log",
+      "sha256": "38a6cd9b84c1e9ac2245721a76a3eca18c45a890d1aad931037a4a12990da72b"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/continuation-20261111/MB4-026-format-2.log",
+      "sha256": "cb21860b64bd2890df2bd21e646c79ac55a4ae488a39676ab6826341b3bd28cc"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/continuation-20261111/MB4-026-http-provenance-before.json",
+      "sha256": "382cc698db0a4446d0b5975c51b22afa38ebb0b94a9dc0f020c1b42592b3a55d"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/continuation-20261111/MB4-026-http-provenance-check.json",
+      "sha256": "94a72e4dc077b2a77a2482250fea2db6816194b2fd728cf3ed1e403f8cceb5f8"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/continuation-20261111/MB4-026-lint-1.log",
+      "sha256": "e8fb42bc9f0ac4ab661dcf6d29915fbae48d135adad0fd6f9446168642ef4347"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/continuation-20261111/MB4-026-lint-2.log",
+      "sha256": "ec572b7e9d59382dfb634926b7ce4856c064b3af078bb64e3e09789f35c14b5e"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/continuation-20261111/MB4-026-local-http-1.log",
+      "sha256": "ef04fb08bc177492240cf275d3149db5e4df31426e8e9cee394cd299805f18ad"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/continuation-20261111/MB4-026-platform-http-1.log",
+      "sha256": "7bc90a179887dd7ece78b0c9e9e9a693f6b4bd2bbcb44ac3a1eb4b87dc346a51"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/continuation-20261111/MB4-026-platform-http-2.log",
+      "sha256": "0fe1df926eb1bfad066727b683ad44e940438e22f66d48ab8e8bd34400deea2c"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/continuation-20261111/MB4-026-proposal.md",
+      "sha256": "870b09fcb0b465f53ded87909f44f1c661c73595bb27c72785dc9dab975802ac"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/continuation-20261111/MB4-026-spec-lint-final.log",
+      "sha256": "d5d56595ee32be673d966b17797ace080d60afc470e24479d570e4a4ccbfc384"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/continuation-20261111/MB4-026-stage-b-go.md",
+      "sha256": "8d49a244e0d9b5675b9e19761e4a138dd56298cea4e970e7ec411eb2e0f2a55b"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/continuation-20261111/MB4-026-types-1.log",
+      "sha256": "ab169cad233dc167372b8c23d3193eecb46e59261d083f819e8dd922dcf7abef"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/continuation-20261111/MB4-026-types-final.log",
+      "sha256": "bc6637ca0ca254dd4447666794697cc7dfd8e1b28522fb2eef6af4b8a64a76cb"
+    }
+  ]
+}

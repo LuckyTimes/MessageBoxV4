@@ -1,0 +1,533 @@
+{
+  "task": "MB4-025",
+  "stage": "M1 real owning receipt provider",
+  "status": "M1_SOURCE_REAL_DB_RECEIPT_VERIFIED_M2_HTTP_REMAINS",
+  "stageComplete": true,
+  "taskComplete": false,
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "sshHost": "taskstree-local",
+  "agent": "/root/ssh_mb4_025",
+  "createdAt": "2026-11-11T17:50:04.499976+00:00",
+  "execution": {
+    "shell": "/bin/sh",
+    "login": false,
+    "allProjectActionsViaSSHLocal": true,
+    "noVMProjectWork": true,
+    "noSandboxOrCopy": true,
+    "noAuthTransfer": true,
+    "runtime": "existing Make/Docker runners only",
+    "commits": false,
+    "push": false,
+    "liveProvider": false,
+    "cutover": false
+  },
+  "declaration": {
+    "port": "prog/apps/api/src/modules/identity/application/membership-self-change.facade.ts",
+    "sha256": "e1310dd24298c0db1a6454c577d3ce4bdd02d31fd26d9607b579efd263522b3a",
+    "index": "own additive export preserved, then026 owns final index; currentindexhash is shared artifact, not claimed sole025delta"
+  },
+  "changed": [
+    {
+      "path": "prog/apps/api/src/modules/identity/application/current-membership-self-change.facade.ts",
+      "sha256": "a317900e0270ba3fdd222ec4870141ab49e28f584376423504dae8d8317150a5",
+      "lines": 144
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/identity.module.ts",
+      "sha256": "4f3b0e6999994cdbe4a018f29d56939528a2f5159284ca7e35bec69fa9e67605",
+      "lines": 164
+    },
+    {
+      "path": "prog/apps/api/test/fixtures/membership-self-change.ts",
+      "sha256": "f705eb3de0f7385476d898784c0a83738b391c1c7db78063ef89e27758c62c8a",
+      "lines": 137
+    },
+    {
+      "path": "prog/apps/api/test/integration/membership-self-change.spec.ts",
+      "sha256": "b578ac040db1d271a1b448ba42442123e0cfe3da2c1c5e4cea50ed3e26088d21",
+      "lines": 290
+    }
+  ],
+  "sharedModule": "025 added real MembershipSelfChangeFacade->CurrentMembershipSelfChange binding/export; handed IdentityModule to026, who preserved it and added own actual026DI. Final164line module hash includes both owners.",
+  "implementation": [
+    "CurrentMembershipSelfChange depends only on TransactionRunner + IdentityFacade; no026 import/cycle and no fake production provider.",
+    "Live exclusive tenant-authority fence, actual actor=self and actual current MembershipState before/update/reread required.",
+    "Opaque frozen empty object and private WeakMap pin exact real scope and all14 actual canonical MembershipState fields; context exposes only four approved fields.",
+    "authorityChanged derives from actual before/post8 authority/credential fields; name/configVersion-only false.",
+    "requireTerminalContext rechecks real liveness, identity and receipt before/after awaited DB read; exact poststate drift rejected.",
+    "finish synchronous unknown/duplicate no-throw, inactive-before-delete; late awaited read cannot publish context."
+  ],
+  "quality": {
+    "consumed": {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/ssh-resume-20261111/MB4-026-quality.json",
+      "sha256": "68aee3d9675ddebdfe2897c4d3ed072b0110d532156949f28008a1015aa8139c"
+    },
+    "atSharedSnapshot": {
+      "exitCode": 0,
+      "productionTypes": "PASS",
+      "testTypes": "PASS",
+      "wholeApiLint": "PASS",
+      "sourceFiles": 398,
+      "sourceDrift": [],
+      "runtimeCases": 0
+    },
+    "scope": "Combined gate3 prod/test types+wholeAPI lint PASS at398file snapshot before a later single test-only spy placement correction. No new whole398quality run claimed after that correction.",
+    "afterCorrection": {
+      "formatter": "PASS exact owned spec",
+      "scopedLint": "PASS exact owned spec",
+      "productionChanged": false,
+      "testOnlyCorrection": "move spy creation and restoration inside admitted shared-scope callback; retain no-read assertion for receipt.apply"
+    },
+    "ownedEarlierCorrection": "Gate1 two025lint issues corrected to interface ReceiptState and optional-chain guard, scopedformatterPASS; no semantic/security weakening."
+  },
+  "runtime": {
+    "fixture": {
+      "marker": "messagebox-synthetic-database-v1",
+      "runId": "mb4020_20261109_2225",
+      "database": "mb4_synthetic_verify",
+      "markerVerified": true,
+      "actualDBIdentityCheck": "openDatabaseFixture generated mode checks actual current_database and generated receipt before tests; all18 ran",
+      "state": "left running; DB lease released to coordinator/026"
+    },
+    "command": "ssh taskstree-local quoted cd root && make -C prog SHELL=/bin/sh test TASK_ID=MB4-025 RUN_ID=ssh-m1-receipt-2 SEED=MB4-D10-1 F=apps/api/test/integration/membership-self-change.spec.ts",
+    "makeExitCode": 0,
+    "finalRun": {
+      "runId": "ssh-m1-receipt-2",
+      "summary": {
+        "path": "prog/.cache/messagebox-v4/MB4-025/ssh-m1-receipt-2/summary.json",
+        "sha256": "7dd9482e3a5b5952d60e42f3d7f43ae6f0951a1a0bc5dab5ae696e2c216f3750"
+      },
+      "status": "PASS",
+      "selectedCases": 18,
+      "executedCases": 18,
+      "passedCases": 18,
+      "failedCases": 0,
+      "skippedCases": 0,
+      "rawChildExitCode": 0,
+      "sourceDrift": [],
+      "signal": null,
+      "aggregateGatePassed": true,
+      "collection": [
+        {
+          "name": "pins an actual name-only change without reporting a terminal authority change",
+          "status": "passed"
+        },
+        {
+          "name": "pins an actual password change with credential and auth revisions",
+          "status": "passed"
+        },
+        {
+          "name": "derives authority change from actual membership flags and role",
+          "status": "passed"
+        },
+        {
+          "name": "retains actual sole-owner protection without publishing a receipt",
+          "status": "passed"
+        },
+        {
+          "name": "denies another user before membership reads or writes",
+          "status": "passed"
+        },
+        {
+          "name": "rejects forged receipt null without exposing terminal context",
+          "status": "passed"
+        },
+        {
+          "name": "rejects forged receipt undefined without exposing terminal context",
+          "status": "passed"
+        },
+        {
+          "name": "rejects forged receipt receipt without exposing terminal context",
+          "status": "passed"
+        },
+        {
+          "name": "rejects forged receipt {} without exposing terminal context",
+          "status": "passed"
+        },
+        {
+          "name": "rejects forged receipt { authorityChanged: true } without exposing terminal context",
+          "status": "passed"
+        },
+        {
+          "name": "denies finished receipt and copied scope while retaining same-scope revalidation",
+          "status": "passed"
+        },
+        {
+          "name": "denies a receipt from a closed prior transaction in a fresh scope",
+          "status": "passed"
+        },
+        {
+          "name": "detects actual poststate drift and rolls back all prior identity writes",
+          "status": "passed"
+        },
+        {
+          "name": "does not publish context after finish races an awaited actual membership read",
+          "status": "passed"
+        },
+        {
+          "name": "retains ordinary admission rollback for self credential changes",
+          "status": "passed"
+        },
+        {
+          "name": "rolls back a staged password and intent when the outer finite operation fails",
+          "status": "passed"
+        },
+        {
+          "name": "requires an actual exclusive authority fence before reading identity state",
+          "status": "passed"
+        },
+        {
+          "name": "denies foreign-tenant receipt use in another real scope of the same registry",
+          "status": "passed"
+        }
+      ],
+      "sourceFiles": 142,
+      "configFiles": 9,
+      "currentMismatches": [],
+      "classification": "PASS"
+    },
+    "attempts": [
+      {
+        "runId": "ssh-m1-receipt-1",
+        "summary": {
+          "path": "prog/.cache/messagebox-v4/MB4-025/ssh-m1-receipt-1/summary.json",
+          "sha256": "4e106dfd6afeae1762a935ea4894637999f70220b03536b265e80a5589a737bf"
+        },
+        "status": "FAIL",
+        "selectedCases": 18,
+        "executedCases": 18,
+        "passedCases": 17,
+        "failedCases": 1,
+        "skippedCases": 0,
+        "rawChildExitCode": 1,
+        "sourceDrift": [],
+        "signal": null,
+        "aggregateGatePassed": false,
+        "collection": [
+          {
+            "name": "pins an actual name-only change without reporting a terminal authority change",
+            "status": "passed"
+          },
+          {
+            "name": "pins an actual password change with credential and auth revisions",
+            "status": "passed"
+          },
+          {
+            "name": "derives authority change from actual membership flags and role",
+            "status": "passed"
+          },
+          {
+            "name": "retains actual sole-owner protection without publishing a receipt",
+            "status": "passed"
+          },
+          {
+            "name": "denies another user before membership reads or writes",
+            "status": "passed"
+          },
+          {
+            "name": "rejects forged receipt null without exposing terminal context",
+            "status": "passed"
+          },
+          {
+            "name": "rejects forged receipt undefined without exposing terminal context",
+            "status": "passed"
+          },
+          {
+            "name": "rejects forged receipt receipt without exposing terminal context",
+            "status": "passed"
+          },
+          {
+            "name": "rejects forged receipt {} without exposing terminal context",
+            "status": "passed"
+          },
+          {
+            "name": "rejects forged receipt { authorityChanged: true } without exposing terminal context",
+            "status": "passed"
+          },
+          {
+            "name": "denies finished receipt and copied scope while retaining same-scope revalidation",
+            "status": "passed"
+          },
+          {
+            "name": "denies a receipt from a closed prior transaction in a fresh scope",
+            "status": "passed"
+          },
+          {
+            "name": "detects actual poststate drift and rolls back all prior identity writes",
+            "status": "passed"
+          },
+          {
+            "name": "does not publish context after finish races an awaited actual membership read",
+            "status": "passed"
+          },
+          {
+            "name": "retains ordinary admission rollback for self credential changes",
+            "status": "passed"
+          },
+          {
+            "name": "rolls back a staged password and intent when the outer finite operation fails",
+            "status": "passed"
+          },
+          {
+            "name": "requires an actual exclusive authority fence before reading identity state",
+            "status": "failed"
+          },
+          {
+            "name": "denies foreign-tenant receipt use in another real scope of the same registry",
+            "status": "passed"
+          }
+        ],
+        "sourceFiles": 142,
+        "configFiles": 9,
+        "currentMismatches": [
+          "apps/api/test/integration/membership-self-change.spec.ts"
+        ],
+        "classification": "test spy scope defect; legitimate pre-admission identity read counted; apply shared-fence rejection correct"
+      },
+      {
+        "runId": "ssh-m1-receipt-2",
+        "summary": {
+          "path": "prog/.cache/messagebox-v4/MB4-025/ssh-m1-receipt-2/summary.json",
+          "sha256": "7dd9482e3a5b5952d60e42f3d7f43ae6f0951a1a0bc5dab5ae696e2c216f3750"
+        },
+        "status": "PASS",
+        "selectedCases": 18,
+        "executedCases": 18,
+        "passedCases": 18,
+        "failedCases": 0,
+        "skippedCases": 0,
+        "rawChildExitCode": 0,
+        "sourceDrift": [],
+        "signal": null,
+        "aggregateGatePassed": true,
+        "collection": [
+          {
+            "name": "pins an actual name-only change without reporting a terminal authority change",
+            "status": "passed"
+          },
+          {
+            "name": "pins an actual password change with credential and auth revisions",
+            "status": "passed"
+          },
+          {
+            "name": "derives authority change from actual membership flags and role",
+            "status": "passed"
+          },
+          {
+            "name": "retains actual sole-owner protection without publishing a receipt",
+            "status": "passed"
+          },
+          {
+            "name": "denies another user before membership reads or writes",
+            "status": "passed"
+          },
+          {
+            "name": "rejects forged receipt null without exposing terminal context",
+            "status": "passed"
+          },
+          {
+            "name": "rejects forged receipt undefined without exposing terminal context",
+            "status": "passed"
+          },
+          {
+            "name": "rejects forged receipt receipt without exposing terminal context",
+            "status": "passed"
+          },
+          {
+            "name": "rejects forged receipt {} without exposing terminal context",
+            "status": "passed"
+          },
+          {
+            "name": "rejects forged receipt { authorityChanged: true } without exposing terminal context",
+            "status": "passed"
+          },
+          {
+            "name": "denies finished receipt and copied scope while retaining same-scope revalidation",
+            "status": "passed"
+          },
+          {
+            "name": "denies a receipt from a closed prior transaction in a fresh scope",
+            "status": "passed"
+          },
+          {
+            "name": "detects actual poststate drift and rolls back all prior identity writes",
+            "status": "passed"
+          },
+          {
+            "name": "does not publish context after finish races an awaited actual membership read",
+            "status": "passed"
+          },
+          {
+            "name": "retains ordinary admission rollback for self credential changes",
+            "status": "passed"
+          },
+          {
+            "name": "rolls back a staged password and intent when the outer finite operation fails",
+            "status": "passed"
+          },
+          {
+            "name": "requires an actual exclusive authority fence before reading identity state",
+            "status": "passed"
+          },
+          {
+            "name": "denies foreign-tenant receipt use in another real scope of the same registry",
+            "status": "passed"
+          }
+        ],
+        "sourceFiles": 142,
+        "configFiles": 9,
+        "currentMismatches": [],
+        "classification": "PASS"
+      }
+    ]
+  },
+  "coverage": [
+    "Actual DB name-only commit keeps authorityChanged false and canonical auth/member/credential revisions unchanged.",
+    "Actual self password and role/owner flag changes produce correct actual poststate/revisions and authorityChanged true.",
+    "Actual sole owner protection rejects disable with zero new identity intents/config changes.",
+    "Other-user apply rejected before membership read/write; actual shared fence rejected before receipt service reads.",
+    "Forged scalar/object, copied/closed/cross-transaction and foreign-tenant same-registry receipt use denied.",
+    "Real SQL poststate drift rolls back earlier identity updates; finish racing awaited actual read denies context.",
+    "Ordinary admission self-credential rollback remains; outer finite failure rolls back credential/config/identity intent."
+  ],
+  "artifacts": [
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-025/ssh-m1-receipt-1/results.json",
+      "sha256": "01bc39f7ea12626e8ff2ccf237a6122645d0f9b579caffc2eed5e0afba7c0fb4"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-025/ssh-m1-receipt-1/run-manifest.json",
+      "sha256": "d60da730033f79bfdb8d6e384a764f2f72d7abb18306d216b97d8a2f700b4b59"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-025/ssh-m1-receipt-1/selection.json",
+      "sha256": "a34f04f6a74e72661cf34dd198868d7ea2b497ea5d5c54f35935d7861a656cab"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-025/ssh-m1-receipt-1/selection.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-025/ssh-m1-receipt-1/selection.stdout.log",
+      "sha256": "57bbfa521f100e3f5989464ad8f15d8a2013d9915e77fa61880803920677a51c"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-025/ssh-m1-receipt-1/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-025/ssh-m1-receipt-1/stdout.log",
+      "sha256": "70828783af595a78d45c34c14b2064176c92be1cae1aa0ea3122d058d8969edc"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-025/ssh-m1-receipt-1/summary.json",
+      "sha256": "4e106dfd6afeae1762a935ea4894637999f70220b03536b265e80a5589a737bf"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-025/ssh-m1-receipt-2/results.json",
+      "sha256": "daf99cd94d4151ad0d62a5dcf2fecd716ad246e494340a089dad9b424448baa2"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-025/ssh-m1-receipt-2/run-manifest.json",
+      "sha256": "16531d2b89e54002b429bc9e1d0018cbc6e4b46f0b4d7e3ee2a3c4433b110d92"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-025/ssh-m1-receipt-2/selection.json",
+      "sha256": "a34f04f6a74e72661cf34dd198868d7ea2b497ea5d5c54f35935d7861a656cab"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-025/ssh-m1-receipt-2/selection.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-025/ssh-m1-receipt-2/selection.stdout.log",
+      "sha256": "57bbfa521f100e3f5989464ad8f15d8a2013d9915e77fa61880803920677a51c"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-025/ssh-m1-receipt-2/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-025/ssh-m1-receipt-2/stdout.log",
+      "sha256": "a9722ae6b9d69549f3c060f3511c8f7a666dc9ed6a2d4e2b7ac8c90878b1604f"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-025/ssh-m1-receipt-2/summary.json",
+      "sha256": "7dd9482e3a5b5952d60e42f3d7f43ae6f0951a1a0bc5dab5ae696e2c216f3750"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-025/ssh-resume-20261111/m1-format-correction.log",
+      "sha256": "c2c495ba5df19e2972d531325ac479ea553f1cf4ac9e0f32e6cc2c2f5058e4f4"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-025/ssh-resume-20261111/m1-format.log",
+      "sha256": "cc55df6bed6744598b594120ef314784d3cd35450342bfa34f124751f99f46ee"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-025/ssh-resume-20261111/m1-receipt-1.log",
+      "sha256": "3633434b0567565419ee313aea567da9d072b441ff2e23ca3a12b86c03143b77"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-025/ssh-resume-20261111/m1-receipt-2.log",
+      "sha256": "21ea9c9f16abf464441decd85cb6a62610b9a49d8436d6f0146b2f60566adf98"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-025/ssh-resume-20261111/m1-test-correction-format.log",
+      "sha256": "0494373bcc65be66fdabf9ab089cecb85a39dd7fe182515e1b97764cfe7fc919"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-025/ssh-resume-20261111/m1-test-correction-lint.log",
+      "sha256": "83b2d76ca140070c21a694856a0a62fb787a7779a5138904b858592b50db63d0"
+    }
+  ],
+  "inputReports": [
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/ssh-resume-20261111/MB4-025-readiness.json",
+      "sha256": "d6cced1a1664766c36e62d580a5891f7e1d7e671abb5a397c7fad9b2f4d501f0"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/ssh-resume-20261111/MB4-025-m1-source.json",
+      "sha256": "2be3711b69f8fa71ffd1a7859fbf8934b4137b6630146ea78ca88829d7cc1cb7"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/ssh-resume-20261111/MB4-026-quality.json",
+      "sha256": "68aee3d9675ddebdfe2897c4d3ed072b0110d532156949f28008a1015aa8139c"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/ssh-resume-20261111/MB4-020-terminal-result.json",
+      "sha256": "4e462f26fb28d2e493eccf7f9f48592a06ae624cfc38130072538271815b7885"
+    }
+  ],
+  "history": {
+    "priorOwnFailures": "Retained3historical quality failures and explicit supervisor correction from previous025 stage, unchanged; no counters reset.",
+    "sharedCurrentQuality": [
+      "quality1: prod/testtypesPASS,9newlint errors; owners corrected their own paths",
+      "quality2: prodtypesPASS,testtypesFAIL one026typeimport missing (3TS2304); fixed exactimport",
+      "quality3: prodtypes/testtypes/wholeAPIlintPASS,zero398file source drift"
+    ],
+    "formatSetup": "Initial multi-path F rejected by documented single-file test-f guard before any formatter; corrected to per-file invocations. Reported, not counted as product runtime failure.",
+    "runtime1": "18executed17PASS1FAIL; test spy counted normal auth admission lookup. Exact coordinator-approved move inside callback preserved assertion and production unchanged.",
+    "runtime2": "18executed18PASS0FAIL0SKIP0drift; original failed run retained."
+  },
+  "boundaries": [
+    "This is real025 receipt boundary acceptance and production DI wiring only; technical020 fixture workflow is not real026 session/auth HTTP acceptance.",
+    "No receipt grants027 membership_update permission: M2 must obtain actual original proof/current permission before applying Identity changes.",
+    "No new migration/RLS/schema/ordinary runner/auth verifier changes.",
+    "No new actual026session revoke/CSRF/HTTPcookie acceptance claimed here;026 owns next serialized primary/lifecycle tests.",
+    "Full025 M2 self-mutation HTTP workflow not implemented; name-only cookie retention, self password/disable, dual owners, revoke/suspend barriers, audit/session fault rollback and unknown commit HTTP outcome remain.",
+    "Prior56 cases at historical779file closure and bcrypt255+11 proofs retained without blanket repeat; new sources do not falsely relabel those full current snapshots.",
+    "032 combined editor,029 revoke consumers,069browser remain downstream."
+  ],
+  "lease": {
+    "source": "FROZEN/RELEASED except future explicitM2GO",
+    "database": "RELEASED immediately after18PASS to coordinator026",
+    "activeCommands": 0
+  },
+  "remainingOwn": [
+    "M2 finite actual administration workflow + routing/controller disposition",
+    "Compiled real login/selfpassword/selfdisable/name-only/race/fault/unknown-commit matrix",
+    "Consume exact initialowner owning evidence linkage where applicable; no full024 acceptance claim"
+  ],
+  "memory": "Only own readiness/source/M1result reports; sharedqueue/dashboard/status coordinator-owned."
+}

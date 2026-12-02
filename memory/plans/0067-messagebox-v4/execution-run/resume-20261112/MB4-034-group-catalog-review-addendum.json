@@ -1,0 +1,23 @@
+{
+  "task": "MB4-034",
+  "status": "CACHE_R2_REVIEW_ADDENDUM_EXISTING_GROUP_CATALOG",
+  "root": "/home/vladimir/Documents/MessageBoxV4+",
+  "sshHost": "taskstree-local",
+  "finding": "Root additionally read existing public GroupsCatalogFacade.list(scope,permission). CurrentGroupsCatalogFacade validates genuineAccess opaque group_list permission; Access.authorizeAdministration(group_list,targetUserIds=[]) is tenant_admin-only and requires T10shared, already compatible with real list scope. The backend publicadmin catalogue exists; only general browserGETcatalog lacks wire. Do not report alladmincatalogue authority missing.",
+  "refs": [
+    {
+      "path": "prog/apps/api/src/modules/access/application/groups-catalog.facade.ts",
+      "sha256": "4efcd92ea00545232d7dea84d948d80f87d81b1766da1a41ad29e0ff7435873b"
+    },
+    {
+      "path": "prog/apps/api/src/modules/access/application/current-groups-catalog.facade.ts",
+      "sha256": "74732a64c6e1ca86e04b6b4459d7eb4d6c4f5b171da6cfab52957fc4c3a6d21d"
+    },
+    {
+      "path": "prog/apps/api/src/modules/access/infrastructure/access-policy-adapter.ts",
+      "sha256": "9690f896d324a743ddac1ae386c91d4378be51a716499b3c01f29d6169343056"
+    }
+  ],
+  "decision": "For adminrequestedgroupfilters, assess using existing real publicAccess group_list permission and GroupsCatalogFacade without foreign SQL/deepimports. Permission mustcome from actual currentcontext, never mintfrom CheckedReadPlan fields. Respect <=4constructorinputs if applicable; propose minimal exact existingstagedpath signature amendment before implementation if necessary. It is fine to report concrete design in R2 first; no automatic actualsourceapply. Nonadminunavailablegroup/accountuniform403ACCESS_DENIED remains safe targetpolicy; distinguish sourcevalidateGroups foreign/nonexistent422 in report, do notclaimidenticaloldstatus. No genericcallback/newgrant/cataloguecopy.",
+  "v3Facts": "Frozen Groups.php16-19 validates ownexistence ->422invalid_group; Groups.php50-53 availablefilterpermission ->403group_forbidden. Source Store.php36 allsame-subjectconversations; currentGroup!=null =>claim_group_ids[]. Root verified readonlyneighborcurrentHEAD exactly c5148946340d06c9549ea3a539daab723c88fad5 and actualroot/ancestorAGENTS; no V3runtime."
+}

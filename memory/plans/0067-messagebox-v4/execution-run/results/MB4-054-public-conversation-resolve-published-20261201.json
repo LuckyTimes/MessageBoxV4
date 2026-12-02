@@ -1,0 +1,493 @@
+{
+  "task": "MB4-054",
+  "at": "2026-12-01T07:17:44.721674014Z",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+/prog",
+  "status": "blocked",
+  "ownImplementationStatus": "done",
+  "executorOutcome": "DONE_OWNING_PUBLIC_HTTP_PUBLISHED_NATIVE_REGISTRATION_OPEN",
+  "realChecks": "deferred_to_owner",
+  "result": "POST /api/v1/conversations/resolve опубликован. 65/65 synthetic, общий check и API check завершились 0. Отсутствие действующих native регистрации и отдельная live-приёмка имеют разных владельцев.",
+  "priorEvidence": {
+    "path": "memory/plans/0067-messagebox-v4/execution-run/results/MB4-054-owning-resolve-published-contract-and-native-pending-20261129.json",
+    "sha256": "99d2c6deccc2023cb3d00e83c230ab556586bf8d1ac472fe89092d9e26201b0e"
+  },
+  "taskfile": {
+    "path": "memory/plans/0067-messagebox-v4/tasks/MB4-054.md",
+    "sha256": "d10453160f8db4fd4d7143cb7fbb2dae62b6d7736e7c60c508d7eda8bb946e66"
+  },
+  "descriptionReceipt": {
+    "path": "memory/plans/0067-messagebox-v4/description-run/results/MB4-054.json",
+    "sha256": "2f6c6bb3ffd24ec0fa1e1511eba2ca2be043e54b39ec856fe905030af6eac8aa"
+  },
+  "authority": {
+    "path": "memory/plans/0067-messagebox-v4/execution-run/public-contracts-local-development-20261201.md",
+    "sha256": "c807a2066852d8b8381be7bb8ea7d50ef1f45951b3e582eb50b8b617e4e1a3ce"
+  },
+  "workflow": {
+    "path": "memory/plans/0067-messagebox-v4/execution-run/owner-executor-self-review-20261129.md",
+    "sha256": "4901b0f71db938a19c2bae3bb08a377488c858008750955809deb98ad60284d9"
+  },
+  "originalDoneWhen": {
+    "ownSyntheticMatrix": "pass",
+    "broaderEndToEnd": "blocked_external_native_registration",
+    "criteria": [
+      {
+        "criterion": "Документная приёмка и audit IDs",
+        "outcome": "accepted_prior_documentation",
+        "proof": [
+          "taskfile",
+          "descriptionReceipt"
+        ]
+      },
+      {
+        "criterion": "Новые phone TG/WA/MAX, username TG, без автоотправки/сессии",
+        "outcome": "pass_synthetic",
+        "proof": [
+          "http-published",
+          "composition-published"
+        ]
+      },
+      {
+        "criterion": "Повтор phone/username и отсутствие перепривязки/мутации истории",
+        "outcome": "pass_synthetic",
+        "proof": [
+          "http-published",
+          "lookup-published"
+        ]
+      },
+      {
+        "criterion": "Два конкурентных resolve и canonical unique constraint",
+        "outcome": "pass_synthetic",
+        "proof": [
+          "http-published",
+          "db"
+        ]
+      },
+      {
+        "criterion": "Tenant/account isolation, вложенная и ролевая подмена",
+        "outcome": "pass_synthetic",
+        "proof": [
+          "http-published",
+          "lookup-published"
+        ]
+      },
+      {
+        "criterion": "Скрытый existing subject, current/historical ACL, отсутствие обходного дубля",
+        "outcome": "pass_synthetic",
+        "proof": [
+          "http-published",
+          "lookup-published"
+        ]
+      },
+      {
+        "criterion": "Неподдерживаемая, false и unknown адресация",
+        "outcome": "pass_synthetic",
+        "proof": [
+          "http-published"
+        ]
+      },
+      {
+        "criterion": "Disconnected, unready, send eligibility и позднее изменение",
+        "outcome": "pass_synthetic",
+        "proof": [
+          "http-published",
+          "lookup-published",
+          "composition-published"
+        ]
+      },
+      {
+        "criterion": "Provider empty, malformed identity, timeout, failure и безопасная проекция",
+        "outcome": "pass_synthetic",
+        "proof": [
+          "bounds-published"
+        ]
+      },
+      {
+        "criterion": "Revoked scope/session/CSRF во время lookup, устаревшие route/address/epoch и T30",
+        "outcome": "pass_synthetic",
+        "proof": [
+          "bounds-published",
+          "lookup-published",
+          "composition-published"
+        ]
+      },
+      {
+        "criterion": "Явный Start, собственная/чужая сессия и отдельный queued Send",
+        "outcome": "pass_synthetic",
+        "proof": [
+          "bounds-published",
+          "composition-published"
+        ]
+      },
+      {
+        "criterion": "MAX chat != peer, account-local WA PN/LID, opaque Telegram IDs",
+        "outcome": "pass_synthetic",
+        "proof": [
+          "http-published",
+          "lookup-published",
+          "composition-published"
+        ]
+      },
+      {
+        "criterion": "Штатное HTTP/DI, @app/contracts, применённая схема и FORCE RLS",
+        "outcome": "pass_synthetic",
+        "proof": [
+          "http-published",
+          "publishedSources",
+          "db",
+          "check"
+        ]
+      }
+    ],
+    "audit": {
+      "BE-006": "PASS HTTP/PG and regression fixtures",
+      "CH-005": "PASS phone TG/WA/MAX and TG username, negative and outbox handshake in synthetic; native code integration open",
+      "UI-007": "PASS backend capabilities and explicit Start/Send in HTTP; browser UI belongs to MB4-071"
+    }
+  },
+  "verification": {
+    "checks": {
+      "check": {
+        "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+/prog && /bin/sh .cache/messagebox-v4/MB4-054/public-http-20261201/canonical.sh check'",
+        "exit": 0,
+        "log": {
+          "path": ".cache/messagebox-v4/MB4-054/public-http-20261201/evidence/published-make-check.log",
+          "sha256": "279dd9a2d4880101b358ef912198e3731b81f77ac75976d2ecbe45a61696d75a"
+        },
+        "exitProof": {
+          "path": ".cache/messagebox-v4/MB4-054/public-http-20261201/evidence/published-make-check.exit",
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        }
+      },
+      "mb4-api-check": {
+        "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+/prog && /bin/sh .cache/messagebox-v4/MB4-054/public-http-20261201/canonical.sh mb4-api-check'",
+        "exit": 0,
+        "log": {
+          "path": ".cache/messagebox-v4/MB4-054/public-http-20261201/evidence/published-mb4-api-check.log",
+          "sha256": "b0c64506e50637b02c5ffdd7d6bd11e5ab64f2a9f152cf57ce02457252163d03"
+        },
+        "exitProof": {
+          "path": ".cache/messagebox-v4/MB4-054/public-http-20261201/evidence/published-mb4-api-check.exit",
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        }
+      },
+      "privateQualityAndBuild": {
+        "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+/prog && /bin/sh .cache/messagebox-v4/MB4-054/public-http-20261201/verify.sh make mb4-contracts-build verify-resolve-quality mb4-api-build'",
+        "exit": 0,
+        "log": {
+          "path": ".cache/messagebox-v4/MB4-054/public-http-20261201/evidence/quality-05.log",
+          "sha256": "3bb29fca01ae1e6f3a2a85e185654325f22f512407fe023d53017a35fcff7216"
+        },
+        "exitProof": {
+          "path": ".cache/messagebox-v4/MB4-054/public-http-20261201/evidence/quality-05.exit",
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        }
+      }
+    },
+    "cases": {
+      "http-published": {
+        "spec": "apps/api/test/integration/conversation-resolve-http.spec.ts",
+        "cases": 26,
+        "passed": 26,
+        "failed": 0,
+        "skipped": 0,
+        "makeExit": 0,
+        "vitestExit": 0,
+        "matchedCanonicalSourceAndConfigHashes": 811,
+        "summary": {
+          "path": ".cache/messagebox-v4/MB4-054/public-http-20261201/workspace/.cache/messagebox-v4/MB4-054/http-published/summary.json",
+          "sha256": "c1925fece4e325a28eaa8a126c19051f33b14d908f3824f50ce6fd1f008eb81e"
+        },
+        "results": {
+          "path": ".cache/messagebox-v4/MB4-054/public-http-20261201/workspace/.cache/messagebox-v4/MB4-054/http-published/results.json",
+          "sha256": "d80ad359892197e980c68ec52e2ea2d4ecdb4333d703b04c9f620e7aa40d60a4"
+        },
+        "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+/prog && /bin/sh .cache/messagebox-v4/MB4-054/public-http-20261201/verify.sh test apps/api/test/integration/conversation-resolve-http.spec.ts http-published'",
+        "exitProof": {
+          "path": ".cache/messagebox-v4/MB4-054/public-http-20261201/evidence/http-published.exit",
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        }
+      },
+      "bounds-published": {
+        "spec": "apps/api/test/integration/conversation-resolve-http-boundaries.spec.ts",
+        "cases": 9,
+        "passed": 9,
+        "failed": 0,
+        "skipped": 0,
+        "makeExit": 0,
+        "vitestExit": 0,
+        "matchedCanonicalSourceAndConfigHashes": 811,
+        "summary": {
+          "path": ".cache/messagebox-v4/MB4-054/public-http-20261201/workspace/.cache/messagebox-v4/MB4-054/bounds-published/summary.json",
+          "sha256": "518078ae9f8e8fb717b83a571be31d2a7f35c5727761892b20f099cddbc72d6e"
+        },
+        "results": {
+          "path": ".cache/messagebox-v4/MB4-054/public-http-20261201/workspace/.cache/messagebox-v4/MB4-054/bounds-published/results.json",
+          "sha256": "fa8704be701930ceb6d3c80bfff80e2917da918b80fc1c1a64fc5f92db2b1638"
+        },
+        "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+/prog && /bin/sh .cache/messagebox-v4/MB4-054/public-http-20261201/verify.sh test apps/api/test/integration/conversation-resolve-http-boundaries.spec.ts bounds-published'",
+        "exitProof": {
+          "path": ".cache/messagebox-v4/MB4-054/public-http-20261201/evidence/bounds-published.exit",
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        }
+      },
+      "lookup-published": {
+        "spec": "apps/api/test/integration/conversation-resolve.spec.ts",
+        "cases": 19,
+        "passed": 19,
+        "failed": 0,
+        "skipped": 0,
+        "makeExit": 0,
+        "vitestExit": 0,
+        "matchedCanonicalSourceAndConfigHashes": 810,
+        "summary": {
+          "path": ".cache/messagebox-v4/MB4-054/public-http-20261201/workspace/.cache/messagebox-v4/MB4-054/lookup-published/summary.json",
+          "sha256": "678f5282ab6de63961a0e53ff836a4394964537961249c1bc5a0abec8e86b90a"
+        },
+        "results": {
+          "path": ".cache/messagebox-v4/MB4-054/public-http-20261201/workspace/.cache/messagebox-v4/MB4-054/lookup-published/results.json",
+          "sha256": "c22a868b36e177c8ecf09e2e9b93341a10ac0d4b459a0069594b816780e9c8d7"
+        },
+        "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+/prog && /bin/sh .cache/messagebox-v4/MB4-054/public-http-20261201/verify.sh test apps/api/test/integration/conversation-resolve.spec.ts lookup-published'",
+        "exitProof": {
+          "path": ".cache/messagebox-v4/MB4-054/public-http-20261201/evidence/lookup-published.exit",
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        }
+      },
+      "composition-published": {
+        "spec": "apps/api/test/integration/conversation-resolve-composition.spec.ts",
+        "cases": 11,
+        "passed": 11,
+        "failed": 0,
+        "skipped": 0,
+        "makeExit": 0,
+        "vitestExit": 0,
+        "matchedCanonicalSourceAndConfigHashes": 810,
+        "summary": {
+          "path": ".cache/messagebox-v4/MB4-054/public-http-20261201/workspace/.cache/messagebox-v4/MB4-054/composition-published/summary.json",
+          "sha256": "671a0741833f8012dc6dfc77bcfef9427d8a95361cd4ae2a46c1024fecfcad09"
+        },
+        "results": {
+          "path": ".cache/messagebox-v4/MB4-054/public-http-20261201/workspace/.cache/messagebox-v4/MB4-054/composition-published/results.json",
+          "sha256": "94267cb598a64c2423fa951457b6e128f33f881be51bfe35f1fbdb446c133ae8"
+        },
+        "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+/prog && /bin/sh .cache/messagebox-v4/MB4-054/public-http-20261201/verify.sh test apps/api/test/integration/conversation-resolve-composition.spec.ts composition-published'",
+        "exitProof": {
+          "path": ".cache/messagebox-v4/MB4-054/public-http-20261201/evidence/composition-published.exit",
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        }
+      }
+    },
+    "db": {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+/prog && /bin/sh .cache/messagebox-v4/MB4-054/public-http-20261201/verify.sh up'",
+      "exit": 0,
+      "postgres": "18.6",
+      "batch": "053_001",
+      "migrations": 84,
+      "forceRls": true,
+      "unique": [
+        "tenant_id",
+        "account_id",
+        "external_id"
+      ],
+      "networkMode": "none",
+      "publishedPorts": 0,
+      "log": {
+        "path": ".cache/messagebox-v4/MB4-054/public-http-20261201/evidence/db-03.log",
+        "sha256": "6f4dd9990f153c3abcb6528d045784d11e655b515db74b1f83c78892c10a73b4"
+      },
+      "receipt": {
+        "path": ".cache/messagebox-v4/MB4-054/public-http-20261201/workspace/.cache/messagebox-v4/MB4-020/migration-verification-053_001.json",
+        "sha256": "760527e105fdaa0189d8240b67c8b96946e5855fecf36b07d4ec4464ab90c42a"
+      }
+    },
+    "teardown": {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+/prog && /bin/sh .cache/messagebox-v4/MB4-054/public-http-20261201/verify.sh down'",
+      "exit": 0,
+      "log": {
+        "path": ".cache/messagebox-v4/MB4-054/public-http-20261201/evidence/down-final.log",
+        "sha256": "be86b5bb8cba7fb4444a5521f7aab524e66a3f1f301ed37f531e30fe835e5279"
+      },
+      "exitProof": {
+        "path": ".cache/messagebox-v4/MB4-054/public-http-20261201/evidence/down-final.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      }
+    },
+    "sourceProvenance": {
+      "path": ".cache/messagebox-v4/MB4-054/public-http-20261201/evidence/provenance.json",
+      "sha256": "77bc08b5712e127f092e6e01ed1b836a52344ff23eec60e545184069de81bd0d"
+    },
+    "publishedBytesProvenance": {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+/prog && python3 .cache/messagebox-v4/MB4-054/public-http-20261201/provenance.py http-published bounds-published lookup-published composition-published && python3 .cache/messagebox-v4/MB4-054/public-http-20261201/review.py verify-published'",
+      "exit": 0,
+      "log": {
+        "path": ".cache/messagebox-v4/MB4-054/public-http-20261201/evidence/published-provenance.log",
+        "sha256": "cf89896ae4a3193c0be7a83bc0b971170ce77ea21545bee0fdf96ed18b7e427d"
+      },
+      "exitProof": {
+        "path": ".cache/messagebox-v4/MB4-054/public-http-20261201/evidence/published-provenance.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      }
+    },
+    "failedOrSupersededEvidence": [
+      {
+        "path": ".cache/messagebox-v4/MB4-054/public-http-20261201/evidence/db.log",
+        "sha256": "1c0c13777d71271033d52c64e093cf74b47494500d5b927421aa26c80937a775"
+      },
+      {
+        "path": ".cache/messagebox-v4/MB4-054/public-http-20261201/evidence/db-02.log",
+        "sha256": "98a81fa1368fa3a0dfa7459c3d283297623ad4d7b14a83bd563f3d953b00cbe4"
+      },
+      {
+        "path": ".cache/messagebox-v4/MB4-054/public-http-20261201/evidence/build-01.log",
+        "sha256": "c5e056cdffc10dc9eb221917ab2d41e47e331ab845365efa5f343ae02d3fabf1"
+      },
+      {
+        "path": ".cache/messagebox-v4/MB4-054/public-http-20261201/evidence/quality-01.log",
+        "sha256": "e081eb4e0844e1ed17d90450dbc02ca774fad7e1f1a716a9e63add42b36c24bd"
+      },
+      {
+        "path": ".cache/messagebox-v4/MB4-054/public-http-20261201/evidence/http-01.log",
+        "sha256": "c7b398d18723cce4e6e000318027ac3e235233d300f42eb65dbc7a5a8a3af3fa"
+      },
+      {
+        "path": ".cache/messagebox-v4/MB4-054/public-http-20261201/evidence/http-sequence-02.log",
+        "sha256": "ba08386f124fdb714f46e3d406e2819b26aeeb5080e7a1f7d4e5783b4201ab3c"
+      },
+      {
+        "path": ".cache/messagebox-v4/MB4-054/public-http-20261201/evidence/http-sequence-03.log",
+        "sha256": "1e7f946c6fa32f3da68cc773c6b25d8c05eb6c5699996e317e3225fc8cc939f6"
+      },
+      {
+        "path": ".cache/messagebox-v4/MB4-054/public-http-20261201/evidence/quality-03.log",
+        "sha256": "9eb3ec064c0b74528d97b0d6becd2b8f67fdef08f9f0115a7830b5473c58ea7b"
+      }
+    ]
+  },
+  "publication": {
+    "at": "2026-12-01T07:12:32.714188820Z",
+    "workflow": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+/prog && python3 .cache/messagebox-v4/MB4-054/public-http-20261201/review.py publish && python3 .cache/messagebox-v4/MB4-054/public-http-20261201/review.py verify-published'",
+    "files": {
+      "apps/api/src/modules/messaging/application/conversation-resolve.ts": {
+        "preimageSha256": "b546a53c5f67b9ac13623ecea641bd0c3ee1fdf10bc5a3d45e39ed040e8ab6f1",
+        "candidateSha256": "be53906aed19ebd38f3e87f8d314473f1f17072ec413e556b5753049746fdd3e",
+        "candidatePath": ".cache/messagebox-v4/MB4-054/public-http-20261201/workspace/apps/api/src/modules/messaging/application/conversation-resolve.ts",
+        "canonicalSha256": "be53906aed19ebd38f3e87f8d314473f1f17072ec413e556b5753049746fdd3e"
+      },
+      "apps/api/src/modules/messaging/application/conversation-resolve-mutation.ts": {
+        "preimageSha256": null,
+        "candidateSha256": "09ab952d22e18bb6739652e3b4dbcf2b3823bdbcdb5fcf4d4e5345637888af65",
+        "candidatePath": ".cache/messagebox-v4/MB4-054/public-http-20261201/workspace/apps/api/src/modules/messaging/application/conversation-resolve-mutation.ts",
+        "canonicalSha256": "09ab952d22e18bb6739652e3b4dbcf2b3823bdbcdb5fcf4d4e5345637888af65"
+      },
+      "apps/api/src/modules/messaging/infrastructure/conversation-resolve-adapter.ts": {
+        "preimageSha256": "e834f3d8354e2c6746acd9a15afcc407c700a7d73de30d2b64a7897207eea5cd",
+        "candidateSha256": "5e8a6615ab503bc970418a720f49aa2e7092a9b1c292ed93ca316b2fdd22655a",
+        "candidatePath": ".cache/messagebox-v4/MB4-054/public-http-20261201/workspace/apps/api/src/modules/messaging/infrastructure/conversation-resolve-adapter.ts",
+        "canonicalSha256": "5e8a6615ab503bc970418a720f49aa2e7092a9b1c292ed93ca316b2fdd22655a"
+      },
+      "apps/api/src/modules/messaging/messaging.module.ts": {
+        "preimageSha256": "4d9da60bbbab6c205fda1ba33b2d1da73434deab8f1eb1c1eb9c5f8095be833a",
+        "candidateSha256": "d839e778e7c6c53cb2a6661ef0bdc8f4d7ae0585c9796dab284b3a4a5bed666d",
+        "candidatePath": ".cache/messagebox-v4/MB4-054/public-http-20261201/workspace/apps/api/src/modules/messaging/messaging.module.ts",
+        "canonicalSha256": "d839e778e7c6c53cb2a6661ef0bdc8f4d7ae0585c9796dab284b3a4a5bed666d"
+      },
+      "apps/api/src/modules/messaging/presentation/conversation-resolve.controller.ts": {
+        "preimageSha256": null,
+        "candidateSha256": "1d301b3916f603e9bf9d03257e83714f553e41cb8a82600d92b2771fd54e986e",
+        "candidatePath": ".cache/messagebox-v4/MB4-054/public-http-20261201/workspace/apps/api/src/modules/messaging/presentation/conversation-resolve.controller.ts",
+        "canonicalSha256": "1d301b3916f603e9bf9d03257e83714f553e41cb8a82600d92b2771fd54e986e"
+      },
+      "apps/api/test/fixtures/conversation-resolve-http.ts": {
+        "preimageSha256": null,
+        "candidateSha256": "c2935d54fdca0345c31f80917e0cca941bfa13db8f3752e5eb93fc207c1d2671",
+        "candidatePath": ".cache/messagebox-v4/MB4-054/public-http-20261201/workspace/apps/api/test/fixtures/conversation-resolve-http.ts",
+        "canonicalSha256": "c2935d54fdca0345c31f80917e0cca941bfa13db8f3752e5eb93fc207c1d2671"
+      },
+      "apps/api/test/integration/conversation-resolve-http.spec.ts": {
+        "preimageSha256": null,
+        "candidateSha256": "0a00f6e362b6996484ffc669f6bbf1adc9cb95eb7b35c5d172d7d3220f93ccaf",
+        "candidatePath": ".cache/messagebox-v4/MB4-054/public-http-20261201/workspace/apps/api/test/integration/conversation-resolve-http.spec.ts",
+        "canonicalSha256": "0a00f6e362b6996484ffc669f6bbf1adc9cb95eb7b35c5d172d7d3220f93ccaf"
+      },
+      "apps/api/test/integration/conversation-resolve-http-boundaries.spec.ts": {
+        "preimageSha256": null,
+        "candidateSha256": "1f10b466631af2a54291444003bba42add1df22fcd5930a1bfe3d1e4cac9323a",
+        "candidatePath": ".cache/messagebox-v4/MB4-054/public-http-20261201/workspace/apps/api/test/integration/conversation-resolve-http-boundaries.spec.ts",
+        "canonicalSha256": "1f10b466631af2a54291444003bba42add1df22fcd5930a1bfe3d1e4cac9323a"
+      },
+      "packages/contracts/src/messagebox/conversation-resolve.ts": {
+        "preimageSha256": "56a95b17a757d9ad5373c047bf2a7a612cc7d1c02fa2bf9ace414e0577b6702d",
+        "candidateSha256": "2303259618f61e949ed5c379acbe5d40a817b05446a4187bc972c8ccf02febac",
+        "candidatePath": ".cache/messagebox-v4/MB4-054/public-http-20261201/workspace/packages/contracts/src/messagebox/conversation-resolve.ts",
+        "canonicalSha256": "2303259618f61e949ed5c379acbe5d40a817b05446a4187bc972c8ccf02febac"
+      },
+      "packages/contracts/src/index.ts": {
+        "preimageSha256": "7ae4e76f774e10ca817a7c376d3623d21bf0c5ffb5c2fbc77f264333da256688",
+        "candidateSha256": "fe9e930b58d647eab54b0600d27152f2310c461a6d4cf71711a990ee0b086500",
+        "candidatePath": ".cache/messagebox-v4/MB4-054/public-http-20261201/workspace/packages/contracts/src/index.ts",
+        "canonicalSha256": "fe9e930b58d647eab54b0600d27152f2310c461a6d4cf71711a990ee0b086500"
+      }
+    },
+    "report": {
+      "path": ".cache/messagebox-v4/MB4-054/public-http-20261201/report.md",
+      "sha256": "7beda9f766e1c497bd0331ef052305adf0b3c1030aff8499eba1f9a5227f3433"
+    },
+    "selfReview": {
+      "path": ".cache/messagebox-v4/MB4-054/public-http-20261201/self-review.md",
+      "sha256": "99232faca5dc52df1c0a6ccfc93546fada7648c45bd8b0192d191f814b6ca18e"
+    },
+    "candidateDiff": {
+      "path": ".cache/messagebox-v4/MB4-054/public-http-20261201/evidence/candidate.patch",
+      "sha256": "4fe5825e209c2e093c7da6ece7dc408267654ea4bf3cbd377803fb769f09a654"
+    },
+    "publishedSources": {
+      "path": ".cache/messagebox-v4/MB4-054/public-http-20261201/evidence/publication.json",
+      "sha256": "ded0ca507cdb220c4eb38f2f416d596ea4814ec3267fca86bb2c983578a1ea22"
+    },
+    "release": {
+      "path": ".cache/messagebox-v4/MB4-054/public-http-20261201/evidence/release-window.json",
+      "sha256": "6f1a7a44268ce78e8f40a67c87d6d4df907c9d2a63da1bd3be63796235cb1be5"
+    },
+    "sharedWindowReleasedAt": "2026-12-01T07:17:44.721674014Z"
+  },
+  "openCriteria": [
+    {
+      "criterion": "CH-005 production account-bound live-epoch backend registration",
+      "owners": [
+        "Connections MB4-044",
+        "WA MB4-049",
+        "TG MB4-050",
+        "MAX MB4-051"
+      ],
+      "state": "blocked_external_implementation",
+      "evidence": {
+        "path": ".cache/messagebox-v4/MB4-054/public-http-20261201/evidence/native-registration.txt",
+        "sha256": "7e9a9de9a209cc964259e42bd776f8440192439b811161a77c829e9949777171"
+      }
+    },
+    {
+      "criterion": "Real native phone TG/WA/MAX, Telegram username, reconnect epoch and first external Send",
+      "owners": [
+        "product owner"
+      ],
+      "state": "deferred_unverified"
+    },
+    {
+      "criterion": "New talk UI and downstream capability matrix",
+      "owners": [
+        "MB4-071",
+        "MB4-057"
+      ],
+      "state": "downstream_scope"
+    }
+  ],
+  "sideEffects": {
+    "realConnections": 0,
+    "realSends": 0,
+    "customerData": 0,
+    "deployments": 0,
+    "activations": 0
+  }
+}

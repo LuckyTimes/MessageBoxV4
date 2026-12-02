@@ -1,0 +1,153 @@
+{
+  "taskId": "MB4-049",
+  "authorAgent": "/root/describe_mb4_049",
+  "requestedModel": "gpt-6-astra",
+  "requestedEffort": "ultra",
+  "actualModelAttestation": "not_available",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "changedFiles": [
+    "prog/memory/plans/0067-messagebox-v4/tasks/MB4-049.md",
+    "prog/memory/plans/0067-messagebox-v4/description-run/results/MB4-049.json"
+  ],
+  "artifactSha256": {
+    "prog/memory/plans/0067-messagebox-v4/tasks/MB4-049.md": "55cecdcaa8b2a286a0c260f20e00e09abcb33f494b2a5e3ffabd26a7284ea996"
+  },
+  "checks": [
+    {
+      "id": "required_sections",
+      "status": "PASS",
+      "evidence": [
+        "Goal",
+        "Scope",
+        "Constraints",
+        "Done when"
+      ]
+    },
+    {
+      "id": "identity_status",
+      "status": "PASS",
+      "evidence": {
+        "id": "MB4-049",
+        "title": "Перенести WhatsApp connector core и ограничения",
+        "status": "planned"
+      }
+    },
+    {
+      "id": "direct_dependencies",
+      "status": "PASS",
+      "evidence": [
+        "MB4-044",
+        "MB4-045",
+        "MB4-046",
+        "MB4-047",
+        "MB4-048"
+      ]
+    },
+    {
+      "id": "requirements_capabilities",
+      "status": "PASS",
+      "evidence": {
+        "requirements": [
+          "FR-004",
+          "FR-006"
+        ],
+        "capabilities": [
+          "CH-006",
+          "UI-034",
+          "UI-035"
+        ]
+      }
+    },
+    {
+      "id": "audit_criteria_verbatim",
+      "status": "PASS",
+      "evidence": [
+        {
+          "id": "CH-006",
+          "verbatim": true
+        },
+        {
+          "id": "UI-034",
+          "verbatim": true
+        },
+        {
+          "id": "UI-035",
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "internal_links",
+      "status": "PASS",
+      "evidence": {
+        "count": 28,
+        "broken": []
+      }
+    },
+    {
+      "id": "future_write_scope",
+      "status": "PASS",
+      "evidence": {
+        "milestoneA": 10,
+        "milestoneB": 4,
+        "missing": [],
+        "extra": []
+      }
+    },
+    {
+      "id": "protected_documents_unchanged",
+      "status": "PASS",
+      "evidence": {
+        "prog/memory/plans/0067-messagebox-v4/tasks.json": "95f65fea9b8c47c44611cc5f4d17d28ec50dddabd6fe9d4de0a9d518c93e1068",
+        "prog/memory/plans/0067-messagebox-v4/specification.md": "c6abbab4e572c2e1642e6965223db062a0b96befbefaa16d9bec384904b203ef",
+        "prog/memory/plans/0067-messagebox-v4/architecture.md": "22e037f3f20653b41a06bef214df0ed25151abb5f4f1cf7f15b2a4b4711534c2",
+        "prog/memory/status.md": "72a4e36b82685d442d7647a8b84654b74145d6f24c09e146900c32186b5526f2",
+        "prog/memory/project.md": "ae04b535c1a8adbd97b33bc88f8b492834b6b50429ba8830fdba0188ed36ab7f"
+      }
+    },
+    {
+      "id": "baseline_unchanged",
+      "status": "PASS",
+      "evidence": "70df5be73f022c66a50203e5e63f72d2817f4871ca0a361259d8a9605e03a708"
+    },
+    {
+      "id": "future_commands_not_run_boundary",
+      "status": "PASS",
+      "evidence": {
+        "documentedCommands": [
+          "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -C prog SHELL=/bin/sh check'",
+          "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -C prog SHELL=/bin/sh test F=apps/api/test/integration/whatsapp-adapter.spec.ts'",
+          "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -C prog SHELL=/bin/sh db-generate name=mb4-049'",
+          "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -C prog SHELL=/bin/sh db-migrate'"
+        ],
+        "execution": "NOT RUN; documentation inspection only"
+      }
+    },
+    {
+      "id": "live_cutover_gates_preserved",
+      "status": "PASS",
+      "evidence": "Implementation, native/browser, live and cutover statuses remain separate; decisions not approved"
+    },
+    {
+      "id": "result_json_and_sha256",
+      "status": "PASS",
+      "evidence": "Read-back JSON schema fields, requested model/effort, unavailable attestation, verified host/cwd, exact two-file scope and task artifact SHA256 matched."
+    }
+  ],
+  "limitations": [
+    "Only documentation inspected through direct SSH on local; no product implementation, Make/Docker/test/service/DB/provider execution or commits.",
+    "the-playbook-v3.md and the-playbook-v3.1.md absent at target root; no foreign playbook applied.",
+    "Source files were not reopened; WA baseline behavior derives from existing static audits at c5148946340d06c9549ea3a539daab723c88fad5, not live verification.",
+    "All 14 future paths except packages/contracts/src/index.ts currently absent; schema necessity and generated migration applicability require reviewed evidence before implementation.",
+    "D02/D05/D08/D09/D12/D13 remain open; messaging versus conversations ownership must be resolved without silently changing the registry/DAG.",
+    "HTTP/DB harness must be furnished by MB4-021 after POSIX/tooling readiness; native/browser runner not established. UI-034/035 end-to-end evidence remains pending in consuming tasks.",
+    "Live provider acceptance MB4-103 and cutover retain separate explicit approvals. Synthetic fixtures cannot establish live success.",
+    "Actual requested model/effort execution not independently attestable."
+  ],
+  "proposals": [
+    "Retain approved WA Go runtime behind ProviderPort subject to D09; do not replace the personal-account QR protocol with an unproven SDK.",
+    "Perform A as 10 named files with serialized shared exports/wiring, then separately authorized B as 4 generated/composition files.",
+    "Reuse dependency-owned session/outbox/ingest storage where evidence supports it; if no new persisted data, document the no-migration rationale before implementation, without altering registry scope."
+  ]
+}

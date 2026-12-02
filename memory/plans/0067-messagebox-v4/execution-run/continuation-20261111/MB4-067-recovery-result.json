@@ -1,0 +1,439 @@
+{
+  "taskId": "MB4-067",
+  "status": "functional_palette_and_layout_correction_verified",
+  "taskComplete": false,
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "at": "2026-11-11T14:06:11.138751+00:00",
+  "sourceRuntimeWindow": "released_after_report",
+  "decision": "prog/memory/plans/0067-messagebox-v4/execution-run/continuation-20261111/MB4-067-recovery-decision.json",
+  "decisionSha256": "a17e2100df2b9a2c7d6898fb92cf6844c6dfa5e908cef936c8098d6f2eb85d1c",
+  "changedPaths": {
+    "prog/apps/web/src/app/styles/tokens.css": "c8c1545f317a95023ef4a708ab43bad94356ab171a5dd5a7eebbd7b15ac304d6",
+    "prog/apps/web/src/shared/ui/Button.module.css": "9e96b0e6e0323bcb6f4d78db14115d54e17f4848ef99c329e763f4c7a15017d4",
+    "prog/apps/web/src/features/ui-primitives/ui/View.tsx": "c502c2d14dfebf5f30dfeb559468346cff7cba7a3f50c15878d93851437ea818",
+    "prog/apps/web/test/browser/ui-foundation.spec.ts": "6493f53359804d2e61f527422de11128cd6c9d2f63262eac8104d9fa749442b7",
+    "prog/apps/web/test/browser/palette-evidence.ts": "ae22058c76e63e5708c9594a971827a6ddb7bb2660596ec21a0ba174275a7f89",
+    "prog/apps/web/src/app/Shell.module.css": "5c7178d743c9357ce710ffda53251c7c1248613797359315c2a56dfea35b6618"
+  },
+  "behavior": [
+    "All3 themes and8 accents now change rendered colors, instead of changing attributes over a static fallback palette.",
+    "Russian appearance labels; IDs/storage whitelist/fixed-dialog behavior unchanged.",
+    "Explicit V4 replacement scalar palette from historical kit3.0.0 hash8d71604c41ec2a8f18682552a79abcf235f7a8718cd279234fd9016581e23498, not attested original MessageBox V3.",
+    "Accessible semantic mapping: ink-3 borders, surface canvas for contrast theme, light accent-ink for contrast theme links/buttons, per-theme danger button foreground. No font/vendor/package import.",
+    "Shell flex column places remaining viewport height in main; optional appearance controls retain natural44.78125px height instead of200-270px stretch."
+  ],
+  "checks": [
+    {
+      "command": "make -C prog mb4-web-check",
+      "status": "PASS",
+      "evidence": "prog/.cache/messagebox-v4/MB4-067/recovery-20261111/check-2.log"
+    },
+    {
+      "command": "make -C prog mb4-file-lint F=apps/web/test/browser/ui-foundation.spec.ts",
+      "status": "PASS",
+      "evidence": "prog/.cache/messagebox-v4/MB4-067/recovery-20261111/lint-third.log"
+    },
+    {
+      "command": "make -C prog mb4-web-build",
+      "status": "PASS",
+      "evidence": "prog/.cache/messagebox-v4/MB4-067/recovery-20261111/build.log"
+    },
+    {
+      "command": "make -C prog -f Makefile -f .cache/messagebox-v4/MB4-067/recovery-20261111/verification.mk recovery-view-test",
+      "status": "PASS",
+      "selected": 1,
+      "passed": 1,
+      "skipped": 0,
+      "evidence": "prog/.cache/messagebox-v4/MB4-067/recovery-20261111/view-results.json",
+      "originalRunnerOutput": "prog/apps/web/.cache/messagebox-v4/MB4-067/recovery-20261111/view-results.json"
+    },
+    {
+      "command": "make -C prog mb4-browser-test MB4_RUN_DIR=.cache/messagebox-v4/MB4-067/recovery-browser-3 F=apps/web/test/browser/ui-foundation.spec.ts",
+      "status": "PASS",
+      "selected": 33,
+      "passed": 33,
+      "skipped": 0,
+      "drift": [],
+      "evidence": "prog/.cache/messagebox-v4/MB4-067/recovery-browser-3/browser-summary.json"
+    },
+    {
+      "command": "make -C prog mb4-file-lint F=apps/web/test/browser/ui-foundation.spec.ts; make -C prog mb4-file-lint F=apps/web/test/browser/palette-evidence.ts",
+      "status": "PASS",
+      "evidence": "prog/.cache/messagebox-v4/MB4-067/recovery-20261111/layout-lint-2.log"
+    },
+    {
+      "command": "make -s --no-print-directory -C prog -f Makefile -f .cache/messagebox-v4/MB4-067/recovery-20261111/verification.mk recovery-layout-test MB4_RUN_DIR=.cache/messagebox-v4/MB4-067/recovery-layout-1",
+      "status": "PASS",
+      "selected": 5,
+      "passed": 5,
+      "skipped": 0,
+      "evidence": "prog/.cache/messagebox-v4/MB4-067/recovery-20261111/layout-results.json"
+    },
+    {
+      "command": "make -C prog mb4-web-build",
+      "status": "PASS",
+      "evidence": "prog/.cache/messagebox-v4/MB4-067/recovery-20261111/layout-build.log",
+      "meaning": "FinalCSS layout build and source TypeScript check"
+    }
+  ],
+  "browserCoverage": [
+    "Existing8cases: native modal focus/busy/return, reduced motion, navigation5 widths, storage denial, fixed same-origin dialog iframe with no storage calls",
+    "24 exact computed token comparisons, actual component/text/link/border/focus contrast, reload persistence",
+    "Invalid saved values select original default IDs and adopted default rendered palette; Russian selected labels"
+  ],
+  "contrast": {
+    "combinations": 24,
+    "pairs": 360,
+    "minimumText": 4.554229653243357,
+    "minimumNonText": 4.542549684323911,
+    "thresholdText": 4.5,
+    "thresholdNonText": 3,
+    "matrix": [
+      {
+        "theme": "warm-light-v2",
+        "accent": "cobalt",
+        "minText": 5.5948967180317775,
+        "minNonText": 5.945466423063146
+      },
+      {
+        "theme": "warm-light-v2",
+        "accent": "arctic",
+        "minText": 4.5692270987468415,
+        "minNonText": 4.5692270987468415
+      },
+      {
+        "theme": "warm-light-v2",
+        "accent": "pine",
+        "minText": 5.415977193574915,
+        "minNonText": 5.415977193574915
+      },
+      {
+        "theme": "warm-light-v2",
+        "accent": "lichen",
+        "minText": 4.554229653243357,
+        "minNonText": 4.554229653243357
+      },
+      {
+        "theme": "warm-light-v2",
+        "accent": "elderberry",
+        "minText": 5.5948967180317775,
+        "minNonText": 5.945466423063146
+      },
+      {
+        "theme": "warm-light-v2",
+        "accent": "mulberry",
+        "minText": 5.5948967180317775,
+        "minNonText": 5.945466423063146
+      },
+      {
+        "theme": "warm-light-v2",
+        "accent": "mocha",
+        "minText": 5.5948967180317775,
+        "minNonText": 5.945466423063146
+      },
+      {
+        "theme": "warm-light-v2",
+        "accent": "cashmere",
+        "minText": 4.764122519188763,
+        "minNonText": 4.764122519188763
+      },
+      {
+        "theme": "gray",
+        "accent": "cobalt",
+        "minText": 7.0820381167427415,
+        "minNonText": 5.646983708189835
+      },
+      {
+        "theme": "gray",
+        "accent": "arctic",
+        "minText": 8.188372025349803,
+        "minNonText": 5.646983708189835
+      },
+      {
+        "theme": "gray",
+        "accent": "pine",
+        "minText": 7.505595808126684,
+        "minNonText": 5.646983708189835
+      },
+      {
+        "theme": "gray",
+        "accent": "lichen",
+        "minText": 8.067586651727105,
+        "minNonText": 5.646983708189835
+      },
+      {
+        "theme": "gray",
+        "accent": "elderberry",
+        "minText": 6.69303382548069,
+        "minNonText": 5.646983708189835
+      },
+      {
+        "theme": "gray",
+        "accent": "mulberry",
+        "minText": 6.24608287763386,
+        "minNonText": 5.646983708189835
+      },
+      {
+        "theme": "gray",
+        "accent": "mocha",
+        "minText": 7.1003813400525235,
+        "minNonText": 5.646983708189835
+      },
+      {
+        "theme": "gray",
+        "accent": "cashmere",
+        "minText": 7.213238118572227,
+        "minNonText": 5.646983708189835
+      },
+      {
+        "theme": "contrast",
+        "accent": "cobalt",
+        "minText": 4.573306358429521,
+        "minNonText": 4.542549684323911
+      },
+      {
+        "theme": "contrast",
+        "accent": "arctic",
+        "minText": 4.573306358429521,
+        "minNonText": 4.542549684323911
+      },
+      {
+        "theme": "contrast",
+        "accent": "pine",
+        "minText": 4.573306358429521,
+        "minNonText": 4.542549684323911
+      },
+      {
+        "theme": "contrast",
+        "accent": "lichen",
+        "minText": 4.573306358429521,
+        "minNonText": 4.542549684323911
+      },
+      {
+        "theme": "contrast",
+        "accent": "elderberry",
+        "minText": 4.573306358429521,
+        "minNonText": 4.542549684323911
+      },
+      {
+        "theme": "contrast",
+        "accent": "mulberry",
+        "minText": 4.573306358429521,
+        "minNonText": 4.542549684323911
+      },
+      {
+        "theme": "contrast",
+        "accent": "mocha",
+        "minText": 4.573306358429521,
+        "minNonText": 4.542549684323911
+      },
+      {
+        "theme": "contrast",
+        "accent": "cashmere",
+        "minText": 4.573306358429521,
+        "minNonText": 4.542549684323911
+      }
+    ],
+    "rawEvidence": "prog/.cache/messagebox-v4/MB4-067/recovery-20261111/contrast-evidence.json"
+  },
+  "visualReview": {
+    "captured": [
+      "prog/.cache/messagebox-v4/MB4-067/recovery-20261111/warm-light-v2-palette-375.png",
+      "prog/.cache/messagebox-v4/MB4-067/recovery-20261111/warm-light-v2-palette-1440.png",
+      "prog/.cache/messagebox-v4/MB4-067/recovery-20261111/gray-palette-375.png",
+      "prog/.cache/messagebox-v4/MB4-067/recovery-20261111/gray-palette-1440.png",
+      "prog/.cache/messagebox-v4/MB4-067/recovery-20261111/contrast-palette-375.png",
+      "prog/.cache/messagebox-v4/MB4-067/recovery-20261111/contrast-palette-1440.png"
+    ],
+    "actuallyInspected": [
+      "prog/.cache/messagebox-v4/MB4-067/recovery-20261111/warm-light-v2-palette-375.png",
+      "prog/.cache/messagebox-v4/MB4-067/recovery-20261111/warm-light-v2-palette-1440.png",
+      "prog/.cache/messagebox-v4/MB4-067/recovery-20261111/gray-palette-375.png",
+      "prog/.cache/messagebox-v4/MB4-067/recovery-20261111/gray-palette-1440.png",
+      "prog/.cache/messagebox-v4/MB4-067/recovery-20261111/contrast-palette-375.png",
+      "prog/.cache/messagebox-v4/MB4-067/recovery-20261111/contrast-palette-1440.png",
+      "prog/.cache/messagebox-v4/MB4-067/recovery-20261111/layout-375.png",
+      "prog/.cache/messagebox-v4/MB4-067/recovery-20261111/layout-1440.png"
+    ],
+    "method": "Read each saved PNG through direct SSH base64 and render image in agent tool output; no CLI filesystem copy.",
+    "finding": "Baseline six palette screenshots inspected; correct palettes/readable labels but stretched controls found. Subsequently fixed and two new layout screenshots inspected; see layoutCorrection."
+  },
+  "attempts": {
+    "staticFailures": 1,
+    "browserRuns": 3,
+    "browserRun1": "8/33PASS;25 new checks failed uppercase/lowercase HEX lexical comparison after Prettier. Fixed canonical comparison, exact color values unchanged. Concurrent test helper extraction caused drift, failed run not acceptance evidence.",
+    "browserRun2": "9/33PASS;24 fixture console errors from duplicate danger React key; all contrast assertions passed. Fixed fixture keys only.",
+    "browserRun3": "33/33PASS, no console/page errors,0drift.",
+    "genericUnitRunner": "Refused before execution: web #shared/ui incorrectly resolves to apps/api/src/shared/ui in current shared provenance walker. Approved pinned Docker/Make exact Vitest target passed; no harness source changed.",
+    "preparationErrors": "One shell quoting and one JSON scalar extraction error before source writes, corrected; no generated project files on CLI.",
+    "layoutStaticFailures": 1,
+    "layoutStaticCorrection": "Added geometry assertions exceeded300line spec limit; moved geometry helper into alreadyapproved palette-evidence.ts, final scoped lint PASS.",
+    "layoutBrowserRuns": 1
+  },
+  "sourceProvenance": {
+    "before": "prog/.cache/messagebox-v4/MB4-067/recovery-20261111/source-before.json",
+    "after": "prog/.cache/messagebox-v4/MB4-067/recovery-20261111/source-after.json",
+    "paths": 40,
+    "drift": [],
+    "reason": "Existing browser runner does not snapshot palette helper/tokens. Comprehensive independent before/after source hashes supplement harness, including all websrc/browser helpers.",
+    "finalBefore": "prog/.cache/messagebox-v4/MB4-067/recovery-20261111/layout-before.json",
+    "finalAfter": "prog/.cache/messagebox-v4/MB4-067/recovery-20261111/layout-after.json",
+    "paletteStageToFinalDelta": [
+      "apps/web/src/app/Shell.module.css",
+      "apps/web/test/browser/ui-foundation.spec.ts",
+      "apps/web/test/browser/palette-evidence.ts"
+    ],
+    "evidenceInterpretation": "33-case palette stage PASS precedes bounded Shell layout change. Original tokens/View/Button and contrast calculation/expected colors unchanged. Final5viewport cases verify geometry/layout with currentCSS and exact source hashes. No claim of rerunning all33 on final layout revision.",
+    "finalDrift": []
+  },
+  "limitations": [
+    "Original MessageBox V3 palette/font artifact parity not proven; historical TakeRoom package is not falsely relabeled.",
+    "System-ui font intentionally retained; no license/OFL entry found in recovered kit; no font import.",
+    "Synthetic shell/fixture checks do not establish all-product or real authenticated integration acceptance; no deployment or live traffic."
+  ],
+  "noticedNotFixed": [
+    "Shared generic unit provenance walker misresolves web #shared alias; requires021 scoped followup."
+  ],
+  "preservation": {
+    "ownerDeletedVendorStillAbsent": true,
+    "commits": false,
+    "dependenciesChanged": false,
+    "fontAssetsImported": false,
+    "registryOrStatusEdited": false
+  },
+  "evidenceHashes": {
+    "prog/.cache/messagebox-v4/MB4-067/recovery-20261111/check-2.log": "a8783d18e7eef595d65efaa4c28292f54d08173819c297728f9750d17e283aa7",
+    "prog/.cache/messagebox-v4/MB4-067/recovery-20261111/lint-third.log": "82aca2c13f2fe7eeec51afa1d63c30142ae85701534866e4d53f3b075fcc2c4f",
+    "prog/.cache/messagebox-v4/MB4-067/recovery-20261111/build.log": "9aa350e506c58f62f140a1a3555ec101f3db004185993e4d88c13a0f5c65320b",
+    "prog/.cache/messagebox-v4/MB4-067/recovery-20261111/view-results.json": "d0ce742a709b632fef4541ffb6e20264dd5efae262e75f2cbc75d020191cf41c",
+    "prog/.cache/messagebox-v4/MB4-067/recovery-20261111/contrast-evidence.json": "098b547174da5c3c7e7055dcd4a4221211b4ebaa87685d4fc583f81b3a936b97",
+    "prog/.cache/messagebox-v4/MB4-067/recovery-20261111/source-before.json": "b1778c76e0bbfb09557ccf66ef648b17515cad4b5a6989a5962adbef0739f0de",
+    "prog/.cache/messagebox-v4/MB4-067/recovery-20261111/source-after.json": "b1778c76e0bbfb09557ccf66ef648b17515cad4b5a6989a5962adbef0739f0de",
+    "prog/.cache/messagebox-v4/MB4-067/recovery-browser-3/browser-summary.json": "0063daf03f295f2ba4d9316a88a41e400a672b0c298bcdbe0e5c942bf2b51223",
+    "prog/.cache/messagebox-v4/MB4-067/recovery-browser-3/browser-results.json": "aa7a8a619bfdd0cb85f7edf1533ef21d96d5980fb3e89578ed5711ab281a9df1",
+    "prog/.cache/messagebox-v4/MB4-067/recovery-20261111/palette-scalars.json": "048a1c37f7bfcb6f3b92b926611d6a9b436afd40e05a2128ac8e38f16e8f0316",
+    "prog/.cache/messagebox-v4/MB4-067/recovery-20261111/warm-light-v2-palette-375.png": "2470e4496e8d64562e0d0f796f7847dd71258ece9985810299d0cc52f81693c2",
+    "prog/.cache/messagebox-v4/MB4-067/recovery-20261111/warm-light-v2-palette-1440.png": "40a4f635f6017827795a074dfda6f877a8d7f6bec306f8595a615cababd09efa",
+    "prog/.cache/messagebox-v4/MB4-067/recovery-20261111/gray-palette-375.png": "e7603751ad824f558e6bab21eb2a1c7126cec19ae09bc30e7bc97d3c5fd0d92c",
+    "prog/.cache/messagebox-v4/MB4-067/recovery-20261111/gray-palette-1440.png": "cdfa8e21b2618d83d5ae620f85d3c29dccea352a3abbf43ab5a4bbe662778945",
+    "prog/.cache/messagebox-v4/MB4-067/recovery-20261111/contrast-palette-375.png": "feafec2c0f9c6be5d49a5e052c72d60df55c46d90d74e51451546232787548f5",
+    "prog/.cache/messagebox-v4/MB4-067/recovery-20261111/contrast-palette-1440.png": "6ff17a9a549671330f21d6ea12797cfbab17996b27c0297b49d584033af7f11b",
+    "prog/.cache/messagebox-v4/MB4-067/recovery-20261111/layout-before.json": "5b7269bb04a31d10a89bf9782e16e9852aab85a6d9ce4f8c06d698de2c52c0ba",
+    "prog/.cache/messagebox-v4/MB4-067/recovery-20261111/layout-after.json": "5b7269bb04a31d10a89bf9782e16e9852aab85a6d9ce4f8c06d698de2c52c0ba",
+    "prog/.cache/messagebox-v4/MB4-067/recovery-20261111/layout-summary.json": "81b734ec48ac8d1dcd0a0972bc8fe798e3a628563d39e44d46b6dd4c69b3af91",
+    "prog/.cache/messagebox-v4/MB4-067/recovery-20261111/layout-results.json": "db1e0bfac65b39c9563273236167fbaa2541d9ff1c1cd0c69236b7740d91eb40",
+    "prog/.cache/messagebox-v4/MB4-067/recovery-20261111/layout-build.log": "26ec33f5f0cb5f5e158b752f628af87be825a72326f9cf883171b9497d099a37",
+    "prog/.cache/messagebox-v4/MB4-067/recovery-20261111/layout-lint-2.log": "33cc70085c6f755a685551fd32a170def458a0acbc257c8b4df69e3b05befc06",
+    "prog/.cache/messagebox-v4/MB4-067/recovery-20261111/verification.mk": "36943c657182d36b7a49883abbb124b01f6a17cbf077ea08dd39f6d2f5adca36",
+    "prog/.cache/messagebox-v4/MB4-067/recovery-20261111/palette-stage-result.json": "67fdc7767e745d683a0e9c78907eef3ba2f590a44824a5f4c4593bd4b9cc46b2",
+    "prog/.cache/messagebox-v4/MB4-067/recovery-20261111/layout-375.png": "2fd56f766646c5033f8f4938ed94931c35254528657a10767b71b2d2d77d796e",
+    "prog/.cache/messagebox-v4/MB4-067/recovery-20261111/layout-1440.png": "d3d37641c5254f81a56a8b5508b93b9b7d7103f8dc5758f6f88a8da10bdb8efd"
+  },
+  "layoutCorrection": {
+    "status": "PASS",
+    "selected": 5,
+    "passed": 5,
+    "skipped": 0,
+    "geometry": [
+      {
+        "width": 320,
+        "geometry": [
+          {
+            "width": 288,
+            "height": 44.78125,
+            "top": 269.265625,
+            "bottom": 314.046875
+          },
+          {
+            "width": 288,
+            "height": 44.78125,
+            "top": 357.4375,
+            "bottom": 402.21875
+          }
+        ]
+      },
+      {
+        "width": 375,
+        "geometry": [
+          {
+            "width": 163.5,
+            "height": 44.78125,
+            "top": 269.265625,
+            "bottom": 314.046875
+          },
+          {
+            "width": 163.5,
+            "height": 44.78125,
+            "top": 269.265625,
+            "bottom": 314.046875
+          }
+        ]
+      },
+      {
+        "width": 768,
+        "geometry": [
+          {
+            "width": 360,
+            "height": 44.78125,
+            "top": 163.265625,
+            "bottom": 208.046875
+          },
+          {
+            "width": 360,
+            "height": 44.78125,
+            "top": 163.265625,
+            "bottom": 208.046875
+          }
+        ]
+      },
+      {
+        "width": 1024,
+        "geometry": [
+          {
+            "width": 488,
+            "height": 44.78125,
+            "top": 163.265625,
+            "bottom": 208.046875
+          },
+          {
+            "width": 488,
+            "height": 44.78125,
+            "top": 163.265625,
+            "bottom": 208.046875
+          }
+        ]
+      },
+      {
+        "width": 1440,
+        "geometry": [
+          {
+            "width": 696,
+            "height": 44.78125,
+            "top": 163.265625,
+            "bottom": 208.046875
+          },
+          {
+            "width": 696,
+            "height": 44.78125,
+            "top": 163.265625,
+            "bottom": 208.046875
+          }
+        ]
+      }
+    ],
+    "screenshots": [
+      "prog/.cache/messagebox-v4/MB4-067/recovery-20261111/layout-375.png",
+      "prog/.cache/messagebox-v4/MB4-067/recovery-20261111/layout-1440.png"
+    ],
+    "drift": [],
+    "baselineFinding": "Six actually reviewed palette screenshots exposed two grid tracks stretching optional controls. Initial finding now fixed within supervisor-approved Shell.module.css scope.",
+    "actuallyInspected": [
+      "prog/.cache/messagebox-v4/MB4-067/recovery-20261111/layout-375.png",
+      "prog/.cache/messagebox-v4/MB4-067/recovery-20261111/layout-1440.png"
+    ],
+    "reviewFinding": "Both new375/1440images inspected; normal-height controls, labels directly above, readable content and navigation, no clipping/overflow.",
+    "command": "make -s --no-print-directory -C prog -f Makefile -f .cache/messagebox-v4/MB4-067/recovery-20261111/verification.mk recovery-layout-test MB4_RUN_DIR=.cache/messagebox-v4/MB4-067/recovery-layout-1",
+    "runtime": "Same admitted browser image, chromiumSandbox=true, existing Playwright config/clean-console fixtures. Targeted5 existing viewport cases only, no24palette rerun."
+  }
+}

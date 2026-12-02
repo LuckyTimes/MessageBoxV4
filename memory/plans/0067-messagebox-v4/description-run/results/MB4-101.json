@@ -1,0 +1,208 @@
+{
+  "taskId": "MB4-101",
+  "authorAgent": "/root/describe_mb4_101",
+  "requestedModel": "gpt-6-astra",
+  "requestedEffort": "ultra",
+  "actualModelAttestation": "not_available",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "changedFiles": [
+    "prog/memory/plans/0067-messagebox-v4/tasks/MB4-101.md",
+    "prog/memory/plans/0067-messagebox-v4/description-run/results/MB4-101.json"
+  ],
+  "artifactSha256": "76cf34c6c2e66290820d58762cb94debcafced0e5fc7380751d801bc599fbc16",
+  "artifactPath": "prog/memory/plans/0067-messagebox-v4/tasks/MB4-101.md",
+  "baselineTaskSha256": "5c9aa6d4a2f1aa12b8ae7e7b74cd54dd4a92d5d0aca6f25b71760e46420813bb",
+  "registrySha256": "95f65fea9b8c47c44611cc5f4d17d28ec50dddabd6fe9d4de0a9d518c93e1068",
+  "checks": [
+    {
+      "name": "four_required_h2",
+      "status": "PASS",
+      "detail": [
+        "Goal",
+        "Scope",
+        "Constraints",
+        "Done when"
+      ]
+    },
+    {
+      "name": "title_id_status",
+      "status": "PASS",
+      "detail": {
+        "taskId": "MB4-101",
+        "title": "Перенести privileged maintenance/repair и адресную очистку",
+        "implementationStatus": "planned"
+      }
+    },
+    {
+      "name": "immutable_traceability",
+      "status": "PASS",
+      "detail": {
+        "dependencies": [
+          "MB4-042",
+          "MB4-048",
+          "MB4-050"
+        ],
+        "requirements": [
+          "FR-022",
+          "FR-026"
+        ],
+        "capabilities": [
+          "BE-041",
+          "CH-025",
+          "OPS-019"
+        ]
+      }
+    },
+    {
+      "name": "audit_criteria_verbatim",
+      "status": "PASS",
+      "detail": [
+        "BE-041",
+        "CH-025",
+        "OPS-019"
+      ]
+    },
+    {
+      "name": "registry_acceptance_preserved",
+      "status": "PASS",
+      "detail": [
+        "Read-only TG repair ограничен owned conversations/media; WA cleanup требует stopped account и audit proof.",
+        "Generic arbitrary history lookup/destructive cleanup при upgrade запрещены; backup/review обязательны.",
+        "Сохраняются новые/local/contact/session/call данные и immutable first-connected cutoff."
+      ]
+    },
+    {
+      "name": "future_write_scope_named",
+      "status": "PASS",
+      "detail": [
+        "apps/api/src/maintenance/messagebox-history-cleanup.ts",
+        "apps/api/src/maintenance/telegram-media-repair.ts",
+        "apps/api/src/maintenance/maintenance.spec.ts",
+        "docs/operations/messagebox-maintenance.md",
+        "Makefile"
+      ]
+    },
+    {
+      "name": "markdown_local_links",
+      "status": "PASS",
+      "detail": [
+        {
+          "link": "../../0067-messagebox-v4.md",
+          "exists": true
+        },
+        {
+          "link": "../requirements-confirmed.md",
+          "exists": true
+        },
+        {
+          "link": "../specification.md",
+          "exists": true
+        },
+        {
+          "link": "../architecture.md",
+          "exists": true
+        },
+        {
+          "link": "../tasks.json",
+          "exists": true
+        },
+        {
+          "link": "../audit/02-backend.md",
+          "exists": true
+        },
+        {
+          "link": "../audit/03-connectors.md",
+          "exists": true
+        },
+        {
+          "link": "../audit/05-data-operations.md",
+          "exists": true
+        },
+        {
+          "link": "../audit/02-backend.md",
+          "exists": true
+        },
+        {
+          "link": "../audit/03-connectors.md",
+          "exists": true
+        },
+        {
+          "link": "../audit/05-data-operations.md",
+          "exists": true
+        }
+      ]
+    },
+    {
+      "name": "no_execution_claim",
+      "status": "PASS",
+      "detail": "Product checks are planned and explicitly NOT RUN"
+    },
+    {
+      "name": "registry_unchanged",
+      "status": "PASS",
+      "detail": "95f65fea9b8c47c44611cc5f4d17d28ec50dddabd6fe9d4de0a9d518c93e1068"
+    },
+    {
+      "name": "playbook_absence_verified",
+      "status": "PASS",
+      "detail": "Both target-root playbooks absent"
+    },
+    {
+      "name": "future_paths_existence_checked",
+      "status": "PASS",
+      "detail": {
+        "apps/api/src/maintenance/messagebox-history-cleanup.ts": false,
+        "apps/api/src/maintenance/telegram-media-repair.ts": false,
+        "apps/api/src/maintenance/maintenance.spec.ts": false,
+        "docs/operations/messagebox-maintenance.md": false,
+        "Makefile": true
+      }
+    },
+    {
+      "name": "tooling_blockers_verified",
+      "status": "PASS",
+      "detail": {
+        "makefileShell": "SHELL := /bin/bash",
+        "verificationHarnessExists": false
+      }
+    },
+    {
+      "name": "ssh_host_and_cwd",
+      "status": "PASS",
+      "detail": {
+        "host": "vladimir-CompName",
+        "cwd": "/home/vladimir/Documents/MessageBoxV4+"
+      }
+    },
+    {
+      "name": "persisted_result_integrity",
+      "status": "PASS",
+      "detail": "Independent SSH Python re-read: JSON parses, description SHA-256 matches, registry unchanged, all 13 recorded checks PASS, requested parameters and two-file scope match."
+    }
+  ],
+  "limitations": [
+    "Только документная проверка; продукт, tests, Docker, DB, provider traffic, maintenance и cleanup не запускались.",
+    "Фактическая модель/effort не аттестованы; requested gpt-6-astra/ultra.",
+    "В target ROOT отсутствуют the-playbook-v3.md и the-playbook-v3.1.md; описание разрешено brief несмотря на DRAFT.",
+    "Четыре будущих WRITE файла отсутствуют; Makefile существует с Bash shell. До Make необходим MB4-015.",
+    "verification-harness.md отсутствует; MB4-021 должен определить DB/storage/process-mode profile, имена отсутствующих targets не придуманы.",
+    "D02/D07/D09/D10/D13 в применимой части не решены; maintenance principal, proof schema, CLI contract, lock/fence и storage recovery требуют утверждения.",
+    "Достаточность public maintenance/storage/worker facades зависимостей не подтверждена; при нехватке будущая реализация блокируется до согласованного scope/owner решения без изменения DAG.",
+    "Source повторно не читался; baseline и TG limits основаны на static audit evidence, не live provider validation.",
+    "Отдельные live data/destructive operation и cutover gates сохранены; документная авторизация их не открывает."
+  ],
+  "proposals": [
+    {
+      "status": "proposal_not_approved",
+      "subject": "Milestones A/B в исходных пяти future WRITE путях",
+      "detail": "A: два coordinator файла, targeted spec и runbook; B: сериализованный Makefile и завершение runbook, отдельный go-ahead."
+    },
+    {
+      "status": "proposal_not_approved",
+      "subject": "Proof/result/fencing contract",
+      "detail": "Уточнить authority, tenant/account binding, exact legacy selection, cutoff/basis/timestamps, counts, stopped fence, backup/review и outcomes через утверждённые public ports; формат, механизмы и CLI flags не утверждены."
+    }
+  ],
+  "writtenAtUtc": "2026-11-09T15:13:15.865760+00:00"
+}

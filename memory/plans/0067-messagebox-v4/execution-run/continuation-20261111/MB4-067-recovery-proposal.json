@@ -1,0 +1,88 @@
+{
+  "taskId": "MB4-067",
+  "status": "proposal_awaiting_supervisor_scope_and_runtime_lease",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "at": "2026-11-11T13:51:29.883569+00:00",
+  "requestedModel": "gpt-6-astra",
+  "requestedReasoning": "medium",
+  "runtimeModelAttestation": null,
+  "playbooks": "v3/v3.1 absent root and prog per current status; root confirmed absent",
+  "candidates": [
+    {
+      "path": "Git HEAD:vendor/voice-ui-kit-3.0.0.tgz",
+      "sha256": "8d71604c41ec2a8f18682552a79abcf235f7a8718cd279234fd9016581e23498",
+      "introducedCommit": "d2c77c2cd920b595d37d019fdf16fd56baa6f3a8",
+      "provenance": "Historical TakeRoom delivery, ADR0016, not attested MessageBox V3 artifact"
+    },
+    {
+      "path": "prog/.cache/m18-closure/tree/vendor/voice-ui-kit-3.0.0.tgz",
+      "sha256": "8d71604c41ec2a8f18682552a79abcf235f7a8718cd279234fd9016581e23498",
+      "provenance": "Historical TakeRoom staged cache; same bytes"
+    },
+    {
+      "path": "prog/.cache/m20-publish/verify/vendor/voice-ui-kit-3.0.0.tgz",
+      "sha256": "8d71604c41ec2a8f18682552a79abcf235f7a8718cd279234fd9016581e23498",
+      "provenance": "Historical TakeRoom staged cache; same bytes"
+    },
+    {
+      "path": "prog/.cache/m17-publish/staged/vendor/voice-ui-kit-3.0.0.tgz",
+      "sha256": "8d71604c41ec2a8f18682552a79abcf235f7a8718cd279234fd9016581e23498",
+      "provenance": "Historical TakeRoom staged cache; same bytes"
+    }
+  ],
+  "archiveEntries": {
+    "package/package.json": {
+      "sha256": "86f750c7f22c4cdced9a1f20ddb3ea196feb142633f0e59d45262ea6324eb9c8",
+      "bytes": 445
+    },
+    "package/index.js": {
+      "sha256": "581a0d6a1748e854f0e3dc088ca9cfe878e77efb843b5a38889a2ccfd0f68b49",
+      "bytes": 545442
+    },
+    "package/styles.css": {
+      "sha256": "779fcc629caa07c054d00d82cfdf46f8eb24c978a0d15db51eb71a42816fed01",
+      "bytes": 320133
+    }
+  },
+  "findings": [
+    "Working vendor path owner-deleted; unchanged. Recovered into own task cache only.",
+    "Archive has matching 3 theme IDs and 8 accent IDs, all palette values and Russian labels; Onest font files are present.",
+    "ADR0016 explicitly proves TasksTree source supplied to TakeRoom at this exact hash. No original MessageBox version/hash linkage is present; accepted D06 explicitly warns against this substitution.",
+    "No LICENSE/OFL entry or license field in recovered package; do not copy font binaries or package implementation on assumed license.",
+    "Current selectors change data attributes but tokens.css has one static palette; visible selection cannot actually change theme/accent."
+  ],
+  "originalRecoveryVerdict": "No attested original MessageBox artifact found in scoped project candidates. Recoverable shared kit is a concrete alternative, not proof of V3 parity.",
+  "recommendedCorrection": {
+    "decisionNeeded": "Explicit supervisor technical amendment adopts recovered palette scalar values/labels as documented replacement visual baseline for V4 (not original parity), preserving accepted app-local CSS Modules/no external kit. Current owner fix request supports correction, but task lease requires exact approval.",
+    "sourcePaths": [
+      "prog/apps/web/src/app/styles/tokens.css",
+      "prog/apps/web/src/features/ui-primitives/ui/View.tsx",
+      "prog/apps/web/test/browser/ui-foundation.spec.ts"
+    ],
+    "assets": [],
+    "dependencies": [],
+    "configuration": [],
+    "implementation": "Map 3 theme and 8 accent scalar palette values into existing --mb-* selectors; use dark-family accents for gray. Preserve fixed dialog default and storage IDs. Label options in Russian. Keep system-ui font until separately verified font provenance; no package/font import. Account for contrast canvas vs paper explicitly so text never lands on incompatible background.",
+    "guardrails": "Never claim original V3 parity; no restore at owner-deleted path, no historical application import, no vendor dependency or generated lock change.",
+    "verification": [
+      "24 theme/accent combinations: actual computed bg/text/accent/contrast values and before/after changes, reload persistence, default and invalid storage",
+      "Computed text/button/focus/border contrast on actual rendered surfaces; record exact ratios, fix local semantic mapping where necessary with explicit evidence",
+      "Screenshots at 375 and1440 for3themes; keyboard focus and fixed dialog context; existing8 browser cases",
+      "Scoped web lint/typecheck/build and affected unit case using approved Make/Docker; preserve earlier evidence"
+    ],
+    "remainingLimitation": "True V3 theme/font pixel parity remains unproven; task may close functional appearance defect only unless owner explicitly accepts replacement baseline."
+  },
+  "alternativeWithinExistingFallback": {
+    "sourcePaths": [
+      "prog/apps/web/src/app/styles/tokens.css",
+      "prog/apps/web/test/browser/ui-foundation.spec.ts"
+    ],
+    "implementation": "Keep accepted technical palette and system-ui; implement meaningful light/dark/contrast surfaces and accent values only after recording them as V4 fallback design. This invents new visual values and is inferior to provenance-backed replacement; not recommended as silent original recovery."
+  },
+  "artifacts": [
+    "prog/.cache/messagebox-v4/MB4-067/recovery-20261111/voice-ui-kit-3.0.0.tgz"
+  ],
+  "sourceRuntimeEdits": false,
+  "checksRun": "SSH/read-only Git object and archive metadata/hash inspection; no app runtime executed"
+}

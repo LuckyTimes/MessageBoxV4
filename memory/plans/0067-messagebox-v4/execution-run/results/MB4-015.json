@@ -1,0 +1,809 @@
+{
+  "taskId": "MB4-015",
+  "status": "completed_with_limitations",
+  "preparedAt": "2026-11-09T16:21:43.807283+00:00",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "requestedModel": "gpt-6-astra",
+  "requestedReasoning": "ultra",
+  "actualModelAttestation": "unavailable",
+  "authorization": "execution-run/brief.md; coordinator assigned four-file implementation after exact MB4-009/014 input and exclusive Make lease",
+  "productFilesMutated": true,
+  "baselineSha256": {
+    "prog/Makefile": "dcc3ca0a7112d44703d73fd6985d7b7a4bf5e25e9f7c3cc9fff45786cf12d6cc",
+    "prog/compose.yaml": "d4e6070e93630ecf14db076daddd7332a8e85a479b60474353a2eec8cfe848f1",
+    "prog/compose.demo.yaml": "a0ede172bea38b816c2b3351c2ec22e86c34c3a3d3e3ed76ff0baae60b6d223c",
+    "prog/docker/tools.Dockerfile": "a9a30120598a8658522f1ff403479342d5bb812bdd80c0f3a70be3f40bac50a6"
+  },
+  "upstream": {
+    "MB4-009": {
+      "admissionSha256": "394f6f2c37aeb3cbc53dfacb9f2ceb6f3aee868a33916a8a870eefa54edf0d09",
+      "stage": "accepted immutable r3 artifact; runtime pending016"
+    },
+    "MB4-014": {
+      "foundationSha256": "edc097460b1b2fc3271529095981c728e651d66597cfa941c3278d831945c873",
+      "stage": "APPROVED scoped foundation"
+    }
+  },
+  "decisionsAcceptedByCoordinator": {
+    "composeProject": "messageboxv4",
+    "projectImages": [
+      "messageboxv4-tools:local",
+      "messageboxv4-api:demo",
+      "messageboxv4-web:demo"
+    ],
+    "hostPorts": {
+      "db": 15432,
+      "api": 13000,
+      "web": 15173,
+      "demoWeb": 18080
+    },
+    "portBinding": "127.0.0.1 only",
+    "registryDefault": "https://registry.npmjs.org/",
+    "registryOverride": "explicit nonsecret NPM_REGISTRY",
+    "sharedCache": "external; never start, recreate, stop, delete, or change",
+    "toolsBuildNetwork": "host, after bridge UND_ERR_CONNECT_TIMEOUT and host200; supervisor conditional permission2026-11-09",
+    "toolsRuntimeNetwork": "host only for tools; supervisor approved after bridge timeout and all predefined address pools fully subnetted. No API/web/DB/default network change."
+  },
+  "proposedEdits": {
+    "prog/Makefile": [
+      "Set SHELL := /bin/sh and sh target to /bin/sh",
+      "Use explicit --project-name messageboxv4 for project Compose; shared CACHE command stays separate and never prerequisite",
+      "Use TOOLS_COMPOSE with --env-file /dev/null for tools-build and RUN",
+      "Remove env-copy prerequisite from tools-build and install",
+      "Replace seq-based tunnel retry with POSIX arithmetic while loop",
+      "Require nonempty resolved tunnel mail before protected tunnel starts, subject to D09 flag validation; never synthesize credential",
+      "Preserve help as default and keep clean/migrations/cache/tunnel out of normal prerequisites"
+    ],
+    "prog/compose.yaml": [
+      "Fixed messageboxv4 namespace/images; project-scoped implicit default network and db-data volume",
+      "Public npm registry default, keep explicit override",
+      "Unique loopback defaults DB15432/API13000/WEB15173",
+      "Optional protected-tunnel interpolation without parse-time error",
+      "Pin images to finalized D09 identities",
+      "Preserve relative .:/workspace bind, HOST_UID/HOST_GID, /workspace cwd, writable container HOME, tools profile"
+    ],
+    "prog/compose.demo.yaml": [
+      "messageboxv4-api:demo and messageboxv4-web:demo names",
+      "Public npm registry default and loopback WEB_DEMO_PORT18080",
+      "Preserve current !reset/!override semantics; absent apps Dockerfiles remain explicit runtime gate"
+    ],
+    "prog/docker/tools.Dockerfile": [
+      "Apply finalized D09 Node image and exact pnpm pin only",
+      "Preserve POSIX RUN, writable HOME /tmp/home, WORKDIR /workspace; no added packages"
+    ]
+  },
+  "environmentEvidence": {
+    "dockerClient": "29.1.3",
+    "dockerServer": "29.1.3",
+    "compose": "2.40.3+ds1-0ubuntu1",
+    "architecture": "x86_64",
+    "daemonRegistryMirrors": [],
+    "localNodeTag": {
+      "tag": "node:26-trixie-slim",
+      "imageId": "sha256:e4db4c914bf8ad241bd24804fc25d272d89bad97e68cdc8a1414862790a02c39",
+      "acceptedForRuntime": false,
+      "reason": "must match finalized D09 digest, not historical cached tag"
+    },
+    "messageboxv4Images": [],
+    "messageboxv4Containers": [],
+    "cacheNpm": {
+      "url": "http://127.0.0.1:4873/-/ping",
+      "result": "connection refused"
+    },
+    "cacheDocker": {
+      "url": "http://127.0.0.1:5000/v2/",
+      "result": "connection refused"
+    },
+    "proposedPortListeners": {
+      "ports": [
+        15432,
+        13000,
+        15173,
+        18080
+      ],
+      "command": "ss -H -ltn \"( sport = :15432 or sport = :13000 or sport = :15173 or sport = :18080 )\"",
+      "output": "",
+      "meaning": "no TCP listeners at observation; recheck before runtime"
+    },
+    "rootPlaybooks": {
+      "the-playbook-v3.md": "absent",
+      "the-playbook-v3.1.md": "absent"
+    },
+    "rg": "unavailable; grep fallback"
+  },
+  "verificationPlan": [
+    "Re-read changed upstream/current rules and verify exact009/014 hashes plus coordinator write lease",
+    "Check four baseline hashes immediately before smallest scoped writes; preserve existing dirty diff",
+    "Run make -C prog SHELL=/bin/sh -n help check test build and -n sh",
+    "Run no-secret Compose config --quiet for dev and merged demo with --env-file /dev/null, no service starts",
+    "Review all shell entrypoints and ordinary target prerequisite graph",
+    "Run git -C prog diff --check -- Makefile compose.yaml compose.demo.yaml docker/tools.Dockerfile",
+    "Record before/after SHA and separate static PASS from runtime NOT RUN"
+  ],
+  "runtimeNotRun": [
+    "Project dependency install/lock generation (MB4-016)",
+    "API/web/contracts actual check/test/build (MB4-017/018/019/021)",
+    "DB/migrations/demo/public tunnel/protected tunnel/provider/native/media/queue/backup runtime"
+  ],
+  "consumers": [
+    "MB4-016",
+    "MB4-021",
+    "MB4-091",
+    "MB4-102"
+  ],
+  "blocking": [],
+  "notChanged": [
+    "Source V3",
+    "owner dirty baseline",
+    "shared cache config/resources",
+    "task registry",
+    "status",
+    "dashboard",
+    "plan",
+    "manifests",
+    "lockfile"
+  ],
+  "implementationStartedAt": "2026-11-09T17:04:55.007981+00:00",
+  "attempts": [
+    {
+      "check": "patch preparation",
+      "attempt": 1,
+      "result": "FAILED before product writes; unanchored replacement matched typecheck; corrected exact target-line anchors",
+      "resolved": true
+    },
+    {
+      "check": "make-dry-run",
+      "attempt": 1,
+      "command": [
+        "make",
+        "--no-print-directory",
+        "-C",
+        "prog",
+        "SHELL=/bin/sh",
+        "-n",
+        "help",
+        "check",
+        "test",
+        "build",
+        "sh",
+        "tools-build",
+        "tools-verify"
+      ],
+      "exitCode": 0,
+      "expectedExit": 0,
+      "result": "PASS",
+      "log": "prog/.cache/messagebox-v4/MB4-015/make-dry-run.log"
+    },
+    {
+      "check": "make-recipes-posix-syntax",
+      "attempt": 1,
+      "command": [
+        "/bin/sh",
+        "-n"
+      ],
+      "exitCode": 0,
+      "expectedExit": 0,
+      "result": "PASS",
+      "log": "prog/.cache/messagebox-v4/MB4-015/make-recipes-posix-syntax.log"
+    },
+    {
+      "check": "make-help",
+      "attempt": 1,
+      "command": [
+        "make",
+        "--no-print-directory",
+        "-C",
+        "prog",
+        "SHELL=/bin/sh",
+        "help"
+      ],
+      "exitCode": 0,
+      "expectedExit": 0,
+      "result": "PASS",
+      "log": "prog/.cache/messagebox-v4/MB4-015/make-help.log"
+    },
+    {
+      "check": "missing-app-input-denied",
+      "attempt": 1,
+      "command": [
+        "make",
+        "--no-print-directory",
+        "-C",
+        "prog",
+        "SHELL=/bin/sh",
+        "app-inputs"
+      ],
+      "exitCode": 2,
+      "expectedExit": 2,
+      "result": "PASS",
+      "log": "prog/.cache/messagebox-v4/MB4-015/missing-app-input-denied.log"
+    },
+    {
+      "check": "protected-tunnel-denied",
+      "attempt": 1,
+      "command": [
+        "make",
+        "--no-print-directory",
+        "-C",
+        "prog",
+        "SHELL=/bin/sh",
+        "tunnel-protected"
+      ],
+      "exitCode": 2,
+      "expectedExit": 2,
+      "result": "PASS",
+      "log": "prog/.cache/messagebox-v4/MB4-015/protected-tunnel-denied.log"
+    },
+    {
+      "check": "dev-compose-config",
+      "attempt": 1,
+      "command": [
+        "docker",
+        "compose",
+        "--project-name",
+        "messageboxv4",
+        "--env-file",
+        "/dev/null",
+        "-f",
+        "prog/compose.yaml",
+        "--profile",
+        "tools",
+        "--profile",
+        "tunnel",
+        "config",
+        "--format",
+        "json"
+      ],
+      "exitCode": 0,
+      "result": "PASS",
+      "environment": "sanitized, --env-file /dev/null, no real .env or inherited project env"
+    },
+    {
+      "check": "demo-compose-config",
+      "attempt": 1,
+      "command": [
+        "docker",
+        "compose",
+        "--project-name",
+        "messageboxv4",
+        "--env-file",
+        "/dev/null",
+        "-f",
+        "prog/compose.yaml",
+        "-f",
+        "prog/compose.demo.yaml",
+        "--profile",
+        "tools",
+        "--profile",
+        "tunnel",
+        "config",
+        "--format",
+        "json"
+      ],
+      "exitCode": 0,
+      "result": "PASS",
+      "environment": "sanitized, --env-file /dev/null, no real .env or inherited project env"
+    },
+    {
+      "check": "scoped-whitespace",
+      "attempt": 1,
+      "command": [
+        "git",
+        "-C",
+        "prog",
+        "diff",
+        "--check",
+        "--",
+        "Makefile",
+        "compose.yaml",
+        "compose.demo.yaml",
+        "docker/tools.Dockerfile"
+      ],
+      "exitCode": 0,
+      "expectedExit": 0,
+      "result": "PASS",
+      "log": "prog/.cache/messagebox-v4/MB4-015/scoped-whitespace.log"
+    },
+    {
+      "check": "tools-build",
+      "attempt": 1,
+      "command": [
+        "make",
+        "--no-print-directory",
+        "-C",
+        "prog",
+        "SHELL=/bin/sh",
+        "tools-build"
+      ],
+      "log": "prog/.cache/messagebox-v4/MB4-015/tools-build-attempt-1.log",
+      "result": "FAIL",
+      "startedAt": "2026-11-09T17:05:57.491523+00:00",
+      "exitCode": 2,
+      "finishedAt": "2026-11-09T17:11:50.940023+00:00",
+      "reason": "Stopped own project compose build with SIGINT after 353s without npm progress; image download succeeded; bounded network probe follows"
+    },
+    {
+      "check": "network-probe-bridge",
+      "attempt": 1,
+      "command": [
+        "make",
+        "--no-print-directory",
+        "-C",
+        "prog",
+        "SHELL=/bin/sh",
+        "-f",
+        "Makefile",
+        "-f",
+        ".cache/messagebox-v4/MB4-015/network-probe.mk",
+        "PROBE_NETWORK=bridge",
+        "mb4-tools-network-probe"
+      ],
+      "exitCode": 2,
+      "result": "FAIL",
+      "log": "prog/.cache/messagebox-v4/MB4-015/network-probe-bridge.log"
+    },
+    {
+      "check": "network-probe-host",
+      "attempt": 1,
+      "command": [
+        "make",
+        "--no-print-directory",
+        "-C",
+        "prog",
+        "SHELL=/bin/sh",
+        "-f",
+        "Makefile",
+        "-f",
+        ".cache/messagebox-v4/MB4-015/network-probe.mk",
+        "PROBE_NETWORK=host",
+        "mb4-tools-network-probe"
+      ],
+      "exitCode": 0,
+      "result": "PASS",
+      "log": "prog/.cache/messagebox-v4/MB4-015/network-probe-host.log"
+    },
+    {
+      "check": "tools-build",
+      "attempt": 2,
+      "command": [
+        "make",
+        "--no-print-directory",
+        "-C",
+        "prog",
+        "SHELL=/bin/sh",
+        "tools-build"
+      ],
+      "log": "prog/.cache/messagebox-v4/MB4-015/tools-build-attempt-2.log",
+      "result": "PASS",
+      "startedAt": "2026-11-09T17:13:25.508995+00:00",
+      "exitCode": 0,
+      "finishedAt": "2026-11-09T17:13:51.728877+00:00"
+    },
+    {
+      "check": "tools-verify",
+      "attempt": 1,
+      "command": [
+        "make",
+        "--no-print-directory",
+        "-C",
+        "prog",
+        "SHELL=/bin/sh",
+        "tools-verify"
+      ],
+      "exitCode": 2,
+      "result": "FAIL",
+      "log": "prog/.cache/messagebox-v4/MB4-015/tools-verify-attempt-1.log"
+    },
+    {
+      "check": "tools-verify",
+      "attempt": 2,
+      "command": [
+        "make",
+        "--no-print-directory",
+        "-C",
+        "prog",
+        "SHELL=/bin/sh",
+        "tools-verify"
+      ],
+      "exitCode": 0,
+      "result": "PASS",
+      "log": "prog/.cache/messagebox-v4/MB4-015/tools-verify-attempt-2.log"
+    },
+    {
+      "check": "runtime-tools-registry-probe",
+      "attempt": 1,
+      "command": [
+        "make",
+        "--no-print-directory",
+        "-C",
+        "prog",
+        "SHELL=/bin/sh",
+        "-f",
+        "Makefile",
+        "-f",
+        ".cache/messagebox-v4/MB4-015/registry-probe.mk",
+        "mb4-tools-registry-probe"
+      ],
+      "exitCode": 0,
+      "result": "PASS",
+      "log": "prog/.cache/messagebox-v4/MB4-015/registry-probe.log"
+    },
+    {
+      "check": "dev-compose-config",
+      "attempt": 2,
+      "command": [
+        "docker",
+        "compose",
+        "--project-name",
+        "messageboxv4",
+        "--env-file",
+        "/dev/null",
+        "-f",
+        "prog/compose.yaml",
+        "--profile",
+        "tools",
+        "--profile",
+        "tunnel",
+        "config",
+        "--format",
+        "json"
+      ],
+      "exitCode": 0,
+      "result": "PASS",
+      "environment": "sanitized, --env-file /dev/null",
+      "assertions": "namespace/image/UID/workdir/HOME/bind/loopback/merged-demo/only-tools-host-network/DB-address invariants"
+    },
+    {
+      "check": "demo-compose-config",
+      "attempt": 2,
+      "command": [
+        "docker",
+        "compose",
+        "--project-name",
+        "messageboxv4",
+        "--env-file",
+        "/dev/null",
+        "-f",
+        "prog/compose.yaml",
+        "-f",
+        "prog/compose.demo.yaml",
+        "--profile",
+        "tools",
+        "--profile",
+        "tunnel",
+        "config",
+        "--format",
+        "json"
+      ],
+      "exitCode": 0,
+      "result": "PASS",
+      "environment": "sanitized, --env-file /dev/null",
+      "assertions": "namespace/image/UID/workdir/HOME/bind/loopback/merged-demo/only-tools-host-network/DB-address invariants"
+    },
+    {
+      "check": "scoped-whitespace",
+      "attempt": 2,
+      "command": [
+        "git",
+        "-C",
+        "prog",
+        "diff",
+        "--check",
+        "--",
+        "Makefile",
+        "compose.yaml",
+        "compose.demo.yaml",
+        "docker/tools.Dockerfile"
+      ],
+      "exitCode": 0,
+      "result": "PASS",
+      "log": "prog/.cache/messagebox-v4/MB4-015/scoped-whitespace-final.log"
+    }
+  ],
+  "implementationNotes": [
+    "Protected tunnel disabled fail-closed in Make; unverified Compose protected service removed, no public fallback",
+    "app-inputs rejects absent source before check/typecheck/build",
+    "tools-verify added for actual image version/UID/workdir/HOME smoke",
+    "pnpm/exe exact SRI verified in image before explicitly reviewed bootstrap; no project lifecycle scripts enabled",
+    "Only tools build.network=host; runtime services retain project bridge. npm fetch-timeout45000/fetch-retries0; no pin/SRI/script relaxation.",
+    "tools-only DATABASE_URL now uses127.0.0.1 and configured DB_PORT to preserve future migration reachability with host network; API remains db:5432, no DB probe performed."
+  ],
+  "staticVerification": "PASS",
+  "resourceMap": "prog/.cache/messagebox-v4/MB4-015/resource-map.json",
+  "beforeBuildSha256": {
+    "prog/Makefile": "8fa27bafbd79658cd04f8e9512863b8b187251285d52699ae6349020cac3ce6a",
+    "prog/compose.yaml": "cb0d81512dae43bd229c58cbcd2cc95401e978b31bb4ca8a8f1b33ff420c6dff",
+    "prog/compose.demo.yaml": "2d71bf6773ca6bfd7fa72d9906cb2bb1b70ee866235a4169cb6035d417ca4832",
+    "prog/docker/tools.Dockerfile": "b1b702b08821538de3f0efe96d4fc05f8be2c2eb5ff03a06bff13f08d488c79f"
+  },
+  "postRuntimeResources": [
+    {
+      "command": [
+        "docker",
+        "ps",
+        "-a",
+        "--filter",
+        "label=com.docker.compose.project=messageboxv4",
+        "--format",
+        "{{.Names}} {{.Status}}"
+      ],
+      "output": "",
+      "exitCode": 0
+    },
+    {
+      "command": [
+        "docker",
+        "network",
+        "ls",
+        "--filter",
+        "label=com.docker.compose.project=messageboxv4",
+        "--format",
+        "{{.Name}}"
+      ],
+      "output": "",
+      "exitCode": 0
+    },
+    {
+      "command": [
+        "docker",
+        "volume",
+        "ls",
+        "--filter",
+        "label=com.docker.compose.project=messageboxv4",
+        "--format",
+        "{{.Name}}"
+      ],
+      "output": "",
+      "exitCode": 0
+    },
+    {
+      "command": [
+        "ss",
+        "-H",
+        "-ltn",
+        "( sport = :15432 or sport = :13000 or sport = :15173 or sport = :18080 )"
+      ],
+      "output": "",
+      "exitCode": 0
+    }
+  ],
+  "taskComplete": true,
+  "toolingReadyForMB4016": true,
+  "toolingRuntimeValidated": true,
+  "productRuntimeAccepted": false,
+  "finishedAt": "2026-11-09T17:17:10.650718+00:00",
+  "preparationReview": {
+    "parseTime": [
+      "HOST_UID via id -u",
+      "HOST_GID via id -g"
+    ],
+    "noIncludes": true,
+    "normalTargets": [
+      "help",
+      "check",
+      "typecheck",
+      "lint",
+      "lint-fix",
+      "format",
+      "format-check",
+      "test",
+      "build",
+      "sh"
+    ],
+    "ordinaryTargetsHaveNoPrerequisites": true,
+    "mutatingTargetsNotRun": [
+      "env",
+      "tools-build",
+      "install",
+      "up",
+      "down",
+      "restart",
+      "db-generate",
+      "db-migrate",
+      "tunnel",
+      "tunnel-protected",
+      "tunnel-down",
+      "demo",
+      "demo-down",
+      "clean",
+      "cache-up",
+      "cache-down"
+    ],
+    "specialRisks": [
+      "current tools-build/install/up/demo depend on env-copy",
+      "demo depends on db-migrate",
+      "clean deletes .cache and modules",
+      "current protected tunnel interpolation blocks unrelated Compose commands"
+    ],
+    "bashFindings": [
+      "SHELL=/bin/bash",
+      "sh target invokes bash"
+    ],
+    "dockerfileRun": "POSIX syntax; no Bash calls",
+    "composeShells": "api command sh -c and PostgreSQL CMD-SHELL; no Bash calls"
+  },
+  "makeStaticReview": {
+    "shell": "/bin/sh",
+    "normalTargetPrerequisites": {
+      "help": [],
+      "tools-build": [],
+      "tools-verify": [],
+      "install": [],
+      "check": [
+        "app-inputs"
+      ],
+      "typecheck": [
+        "app-inputs"
+      ],
+      "build": [
+        "app-inputs"
+      ],
+      "test": [],
+      "sh": []
+    },
+    "onlyParseTimeCommands": [
+      "id -u",
+      "id -g"
+    ],
+    "noIncludes": true,
+    "noRecursiveMakeOrBootstrap": true,
+    "toolingComposeEnvFile": "/dev/null",
+    "toolingRuns": "docker compose --project-name messageboxv4 -f compose.yaml --env-file /dev/null run --rm --no-deps tools",
+    "dangerousTargetsRemainExplicitOnly": [
+      "env",
+      "clean",
+      "cache-up",
+      "cache-down",
+      "up",
+      "down",
+      "db-migrate",
+      "demo",
+      "tunnel"
+    ],
+    "protectedTunnel": "Make fails before Docker; unverified Compose service removed"
+  },
+  "toolImage": {
+    "Id": "sha256:6d00ca9c1018b4f1cc45e11bb27439472e62c9fba9682a8a3b2f931b21c9fb53",
+    "RepoTags": [
+      "messageboxv4-tools:local"
+    ],
+    "RepoDigests": [
+      "messageboxv4-tools@sha256:6d00ca9c1018b4f1cc45e11bb27439472e62c9fba9682a8a3b2f931b21c9fb53"
+    ],
+    "Architecture": "amd64",
+    "Os": "linux"
+  },
+  "remainingRuntimeGates": [
+    {
+      "owner": "MB4-016",
+      "gate": "Generated/frozen project lock and dependency installation; tools registry probe is not an install"
+    },
+    {
+      "owner": "MB4-017/018/020/021",
+      "gate": "Default project network cannot currently be created: Docker address pools exhausted; API/web/DB remain unstarted. Must resolve without touching foreign networks/pools"
+    },
+    {
+      "owner": "MB4-020",
+      "gate": "Actual tools-host-network access to project DB loopback port and migration lifecycle remain untested"
+    },
+    {
+      "owner": "MB4-084",
+      "gate": "Protected tunnel e-mail/access support is unverified; target stays fail-closed, no public fallback"
+    },
+    {
+      "owner": "MB4-091/102",
+      "gate": "Backup/native/provider runtime remains separate"
+    }
+  ],
+  "acceptanceMatrix": {
+    "POSIX_positive": "PASS static recipes/syntax plus actual /bin/sh tools smoke",
+    "Docker_only": "PASS all Node/npm/pnpm actions executed in Docker through Make on verified SSH local",
+    "Resource_ownership": "PASS static dev/demo maps; namespace and loopback ports isolated, caches untouched",
+    "Negative_safety": "PASS no env-copy/clean/cache/migration/tunnel prerequisites; protected tunnel denied before Docker",
+    "Parallel_repeatability": "PASS exact before snapshots/scoped patch; exclusive lease; no foreign resource edits",
+    "Missing_skeleton": "PASS explicit missing-input denial; no app/runtime success claimed",
+    "TARGET_009": "PASS infrastructure scope with documented downstream runtime gates"
+  },
+  "outputs": [
+    {
+      "path": "prog/Makefile",
+      "beforeSha256": "dcc3ca0a7112d44703d73fd6985d7b7a4bf5e25e9f7c3cc9fff45786cf12d6cc",
+      "sha256": "8fa27bafbd79658cd04f8e9512863b8b187251285d52699ae6349020cac3ce6a"
+    },
+    {
+      "path": "prog/compose.yaml",
+      "beforeSha256": "d4e6070e93630ecf14db076daddd7332a8e85a479b60474353a2eec8cfe848f1",
+      "sha256": "83d2a909a45d3e40c925e7f62e6dde5290df3c908357ffc8fad7f2f2e8cbdf03"
+    },
+    {
+      "path": "prog/compose.demo.yaml",
+      "beforeSha256": "a0ede172bea38b816c2b3351c2ec22e86c34c3a3d3e3ed76ff0baae60b6d223c",
+      "sha256": "2d71bf6773ca6bfd7fa72d9906cb2bb1b70ee866235a4169cb6035d417ca4832"
+    },
+    {
+      "path": "prog/docker/tools.Dockerfile",
+      "beforeSha256": "a9a30120598a8658522f1ff403479342d5bb812bdd80c0f3a70be3f40bac50a6",
+      "sha256": "ce9b1c81f0da989d387c1af37d02ea0cf68ca4e91c15d92c983bed1122152487"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-015/implementation.patch",
+      "sha256": "ecce2a5c75d0a7ae5cda7f46e7a09bfaeceb5ac7ddcdd77ee68450743829b923"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-015/make-dry-run.log",
+      "sha256": "08d1d311e703ebe302aebd70e104fad197ab6d479e05cd86668fed5bca3d16f7"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-015/make-help.log",
+      "sha256": "f7f9db371bbf16c98c3ae072ddbc629242f3f51db1ecac1807b135f9c14861ee"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-015/make-recipes-posix-syntax.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-015/missing-app-input-denied.log",
+      "sha256": "06944f65ab71df8d36890a9cf38562283b59f2a70c4acb0c146f41d9cd69d305"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-015/network-probe-bridge.log",
+      "sha256": "8e85a0cfca736a2d397487d1765ab9b3093869ddd2be1a4af882515cd2964da9"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-015/network-probe-host.log",
+      "sha256": "fa2d0a3c9e0dd10ce3d2ba491ace78797a7aac5cb4fe852049adbcf42647e6ce"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-015/network-probe.mk",
+      "sha256": "e88fe7f13ab3d6247dd87e4bcc69a4981834493781d48fad4ad91b4b0eade5f3"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-015/protected-tunnel-denied.log",
+      "sha256": "b3697aade75e73b25f4b348c98b995a78d1c200e0d6dc804ff8eb383dfb8709b"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-015/registry-probe.log",
+      "sha256": "2fd37b3a12d4f8283427fbd6b1a6da8a7e8731c01e5ba8aef7706827f36161d5"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-015/registry-probe.mk",
+      "sha256": "6b654c40d089595293c2500a3f555d6e7f387ad15a83fbe0e1de6abd56aa279e"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-015/resource-map.json",
+      "sha256": "5656c7135247f82f7c4afb99aea15199540dc6e706a4cf71f38f8df65ec8b341"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-015/scoped-whitespace-final.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-015/scoped-whitespace.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-015/tools-build-attempt-1.log",
+      "sha256": "7f14e066e48e9efa259a2222b965f8d4880317e77be0f6f4836ec45f90b609cc"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-015/tools-build-attempt-2.log",
+      "sha256": "dbae2f36abdd7395a0b2313def2a03d3780c599bdf1834b3e74ec9214160bba3"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-015/tools-image.json",
+      "sha256": "9f2086bc06cb5cdb8d48e7b6b9472ae09e04202917515b80823f418ee273c721"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-015/tools-verify-attempt-1.log",
+      "sha256": "8b652a054cd3d38dad4025af97f6e44092ed0b7059cd024c8550874c93a974f1"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-015/tools-verify-attempt-2.log",
+      "sha256": "4470a5587bb9c881e290746acadf688a998854aefe1a72003d47a3d77abdc024"
+    }
+  ],
+  "leaseHandoff": "Work finished; no further four-file writes; coordinator may mark MB4-015 lease released and grant MB4-016 Make lease."
+}

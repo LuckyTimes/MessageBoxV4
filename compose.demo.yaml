@@ -1,0 +1,42 @@
+# Production-like images for demos: `make demo` (overrides dev services from compose.yaml).
+# The tunnel then targets nginx on web:8080.
+services:
+  api:
+    image: messageboxv4-api:demo
+    pull_policy: build
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+      network: host
+      args:
+        NPM_REGISTRY: ${NPM_REGISTRY:-https://registry.npmjs.org/}
+      extra_hosts:
+        - host.docker.internal:host-gateway
+    user: !reset null
+    working_dir: !reset null
+    command: !reset null
+    volumes: !reset []
+    environment: !override
+      NODE_ENV: production
+      PORT: '3000'
+      DATABASE_URL: postgres://${POSTGRES_USER:-app}:${POSTGRES_PASSWORD:-app}@db:5432/${POSTGRES_DB:-app}
+      CORS_ORIGINS: ${CORS_ORIGINS:-}
+
+  web:
+    image: messageboxv4-web:demo
+    pull_policy: build
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+      args:
+        NPM_REGISTRY: ${NPM_REGISTRY:-https://registry.npmjs.org/}
+        VITE_API_URL: ${VITE_API_URL:-/api}
+      extra_hosts:
+        - host.docker.internal:host-gateway
+    user: !reset null
+    working_dir: !reset null
+    command: !reset null
+    volumes: !reset []
+    environment: !reset {}
+    ports: !override
+      - 127.0.0.1:${WEB_DEMO_PORT:-18080}:8080

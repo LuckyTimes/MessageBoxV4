@@ -1,0 +1,63 @@
+{
+  "task": "MB4-060",
+  "at": "2026-11-30T07:41:43.266185+00:00",
+  "status": "blocked",
+  "localStatus": "done",
+  "executorOutcome": "PASS_D09_FIXTURE_CANCEL_CRASH_AND_SAME_SLOT_RETRY_OWNING_RUNTIME_PENDING",
+  "evidence": {
+    "path": "prog/.cache/messagebox-v4/MB4-060/local-voice-worker-cancellation-and-restart-20261130/report.md",
+    "sha256": "ce902de73d8a024d5d3cc4307fc749eb602a2c16427775a0df4013c5bee3cbcf"
+  },
+  "selfReview": {
+    "path": "prog/.cache/messagebox-v4/MB4-060/local-voice-worker-cancellation-and-restart-20261130/self-review.md",
+    "sha256": "082ef45768cbdb0a9e34bf81857eed901e4fa182109f9705bb38e820b5c990b3"
+  },
+  "machineEvidence": {
+    "path": "prog/.cache/messagebox-v4/MB4-060/local-voice-worker-cancellation-and-restart-20261130/run-01/result.json",
+    "sha256": "bb286b408abb28ae64c9fcfe49dfe8fa80d7fe9df22095e80ee907f9e56b8526"
+  },
+  "evidenceManifest": {
+    "path": "prog/.cache/messagebox-v4/MB4-060/local-voice-worker-cancellation-and-restart-20261130/evidence.sha256",
+    "sha256": "8058f164de4c09fcdbcf7850a4c0a5cd2151ee71a3c328c1e7568d204ae81250",
+    "entries": 48
+  },
+  "worker": {
+    "requestedModel": "gpt-6.2-sol",
+    "requestedReasoning": "high",
+    "requestedTier": "standard",
+    "settingsAttested": false
+  },
+  "sourceChanges": [],
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "sshHost": "taskstree-local",
+  "scope": {
+    "codecImage": "sha256:24ada2c84965d447a1ab88617dbc04e0a182f060b7f3bdb3b0d0d93b3cfe2888",
+    "fixtureOnly": true,
+    "productWholeJob": false,
+    "productHttpPg": false
+  },
+  "result": "3/3 локально. Отмена worker 20 и авария supervisor -9, в обоих случаях FFmpeg 137, исчезновение PID/cgroup, ноль публикаций и cleanup до выпуска того же flock inode. Новый worker 0, единственная fixture-публикация по прежнему UUID и хешу WAV.",
+  "remaining": {
+    "criteria": [
+      "BE-026",
+      "V05",
+      "V10",
+      "V11"
+    ],
+    "requirement": "Допущенный точный Node/Zod worker с внешним надзором и штатным private API → worker транспортом. Повтор отмены, аварии и восстановления с подтверждением отсутствия поздней записи Media через owning whole-job.",
+    "owners": [
+      "MB4-009",
+      "MB4-102",
+      "MB4-021",
+      "MB4-060"
+    ]
+  },
+  "priorEvidence": [
+    "execution-run/results/MB4-060-local-native-voice-verified-production-binding-pending-20261130.json",
+    "execution-run/results/MB4-075-browser-g02-verified-runtime-and-scoped-media-pending-20261130.json",
+    "execution-run/results/MB4-009-bounded-voice-codec-verified-release-pending-20261130.json"
+  ],
+  "workflow": "execution-run/owner-executor-self-review-20261129.md",
+  "realChecks": "deferred_to_owner"
+}

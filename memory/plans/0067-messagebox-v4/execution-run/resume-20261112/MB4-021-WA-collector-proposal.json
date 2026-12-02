@@ -1,0 +1,283 @@
+{
+  "task": "MB4-021",
+  "status": "WA_GUARDED_NATIVE_COLLECTOR_DESIGN_READY_FOR_NAMED_GO",
+  "at": "2026-11-12T09:59:09.429103+00:00",
+  "agent": "/root/recover_mb4_021_wa",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "sshHost": "taskstree-local",
+  "sourceEdits": 0,
+  "runtimeRuns": 0,
+  "sdkBinaryStarts": 0,
+  "fullTaskDone": false,
+  "assignment": {
+    "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-021-WA-dispatch.json",
+    "sha256": "734e3aabfcd740a2b6385cf32b76c2e92dd391c57755e6c3d873deeb53cfeb96"
+  },
+  "inputReview": {
+    "dispatchInputsVerified": 13,
+    "mismatches": [],
+    "decisionInputPins": {
+      "path": "prog/.cache/messagebox-v4/MB4-021/resume-20261112-wa/proposal-input-pins.json",
+      "sha256": "d2326aa6ed4397509235eb155974919f19fe360b0b1325ed1d98ee3930594d20",
+      "count": 39
+    },
+    "selectedSource": {
+      "path": "prog/.cache/messagebox-v4/MB4-021/resume-20261112-wa/selected-source-review.json",
+      "sha256": "8f92caa4a7ad4248cc67b7077d981e328f2046912eda8e84cae5a5f2ee84fc2b",
+      "expected": 47,
+      "groupCounts": {
+        "root": 35,
+        "meowcaller": 10,
+        "relay": 2
+      }
+    },
+    "playbooks": "v3/v3.1 absent root/prog; all applicable ancestor AGENTS independently checked. owner-rules exact hash equals current home AGENTS."
+  },
+  "sourceBackedExecutionInputs": [
+    {
+      "family": "root calls22",
+      "files": [
+        "calls_test.go",
+        "service_test.go",
+        "calls_sdk.go"
+      ],
+      "observed": "newCallFixture uses service fixture with t.TempDir, synthetic x32 token, fakeSDK and testDriver/testVoice. Actual HTTP paths are in-process httptest; media cases create httptest.NewServer and local WebSocket clients. example.test/evil.test are Origin strings, not requested hosts. All peer/call/account values synthetic. Codec case creates960 generated sine samples and uses compiled MLOW encoder/decoder; no external audio file or ffmpeg."
+    },
+    {
+      "family": "root recovery13",
+      "files": [
+        "recovery_test.go",
+        "auth_lifecycle_test.go",
+        "recovery.go",
+        "adapter.go",
+        "service.go"
+      ],
+      "observed": "recoveryConnection overrides connection methods; stored/reconnect/QR events use in-memory channels and fake connection state. t.TempDir/openAccount generates own SQLite events.db; newSDK creates own fresh session.db and configures hooks/reconnect booleans without calling provider Connect. PID/process restart in these tests is store close/reopen, not host service restart. No persistent source accounts needed."
+    },
+    {
+      "family": "fork10",
+      "files": [
+        "third_party/meowcaller/incoming_policy_test.go",
+        "third_party/meowcaller/client.go",
+        "third_party/meowcaller/engine.go"
+      ],
+      "observed": "policyFixture builds newEngine on empty Client; callbacks replace sendCallNode before signalling cases. Own channels, net.Pipe, fake PCM source/sink; no real WhatsApp account. NewClient hook test registers callbacks and read-only/private hook health path before Connect. Exact unsafe upstream hook remains runtime compatibility proof target, not blanket safe ABI."
+    },
+    {
+      "family": "relay2",
+      "files": [
+        "third_party/meowcaller/relay/context_test.go"
+      ],
+      "observed": "Canceled context uses127.0.0.1:9 with cancellation prechecked; handshake test binds local UDP127.0.0.1:0 blackhole then cancels. Networknone must retain Docker loopback; no remote relay configured."
+    },
+    {
+      "family": "embedded inputs",
+      "observed": "Three MLOW seeds already compiled into immutable binaries, hashes recorded by102/009. No extra data files, source/module cache mounts, provider state or external DB are required by reviewed47 bodies/helpers. Actual runtime may still expose an unanticipated dependency; that is FAIL, not a new mount/fetch fallback."
+    }
+  ],
+  "inventoryDecision": {
+    "adopted": "Use exact wa-list2-listed-bundle.json and expected-suite.json as already measured inventory.133 total names and47 selected preserved; no repeated-list SDK startup.",
+    "selection": "For each fixed package use anchored ^(TestName1|TestName2|...)$ from pinned validated [A-Za-z0-9_]+ names. Root35/fork10/relay2 only. -test.parallel=1 and no benchmark/fuzz flags.",
+    "counts": "Top-level cases are names without '/'; children must belong to a selected parent and are recorded separately. All mandatory child skip/fail also fail parent scope even if Go top-level summary is pass. Every selected top-level must have exactly one run and one pass/fail terminal event; global executed=47 only if actual trace proves it. No summed133 or subtest inflation."
+  },
+  "toolApiVerificationGate": {
+    "status": "NOT_YET_VERIFIED_FROM_PINNED_GO_TOOL_SOURCE",
+    "reason": "Existing pinned image is known Go1.26.5, but no exported cmd/test2json/testing source or actual CLI-help artifact exists in the supplied WA context. Design does not guess output protocol or silently fetch docs/dependencies.",
+    "A0NamedOwnFiles": [
+      "prog/.cache/messagebox-v4/MB4-021/resume-20261112-wa/tool-metadata.mk",
+      "prog/.cache/messagebox-v4/MB4-021/resume-20261112-wa/tool-metadata.sh"
+    ],
+    "A0Proposal": "After separate GO, implement own bounded Make/POSIX metadata stage: create same pinned Go image with no SDK/source/cache/proof mounts, nonroot1000,networknone,readonlyroot,capdropALL,no-new-privileges,512MiB/cpu1/pids64/tmpfs16MiB/time30s. Copy only /usr/local/go/src/cmd/test2json/main.go, /usr/local/go/src/cmd/internal/test2json/test2json.go, /usr/local/go/src/testing/testing.go into own go-source cache before SDK work. Run trusted Go tool test2json -h and shell command -v/sha256sum for fixed tool and required sha256sum/cat utilities; source inspection must establish test2json flags/framing/exit propagation and testing flags. Expected help exit is metadata, not testcase failure. Save actual inspect/exit/source/tool SHA and remove exactCID. No SDK binary mounted or launched, no compilation/pull/install/network.",
+    "next": "Source edit implementation only after actual Go1.26.5 API evidence has been inspected and pinned; reject missing tool/source rather than fallback to another Go or ad-hoc lossy text parser."
+  },
+  "guardProtocol": {
+    "purpose": "Separate new WA-specific profile because existing generic inspector/parser is hard-wired to Python fixture/image/event ABI. Preserve all existing TG/MAX native files, admission bytes, Make/runners and accepted evidence.",
+    "fixedEntrypoint": [
+      "/bin/sh",
+      "/fixture/entrypoint.sh"
+    ],
+    "fixedArgs": [
+      "run",
+      "<fixed root|meowcaller|relay package selector>"
+    ],
+    "controller": "Tools Node creates per-stage cryptographic nonce before docker create, records it in immutable plan and fixed container env. AFTER actual inspect validates exact CID/config/security, it writes controller-proof.json binding actualCID/run/stage/package/image/entry/binary/suite/admission/nonce and separate one-line guard receipt. Both files live in a private own stage directory bound read-only; they are not initially present for guard-negative.",
+    "receipt": "Single canonical ASCII line containing version,run,mode,package,nonce,binarySHA,admissionSHA,suiteSHA. Entry shell compares exact expected line derived only from fixed validated env, requires regular non-symlink proof files/read-only preflight, validates selected binary sha256, then reaches sole exec statement. No source/eval or JSON shell extraction. Unique nonce binds created container to host-inspected proof; copied old receipt fails. The JSON artifact independently records full actualCID and receiptSHA for audit.",
+    "negative": "One actual root-package guard-negative container has identical fixed entrypoint and binary mount but no controller proof/receipt. It must exit78 with exactly fixed guard failure JSON and zero Go/test2json/test SDK events. Source control flow returns before sole exec, so no SDK package initialization or selected cases. No bogus marker after starting SDK. Root fresh admission must explicitly authorize this new negative stage before any positive47 run.",
+    "positive": "Only after exact guard checks execute verified /usr/local/go/pkg/tool/linux_amd64/test2json -t -p <pinned package> /fixture.test -test.v=test2json -test.run <fixed anchored selector> -test.timeout=120s -test.parallel=1 -test.count=1. This exact command is tentative until A0 source/API verification, no additional arguments accepted."
+  },
+  "proposedRuntimeBoundary": {
+    "image": "golang:1.26.5-bookworm@sha256:53eeac89074db483fdf0ab3be1df32bf6e47562263d2d0d6baa7f26acb4957dd",
+    "platform": "linux/amd64",
+    "UID": "1000:1000 matching immutable mode700 owned binaries",
+    "network": "none; loopback only for synthetic httptest/WebSocket/UDP; no published ports or hostnetwork/Docker socket",
+    "filesystem": "readonlyroot; selected binary read-only at/fixture.test; new guard entrypoint file read-only at/fixture/entrypoint.sh; exactly own stage proof directory read-only at/run/fixture. No source/modulecache/account/secrets/hostprojectroot mounts. Synthetic /scratch tmpfs only, HOME/TMPDIR there.",
+    "budgetsRequested": {
+      "memory": "1GiB",
+      "cpus": 2,
+      "pids": 128,
+      "scratch": "256MiB rw,noexec,nosuid,nodev,uid1000,gid1000,mode0700",
+      "testTimeoutSeconds": 120,
+      "outerAttachTimeoutSeconds": 150,
+      "outputCapBytes": 8388608,
+      "dockerLogCap": "json-file max-size8m max-file1"
+    },
+    "budgetRationale": "Explicit request differs from512MiB/cpu1/pids64/tmp16MiB list stage: SQLite schema/WAL/fresh SDK stores, bounded MLOW codec allocations and controlled12/20 goroutines/timed microphone loops now execute. Matches previous bounded native test class; not a measured adequacy claim before actual47. Resource error is FAIL, no automatic widening/retry.",
+    "security": "capdropALL/no-new-privileges,nonprivileged,private namespaces,no additional devices/capabilities,only fixed synthetic env and exact admitted image defaults,no inherited proxy/auth/accountenv. Ordinary approved project Docker resources only, no additional sandbox environment.",
+    "lifecycle": "docker create with unique run/package/stage labels; actual prestart inspect and fresh proof; bounded attach/wait, final actual state/exit/OOM/error; stop/kill/remove only captured validated ownCID. Absence requires exactCID plus actual no-such-object diagnostic, arbitrarydaemon/permissionerror not absence. Before/after exact source/harness/binary/proof pins and no overwrite."
+  },
+  "namedMilestones": [
+    {
+      "id": "A0_TOOL_METADATA",
+      "files": [
+        "prog/.cache/messagebox-v4/MB4-021/resume-20261112-wa/tool-metadata.mk",
+        "prog/.cache/messagebox-v4/MB4-021/resume-20261112-wa/tool-metadata.sh"
+      ],
+      "goRequired": true,
+      "SDKExecutions": 0,
+      "doneWhen": "Actual pinned Go test2json/testing source/API/help/toolSHA and required utilities reviewed; exact metadataCID removed."
+    },
+    {
+      "id": "A1_COLLECTOR_SOURCE",
+      "files": [
+        {
+          "path": "prog/docker/verification/messagebox-whatsapp.mk",
+          "reason": "New supplemental explicit Make targets; invoke with -f Makefile -f this file, preserving rootMake and existing native profile bytes."
+        },
+        {
+          "path": "prog/docker/verification/messagebox-whatsapp.sh",
+          "reason": "POSIX host lifecycle controller; exact3 packages, own CID inspect/start/bounded wait/cleanup, no node/python host runtime."
+        },
+        {
+          "path": "prog/docker/verification/messagebox-whatsapp.mjs",
+          "reason": "Tools-container plan/preflight/finalize/summary commands, root-owned admission/binary/source/collector pin checks, unique run plans and frozen-list adoption."
+        },
+        {
+          "path": "prog/docker/verification/messagebox-whatsapp-admission.mjs",
+          "reason": "Finite WA47 metadata model, safe paths and exact immutable listed/compiled/source manifests; no SDK imports."
+        },
+        {
+          "path": "prog/docker/verification/messagebox-whatsapp-inspection.mjs",
+          "reason": "Actual pre-start image/argv/UID/mount/env/network/privilege/budget checks and fresh nonce-bound proof issuance."
+        },
+        {
+          "path": "prog/docker/verification/messagebox-whatsapp-result.mjs",
+          "reason": "Verified Go test2json event parser/classifier with per-package top-level IDs, nested children, real process/lifecycle outcomes, no false zero/skip PASS."
+        },
+        {
+          "path": "prog/docker/verification/messagebox-whatsapp-selfcheck.mjs",
+          "reason": "Targeted synthetic lifecycle/event/proof guard regression checks in pinned tools Node container; no SDK binary process."
+        },
+        {
+          "path": "prog/docker/verification/messagebox-whatsapp-entrypoint.sh",
+          "reason": "Fixed pre-SDK guard and fixed verified Go tool test2json exec; no eval, SDK source edits, test-body patches or arbitrary flags."
+        }
+      ],
+      "goRequired": true,
+      "SDKExecutions": 0,
+      "doneWhen": "Eight named files code-ready with all source/pins/version fields validated. No edits to oldnative profiles,rootMake,sharedrunners/API/DB/manifests/lock/Go source."
+    },
+    {
+      "id": "A2_SYNTHETIC_GUARDS",
+      "files": "Same8 paths only; own output fixtures in cache, no added test dependency.",
+      "commandsProposed": [
+        "make -C prog SHELL=/bin/sh -f Makefile -f docker/verification/messagebox-whatsapp.mk mb4-native-whatsapp-syntax",
+        "make -C prog SHELL=/bin/sh -f Makefile -f docker/verification/messagebox-whatsapp.mk mb4-native-whatsapp-selfcheck RUN_ID=<unique>"
+      ],
+      "goRequired": true,
+      "SDKExecutions": 0,
+      "cases": [
+        "valid synthetic Go parent+subtest package trace",
+        "missing/zero parent IDs",
+        "duplicate/unselected/foreignpackage cases",
+        "mandatory parent orchild skip/fail",
+        "unpaired/contradictory parent/package terminal",
+        "malformed/truncated/nonJSON output",
+        "nonzero attach/wait/container/controller andOOM/timeout",
+        "input binary/proof/config drift",
+        "wrongimage/UID/network/mount/env/limits/prestarted CID",
+        "proofmissing/stale nonce/crosspackage/admission mismatch",
+        "cleanup daemonerror/wrongCID is not absence"
+      ],
+      "doneWhen": "Strict parser/lifecycle/selfcheck results PASS with exact finite fixture count and code quality/size rules. No SDK load and no repeat TG/MAX selfchecks."
+    },
+    {
+      "id": "B_ACTUAL_GUARD_NEGATIVE",
+      "goRequired": true,
+      "commandProposed": "make -C prog SHELL=/bin/sh -f Makefile -f docker/verification/messagebox-whatsapp.mk mb4-native-whatsapp-guard-negative RUN_ID=<unique>",
+      "doneWhen": "Fresh root exact admission plus prestart inspection; actual missing-proof rejection exit78,zeroSDK/test events,ownCIDcleanup measured."
+    },
+    {
+      "id": "C_ACTUAL_SELECTED47",
+      "goRequired": true,
+      "commandProposed": "make -C prog SHELL=/bin/sh -f Makefile -f docker/verification/messagebox-whatsapp.mk mb4-native-whatsapp-test RUN_ID=<unique>",
+      "doneWhen": "Adopt133list inventory, run exactly3 fixed package containers once each, prove35+10+2 top-level outcomes and mandatory children,zero skips/truncation/failedlifecycle/drift, retain actual raw events/cleanup perpackage. Stop immediately on first actual failing package; retain completed prior package PASS and no automatic successful repeats."
+    }
+  ],
+  "resultRules": {
+    "schemaProposal": "mb4-021-wa-native-result-v1, harness artifact only, not public product ABI.",
+    "stream": "Preserve raw tool JSONL stdout and raw stderr. Parser accepts only A0-verified Go event fields/actions, package identity and valid selected ancestry. Parent run/pass evidence is mandatory; process exit0 alone insufficient. Package finalpass and eventterminals must agree; unrecognized/error output fails closed.",
+    "counting": "Separate adopted inventory133/selected47, selected executed/pass/fail/skipped, discovered child count/outcomes, processstarts, original source/test behavior. Actual new47 PASS never implies fullGo/ABI/live/controller102 or009 acceptance.",
+    "failureHandling": "No EXPECTED RED/skip normalization or hidden retry. All failed source/check/run attempts retain unique artifacts. Three consecutive same check failures stop and report perAGENTS; root decides next scope.",
+    "disclosure": "If a trace reveals resource/toolfixture or old source failure, exact input/outcome is FAIL and separate diagnosis needed; no test-body/SDKpatch or expectation weakening."
+  },
+  "checks": [
+    {
+      "name": "SSH host/cwd and applicable current AGENTS",
+      "status": "PASS",
+      "host": "vladimir-CompName",
+      "cwd": "/home/vladimir/Documents/MessageBoxV4+"
+    },
+    {
+      "name": "Dispatch exact13 input hashes",
+      "status": "PASS"
+    },
+    {
+      "name": "Expected47 top-level declarations in exact frozen4 selected testfiles",
+      "status": "PASS_METADATA",
+      "counts": {
+        "root": 35,
+        "meowcaller": 10,
+        "relay": 2
+      }
+    },
+    {
+      "name": "Selected bodies and direct fixture helpers reviewed",
+      "status": "READ_ONLY",
+      "extraDataMountsRequired": false
+    },
+    {
+      "name": "Go tool test2json exact installed API",
+      "status": "PENDING_A0_METADATA_GO"
+    },
+    {
+      "name": "Collector source/SDK guard/native selected47 runtime",
+      "status": "NOT_RUN"
+    }
+  ],
+  "defects": [],
+  "limitations": [
+    "Design only; no new SDK/native process, tests, build, Docker or network request executed.",
+    "Go tool API/output protocol must be verified from exact pinned image before implementation; tentativeCLI not falsely attested.",
+    "Actual selected tests can reveal unexpected dependency/fault despite bounded source review; no full library-callgraph safety guarantee.",
+    "Go1.26.5/Linuxamd64/staticELF/list startup evidence is not full ABI/privatehook/codec/provider parity.",
+    "Existing GPL3/MPL/MLOW source/seed/relink/redistribution/codec-origin/security-advisory holds from009 remain. Internal scoped test preparation is not release approval.",
+    "Broader021 PHP/browser/provider/tenant/transport parity and full102 controller/privatecomposition/network/singlewriter/restart remain outside this WA collector stage.",
+    "Root/prog Playbookv3/v3.1 absent; no foreign Playbook used. All project actions viaSSHlocal; no VMfiles/authtransfer/Bash/extrasandbox/sharedmetadata/source edits."
+  ],
+  "preservation": {
+    "TG95DerivedPassedNotRepeated": true,
+    "MAXOriginalFailureAndDerived1Preserved": true,
+    "GoBuildsNotRepeated": true,
+    "List133NotRepeated": true,
+    "existingNativeFilesEdited": false,
+    "rootMakeEdited": false,
+    "sourceSDKAndTestsEdited": false,
+    "productionSourcesEdited": false,
+    "nativeSdkRuntime": 0,
+    "newDependencies": 0,
+    "commits": false,
+    "liveTraffic": false
+  },
+  "nextDecision": "Root approve A0 exact metadata-only Go-tool inspection first, then A1/A2 exact8source/synthetic milestones. Bnegative andC47 require fresh exact runtimeadmission after source review; no broad test authorization inferred from design."
+}

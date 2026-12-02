@@ -1,0 +1,33 @@
+{
+  "task": "MB4-037",
+  "at": "2026-11-13T07:57:10.674857+00:00",
+  "phase": "D source",
+  "paths": [
+    "scripts/database/security-inventory.json"
+  ],
+  "condition": "C10/P3 qualityreceipt sent beforefirstDedit; no repeated approval needed",
+  "batch": "037_001",
+  "previous": "036_001 exactreceipt+inventory; compare existing canonicalcache immutablebytes, missingonly acceptedexactcopy provenance",
+  "deltas": {
+    "messaging.subjects": "Only UPDATE dialog_generation added",
+    "messaging.messages": "Only UPDATE subject_id added",
+    "messaging.responsibilities": "Only UPDATE subject_id added; applicationactiveonlyguard, closedhistory immutable",
+    "media.attachments": "Only columnUPDATE subject_id/dialog_generation + actualnative tenantUPDATEpolicy"
+  },
+  "unchanged": [
+    "Conversations grants",
+    "Other existing privileges/columns",
+    "All49oldmigrationartifacts except futuretooljournalappend",
+    "24journalprefix",
+    "Canonical generator",
+    "39tableinventory"
+  ],
+  "sourcePins": "Actualsources list/count derive; update only changedmedia tablehash",
+  "notAdmitted": [
+    "GEN",
+    "APPLY",
+    "Functionalruntime"
+  ],
+  "generationLater": "Ordinary native(policy) + security tooloutputs expected, no emptyfoundation/manualSQL/journal/newtable",
+  "required": "Before/after exactsecurity hash transition and preimage/currentpins; rootreview beforeGEN"
+}

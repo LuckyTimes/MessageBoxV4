@@ -1,0 +1,121 @@
+services:
+  api:
+    labels: { messagebox.owner: MB4-068, messagebox.run: '${C_RUN_ID}' }
+    image: ${MB4_API_IMAGE:?immutable API image required}
+    pull_policy: never
+    platform: linux/amd64
+    user: node
+    working_dir: /app
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    entrypoint: [/bin/sh, -ec]
+    command:
+      - |
+        for attempt in $$(seq 1 120); do
+          if test -f /admission/permit; then
+            test "$$(cat /admission/permit)" = "$$C_RUN_ID"
+            exec node dist/main.js
+          fi
+          sleep 1
+        done
+        exit 78
+    env_file: ['${C_SECRET_DIR:?controller directory required}/api.env']
+    environment: { C_RUN_ID: '${C_RUN_ID:?run required}' }
+    volumes:
+      - type: bind
+        source: ./${MB4_RUN_DIR}/gate
+        target: /admission
+        read_only: true
+        bind: { create_host_path: false }
+    networks:
+      verification-browser: { ipv4_address: 10.213.95.14, aliases: [api] }
+  web:
+    labels: { messagebox.owner: MB4-068, messagebox.run: '${C_RUN_ID}' }
+    image: ${MB4_WEB_IMAGE:?immutable Web image required}
+    pull_policy: never
+    platform: linux/amd64
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    tmpfs: ['/tmp:rw,noexec,nosuid,size=32m']
+    networks:
+      verification-browser: { aliases: [web] }
+  proxy:
+    labels: { messagebox.owner: MB4-068, messagebox.run: '${C_RUN_ID}' }
+    image: ${MB4_API_IMAGE:?immutable API image required}
+    pull_policy: never
+    platform: linux/amd64
+    user: node
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    network_mode: service:api
+    entrypoint: [node, /proxy.mjs]
+    environment: { C_RUN_ID: '${C_RUN_ID}' }
+    volumes:
+      - type: bind
+        source: ./docker/verification/messagebox-local-auth-db-proxy.mjs
+        target: /proxy.mjs
+        read_only: true
+        bind: { create_host_path: false }
+      - type: bind
+        source: ./${MB4_RUN_DIR}/api-control
+        target: /run/mb4-api-proxy
+        bind: { create_host_path: false }
+  relay:
+    labels: { messagebox.owner: MB4-068, messagebox.run: '${C_RUN_ID}' }
+    image: sha256:6d00ca9c1018b4f1cc45e11bb27439472e62c9fba9682a8a3b2f931b21c9fb53
+    pull_policy: never
+    platform: linux/amd64
+    user: '${HOST_UID}:${HOST_GID}'
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    network_mode: host
+    entrypoint: [node, /runner/relay.mjs]
+    environment: { C_RUN_ID: '${C_RUN_ID}' }
+    volumes:
+      - ./docker/verification/messagebox-local-auth-db-relay.mjs:/runner/relay.mjs:ro
+      - ./${MB4_RUN_DIR}:/run/mb4-own
+  browser:
+    labels: { messagebox.owner: MB4-068, messagebox.run: '${C_RUN_ID}' }
+    extends: { file: docker/verification/compose.browser.yaml, service: browser }
+    environment:
+      MB4_BASE_URL: http://web:8080
+      PLAYWRIGHT_NO_COPY_PROMPT: '1'
+      MB4_AUTH_FOCUS: '${MB4_AUTH_FOCUS:-}'
+    volumes: !override
+      - type: bind
+        source: ${C_SECRET_DIR}/public-root
+        target: /workspace
+        read_only: true
+        bind: { create_host_path: false }
+      - type: bind
+        source: ./node_modules
+        target: /workspace/node_modules
+        read_only: true
+        bind: { create_host_path: false }
+      - type: bind
+        source: ./apps/web/node_modules
+        target: /workspace/apps/web/node_modules
+        read_only: true
+        bind: { create_host_path: false }
+      - type: bind
+        source: ./packages/contracts/node_modules
+        target: /workspace/packages/contracts/node_modules
+        read_only: true
+        bind: { create_host_path: false }
+      - type: bind
+        source: ./${MB4_RUN_DIR}
+        target: /workspace/${MB4_RUN_DIR}
+        bind: { create_host_path: false }
+      - type: bind
+        source: ./${MB4_RUN_DIR}/tmp
+        target: /tmp
+        bind: { create_host_path: false }
+
+networks:
+  verification-browser:
+    external: true
+    name: messageboxv4-verification-browser

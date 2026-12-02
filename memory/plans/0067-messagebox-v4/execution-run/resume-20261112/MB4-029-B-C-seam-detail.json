@@ -1,0 +1,181 @@
+{
+  "task": "MB4-029",
+  "status": "B_C_SEAMS_READY_NEW_SELF_VERSION_RESOURCE_AND_REASON_PATHS_REQUESTED",
+  "at": "2026-11-12T10:23:36.077168+00:00",
+  "agent": "/root/mb4_029",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "sourceEdits": 0,
+  "runtimeRuns": 0,
+  "fullTaskDone": false,
+  "authority": {
+    "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-029-B-C-readonly-go.json",
+    "sha256": "7cdb557be419086b6819eaad38c79a0ed583ba2ccf43031e0113e8b2883aed76"
+  },
+  "earlierProposal": {
+    "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-029-revocation-proposal.json",
+    "sha256": "96a3d5a169f351cdbb19f85eb281c8059ab2d5d442620394293515f04adb5595"
+  },
+  "sourcePins": {
+    "path": "prog/.cache/messagebox-v4/MB4-029/resume-20261112/B-C-seam-input-pins.json",
+    "sha256": "69c09312978a8828265ac965d4c7ba398e03d6f787a9e7245b7a7fbfb52d7cdc"
+  },
+  "sourcePinCount": 20,
+  "fixedPolicy": "Keep accepted self-any-enabled-local-role/other-admin eligible-owner safeguard, strictPOSTrevocations, expectedIdentityconfigVersionCAS, auth/config increment, terminalselfreceipt and knownCOMMIT only. No policychange or new reset/IdP/authsession schema.",
+  "missingSelfVersionProducer": {
+    "fact": "Current public local-auth response exposes membershipRevision/credentialRevision/authRevision but NOT IdentityconfigVersion. Access/current.configVersion is Access.user_send_policies version, distinct. GET/memberships directory is gated membership_list requiring tenant_admin; manager/supervisor cannotuse it forselfversion.",
+    "existingOwner": "IdentityFacade.findMembership(scope,{userId:binding.actorId}) already returns authoritative MembershipState.configVersion under genuineT10S scope. No newIdentityreadport/table required.",
+    "proposal": "Add GET/api/v1/revocations/current. Genuine localcookies.verify (noCSRF forread), noauthorizationfallback, T10S admission, ownactor only, identity.findMembership, final currentauth revalidate then safeownDTO. No target/body/query chosen tenant; strictemptyquery rejects attempted userId/tenantId selection. HTTPno-store.",
+    "dto": "MessageBoxCurrentRevocationResponse = strict {userId:canonicalUuid,configVersion:positiveSigned64DecimalString}. Request/responseversion schema derives from existing MessageBoxMembershipResponse.shape.configVersion; never Access config version, number conversion or browser role.",
+    "additionalPath": "prog/apps/api/src/modules/administration/application/current-revocation.use-case.ts",
+    "existingPlannedPathsUsed": [
+      "prog/packages/contracts/src/messagebox/revocation.ts",
+      "prog/packages/contracts/src/index.ts",
+      "prog/apps/api/src/modules/administration/presentation/revocation.controller.ts",
+      "prog/apps/api/src/modules/administration/administration.module.ts"
+    ],
+    "signatures": [
+      "CurrentRevocationUseCase.execute(headers:LocalCookieHeaders)->Promise<{userId:string,configVersion:string}>; constructor cookies/authentication/runner/identity exactly4.",
+      "GETcontroller has strictqueryschema and maps above DTO only; POSTuses separately injected RevocationHttpUseCase. AppConfig isthirdcontroller dependency forconsistent cookieexpiry."
+    ],
+    "scopeLimit": "Does not exposemembershipdirectory/email/password/session IDs/otheridentitymetadata; not general principal endpoint redesign."
+  },
+  "identityB": {
+    "signatures": [
+      "type IdentitySessionRevocation = Readonly<{userId:string;expectedConfigVersion:bigint}> exported viaIdentityindex.",
+      "IdentityFacade.revokeSessions(scope:TransactionScope,input:IdentitySessionRevocation):Promise<MembershipState>.",
+      "Membership.revokeSessions(input:Readonly<{actor:MembershipState;expectedConfigVersion:bigint}>):Membership.",
+      "MembershipSelfChangeFacade.applyRevocation(scope,input:IdentitySessionRevocation):Promise<Readonly<{member:MembershipState;receipt:object}>>."
+    ],
+    "actorDerivation": "CurrentIdentityFacade.revokeSessions calls binding(scope,'exclusive') from actualTransactionRunner, then ownrepository finds binding.actorId and command.userId in same scopedtenant. No actor/tenant/role input accepted. Domain checks activeuser+membership and sameTenant; selfanyrole allowed, otherrequires tenant_admin and existingeligibleowner safeguard forowner target. CAS currentconfigVersion beforechange; repository.save has actual SQLWHEREconfigversion.",
+    "newState": "authRevision+1n, configVersion+1n only. Preserve tenant/user/membership IDs, email/name/role/userEnabled/membershipEnabled/owner grant, credential hash and credentialRevision/membershipRevision exactly. No ownereligibility/cardinality removal, so lastowner may revoke own sessions and laterfreshlogin.",
+    "counterBounds": "For addedmethod only, reject exhausted authRevision orconfigVersion at signed64max with existingMembershipConflictError; no wrap or SQLoverflow claimed. Existing unrelatedmembership update behavior not changed.",
+    "journalGap": "Existing identity change_intents.check already permits authentication_revoked. Existing MembershipRepository.save currently hardcodes membership_changed unlesscredential. For correctnewreason, add narrow PersistMembershipChange.reason?:'authentication_revoked' and repository reason override from typedowningcaller; existingallotherwrites retain unchangeddefault.",
+    "additionalPathsBeyondB6": [
+      "prog/apps/api/src/modules/identity/domain/memberships.repository.ts",
+      "prog/apps/api/src/modules/identity/infrastructure/persistence/drizzle-memberships.repository.ts"
+    ],
+    "noNewPersistence": "Reuseexisting membershipCAS/authrevision andsamecommit changeintent with existing allowedreason andRLS. No UPDATEall sessions, no RLSwidening/newSQL/schema/migration/IdentityModuleDI changes.",
+    "lineBudget": {
+      "membershipsDomain": 143,
+      "identityApplication": 225,
+      "selfReceiptAdapter": 144,
+      "domainTests": 157,
+      "selfWorkflow": 189,
+      "plan": "Addedmethods fit namedfiles<=300 with privatehelpers<=50; no blanketrefactor. Existingoldtests remain, append focusednewrevocation cases only."
+    }
+  },
+  "terminalProofSeam": {
+    "currentReceipt": "CurrentMembershipSelfChange.records exactbefore/poststate in privateWeakMap; authorityFields includes authRevision. NewapplyRevocation must feed same registry after genuineIdentityrevokeSessions + reread matching exactreturnedpoststate, sameT10X scope. requireTerminalContext stillrereads and compares allmembershipFields; nofalse signedreceipt or arbitrarycallerpoststate.",
+    "currentEvidence": "LocalMembershipTerminalEvidence.begin retires temporaryoldterminalproof. apply uses receipt.authorityChanged=true to revoke onlyoriginalsession via existingdigest-restrictedRLS, capturing rowVersion+1 and exactrevokedAt. Other old sessions remainphysical rows butauthrevision stale, so actualnormaladmission rejects.",
+    "importantCompatibility": "Evidence.checkSession compares ORIGINALsessionrow credential/auth/membership revisions to originalreference, not updatedMembership revisions. This is correct: its exactownsession row wasnotrewritten to newauthrevision andisrevoked. Newpoststate isindependently validatedthrough genuineMembershipSelfChange receipt. No changes needed to local-membership-terminal-evidence.ts, local-membership-terminal-session.adapter.ts, currentlocalauth orplatformterminalexecutor.",
+    "finalAwait": "After receipt#4 currentstate validation, existing adapter awaits finalSession ->actual findCurrent clock_timestamp()<expires_at +exactstoredCSRF; then synchronouscomplete. Auth-onlybump is compatible becauseauthorityChanged derives fromauthrevision andidentityreceiptpoststate. OriginalCSRF/sessionexpiry checks stay intact.",
+    "singleWorkflow": "Add private discriminated command variant to existing registeredSelfMembershipWorkflow and prepareRevocation(headers,{userId,expectedConfigVersion,correlationId},signal). Samephase machine/revalidateBefore/After/finish/takeResult andsameexecutor retained. No secondregistration or verifier.",
+    "selfAuthorization": "Forrevocationvariant only, sessions.originalProof gives genuine scope-localoldproof, Access.resolveCurrentContext verifiescurrentownidentity/workspace; require boundactor==target. Skip admin-only authorizeAdministration ONLY forthisexplicitownsession variant; existingmembershipchange branch stillrequires membership_update. Domain independentlyenforces selfvsotherpermission.",
+    "sourceLimit": "Extract private applyCommand(state,scope) choosing memberships.apply vsapplyRevocation and privateauthorizeOwnRevocation only asneeded tokeep methods<=50; allwithinexistingSelfMembershipWorkflow189lines currently. Not a genericcallback dispatcher."
+  },
+  "C_ordinaryAndTransport": {
+    "ordinary": "RevocationRouting class inrevocation-http.use-case.ts: cookies.verifyMutation ->actual auth.resolve, commandstrictsnapshot. Ifself, workflow.prepareRevocation then singleterminalexecutor.execute ->takeResult ->finallyrelease. Ifother, returngenuineproof/binding; RevocationHttpUseCase usesnormal020run withT10X and RevokeAccessUseCase.",
+    "management": "RevokeAccessUseCase sameT10X, Access.resolveCurrentContext/authorizeAdministration sessions_revoke_all/revalidate, exact actor/tenant/target checks thenIdentityFacade.revokeSessions, requiredsanitizedAuditFacade admin.change staged/duplicate_staged, finalAccesspermissionrevalidation. Other-target cannotbe actor, sofinalnormaladmission remainsvalid.",
+    "permission": "Add sessions_revoke_all to existingAccessAdministrationOperation andrequiredtargetmap; write modeX, targetcardinality1, existingtargetowner gating applies. No newread/sendresourcepermission andno full/dialog/platformcase enabled.",
+    "post": "StrictPOST/api/v1/revocations body{userId,expectedConfigVersion}, no operation/actor/tenant/role/version alternatives.200knowncommitted{state:'revoked',userId,configVersion}; freshown oradminversionfromauthorizedproducer. Selfexpirecookie sameexisting Path=/api/v1,HttpOnly,SameSite=Lax,Secure iffconfiguredHTTPS; actualempty/expiryflags retained. No other-session cookie cleared fornonself.",
+    "errors": "Existing400validation,401session_unavailable,403access_denied (authorizedtargetmissing/foreign indistinct),409versionconflict and020command_outcome_unknown. Conflictingversion ischecked onlyaftertargetauthority, no existence/versiondetails. UnknownCOMMITneverreturns200 orupdatesresponsecookie asconfirmedaction; UIremainsclosedperconsumerpolicy.",
+    "CAS": "No newidempotencytable/key. Concurrentidenticalexpectedconfig requests atmostonebump; laterone409orrevokedself401. Freshlogin plusoldexpectedconfig remains409; no implicitretrythatrevokes newlaterlogin.",
+    "newPathCount": "C9 +1current-revocation.use-case.ts =10. B6 +2journalreasonpaths =8. No otherproductionpaths requested."
+  },
+  "D_exactSeams": {
+    "paths": [
+      "prog/apps/api/test/fixtures/revocation-http.ts",
+      "prog/apps/api/test/fixtures/revocation-http-child.mjs",
+      "prog/apps/api/test/integration/revocation-http.spec.ts"
+    ],
+    "fixture": "ActualcompiledAppModule child +sameDB/deployment/config key onrestart, actualbrowserbootstrap/login/CSRF; strictIPCarm/releaseallowlist byownsynthetictenant/user/session IDs, no rawsecret/request/credentialpayload inIPC/artifacts. ExistingmemberHTTP/auth helpers reusedwherepublic; no oldfixtureedits.",
+    "hooks": [
+      {
+        "case": "RealpoststateSQLrollback",
+        "source": "Wrap actual CurrentIdentityFacade.revokeSessions onDIinstance. AwaitoriginalgenuineDBmutation+changeintent, then ownarmedtarget actualDATABASE.resolve(scope,binding).execute SELECT1/0 inSAMEscope. No forgedexception/result/receipt. Assert503 andunchangedmembership/session/audit/changeintentcounts, originalcookievalid andunarmedretryexpectedversionworks."
+      },
+      {
+        "case": "RealAuditfailure",
+        "source": "Wrap actualAuditRepository.append provider from compiled audit/application/record-event.js. Forownarmedtarget call actualSELECT1/0 through givenchildrenScope beforeoriginalappend. ExistingRecordEventUseCase savepoint returnsfailed_safe; newworkflowrequiresstaged androllsback completebusinessmutation. Nofakeauditoutcome."
+      },
+      {
+        "case": "FinalCSRF",
+        "source": "Wrap MembershipSelfChangeFacade.requireTerminalContext andawaitoriginalallcalls. Atfourthownreceiptcontext, actualUPDATE exactownsessioncsrf_hash via genuineterminalscope; returnoriginalcontext unchanged. ExistingfinalSession catchesmismatch ->rollback. Wrapperrestoredfinally."
+      },
+      {
+        "case": "Finalexpiry",
+        "source": "Setactualownsessionexpires_at=clock_timestamp()+interval3s BEFORErequest/prepare. Samefourthreceiptreturngate notchangesnapshot; parentwaitsactualDBclockpastcapturedexpiry thenreleasewithinrunner5sbudget. Finalsession/CSRF checkdenies, authority/sessionmutationrollsback. Adoptproven025/026method; thisnewvariant execution isnewobject, notoldsuiteduplication."
+      },
+      {
+        "case": "Revoke-first concurrentlogin",
+        "source": "Wrap actualLocalAuthActivationWorkflow.prepare, awaitoriginalgenuinepasswordproofpreparation, holdbeforereturn. Revokecommitsauthrevision first; releaseoldpasswordproof->actualactivationrevalidationdenies andnoissuednewsession. Subsequententirefreshloginrequest succeeds withnewauthrevision."
+      },
+      {
+        "case": "Activation-first concurrentrevoke",
+        "source": "Observe actualsessioninsert/activation whileT10S held, startrevoke andobserve actualexclusivepg_tryadvisoryfalse before releasingactivation. Requireactualdurableoldrevision session before revocation outcome andthen oldauthoritydenied. LoginHTTPrestore mayitselfdenyifrevokewins beforeitssecondread; record exact ordering withoutforcing200. SafecreatedsessionID canbemarkedbyoriginalinsertSessionwrapper; no credentialemission needed."
+      }
+    ],
+    "proposedActualHTTPCaseInventory17": [
+      "manager GETcurrentreturns ownIdentityconfigVersion distinctfromAccessconfig anddeniescaller-selectedidentity",
+      "supervisor GETcurrentreturnsownIdentityconfigVersion withoutadmin directoryaccess",
+      "tenantadmin selfrevokeall invalidatestwoactualsessions, preservesowner/credential andpermitsfreshlogin",
+      "manager selfrevokeall workswithoutadmin elevation",
+      "authorizednonselfadminrevokes target only; actor andtenantB stillvalid",
+      "nonowneradmin cannotrevoke ownertarget; foreign/missing targetsdeniedwithout details",
+      "explicitbearer shadows validcookie andmissingcookie cannotPOST",
+      "missing/cross-sessionCSRF deniesnewroute withoutauthoritychange",
+      "wrongOrigin deniesnewroute withoutauthoritychange",
+      "staleversion andtwoactualparallelrequests causeatmostone auth/configbump",
+      "activation-first revoke ordering observed onrealT10 andstoredsession",
+      "revoke-first rejects capturedoldpasswordproof activation, freshrequeststillworks",
+      "poststateactualSQLfailure rollsback completeauth/config/intent/sessioneffect",
+      "actualauditsavepointfailure causesbusinessrollback",
+      "finaloriginalCSRFtamper deniesaftergenuinereceipt",
+      "finaloriginalsessionclockexpiry deniesaftergenuinereceipt",
+      "sameDBchildrestart preservesrevoke anddoesnotreviveoldsessions; newauth/versionneeded"
+    ],
+    "unknownCommit": "NoextraACKlossfake orwhole020suite rerun. Mapnewworkflowawaitedexecutor toaccepted020known/unknownCOMMITexactpins; ifadditionalnewHTTPACKlossrequired, proposeactualqueryhook separately rather thanmanufactureCOMMITresult.",
+    "scoping": "17namednewHTTPcasebodies onlyaftersourceGO; negativecellsubassertions explicit inreport, notcountedasextraexecutions. Keep<=300/file<=50function; proposeexactadditionalfixturesplitbeforeanyoverflow. A18notrerun merelytoreassure; sourcechanges createownrelevant terminal-regression selection ifnecessary."
+  },
+  "sourceAmendmentsRequested": [
+    {
+      "path": "prog/apps/api/src/modules/administration/application/current-revocation.use-case.ts",
+      "why": "Missing self Identity versionproducer for manager/supervisor; existingnewresourceDTO/controller/module reused."
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/domain/memberships.repository.ts",
+      "why": "Narrow typed authentication_revoked reason through existingmandatoryintent."
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/infrastructure/persistence/drizzle-memberships.repository.ts",
+      "why": "Persist allowedauthentication_revoked reason instead ofmislabeling sessionrevocation asmembershipchange; noDDL."
+    }
+  ],
+  "checks": [
+    {
+      "name": "CurrentAGENTS/hostcwdverified",
+      "status": "PASS",
+      "host": "vladimir-CompName",
+      "cwd": "/home/vladimir/Documents/MessageBoxV4+"
+    },
+    {
+      "name": "Current20sourcepins",
+      "status": "READ_ONLY",
+      "count": 20
+    },
+    {
+      "name": "AnyAPI/source/runtime/build/check/DB/Docker",
+      "status": "NOT_RUN",
+      "reason": "033exclusive11runtime; ownmetadataonly."
+    }
+  ],
+  "defects": [],
+  "limitations": [
+    "Proposalnotimplementation. CurrentpublicselfIdentityversiongapisnotclaimedfixed.",
+    "Alloriginalterminalproof/receipt/session/CSRF/expiry checks remainmandatory; no genericself-grant.",
+    "Nonewmigrations/RLS/sessionupdatebypass/duplicateownerstate/secondterminalregistry/lowlevelpublicationgrant.",
+    "Actualjobs/media/stream/integration/UI remainsdownstream; nofull029orproductPASS."
+  ],
+  "nextDecision": "Rootapprove exact3additionalpaths andnewGETselfversionresource inplannedcontracts/controller/module, thenB/Csourceleasewhen033runtimecomplete. All source stillfrozen andunchangedbythisreadonlystage."
+}

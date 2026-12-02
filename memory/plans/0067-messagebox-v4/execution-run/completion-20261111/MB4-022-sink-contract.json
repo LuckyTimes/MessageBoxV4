@@ -1,0 +1,30 @@
+{
+  "taskId": "MB4-022",
+  "status": "sink_contract_decision_requested",
+  "existingContract": {
+    "source": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-022.json",
+    "sha256": "b8730a5614e117d4b17426580ab2947ed470e89b4b1b4410b413e4d9ed1c289c",
+    "jsonPointer": "/acceptedFollowup/diagnostics",
+    "exact": {
+      "profile": "DEVELOPMENT_ONLY_NOT_SLA",
+      "maxAggregateSeries": 1024,
+      "labels": "Closed catalog only; no dynamic identifiers or unbounded map",
+      "savepointBudget": "min(250ms, remaining outer monotonic deadline)",
+      "failure": "020 verified rollback/cancellation/poison rules; a fatal transaction loss is not converted into a successful business commit",
+      "stdout": "Synchronous stdout may block; no claim of cancellation or finite end-to-end output latency"
+    }
+  },
+  "d10": "decision-records/nfr.md section7 defines permitted dimensions/redaction but no numeric stdout latency promise; acceptedFollowup assigns250ms to savepoints only",
+  "recommendation": "Preserve explicitly accepted synchronous Nest sink limitation; prove synchronous throw containment and bounded DB cancellation/recovery; do not describe stdout as cancellable or hang-safe. This is existing explicit delegated boundary, not new silent waiver.",
+  "alternativeIfHardStdoutBoundRequired": {
+    "choice": "Dedicated worker thread owns Nest ConsoleLogger and output; main thread admits at most one safe record, returns staged/overloaded immediately, deadline terminates and replaces worker only after termination; never Promise.race around main-thread synchronous stdout.",
+    "paths": [
+      "prog/apps/api/src/platform/logging/logger.ts",
+      "prog/apps/api/src/platform/logging/diagnostic-worker.ts",
+      "prog/apps/api/src/platform/logging/redaction.spec.ts",
+      "prog/apps/api/src/app.module.ts"
+    ],
+    "requires": "Explicit amended async outcome/shutdown lifecycle and capacity/deadline policy; verify worker termination and saturated stdout in Docker; this changes accepted synchronous sink contract and introduces a bounded worker transport, so not implemented without decision.",
+    "limitation": "OS scheduling/process freeze cannot have hard wall-clock guarantee; delivery is best effort, no crash durability."
+  }
+}

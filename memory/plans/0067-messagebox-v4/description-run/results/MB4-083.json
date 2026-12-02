@@ -1,0 +1,155 @@
+{
+  "taskId": "MB4-083",
+  "authorAgent": "/root/describe_mb4_083",
+  "requestedModel": "gpt-6-astra",
+  "requestedEffort": "ultra",
+  "actualModelAttestation": "not_available",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "changedFiles": [
+    "prog/memory/plans/0067-messagebox-v4/tasks/MB4-083.md",
+    "prog/memory/plans/0067-messagebox-v4/description-run/results/MB4-083.json"
+  ],
+  "artifactSha256": "031f19fcb180bf4f2729e419133434508eafc66844299099259049b4b7696232",
+  "artifactPath": "prog/memory/plans/0067-messagebox-v4/tasks/MB4-083.md",
+  "checks": [
+    {
+      "name": "host_cwd",
+      "status": "PASS",
+      "evidence": {
+        "host": "vladimir-CompName",
+        "cwd": "/home/vladimir/Documents/MessageBoxV4+"
+      }
+    },
+    {
+      "name": "four_required_sections",
+      "status": "PASS",
+      "evidence": [
+        "Goal",
+        "Scope",
+        "Constraints",
+        "Done when"
+      ]
+    },
+    {
+      "name": "id_title_status",
+      "status": "PASS",
+      "evidence": {
+        "id": "MB4-083",
+        "title": "Перенести dialog launch/exchange/scope/snapshot API",
+        "implementationStatus": "planned"
+      }
+    },
+    {
+      "name": "dependencies_exact",
+      "status": "PASS",
+      "evidence": [
+        "MB4-019",
+        "MB4-027",
+        "MB4-029",
+        "MB4-037",
+        "MB4-038",
+        "MB4-081"
+      ]
+    },
+    {
+      "name": "fr_exact",
+      "status": "PASS",
+      "evidence": [
+        "FR-013",
+        "FR-020",
+        "FR-021"
+      ]
+    },
+    {
+      "name": "capabilities_exact",
+      "status": "PASS",
+      "evidence": [
+        "BE-040",
+        "INT-006",
+        "INT-007",
+        "INT-009",
+        "QA-033",
+        "QA-034",
+        "QA-035",
+        "UI-041"
+      ]
+    },
+    {
+      "name": "audit_criteria_verbatim",
+      "status": "PASS",
+      "evidence": {
+        "preserved": 8,
+        "missing": []
+      }
+    },
+    {
+      "name": "write_scope_and_milestones_exact",
+      "status": "PASS",
+      "evidence": {
+        "A": 10,
+        "B": 4,
+        "paths": 14
+      }
+    },
+    {
+      "name": "markdown_links_resolve",
+      "status": "PASS",
+      "evidence": {
+        "checked": 18,
+        "broken": []
+      }
+    },
+    {
+      "name": "registry_sha256_unchanged",
+      "status": "PASS",
+      "evidence": "95f65fea9b8c47c44611cc5f4d17d28ec50dddabd6fe9d4de0a9d518c93e1068"
+    },
+    {
+      "name": "future_checks_not_claimed_run",
+      "status": "PASS",
+      "evidence": {
+        "productTests": "NOT RUN",
+        "database": "NOT RUN",
+        "browser": "NOT RUN",
+        "liveCutover": "separate authorization"
+      }
+    },
+    {
+      "name": "future_path_existence_disclosed",
+      "status": "PASS",
+      "evidence": {
+        "existing": [
+          "packages/contracts/src/index.ts"
+        ],
+        "missingOrGeneratedPlaceholder": 13
+      }
+    },
+    {
+      "name": "markdown_integrity",
+      "status": "PASS",
+      "evidence": {
+        "fencedBlocks": 1,
+        "trailingWhitespace": false,
+        "placeholderDelimiters": false
+      }
+    }
+  ],
+  "limitations": [
+    "Только документная приёмка; продукт, Docker/DB, Make, runtime/browser/provider tests не выполнялись. Planned не изменён.",
+    "В корне отсутствуют the-playbook-v3.md и the-playbook-v3.1.md; brief остаётся DRAFT, onboarding не запускался.",
+    "D02/D03/D12/D13 и нужные D05 contracts остаются открыты; это описание не утверждает API/схему/протокол. Actual model attestation недоступна.",
+    "Все future WRITE отсутствуют кроме packages/contracts/src/index.ts; SQL/snapshot имена являются placeholders.",
+    "MB4-062 community, MB4-059 media, MB4-064 calls не являются прямыми dependencies; полная интеграционная parity нуждается в готовых owning facades. DAG не изменён.",
+    "Текущий rules/backend.md не определяет DomainError kind для legacy 410; reviewed compatibility/error mapping должен быть обеспечен MB4-019 до реализации без controller workaround.",
+    "Имена access/messaging в реестре и identity/conversations в architecture proposal, а также repository placement требуют D13; scope не переименован.",
+    "HTTP/DB/fault/concurrency/browser harness должен быть создан MB4-021; существующий Make test ещё не доказывает его готовность. Browser части UI-041/INT-009/QA-035 требуют downstream MB4-084/086 evidence.",
+    "V3 повторно не читался; уточнение основано на immutable task record, audits, specification и architecture. Живой IdP, provider traffic, deployment/cutover требуют отдельных разрешений."
+  ],
+  "proposals": [
+    "До будущего milestone A согласовать точные wire routes/verbs/DTO/header/errors и recovery snapshot semantics в пределах существующего scope.",
+    "Координатору учесть readiness owning facades MB4-062/059/064 и завершение downstream browser evidence, не менять DAG автоматически.",
+    "Через D13 подтвердить единый transaction context/lock order для bind/community+scope revision и revocation race; через MB4-019 закрыть mapping 410.",
+    "Сохранить A=10/B=4, сериализовать shared exports/composition/journal; milestone B только после отдельного go-ahead."
+  ]
+}

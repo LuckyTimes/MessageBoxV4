@@ -1,0 +1,155 @@
+{
+  "taskId": "MB4-003",
+  "authorAgent": "/root/describe_mb4_003",
+  "requestedModel": "gpt-6-astra",
+  "requestedEffort": "ultra",
+  "actualModelAttestation": "not_available",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "changedFiles": [
+    "prog/memory/plans/0067-messagebox-v4/tasks/MB4-003.md",
+    "prog/memory/plans/0067-messagebox-v4/description-run/results/MB4-003.json"
+  ],
+  "artifactSha256": "f252129b1efcf899b9f054278de245cbc1c239d97c9c034469eac4c4c3e3acdf",
+  "originalArtifactSha256": "470ae5094e6fd9b91657edb6b36d4b1786ded16d9e2d91c51534037a11806992",
+  "checks": [
+    {
+      "name": "ssh_environment",
+      "status": "PASS",
+      "method": "First SSH command hostname and pwd",
+      "host": "vladimir-CompName",
+      "cwd": "/home/vladimir/Documents/MessageBoxV4+"
+    },
+    {
+      "name": "applicable_rules",
+      "status": "PASS",
+      "details": "Read current /home/vladimir/AGENTS.md and prog/AGENTS.md; checked parent/scoped AGENTS; read workflow, task template, architecture/database/security rules."
+    },
+    {
+      "name": "required_sections",
+      "status": "PASS",
+      "method": "Python regex over saved task",
+      "observed": [
+        "Goal",
+        "Scope",
+        "Constraints",
+        "Done when"
+      ]
+    },
+    {
+      "name": "registry_traceability",
+      "status": "PASS",
+      "method": "Exact heading plus status and registry field assertions",
+      "observed": {
+        "id": "MB4-003",
+        "title": "Спроектировать техническую изоляцию кабинетов одной платформы",
+        "status": "planned",
+        "dependencies": [
+          "MB4-001"
+        ],
+        "requirements": [
+          "FR-014",
+          "FR-015",
+          "FR-025"
+        ],
+        "capabilities": [
+          "INT-001",
+          "TARGET-007"
+        ],
+        "decisionId": "D01",
+        "writeScope": [
+          "memory/decisions/0067-messagebox-tenant-isolation-design.md",
+          "memory/plans/0067-messagebox-v4/decision-records/tenant-isolation-design.md"
+        ]
+      }
+    },
+    {
+      "name": "audit_criteria_verbatim",
+      "status": "PASS",
+      "method": "Every full tasks.json auditCriteria.criterion is an exact substring",
+      "observed": [
+        "INT-001",
+        "TARGET-007"
+      ]
+    },
+    {
+      "name": "relative_markdown_links",
+      "status": "PASS",
+      "method": "Resolve every relative Markdown path on local",
+      "count": 19,
+      "missing": []
+    },
+    {
+      "name": "document_whitespace",
+      "status": "PASS",
+      "method": "No trailing whitespace/CR; final LF; saved readback equals text"
+    },
+    {
+      "name": "protected_files_unchanged_during_write",
+      "status": "PASS",
+      "method": "SHA-256 before/after own write for registry/spec/architecture/requirements/prog AGENTS/shared status",
+      "sha256": {
+        "prog/memory/plans/0067-messagebox-v4/tasks.json": "95f65fea9b8c47c44611cc5f4d17d28ec50dddabd6fe9d4de0a9d518c93e1068",
+        "prog/memory/plans/0067-messagebox-v4/specification.md": "c6abbab4e572c2e1642e6965223db062a0b96befbefaa16d9bec384904b203ef",
+        "prog/memory/plans/0067-messagebox-v4/architecture.md": "22e037f3f20653b41a06bef214df0ed25151abb5f4f1cf7f15b2a4b4711534c2",
+        "prog/memory/plans/0067-messagebox-v4/requirements-confirmed.md": "1415d15ae3acc9294b21fb7e3d78074096d126b9e3cd20d6e4f5a509e8f3e193",
+        "prog/AGENTS.md": "8238291d5d17f7565f19b4fc86ba0f4ded887d0c81bcf617641dab54ee27c1a6",
+        "prog/memory/status.md": "72a4e36b82685d442d7647a8b84654b74145d6f24c09e146900c32186b5526f2"
+      }
+    },
+    {
+      "name": "future_artifact_availability",
+      "status": "PASS",
+      "details": "Both future MB4-003 paths and MB4-001 dependency paths are absent and labeled future/unfulfilled"
+    },
+    {
+      "name": "author_command_retry",
+      "status": "RECOVERED",
+      "details": "First SSH heredoc command had shell quoting/Python SyntaxError before any write; corrected using POSIX single-quote escaping of the entire remote command"
+    },
+    {
+      "name": "product_checks",
+      "status": "NOT_RUN",
+      "details": "No product code, service, Docker, DB, tests, dependencies, live traffic or cutover; technical D01 not selected"
+    },
+    {
+      "name": "final_saved_metadata",
+      "status": "PASS",
+      "method": "Python parsed exact dependencies/FR/capabilities/status from saved Markdown and compared lists to tasks.json; verified JSON identity/model/changedFiles and task SHA-256"
+    },
+    {
+      "name": "immutable_baseline_preservation",
+      "status": "PASS",
+      "method": "Original task SHA-256 equals description-run/baseline/tasks/MB4-003.md; both full auditCriteria present in baseline and rewritten task"
+    },
+    {
+      "name": "scoped_git_diff_check",
+      "status": "PASS",
+      "command": "git -C prog diff --check -- memory/plans/0067-messagebox-v4/tasks/MB4-003.md memory/plans/0067-messagebox-v4/description-run/results/MB4-003.json",
+      "exitCode": 0,
+      "output": "",
+      "limitation": "Untracked files are not covered by git diff; Python whitespace and readback checks cover saved files"
+    },
+    {
+      "name": "targeted_git_status",
+      "status": "PASS",
+      "command": "git -C prog status --short -- memory/plans/0067-messagebox-v4/tasks/MB4-003.md memory/plans/0067-messagebox-v4/description-run/results/MB4-003.json",
+      "output": "?? memory/plans/0067-messagebox-v4/description-run/results/MB4-003.json\n?? memory/plans/0067-messagebox-v4/tasks/MB4-003.md\n"
+    }
+  ],
+  "limitations": [
+    "Technical D01 remains proposed, implementation status planned; execution authorization and DAG unchanged.",
+    "MB4-001 dependency artifacts and both future D01 paths absent.",
+    "the-playbook-v3.md/v3.1.md absent in target root and prog; no other project playbook applied.",
+    "Source files/runtime not reread; V3 facts attributed to existing static audits at c5148946340d06c9549ea3a539daab723c88fad5.",
+    "D02/D03/D07/D09/D10/D13 remain open; no approved SQL policies/DTOs/lock order/suspension or migration mapping asserted.",
+    "Product verification NOT RUN; exact runners require MB4-021 and POSIX Make readiness MB4-015.",
+    "Actual model attestation unavailable."
+  ],
+  "proposals": [
+    "Compare shared DB/schema-per-module tenant repositories with and without RLS; document explicit owner selection and residual risk.",
+    "DB-per-tenant only optional alternative with explicit single-pool conflict; no separate full installations or schema-per-user implied.",
+    "Canonical D01 ADR and evidence decision-record must refer to exact approved revision; absent selection remains Proposed.",
+    "Control-plane provisioning idempotency scope requires an explicit choice because target tenant is created by the command."
+  ]
+}

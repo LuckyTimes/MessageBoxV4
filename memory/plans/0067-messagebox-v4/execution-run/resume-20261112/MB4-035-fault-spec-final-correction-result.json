@@ -1,0 +1,47 @@
+{
+  "task": "MB4-035",
+  "phase": "fault-spec-final-correction",
+  "at": "2026-11-13T04:23:12.382304+00:00",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "admission": {
+    "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-035-fault-spec-final-correction-admission.json",
+    "sha256": "cdd0504dc7f8da564ba80c42ab88091fcb736ec6d978719cc7507b37c96de5b4"
+  },
+  "file": {
+    "path": "prog/apps/api/test/integration/dialog-sessions-faults.spec.ts",
+    "pre_sha256": "484894af9cae11b298238a7443437bac24dc0ea847e72c08968cbbd69dfed9a4",
+    "post_sha256": "567656e9dc9d41648044a5eb0f8a4f5c6371a4c1284173a821b00b55d26e395c",
+    "inverse_transform_matches_preimage": true
+  },
+  "changes": [
+    {
+      "cases": [
+        "session-pending-sql",
+        "session-ledger-sql"
+      ],
+      "from": "503 DEPENDENCY_UNAVAILABLE",
+      "to": "500 INTERNAL_ERROR"
+    },
+    {
+      "cases": [
+        "session-lost-response",
+        "session-unknown-commit"
+      ],
+      "from": "503 COMMIT_UNKNOWN",
+      "to": "409 COMMAND_OUTCOME_UNKNOWN"
+    }
+  ],
+  "verification": {
+    "command": "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -C prog mb4-file-lint F=apps/api/test/integration/dialog-sessions-faults.spec.ts'",
+    "result": "PASS",
+    "exit_code": 0,
+    "note": "Compose reported existing orphan containers; none removed. Runtime cases not rerun per admission."
+  },
+  "model": {
+    "requested": "gpt-6.1-terra",
+    "requested_reasoning": "ultra",
+    "actual": "unattested"
+  },
+  "playbooks": "v3 and v3.1 absent at root and prog"
+}

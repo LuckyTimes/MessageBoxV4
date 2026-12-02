@@ -1,0 +1,518 @@
+{
+  "task": "MB4-052",
+  "at": "2026-11-30T22:56:31.295862+00:00",
+  "status": "awaiting_decision",
+  "taskDone": false,
+  "executorOutcome": "TENANT_ACCOUNT_LOG_RUNTIME_PUBLISHED_VERIFIED",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+/prog",
+  "sshHost": "taskstree-local",
+  "playbookV31": "absent in project root and prog",
+  "commands": {
+    "identity": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && hostname && pwd'",
+    "publish": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+/prog && /bin/sh .cache/messagebox-v4/MB4-052/tenant-account-log-20261201/publish.sh candidate04 > .cache/messagebox-v4/MB4-052/tenant-account-log-20261201/publish.log 2>&1'",
+    "checksInMake": [
+      "make check",
+      "make mb4-contracts-build mb4-api-build",
+      "make mb4-api-check mb4-harness-selfcheck (candidate)",
+      "make mb4-harness-selfcheck (published)",
+      "make test F=apps/api/test/integration/account-log.spec.ts TASK_ID=MB4-052 RUN_ID=account-log SEED=MB4-D10-1",
+      "make test F=apps/api/test/integration/provider-auth.spec.ts TASK_ID=MB4-052 RUN_ID=provider-auth SEED=MB4-D10-1",
+      "make test F=apps/api/test/integration/connector-operations.spec.ts TASK_ID=MB4-052 RUN_ID=connector-operations SEED=MB4-D10-1"
+    ]
+  },
+  "firstFailures": {
+    "ssh": {
+      "command": "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && hostname && pwd'",
+      "exit": 255,
+      "error": "Bad owner or permissions on /etc/ssh/ssh_config.d/20-systemd-ssh-proxy.conf"
+    },
+    "fixtureSetup": [
+      {
+        "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+/prog && make -f .cache/messagebox-v4/MB4-052/tenant-account-log-20261201/verify.mk verify RUN_ID=baseline01 MODE=baseline'",
+        "sqlState": "42P06",
+        "evidence": {
+          "path": "prog/.cache/messagebox-v4/MB4-052/tenant-account-log-20261201/runs/baseline01/migrate.log",
+          "sha256": "3343e01139c0cf9935095e6ff015938c91903c89035f72f7a326624f9cca3d35"
+        },
+        "resourcesAfter": {
+          "path": "prog/.cache/messagebox-v4/MB4-052/tenant-account-log-20261201/runs/baseline01/resources-after",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    ],
+    "qualityCandidate": [
+      {
+        "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+/prog && make -f .cache/messagebox-v4/MB4-052/tenant-account-log-20261201/verify.mk verify RUN_ID=candidate01 MODE=candidate'",
+        "evidence": {
+          "path": "prog/.cache/messagebox-v4/MB4-052/tenant-account-log-20261201/runs/candidate01/check.log",
+          "sha256": "57c962ac6d90b09c260556ffecb8383751538078344c3fdf74eef0fd4487c4f8"
+        }
+      },
+      {
+        "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+/prog && make -f .cache/messagebox-v4/MB4-052/tenant-account-log-20261201/verify.mk verify RUN_ID=candidate02 MODE=candidate'",
+        "evidence": {
+          "path": "prog/.cache/messagebox-v4/MB4-052/tenant-account-log-20261201/runs/candidate02/check.log",
+          "sha256": "4f8755db9b604b62cbaf4c55ddc3d22a492718d418620ddb280221c9fb3bc454"
+        }
+      },
+      {
+        "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+/prog && make -f .cache/messagebox-v4/MB4-052/tenant-account-log-20261201/verify.mk verify RUN_ID=candidate03 MODE=candidate'",
+        "evidence": {
+          "path": "prog/.cache/messagebox-v4/MB4-052/tenant-account-log-20261201/runs/candidate03/check.log",
+          "sha256": "f1542fc381cd56aff52ad5307ff0153aff6bf0932ffb6e956d7d333cae35ab70"
+        }
+      }
+    ],
+    "baseline": {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+/prog && make -f .cache/messagebox-v4/MB4-052/tenant-account-log-20261201/verify.mk verify RUN_ID=baseline02 MODE=baseline'",
+      "suite": {
+        "scenario": "provider-auth",
+        "spec": "apps/api/test/integration/provider-auth.spec.ts",
+        "specSha256": "51dd58dca514f9331428307600a8cefbf7cd77c6d682725761558838654813d1",
+        "selected": 24,
+        "passed": 21,
+        "failed": 3,
+        "skipped": 0,
+        "status": "FAIL",
+        "evidence": {
+          "path": "prog/.cache/messagebox-v4/MB4-052/tenant-account-log-20261201/runs/baseline02/workspace/.cache/messagebox-v4/MB4-052/provider-auth/summary.json",
+          "sha256": "852f6d69844ce081ee172d4efdd710b5bdcb0dc748e7f54b83eebc245fa3ffd5"
+        },
+        "caseResults": {
+          "path": "prog/.cache/messagebox-v4/MB4-052/tenant-account-log-20261201/runs/baseline02/workspace/.cache/messagebox-v4/MB4-052/provider-auth/results.json",
+          "sha256": "d685d8d7230f7d143d9496907c614f4aebb27d8d40f347063289187235aa67db"
+        }
+      },
+      "missingJournalRows": [
+        "journals a safe provider auth failure and throttles a repeat for the same tenant account",
+        "rolls back failed DB completion and recovers the same private graph",
+        "keeps auth state committed when the optional PostgreSQL journal insert fails"
+      ],
+      "resourcesAfter": {
+        "path": "prog/.cache/messagebox-v4/MB4-052/tenant-account-log-20261201/runs/baseline02/resources-after",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "candidateWrapperAfterAllTests": {
+      "path": "prog/.cache/messagebox-v4/MB4-052/tenant-account-log-20261201/candidate04-runner-note.txt",
+      "sha256": "5b75acb9a4e0027594fad7fe00317aed16e0b05f7f01bea203b02003a4ccd679"
+    },
+    "previousPolicyAdmission": {
+      "path": "prog/.cache/messagebox-v4/MB4-052/platform-storage-transport-audit-stage-b-20261129/runs/published01/policy-admission.log",
+      "sha256": "80e0484dc97f8aeff08011398a2197b2d4a3ee4127421a53ab18a40186725191"
+    }
+  },
+  "acceptedInputs": {
+    "policyFixture": {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-052-policy-fixture-blocker-reconciled-20261201.json",
+      "sha256": "eff097983df0a1e3bb4e5b5e1380035ddb5337e44a7f6d7ecd4c759fa6710379"
+    },
+    "profiles": [
+      "052_001",
+      "053_001"
+    ]
+  },
+  "synthetic": {
+    "profile": "053_001",
+    "appliedMigrations": 84,
+    "forceRlsTables": 66,
+    "image": "sha256:e3d24f6906d0760bf4da0dae872415391ededefad23fd471c47dc53b0ddf3c42",
+    "database": "mb4_synthetic_verify",
+    "network": "none, test tools sharing only database loopback namespace",
+    "candidate": {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+/prog && LINT_CACHE_FROM=candidate03 make -f .cache/messagebox-v4/MB4-052/tenant-account-log-20261201/verify.mk verify RUN_ID=candidate04 MODE=candidate'",
+      "wrapperExit": 127,
+      "postgresVersion": "18.6 (Debian 18.6-1.pgdg13+2)",
+      "tests": [
+        {
+          "scenario": "account-log",
+          "spec": "apps/api/test/integration/account-log.spec.ts",
+          "specSha256": "4122f702bc896f1d32b51a1640741661d19cd3473c26f9170b901ee5b356b233",
+          "selected": 11,
+          "passed": 11,
+          "failed": 0,
+          "skipped": 0,
+          "status": "PASS",
+          "evidence": {
+            "path": "prog/.cache/messagebox-v4/MB4-052/tenant-account-log-20261201/runs/candidate04/workspace/.cache/messagebox-v4/MB4-052/account-log/summary.json",
+            "sha256": "5da1c6d8bcd0e1cf7289dba7dfd5f5ff2f9c9b3ef0729125eca74f35880b03a2"
+          },
+          "caseResults": {
+            "path": "prog/.cache/messagebox-v4/MB4-052/tenant-account-log-20261201/runs/candidate04/workspace/.cache/messagebox-v4/MB4-052/account-log/results.json",
+            "sha256": "73ead9dc09a665841d21aec5ca71c64b780074cfe5569c85e32ced412b02817e"
+          }
+        },
+        {
+          "scenario": "provider-auth",
+          "spec": "apps/api/test/integration/provider-auth.spec.ts",
+          "specSha256": "68fe05cb738a4fac1a2bf04c4c4a7f2ca95e9517923d059530f62674754b0552",
+          "selected": 24,
+          "passed": 24,
+          "failed": 0,
+          "skipped": 0,
+          "status": "PASS",
+          "evidence": {
+            "path": "prog/.cache/messagebox-v4/MB4-052/tenant-account-log-20261201/runs/candidate04/workspace/.cache/messagebox-v4/MB4-052/provider-auth/summary.json",
+            "sha256": "1c4fb98593e29e0dd2d254f29bd1ef2d8bfa9f006ee404aa3df769c15e3bd020"
+          },
+          "caseResults": {
+            "path": "prog/.cache/messagebox-v4/MB4-052/tenant-account-log-20261201/runs/candidate04/workspace/.cache/messagebox-v4/MB4-052/provider-auth/results.json",
+            "sha256": "acc10bdd28daa1a72355055048e6667bc4e47a67e829c8eb6fc730baea125967"
+          }
+        },
+        {
+          "scenario": "connector-operations",
+          "spec": "apps/api/test/integration/connector-operations.spec.ts",
+          "specSha256": "e8613adfccc82e4f39d2b49a043dc15e115f8f8c6c41c7345208f6a262e983d2",
+          "selected": 15,
+          "passed": 15,
+          "failed": 0,
+          "skipped": 0,
+          "status": "PASS",
+          "evidence": {
+            "path": "prog/.cache/messagebox-v4/MB4-052/tenant-account-log-20261201/runs/candidate04/workspace/.cache/messagebox-v4/MB4-052/connector-operations/summary.json",
+            "sha256": "fcc10fcdfe4f7ecd41faa2608f9c360cceb0e17f2a33246b965840c0f49f4b15"
+          },
+          "caseResults": {
+            "path": "prog/.cache/messagebox-v4/MB4-052/tenant-account-log-20261201/runs/candidate04/workspace/.cache/messagebox-v4/MB4-052/connector-operations/results.json",
+            "sha256": "ffc6e3ba539712f623636788fad6124482e3f0ada636a648213d7c6b53e1522d"
+          }
+        }
+      ],
+      "evidence": {
+        "source": {
+          "path": "prog/.cache/messagebox-v4/MB4-052/tenant-account-log-20261201/runs/candidate04/verified-source.sha256",
+          "sha256": "7dacd8e1792c560aa024fc3e1c24879a5b02b2e8b2fb4895a86e1e0d2934722e"
+        },
+        "emitted": {
+          "path": "prog/.cache/messagebox-v4/MB4-052/tenant-account-log-20261201/runs/candidate04/emitted.sha256",
+          "sha256": "e165fb9b90621778d5fa153f39414645a9aadd1973e575593ef9fd596f6c34d1"
+        },
+        "prettier": {
+          "path": "prog/.cache/messagebox-v4/MB4-052/tenant-account-log-20261201/runs/candidate04/format.log",
+          "sha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+        },
+        "makeCheck": {
+          "path": "prog/.cache/messagebox-v4/MB4-052/tenant-account-log-20261201/runs/candidate04/check.log",
+          "sha256": "adfb6e4570eff9750f2d60d44965b7224858b68fac7388bbbc57dd8c884f26ff"
+        },
+        "build": {
+          "path": "prog/.cache/messagebox-v4/MB4-052/tenant-account-log-20261201/runs/candidate04/build.log",
+          "sha256": "3caa231def00da7a6832e13e153fc248234703665f4b4853222680ec17bb4c0e"
+        },
+        "apiCheckAndHarness": {
+          "path": "prog/.cache/messagebox-v4/MB4-052/tenant-account-log-20261201/runs/candidate04/api-check.log",
+          "sha256": "d153f8dff683dda29e3c752d85940ed02d6b083678fd0adadddf5aaf2d639b62"
+        },
+        "admission": {
+          "path": "prog/.cache/messagebox-v4/MB4-052/tenant-account-log-20261201/runs/candidate04/admit.log",
+          "sha256": "b038cc7b6c67bdebeedb77c8a36a7ee607596e23990b173b433fa1bb281c5538"
+        },
+        "ledger": {
+          "path": "prog/.cache/messagebox-v4/MB4-052/tenant-account-log-20261201/runs/candidate04/ledger.txt",
+          "sha256": "cbe70a748a066535802641d6b7067940a11634130f9839bb4daa4e0968e2892a"
+        },
+        "forceRlsCount": {
+          "path": "prog/.cache/messagebox-v4/MB4-052/tenant-account-log-20261201/runs/candidate04/force-rls.txt",
+          "sha256": "8e37bed9dff3949ffd23ae638260dff869f5cc26e551f2a9e5e289a8888949fa"
+        },
+        "dockerTopology": {
+          "path": "prog/.cache/messagebox-v4/MB4-052/tenant-account-log-20261201/runs/candidate04/topology",
+          "sha256": "c695f621d75a910449d0569c0ebf68ec2ea1360289155d06e801171c64df212f"
+        },
+        "composeInputs": {
+          "path": "prog/.cache/messagebox-v4/MB4-052/tenant-account-log-20261201/runs/candidate04/compose.sha256",
+          "sha256": "d78fbc6a6ec102727e10182d1aca73df8325fe6a334c1f3c65343d7339837435"
+        },
+        "resourcesAfter": {
+          "path": "prog/.cache/messagebox-v4/MB4-052/tenant-account-log-20261201/runs/candidate04/resources-after",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "migrationVerification": {
+        "path": "prog/.cache/messagebox-v4/MB4-052/tenant-account-log-20261201/runs/candidate04/workspace/.cache/messagebox-v4/MB4-020/migration-verification-053_001.json",
+        "sha256": "760527e105fdaa0189d8240b67c8b96946e5855fecf36b07d4ec4464ab90c42a"
+      }
+    },
+    "published": {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+/prog && LINT_CACHE_FROM=candidate04 make -f .cache/messagebox-v4/MB4-052/tenant-account-log-20261201/verify.mk verify RUN_ID=published01 MODE=published'",
+      "wrapperExit": 0,
+      "postgresVersion": "18.6 (Debian 18.6-1.pgdg13+2)",
+      "tests": [
+        {
+          "scenario": "account-log",
+          "spec": "apps/api/test/integration/account-log.spec.ts",
+          "specSha256": "4122f702bc896f1d32b51a1640741661d19cd3473c26f9170b901ee5b356b233",
+          "selected": 11,
+          "passed": 11,
+          "failed": 0,
+          "skipped": 0,
+          "status": "PASS",
+          "evidence": {
+            "path": "prog/.cache/messagebox-v4/MB4-052/tenant-account-log-20261201/runs/published01/workspace/.cache/messagebox-v4/MB4-052/account-log/summary.json",
+            "sha256": "aec909afddb3f5bd87164155ff224f79361e349eb9874a80659c2310268fc369"
+          },
+          "caseResults": {
+            "path": "prog/.cache/messagebox-v4/MB4-052/tenant-account-log-20261201/runs/published01/workspace/.cache/messagebox-v4/MB4-052/account-log/results.json",
+            "sha256": "6a2977e0d390a74a93805e9175baa55f4186e68dd7a11954fc4b47667fcb3afe"
+          }
+        },
+        {
+          "scenario": "provider-auth",
+          "spec": "apps/api/test/integration/provider-auth.spec.ts",
+          "specSha256": "68fe05cb738a4fac1a2bf04c4c4a7f2ca95e9517923d059530f62674754b0552",
+          "selected": 24,
+          "passed": 24,
+          "failed": 0,
+          "skipped": 0,
+          "status": "PASS",
+          "evidence": {
+            "path": "prog/.cache/messagebox-v4/MB4-052/tenant-account-log-20261201/runs/published01/workspace/.cache/messagebox-v4/MB4-052/provider-auth/summary.json",
+            "sha256": "2fe29f6f12d7d1c4683021b0964177b8577a20c0f80a468ac4ae520093fc2b26"
+          },
+          "caseResults": {
+            "path": "prog/.cache/messagebox-v4/MB4-052/tenant-account-log-20261201/runs/published01/workspace/.cache/messagebox-v4/MB4-052/provider-auth/results.json",
+            "sha256": "29fd50f8f89d9663755a01be71ec7c09a2a17864518a5b2d4b606a7568c117c1"
+          }
+        },
+        {
+          "scenario": "connector-operations",
+          "spec": "apps/api/test/integration/connector-operations.spec.ts",
+          "specSha256": "e8613adfccc82e4f39d2b49a043dc15e115f8f8c6c41c7345208f6a262e983d2",
+          "selected": 15,
+          "passed": 15,
+          "failed": 0,
+          "skipped": 0,
+          "status": "PASS",
+          "evidence": {
+            "path": "prog/.cache/messagebox-v4/MB4-052/tenant-account-log-20261201/runs/published01/workspace/.cache/messagebox-v4/MB4-052/connector-operations/summary.json",
+            "sha256": "f918be232540d9849209988d5394899ac4e50a0b31b8501324c4165a63b08339"
+          },
+          "caseResults": {
+            "path": "prog/.cache/messagebox-v4/MB4-052/tenant-account-log-20261201/runs/published01/workspace/.cache/messagebox-v4/MB4-052/connector-operations/results.json",
+            "sha256": "932a6c2ea821c8ba7341855da788fa97a450273a3a0f06a76a7f5d8e074807dc"
+          }
+        }
+      ],
+      "evidence": {
+        "source": {
+          "path": "prog/.cache/messagebox-v4/MB4-052/tenant-account-log-20261201/runs/published01/verified-source.sha256",
+          "sha256": "72ccd1c9feda8b05fe4194431e4805ba2a0913e18b04f80c5e9c457891d78a41"
+        },
+        "emitted": {
+          "path": "prog/.cache/messagebox-v4/MB4-052/tenant-account-log-20261201/runs/published01/emitted.sha256",
+          "sha256": "c79dd14cd688e0f44fc28d1a90e9d72437616261e208a689f4a5799cce53f5f9"
+        },
+        "prettier": {
+          "path": "prog/.cache/messagebox-v4/MB4-052/tenant-account-log-20261201/runs/published01/format.log",
+          "sha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+        },
+        "makeCheck": {
+          "path": "prog/.cache/messagebox-v4/MB4-052/tenant-account-log-20261201/runs/published01/check.log",
+          "sha256": "564f202f508b2c9759d729be81915a328e4eec8c8d71f1f71fd5850727ebf928"
+        },
+        "build": {
+          "path": "prog/.cache/messagebox-v4/MB4-052/tenant-account-log-20261201/runs/published01/build.log",
+          "sha256": "1969be9740b85fa08ad8543d277fca68d075502dd48b0c0a2794cbae58cfad5f"
+        },
+        "harness": {
+          "path": "prog/.cache/messagebox-v4/MB4-052/tenant-account-log-20261201/runs/published01/harness.log",
+          "sha256": "d7a05e34633733cf1668b9ec76db8951f2b5309691cd234f00bb28132642b28a"
+        },
+        "admission": {
+          "path": "prog/.cache/messagebox-v4/MB4-052/tenant-account-log-20261201/runs/published01/admit.log",
+          "sha256": "b038cc7b6c67bdebeedb77c8a36a7ee607596e23990b173b433fa1bb281c5538"
+        },
+        "ledger": {
+          "path": "prog/.cache/messagebox-v4/MB4-052/tenant-account-log-20261201/runs/published01/ledger.txt",
+          "sha256": "cbe70a748a066535802641d6b7067940a11634130f9839bb4daa4e0968e2892a"
+        },
+        "forceRlsCount": {
+          "path": "prog/.cache/messagebox-v4/MB4-052/tenant-account-log-20261201/runs/published01/force-rls.txt",
+          "sha256": "8e37bed9dff3949ffd23ae638260dff869f5cc26e551f2a9e5e289a8888949fa"
+        },
+        "dockerTopology": {
+          "path": "prog/.cache/messagebox-v4/MB4-052/tenant-account-log-20261201/runs/published01/topology",
+          "sha256": "c695f621d75a910449d0569c0ebf68ec2ea1360289155d06e801171c64df212f"
+        },
+        "composeInputs": {
+          "path": "prog/.cache/messagebox-v4/MB4-052/tenant-account-log-20261201/runs/published01/compose.sha256",
+          "sha256": "d78fbc6a6ec102727e10182d1aca73df8325fe6a334c1f3c65343d7339837435"
+        },
+        "resourcesAfter": {
+          "path": "prog/.cache/messagebox-v4/MB4-052/tenant-account-log-20261201/runs/published01/resources-after",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "migrationVerification": {
+        "path": "prog/.cache/messagebox-v4/MB4-052/tenant-account-log-20261201/runs/published01/workspace/.cache/messagebox-v4/MB4-020/migration-verification-053_001.json",
+        "sha256": "760527e105fdaa0189d8240b67c8b96946e5855fecf36b07d4ec4464ab90c42a"
+      }
+    }
+  },
+  "closed": [
+    {
+      "criteria": "BE-033 / QA-025 runtime writes",
+      "case": "provider-auth",
+      "observed": "Real AuthController/AppModule and account logs HTTP. A reads one projected row after repeated failure, B reads an empty own journal and receives 404 for A. Synthetic secret stays absent from response, journal HTTP projection and structured log."
+    },
+    {
+      "criteria": "BE-033 journaling failure",
+      "case": "provider-auth",
+      "observed": "Injected failure after final auth save causes rollback and HTTP 500, committed claim stays uncertain, diagnostic row survives in fresh transaction. Revoked diagnostic INSERT leaves the auth revision committed and next write succeeds after restoring the synthetic grant."
+    },
+    {
+      "criteria": "BE-033 / QA-025 storage privacy and throttle",
+      "case": "account-log",
+      "observed": "RLS-bound writes, explicit and null dedupe, rolling interval across a bucket boundary, concurrent writers, same account UUID across tenants, code/status projection and lock deadline."
+    },
+    {
+      "criteria": "UI-035 backend diagnostics regression",
+      "case": "connector-operations",
+      "observed": "Existing diagnostic scenarios on admitted PostgreSQL with synthetic runtime/journal ports. Real journal HTTP is separately verified by provider-auth."
+    }
+  ],
+  "remaining": [
+    {
+      "criteria": "UI-036 / P04, Wiring/DB",
+      "owner": "владелец продукта, затем Platform Control / MB4-052",
+      "condition": "Явно утвердить внешний GET/PATCH и DTO, затем опубликовать маршрут и выполнить штатную HTTP/DB-матрицу P04."
+    },
+    {
+      "criteria": "QA-025 Migration/repeat",
+      "owner": "Audit и MB4-090 / владелец historical mapping",
+      "condition": "В mapping.json ряд account_log остаётся partial, source id заблокирован LEGACY_FIELDS. Требуются проверяемые tenant/account mapping, стабильное преобразование ключа и доказательство повторного безопасного переноса исторических metadata."
+    },
+    {
+      "criteria": "UI-035 / UI-036 DTO handoff",
+      "owner": "MB4-052 после решения P04, браузерный потребитель MB4-078",
+      "condition": "Передать согласованный DTO P04 и штатную HTTP-приёмку. UI refresh/pagination/disabled принимает MB4-078."
+    }
+  ],
+  "runtimeDecisions": {
+    "authErrorHttpStatus": "null when a trustworthy provider HTTP status is unavailable",
+    "transactionBudgetMs": 250,
+    "revalidate": "same verified principal, tenant and current account authority before append",
+    "knownCommit": "preserve source outcome, no diagnostic assertion of rejected operation for unknown COMMIT"
+  },
+  "publication": {
+    "head": "5d2f32ef0ca42d7582840528a91cba08a749be0f",
+    "files": {
+      "apps/api/src/modules/audit/application/account-log.facade.ts": {
+        "beforeSha256": "8c47fbd1eaa90df5eb829cf32f60af837e86c5aaaf3b0f85033488c535c155fd",
+        "afterSha256": "0415dfaa5341641b0fe1a5ed275b70701625f3961055722e62811ec2b72160a0"
+      },
+      "apps/api/src/modules/audit/audit.module.ts": {
+        "beforeSha256": "b999596ad916ccda38349f93db62231dc95f8b32914de9a6eeaedf30f920a748",
+        "afterSha256": "913bb555c46c8a473d333638eb48fffd380963f1a2cf6c30eb3a348665218214"
+      },
+      "apps/api/src/modules/audit/index.ts": {
+        "beforeSha256": "a4d49ebacfdd2a8c9001bdc063b4a38fed51c86307621c5f22f1ab5ea05b4a89",
+        "afterSha256": "caae3591e28846def1074f19d2957c27bb0059bf123881c891fc8b5053ad4c1d"
+      },
+      "apps/api/src/modules/connections/application/provider-auth-scope.ts": {
+        "beforeSha256": "b4a2e09bfbea32a64ab5e00ff856ca71fb5d68156508b94104797ffa9d22f024",
+        "afterSha256": "0af2b6b4533ef2aa0f78fe737f01ae732c815b580496a83d82b1421155927f2f"
+      },
+      "apps/api/src/modules/connections/application/provider-auth.ts": {
+        "beforeSha256": "7569a59693b3e5ae9ba676016f008905b3ce68e7017559dc7c8107733d8d7881",
+        "afterSha256": "eff2ffda1d8adf6466e6ae359f954bbc986aa79a050f1430bd9dbadcaa70a993"
+      },
+      "apps/api/test/integration/provider-auth.spec.ts": {
+        "beforeSha256": "956ed3f74c44a181353be833dcbdc6729a52c91a1d7c05e9a88689656dcad296",
+        "afterSha256": "68fe05cb738a4fac1a2bf04c4c4a7f2ca95e9517923d059530f62674754b0552"
+      },
+      "apps/api/test/fixtures/provider-auth-cases.ts": {
+        "beforeSha256": "e92cbbe215bcbb107d03d88dd5ff7688bdb657f1eb2fb1af1fda8b105c3c9572",
+        "afterSha256": "009cad645ff2ab3034bb348b658b64edafb86216b3fda88c7ea229eb3dd716ec"
+      }
+    },
+    "parallelMessagingSourceChanges": {
+      "path": "prog/.cache/messagebox-v4/MB4-052/tenant-account-log-20261201/parallel-source-delta.json",
+      "sha256": "8aac9ee614ffa55e2fff5ef9a12de4e2d426726743ae9934e9b84eceb90cca0e"
+    },
+    "artifacts": {
+      "source.patch": {
+        "path": "prog/.cache/messagebox-v4/MB4-052/tenant-account-log-20261201/source.patch",
+        "sha256": "a175fb4bebc1a5c3b17e4cec846d5c659ec88e794190578e955ac5720c869060"
+      },
+      "self-review.md": {
+        "path": "prog/.cache/messagebox-v4/MB4-052/tenant-account-log-20261201/self-review.md",
+        "sha256": "22dc4988a8d462c1b841d15064c71f87102ce12ff0898f528ffedce72ce6a85d"
+      },
+      "paths.txt": {
+        "path": "prog/.cache/messagebox-v4/MB4-052/tenant-account-log-20261201/paths.txt",
+        "sha256": "b724b261acb8422630a1b30bc07cdb3b40d0fc55d8790b463fbdbd15fba6870f"
+      },
+      "publish.sh": {
+        "path": "prog/.cache/messagebox-v4/MB4-052/tenant-account-log-20261201/publish.sh",
+        "sha256": "91d506e299efafaa549bb840cc665ff275455c58b206622853ff83b9409e8a97"
+      },
+      "publish.log": {
+        "path": "prog/.cache/messagebox-v4/MB4-052/tenant-account-log-20261201/publish.log",
+        "sha256": "e8276e2f4f579cfc8ebadc4ef814c577484c0dce4a8661478b52e35cb245109c"
+      },
+      "verify.mk": {
+        "path": "prog/.cache/messagebox-v4/MB4-052/tenant-account-log-20261201/verify.mk",
+        "sha256": "818bc2bd5c3775dcaf92f8d54218c39f6b913d1d23de60ccabe1c68c99817fa0"
+      },
+      "verify.sh": {
+        "path": "prog/.cache/messagebox-v4/MB4-052/tenant-account-log-20261201/verify.sh",
+        "sha256": "4cdf0047e88625c2a777cd30ff1e134598d548cc999034acab5489c21e90ae6d"
+      },
+      "verify-candidate.sh": {
+        "path": "prog/.cache/messagebox-v4/MB4-052/tenant-account-log-20261201/verify-candidate.sh",
+        "sha256": "9f196ecb4f3fcaa622bd61cfef0630901db0de4c1b1496f884cb5377c74ba6f4"
+      },
+      "verify-initial.sh": {
+        "path": "prog/.cache/messagebox-v4/MB4-052/tenant-account-log-20261201/verify-initial.sh",
+        "sha256": "8aa8b5319f97981006887e9ed5fdc1f1cb665b2f7a93cbea2ad6309e9b5d13d8"
+      },
+      "preimage.sha256": {
+        "path": "prog/.cache/messagebox-v4/MB4-052/tenant-account-log-20261201/preimage.sha256",
+        "sha256": "24d9ac6d9de4e414d9b2d028d2dbb3d4c8a4dfa32b80f7eb072649cda7b75c23"
+      },
+      "postimage.sha256": {
+        "path": "prog/.cache/messagebox-v4/MB4-052/tenant-account-log-20261201/postimage.sha256",
+        "sha256": "4a275cbb3e2e0704f032b59a198e22832565d09ae353b370a6cf3980ea3e470f"
+      },
+      "git-head.before": {
+        "path": "prog/.cache/messagebox-v4/MB4-052/tenant-account-log-20261201/git-head.before",
+        "sha256": "7455821b266996dfee19f7f0bbaebe8dffa903f98bc3a75884db60afb82435d1"
+      },
+      "git-index.before": {
+        "path": "prog/.cache/messagebox-v4/MB4-052/tenant-account-log-20261201/git-index.before",
+        "sha256": "abcfa6a9d4df344d1781bc2560b5e4cdcae08b39ed303063535e7e1e926a304a"
+      },
+      "git-index.after": {
+        "path": "prog/.cache/messagebox-v4/MB4-052/tenant-account-log-20261201/git-index.after",
+        "sha256": "abcfa6a9d4df344d1781bc2560b5e4cdcae08b39ed303063535e7e1e926a304a"
+      },
+      "shared-observed.before": {
+        "path": "prog/.cache/messagebox-v4/MB4-052/tenant-account-log-20261201/shared-observed.before",
+        "sha256": "761962c9955565fb2b8b9729da92ecd1ba578ea7ddea8acceb75c2ad2c825cd7"
+      },
+      "shared-observed.after": {
+        "path": "prog/.cache/messagebox-v4/MB4-052/tenant-account-log-20261201/shared-observed.after",
+        "sha256": "761962c9955565fb2b8b9729da92ecd1ba578ea7ddea8acceb75c2ad2c825cd7"
+      },
+      "plan.md": {
+        "path": "prog/.cache/messagebox-v4/MB4-052/tenant-account-log-20261201/plan.md",
+        "sha256": "0b89b10141175db37472853f5896b805879c22ad69d8ef891d0153a84a82dc66"
+      },
+      "format-v2.log": {
+        "path": "prog/.cache/messagebox-v4/MB4-052/tenant-account-log-20261201/format-v2.log",
+        "sha256": "cc8110a862dff85fd2a871b5c840d0758043b93973f25848392dc3785304ed39"
+      },
+      "v1/source.patch": {
+        "path": "prog/.cache/messagebox-v4/MB4-052/tenant-account-log-20261201/v1/source.patch",
+        "sha256": "36e84ba68e8b69c374c97071b276a67aaacafb65124cc4cb37ae8bc7bb2d4704"
+      },
+      "v2/source.patch": {
+        "path": "prog/.cache/messagebox-v4/MB4-052/tenant-account-log-20261201/v2/source.patch",
+        "sha256": "e208ee522a438b1daa7a4fe5f48dd3f4f73a07d24712d21308627bb1d1ece79a"
+      }
+    }
+  }
+}

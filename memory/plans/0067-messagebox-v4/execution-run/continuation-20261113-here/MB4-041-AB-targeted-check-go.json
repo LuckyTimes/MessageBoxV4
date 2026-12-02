@@ -1,0 +1,56 @@
+{
+  "task": "MB4-041",
+  "stage": "AB targeted source checks",
+  "status": "GO",
+  "at": "2026-11-14T08:19:29.192839+00:00",
+  "executor": "/root/finish_mb4_041_here",
+  "acceptedStatic": {
+    "combinedReportSha256": "0bf672abbb2bbde128fb9a117aa10c2cb52cab6c1e201cca28aca9867e6022b5",
+    "combinedManifestSha256": "75dfe910ebd61916b18850ac48c3d79895da6c0e56ed82af50a9fbe1d86ec53d",
+    "rootVerified": "9current source+all patchchain SHA; earlier3frozen source/patch+2reversepreimages/lifecycle2hash/privatefixture+receipt exact. Actual event and lookup code reviewed. No behavioral PASS."
+  },
+  "sourceCorrection": "Lookup resultSchema issuerId/eventId/externalId currently only min1: require wellformed Unicode and noNUL like eventText so invalid external strings never reach PostgreSQL TEXT. Preserve literal external identity otherwise. This correction within AB9.",
+  "formatStages": [
+    {
+      "stage": "A-core-format",
+      "paths": [
+        "prog/apps/api/src/modules/messaging/domain/delivery-recovery.ts",
+        "prog/apps/api/src/modules/messaging/domain/delivery-observations.ts",
+        "prog/apps/api/src/modules/messaging/domain/dialog-command.ts",
+        "prog/apps/api/src/modules/messaging/infrastructure/persistence/dialog-sessions.mapper.ts",
+        "prog/packages/contracts/src/messagebox/delivery-recovery.ts",
+        "prog/packages/contracts/src/index.ts"
+      ],
+      "maxFiles": 6
+    },
+    {
+      "stage": "AB-format-and-causal-fixes",
+      "paths": [
+        "prog/apps/api/src/modules/messaging/infrastructure/persistence/outgoing-command.table.ts",
+        "prog/apps/api/src/modules/messaging/infrastructure/persistence/delivery-recovery.table.ts",
+        "prog/apps/api/src/modules/connections/domain/delivery-observation.ts",
+        "prog/apps/api/src/modules/connections/application/delivery-observation.facade.ts",
+        "prog/apps/api/src/modules/connections/infrastructure/delivery-observation-authority.ts",
+        "prog/apps/api/src/modules/connections/infrastructure/delivery-observation-adapter.ts",
+        "prog/apps/api/src/modules/connections/infrastructure/unavailable-delivery-observation.ts",
+        "prog/apps/api/src/modules/connections/connections.module.ts",
+        "prog/apps/api/src/modules/connections/index.ts"
+      ],
+      "maxFiles": 9
+    }
+  ],
+  "allowedChecks": "Existing Make sh Docker only; targeted Prettier named files (two serial stages), contracts/API typecheck and scoped ESLint named15 only. Minimal contracts compilation allowed ONLY if actual type resolution requires current generated contracts; report exactcommand/output. No API productionbuild/nativefixture/runtime/DB.",
+  "failures": "Preserve first raw logs privately onlocalroot, output only sanitized paths/counts. Fix causally within same namedstages, no config/lint weakening/deps/casts. Any >300lines etc request concrete responsibility split before newpath. Unlimited causal corrections, no unchangedgreenreruns.",
+  "stop": "Report exact commands/exitcodes/sanitizedownerrors/format edits plus final current source manifest/hashes/diffs. Root reviews before C8 source.",
+  "notAuthorized": [
+    "C/Dsource",
+    "general makecheck now",
+    "unit/nativefunctional tests",
+    "APIbuild/applicationstartup",
+    "DBaccess/generator/inventory/migrate",
+    "unrelated39lintfixes",
+    "new filesoutside namedstage leases",
+    "providertraffic"
+  ],
+  "rules": "DirectSSH taskstree-local cwd /home/vladimir/Documents/MessageBoxV4+ shell=/bin/sh login=false; independently hostname/pwd/currentAGENTS on resume. Allprojectfiles/temp/logs/reports/runtime onlocalroot only; DockerMake runtimes only; no VMcopy/authtransfer/extrasandbox/secrets/subdelegation/commit/push/reset/cleanup."
+}

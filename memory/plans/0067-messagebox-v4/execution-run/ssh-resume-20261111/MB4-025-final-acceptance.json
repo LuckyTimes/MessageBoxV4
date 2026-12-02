@@ -1,0 +1,423 @@
+{
+  "task": "MB4-025",
+  "status": "READY_FOR_FULL_OWN_SCOPE_COORDINATOR_ACCEPTANCE",
+  "fullOwnScopeCandidate": true,
+  "taskComplete": "coordinator review required; worker does not setsharedDone",
+  "remainingOwn": [],
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "sshHost": "taskstree-local",
+  "agent": "/root/ssh_mb4_025",
+  "recordedAt": "2026-11-11T18:47:30.149986+00:00",
+  "scope": "Identity and membership producer, safe administration CRUD/directory, and the finite self-mutation workflow. Full consumer tasks 032, 029, 069, Connections, live acceptance and cutover are excluded.",
+  "counting": {
+    "successfulCaseExecutionsThisContinuation": 54,
+    "newAddedCases": 43,
+    "reexecutedExistingComponentCases": 11,
+    "breakdown": {
+      "M1newReceiptDB": 18,
+      "M2newCompiledSelfHTTP": 14,
+      "M2newRealDBFaultOutcome": 7,
+      "M2existingComponentRegression": 11,
+      "M3newOrderedCompiledHTTP": 4
+    },
+    "consumedHistorical025Cases": 45,
+    "historicalBreakdown": {
+      "directory": 19,
+      "legacyCompiledMutation": 18,
+      "DB": 8,
+      "oldComponent": "old11 superseded bycurrent11"
+    },
+    "linked024FoundationCases": 11,
+    "retainedBcryptReferenceProofCount": 255,
+    "retainedResourceProofCount": 11,
+    "rule": "54 successful executions across exact milestones: 43 newly added cases and 11 existing component regressions. This was not one fresh 54-case suite. The 45 historical cases, 11 linked provisioning cases and retained codec proof counts are separate; do not sum or double-count them."
+  },
+  "caseEvidence": [
+    {
+      "runId": "ssh-m1-receipt-2",
+      "summary": {
+        "path": "prog/.cache/messagebox-v4/MB4-025/ssh-m1-receipt-2/summary.json",
+        "sha256": "7dd9482e3a5b5952d60e42f3d7f43ae6f0951a1a0bc5dab5ae696e2c216f3750"
+      },
+      "passedCases": 18,
+      "executedCases": 18,
+      "skippedCases": 0,
+      "atRunSourceDrift": [],
+      "currentSourceDelta": [],
+      "currentConfigDelta": [
+        "Makefile"
+      ]
+    },
+    {
+      "runId": "ssh-m2-http-3",
+      "summary": {
+        "path": "prog/.cache/messagebox-v4/MB4-025/ssh-m2-http-3/summary.json",
+        "sha256": "90100cb42187251d13fa0f75f90d4d04ed7b013b3657ef5d1a8569c3b0ec25df"
+      },
+      "passedCases": 14,
+      "executedCases": 14,
+      "skippedCases": 0,
+      "atRunSourceDrift": [],
+      "currentSourceDelta": [],
+      "currentConfigDelta": [
+        "Makefile"
+      ]
+    },
+    {
+      "runId": "ssh-m2-fault-1",
+      "summary": {
+        "path": "prog/.cache/messagebox-v4/MB4-025/ssh-m2-fault-1/summary.json",
+        "sha256": "64f192f404ea04f108531405c4701ce6111282ffcfb211f28d613e2eb8212efa"
+      },
+      "passedCases": 7,
+      "executedCases": 7,
+      "skippedCases": 0,
+      "atRunSourceDrift": [],
+      "currentSourceDelta": [],
+      "currentConfigDelta": [
+        "Makefile"
+      ]
+    },
+    {
+      "runId": "ssh-m2-component-1",
+      "summary": {
+        "path": "prog/.cache/messagebox-v4/MB4-025/ssh-m2-component-1/summary.json",
+        "sha256": "8e4886c35d51f234b1855407f43d575de3762eb39ba0f615ff490daa7ca63fb8"
+      },
+      "passedCases": 11,
+      "executedCases": 11,
+      "skippedCases": 0,
+      "atRunSourceDrift": [],
+      "currentSourceDelta": [],
+      "currentConfigDelta": [
+        "Makefile"
+      ]
+    },
+    {
+      "runId": "ssh-m3-order-1",
+      "summary": {
+        "path": "prog/.cache/messagebox-v4/MB4-025/ssh-m3-order-1/summary.json",
+        "sha256": "815e728451825ac39e1332a6163e3d79314893389f2cda33871b2ea8eae15a8a"
+      },
+      "passedCases": 4,
+      "executedCases": 4,
+      "skippedCases": 0,
+      "atRunSourceDrift": [],
+      "currentSourceDelta": [],
+      "currentConfigDelta": []
+    }
+  ],
+  "quality": {
+    "M2": "One combined production types, test types and whole-API lint gate passed; one API build passed.",
+    "testOnlyM2Correction": "Two owned test files changed after that gate. Their scoped formatter/lint and final targeted test typecheck passed. Production code did not change, and no new whole-API snapshot run is claimed.",
+    "M3": "The two new test files passed scoped lint and targeted test typecheck. All four runtime cases passed. The initial callback-style lint failure is retained.",
+    "provenance": "M2 compiled closures contain 804 files and the M3 closure 806, all with zero before/after drift. MB4-021 shared Make/runners activation was frozen before M3. Earlier config snapshots remain unchanged."
+  },
+  "acceptanceMatrix": [
+    {
+      "criterion": "Own password end-to-end",
+      "status": "PASS",
+      "evidence": "Compiled HTTP login and self password change commit once. The old session and old password return 401; the new password logs in successfully. Safe response, cookie expiry, credential/auth revisions, session row, audit and identity intent are checked."
+    },
+    {
+      "criterion": "Own name-only session preservation",
+      "status": "PASS",
+      "evidence": "Compiled HTTP changes only the displayed name and config version. It emits no Set-Cookie header; session row version and credential/auth/membership revisions remain unchanged. Session restore returns 200."
+    },
+    {
+      "criterion": "Self disable and owner safety",
+      "status": "PASS",
+      "evidence": "Self disable succeeds with another eligible owner. Sole-owner disable returns 409 with no state change. Two independently logged-in owners concurrently disabling themselves produce 200 and 409, with exactly one persisted eligible owner."
+    },
+    {
+      "criterion": "Self role authority change",
+      "status": "PASS",
+      "evidence": "A nonowner tenant administrator changes its own role to manager. Membership revision advances, credential/auth revisions remain unchanged, and the exact current session is revoked and its cookie expires."
+    },
+    {
+      "criterion": "Current version race and stale replay",
+      "status": "PASS",
+      "evidence": "Two credential changes using the same original config version produce one commit and one failure, with one credential/audit/intent effect. A stale name-change replay returns 409 without further writes or cookie changes."
+    },
+    {
+      "criterion": "Auth/transport/role negatives",
+      "status": "PASS",
+      "evidence": "Wrong Origin, CSRF, Bearer authorization, duplicate cookies and manager self-edit requests are denied without self-mutation or speculative cookie expiry."
+    },
+    {
+      "criterion": "Actual production additional-access bootstrap",
+      "status": "PASS",
+      "evidence": "An actual POST creates an additional tenant administrator with selected=[] policy. Login uses the exact created email/password, returns the actual principal, and permits a name-only self edit and session restore. No manual policy row is added for this production-created account."
+    },
+    {
+      "criterion": "Actual SQL/audit/session failure atomicity",
+      "status": "PASS",
+      "evidence": "Four tenant-specific PostgreSQL triggers inject failures at credential, identity intent, audit and session revoke writes. The audit case raises recoverable SQLSTATE 22012; the mandatory self audit prevents business commit. State, old credentials and the current authenticated membership remain valid after definite rollback."
+    },
+    {
+      "criterion": "Known versus unknown COMMIT publication",
+      "status": "PASS",
+      "evidence": "An actual deferred COMMIT violation returns SQLSTATE 23505 and rolls back. A real COMMIT followed by synthetic ACK loss raises CommitUnknownError, preserves the one committed effect and never calls takeResult. There is no automatic mutation replay."
+    },
+    {
+      "criterion": "Changed nonself/create regression",
+      "status": "PASS",
+      "evidence": "All 11 changed component HTTP regressions pass using the real routing, self service and AppConfig. Existing assertions are retained."
+    },
+    {
+      "criterion": "Ordered revoke/suspend races",
+      "status": "PASS",
+      "evidence": "Four actual compiled HTTP orderings pass under an observed canonical T10 lock: self password before logout, logout before self password, self password before platform suspend, and platform suspend before self password. Exact statuses are 200/401, 200/401, 200/200 and 200/404 RESOURCE_UNAVAILABLE respectively. Credential, session, intent, audit and workspace identity/revision assertions remain strict."
+    },
+    {
+      "criterion": "Own source/runtime provenance",
+      "status": "PASS",
+      "evidence": "Runtime source closures remain unchanged. Three compiled source/dist/contracts/migration/fixture snapshots contain 804 files each; the race snapshot contains 806. All before/after hashes match. Final targeted test typechecks pass."
+    },
+    {
+      "criterion": "Existing initialowner evidence linkage",
+      "status": "ADOPTED_EXACT_UNCHANGED_OWNING_FOUNDATION",
+      "evidence": "The accepted 11-case provisioning foundation is linked through 13 current initial-owner/provisioning/codec source and dist pins plus five artifact references, with zero mismatches. Full task 024 restart/grant-race acceptance is not claimed."
+    },
+    {
+      "criterion": "Downstream paired editor/revoke consumers/browser",
+      "status": "OWNED_DOWNSTREAM",
+      "evidence": "Combined Identity/Access editing, paired versions and browser behavior remain with task 032/069; revoke consumers remain with 029. The producer provides safe DTOs, revisions and errors. No reverse full-task gate is added."
+    },
+    {
+      "criterion": "Current legacy closure boundary",
+      "status": "EXPLICIT_SCOPED_ADOPTION",
+      "evidence": "The historical 56 cases consisted of 19 directory, 18 legacy compiled mutation, eight DB and 11 component cases. Among the old 779 recorded entries, 24 now differ; that snapshot is not globally current. Seventeen owning producer/DTO/codec/query source pins still match. Current 11 component cases replace the historical 11; current HTTP/fault/race tests cover the changed workflow and wiring. The other 45 are retained as bounded evidence, not claimed as a fresh latest-tree run."
+    },
+    {
+      "criterion": "032/029/069 and concrete account facts",
+      "status": "OWNED_DOWNSTREAM_NO_REVERSE_FULL_GATE",
+      "evidence": "Task 032 owns the combined Identity/Access editor, 029 owns streams/media/jobs revocation, and 069 owns browser UX. Connections owns concrete nonempty selected-account facts. Missing account proof continues to fail closed. No full downstream or native-provider parity is claimed."
+    }
+  ],
+  "milestoneReports": [
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/ssh-resume-20261111/MB4-025-m1-result.json",
+      "sha256": "e1947e4edbc3faf583bfb85b2f91e1fd5f12011da9f3751e7c887a0c65a4495e"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/ssh-resume-20261111/MB4-025-m2-result.json",
+      "sha256": "45d4f39533b903ce967c40c1dfb4487bd0f31cfe3ac4939ac036a260ceda81f7"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/ssh-resume-20261111/MB4-025-race-result.json",
+      "sha256": "a5cd9b43aef7cae2e79bc24804e269248e7ae1b34df3d78e0b323c289b261464"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/ssh-resume-20261111/MB4-025-initial-owner-linkage.json",
+      "sha256": "63c59a2baf2aed683a75868c83b1beb7b5fb70c8390de5948a46b18d55022657"
+    }
+  ],
+  "legacyClosureBoundaries": {
+    "report": {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/completion-20261111/MB4-025-result.json",
+      "sha256": "0f57972d45f34729875264aeeb8ba61e3f72c089664d246f410617e80f404704"
+    },
+    "historicalFullFiles": 779,
+    "currentHistoricalFullSnapshotDeltaCount": 24,
+    "currentHistoricalFullSnapshotDelta": [
+      "Makefile",
+      "apps/api/dist/modules/administration/administration.module.js",
+      "apps/api/dist/modules/administration/application/membership-http.use-case.js",
+      "apps/api/dist/modules/administration/presentation/memberships.controller.js",
+      "apps/api/dist/modules/identity/application/local-auth.facade.js",
+      "apps/api/dist/modules/identity/identity.module.js",
+      "apps/api/dist/modules/identity/index.js",
+      "apps/api/dist/modules/identity/infrastructure/persistence/drizzle-local-auth.repository.js",
+      "apps/api/dist/modules/messaging/application/list-contacts.operation.js",
+      "apps/api/dist/modules/messaging/messaging.module.js",
+      "apps/api/dist/modules/messaging/presentation/contacts.controller.js",
+      "apps/api/dist/platform/database/database.module.js",
+      "apps/api/src/modules/administration/administration.module.ts",
+      "apps/api/src/modules/administration/application/membership-http.use-case.ts",
+      "apps/api/src/modules/administration/presentation/memberships.controller.ts",
+      "apps/api/src/modules/identity/application/local-auth.facade.ts",
+      "apps/api/src/modules/identity/identity.module.ts",
+      "apps/api/src/modules/identity/index.ts",
+      "apps/api/src/modules/identity/infrastructure/persistence/drizzle-local-auth.repository.ts",
+      "apps/api/src/modules/messaging/application/list-contacts.operation.ts",
+      "apps/api/src/modules/messaging/messaging.module.ts",
+      "apps/api/src/modules/messaging/presentation/contacts.controller.ts",
+      "apps/api/src/platform/database/database.module.ts",
+      "apps/api/test/integration/membership-http.spec.ts"
+    ],
+    "unchangedOwningProducerPins": [
+      {
+        "path": "prog/apps/api/src/modules/identity/domain/memberships.ts",
+        "expected": "7a07f54e4e8b913279fe5e6887b519381d91b2d94b7e513d05524320bd1fa860",
+        "actual": "7a07f54e4e8b913279fe5e6887b519381d91b2d94b7e513d05524320bd1fa860",
+        "match": true
+      },
+      {
+        "path": "prog/apps/api/src/modules/identity/application/memberships.ts",
+        "expected": "4b8bbacbb1072d9b26293fca63d51b24f3f4d27100c2e14fce14c46139b13992",
+        "actual": "4b8bbacbb1072d9b26293fca63d51b24f3f4d27100c2e14fce14c46139b13992",
+        "match": true
+      },
+      {
+        "path": "prog/apps/api/src/modules/identity/application/password-codec.ts",
+        "expected": "6e7e8872c606507349500da28cd72eb86e1aa08a4ae44cab646dea5166c2316d",
+        "actual": "6e7e8872c606507349500da28cd72eb86e1aa08a4ae44cab646dea5166c2316d",
+        "match": true
+      },
+      {
+        "path": "prog/apps/api/src/modules/identity/infrastructure/password-codec.adapter.ts",
+        "expected": "ed52ac93aed3e8751233d82eff048514713d86e61af17508cb22675a740e9d5c",
+        "actual": "ed52ac93aed3e8751233d82eff048514713d86e61af17508cb22675a740e9d5c",
+        "match": true
+      },
+      {
+        "path": "prog/apps/api/src/modules/identity/infrastructure/persistence/drizzle-memberships.repository.ts",
+        "expected": "1890da2e1395cf7c66ac4188c2b716467c09f24b5e94aef732a55e00356adbc8",
+        "actual": "1890da2e1395cf7c66ac4188c2b716467c09f24b5e94aef732a55e00356adbc8",
+        "match": true
+      },
+      {
+        "path": "prog/apps/api/src/modules/identity/infrastructure/persistence/memberships.mapper.ts",
+        "expected": "2c1696c22176c007e25c8ec42d7a3b6c312b90a6b01c5943bc9f7097a5bf2058",
+        "actual": "2c1696c22176c007e25c8ec42d7a3b6c312b90a6b01c5943bc9f7097a5bf2058",
+        "match": true
+      },
+      {
+        "path": "prog/apps/api/src/modules/identity/infrastructure/persistence/memberships.table.ts",
+        "expected": "9ff2a262226f1a3a83e567fd8f8cf353bf2871db49293bb0d81b17af07d3f4c4",
+        "actual": "9ff2a262226f1a3a83e567fd8f8cf353bf2871db49293bb0d81b17af07d3f4c4",
+        "match": true
+      },
+      {
+        "path": "prog/apps/api/src/modules/identity/application/membership-directory.facade.ts",
+        "expected": "6da3e578dd748a815c10b4194db237518d5a21c853278485341ab4661e1df126",
+        "actual": "6da3e578dd748a815c10b4194db237518d5a21c853278485341ab4661e1df126",
+        "match": true
+      },
+      {
+        "path": "prog/apps/api/src/modules/identity/infrastructure/persistence/membership-directory.adapter.ts",
+        "expected": "64d80d2ddb27509e54fde4ec01fb27ded893a5d617aabc3fb631907eac863df8",
+        "actual": "64d80d2ddb27509e54fde4ec01fb27ded893a5d617aabc3fb631907eac863df8",
+        "match": true
+      },
+      {
+        "path": "prog/apps/api/src/modules/administration/application/list-memberships.use-case.ts",
+        "expected": "a227dd115ac6d68817cd91bb7ae3accfc4755ed52a468f1f4cb4b4d9280d8294",
+        "actual": "a227dd115ac6d68817cd91bb7ae3accfc4755ed52a468f1f4cb4b4d9280d8294",
+        "match": true
+      },
+      {
+        "path": "prog/apps/api/src/modules/administration/application/create-membership.use-case.ts",
+        "expected": "b732cfe37248d7527485fe8d087c1e8e90dbd902339b1d9f5439fe182839daa2",
+        "actual": "b732cfe37248d7527485fe8d087c1e8e90dbd902339b1d9f5439fe182839daa2",
+        "match": true
+      },
+      {
+        "path": "prog/apps/api/src/modules/administration/application/manage-membership.use-case.ts",
+        "expected": "0de3092e3cbbaee167129fd3951302346b919adeba5bf46736590217048adc02",
+        "actual": "0de3092e3cbbaee167129fd3951302346b919adeba5bf46736590217048adc02",
+        "match": true
+      },
+      {
+        "path": "prog/apps/api/src/modules/identity/application/membership-creation.ts",
+        "expected": "dd6850be56e20e67f7de974bb8bc391fbe78c48524f95ddc07410bed499567a3",
+        "actual": "dd6850be56e20e67f7de974bb8bc391fbe78c48524f95ddc07410bed499567a3",
+        "match": true
+      },
+      {
+        "path": "prog/apps/api/src/modules/identity/infrastructure/persistence/membership-creation.writer.ts",
+        "expected": "2554c3895b0914322da1433842db19b368e99b1008646a77cd4c32173bb3c228",
+        "actual": "2554c3895b0914322da1433842db19b368e99b1008646a77cd4c32173bb3c228",
+        "match": true
+      },
+      {
+        "path": "prog/apps/api/src/modules/access/application/current-access-initialization.facade.ts",
+        "expected": "1f04730c083940251adc522b052fc48c90cc691a4b3f6c80c49ab49a8a4e1aaf",
+        "actual": "1f04730c083940251adc522b052fc48c90cc691a4b3f6c80c49ab49a8a4e1aaf",
+        "match": true
+      },
+      {
+        "path": "prog/apps/api/src/modules/access/application/initial-user-access-writer.ts",
+        "expected": "e1cc5be23c0d24f81dbffe0378e10cf678bb5ea97f4492e2c8243ff54fc512f0",
+        "actual": "e1cc5be23c0d24f81dbffe0378e10cf678bb5ea97f4492e2c8243ff54fc512f0",
+        "match": true
+      },
+      {
+        "path": "prog/packages/contracts/src/messagebox/memberships.ts",
+        "expected": "3a0e65788dae2eef5c4109a9b525eefdf155fb3b97c11d24babb44469b8fc48f",
+        "actual": "3a0e65788dae2eef5c4109a9b525eefdf155fb3b97c11d24babb44469b8fc48f",
+        "match": true
+      }
+    ],
+    "owningProducerMismatches": [],
+    "notClaimed": "The old 779-file snapshot is not globally current after changes by tasks 025, 026, 033 and 021. The historical 56 cases are not relabeled as newly executed. Fresh runs cover the changed administration controller, routing and finite workflow; 17 unchanged producer pins support bounded adoption of directory, identity, codec and schema evidence."
+  },
+  "initialOwner": {
+    "proof": {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/ssh-resume-20261111/MB4-025-initial-owner-linkage.json",
+      "sha256": "63c59a2baf2aed683a75868c83b1beb7b5fb70c8390de5948a46b18d55022657"
+    },
+    "ownPins": 13,
+    "refChecks": 5,
+    "mismatches": [],
+    "scope": "Only the accepted 11 provisioning foundation cases are adopted; full task 024 is not claimed."
+  },
+  "retainedBcrypt": {
+    "report": {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/continuation-20261111/MB4-025-result.json",
+      "sha256": "7d4d6ae2d40d3d09b042c0561df3e8225e3f828084d4f60aec8dfd1aa86a88bc"
+    },
+    "verification": {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/completion-20261111/MB4-025-proposal.json",
+      "sha256": "157d33e1ba4ff9066954eadeb0735f0aa26c977e93099a7be0f1b74a3b68c86f"
+    },
+    "note": "255 reference+11resource accepted proofs retained; all named references matched during recovery. No bcrypt code changes or rerun."
+  },
+  "history": "All failed HTTP expectation/setup runs and their corrections are retained. Run 2 accidentally retained old status expectations after a utility assertion failed; this was reported and corrected before run 3. The race precheck callback-style failure is retained. A metadata-only report utility had an extra trailing shell sentinel after writing its valid output; the report hash was checked. Counters were not reset, and no production defect was concealed as a fixture change.",
+  "downstream": [
+    {
+      "owner": "MB4-032",
+      "scope": "CombinedIdentity+Accesseditor/pairedrevisions"
+    },
+    {
+      "owner": "MB4-029",
+      "scope": "FullrevokeHTTP/jobs/streams/media consumers"
+    },
+    {
+      "owner": "MB4-069",
+      "scope": "BrowsermembershipUX/conflicts"
+    },
+    {
+      "owner": "Connections/030/044",
+      "scope": "Actualnonemptyselectedaccountproof"
+    }
+  ],
+  "notPerformed": [
+    "Live/customerdata/providertraffic",
+    "Productionmigration/cutover",
+    "Commit/push/destructivecleanup",
+    "Fullother024/026/027/032/029/069taskacceptance",
+    "Blanketfullsuite/rebuildsforfreshness"
+  ],
+  "execution": {
+    "allProjectWork": "directSSH taskstree-local,quotedcdverifiedroot",
+    "shell": "/bin/sh",
+    "login": false,
+    "runtime": "Make/Dockerlocalonly",
+    "VMprojectWork": false,
+    "subagentsSpawned": false
+  },
+  "lease": {
+    "source": "FROZEN/RELEASED",
+    "database": "RELEASED",
+    "make": "RELEASED;notmodifiedby025",
+    "activeCommands": 0
+  },
+  "completionAuthority": "Coordinator /root reviews this full owning-scope matrix and decides the shared registry status. The worker does not write queue/dashboard/status.",
+  "draftNotes": [
+    "The legacy snapshot uses prog/ prefixes; normalization was verified before producer pin checks.",
+    "Human-readable wording clarified before handoff; evidence, counts and outcomes unchanged."
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "task": "MB4-025",
+  "status": "CACHE_PREPARED_NOT_EXECUTED_WAIT_RUNTIME_GO",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "seed": "MB4-D10-1",
+  "authorization": {
+    "prepareGoSha256": "0bcbe779eae0cbd5917622bf811364735c7c290b6adf961f51654c3d9b64848f",
+    "decisionSha256": "46988f3729516639d672ad8aff46151b5c89edc0e06056b05c4c23a441c2a959"
+  },
+  "files": [
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-025/bcrypt-oracle/oracle.php",
+      "sha256": "586e20f834d04d42b22273369be42690b321356487ba1e6f4461672bdbf616dc"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-025/bcrypt-oracle.mk",
+      "sha256": "2af44be2c9b6b505c12c5904ab5496feb0170f0fd39ce76c29d1d683b8a25d6d"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-025/bcrypt-oracle/verify.mjs",
+      "sha256": "278d8394f5444cb21f05e6608a607d632e027873f39bfe330a37038d56e96d5b"
+    }
+  ],
+  "vectors": {
+    "selected": 250,
+    "supported": 240,
+    "formula": "2 costs * 3 prefixes * 10 families * 4 input variants",
+    "malformed": 10,
+    "diagnostics": 2,
+    "cost13": "Native KDF skipped intentionally: explicit outside-policy classification; adapter expected unsupported",
+    "nativeMethod": "crypt independently generates each prefix/cost/family, password_verify verifies original and mismatched variants",
+    "nullInput": "Native NUL outcomes or exception class retained separately for explicit review; no application semantic change",
+    "unicode": "PHP cannot represent JS unpaired UTF16 surrogates as UTF8; no normalization/equivalence assertion",
+    "noAutomaticRehash": true
+  },
+  "verifierRationale": "Canonical sourceSnapshot traces imports, not arbitrary readFile fixtures/native PHP; dedicated prepare/finalize verifier needed for native output/source/image/admission provenance. Adapter comparison remains separate and cannot be marked PASS by this verifier.",
+  "readOnlyFindings": {
+    "compose": "prog/compose.yaml tools: admitted local tools image, default user, /workspace mount, host networking; no memory/cpus/pids limits declared",
+    "newBounds": "Supplemental PHP target prepares narrower limits only; no execution authorization implied",
+    "nativeLimits": {
+      "memoryBytes": 134217728,
+      "memorySwapBytes": 134217728,
+      "cpus": 1,
+      "pids": 32,
+      "timeoutMs": 120000,
+      "network": "none",
+      "rootfs": "read-only",
+      "input": "read-only",
+      "user": "HOST_UID:HOST_GID",
+      "caps": "ALL dropped",
+      "noNewPrivileges": true
+    },
+    "proposedBenchmarkLimits": {
+      "image": "same verified messageboxv4-tools:local exact image ID captured at GO",
+      "memoryBytes": 536870912,
+      "memorySwapBytes": 536870912,
+      "cpus": 2,
+      "pids": 128,
+      "network": "none",
+      "user": "HOST_UID:HOST_GID",
+      "caps": "ALL dropped",
+      "noNewPrivileges": true,
+      "timeoutMs": 120000,
+      "mount": "same project /workspace required for canonical evidence; no new sandbox, no shared Compose edit"
+    },
+    "benchmarkGates": {
+      "maxHeartbeatGapMs": 500,
+      "maxTwoJobRoundMs": 15000,
+      "rounds": 3,
+      "note": "Already supervisor-approved development gates; capture metrics, never adjust thresholds after run"
+    }
+  },
+  "commandPlan": [
+    "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -C prog -f Makefile -f .cache/messagebox-v4/MB4-025/bcrypt-oracle.mk SHELL=/bin/sh mb4-bcrypt-oracle RUN_ID=php-bcrypt-native-1'",
+    "After source/runtime GO create approved2 specs; bind oracle summary/output SHA in comparison test and reject source drift.",
+    "Canonical targeted Make test with TASK_ID=MB4-025 SEED=MB4-D10-1 unique RUN_ID and exact php-reference.spec.ts F.",
+    "Benchmark Make target to be added to own supplemental mk only after exact container bounds accepted; invoke existing canonical unit runner in bounded same-tools-image container.",
+    "Scoped formatting/lint/API types after source edits; no application runtime, DB, package install, full suite or source edits during preparation."
+  ],
+  "notRun": [
+    "PHP",
+    "Node",
+    "Make",
+    "Docker",
+    "Vitest",
+    "lint",
+    "types",
+    "resource measurement"
+  ],
+  "changedApplicationOrTestSource": false,
+  "existingArtifactsPreserved": true,
+  "sharedStatusOrRegistryChanged": false,
+  "limitations": [
+    "Prepared files not syntax/runtime verified under no-runtime gate",
+    "Native reference generation alone cannot prove adapter compatibility",
+    "Malformed storage native-true cases explicitly reported rather than forced mismatch",
+    "Need exact runtime resource-bound GO and026 freeze release",
+    "Full025 and full009 remain incomplete"
+  ]
+}

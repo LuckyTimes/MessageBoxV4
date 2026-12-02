@@ -1,0 +1,416 @@
+{
+  "taskId": "MB4-023",
+  "revision": "MB4-023-preparation-r1",
+  "status": "prepared_waiting_dependencies_and_exact_scope_lease",
+  "outcome": "Read-only lifecycle persistence design and concrete named implementation stages; only this report is written.",
+  "artifactReadyForDownstream": false,
+  "acceptanceComplete": false,
+  "productWritesPerformed": false,
+  "requestedModel": {
+    "model": "gpt-6-astra",
+    "reasoning": "ultra",
+    "actualModelAttestation": "Not independently available; requested settings are not an attestation."
+  },
+  "environment": {
+    "sshHost": "taskstree-local",
+    "host": "vladimir-CompName",
+    "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+    "gitRoot": "/home/vladimir/Documents/MessageBoxV4+/prog",
+    "shell": "/bin/sh",
+    "login": false,
+    "sourceRead": false
+  },
+  "authority": {
+    "source": "Parent /root assigned MB4-023 only: read-only preparation plus execution-run/results/MB4-023.json, product lease after020/022.",
+    "ownerRules": "All project reads/writes/checks/artifacts only direct SSH to local in target ROOT; no Bash, VM copies/materials, extra sandbox, auth transfer, implicit Superpowers, recursive agents, restoration/cleanup/commit/push, live traffic or customer migration.",
+    "sharedFiles": "Registry/dashboard/status/project/queue/leases, contracts barrel, app composition and migration journal are coordinator-serialized; no writes now.",
+    "taskHistoricalText": "Historical planned/no-implementation language is superseded by execution brief; this assignment still grants preparation only."
+  },
+  "acceptedConstraints": [
+    "D01-r2: shared DB/schema per module, explicit tenant scope and required RLS for tenant-owned data; runtime nonowner/NOBYPASSRLS, safe pool reset and FORCE RLS. Platform lifecycle metadata does not imply tenant-content access.",
+    "D02 MB4-004-r4: organization=workspace=tenant 1:1 immutable ID. Platform principal alone may suspend/resume; tenant owner/admin/supervisor/manager and dialog/full iframe grants do not imply platform role. Identity owns eligible-owner rules.",
+    "D10-r3: suspension denies new protected data access/business effects across principals/workers. Resume reauthorizes; no old sessions/leases/jobs auto-resurrection, provider logout/purge/TTL or queue drain. Already-started facts/matching ACK may use separately fenced safety paths. D07 migration freeze forbids those writes at sealed boundary.",
+    "D13-r2:023 owns workspace lifecycle/domain/persistence/WorkspaceFacade;024 owns stateless administration provisioning workflow/controller. Workspaces owns provisioning storage but024 supplies its distinct operation ledger. Identity owns users/membership/owner grants; no copied count or foreign-table query.",
+    "Same opaque active scope/connection throughout operation. READ COMMITTED; complete rank0 provisioning then rank10 tenant authority plan, strongest mode initially, all owning row locks after advisory locks. Reads S; lifecycle/owner changes X. No facade begins/commits, upgrades locks or makes external calls."
+  ],
+  "designStatus": "PROPOSAL_FOR_COORDINATOR_REVIEW; no new wire/schema/signature is claimed accepted.",
+  "schemaProposal": {
+    "owner": "modules/workspaces, schema workspaces; one lifecycle table workspaces.workspaces (TS workspaceLifecycleTable). No second tenants table.",
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid primary key",
+        "meaning": "Immutable application-generated tenant/workspace/organization UUID; namespace identity is exactly this UUID."
+      },
+      {
+        "name": "provisioning_operation_id",
+        "type": "uuid not null unique",
+        "meaning": "Immutable allocated operation reference supplied by024, guards one operation→one workspace; no key fingerprint/credentials/owner copies."
+      },
+      {
+        "name": "state",
+        "type": "text not null CHECK in provisioning, active, suspended",
+        "meaning": "Provisioning denies normal operations; active and suspended are durable lifecycle states. No deleting or purge semantics."
+      },
+      {
+        "name": "lifecycle_revision",
+        "type": "bigint not null CHECK 1..9007199254740991",
+        "meaning": "Monotonic distinct lifecycle revision; creation1 and increment only real transitions. Overflow fails closed; no updatedAt-as-version."
+      },
+      {
+        "name": "created_at",
+        "type": "timestamptz not null default now()",
+        "meaning": "Immutable creation time."
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamptz not null default now()",
+        "meaning": "Changes only for an actual persisted transition; no-op/replay do not rewrite it."
+      }
+    ],
+    "indexes": "PK id and unique provisioning_operation_id serve named lookup/retry queries. No unsupported list/sort index, slug/business-name uniqueness, foreign identity FK or copied membership.",
+    "namespace": "No user-supplied path/slug and no independent mutable namespace column. Facade returns namespaceId=tenantId;030 owns concrete cache/storage/provider keys.",
+    "controlPlaneRlsProposal": "Although D01 permits a minimal global lifecycle catalog, every023 lookup/mutation is target-bound by scope tenant and explicit id predicate. Propose FORCE/ENABLE RLS on this catalog using id==transaction-local target tenant, with only required runtime DML. Global listing/provisioning ledger access stays distinct024 authorized control repository. Exact policy/GUC/grants must consume020; platform role never changes DB role or bypasses RLS.",
+    "immutableFields": "Domain/repository expose no update of id, operationId, createdAt or namespace. RLS target-id WITH CHECK prevents changing tenant id; propose minimum column UPDATE privileges only for state/lifecycle_revision/updated_at, so runtime cannot rewrite immutable columns. Verify exact supported generator/grant mechanism against020; no hand-written migration or new trigger silently added.",
+    "noWritesNow": true
+  },
+  "stateAndRetrySemantics": {
+    "stateSplit": "023 row: provisioning|active|suspended.024 operation ledger: provisioning|active|failed, reserved IDs/fingerprint and retry. Failed operation leaves no active workspace; may retain inaccessible provisioning row. No duplicated failure machine/key ledger in023.",
+    "transitions": [
+      "Absent→provisioning: only024 internal preparation using its stable operation/tenant IDs and rank0+tenant X. Same IDs+operation reuse one row; conflict never allocates a second ID.",
+      "Provisioning→active: only024 trusted same-scope workflow after Identity successfully creates/verifies eligible initial owner and required baseline namespace prerequisites. Mandatory owner failure aborts all writes;023 does not inspect Identity tables.",
+      "Active→suspended and suspended→active: separately authenticated platform lifecycle action, tenant X and expectedLifecycleRevision CAS. Resume never renews sessions, activates jobs, sends provider requests or mutates owner grants.",
+      "Already target state with matching current revision:200 changed=false, no revision/timestamp increment and no successful-change audit. Stale expected revision always409 VERSION_CONFLICT, including retry after a lost success response; client must reauthorize and GET current metadata, never silently overwrite.",
+      "Two transitions with same expected revision: one actual winner and one conflict; no stale no-op hiding conflicting input. Unknown commit→COMMAND_OUTCOME_UNKNOWN, never fabricated rollback or automatic new command."
+    ],
+    "denied": "Provisioning, missing, suspended, unknown enum/DB failure and closed/stale scope never yield requireActive success. No cached projection is a long-lived authorization.",
+    "audit": "Use022 AuditFacade on the same scope, sanitized actor/target tenant/action/result/revision/correlation only. Optional diagnostics failure uses020/022 savepoint semantics; no rollback success event, no duplicate success on no-op/conflict. Durable downstream revocation/change-intent delivery remains029/053 scope, not an in-memory success claim."
+  },
+  "publicFacadeProposal": {
+    "path": "apps/api/src/modules/workspaces/application/workspace.facade.ts",
+    "exports": "WorkspacesModule, abstract WorkspaceFacade and plain application DTO/proof types only from module index. No table, adapter, ORM or principal constructor exports; contracts remain wire-only.",
+    "methods": [
+      {
+        "name": "requireActive(scope)",
+        "returns": "{tenantId, namespaceId, lifecycleRevision}",
+        "semantics": "Explicit scope tenant, active-scope validation and rank10 S/X; reads current row after lock. Returned fact grants nothing outside active scope."
+      },
+      {
+        "name": "getLifecycle(scope)",
+        "returns": "{tenantId, namespaceId, state, lifecycleRevision, createdAt, updatedAt} | unavailable",
+        "semantics": "Owning fact under explicit target/fence; public HTTP use additionally requires trusted platform authorization. No unscoped list/count overload."
+      },
+      {
+        "name": "prepareProvisioning(scope,{tenantId,operationId})",
+        "returns": "Opaque WorkspaceProvisioningProof",
+        "semantics": "Rank0+rank10 X; immutable operation/id pairing and inaccessible provisioning row. Called only from024 workflow, no HTTP create endpoint."
+      },
+      {
+        "name": "validateProvisioning(scope,proof)",
+        "returns": "{tenantId,operationId,lifecycleRevision}",
+        "semantics": "Proof registration, exact same scope/tenant/operation/revision, pending row and X gate checked. Proof cannot be serialized, constructed from browser fields or survive commit/rollback/reconnect."
+      },
+      {
+        "name": "activateProvisioning(scope,proof)",
+        "returns": "Workspace lifecycle fact",
+        "semantics": "Callable only by trusted024 orchestration after successful eligible-owner creation/check in same scope.023 never imports025/Identity. Workflow invariant and integration test, not fake local owner count."
+      },
+      {
+        "name": "changeState(scope,{targetState,expectedLifecycleRevision})",
+        "returns": "{workspace,changed}",
+        "semantics": "X gate acquired before reading; mutation path plus explicit tenant/CAS predicates. Trusted platform workflow validates current authority separately; target active means resume only, never activate provisioning."
+      }
+    ],
+    "openHandshake": "020 exact scope registration/closed-scope validation API is absent.025 requested explicit provisioning proof instead of normal active bypass; proposal shared with025. Activation owner evidence cannot introduce Workspaces→Identity cycle:024 must own validated sequence. Exact typed evidence/authority seam requires supervisor and025/020 agreement before schema/code.",
+    "frameworkBoundary": "Domain entity/ports remain ORM/Nest/Zod/contracts-free; scope and proof validation live application/platform boundary. Infrastructure alone resolves registered DB connection."
+  },
+  "httpContractProposal": {
+    "status": "Review required against actual019/017 artifacts; those source files are currently absent.",
+    "endpoints": [
+      {
+        "method": "GET",
+        "path": "/api/v1/platform/workspaces/:workspaceId/lifecycle",
+        "input": "UUID param; trusted platform principal from server authentication port",
+        "output": "{workspace:{id,namespaceId,state,lifecycleRevision,createdAt,updatedAt}}"
+      },
+      {
+        "method": "PATCH",
+        "path": "/api/v1/platform/workspaces/:workspaceId/lifecycle",
+        "input": "Strict {state:'active'|'suspended',expectedLifecycleRevision:positive safe integer}; no actor/role/tenant authority from body",
+        "output": "{workspace:{id,namespaceId,state,lifecycleRevision,createdAt,updatedAt},changed:boolean}"
+      }
+    ],
+    "errors": "No credential401 AUTHENTICATION_REQUIRED; any nonplatform principal403 ACCESS_DENIED independent of target existence; authorized missing/hidden target404 RESOURCE_UNAVAILABLE; stale CAS409 VERSION_CONFLICT with no current revision/metadata; dependency503 DEPENDENCY_UNAVAILABLE. Reuse accepted core codes after019 mapping review, no new codes invented now.",
+    "noImplicitAuthentication": "No production resolver of platform authority exists yet. Default unresolved/missing capability fails closed;021 may inject synthetic authenticated principals at the actual application port for tests. Passing test auth is not real login/SSO/prod acceptance. Do not derive platform power from tenant_admin string or request header/body.",
+    "responseBoundary": "Only lifecycle/control metadata; no organization content, owner secrets, credentials, provider references, emails, counts or cross-tenant audit. Initial provisioning API belongs024."
+  },
+  "implementationStages": [
+    {
+      "id": "A",
+      "name": "Owning lifecycle/domain/persistence facade",
+      "fileCount": 8,
+      "paths": [
+        "apps/api/src/modules/workspaces/domain/workspace-lifecycle.entity.ts",
+        "apps/api/src/modules/workspaces/domain/workspace-lifecycle.repository.ts",
+        "apps/api/src/modules/workspaces/domain/workspace-lifecycle.errors.ts",
+        "apps/api/src/modules/workspaces/application/workspace.facade.ts",
+        "apps/api/src/modules/workspaces/application/workspace-lifecycle.facade.ts",
+        "apps/api/src/modules/workspaces/infrastructure/persistence/workspace-lifecycle.table.ts",
+        "apps/api/src/modules/workspaces/infrastructure/persistence/workspace-lifecycle.mapper.ts",
+        "apps/api/src/modules/workspaces/infrastructure/persistence/drizzle-workspace-lifecycle.repository.ts"
+      ],
+      "gate": "020/022 real accepted facade artifacts and complete dependency acceptance; exact naming/schema/proof scope approval. make check after real app/tool readiness; no HTTP/SQL PASS inferred."
+    },
+    {
+      "id": "B",
+      "name": "Lifecycle API and module assembly",
+      "fileCount": 7,
+      "paths": [
+        "apps/api/src/modules/workspaces/application/get-workspace-lifecycle.use-case.ts",
+        "apps/api/src/modules/workspaces/application/change-workspace-state.use-case.ts",
+        "apps/api/src/modules/workspaces/application/workspace-lifecycle-principal.port.ts",
+        "apps/api/src/modules/workspaces/presentation/workspace-lifecycle.controller.ts",
+        "apps/api/src/modules/workspaces/workspaces.module.ts",
+        "apps/api/src/modules/workspaces/index.ts",
+        "packages/contracts/src/messagebox/workspace-lifecycle.ts"
+      ],
+      "gate": "019/017 actual schemas/error/auth seam review; unresolved production auth denies. Principal port amendment only if017/027 provides no compatible approved boundary; no speculative auth framework."
+    },
+    {
+      "id": "C1",
+      "name": "Serialized public composition",
+      "fileCount": 2,
+      "paths": [
+        "packages/contracts/src/index.ts",
+        "apps/api/src/app.module.ts"
+      ],
+      "gate": "Coordinator exclusive leases, immediate reread/hash and additive exports/WorkspacesModule import only; preserve all existing owner edits."
+    },
+    {
+      "id": "C2",
+      "name": "Real generated migration",
+      "fileCount": 3,
+      "paths": [
+        "apps/api/drizzle/<tool-generated-SQL-for-MB4-023>",
+        "apps/api/drizzle/meta/<tool-generated-snapshot-for-MB4-023>",
+        "apps/api/drizzle/meta/_journal.json"
+      ],
+      "gate": "One generator lease after022; real lifecycle schema delta only. Declare predicted filenames from current journal before generation; record actual emitted paths/hashes. Verify pinned ORM/kit policy/FORCE/grants support, review all SQL, no manual SQL/meta edits; mismatch stops scope."
+    },
+    {
+      "id": "D",
+      "name": "Targeted HTTP/DB lifecycle acceptance",
+      "fileCount": 1,
+      "paths": [
+        "apps/api/test/integration/workspace-lifecycle.spec.ts"
+      ],
+      "gate": "Actual021 runner/isolated DB/nonowner role, registered route+adapter and reviewed migration applied; named nonzero cases, no mandatory skip. Generated evidence under .cache/messagebox-v4/MB4-023/<runId>/ only; no live provider egress."
+    }
+  ],
+  "scopeAmendmentsRequired": [
+    "Replace registry generic domain/workspace-lifecycle.ts with three explicit entity/repository/errors files, application/workspace-lifecycle.ts with abstract+implementation facade, infrastructure/workspace-lifecycle-adapter.ts with named persistence repository+mapper. Existing files are absent; this is naming/layout repair, not restoring historical app content.",
+    "Add two single-purpose lifecycle use cases and an explicit fail-closed principal port only where required by actual approved017/027 boundary. Retain named controller/table/module/index/contracts/spec paths.",
+    "No shared writes until separate leases. Generated output names remain honest placeholders until actual current generator order is known. No new dependency, package, config, copied runtime, provisioning controller or owner table."
+  ],
+  "targetedTests": [
+    {
+      "id": "WL-01",
+      "assertion": "Actual DB/HTTP two synthetic tenants have distinct immutable IDs/namespaces; same namespace identity persists across suspend/resume, B unchanged."
+    },
+    {
+      "id": "WL-02",
+      "assertion": "Authorized platform suspend commits state/revision once; requireActive in next fresh transaction denies A; B stays active. No provider calls, deletion or owner mutations."
+    },
+    {
+      "id": "WL-03",
+      "assertion": "All tenant roles and full/dialog principals fail platform lifecycle for existing/absent/foreign IDs identically; no leaked state/revision in error. Platform role alone grants no tenant content."
+    },
+    {
+      "id": "WL-04",
+      "assertion": "Preparation reuses original operation/id; conflict refuses changed pairing. Provisioning row cannot pass requireActive. Closed/foreign/synthetic-constructed proof rejected.024/025 full atomic-owner acceptance remains separate."
+    },
+    {
+      "id": "WL-05",
+      "assertion": "Lost response then original CAS retry yields VERSION_CONFLICT with exactly one increment/audit effect. Matching revision and already target is no-op; changed expected revision cannot overwrite."
+    },
+    {
+      "id": "WL-06",
+      "assertion": "Barrier-controlled concurrent transitions same revision have one winner; final current read and isolated B agree. No sleeps-as-race proof."
+    },
+    {
+      "id": "WL-07",
+      "assertion": "Ordinary S operation started first completes before X suspend commit; suspend-first commit makes later S requireActive deny. Locks/reads observed on real pooled clients with no external I/O."
+    },
+    {
+      "id": "WL-08",
+      "assertion": "Rollback after state mutation preserves original state/revision and creates no success audit; audit optional failure follows022 savepoint policy. DB outage/unknown enum/closed scope deny."
+    },
+    {
+      "id": "WL-09",
+      "assertion": "Runtime is nonowner/NOBYPASSRLS; target-bound lookup/write rejects A↔B, raw missing/empty/malformed context and attempted tenant identity mutation; actual role/policy/grant inventory recorded. Pool sanitation evidence consumed020 plus lifecycle query case."
+    },
+    {
+      "id": "WL-10",
+      "assertion": "Resume requires fresh platform authority+current revision, retains stable data/namespace and does not renew old proof or queued dispatch.029 owns whole HTTP/jobs/streams/media/egress fence completion."
+    },
+    {
+      "id": "WL-11",
+      "assertion": "Migration journal applies actual generated lifecycle delta once; second migrate is no-op without duplicate table/row; no unrelated destructive SQL, secrets or copied A data."
+    },
+    {
+      "id": "WL-12",
+      "assertion": "Fixture legacy company→distinct workspace association remains distinct from B; actual V3 import/full resources/parity remain090 and downstream, no fabricated INT-001 full closure."
+    }
+  ],
+  "verificationPlan": {
+    "allRuntimeStatus": "NOT_RUN; no product source, migration, DB services or runtime launched by023.",
+    "commandsNotRun": [
+      "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -C prog SHELL=/bin/sh check'",
+      "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -C prog SHELL=/bin/sh db-generate name=mb4-023'",
+      "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -C prog SHELL=/bin/sh db-migrate'",
+      "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -C prog SHELL=/bin/sh test F=apps/api/test/integration/workspace-lifecycle.spec.ts'"
+    ],
+    "runnerCaveat": "These historical target spellings are not readiness proof.021 proposes mb4-http-db-verify with exact F/CASESET/RUN_ID/FIXTURE_MANIFEST; use only its finalized documented target and verified synthetic runtime/migration URLs. Current Makefile still has Bash SHELL at observed snapshot.",
+    "evidence": "Record selected/executed/pass/fail/skip counts, actual case IDs, runtime role/database, migrations/input hashes, test/barrier ordering, sanitized correlation IDs and artifacts. Zero discovery, missing mandatory cases or mocks instead of required HTTP/DB are nonpassing.",
+    "endToEndInt001": "Pending024/025 provisioning and owner,029/030 isolation fences/namespaces, downstream module resource coverage,090 mapping, acceptance tasks.023 local persistence acceptance never closes all INT-001."
+  },
+  "pendingAcceptance": [
+    "020/022 implementation artifacts and completed dependency gates; current020 report is preparation and022 result absent at initial inspection.",
+    "019 core wire/error exports and017 real request/auth seams; exact lifecycle route/DTO/principal port approval.",
+    "Supervisor finite state split, proof/activation workflow handshake, named scope amendments and code lease.",
+    "021 real nonzero HTTP/DB harness with isolated synthetic deployment; currently absent verification-harness.md.",
+    "Serialized FORCE-RLS/grant-capable generation, SQL review and application; no dummy migration.",
+    "Real production platform authentication, complete029 suspension dispatch/streams/media fences and full024/025 owner transaction evidence."
+  ],
+  "noticedNotFixed": [
+    "rg unavailable on local (exit127), bounded grep/find/Python used.",
+    "Root/prog the-playbook-v3.md and the-playbook-v3.1.md absent.",
+    "implementation-foundation.md exists in plan package root; suggested execution-run path was absent.",
+    "Owner-dirty/deleted historical app tree and legacy contracts preserved; no restoration.",
+    "Some exploratory multi-file output was truncated; acceptance claims use explicitly reread relevant sections and exact digest checks, not a claim that truncated output was fully read."
+  ],
+  "questionsForUser": [],
+  "questionsForCoordinator": [
+    "Review state split/CAS no-op semantics, provisional platform lifecycle DTO and scoped025 provisioning proof handshake.",
+    "Approve exact named stages/amendments before code; finalize020 scope APIs/022 audit semantics and auth boundary integration ownership."
+  ],
+  "attempts": {
+    "productCheckAttempts": 0,
+    "failedProductCheckAttempts": 0,
+    "preparationToolErrors": [
+      "rg unavailable exit127; switched to bounded fallback.",
+      "Suggested execution-run/implementation-foundation.md absent; corrected path to package root."
+    ]
+  },
+  "changedPaths": [
+    "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-023.json"
+  ],
+  "memoryUpdated": "Only own execution report; no shared memory/registry/dashboard/plan edits.",
+  "nextAction": "Await coordinator review and same-task followup with exact completed020/022 artifact handoff and per-stage lease; recheck AGENTS/input hashes before any code. Do not take another task.",
+  "observedInputSha256": {
+    "prog/AGENTS.md": "8238291d5d17f7565f19b4fc86ba0f4ded887d0c81bcf617641dab54ee27c1a6",
+    "prog/memory/status.md": "f466d629598a0edfdaafb0be7059561ba5791a2a4119941bfeed8cbc17d36abc",
+    "prog/memory/project.md": "4d1a07f37aca3c67901f6d8b2527014a4bc278f0b6057a731fbb2f59d9837eb6",
+    "prog/rules/workflow.md": "9217933b351f7363a604a2d2f12521daddc73732e5629a25d272c3179ab4014b",
+    "prog/rules/architecture.md": "15a82e5dc878f027309740fa9a9b4c08f1c2699f135c1dd6fd8aeace4207fd11",
+    "prog/rules/database.md": "6d0cee872be40217874da66418cf6f633d5ca6db27e7ef559a2793b5e23a0a4b",
+    "prog/rules/backend.md": "c9b0a2491b1588f06d2a62ad7bbaf6c8beda3568ec328759afee101d23aca12b",
+    "prog/rules/contracts.md": "dfcd7daab0f9ac9058ff9cc96f1eece6b2d6be3f64a2661ba4e99d25371f5495",
+    "prog/rules/security.md": "8bc9781e1982a89a0d4a1eb49cb5efd78940c4852721ff3c7d38b85ab464a331",
+    "prog/rules/testing.md": "c8b628da9e2dd4b7361a9fc91f6381038a33014bcdd7ec20376e8b85604689a5",
+    "prog/rules/code-quality.md": "fe37a2aa5b1499eff2051ee4459b089c1ba0ece5bf50f08711b1b8904fabaea9",
+    "prog/memory/plans/0067-messagebox-v4/tasks/MB4-023.md": "5e9c806c71cb541e82b9d752ea557ea45bf092519ecd4b572250baa2190613b2",
+    "prog/memory/plans/0067-messagebox-v4/tasks/MB4-024.md": "a81a823a9965c0ae992663e2fcc39cbba09c7d6880f1344ea8ff43bd52a81de1",
+    "prog/memory/plans/0067-messagebox-v4/tasks/MB4-022.md": "9fbca9d210fde31a2e0ad4e6873b73c673cf88e616224e6756e7fcb8e2252d0d",
+    "prog/memory/plans/0067-messagebox-v4/execution-run/brief.md": "28fd8b698473afb05667b2667b5a8e3e1e8f142f7652c5ab8bef1d6da6f78324",
+    "prog/memory/plans/0067-messagebox-v4/execution-run/owner-rules.md": "f953a4ac70d23cbfffe2397e2d1d871192e6a35938d00ef96086722fd1ab8fa1",
+    "prog/memory/plans/0067-messagebox-v4/implementation-foundation.md": "edc097460b1b2fc3271529095981c728e651d66597cfa941c3278d831945c873",
+    "prog/memory/decisions/0067-messagebox-tenant-isolation-design.md": "49072160d7b98619e37627b81dba8a28a9617501f7d4fcb2e2bdfce7dee1a110",
+    "prog/memory/decisions/0067-messagebox-role-scope.md": "383bf5362f963bcecd4424a7a24ea6acb8ac69f8838d17a23530f8056cd87da0",
+    "prog/memory/decisions/0067-messagebox-nfr.md": "6ca2523291ee478fc7785c5aa421f63940f3c5c580a5a61a9782202f031bdc3b",
+    "prog/memory/decisions/0067-messagebox-module-boundaries.md": "5799abbf2c9a9233d7ab7eef037694f01143ff9557e5e57b8071576cb2cd4a06",
+    "prog/memory/plans/0067-messagebox-v4/decision-records/tenant-isolation-design.md": "4ee9405e985d3f2d27a4fb291763f06aa26296f924cf5d3332831a6bfe644753",
+    "prog/memory/plans/0067-messagebox-v4/decision-records/role-scope.md": "0ceedf568586e599b30a2a9711d6d83713bb9c129900b90713c88078d708a29b",
+    "prog/memory/plans/0067-messagebox-v4/decision-records/nfr.md": "70cfc484429a0b6fbfe2f12e4eaae1ad0529a0b5d664938b1c2240858b9cbdbb",
+    "prog/memory/plans/0067-messagebox-v4/decision-records/module-boundaries.md": "5af9f16c3105aaa911a12391ad17c81ef48a7084985f4b69837c6bedda434bea",
+    "prog/packages/contracts/src/index.ts": "fd9d80202f271d26704f721a6f9332734f8cb224c40f9c322e3951588b9df8c3",
+    "prog/Makefile": "8fa27bafbd79658cd04f8e9512863b8b187251285d52699ae6349020cac3ce6a",
+    "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-003.json": "398a02cc5ea3abde3fbe3f29b5984e9c3cf217faee214f3a048ca6300a226d2d",
+    "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-004.json": "a580e1f097a01130f8483b323e9d6991bf48402ec6d8df0b27fcbd6d253746df",
+    "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-012.json": "9790880236e13d0ecf2c2fd49d6ea6943b902ecf36ac57c6149f4986387316b3",
+    "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-013.json": "d5d8e968fc2e7acab61771d538c5d645926f39e970a60abbae6f14e9040d12ac",
+    "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-019.json": "a4a3c3851d1265f3a45463f92b7af484ed41790103dfa3dd0c917fff120f20b2",
+    "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-020.json": "8575dcac1317bcd802c0f2d5f1d77f75f0b7ee216ec8cdeff19fa14d8b0e9de2",
+    "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-021.json": "ef187f6aa129101e13b539827a64a46de42a2ccdc7f7fb94002f61bf5f075163"
+  },
+  "acceptedDecisionDigestChecks": {
+    "prog/memory/decisions/0067-messagebox-tenant-isolation-design.md": {
+      "expected": "49072160d7b98619e37627b81dba8a28a9617501f7d4fcb2e2bdfce7dee1a110",
+      "actual": "49072160d7b98619e37627b81dba8a28a9617501f7d4fcb2e2bdfce7dee1a110",
+      "match": true
+    },
+    "prog/memory/plans/0067-messagebox-v4/decision-records/tenant-isolation-design.md": {
+      "expected": "4ee9405e985d3f2d27a4fb291763f06aa26296f924cf5d3332831a6bfe644753",
+      "actual": "4ee9405e985d3f2d27a4fb291763f06aa26296f924cf5d3332831a6bfe644753",
+      "match": true
+    },
+    "prog/memory/decisions/0067-messagebox-role-scope.md": {
+      "expected": "383bf5362f963bcecd4424a7a24ea6acb8ac69f8838d17a23530f8056cd87da0",
+      "actual": "383bf5362f963bcecd4424a7a24ea6acb8ac69f8838d17a23530f8056cd87da0",
+      "match": true
+    },
+    "prog/memory/plans/0067-messagebox-v4/decision-records/role-scope.md": {
+      "expected": "0ceedf568586e599b30a2a9711d6d83713bb9c129900b90713c88078d708a29b",
+      "actual": "0ceedf568586e599b30a2a9711d6d83713bb9c129900b90713c88078d708a29b",
+      "match": true
+    },
+    "prog/memory/decisions/0067-messagebox-nfr.md": {
+      "expected": "6ca2523291ee478fc7785c5aa421f63940f3c5c580a5a61a9782202f031bdc3b",
+      "actual": "6ca2523291ee478fc7785c5aa421f63940f3c5c580a5a61a9782202f031bdc3b",
+      "match": true
+    },
+    "prog/memory/plans/0067-messagebox-v4/decision-records/nfr.md": {
+      "expected": "70cfc484429a0b6fbfe2f12e4eaae1ad0529a0b5d664938b1c2240858b9cbdbb",
+      "actual": "70cfc484429a0b6fbfe2f12e4eaae1ad0529a0b5d664938b1c2240858b9cbdbb",
+      "match": true
+    },
+    "prog/memory/decisions/0067-messagebox-module-boundaries.md": {
+      "expected": "5799abbf2c9a9233d7ab7eef037694f01143ff9557e5e57b8071576cb2cd4a06",
+      "actual": "5799abbf2c9a9233d7ab7eef037694f01143ff9557e5e57b8071576cb2cd4a06",
+      "match": true
+    },
+    "prog/memory/plans/0067-messagebox-v4/decision-records/module-boundaries.md": {
+      "expected": "5af9f16c3105aaa911a12391ad17c81ef48a7084985f4b69837c6bedda434bea",
+      "actual": "5af9f16c3105aaa911a12391ad17c81ef48a7084985f4b69837c6bedda434bea",
+      "match": true
+    }
+  },
+  "preparationChecks": [
+    {
+      "name": "verified host/cwd",
+      "result": "PASS_DOCUMENTARY",
+      "actual": "vladimir-CompName /home/vladimir/Documents/MessageBoxV4+"
+    },
+    {
+      "name": "D01/D02/D10/D13 current ADR+record hashes match owning final reports",
+      "result": "PASS_DOCUMENTARY",
+      "files": 8
+    },
+    {
+      "name": "runtime tests",
+      "result": "NOT_RUN",
+      "executedCases": 0
+    },
+    {
+      "name": "Own report JSON, distinct named stage files and <=10 files per stage",
+      "result": "PASS_DOCUMENTARY",
+      "stages": 5,
+      "totalProposedProductPaths": 21
+    }
+  ],
+  "targetSnapshot": {
+    "head": "5d2f32ef0ca42d7582840528a91cba08a749be0f",
+    "branch": "feat/ui-functional-reaudit-2026-11-03"
+  },
+  "recordedAt": "2026-11-09T17:08:42.342774+00:00"
+}

@@ -1,0 +1,425 @@
+{
+  "task": "MB4-094",
+  "stage": "A",
+  "outcome": "completed_with_limitations",
+  "status": {
+    "prerequisiteGate": "PASS",
+    "postWriteRollback": "BLOCKED",
+    "cutoverAllowed": false
+  },
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "sourceV3HistoricalCommit": "c5148946340d06c9549ea3a539daab723c88fad5",
+  "workingTargetHead": "5d2f32ef0ca42d7582840528a91cba08a749be0f",
+  "dependencies": {
+    "MB4-010": {
+      "record": {
+        "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-010.json",
+        "sha256": "cc100c8916a7c9f514cb263843cbf55367c2bed81efa3876029c7d061123c231"
+      },
+      "policy": {
+        "path": "prog/memory/plans/0067-messagebox-v4/decision-records/migration-policy.md",
+        "sha256": "bc90aa5027bba457c072520d9a9faefc810180f5b793f5030c20ab2005020dad"
+      },
+      "revision": "D07-r2"
+    },
+    "MB4-021": {
+      "record": {
+        "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-021-restore-profile-admission-and-migration-tooling-20261129.json",
+        "sha256": "679deef75d78f916c51a2f54cc1d31d425e8d1bc927077dd290b7b3a4e860d20"
+      },
+      "report": {
+        "path": "prog/.cache/messagebox-v4/MB4-021/restore-profile-admission-and-migration-tooling-20261128/report.md",
+        "sha256": "c6f3c2d3acbdecfa3a70c53bd88e3d598be4d2a0d50403ecfb3658080cc78bb4"
+      },
+      "recordedStatus": "done"
+    },
+    "MB4-091": {
+      "record": {
+        "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-091-portable-backup-test-fixture-20261129.json",
+        "sha256": "f3942eb9587e03c9befd0189ec5c3fbe3763d4b23f61f168433186cf0cfd5cf3"
+      },
+      "report": {
+        "path": "prog/.cache/messagebox-v4/MB4-091/portable-backup-test-fixture-20261128/report.md",
+        "sha256": "dcf2ee7854be918f2b32482aaee314c441797f0ccc39ed420fde0153080d0f7d"
+      },
+      "recordedStatus": "review",
+      "capacity": {
+        "record": {
+          "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-091-admitted-restore-runbook-and-capacity-20261129.json",
+          "sha256": "2d43236885944eba5be6654f9ee70315ca1c64bbff920849c08eac8465b6f71c"
+        },
+        "report": {
+          "path": "prog/.cache/messagebox-v4/MB4-091/admitted-restore-runbook-and-capacity-20261128/report.md",
+          "sha256": "e6e5246de329a382b140adb2e9e1d2990107c3a80aabe533f0e276b0bec2fac2"
+        },
+        "recordedStatus": "review"
+      }
+    },
+    "MB4-092": {
+      "record": {
+        "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-092-offline-dry-run-import-plan-20261129.json",
+        "sha256": "667251114f99ffaf195449b200a9f220b15225e22703754f08190e7cf49a2190"
+      },
+      "report": {
+        "path": "prog/.cache/messagebox-v4/MB4-092/offline-dry-run-import-plan-20261128/report.md",
+        "sha256": "53dfbf989c9b6a7467a2cd35c89c2eb7a5b8558e2ddc957ba2d77b8aa6c5c650"
+      },
+      "recordedStatus": "review"
+    },
+    "MB4-093": {
+      "record": {
+        "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-093-synthetic-rehearsal-input-and-reconciliation-20261129.json",
+        "sha256": "61be10af08338f6bc6cda7149b44bc55c133766e11448fd54448c557336b3fe5"
+      },
+      "report": {
+        "path": "prog/.cache/messagebox-v4/MB4-093/synthetic-rehearsal-input-and-reconciliation-20261128/report.md",
+        "sha256": "6704684ed918f70b21935c6f96fd04cc8219da6e6873067369e5a6ddb190a6b5"
+      },
+      "recordedStatus": "review"
+    }
+  },
+  "inputs": {
+    "restoreRun": "mb4-093-synth-a-01",
+    "restoreRunner": {
+      "path": "prog/docker/verification/restore-rehearsal/restore-profile.sh",
+      "sha256": "ec11f28bf96badfdb65aef1a0db8d0590417820c20f88deb92dde83acc16e664"
+    },
+    "toolsImage": "sha256:6d00ca9c1018b4f1cc45e11bb27439472e62c9fba9682a8a3b2f931b21c9fb53",
+    "postgresImageForHistoricalRestore": "postgres:18-trixie@sha256:e3d24f6906d0760bf4da0dae872415391ededefad23fd471c47dc53b0ddf3c42",
+    "restoreReceiptsAndInventory": [
+      {
+        "path": "prog/.cache/messagebox-v4/MB4-091/restore-rehearsal/mb4-093-synth-a-01/images.log",
+        "sha256": "96c774f55fe64788592462603ce54bd01754010fe4e8e29ff3e6887f77a89296"
+      },
+      {
+        "path": "prog/.cache/messagebox-v4/MB4-091/restore-rehearsal/mb4-093-synth-a-01/exit-status",
+        "sha256": "69cff886edb290789ec03d020063f04a32c85bb9851427e139a84d1447c30b3b"
+      },
+      {
+        "path": "prog/.cache/messagebox-v4/MB4-091/restore-rehearsal/mb4-093-synth-a-01/destination-exits",
+        "sha256": "ad26238d875b6ffc87a7bd02565efd2dc94461e23918df4aaba3ba96b5d629fc"
+      },
+      {
+        "path": "prog/.cache/messagebox-v4/MB4-091/restore-rehearsal/mb4-093-synth-a-01/profile.sha256",
+        "sha256": "6d8cb25bf5731c35d510cfae4452b7fad79689b1a7f5c115ae6f294a893977ff"
+      },
+      {
+        "path": "prog/.cache/messagebox-v4/MB4-091/restore-rehearsal/mb4-093-synth-a-01/backup-files.sha256",
+        "sha256": "6d3023ec6678a938160525b90683215c2109f76d145f94bab6446f0fe9b779be"
+      },
+      {
+        "path": "prog/.cache/messagebox-v4/MB4-091/restore-rehearsal/mb4-093-synth-a-01/backup/capture.json",
+        "sha256": "5533a4702e3d23291719199ce12f30c87bbaf179d4e2ff77e27222f0b235494e"
+      },
+      {
+        "path": "prog/.cache/messagebox-v4/MB4-091/restore-rehearsal/mb4-093-synth-a-01/backup/manifest.json",
+        "sha256": "320d9a33cd2e1659f6d3f7810db00ae95cbc792a1cee37f3657e27a4b509e6b8"
+      },
+      {
+        "path": "prog/.cache/messagebox-v4/MB4-091/restore-rehearsal/mb4-093-synth-a-01/backup/schema.sql",
+        "sha256": "8c60d1dcc0f1daf8e5f99d85fcfd26416b30c209c953189d00108bb3f61b52c3"
+      }
+    ],
+    "fixtureAndRunbook": [
+      {
+        "path": "prog/docker/verification/restore-rehearsal/fixture.sql",
+        "sha256": "78f18a304e6dc20fbe6ee2dcfec476c919f88b7bc34b8c1718e1e1f93984feb7"
+      },
+      {
+        "path": "prog/docker/verification/restore-rehearsal/fixture.mjs",
+        "sha256": "8655ac3a7657eaeb4539395e1d3d67999943539fe82b31f76a8a89c77b191414"
+      },
+      {
+        "path": "prog/docker/verification/restore-rehearsal/probes.sql",
+        "sha256": "c98b2dc9025d5a3cb5cfc3345e6ebb8097d8c87f802e91e7ea82f1564e24fbd4"
+      },
+      {
+        "path": "prog/docker/verification/restore-rehearsal/restore.mjs",
+        "sha256": "2977138e95d1c81fe851a574a0fbbd44db04bb92fee5f1e50d68183ac705e85e"
+      },
+      {
+        "path": "prog/migration/messagebox-v3/restore-runbook.md",
+        "sha256": "7cf51339b420eb39867695707b8446af17c91eb1024e2f529323490880305e9f"
+      }
+    ],
+    "owningCompiledGate": [
+      {
+        "path": "prog/.cache/messagebox-v4/MB4-091/restore-rehearsal/mb4-093-synth-a-01/compiled/migration/messagebox-v3/backup-manifest.js",
+        "sha256": "aa7fad139d8c7e1ed170baab7ce3aa2c2a1158e9018d085ca134b4a835553a3e"
+      },
+      {
+        "path": "prog/.cache/messagebox-v4/MB4-091/restore-rehearsal/mb4-093-synth-a-01/compiled/migration/messagebox-v3/preflight.js",
+        "sha256": "a48a4ef88592f968274e785eb35ae7106cfec820a4921984801991a2de24d29a"
+      },
+      {
+        "path": "prog/.cache/messagebox-v4/MB4-091/restore-rehearsal/mb4-093-synth-a-01/compiled/migration/messagebox-v3/paths.js",
+        "sha256": "016f0a4d8202eb7dd563a1c86d3f08747c5e88f61e0856c41c656e7169059ab3"
+      },
+      {
+        "path": "prog/.cache/messagebox-v4/MB4-091/restore-rehearsal/mb4-093-synth-a-01/compiled/migration/messagebox-v3/reconcile.js",
+        "sha256": "12ae22bc123bd3f13264ddcd3ad69b88362fab289440c0edd491425a944a213d"
+      },
+      {
+        "path": "prog/.cache/messagebox-v4/MB4-091/restore-rehearsal/mb4-093-synth-a-01/compiled/migration/messagebox-v3/import.js",
+        "sha256": "fe911e0e9f7f051a6a4474f04a20e877748f3eda1a692c717cd5b8f18a27377a"
+      }
+    ],
+    "admittedGraphAndProjection": [
+      {
+        "path": "prog/.cache/messagebox-v4/MB4-093/synthetic-rehearsal-input-and-reconciliation-20261128/offline/mb4-093-synth-a-01/admitted.json",
+        "sha256": "ba13a37cb0fb8464f21c41b6205d1a6c39b037a32d00f75e32a0780635eee6f5"
+      },
+      {
+        "path": "prog/.cache/messagebox-v4/MB4-093/synthetic-rehearsal-input-and-reconciliation-20261128/offline/mb4-093-synth-a-01/graph.json",
+        "sha256": "e4229c116d011dfb19bc26e47f31ee96ba1f19fdc61316ee803afec53c068269"
+      },
+      {
+        "path": "prog/.cache/messagebox-v4/MB4-093/synthetic-rehearsal-input-and-reconciliation-20261128/offline/mb4-093-synth-a-01/dry-run-a.json",
+        "sha256": "afe32904c66fbdd8a796382f44c7c2b720ac169beeb386d627312de91697d944"
+      },
+      {
+        "path": "prog/.cache/messagebox-v4/MB4-093/synthetic-rehearsal-input-and-reconciliation-20261128/offline/mb4-093-synth-a-01/dry-run-b.json",
+        "sha256": "969c5bd25e7f6cdbfd6f9918e084972d6fbe48921d4238d1579cefa27c53476e"
+      },
+      {
+        "path": "prog/.cache/messagebox-v4/MB4-093/synthetic-rehearsal-input-and-reconciliation-20261128/offline/mb4-093-synth-a-01/admission-reconciliation.json",
+        "sha256": "7494840ca31a053b2358b13fb519990d6424485396d37d00c87de1c3d1f4deb7"
+      }
+    ],
+    "policyMappingAndTargetDdl": [
+      {
+        "path": "prog/migration/messagebox-v3/mapping.json",
+        "sha256": "eeae697a83e89c13c9c3d94aeb29a432e95e92e8bd28f3178496f584c82360f4"
+      },
+      {
+        "path": "prog/migration/messagebox-v3/provider-state-manifest.json",
+        "sha256": "6a898864a397cc978c1604fb1bfdbd48394e617f80a6d8e8c0d760c4156e1fa5"
+      },
+      {
+        "path": "prog/apps/api/drizzle/meta/0073_snapshot.json",
+        "sha256": "f7e5f02281d7dfb3d05ce3127cdde467b768580a7229a74caf22802583079d96"
+      }
+    ],
+    "targets": {
+      "a": [
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-091/restore-rehearsal/mb4-093-synth-a-01/dest-a/schema.sql",
+          "sha256": "8c60d1dcc0f1daf8e5f99d85fcfd26416b30c209c953189d00108bb3f61b52c3"
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-091/restore-rehearsal/mb4-093-synth-a-01/dest-a/logical.sql",
+          "sha256": "095954ef5fe045477c52de585ce4ac39a597e41bc5f84f49712e4e8218018968"
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-091/restore-rehearsal/mb4-093-synth-a-01/dest-a/pg-probes",
+          "sha256": "06c02531635c0b85720b8ca1e2ab1f5ff7e8336d4058114199e75920b4f308b0"
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-091/restore-rehearsal/mb4-093-synth-a-01/dest-a/ready",
+          "sha256": "672eb8316fec83f94119a4193f9fc552513d56a147502f8be4830e017d817831"
+        }
+      ],
+      "b": [
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-091/restore-rehearsal/mb4-093-synth-a-01/dest-b/schema.sql",
+          "sha256": "8c60d1dcc0f1daf8e5f99d85fcfd26416b30c209c953189d00108bb3f61b52c3"
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-091/restore-rehearsal/mb4-093-synth-a-01/dest-b/logical.sql",
+          "sha256": "095954ef5fe045477c52de585ce4ac39a597e41bc5f84f49712e4e8218018968"
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-091/restore-rehearsal/mb4-093-synth-a-01/dest-b/pg-probes",
+          "sha256": "06c02531635c0b85720b8ca1e2ab1f5ff7e8336d4058114199e75920b4f308b0"
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-091/restore-rehearsal/mb4-093-synth-a-01/dest-b/ready",
+          "sha256": "672eb8316fec83f94119a4193f9fc552513d56a147502f8be4830e017d817831"
+        }
+      ]
+    },
+    "localRunner": [
+      {
+        "path": "prog/.cache/messagebox-v4/MB4-094/local-rollback-prerequisite-rehearsal-20261128/verify.sh",
+        "sha256": "974fbedeaf70aae6793e673ed37a6b18ff4c05b8c07c080f7858fef80c97fc4f"
+      },
+      {
+        "path": "prog/.cache/messagebox-v4/MB4-094/local-rollback-prerequisite-rehearsal-20261128/gate.mjs",
+        "sha256": "acc8c37ce7997dede28b07dff33a0af25f4c36918d55035d610eb36889d5c703"
+      },
+      {
+        "path": "prog/.cache/messagebox-v4/MB4-094/local-rollback-prerequisite-rehearsal-20261128/checks/gate-inputs.sha256",
+        "sha256": "f6cb12c2c7ec9007c26f26812599babc476fa57afeba9cbb19382b94ef0ea6ea"
+      }
+    ]
+  },
+  "observation": {
+    "runId": "mb4-094-gate-01",
+    "status": "PASS",
+    "node": "v26.13.0",
+    "startUtc": "2026-11-29T07:21:48.881Z",
+    "endUtc": "2026-11-29T07:21:48.989Z",
+    "elapsedMs": 107.462,
+    "fixture": {
+      "runId": "mb4-093-synth-a-01",
+      "manifestSha256": "320d9a33cd2e1659f6d3f7810db00ae95cbc792a1cee37f3657e27a4b509e6b8",
+      "graphSha256": "e4229c116d011dfb19bc26e47f31ee96ba1f19fdc61316ee803afec53c068269",
+      "boundary": {
+        "id": "synthetic-freeze-b",
+        "snapshot": "synthetic-snapshot-b",
+        "sql": "synthetic-freeze-b",
+        "files": "synthetic-freeze-b",
+        "providers": "synthetic-freeze-b",
+        "writersQuiesced": true
+      },
+      "baseline": {
+        "preflight": "PASS",
+        "units": 19,
+        "files": 22,
+        "targets": 2,
+        "rows": 25,
+        "groups": 18,
+        "planner": "BLOCKED",
+        "readyForImport": false,
+        "activationAllowed": false
+      }
+    },
+    "cases": [
+      {
+        "id": "G-ACK",
+        "status": "PASS",
+        "mutation": "WhatsApp SQL and provider checkpoint envelopes agree on ACK=31, checkpoint=30, durable=34",
+        "original": {
+          "ack": 25,
+          "checkpoint": 30,
+          "durable": 34
+        },
+        "resealedSha256": "bdf6696af9db310f71017d124562d8b92d9496f608b4d3d19ca700930df5c391",
+        "preflight": {
+          "status": "FAIL",
+          "units": 19,
+          "diagnostics": [
+            {
+              "code": "account_checkpoint",
+              "index": 1
+            }
+          ]
+        },
+        "planner": {
+          "readyForImport": false,
+          "activationAllowed": false,
+          "status": "FAIL",
+          "diagnostics": [
+            {
+              "code": "account_checkpoint",
+              "index": 1
+            }
+          ]
+        }
+      },
+      {
+        "id": "G-BINDING",
+        "status": "PASS",
+        "mutation": "Target B has no ready receipt bytes; original target pin retained",
+        "planner": {
+          "readyForImport": false,
+          "activationAllowed": false,
+          "status": "FAIL",
+          "diagnostics": [
+            {
+              "code": "target_identity"
+            }
+          ]
+        }
+      }
+    ],
+    "isolation": {
+      "mounts": "read-only",
+      "interfaces": ["lo"],
+      "dockerSocket": false,
+      "postgresSocket": false,
+      "databaseStarts": 0,
+      "targetWrites": 0
+    }
+  },
+  "evidence": {
+    "path": "prog/.cache/messagebox-v4/MB4-094/local-rollback-prerequisite-rehearsal-20261128/checks/gate.json",
+    "sha256": "76454bd19c207b7c49ce4ba3edffd45e20c38aa134c2268c02f6aa0488fe550e"
+  },
+  "checkpoints": {
+    "S0": {
+      "status": "AVAILABLE_SOURCE_FIXTURE",
+      "projectionSha256": "8214ae572513b48f76c678205d4a893a3dfce2bc5b52a207989f4b2bd41979f0",
+      "missing": "Owning D13 applied synthetic V4 target and readback"
+    },
+    "S1": {
+      "status": "NOT_RUN",
+      "missing": "Post-write effects, checkpoint/ACK proof and restart/effect fence"
+    },
+    "recovered": {
+      "status": "NOT_RUN",
+      "missing": "Durable owning journal and admitted reverse or containment/forward runner"
+    }
+  },
+  "branches": [
+    {
+      "id": "R0",
+      "status": "BLOCKED",
+      "missing": "No-effects epoch proof and restart fence"
+    },
+    {
+      "id": "R1",
+      "status": "BLOCKED",
+      "missing": "Owning S0/S1, full delta and containment or representability proof"
+    },
+    {
+      "id": "R2",
+      "status": "PARTIAL",
+      "evidenceCase": "G-ACK",
+      "missing": "Owning pre/post-COMMIT crash/replay and ACK dedup"
+    },
+    {
+      "id": "R3",
+      "status": "BLOCKED",
+      "missing": "Confirmed outbound and connector outcome preservation, zero replay sends"
+    },
+    {
+      "id": "R4",
+      "status": "PARTIAL",
+      "available": "Historical unresolved-delivery quarantine",
+      "missing": "Same-scope by-key reconciliation, restart/effect fence and epoch proof"
+    },
+    {
+      "id": "R5",
+      "status": "BLOCKED",
+      "missing": "Preserved V4-only graph and Access-proven safe reads or closed tenant, accepted forward plan"
+    }
+  ],
+  "audit": {
+    "OPS-005": {
+      "status": "BLOCKED",
+      "missing": "Post-write outcomes, original-key lookup and zero duplicate sends on replay"
+    },
+    "OPS-020": {
+      "status": "PARTIAL",
+      "historicalRestoreReceipt": "mb4-093-synth-a-01",
+      "missing": "Post-write checkpoint/delta preservation and exact recovered readback"
+    },
+    "QA-045": {
+      "status": "BLOCKED",
+      "execution": "NOT_RUN",
+      "observedReleaseArtifacts": [],
+      "observedReleaseResults": [],
+      "missingOwners": {
+        "MB4-099": "Admitted immutable manifest binding exact source/target, contracts, lock, images, SDK/Web assets, migrations and native runtimes",
+        "MB4-021": "Matching exact upgrade/smoke/rollback profile with fresh isolated databases and volumes",
+        "MB4-097": "Per-component probes, measurements and approved budgets for the exact bundle"
+      }
+    },
+    "live": {
+      "status": "blocked_external",
+      "owner": "owner"
+    }
+  }
+}

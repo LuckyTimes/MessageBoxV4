@@ -1,0 +1,88 @@
+{
+  "task": "MB4-033",
+  "status": "SHARED_TEST_TYPES_PASS_ESLINT_FAIL_FIVE_ERRORS_STOPPED_NO_CORRECTIONS",
+  "at": "2026-11-12T11:59:39.968481+00:00",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "go": {
+    "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/shared-test-quality-go.json",
+    "sha256": "f9c55e0d917ec204295874c24e38d5ac134e60d751fd70e08cd07007a2bd7a21",
+    "bytes": 3243
+  },
+  "retainedProductionGates": {
+    "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-033-shared-production-gates-result.json",
+    "sha256": "89d9b851feb98602860e1749c587152e18f0341ac396042a0fde46ade4a7bc80",
+    "bytes": 5949
+  },
+  "stages": [
+    {
+      "command": "printf '%s\\n' 'set -eu' 'pnpm exec tsc --noEmit -p apps/api/tsconfig.test.json' | make -C prog SHELL=/bin/sh sh",
+      "exit": 0,
+      "result": "PASS",
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-033/resume-20261112-p3/shared-test-types-1.log",
+        "sha256": "f874ce162d0a18864c18f6e274b53933daae24c6a03e29217240489a85071425",
+        "bytes": 571
+      }
+    },
+    {
+      "command": "printf '%s\\n' 'set -eu' 'pnpm exec eslint apps/api' | make -C prog SHELL=/bin/sh sh",
+      "exit": 2,
+      "result": "FAIL",
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-033/resume-20261112-p3/shared-api-eslint-1.log",
+        "sha256": "135c1eafd5944988823e724ec2dde1606ff51667bdb7ab4e6ffdc1e7af2acf9c",
+        "bytes": 1654
+      }
+    }
+  ],
+  "errors": [
+    {
+      "owner": "MB4-033",
+      "path": "prog/apps/api/test/fixtures/contact-phone-capture.ts",
+      "line": 37,
+      "rule": "@typescript-eslint/no-extraneous-class",
+      "detail": "Empty genuine Nest fixture module class after imperative decorators; suggest implemented Nest lifecycle like existing fixture, root assignment required."
+    },
+    {
+      "owner": "MB4-030",
+      "path": "prog/apps/api/test/fixtures/tenant-infrastructure.ts",
+      "line": 100,
+      "rule": "@typescript-eslint/prefer-optional-chain"
+    },
+    {
+      "owner": "MB4-030",
+      "path": "prog/apps/api/test/fixtures/tenant-infrastructure.ts",
+      "line": 120,
+      "rule": "@typescript-eslint/explicit-module-boundary-types"
+    },
+    {
+      "owner": "MB4-030",
+      "path": "prog/apps/api/test/integration/tenant-infrastructure.spec.ts",
+      "line": 36,
+      "rule": "@typescript-eslint/no-confusing-void-expression"
+    },
+    {
+      "owner": "MB4-030",
+      "path": "prog/apps/api/test/integration/tenant-infrastructure.spec.ts",
+      "line": 171,
+      "rule": "@typescript-eslint/no-confusing-void-expression"
+    }
+  ],
+  "pins": {
+    "before": {
+      "path": "prog/.cache/messagebox-v4/MB4-033/resume-20261112-p3/shared-test-quality-before.json",
+      "sha256": "2a6336169976ceff805770a7f127c3ee8f3cc7b5a725012ccb82d8ae41e50eca",
+      "bytes": 136397
+    },
+    "after": {
+      "path": "prog/.cache/messagebox-v4/MB4-033/resume-20261112-p3/shared-test-quality-after.json",
+      "sha256": "2a6336169976ceff805770a7f127c3ee8f3cc7b5a725012ccb82d8ae41e50eca",
+      "bytes": 136397
+    },
+    "count": 999,
+    "drift": [],
+    "production398AndDist451Unchanged": true
+  },
+  "action": "Stopped; no source correction/rerun. Root assigns after current030DB lease. No whole check/build/contracts/types repeated; no test/runtime/DB in this window. Capture2 prior PASS retained, no full qualityPASS."
+}

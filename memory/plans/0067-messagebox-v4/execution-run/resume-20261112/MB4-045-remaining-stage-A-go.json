@@ -1,0 +1,39 @@
+{
+  "task": "MB4-045",
+  "at": "2026-11-13T17:23:11.691093+00:00",
+  "status": "STAGE_A_GO",
+  "executor": "/root/finish_mb4_045",
+  "maxConcurrent": 1,
+  "goal": "Full own045 remaining implementation; stageA safe adminCRUD/catalog/rename; lifecycle exposure after atomic Messaging cancellation.",
+  "paths": [
+    "memory/decisions/0067-045-account-lifecycle-coordination.md",
+    "packages/contracts/src/messagebox/provider-accounts.ts",
+    "packages/contracts/src/index.ts",
+    "apps/api/src/modules/connections/application/provider-accounts.ts",
+    "apps/api/src/modules/connections/infrastructure/persistence/drizzle-provider-accounts.repository.ts",
+    "apps/api/src/modules/connections/infrastructure/provider-accounts-adapter.ts",
+    "apps/api/src/modules/administration/application/provider-account-administration.use-case.ts",
+    "apps/api/src/modules/administration/presentation/provider-accounts.controller.ts",
+    "apps/api/src/modules/administration/administration.module.ts"
+  ],
+  "publicRoutes": [
+    "GET/POST /api/v1/provider-accounts",
+    "GET/PATCH /api/v1/provider-accounts/:id"
+  ],
+  "invariants": [
+    "server tenant and UUID",
+    "genuine cookie currentadmin and mutationCSRF",
+    "bounded tenant catalog",
+    "safeDTO no bindingcredentials",
+    "CASrename",
+    "preserve044publicdisabled=noGET",
+    "no schema deltaA"
+  ],
+  "nativeDeclaration": {
+    "source": "V3 pinnedc5148946340d06c9549ea3a539daab723c88fad5 solutions/messagebox/service/src/Transport.php",
+    "stop": "POST /v1/accounts/{encodedNativeId}/auth body actionstop fields{}; explicit lifecycle_stop; ACKstate disconnected",
+    "readOnlyExtensionAuthorized": true
+  },
+  "next": "Exact B–E stages to review while A executes; no future047outbox/SDK implementation scope expansion",
+  "taskComplete": false
+}

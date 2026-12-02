@@ -1,0 +1,113 @@
+{
+  "task": "MB4-020",
+  "status": "ABI_PROPOSAL_READY_NO_IMPLEMENTATION",
+  "revision": "terminal-r1",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "requestedModel": "gpt-6-astra/medium",
+  "actualRuntimeAttestation": false,
+  "authorization": "Read-only source plus own report. No source/runtime lease; MB4-033 runtime ownership respected.",
+  "history": "Prior foundation acceptance and attempts retained unchanged. This is only finite self-mutation integration extension.",
+  "proposalInput": {
+    "path": "prog/memory/plans/0067-messagebox-v4/execution-run/completion-20261111/MB4-025-self-mutation-proposal.json",
+    "sha256": "f179a05b1db849d595a015598f9a4e78738d5b05bf60dde6cf11435dc68e2eea"
+  },
+  "findings": [
+    "Ordinary PostgresTransactionRunner calls admission revalidate before work and again before COMMIT; self revision changes invalidate its original session authority. Do not change this runner.",
+    "Existing LocalAuthTerminationWorkflow requires original active membership and original credential/auth/membership revisions even after revoke; cannot reuse that owning workflow for self-disable/password change.",
+    "Existing RLS local_auth_sessions_revoke requires tenant predicate, empty control_purpose and terminate+exact session_write_sha256 in both USING and WITH CHECK. INSERT remains activate-only. No schema/grant delta indicated by static source.",
+    "findCurrent constrains tenant, session ID and token_hash and returns DB expiry; revokePredecessor updates only matching tenant/token with revoked_at IS NULL but returns no row count. Owning026 must verify exact poststate rowVersion+1 and revoked outcome; never assume an update occurred.",
+    "ScopeRegistry.entry denies unknown/closed/aborted/expired scope. Terminal verifier must additionally assert unchanged original scope, tenant/actor and exclusive rank10 tenant-authority fence."
+  ],
+  "ownedPaths": [
+    "prog/apps/api/src/platform/database/identity-terminal-mutation.ts",
+    "prog/apps/api/src/platform/database/identity-terminal-mutation.adapter.ts",
+    "prog/apps/api/src/platform/database/database.module.ts",
+    "prog/apps/api/test/integration/identity-terminal-mutation.spec.ts"
+  ],
+  "abi": {
+    "importPath": "#platform/database/identity-terminal-mutation",
+    "declarations": [
+      "abstract class IdentityTerminalMutationWorkflow { abstract resolve(intent: unknown): TrustedTenantBinding; abstract sessionDigest(intent: unknown): string; abstract revalidate(scope: TransactionScope, intent: unknown): Promise<void>; abstract execute(scope: TransactionScope, intent: unknown): Promise<void>; abstract finish(intent: unknown): void; }",
+      "abstract class IdentityTerminalMutationRegistration { abstract registerIdentityTerminalMutation(workflow: IdentityTerminalMutationWorkflow): void; }",
+      "abstract class IdentityTerminalMutationPort { abstract execute(intent: unknown, signal?: AbortSignal): Promise<void>; }"
+    ],
+    "registration": "PinnedIdentityTerminalMutation permits same singleton registration idempotently and rejects a different instance; missing registration fails closed. Only port and registration exported by DatabaseModule.",
+    "executor": "PostgresIdentityTerminalMutation owns a private PostgresTransactionRunner and TenantAdmissionRegistry. No callback, SQL, arbitrary lock, bypass flag, revisions or response object in public execute. randomUUID operation; exactly rank10 namespace tenant-authority tenantId/resourceId=trusted tenant, exclusive. Default one attempt; no dbOnlyAttempts/retry.",
+    "oneShot": "Require non-null object intent; mark claimed synchronously in private WeakSet before resolve/checkout/await. Never remove claim, so spent or concurrent replay fails before checkout. Rejected duplicate MUST NOT call finish, since it does not own the first invocation. First accepted invocation encloses resolve, validation and runner in try/finally.",
+    "binding": "Capture immutable trusted binding and valid lowercase hex64 digest for this invocation; on each verifier call resolve/digest must match captures. Both admission calls must receive same live scope object. Check ScopeRegistry.entry, childActive=false, actor/tenant match and exclusive rank10 fence; transaction-local session_action=terminate and session_write_sha256=original digest only. No mode promotion, control purpose, new session insertion or token swap.",
+    "workflow": "025 owns registered composition and opaque state: initial revalidation calls026 original-authority verification; execute performs actual027 permission before025 identity change, mandatory022 audit and026 session termination. Phase applied is private and only set after every required operation. Final revalidation uses025 exact own-produced receipt plus026 exact terminal session and unchanged active workspace. No caller boolean or expected revision can select applied phase.",
+    "cleanup": "finish is synchronous, idempotent and required not to throw, but this signature alone is insufficient. Adapter invokes it once in finally for each claimed invocation through defensive try/catch; cleanup exception cannot replace original error and cannot reject a known successful commit. Adapter emits only constant safe diagnostic (no intent,error payload or secrets) if cleanup violates contract. Claimed WeakSet remains retired regardless of finish outcome. Owning workflow finish deletes all intent/receipt/proof state and marks retained state references finished before deleting; methods recheck liveness after awaits and never recreate deleted state. No asynchronous cleanup requiring DB access.",
+    "publication": "Port resolves void only after known COMMIT.025 can keep separate safe immutable response projection during execute, return it only after await port.execute resolves; finish must invalidate capabilities without deleting the response value. No precommit callback or cookie publication. Keep ordinary name-only semantics: owning025 receipt determines whether authority changed; if unchanged, require original session unchanged at final validation and do not emit expiry.",
+    "errorSemantics": "Known precommit/definite COMMIT rejection rolls back, rejects and retires intent; any new attempt requires fresh preparation/authority. Unknown COMMIT remains CommitUnknownError unchanged and is never replayed. Cleanup failures are diagnostics only; no success result on unknown.026/025 HTTP boundary handles authoritative recovery without blind replay and only publishes success-cookie expiry after confirmed commit."
+  },
+  "ownerHandoffs": {
+    "MB4-025": "Own composition, membership poststate receipt, safe response storage, actual027 permission and022 audit; preserve ordinary-runner rollback baseline. Receipt exact scope+self actor+before/after config/revision/enable/role/credential authority; finish revokes all capabilities, including late continuations. No cross-module deep imports.",
+    "MB4-026": "Own original cookie+CSRF evidence/private original proof and terminal session facade. Verify exact original session IDs, actor, tenant, membership, digest, CSRF evidence, expiry and revisions; after authority-changing mutation require exact original session record with rowVersion+1 and revoked state while025 receipt verifies changed member. Unchanged name-only keeps original row version/revocation. Own original-proof invalidation and idempotent no-throw finish.",
+    "coordinator": "Accept exact ABI and four source/test paths, serialize database.module and identity composition ownership, then grant020 source/runtime lease. No new migration proposed."
+  },
+  "targetedChecks": [
+    {
+      "owner": "020",
+      "case": "real DB successful finite transaction",
+      "assert": "same backend/scope; exact current session revoke and technical effect atomic; revalidate called before/after work; no returned success before known COMMIT"
+    },
+    {
+      "owner": "020",
+      "case": "actual application-role RLS",
+      "assert": "terminate permits own digest UPDATE only; wrong same-tenant token untouched; foreign-tenant token untouched; INSERT under terminate denied; unscoped/ordinary session UPDATE denied; unchanged catalog/grants"
+    },
+    {
+      "owner": "020",
+      "case": "registration/intents",
+      "assert": "missing/replaced registration, forged intent, mutable binding/digest, malformed digest, replay and simultaneous same intent denied before unauthorized writes; duplicate rejection does not finish first running intent"
+    },
+    {
+      "owner": "020",
+      "case": "scope authority",
+      "assert": "copied/closed/expired/aborted scope, different actor/tenant, absent X fence, child scope and a changed second-call scope rejected; no stale continuation writes"
+    },
+    {
+      "owner": "020",
+      "case": "workflow/final-verifier failures",
+      "assert": "throw during execute or final validation rolls back all effects; finish once; scope closed and same connection reuse has empty action/digest/tenant"
+    },
+    {
+      "owner": "020",
+      "case": "commit outcomes and cleanup",
+      "assert": "actual fault-injection harness known rejection versus ACK-loss unknown classification retained; finish throwing cannot mask original rejection/CommitUnknownError or turn acknowledged commit into failure; retired intent cannot run again"
+    },
+    {
+      "owner": "020",
+      "case": "abort during awaited workflow",
+      "assert": "scope becomes unusable, late continuation cannot perform writes/recreate capabilities; finish idempotent; no automatic retries"
+    },
+    {
+      "owner": "020",
+      "case": "targeted unchanged regressions",
+      "assert": "ordinary transaction self-change still rolls back; existing local-auth activation/logout admission still behaves unchanged"
+    },
+    {
+      "owner": "025/026",
+      "case": "full owning integration",
+      "assert": "compiled login->self password/reset/disable/role mutation, exact receipt tamper/replay checks, sole owner and concurrent dual-owner protection, name-only session preservation, suspend/revoke ordered barriers, per-stage SQL rollback, safe HTTP/cookie recovery"
+    }
+  ],
+  "plannedRuntimeCommand": "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -C prog test F=apps/api/test/integration/identity-terminal-mutation.spec.ts TASK_ID=MB4-020 RUN_ID=terminal-r1-1 SEED=MB4-020-terminal-r1'",
+  "runtimeChecks": "NOT RUN. Command planned only after source/runtime lease and fixture admission. Scoped lint/types and composition check required then; no full-suite freshness rerun.",
+  "inputHashes": {
+    "prog/apps/api/src/platform/database/local-session-termination.ts": "7194035195ce191a9f1c510d0a5121563af93dbe77cba4b41168fd92c07d297e",
+    "prog/apps/api/src/platform/database/local-session-termination.adapter.ts": "70395d8c30f609e28a1fcc5487ee6e5688e93dedbd0aa015447d79e6115d5a42",
+    "prog/apps/api/src/platform/database/transaction-runner.adapter.ts": "665f5e761b3e39dda9b936c30de126c524fe081661ea422b4117b2a9e024d05b",
+    "prog/apps/api/src/platform/database/database.module.ts": "feaa67076ad07b66d6ce08d5487cd47894064644df5f7813a894ca9b93d59a8b",
+    "prog/apps/api/src/platform/database/transaction.ts": "d6a33ea56e0611e3786422c21034930be261e51701514b7bc788d9c5dc32eb6f",
+    "prog/apps/api/src/modules/identity/infrastructure/persistence/local-auth.table.ts": "b0db46c1c6efa99f2a775088cb9cb6ca76e06d63b6405108a13b8daed1d98ca8",
+    "prog/apps/api/src/modules/identity/infrastructure/persistence/drizzle-local-auth.repository.ts": "ad3f5d77826afd0e43e84f6d79911ab44d51cab85d1a0267dfeb918998519c41"
+  },
+  "limitations": [
+    "No runtime or source implementation in this stage.",
+    "Playbook v3/v3.1 absent in root; recorded absence also in approved project brief.",
+    "rg unavailable on local; used grep/sed after failed rg.",
+    "Current dedicated task scope does not repeat prior accepted foundation checks."
+  ]
+}

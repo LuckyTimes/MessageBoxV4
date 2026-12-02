@@ -1,0 +1,92 @@
+services:
+  browser:
+    image: sha256:208be842b5472d41448ac8d54391719046cfd3c3fa9e84a5bd9e3cf71fea89b3
+    platform: linux/amd64
+    build:
+      context: .
+      dockerfile: docker/verification/browser.Dockerfile
+      network: host
+    profiles: [verification]
+    pull_policy: never
+    user: '${HOST_UID}:${HOST_GID}'
+    working_dir: /workspace
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - seccomp=./docker/verification/browser-seccomp-sandbox.json
+    shm_size: 1gb
+    cpus: 4
+    mem_limit: 6g
+    entrypoint: [/bin/sh, /workspace/docker/verification/messagebox-runners.sh]
+    command: [image-probe]
+    environment:
+      MESSAGEBOX_NODE_BINARY: /opt/messagebox-node/bin/node
+      PLAYWRIGHT_BROWSERS_PATH: /ms-playwright
+      PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+      HOME: /workspace/${MB4_RUN_DIR}/home
+      TMPDIR: /workspace/${MB4_RUN_DIR}/tmp
+      TMP: /workspace/${MB4_RUN_DIR}/tmp
+      TEMP: /workspace/${MB4_RUN_DIR}/tmp
+      XDG_CACHE_HOME: /workspace/${MB4_RUN_DIR}/cache
+      XDG_CONFIG_HOME: /workspace/${MB4_RUN_DIR}/config
+      XDG_RUNTIME_DIR: /workspace/${MB4_RUN_DIR}/runtime
+      MB4_RUN_DIR: ${MB4_RUN_DIR}
+    volumes:
+      - type: bind
+        source: .
+        target: /workspace
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ./${MB4_RUN_DIR}
+        target: /workspace/${MB4_RUN_DIR}
+        bind: {create_host_path: false}
+      - type: bind
+        source: ./${MB4_RUN_DIR}/tmp
+        target: /tmp
+        bind: {create_host_path: false}
+    networks: [verification-browser]
+  fixture-web-dev:
+    image: sha256:6d00ca9c1018b4f1cc45e11bb27439472e62c9fba9682a8a3b2f931b21c9fb53
+    pull_policy: never
+    platform: linux/amd64
+    user: '${HOST_UID}:${HOST_GID}'
+    working_dir: /workspace
+    command: [pnpm, --filter, '@app/web', run, dev]
+    environment:
+      HOME: /workspace/.cache/messagebox-v4/MB4-021/dev-home
+      __VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS: web-dev
+      API_PROXY_TARGET: http://api:3000
+      VITE_API_URL: /api
+    volumes:
+      - .:/workspace
+    networks:
+      verification-browser:
+        aliases: [web-dev]
+  fixture-api:
+    image: ${MB4_API_IMAGE:-messageboxv4-api:verification}
+    pull_policy: never
+    platform: linux/amd64
+    environment:
+      NODE_ENV: test
+      PORT: '3000'
+      DATABASE_URL: postgres://synthetic:synthetic@127.0.0.1:1/synthetic
+      CORS_ORIGINS: ''
+    networks:
+      verification-browser:
+        aliases: [api]
+  fixture-web:
+    image: ${MB4_WEB_IMAGE:-messageboxv4-web:verification}
+    pull_policy: never
+    platform: linux/amd64
+    networks:
+      verification-browser:
+        aliases: [web]
+networks:
+  verification-browser:
+    internal: true
+    name: messageboxv4-verification-browser
+    ipam:
+      config:
+        - subnet: 10.213.95.0/28

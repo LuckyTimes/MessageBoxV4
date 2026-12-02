@@ -1,0 +1,46 @@
+{
+  "task": "MB4-024",
+  "status": "DESIGN_READY_WAIT_SOURCE_RUNTIME",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "sourceChanged": false,
+  "runtimeRun": false,
+  "approvedPaths": [
+    "prog/apps/api/test/integration/platform-provisioning-recovery.spec.ts",
+    "prog/apps/api/test/fixtures/platform-provisioning-recovery.ts"
+  ],
+  "additionalPathRequested": "prog/apps/api/test/fixtures/platform-provisioning-recovery-child.mjs",
+  "pathReason": "Actual compiled AppModule child with IPC observation/fault hooks is separate responsibility from typed parent HTTP/DB orchestration; follows accepted023 fixture and keeps files under300 lines. Preserve existing11 spec/fixture unchanged where possible.",
+  "fixture": {
+    "parent": "Reuse openProvisioningHttpFixture for synthetic DB, actor seeding and stable deploymentId. Start dedicated compiled AppModule child with identical fixed test fingerprint key and origin. Provide post/restart/arm/wait-marker/release/close; restart only recovery child retains underlying DB/deployment/key/principal. Always stop children and rollback held admin transaction in finally; no DB reset/migration.",
+    "child": "Actual compiled AppModule, actual filter/logger and version prefix as accepted023 fixture. IPC allowlisted modes/UUID target only; deadline-bounded gates. Hooks wrap original method, forward args/results unchanged except explicit post-owner SQL failure. Restore originals on shutdown; no credentials in IPC/logs."
+  },
+  "cases": [
+    {
+      "id": "seeded-noClone",
+      "method": "Create A via real provisioning; seed A messaging.subjects/contact and local_auth_sessions under existing constraints. Capture row fingerprints for A users/membership/password/auth/contact/access state. Create B with different password. Assert B zero A content/auth and exactly own owner/membership/credential; A fingerprints unchanged; B password matches B and A password mismatches B. No unsupported provider/message tables invented.",
+      "scope": "Existing supported resources only; downstream feature parity mapped, not falsely passed."
+    },
+    {
+      "id": "restart-replay",
+      "method": "Complete request using recovery child, discard/consume response, record exact durable IDs/counts; stop/restart same child env on same synthetic DB; replay same payload/actor; same IDs and one ledger/workspace/user/membership/credential/policy/change intent. Keys of all responses exactly operationId/tenantId/ownerId/state; no password/token returned. Existing main child is not used for assertion."
+    },
+    {
+      "id": "post-owner-realSQL",
+      "method": "Wrap actual InitialOwnerFacade.create on app provider. Await original successful create/revalidate and obtain actual tenant/principal binding from ProvisioningCompletionPort from platform-provisioning.ts. For one armed target principal, emit owner-created marker containing safe tenant/owner IDs then execute SELECT 1/0 through actual DATABASE.resolve(scope,{tenantId,actorId:principalId}). This creates genuine PG22012 in SAME owning business transaction after persisted owner and before Access initialization; no fake exception, no fake receipt. Expect503 safe error; assert reserved ledger retains IDs, zero workspace/users/memberships/password_credentials/policies/authority/change rows for target; retry unarmed succeeds once with reserved IDs.",
+      "note": "Actual exported token ProvisioningCompletionPort.requireProvisioning(scope) supplies binding; no caller authority or receipt fabrication."
+    },
+    {
+      "id": "grant-revoke-wins-race",
+      "method": "Wrap workflow.createIntent only to pause after original authenticated password preparation before returning intent; emit prepared marker. Parent acquires actual exclusive rank5 principal advisory lock via same numeric pair derived from exported platformPrincipalLock. Resume child; wrap PostgresAdvisoryLocks.acquire query observer and require actual pg_try_advisory_xact_lock_shared same pair returns acquired=false (do not forge result). Parent updates grant enabled=false plus grant_revision and commits under lock before deadline. Pending route then fails current revalidation; assert no ledger/tenant/owner created and replay denied. This tests revocation between verified request and reserve using actual stale proof and real locking.",
+      "limits": "800ms marker /900ms held-lock release matches existing1s lock budget; cleanup release always. Does not claim separate revoke administration API acceptance. Observer never changes SQL/result or authority."
+    },
+    {
+      "id": "suspended-replay",
+      "method": "Provision then actual PATCH lifecycle suspended with expectedRevision2. Replay provisioning same key, assert stable IDs and exact unchanged stored suspended state/revision/counts; response state=active is historical operation outcome, not live readiness. Link current023 actual data-plane denial proof; optionally use accepted026 authenticated admission if needed without reimplementing auth."
+    }
+  ],
+  "bootstrapDisposition": "Use completion MB4-024-recovery-decision explicit superseding caller-password contract. No bootstrap token emitted/tested or new invite/reset feature. Link exact026 local login readiness independently.",
+  "remainingExternal": "Need exact025 owner and last-owner accepted facts; extra employee management UI/features remain downstream.020 errors/unknown-commit/deadlock evidence supports foundation but must map exact adapter and route closure rather than declare unexecuted HTTP fault PASS.",
+  "verification": "After explicitGO only: exact source/dist/contracts/schema manifests before/after; make scoped lint/typecheck for added fixture/spec; one unique recovery spec Make test run; changed fixture closure determines whether old11 rerun warranted (otherwise preserve exact current11). No rebuild if compiled production closure unchanged."
+}

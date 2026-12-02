@@ -1,0 +1,23 @@
+{
+  "task": "MB4-037",
+  "at": "2026-11-13T07:59:01.896463+00:00",
+  "receipt": {
+    "path": "prog/.cache/messagebox-v4/MB4-037/C10-P3-source-quality-receipt.json",
+    "sha256": "b4ad5c14fe1fb27070e9775ce249959fd55372643b0cdc1c456bd6074d6db1a1"
+  },
+  "currentDescriptorsAtReview": 15,
+  "mismatches": 0,
+  "sourceQuality": "Types/strict/build PASS001 retained",
+  "reviewStatus": "REQUIRED_SOURCE_CORRECTION_BEFORE_GEN_RUNTIME",
+  "actualFinding": "Mutationproof is scope-bound in CurrentLocalAuthentication.bindMutationScope147–155/reference163. Current C driver prepared one mutationintent then discoveryCOMMIT and fullrun reuse invalid closed proof; all commands fail.",
+  "approvedPath": "apps/api/src/modules/messaging/application/contact-binding-transaction.ts",
+  "correction": "Fresh separate LocalMutationSession intent per discovery transaction and per fullattempt, from same original frozenheaders; each prepare/try/finallyfinish. Original immutablecommand/hash/key retained, finalCSRF eachscope. Three bounded replans get fresh proofs.",
+  "forbidden": [
+    "Weakening identity scope binding",
+    "Sharing mutation/terminalproof acrossscopes",
+    "Reading callerheaders afterawait",
+    "Newauthregistry/fakeproof",
+    "GEN/runtime before correctedquality"
+  ],
+  "Dsource": "May complete independent reviewedinventory; no GENAPPLYruntime"
+}

@@ -1,0 +1,88 @@
+{
+  "task": "MB4-033",
+  "status": "N2_SCOPE_APPROVED_AWAIT_API027_RELEASE",
+  "at": "2026-11-12T08:01:33.239590+00:00",
+  "proposal": {
+    "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-033-N2-readiness.json",
+    "sha256": "05c7f77eeb81b83a795db02b94d0c668088da7885f5b282d582de98a268a9146"
+  },
+  "paths": [
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/contact.facade.ts",
+      "reason": "Finite internal ContactFacade/ContactCard/CreateInput and narrow abstract ContactCardReader DI port; no ORM or HTTP types."
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/current-contact.facade.ts",
+      "reason": "Same-scope create wrapper captures input, derives genuine local binding, delegates existing CreateContactOperation and requests exact current card."
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/infrastructure/persistence/contact-card.query.ts",
+      "reason": "Actual own-table one-statement card read with original opaque AccessRead plan/current subject ACL/version and final authority+scope checks."
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/infrastructure/persistence/contact-list.query.ts",
+      "reason": "Export existing currentSubjectAccess SQL predicate for same-owner reuse; no copy/simplification or change to list semantics."
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/messaging.module.ts",
+      "reason": "Serialized internal facade/reader provider wiring; no module exports or new controller."
+    },
+    {
+      "path": "prog/apps/api/test/fixtures/contact-facade.ts",
+      "reason": "Genuine existing Access/DB fixture composition, planned subject scopes and bounded own synthetic cleanup; keeps spec below300."
+    },
+    {
+      "path": "prog/apps/api/test/integration/contact-facade.spec.ts",
+      "reason": "New finite same-transaction card/authority/rollback tests only, not rerun accepted list suites."
+    }
+  ],
+  "contract": {
+    "card": "Readonly ContactCard {id:string, displayName:string, phones:ContactPhones, subjectVersion:number}. Exactly these fields; no tenant/group/owner/session/account/history/capability grant or identities included.",
+    "find": "ContactFacade.find(scope:TransactionScope, plan:unknown, contactId:string):Promise<ContactCard|null>. Plan must be original opaque same-scope AccessReadFacade token; raw/copied CheckedAccessReadPlan data is never authority.",
+    "create": "ContactFacade.create(scope:TransactionScope, proof:unknown, input:{contactId:string,displayName:string,phones:unknown,groupId?:string|null,correlationId:string}):Promise<ContactCard>. Workflow creates UUID before planning transaction. No tenant/actor/role parameter. Copy Contact.create snapshot and optional group/correlation before first await; authenticate original proof via LocalAuthenticationFacade and existing CreateContactOperation; create audit UUID/time before stage await. No nested TransactionRunner.run/commit or independent transaction.",
+    "readerPort": "Internal ContactCardReader.find(scope,plan,contactId) plus findCurrent(scope,proof,contactId). The latter resolves genuine AccessFacade context and AccessReadFacade plan then calls same query for the just-created row; this avoids returning hardcoded version0 and keeps facade constructor <=4dependencies. Query implementation constructor: TransactionRunner,TenantDatabase,AccessFacade,AccessReadFacade (4); current facade: LocalAuthenticationFacade,CreateContactOperation,ContactCardReader (3). No application->infrastructure import.",
+    "null": "Only actual missing, foreign, non-contact or currently-hidden valid UUID returns null uniformly. Forged/copied/cross-scope/closed authority throws existing AccessDenied/authoritative-owner error; dependency/invalid projection throws DatabaseUnavailableError. Invalid UUID is InvalidContactError before SQL, no resource metadata.",
+    "createResultNull": "After successful staged create, findCurrent must return same exact created ID; unexpected absence is dependency failure and aborts outer transaction, never null/success. Group grant guarantees eligible manager group; admin NULLgroup remains visible. No claim/start/bind/send.",
+    "locks": "find requires genuine T10 shared-or-exclusive tenant-authority plus caller-preplanned same-subject30shared-or-exclusive fence. create requires T10S/X and subject30X; caller preplans complete sorted bind source/target locks. No upgrades, late earlier-ranked locks, automatic restart, tenant change or lock acquisition by facade.",
+    "query": "One SQL statement over messaging.subjects+contacts, filtered by requestedid,tenant,kindcontact and reused currentSubjectAccess. Select actual subjects.version and safe card fields only. Parse UUID/phones/version using existing resource schemas within infrastructure; freeze/deepcopy phone graph. AccessReadFacade revalidate before query and after final await; reassert same scope/fences before returning. No raw SQL/public facts callback or foreign-schema join.",
+    "di": "Bind ContactCardReader->PostgresContactCardReader and ContactFacade->CurrentContactFacade inside MessagingModule only. Existing controllers/composition/exports unchanged; same-owner consumers import application facade internally.",
+    "scopeNoChanges": [
+      "HTTP/public contract/resource DTOs",
+      "packages/contracts/index",
+      "messaging/index.ts",
+      "Access source/facades",
+      "Identity source",
+      "repository/schema/migrations",
+      "existing list/create endpoints",
+      "bind/session/history/provider semantics",
+      "shared Make/runners",
+      "global queue/dashboard/status"
+    ]
+  },
+  "checks": [
+    "Current permitted group and admin card reads return only finite fields and actual canonical subjectVersion; same-tenant hidden, foreign and missing contact UUID all return null.",
+    "NULL currentgroup requires actual same-subject permitted-account conversation; no raw account list/subject ID bypass. Noncontact subject is not contact card.",
+    "Forged/copied/other-scope read plan and closed scope deny without query projection; subject30 fence absence denies before sensitive lookup.",
+    "Successful create inside caller-owned T10S+subject30X returns same ID and current card, then outer commit persists exactly one subject/contact/audit; no conversation/responsibility/message.",
+    "Outer mandatory-stage failure after successful contact create rolls back all new subject/contact/audit rows; no orphan card.",
+    "Missing subject30X and foreign/copied original proof deny before business writes; original group grant denial leaves no rows.",
+    "Nested phones/group input mutation after first await cannot change captured staged card/target; no new merge/idempotency policy.",
+    "Current authority failure/revision change at post-query await rejects response; actual same-scope/lock/DB evidence, not permission-data stub."
+  ],
+  "commands": [
+    "make -C prog SHELL=/bin/sh mb4-api-check",
+    "make -C prog SHELL=/bin/sh test F=apps/api/test/integration/contact-facade.spec.ts TASK_ID=MB4-033 RUN_ID=<new-unique-N2-run> SEED=MB4-D10-1"
+  ],
+  "referenceChecks": 33,
+  "referenceDeltas": [],
+  "decision": "Approve exact7paths incl dedicatedfixture instead of unnecessarypublicindexexport; both037/054sameMessagingowner. Internalfinitecard only/opaque genuineplan, oneSQL currentACL+canonicalversion, preplannedT10+subject30fences, createexactstagedoperation in callertransaction/rollback audit; no nestedcommit or grantfromrawfacts. No HTTP/schema/contracts/newendpoint. Prior52+6+4PASS retained, no blanketlist rerun. N3owner/history/channeldetails remainsseparate.",
+  "activation": "NO source/runtime yet. Root must explicitly release027API/DB and issue lease activation reference. Before first source write reread exactcurrent AccessModule/index/proof publicsurface altered by027I2; keepknownapprovedsource deltas honest. Do not assume full027Done or timeelapsed is leaseGO.",
+  "boundary": {
+    "035": "Exact prior responsibility summary: outer null for hidden/missing subject; readable subject with hidden active historicalgroup => responsibility:null, not fabricated none/claimability. Actual noactive => state none; readableactive => state active with allowedowner/group/session. One sameownerSQL snapshot under T10+subject30 and same predicate. Requires scoped owner agreement/implementation, not full035Done.",
+    "037": "Channel references need actualtenant+subject conversation/account namespace/messenger/kind; rebind version/generation invalidation. Minimum card grant is not bind/history authority. No DTO invention now.",
+    "038": "Fixed explanatory history current-and-historical policy; no fake counts/timestamps/all-history permission. Requires actual finite owning contract, not cursor decoder as proof.",
+    "071": "Browser read-only details/channelkind/responsibility/historycopy remain downstream browser evidence; N2 does not close UI012.",
+    "legacyCompatibility": "Prior report mentions PHP number/key-order parity unresolved; N2 does not claim it closed."
+  },
+  "requiredReport": "Exactownchangedpaths/hashes/currentdeclaredclosure, newDBcasesandquality with uniqueRUN_ID/seed, attempts/defects/limitations; preserveallhistory/ownsyntheticcleanuponly. AllpermanentlocalSSH rules unchanged."
+}

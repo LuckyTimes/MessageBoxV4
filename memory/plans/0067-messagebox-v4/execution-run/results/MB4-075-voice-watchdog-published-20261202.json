@@ -1,0 +1,857 @@
+{
+  "task": "MB4-075",
+  "status": "blocked",
+  "executorOutcome": "BLOCKED",
+  "at": "2026-12-02T12:21:43.386254+00:00",
+  "worker": "term_902e932c-f315-468f-8160-35d195c8cf74",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+/prog",
+  "ssh": {
+    "alias": "taskstree-local",
+    "verified": true,
+    "fallback": "-F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes",
+    "defaultError": "Bad owner or permissions on /etc/ssh/ssh_config.d/20-systemd-ssh-proxy.conf"
+  },
+  "stageOutcome": {
+    "status": "PASS_LOCAL",
+    "criteria": [
+      "UI-023",
+      "QA-012",
+      "V01",
+      "V07",
+      "V08",
+      "V09"
+    ],
+    "scope": "Post-COMMIT original-key readback in the authorized cabinet after watchdog, and context invalidation",
+    "watchdogMs": 20001,
+    "sendUpstreamHttp": 202,
+    "watchdogSendAbort": "net::ERR_ABORTED",
+    "postCount": 1,
+    "originalKeyReadbacks": 1,
+    "originalKeyReadbackHttp": 200,
+    "originalKeyReadback": {
+      "composerRestored": true,
+      "automaticReadbackHttp": 200,
+      "cacheControl": "no-store",
+      "originalKeySha256": "e6ce91bd005717ffc818fa7bef91e84c5c7fcd86a266802af9dc0e9be33c5b2d",
+      "matchingSelectors": [
+        "subject_id",
+        "account_id",
+        "conversation_id",
+        "session_id",
+        "expected_version",
+        "expected_assignment_version",
+        "dialog_generation"
+      ],
+      "authorizationPaths": [
+        "/api/v1/auth/session",
+        "/api/v1/access/current",
+        "/api/v1/subjects",
+        "/api/v1/subjects/:id/session",
+        "/api/v1/subjects/:id/history",
+        "/api/v1/messages/outbound-policy"
+      ],
+      "originalReceiptMatched": true,
+      "refreshStartedAt": 1796213681098
+    },
+    "originalReceipt": {
+      "intent_id": "a86c608b-5b8e-4cd7-8468-19d6281f166e",
+      "message_id": "4e90942d-b602-4f13-acf4-2a80cf37980b",
+      "initial_attempt_id": "aee8d64a-82ec-4a73-9b2e-f8e6ffdb6d25",
+      "current_attempt_id": "aee8d64a-82ec-4a73-9b2e-f8e6ffdb6d25",
+      "status": "queued"
+    },
+    "outcome": "queued",
+    "additionalSendOrMediaWrites": false,
+    "oldKeyReadbacksByBoundary": {
+      "selection": 0,
+      "logout": 0,
+      "revoke": 0
+    },
+    "lost202Control": {
+      "postCount": 1,
+      "originalKeyReadbacks": 1,
+      "readbackHttp": 200
+    }
+  },
+  "fullCard": {
+    "status": "BLOCKED",
+    "blockers": [
+      {
+        "criteria": [
+          "V07",
+          "V08"
+        ],
+        "owners": [
+          "MB4-040",
+          "MB4-060",
+          "MB4-074"
+        ],
+        "remaining": "Carried from the MB4-060 owning receipt. Automatic original-key recovery for the earlier rolled-back Send after the transaction budget was exhausted is still open. The browser pass covers a committed Send.",
+        "evidence": {
+          "path": "memory/plans/0067-messagebox-v4/execution-run/results/MB4-060-cabinet-watchdog-original-send-20261202.json",
+          "sha256": "4dca42eb500d8490f64d24f2fcbcffad4673a76f9c4d81f74fafcaaa965a4903"
+        }
+      },
+      {
+        "criteria": [
+          "G02",
+          "UI-023",
+          "BE-026",
+          "V05",
+          "V10",
+          "V11"
+        ],
+        "owners": [
+          "MB4-060",
+          "MB4-009",
+          "MB4-102",
+          "MB4-021"
+        ],
+        "remaining": "MB4-060 remains a blocked direct dependency. D09 native Voice release admission and persistent runtime with the complete admitted lifecycle profile remain open.",
+        "evidence": {
+          "path": "memory/plans/0067-messagebox-v4/execution-run/results/MB4-060-cabinet-watchdog-original-send-20261202.json",
+          "sha256": "4dca42eb500d8490f64d24f2fcbcffad4673a76f9c4d81f74fafcaaa965a4903"
+        }
+      },
+      {
+        "criteria": [
+          "G01",
+          "UI-025"
+        ],
+        "owners": [
+          "MB4-061",
+          "MB4-059"
+        ],
+        "remaining": "Bind TGS/WAS provenance to the exact stored attachment digest and active access scope, verify protected positive delivery and the admitted renderer.",
+        "evidence": {
+          "path": "memory/plans/0067-messagebox-v4/execution-run/results/MB4-061-api-quality-published-20261202.json",
+          "sha256": "a8df5c04e9f6a337e293e7b9e3f3a807073e4c68afe6298771e6008529bb6bad"
+        }
+      },
+      {
+        "criteria": [
+          "M01",
+          "M02",
+          "M03",
+          "UI-024"
+        ],
+        "owners": [
+          "MB4-059",
+          "MB4-082",
+          "MB4-083",
+          "MB4-084",
+          "MB4-086"
+        ],
+        "remaining": "Verify stock full/dialog iframe describe, HEAD, GET/Range and foreign, expired, revoked grant denials in scoped runtime and browser composition.",
+        "evidence": {
+          "path": "memory/plans/0067-messagebox-v4/execution-run/results/MB4-086-a14-transfer-controls-published-20261202.json",
+          "sha256": "6202ed99ee09157df54590d341beb763584dc29279eaf79882e92677e9d95af3"
+        }
+      }
+    ]
+  },
+  "handoff": {
+    "recipient": "MB4-060",
+    "priorReceipt": {
+      "path": "memory/plans/0067-messagebox-v4/execution-run/results/MB4-060-cabinet-watchdog-original-send-20261202.json",
+      "sha256": "4dca42eb500d8490f64d24f2fcbcffad4673a76f9c4d81f74fafcaaa965a4903"
+    },
+    "acceptedScope": "Independent synthetic Chromium evidence for the committed Send after watchdog. Use this evidence to resolve the missing original-key browser readback for the committed case in the prior MB4-060 receipt.",
+    "primaryBrowserTrace": {
+      "path": ".cache/messagebox-v4/MB4-075/voice-watchdog-published-20261202/runs/watchdog/browser-results.json",
+      "sha256": "7a0218173db257de1652909d46fff430ccd602156b4aaae1ed9e31d00ee7a226"
+    },
+    "httpPostgresLedger": {
+      "path": ".cache/messagebox-v4/MB4-075/voice-watchdog-published-20261202/runs/watchdog/browser-ledger.json",
+      "sha256": "2b1aa8c073dac32ce1d97ab982c3622ccd638180c6c5ff809468ac03624d9ef5"
+    },
+    "browserProofSummary": {
+      "path": ".cache/messagebox-v4/MB4-075/voice-watchdog-published-20261202/verified-evidence.json",
+      "sha256": "6e005d1aeb8067bf71762de42e4010742635814068cfa6c23ef79f9233ac40c9"
+    },
+    "publishedFix": {
+      "path": "memory/plans/0067-messagebox-v4/execution-run/results/MB4-079-voice-watchdog-readback-20261202.json",
+      "sha256": "161766096ef92234da95c92df2d56f3ddbb1c2fb8bde8283a854fe67215f5c56"
+    },
+    "remainingInMB4-060": [
+      {
+        "criteria": [
+          "V07",
+          "V08"
+        ],
+        "owners": [
+          "MB4-040",
+          "MB4-060",
+          "MB4-074"
+        ],
+        "remaining": "Carried from the MB4-060 owning receipt. Automatic original-key recovery for the earlier rolled-back Send after the transaction budget was exhausted is still open. The browser pass covers a committed Send.",
+        "evidence": {
+          "path": "memory/plans/0067-messagebox-v4/execution-run/results/MB4-060-cabinet-watchdog-original-send-20261202.json",
+          "sha256": "4dca42eb500d8490f64d24f2fcbcffad4673a76f9c4d81f74fafcaaa965a4903"
+        }
+      },
+      {
+        "criteria": [
+          "G02",
+          "UI-023",
+          "BE-026",
+          "V05",
+          "V10",
+          "V11"
+        ],
+        "owners": [
+          "MB4-060",
+          "MB4-009",
+          "MB4-102",
+          "MB4-021"
+        ],
+        "remaining": "MB4-060 remains a blocked direct dependency. D09 native Voice release admission and persistent runtime with the complete admitted lifecycle profile remain open.",
+        "evidence": {
+          "path": "memory/plans/0067-messagebox-v4/execution-run/results/MB4-060-cabinet-watchdog-original-send-20261202.json",
+          "sha256": "4dca42eb500d8490f64d24f2fcbcffad4673a76f9c4d81f74fafcaaa965a4903"
+        }
+      }
+    ]
+  },
+  "dispatchProvenance": {
+    "path": ".cache/messagebox-v4/MB4-075/voice-watchdog-published-20261202/provenance.json",
+    "sha256": "9d6cc2a285092e64fee62eb16176a31e99942685b4b198b718f58744e108eaed"
+  },
+  "inputReceipts": {
+    "MB4-009": {
+      "path": "memory/plans/0067-messagebox-v4/execution-run/results/MB4-009-core-web-apk-packaging-provenance-20261202.json",
+      "sha256": "b0110d6150e1ba4e166b23eac7bec00ae3efca4128083618737440862b794f45"
+    },
+    "MB4-021": {
+      "path": "memory/plans/0067-messagebox-v4/execution-run/results/MB4-021-cold-sdk-workspace-repair-publication-20261129.json",
+      "sha256": "fed198e995dca30304004e95b374931098a198e5f1a5b268aadaac64c8c5f9b1"
+    },
+    "MB4-040": {
+      "path": "memory/plans/0067-messagebox-v4/execution-run/results/MB4-040-consent-observation-regression-20261128.json",
+      "sha256": "4abba5978a10ee479bc047146e93ff24bb758797a6eb9f9fe37183d8f9c24ee9"
+    },
+    "MB4-058": {
+      "path": "memory/plans/0067-messagebox-v4/execution-run/results/MB4-058-own-attachment-executor-done-current-gateway-20261129.json",
+      "sha256": "eab1ec0fa3fac6480ee02021edddb7ab3dddf5147546c4fc342607bb34d45468"
+    },
+    "MB4-059": {
+      "path": "memory/plans/0067-messagebox-v4/execution-run/results/MB4-059-media-no-store-before-guard-correction-20261129.json",
+      "sha256": "b90b1ca8bf5d05246fa7573aa7ffd700f69d182706e8a832311e5b828cc168e4"
+    },
+    "MB4-060": {
+      "path": "memory/plans/0067-messagebox-v4/execution-run/results/MB4-060-cabinet-watchdog-original-send-20261202.json",
+      "sha256": "4dca42eb500d8490f64d24f2fcbcffad4673a76f9c4d81f74fafcaaa965a4903"
+    },
+    "MB4-061": {
+      "path": "memory/plans/0067-messagebox-v4/execution-run/results/MB4-061-api-quality-published-20261202.json",
+      "sha256": "a8df5c04e9f6a337e293e7b9e3f3a807073e4c68afe6298771e6008529bb6bad"
+    },
+    "MB4-067": {
+      "path": "memory/plans/0067-messagebox-v4/execution-run/results/MB4-067-cabinet-live-theme-correction-20261128.json",
+      "sha256": "508559f9813e9ff1e3e0c3063eec07da450753cff75ae1a4ec03dae5b7979b36"
+    },
+    "MB4-074": {
+      "path": "memory/plans/0067-messagebox-v4/execution-run/results/MB4-074-scoped-draft-and-document-metadata-correction-20261129.json",
+      "sha256": "bddec5bf6d21ebb56123c27537e602bff21578ae7bb1bfc6e9d2103720e2fb97"
+    },
+    "MB4-075": {
+      "path": "memory/plans/0067-messagebox-v4/execution-run/results/MB4-075-cabinet-voice-watchdog-20261202.json",
+      "sha256": "24a6c29fe3caf01647a3a708aa36988f5f8b0969bd6a5e2c2efe1e2f59042deb"
+    },
+    "MB4-079": {
+      "path": "memory/plans/0067-messagebox-v4/execution-run/results/MB4-079-voice-watchdog-readback-20261202.json",
+      "sha256": "161766096ef92234da95c92df2d56f3ddbb1c2fb8bde8283a854fe67215f5c56"
+    },
+    "MB4-082": {
+      "path": "memory/plans/0067-messagebox-v4/execution-run/results/MB4-082-owning-cabinet-current-browser-correction-20261129.json",
+      "sha256": "fb0a8701cc7f1ef9205c69ff69c64023c3a2989f03360b024a6cc1228951ca22"
+    },
+    "MB4-083": {
+      "path": "memory/plans/0067-messagebox-v4/execution-run/results/MB4-083-snapshot-discovery-fence-20261202.json",
+      "sha256": "39daa32d0bfe19984770f6906fe030c9fc8e945ee2fbde00f1f7a0bb5256b4da"
+    },
+    "MB4-084": {
+      "path": "memory/plans/0067-messagebox-v4/execution-run/results/MB4-084-a14-published-20261202.json",
+      "sha256": "5efa3a9b208558cc1389c4114881783df32d4c527fea78c41469621f447e7468"
+    },
+    "MB4-086": {
+      "path": "memory/plans/0067-messagebox-v4/execution-run/results/MB4-086-a14-transfer-controls-published-20261202.json",
+      "sha256": "6202ed99ee09157df54590d341beb763584dc29279eaf79882e92677e9d95af3"
+    },
+    "MB4-102": {
+      "path": "memory/plans/0067-messagebox-v4/execution-run/results/MB4-102-max-owning-generation-wiring-synthetic-candidate-20261130.json",
+      "sha256": "18c372af1c6f39fcce2717e0c8307d826e2e1772c46e806ee7cd63d60fbb84f4"
+    }
+  },
+  "productFilesChanged": [],
+  "publishedSourcesMatchedBeforeAndAfter": [
+    {
+      "path": "apps/web/src/features/composer-ui/model/scoped-state.ts",
+      "sha256": "363ae0c25e69b670754d9583bd22d141b91ab1c0711b1a00cf1b0df2be128ad5"
+    },
+    {
+      "path": "apps/web/src/features/composer-ui/model/use-state.ts",
+      "sha256": "5d7e1e3b45c8eac48946af97e7fef9293df8c17bc0c84f393b418d3e92a43103"
+    },
+    {
+      "path": "apps/web/src/features/freshness-ui/model/use-state.ts",
+      "sha256": "d6d64876bf641d1a6976f77fb43e012302ce952365c877ab3f3a397409bc6be7"
+    },
+    {
+      "path": "apps/web/src/pages/composer-ui/Page.tsx",
+      "sha256": "e401c9dd88202e2bc14de65ac1fbed1882600aeea1b6ae8aa4e0919daf681ec1"
+    },
+    {
+      "path": "apps/web/src/pages/freshness-ui/Page.tsx",
+      "sha256": "df38f4cfd40e0641f2160aed83da346134e3fcec24055e3449fcfc1a34e9c0a8"
+    },
+    {
+      "path": "apps/web/src/features/composer-ui/model/scoped-state.spec.tsx",
+      "sha256": "776a2560c1df803f3a9798d261e76cf2750d172a5a13ee752886d9f3a7e47542"
+    },
+    {
+      "path": "apps/web/src/pages/composer-ui/send-recovery.ts",
+      "sha256": "d77e711d1a9e6dd04713c9a8c5f3bc14165ff972f4e3822c90744a7a5674bdf8"
+    }
+  ],
+  "verificationRoot": ".cache/messagebox-v4/MB4-075/voice-watchdog-published-20261202",
+  "commands": [
+    "make -f .cache/messagebox-v4/MB4-075/voice-watchdog-published-20261202/verify.mk build-web RUN_ID=p2",
+    "make -f .cache/messagebox-v4/MB4-075/voice-watchdog-published-20261202/verify.mk quality RUN_ID=final",
+    "make -f .cache/messagebox-v4/MB4-075/voice-watchdog-published-20261202/verify.mk g02 RUN_ID=watchdog JIT=off FAULT=hold FORWARD=serial BOUNDARY=",
+    "make -f .cache/messagebox-v4/MB4-075/voice-watchdog-published-20261202/verify.mk g02 RUN_ID=selection JIT=off FAULT=hold FORWARD=serial BOUNDARY=selection",
+    "make -f .cache/messagebox-v4/MB4-075/voice-watchdog-published-20261202/verify.mk g02 RUN_ID=logout JIT=off FAULT=hold FORWARD=serial BOUNDARY=logout",
+    "make -f .cache/messagebox-v4/MB4-075/voice-watchdog-published-20261202/verify.mk g02 RUN_ID=revoke JIT=off FAULT=hold FORWARD=serial BOUNDARY=revoke",
+    "make -f .cache/messagebox-v4/MB4-075/voice-watchdog-published-20261202/verify.mk g02 RUN_ID=lost202 JIT=off FAULT=cut FORWARD=serial BOUNDARY=",
+    "python3 -B .cache/messagebox-v4/MB4-075/voice-watchdog-published-20261202/verify-evidence.py .cache/messagebox-v4/MB4-075/voice-watchdog-published-20261202 watchdog selection logout revoke lost202",
+    "sha256sum -c .cache/messagebox-v4/MB4-079/voice-watchdog-recovery-20261202/published.sha256",
+    "sha256sum -c .cache/messagebox-v4/MB4-075/voice-watchdog-published-20261202/web-build-inputs.sha256",
+    "cmp .cache/messagebox-v4/MB4-075/voice-watchdog-published-20261202/build/p2/web-dist.sha256 .cache/messagebox-v4/MB4-079/voice-watchdog-recovery-20261202/build/p1/web-dist.sha256"
+  ],
+  "verification": {
+    "browser": {
+      "browser": "156.0.8078.80",
+      "uid": 1000,
+      "sha256": "1bcad71ad1bff85955db13c6d8dd9f32374934d5a5cb079b526c46fb51f9bd97",
+      "admissionSha256": "480f9ae93c06ef21beebe0513b5d3be37b016b9876af970f8b36a23c9fa5cf62",
+      "syntheticWavSha256": "9db8e285edf3b046f29e6e090eb9c1978b5892ac6efe8462c721b6cb4be79180",
+      "sandbox": true
+    },
+    "apiWorkspace": ".cache/messagebox-v4/MB4-078/telegram-company-settings-ui-20261201/published01/workspace",
+    "compiledAppModule": {
+      "path": ".cache/messagebox-v4/MB4-078/telegram-company-settings-ui-20261201/published01/workspace/apps/api/dist/app.module.js",
+      "sha256": "bfa2c8dab99cfa5fccd37681b3c7c854d5d4f898ed71943825504f03865ef32e"
+    },
+    "privateWorkerSupervisor": {
+      "path": ".cache/messagebox-v4/MB4-060/private-worker-20261201/supervisor.py",
+      "sha256": "72b5f0c120f32e1bd2b75da50a30482e0af99f2b6380d7c755de5d383acfafb5"
+    },
+    "migrationBatch": {
+      "path": ".cache/messagebox-v4/MB4-020/generated-batch-078_001.json",
+      "sha256": "9fa907e987b474f6a7ed730c8311755f0c2a8abc0b16b5249ac3a9d0670335e8"
+    },
+    "browserCases": 15,
+    "httpPostgresCases": 5,
+    "privateWorkerJobsReaped": 10,
+    "runs": {
+      "watchdog": {
+        "run": "watchdog",
+        "browserCases": 3,
+        "httpPostgresCases": 1,
+        "databaseVersion": "18.6 (Debian 18.6-1.pgdg13+2)",
+        "migrations": 90,
+        "tablesInCensus": 69,
+        "queuedIntentCount": 1,
+        "atomicSendEffectsPerTable": {
+          "dialog_commands": 1,
+          "messages": 1,
+          "outgoing_outbox": 1,
+          "send_attempts": 1,
+          "voice_associations": 1,
+          "voice_descriptors": 1
+        },
+        "forwardedPosts": 1,
+        "automaticReadbacks": 1,
+        "readbackHttp": 200,
+        "evidence": [
+          {
+            "path": ".cache/messagebox-v4/MB4-075/voice-watchdog-published-20261202/runs/watchdog/browser-results.json",
+            "sha256": "7a0218173db257de1652909d46fff430ccd602156b4aaae1ed9e31d00ee7a226"
+          },
+          {
+            "path": ".cache/messagebox-v4/MB4-075/voice-watchdog-published-20261202/runs/watchdog/browser-ledger.json",
+            "sha256": "2b1aa8c073dac32ce1d97ab982c3622ccd638180c6c5ff809468ac03624d9ef5"
+          },
+          {
+            "path": ".cache/messagebox-v4/MB4-075/voice-watchdog-published-20261202/runs/watchdog/browser.log",
+            "sha256": "5682e35dbc248e5f205d35ae1091e4e2c18705e1e86aba9d68c6822b6f047f22"
+          },
+          {
+            "path": ".cache/messagebox-v4/MB4-075/voice-watchdog-published-20261202/runs/watchdog/vitest.json",
+            "sha256": "86a0fe30fc1c19515a4558026636b8c41f8aca4d2af311886fcd98caf2552210"
+          },
+          {
+            "path": ".cache/messagebox-v4/MB4-075/voice-watchdog-published-20261202/runs/watchdog/census-before.json",
+            "sha256": "e1c8d6737755cfe93a45787d98293de593c51014e4f4f114b299c753eeb44310"
+          },
+          {
+            "path": ".cache/messagebox-v4/MB4-075/voice-watchdog-published-20261202/runs/watchdog/census-after.json",
+            "sha256": "e1c8d6737755cfe93a45787d98293de593c51014e4f4f114b299c753eeb44310"
+          },
+          {
+            "path": ".cache/messagebox-v4/MB4-075/voice-watchdog-published-20261202/runs/watchdog/input-pins.json",
+            "sha256": "0bf00287b85a7a57ba5386dbd3df4b17640eda79d39501c17340f89dbbf3ed54"
+          },
+          {
+            "path": ".cache/messagebox-v4/MB4-075/voice-watchdog-published-20261202/runs/watchdog/verified.json",
+            "sha256": "83b7a0f7230cb05c64d334f8e69f7a0d3229fc506b4a287aea981906c7fa424a"
+          },
+          {
+            "path": ".cache/messagebox-v4/MB4-075/voice-watchdog-published-20261202/runs/watchdog/isolation.txt",
+            "sha256": "43c1805e090bf0c1a990659dc81aef7231f79ffa3c7a3135ec6ed4a2ab4429a3"
+          }
+        ],
+        "runExit": {
+          "path": ".cache/messagebox-v4/MB4-075/voice-watchdog-published-20261202/runs/watchdog/run.exit",
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        "cleanup": {
+          "path": ".cache/messagebox-v4/MB4-075/voice-watchdog-published-20261202/runs/watchdog/docker-cleanup.log",
+          "sha256": "d6b36815809f780ff62e9787b6ab1c08ae7e2811d8f71c45cc938d0d7743f315"
+        }
+      },
+      "selection": {
+        "run": "selection",
+        "browserCases": 3,
+        "httpPostgresCases": 1,
+        "databaseVersion": "18.6 (Debian 18.6-1.pgdg13+2)",
+        "migrations": 90,
+        "tablesInCensus": 69,
+        "queuedIntentCount": 1,
+        "atomicSendEffectsPerTable": {
+          "dialog_commands": 1,
+          "messages": 1,
+          "outgoing_outbox": 1,
+          "send_attempts": 1,
+          "voice_associations": 1,
+          "voice_descriptors": 1
+        },
+        "forwardedPosts": 1,
+        "automaticReadbacks": 0,
+        "readbackHttp": null,
+        "evidence": [
+          {
+            "path": ".cache/messagebox-v4/MB4-075/voice-watchdog-published-20261202/runs/selection/browser-results.json",
+            "sha256": "b9ecff0fc6d2d3ea54cb55680432587b8c7dd62b66c18d754f3e9500a5f54f41"
+          },
+          {
+            "path": ".cache/messagebox-v4/MB4-075/voice-watchdog-published-20261202/runs/selection/browser-ledger.json",
+            "sha256": "e2e56c073983722e36cf7b1fadb3f144f16069a0f4ac57633797499d18e0b307"
+          },
+          {
+            "path": ".cache/messagebox-v4/MB4-075/voice-watchdog-published-20261202/runs/selection/browser.log",
+            "sha256": "831f4a3d6b82b495d8c1a5ac9c1f6068b70f2a519d3663a4012d28cf5c883d5e"
+          },
+          {
+            "path": ".cache/messagebox-v4/MB4-075/voice-watchdog-published-20261202/runs/selection/vitest.json",
+            "sha256": "f75bf5c58d029128ae704c60a7735573db47b45d057e805310d1c6cc4e6f8ebc"
+          },
+          {
+            "path": ".cache/messagebox-v4/MB4-075/voice-watchdog-published-20261202/runs/selection/census-before.json",
+            "sha256": "e1c8d6737755cfe93a45787d98293de593c51014e4f4f114b299c753eeb44310"
+          },
+          {
+            "path": ".cache/messagebox-v4/MB4-075/voice-watchdog-published-20261202/runs/selection/census-after.json",
+            "sha256": "e1c8d6737755cfe93a45787d98293de593c51014e4f4f114b299c753eeb44310"
+          },
+          {
+            "path": ".cache/messagebox-v4/MB4-075/voice-watchdog-published-20261202/runs/selection/input-pins.json",
+            "sha256": "0bf00287b85a7a57ba5386dbd3df4b17640eda79d39501c17340f89dbbf3ed54"
+          },
+          {
+            "path": ".cache/messagebox-v4/MB4-075/voice-watchdog-published-20261202/runs/selection/verified.json",
+            "sha256": "903557fc12853be22fb2b59bf264ff3d53a166518a39b3304dfae287ebf13241"
+          },
+          {
+            "path": ".cache/messagebox-v4/MB4-075/voice-watchdog-published-20261202/runs/selection/isolation.txt",
+            "sha256": "84e253602ead49657b16b92474ba0bee215cd62350248bf6f939369c534c314e"
+          }
+        ],
+        "runExit": {
+          "path": ".cache/messagebox-v4/MB4-075/voice-watchdog-published-20261202/runs/selection/run.exit",
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        "cleanup": {
+          "path": ".cache/messagebox-v4/MB4-075/voice-watchdog-published-20261202/runs/selection/docker-cleanup.log",
+          "sha256": "39c22bd76ca296a07111f49e6f9e58cff84669ba70064bd157bc29b636e0dfa0"
+        }
+      },
+      "logout": {
+        "run": "logout",
+        "browserCases": 3,
+        "httpPostgresCases": 1,
+        "databaseVersion": "18.6 (Debian 18.6-1.pgdg13+2)",
+        "migrations": 90,
+        "tablesInCensus": 69,
+        "queuedIntentCount": 1,
+        "atomicSendEffectsPerTable": {
+          "dialog_commands": 1,
+          "messages": 1,
+          "outgoing_outbox": 1,
+          "send_attempts": 1,
+          "voice_associations": 1,
+          "voice_descriptors": 1
+        },
+        "forwardedPosts": 1,
+        "automaticReadbacks": 0,
+        "readbackHttp": null,
+        "evidence": [
+          {
+            "path": ".cache/messagebox-v4/MB4-075/voice-watchdog-published-20261202/runs/logout/browser-results.json",
+            "sha256": "6965e18cba842c3671d558d469b33ab35b379b7aca0406ccccae2392538c57aa"
+          },
+          {
+            "path": ".cache/messagebox-v4/MB4-075/voice-watchdog-published-20261202/runs/logout/browser-ledger.json",
+            "sha256": "e795757ebb9b75e418ba8d8f065ea5cce3d887ea1da63c7e87164aea3e348b45"
+          },
+          {
+            "path": ".cache/messagebox-v4/MB4-075/voice-watchdog-published-20261202/runs/logout/browser.log",
+            "sha256": "5a20638b7dbd14c314834b79afcdb2155cf4e6b2dd6e13f702f340492995a840"
+          },
+          {
+            "path": ".cache/messagebox-v4/MB4-075/voice-watchdog-published-20261202/runs/logout/vitest.json",
+            "sha256": "38f94ae327a02fbb9b402ed24c3376c2aca45e9c34c40d477f17855d10b9d17a"
+          },
+          {
+            "path": ".cache/messagebox-v4/MB4-075/voice-watchdog-published-20261202/runs/logout/census-before.json",
+            "sha256": "e1c8d6737755cfe93a45787d98293de593c51014e4f4f114b299c753eeb44310"
+          },
+          {
+            "path": ".cache/messagebox-v4/MB4-075/voice-watchdog-published-20261202/runs/logout/census-after.json",
+            "sha256": "e1c8d6737755cfe93a45787d98293de593c51014e4f4f114b299c753eeb44310"
+          },
+          {
+            "path": ".cache/messagebox-v4/MB4-075/voice-watchdog-published-20261202/runs/logout/input-pins.json",
+            "sha256": "0bf00287b85a7a57ba5386dbd3df4b17640eda79d39501c17340f89dbbf3ed54"
+          },
+          {
+            "path": ".cache/messagebox-v4/MB4-075/voice-watchdog-published-20261202/runs/logout/verified.json",
+            "sha256": "fae44f2e3ba8957422f194538104cb8ec2d7471fc9d6680a7bdb678593eed244"
+          },
+          {
+            "path": ".cache/messagebox-v4/MB4-075/voice-watchdog-published-20261202/runs/logout/isolation.txt",
+            "sha256": "bebfbbc96d043e154d328d0bd4bccc8f0b1161a67ca37d8a296ac491742c4870"
+          }
+        ],
+        "runExit": {
+          "path": ".cache/messagebox-v4/MB4-075/voice-watchdog-published-20261202/runs/logout/run.exit",
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        "cleanup": {
+          "path": ".cache/messagebox-v4/MB4-075/voice-watchdog-published-20261202/runs/logout/docker-cleanup.log",
+          "sha256": "9922311341cf4e416dd26e079e3a1e3059b6390db2504e2e28397fbf183de503"
+        }
+      },
+      "revoke": {
+        "run": "revoke",
+        "browserCases": 3,
+        "httpPostgresCases": 1,
+        "databaseVersion": "18.6 (Debian 18.6-1.pgdg13+2)",
+        "migrations": 90,
+        "tablesInCensus": 69,
+        "queuedIntentCount": 1,
+        "atomicSendEffectsPerTable": {
+          "dialog_commands": 1,
+          "messages": 1,
+          "outgoing_outbox": 1,
+          "send_attempts": 1,
+          "voice_associations": 1,
+          "voice_descriptors": 1
+        },
+        "forwardedPosts": 1,
+        "automaticReadbacks": 0,
+        "readbackHttp": null,
+        "evidence": [
+          {
+            "path": ".cache/messagebox-v4/MB4-075/voice-watchdog-published-20261202/runs/revoke/browser-results.json",
+            "sha256": "c6f5effb4ebf7144496fafc262714a62171b70bccc085b973f4791b97ac1b186"
+          },
+          {
+            "path": ".cache/messagebox-v4/MB4-075/voice-watchdog-published-20261202/runs/revoke/browser-ledger.json",
+            "sha256": "2fdd079fb1d8ead71f0c4c9c2fc82cae92ffd5d4ab14e5c2ad7c59e484a7789e"
+          },
+          {
+            "path": ".cache/messagebox-v4/MB4-075/voice-watchdog-published-20261202/runs/revoke/browser.log",
+            "sha256": "211a90b98ce9d89abd509ed2a5ffc967f8e114aa4f64f836ccebb106be5309b3"
+          },
+          {
+            "path": ".cache/messagebox-v4/MB4-075/voice-watchdog-published-20261202/runs/revoke/vitest.json",
+            "sha256": "3ae349777c5ffc633416ec98b78dddea903280947a9dcea7291939ddec6dc4bd"
+          },
+          {
+            "path": ".cache/messagebox-v4/MB4-075/voice-watchdog-published-20261202/runs/revoke/census-before.json",
+            "sha256": "e1c8d6737755cfe93a45787d98293de593c51014e4f4f114b299c753eeb44310"
+          },
+          {
+            "path": ".cache/messagebox-v4/MB4-075/voice-watchdog-published-20261202/runs/revoke/census-after.json",
+            "sha256": "e1c8d6737755cfe93a45787d98293de593c51014e4f4f114b299c753eeb44310"
+          },
+          {
+            "path": ".cache/messagebox-v4/MB4-075/voice-watchdog-published-20261202/runs/revoke/input-pins.json",
+            "sha256": "0bf00287b85a7a57ba5386dbd3df4b17640eda79d39501c17340f89dbbf3ed54"
+          },
+          {
+            "path": ".cache/messagebox-v4/MB4-075/voice-watchdog-published-20261202/runs/revoke/verified.json",
+            "sha256": "333797e03145658784620ddd390f63bdbe463c68df39fccc281e59325b6bffbe"
+          },
+          {
+            "path": ".cache/messagebox-v4/MB4-075/voice-watchdog-published-20261202/runs/revoke/isolation.txt",
+            "sha256": "4e6d1b9788868205de769437df58349d49e2223daa9eb2b9e6276933e81df143"
+          }
+        ],
+        "runExit": {
+          "path": ".cache/messagebox-v4/MB4-075/voice-watchdog-published-20261202/runs/revoke/run.exit",
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        "cleanup": {
+          "path": ".cache/messagebox-v4/MB4-075/voice-watchdog-published-20261202/runs/revoke/docker-cleanup.log",
+          "sha256": "537a8c1c41e6f7e40db857c695fc9e6d75d97d94b75294c9151581fd6fbeb5f1"
+        }
+      },
+      "lost202": {
+        "run": "lost202",
+        "browserCases": 3,
+        "httpPostgresCases": 1,
+        "databaseVersion": "18.6 (Debian 18.6-1.pgdg13+2)",
+        "migrations": 90,
+        "tablesInCensus": 69,
+        "queuedIntentCount": 1,
+        "atomicSendEffectsPerTable": {
+          "dialog_commands": 1,
+          "messages": 1,
+          "outgoing_outbox": 1,
+          "send_attempts": 1,
+          "voice_associations": 1,
+          "voice_descriptors": 1
+        },
+        "forwardedPosts": 1,
+        "automaticReadbacks": 1,
+        "readbackHttp": 200,
+        "evidence": [
+          {
+            "path": ".cache/messagebox-v4/MB4-075/voice-watchdog-published-20261202/runs/lost202/browser-results.json",
+            "sha256": "34ebb88e56547d438d962405512d59f19bfc19c31d176c04eea1e232053d934d"
+          },
+          {
+            "path": ".cache/messagebox-v4/MB4-075/voice-watchdog-published-20261202/runs/lost202/browser-ledger.json",
+            "sha256": "7093b3f030441e392cbe0000955be129469768ac1ce1b7d786615f108fca3f66"
+          },
+          {
+            "path": ".cache/messagebox-v4/MB4-075/voice-watchdog-published-20261202/runs/lost202/browser.log",
+            "sha256": "2e529cfeef861d42e806150dc5e31bb232c63878b28d0cf6b831f9f38f2ef17e"
+          },
+          {
+            "path": ".cache/messagebox-v4/MB4-075/voice-watchdog-published-20261202/runs/lost202/vitest.json",
+            "sha256": "9aa43c39a1335bb0a6dbe25cf8efde5119ad1c3116510dcc081f0570dca40717"
+          },
+          {
+            "path": ".cache/messagebox-v4/MB4-075/voice-watchdog-published-20261202/runs/lost202/census-before.json",
+            "sha256": "e1c8d6737755cfe93a45787d98293de593c51014e4f4f114b299c753eeb44310"
+          },
+          {
+            "path": ".cache/messagebox-v4/MB4-075/voice-watchdog-published-20261202/runs/lost202/census-after.json",
+            "sha256": "e1c8d6737755cfe93a45787d98293de593c51014e4f4f114b299c753eeb44310"
+          },
+          {
+            "path": ".cache/messagebox-v4/MB4-075/voice-watchdog-published-20261202/runs/lost202/input-pins.json",
+            "sha256": "0bf00287b85a7a57ba5386dbd3df4b17640eda79d39501c17340f89dbbf3ed54"
+          },
+          {
+            "path": ".cache/messagebox-v4/MB4-075/voice-watchdog-published-20261202/runs/lost202/verified.json",
+            "sha256": "503d761165b81b4395932ece6010a9d5fe44760d3e5b977e8fa3f4e419107cae"
+          },
+          {
+            "path": ".cache/messagebox-v4/MB4-075/voice-watchdog-published-20261202/runs/lost202/isolation.txt",
+            "sha256": "eb52b76ed5ec438b626d0d4d29c6916769b96d8b0ee6ca0295624419d857a219"
+          }
+        ],
+        "runExit": {
+          "path": ".cache/messagebox-v4/MB4-075/voice-watchdog-published-20261202/runs/lost202/run.exit",
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        "cleanup": {
+          "path": ".cache/messagebox-v4/MB4-075/voice-watchdog-published-20261202/runs/lost202/docker-cleanup.log",
+          "sha256": "cc95d88c1145fb3485396446dc2f5e16332d09dd619f7e35b4740db2ef3d3254"
+        }
+      }
+    },
+    "makeCheck": "PASS",
+    "targetedVitest": {
+      "passed": 38,
+      "tests": {
+        "media": {
+          "passed": 9,
+          "summary": {
+            "path": ".cache/messagebox-v4/MB4-075/voice-watchdog-published-20261202/quality/final/media-summary.json",
+            "sha256": "ac59b18b2ca610ed3da03c82c0e6e706fae4b0d425ea89ea40690c4d1df9f3a0"
+          }
+        },
+        "recovery": {
+          "passed": 1,
+          "summary": {
+            "path": ".cache/messagebox-v4/MB4-075/voice-watchdog-published-20261202/quality/final/recovery-summary.json",
+            "sha256": "f44bde0d8392bc170bcc6556cd51e2dc424cc7f377380cd0c36e2cc91c0be5e2"
+          }
+        },
+        "composer": {
+          "passed": 7,
+          "summary": {
+            "path": ".cache/messagebox-v4/MB4-075/voice-watchdog-published-20261202/quality/final/composer-summary.json",
+            "sha256": "6753e76976d6b1d62c61025d9ad1acf202064b93cdf4781541e2daab6789a5cd"
+          }
+        },
+        "fresh": {
+          "passed": 13,
+          "summary": {
+            "path": ".cache/messagebox-v4/MB4-075/voice-watchdog-published-20261202/quality/final/fresh-summary.json",
+            "sha256": "88a55ccfc713f3a03d0194f2f4614c605870c9c5d16487e58fe953c2803493d8"
+          }
+        },
+        "auth": {
+          "passed": 8,
+          "summary": {
+            "path": ".cache/messagebox-v4/MB4-075/voice-watchdog-published-20261202/quality/final/auth-summary.json",
+            "sha256": "4d258efb6619b063b25e369551ee7032fe65e3e1f7fa3731b58e91a985a45631"
+          }
+        }
+      }
+    },
+    "webDistByteIdenticalToMB4079": true,
+    "remainingDockerResources": 0
+  },
+  "verificationLimitations": [
+    "Sandboxed Chromium synthetic WAV and controlled clock. The real browser capture exercises preview and a bounded 422 rejection. The approved pinned WebM replaces bytes at the multipart boundary for successful Prepare.",
+    "The API is the accepted compiled AppModule workspace from MB4-078 pinned to the MB4-060 Voice sources and 078_001. The private worker was used through its local Unix socket.",
+    "The cabinet stage uses serial local forwarding and controlled browser delivery faults. Runtime namespaces have no external network interface and no published ports.",
+    "Real provider/account/customer data, live delivery, production and cutover are deferred to the owner."
+  ],
+  "artifactHashes": [
+    {
+      "path": "memory/plans/0067-messagebox-v4/execution-run/results/MB4-075-voice-watchdog-published-20261202.md",
+      "sha256": "26fc7f0adcd81a74d283546e4cd1a2726fde8e807356456626029ee5270908ac"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-075/voice-watchdog-published-20261202/provenance.json",
+      "sha256": "9d6cc2a285092e64fee62eb16176a31e99942685b4b198b718f58744e108eaed"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-075/voice-watchdog-published-20261202/verified-evidence.json",
+      "sha256": "6e005d1aeb8067bf71762de42e4010742635814068cfa6c23ef79f9233ac40c9"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-075/voice-watchdog-published-20261202/verify-evidence.py",
+      "sha256": "790ac09835daf02a2c4c2b67433e97df8343ea3c16109e7113e3aa9232e9c5fc"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-075/voice-watchdog-published-20261202/receipt.py",
+      "sha256": "c627cdf8053f8627a52dcee13ba9885b833fefb79b107ead4b9284dcce9dc199"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-075/voice-watchdog-published-20261202/verify.mk",
+      "sha256": "37b769dd3d80973b6122da3e43ab6b38364bd64650246f43c2f83cfe01191098"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-075/voice-watchdog-published-20261202/runtime.sh",
+      "sha256": "5c03052629b7e1217cc883a580adadda47e7387c3861eaaabbdb22d142f68e5e"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-075/voice-watchdog-published-20261202/build-web.sh",
+      "sha256": "63e7c4342620cf123b2356fdce796c7d04a1c45265194659cebec19fe9572599"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-075/voice-watchdog-published-20261202/quality.sh",
+      "sha256": "bba6fffe4bbc6ea9b20185e3474f9a29e0d75a30052aa185fbdb6a48fde4ddd7"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-075/voice-watchdog-published-20261202/g02.compose.yaml",
+      "sha256": "a3ec32c1c07e2eda20a62f07b5a09cb37b22b0527fa7b930507e99212d35ec2b"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-075/voice-watchdog-published-20261202/browser.mjs",
+      "sha256": "cc0f671d9028409d7d4043d28858da6380525448ae507f34363a12252db496c1"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-075/voice-watchdog-published-20261202/browser.boundaries.mjs",
+      "sha256": "a07c8f5ec8e014d9ddab3215ceee41ac9bd8a5b61ab1120fc9df15e0c897f465"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-075/voice-watchdog-published-20261202/browser.mjs.diff",
+      "sha256": "55b547b39a588214aa0f1ae2d35cea6f9ba4f814bea30bf4afd5e18bc39adf1b"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-075/voice-watchdog-published-20261202/browser.boundaries.mjs.diff",
+      "sha256": "69f6cfabd25df8a549f7fbca8c2a43923dcbfe18113518097aa5806463fb9bd5"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-075/voice-watchdog-published-20261202/browser-suite.exit",
+      "sha256": "5124df3dfe4013b1787af70d29b97bee8d938abb8667f48ec3259513924869a1"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-075/voice-watchdog-published-20261202/web-build-inputs.sha256",
+      "sha256": "d965d4664e0487c678e44867c51b9b2ae6cdfbdbf99d355033a6f8bcd9410077"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-075/voice-watchdog-published-20261202/web-build-inputs-check.log",
+      "sha256": "5e8ec90a10f52d1df459cb8f27bbf110c725739bbd5bda343775a804e8019f40"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-075/voice-watchdog-published-20261202/product-final-check.log",
+      "sha256": "5e8ec90a10f52d1df459cb8f27bbf110c725739bbd5bda343775a804e8019f40"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-075/voice-watchdog-published-20261202/published-final-check.log",
+      "sha256": "83a21601b450bc3759d752dc10ff7cb72db729ac3dadf0cc2efd42bb4b96e951"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-075/voice-watchdog-published-20261202/voice-api-final-check.log",
+      "sha256": "b0ab24e312be6bb0c640e3b10f976ca53d79947c0f6245aa2101ee38ea447ca6"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-075/voice-watchdog-published-20261202/dist-comparison.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-075/voice-watchdog-published-20261202/docker-remaining-final.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-075/voice-watchdog-published-20261202/build/p2/build.log",
+      "sha256": "496921dbf24c0b84cf872752971c7763bfc8c372456bb370581e0763c9e3640f"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-075/voice-watchdog-published-20261202/build/p2/sources.sha256",
+      "sha256": "f86f5ecd21147a2f569f0062fc75fff37ad54a1387aa2c47e9230532b90e8b98"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-075/voice-watchdog-published-20261202/build/p2/web-dist.sha256",
+      "sha256": "0c90ac15aba3fc7a9cf32ad84a6607a61eac25ffe47e8d6cfcd53de5043ca5f3"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-075/voice-watchdog-published-20261202/quality/final/check.log",
+      "sha256": "391d7732edc0cd18b0d0d9fcb1a3982db1748c0b7bfa74b14f18c0881a840304"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-075/voice-watchdog-published-20261202/quality/final/run.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-075/voice-watchdog-published-20261202/quality-final.log",
+      "sha256": "7bddfef9a4d147d5642e9b899e439952d8df6a9d63584c9a82995ec647ba601b"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-075/voice-watchdog-published-20261202/runs/watchdog/atomic/runtime-pins.json",
+      "sha256": "bd293f6d260d242c0acd3914d4df70dc190c39a3dcc21fa6a02cfaaabb968ead"
+    }
+  ]
+}

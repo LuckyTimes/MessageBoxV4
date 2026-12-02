@@ -1,0 +1,253 @@
+{
+  "taskId": "MB4-047",
+  "authorAgent": "/root/describe_mb4_047",
+  "requestedModel": "gpt-6-astra",
+  "requestedEffort": "ultra",
+  "actualModelAttestation": "not_available",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "changedFiles": [
+    "prog/memory/plans/0067-messagebox-v4/tasks/MB4-047.md",
+    "prog/memory/plans/0067-messagebox-v4/description-run/results/MB4-047.json"
+  ],
+  "artifactSha256": "c972df147e7afa32a55016079f0d1b63021f0a9377f768a88b5f428811a888d0",
+  "baselineArtifactSha256": "bb1a7afbf09f76ef217d7e0852b7fb55350863c0dc4b7a8868cf8c73e70f5faf",
+  "checks": [
+    {
+      "name": "host_and_cwd",
+      "status": "PASS",
+      "evidence": {
+        "host": "vladimir-CompName",
+        "cwd": "/home/vladimir/Documents/MessageBoxV4+"
+      }
+    },
+    {
+      "name": "required_sections",
+      "status": "PASS",
+      "evidence": [
+        "Goal",
+        "Scope",
+        "Constraints",
+        "Done when"
+      ]
+    },
+    {
+      "name": "identity_title_status",
+      "status": "PASS",
+      "evidence": {
+        "id": "MB4-047",
+        "title": "Реализовать durable outbound outbox и worker claims",
+        "status": "planned"
+      }
+    },
+    {
+      "name": "preserved_dependencies",
+      "status": "PASS",
+      "evidence": {
+        "expected": [
+          "MB4-020",
+          "MB4-030",
+          "MB4-040",
+          "MB4-044"
+        ],
+        "actual": [
+          "MB4-020",
+          "MB4-030",
+          "MB4-040",
+          "MB4-044"
+        ]
+      }
+    },
+    {
+      "name": "preserved_requirements",
+      "status": "PASS",
+      "evidence": {
+        "expected": [
+          "FR-006",
+          "FR-027"
+        ],
+        "actual": [
+          "FR-006",
+          "FR-027"
+        ]
+      }
+    },
+    {
+      "name": "preserved_capabilities",
+      "status": "PASS",
+      "evidence": {
+        "expected": [
+          "BE-013",
+          "BE-016",
+          "CH-013",
+          "OPS-005",
+          "QA-008",
+          "UI-015",
+          "UI-017"
+        ],
+        "actual": [
+          "BE-013",
+          "BE-016",
+          "CH-013",
+          "OPS-005",
+          "QA-008",
+          "UI-015",
+          "UI-017"
+        ]
+      }
+    },
+    {
+      "name": "all_audit_criteria_verbatim",
+      "status": "PASS",
+      "evidence": [
+        "BE-013",
+        "BE-016",
+        "CH-013",
+        "OPS-005",
+        "QA-008",
+        "UI-015",
+        "UI-017"
+      ]
+    },
+    {
+      "name": "relative_document_links",
+      "status": "PASS",
+      "evidence": {
+        "checked": 16,
+        "broken": []
+      }
+    },
+    {
+      "name": "write_scope_all_preserved",
+      "status": "PASS",
+      "evidence": {
+        "paths": 14
+      }
+    },
+    {
+      "name": "milestone_partition",
+      "status": "PASS",
+      "evidence": {
+        "A": 10,
+        "B": 4,
+        "A_paths": [
+          "apps/api/src/modules/messaging/domain/outbound-outbox.ts",
+          "apps/api/src/modules/messaging/application/outbound-outbox.ts",
+          "apps/api/src/modules/messaging/infrastructure/outbound-outbox-adapter.ts",
+          "apps/api/src/modules/messaging/presentation/outbound-outbox.controller.ts",
+          "apps/api/test/integration/outbound-outbox.spec.ts",
+          "apps/api/src/modules/messaging/index.ts",
+          "apps/api/src/modules/messaging/messaging.module.ts",
+          "apps/api/src/modules/messaging/infrastructure/persistence/outbound-outbox.table.ts",
+          "packages/contracts/src/messagebox/outbound-outbox.ts",
+          "packages/contracts/src/index.ts"
+        ],
+        "B_paths": [
+          "apps/api/src/app.module.ts",
+          "apps/api/drizzle/<tool-generated-SQL-for-MB4-047>",
+          "apps/api/drizzle/meta/<tool-generated-snapshot-for-MB4-047>",
+          "apps/api/drizzle/meta/_journal.json"
+        ]
+      }
+    },
+    {
+      "name": "balanced_code_fences",
+      "status": "PASS",
+      "evidence": [
+        "```sh",
+        "```"
+      ]
+    },
+    {
+      "name": "future_commands_ssh_posix_only",
+      "status": "PASS",
+      "evidence": {
+        "commands": [
+          "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -C prog SHELL=/bin/sh check'",
+          "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -C prog SHELL=/bin/sh db-generate name=mb4-047'",
+          "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -C prog SHELL=/bin/sh db-migrate'",
+          "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -C prog SHELL=/bin/sh test F=apps/api/test/integration/outbound-outbox.spec.ts'"
+        ],
+        "execution": "NOT RUN"
+      }
+    },
+    {
+      "name": "immutable_registry_unchanged",
+      "status": "PASS",
+      "evidence": "95f65fea9b8c47c44611cc5f4d17d28ec50dddabd6fe9d4de0a9d518c93e1068"
+    },
+    {
+      "name": "future_path_observation",
+      "status": "PASS",
+      "evidence": {
+        "existing": [
+          "packages/contracts/src/index.ts"
+        ],
+        "proposed_absent": [
+          "apps/api/src/modules/messaging/domain/outbound-outbox.ts",
+          "apps/api/src/modules/messaging/application/outbound-outbox.ts",
+          "apps/api/src/modules/messaging/infrastructure/outbound-outbox-adapter.ts",
+          "apps/api/src/modules/messaging/presentation/outbound-outbox.controller.ts",
+          "apps/api/test/integration/outbound-outbox.spec.ts",
+          "apps/api/src/modules/messaging/index.ts",
+          "apps/api/src/modules/messaging/messaging.module.ts",
+          "apps/api/src/modules/messaging/infrastructure/persistence/outbound-outbox.table.ts",
+          "packages/contracts/src/messagebox/outbound-outbox.ts",
+          "apps/api/src/app.module.ts",
+          "apps/api/drizzle/<tool-generated-SQL-for-MB4-047>",
+          "apps/api/drizzle/meta/<tool-generated-snapshot-for-MB4-047>",
+          "apps/api/drizzle/meta/_journal.json"
+        ]
+      }
+    },
+    {
+      "name": "implementation_and_external_gates",
+      "status": "PASS",
+      "evidence": {
+        "markers": [
+          "D02–D13",
+          "D13",
+          "D10",
+          "Не переходить к B автоматически",
+          "live provider E2E",
+          "cutover",
+          "MB4-021",
+          "blocked_external",
+          "NOT RUN"
+        ],
+        "documentationOnly": true,
+        "liveAndCutover": "separate authorization",
+        "implementationTests": "NOT RUN"
+      }
+    }
+  ],
+  "validationHistory": [
+    {
+      "attempt": 1,
+      "result": "validator_error",
+      "detail": "14 checks passed; gate string check falsely failed because Python capitalize() changed Latin milestone B to b. The document already contained the correct gate."
+    },
+    {
+      "attempt": 2,
+      "result": "PASS",
+      "detail": "The validator uses the exact existing gate string; all 15 document checks pass. No product code or tests were executed."
+    }
+  ],
+  "limitations": [
+    "Documentation-only acceptance; product code, builds, tests, DB, Docker and provider traffic were not executed.",
+    "Root the-playbook-v3.md and the-playbook-v3.1.md are absent; brief explicitly authorizes description work with DRAFT project brief.",
+    "Only packages/contracts/src/index.ts exists among the proposed future WRITE paths; apps and generated artifacts are absent.",
+    "MB4-015 POSIX recipes and MB4-021 actual HTTP/DB/worker fault harness are readiness blockers, not new direct dependencies.",
+    "D13 has not resolved messaging paths versus conversations architectural ownership, transaction hooks, authority locks or lease/dispatch fencing.",
+    "D10 retry budgets/backoff/suspension policy and D02 role mapping remain open; no numbers or new privileges are approved here.",
+    "Exact endpoint/DTO and ProviderPort by-key/pre-send outcome contracts require approved dependency outputs before implementation.",
+    "Native connector ledgers and UI rendering need downstream evidence; backend fixtures alone cannot establish live/native/browser PASS.",
+    "Model/effort were requested but actual runtime model attestation is unavailable.",
+    "Source V3 was not reopened; preservation criteria derive from the immutable registry and static audit reports."
+  ],
+  "proposals": [
+    "Keep the original 10-file milestone A and 4-position milestone B; serialize shared module/contract/composition files and migration generation.",
+    "Validate dispatch/revoke linearization, stale lease fencing and atomic MB4-040 handoff in D13 without widening this task scope.",
+    "Treat exact storage state enums, adapter arrangement and HTTP resource shape as proposals; preserve semantic queued/sending/unknown and ordered provider outcomes regardless of representation."
+  ]
+}

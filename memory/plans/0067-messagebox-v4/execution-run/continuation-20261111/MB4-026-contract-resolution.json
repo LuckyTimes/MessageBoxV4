@@ -1,0 +1,551 @@
+{
+  "task": "MB4-026",
+  "status": "PROJECTION_OWNERSHIP_RESOLVED_NO_AUTH_DTO_EXPANSION",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "execution": "Read-only source/document inspection and this own report only; direct ssh taskstree-local, shell=/bin/sh login=false. No test/runtime or production edits;023 window respected.",
+  "authority": {
+    "path": "prog/memory/plans/0067-messagebox-v4/execution-run/continuation-20261111/MB4-026-map-next.md",
+    "sha256": "7eb809100796ccd51bffbfb157063aec9c151a970b4ace2db6cba107533c250c"
+  },
+  "resolution": {
+    "acceptedDecision": "026 core principal; full user/group/config/access projection composed through027/028. Identity does not import Access.",
+    "decisionLocation": {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-026.json",
+      "sha256": "453334b132d8f5dbff18a386e5449575f3de09405a70bbf9d34fa72e25f53ee0",
+      "jsonPointer": "/authority/acceptedDuringPreparation/2",
+      "by": "supervisor /root",
+      "kind": "ownership",
+      "ownerSignature": null
+    },
+    "compositionDetailLocation": "/protocolProposal/dto/projections",
+    "importantQualification": "The authority ownership entry is recorded as accepted; the detailed DTO subsection was a preparation proposal. Current actual contracts independently confirm the core principal and Access DTO split. Do not treat all historical proposed Origin/CSRF/TTL protocol lines as final; later amendments supersede them.",
+    "correctionToPreviousMap": "AC01 legacy_projections is not an unresolved reason to expand026 response or block026 own auth foundation. Earlier map did not locate this explicit ownership decision. Preserve map as history; this report supersedes that specific uncertainty.",
+    "noNewAPI": "No auth response fields, Identity->Access dependency or new endpoint proposed."
+  },
+  "legacyEvidence": {
+    "sourceReRead": false,
+    "preservedExactSourceReview": {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-026.json",
+      "sha256": "453334b132d8f5dbff18a386e5449575f3de09405a70bbf9d34fa72e25f53ee0"
+    },
+    "gitRevision": "c5148946340d06c9549ea3a539daab723c88fad5",
+    "Store.php": {
+      "path": "solutions/messagebox/service/src/Store.php",
+      "sha256": "499c22253a4b3d31cd8f6445b7f93a5129efba89e4ed87d4712baf9d1091beb8",
+      "location": "userView at22",
+      "evidenceType": "Prior bounded source review preserved in project report, not a new source read"
+    },
+    "Api.php": {
+      "path": "solutions/messagebox/service/src/Api.php",
+      "sha256": "9f574df458f66cf69cb91afec31ae10433b9c40dfcb865e6fdc89c90971b53d2",
+      "location": "90-104",
+      "evidenceType": "Prior exact source review"
+    },
+    "limits": "Preserved Store userView field inventory is enough to avoid inventing fields. No live data, credentials or external source tree accessed."
+  },
+  "fieldMapping": [
+    {
+      "legacy": "id",
+      "new": "principal.userId",
+      "owner": "MB4-026",
+      "classification": "covered",
+      "note": "Identity user UUID; do not substitute membershipId/sessionId."
+    },
+    {
+      "legacy": "role",
+      "new": "principal.role; MessageBoxCurrentAccessResponse.role",
+      "owner": "MB4-026/027",
+      "classification": "covered",
+      "note": "V3 admin maps to tenant_admin by accepted role model; owner remains hasOwnerGrant, never platform authority."
+    },
+    {
+      "legacy": "enabled",
+      "new": "Only current enabled user/membership/workspace is admitted; disabled returns unauthorized",
+      "owner": "MB4-026",
+      "classification": "behavioral mapping",
+      "note": "No unconditional enabled:true field needed; remaining local disabled HTTP matrix verifies behavior."
+    },
+    {
+      "legacy": "display_name",
+      "new": "MessageBoxMembershipResponse.name; current-member display facet",
+      "owner": "MB4-025/027/028",
+      "classification": "consumer exposure gap",
+      "note": "Name DTO exists on administration create/update response, but no current-user GET identified in inspected controllers. Do not call admin mutation response a completed current-user projection."
+    },
+    {
+      "legacy": "email",
+      "new": "MessageBoxMembershipResponse.email; current-member identity facet",
+      "owner": "MB4-025/027/028",
+      "classification": "consumer exposure gap",
+      "note": "Same exposure gap as name; email is not derived from browser remembered login."
+    },
+    {
+      "legacy": "group_ids",
+      "new": "GET /api/v1/access/current -> MessageBoxCurrentAccessResponse.groupIds",
+      "owner": "MB4-027/028",
+      "classification": "source mapping exists",
+      "note": "Use actual current authorized list; no default empty list."
+    },
+    {
+      "legacy": "access_revision",
+      "new": "GET /api/v1/access/current -> accessRevision",
+      "owner": "MB4-027/028",
+      "classification": "source mapping exists",
+      "note": "Identity membership/auth revisions are distinct, not replacements."
+    },
+    {
+      "legacy": "config_version",
+      "new": "GET /api/v1/access/current -> configVersion; membership administration configVersion stays separately owned",
+      "owner": "MB4-027/028",
+      "classification": "source mapping exists",
+      "note": "Do not conflate Access and Identity configuration versions; consumer must use correct optimistic version for each mutation."
+    },
+    {
+      "legacy": "send_access_mode",
+      "new": "GET /api/v1/access/current -> sendPolicy.mode",
+      "owner": "MB4-027/028",
+      "classification": "source mapping exists",
+      "note": "inherit or selected explicit union; no guessed inherit."
+    },
+    {
+      "legacy": "selected_channel_ids",
+      "new": "GET /api/v1/access/current -> sendPolicy.accountIds when mode selected",
+      "owner": "MB4-027/028",
+      "classification": "source mapping exists",
+      "note": "Selected-empty remains selected with empty list and denies send; do not collapse to inherit."
+    }
+  ],
+  "currentSource": [
+    {
+      "path": "prog/packages/contracts/src/messagebox/local-auth.ts",
+      "sha256": "0401a5ce5975facb13b2f5d149a358b34df50c5e637ae25b693b78197c9c8b22"
+    },
+    {
+      "path": "prog/packages/contracts/src/messagebox/memberships.ts",
+      "sha256": "37852fb14a3767d5ce9c18d6a79635b834e80d63d9960b7728743292d76d8c1e"
+    },
+    {
+      "path": "prog/packages/contracts/src/messagebox/access-policy.ts",
+      "sha256": "5638d6da87fe01dd35cf55cdb68e5a4745fb95867224b6d884ec46e372826b44"
+    },
+    {
+      "path": "prog/packages/contracts/src/messagebox/groups-policy.ts",
+      "sha256": "01240e6d96a24d58d64ba71f3c660eba5fcef49c6b734d68ec8112011e480545"
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/application/local-auth.ts",
+      "sha256": "2a124a5fdb0480f6736db06044a2d7345e621451aebee5855e692410755ae30e"
+    },
+    {
+      "path": "prog/apps/api/src/modules/access/presentation/access-policy.controller.ts",
+      "sha256": "5ee8d4d413850078d231d57e2b4c694a2bc48241bb9b366b368d0500e5fb3a7d"
+    },
+    {
+      "path": "prog/apps/api/src/modules/administration/presentation/memberships.controller.ts",
+      "sha256": "535a6bff846344af61fe10456336a402beae8998756d8aa860ecd98c8610a281"
+    }
+  ],
+  "externallyMeaningfulRemainingGap": {
+    "what": "Current authenticated user's display name and email exposure/consumer composition not established by inspected GET routes; membership DTO only proves shape, administration POST/PATCH only proves mutation responses.",
+    "ownership": "027/028 authorized facets with025 identity data;068 UI composition under same epoch. Coordinator routes this to owning tasks; do not reverse-block026 foundation.",
+    "notMissingIn026": "No obligation to add groups/send policy/config/access revision fields to local-auth principal; do not fabricate []/inherit.",
+    "state": "OPEN_DOWNSTREAM_PRODUCT_PARITY, no waiver"
+  },
+  "adoptExistingEvidence": {
+    "current": [
+      {
+        "id": "HLOCAL",
+        "path": "prog/.cache/messagebox-v4/MB4-026/local-http-b1/summary.json",
+        "sha256": "dd2e5b1e5ef833390e982a7ae9e088411f72a0a8c25c648985a8cbea04addd1a",
+        "statusAtRun": "PASS",
+        "passed": 8,
+        "skipped": 0,
+        "spec": "apps/api/test/integration/local-auth-http.spec.ts",
+        "testedSpecSha256": "362a68508f93d7283c15462d684ff156b59572994270c19e05581b31b729db07",
+        "currentSpecSha256": "362a68508f93d7283c15462d684ff156b59572994270c19e05581b31b729db07",
+        "declaredSourceHashCount": 136,
+        "currentDrift": [],
+        "currentEvidenceClass": "current_static_closure"
+      },
+      {
+        "id": "HPLATFORM",
+        "path": "prog/.cache/messagebox-v4/MB4-026/platform-http-b2/summary.json",
+        "sha256": "849b24a70ce96125c9e35d97bcdf2a7661b4f402fe2783e9d481ba5dd6575928",
+        "statusAtRun": "PASS",
+        "passed": 18,
+        "skipped": 0,
+        "spec": "apps/api/test/integration/platform-auth-http.spec.ts",
+        "testedSpecSha256": "42713384c1d02b1b06a89d6799cc420749c29e27a10febee64b3e908bb58520e",
+        "currentSpecSha256": "42713384c1d02b1b06a89d6799cc420749c29e27a10febee64b3e908bb58520e",
+        "declaredSourceHashCount": 61,
+        "currentDrift": [],
+        "currentEvidenceClass": "current_static_closure"
+      },
+      {
+        "id": "EXECUTOR",
+        "path": "prog/.cache/messagebox-v4/MB4-020/platform-executor-20261111-2/summary.json",
+        "sha256": "861c8170d1dc6764214a7ba8d64a574cc0b945c1fc3d7c2bf37224fd522f3c2e",
+        "statusAtRun": "PASS",
+        "passed": 21,
+        "skipped": 0,
+        "spec": "apps/api/test/integration/platform-auth-write.spec.ts",
+        "testedSpecSha256": "6454f38476abc9049f101496bfd864d4dd2a76f0ecf52852f61e8d5637d584cc",
+        "currentSpecSha256": "6454f38476abc9049f101496bfd864d4dd2a76f0ecf52852f61e8d5637d584cc",
+        "declaredSourceHashCount": 23,
+        "currentDrift": [],
+        "currentEvidenceClass": "current_static_closure"
+      }
+    ],
+    "meaning": "Adopt26 passed compiled HTTP cases and21 technical platform executor cases only for the behaviors they exercised; do not rerun their unchanged happy paths merely to increase counts.",
+    "compiledProvenance": {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/continuation-20261111/MB4-026-http-provenance-before.json",
+      "sha256": "382cc698db0a4446d0b5975c51b22afa38ebb0b94a9dc0f020c1b42592b3a55d"
+    },
+    "hashRecheckPolicy": "023 is active; current evidence means tested snapshot established at stageB/map, not a claim every application source remains frozen forever. Revalidate affected closure at final acceptance.",
+    "legacyCodec": {
+      "path": "prog/.cache/messagebox-v4/MB4-025/codec-4/summary.json",
+      "sha256": "6a4171a3ff94b1a5632b93226fefe997475daa837a1c32293a677fc21ca7d910",
+      "statusAtRun": "PASS",
+      "passed": 19,
+      "skipped": 0,
+      "spec": "apps/api/src/modules/identity/infrastructure/password-codec.adapter.spec.ts",
+      "testedSpecSha256": "0d3d5d5f1746001a0cd18d9cf8250e9a2a6739a37db160ac3dad5e5c791108a3",
+      "currentSpecSha256": "0d3d5d5f1746001a0cd18d9cf8250e9a2a6739a37db160ac3dad5e5c791108a3",
+      "declaredSourceHashCount": 0,
+      "currentDrift": [],
+      "currentEvidenceClass": "historical_no_closure_in_summary",
+      "adoption": "Historical19 bcrypt/scrypt cases retained; exact codec source provenance to consume from025. No blanket rerun solely because old summary format lacked closure."
+    },
+    "uniqueAffectedExistingReruns": [
+      {
+        "id": "ACT",
+        "count": 7,
+        "evidence": {
+          "path": "prog/.cache/messagebox-v4/MB4-026/mb4-026-activation-2/summary.json",
+          "sha256": "1b3a4ac467bd4e10aad3348ea2f422a396fd9cd4e5b7a5ccff59221d61844339",
+          "statusAtRun": "PASS",
+          "passed": 7,
+          "skipped": 0,
+          "spec": "apps/api/test/integration/local-auth-activation.spec.ts",
+          "testedSpecSha256": "4944113dc7ebc98f1fdba0457fcbf9eb1c3c677bfeb4eb2306712ddadc91a174",
+          "currentSpecSha256": "5493fdb1d2c1e406553d5e3400f52913c22d717bd8ccd47c269bd1567106ab49",
+          "declaredSourceHashCount": 119,
+          "currentDrift": [
+            {
+              "path": "apps/api/test/integration/local-auth-activation.spec.ts",
+              "testedSha256": "4944113dc7ebc98f1fdba0457fcbf9eb1c3c677bfeb4eb2306712ddadc91a174",
+              "currentSha256": "5493fdb1d2c1e406553d5e3400f52913c22d717bd8ccd47c269bd1567106ab49"
+            },
+            {
+              "path": "apps/api/src/platform/config/app-config.ts",
+              "testedSha256": "8dab057dc24fdd95dfdf6c542b86b73e89ceec3b1cca7cd5d4b764b9a3eff7fc",
+              "currentSha256": "06b52115966bc7973ce9824b9b5e920edc4b1fa28c06ed25656cfa08da5533f2"
+            },
+            {
+              "path": "apps/api/src/platform/config/env.schema.ts",
+              "testedSha256": "5066582b550723a424714941cf11d5aa198fb617f41dfc5bd622dbfbe811361e",
+              "currentSha256": "b71426dd7a35bac13423318fde96354a636b6c20f445f76dcba654f9fa5f339c"
+            },
+            {
+              "path": "apps/api/src/platform/database/database.module.ts",
+              "testedSha256": "6bbb0f3852488bc69f3170ee5a178e588a8b4dab167722080f73da341c39da78",
+              "currentSha256": "feaa67076ad07b66d6ce08d5487cd47894064644df5f7813a894ca9b93d59a8b"
+            },
+            {
+              "path": "apps/api/src/platform/database/control-write.transaction.ts",
+              "testedSha256": "2bd02626b86cf5b0ce4dade29fbdd54c5fddeab4a5a8c168634293cbdd3113cb",
+              "currentSha256": "76ed05543e51e0519b4be2c337e79c650f59fe901501ab595686ddc9aaa52ea6"
+            },
+            {
+              "path": "apps/api/src/platform/database/control-operation.ts",
+              "testedSha256": "53f37dfb8b09f81c22185837aee59b078333f180b4bef16ab71dee6cee15cc0a",
+              "currentSha256": "b25d06f59988d678235a712d5e4b84ec3c487a12a487f985d8051b36a5aacfa5"
+            },
+            {
+              "path": "apps/api/src/platform/database/control-operation.adapter.ts",
+              "testedSha256": "86807ebc98412373d13992e7b82830a3de7e81c0e0818fe27e3ecf57912bb186",
+              "currentSha256": "00b3ef2ac70a511ac3cb2aeac59f0a29748ac263a7fa0b8362d79fcb74342aaf"
+            },
+            {
+              "path": "apps/api/src/modules/identity/application/local-auth.facade.ts",
+              "testedSha256": "06fdb428c3aa70dabd21a6488a0bcf27b42065f970a299d5350a89354ffa2529",
+              "currentSha256": "228b97cb765397c556b0f557aa3dcc7ae5b73909ad4cdd774b12c3d1cd90cbda"
+            },
+            {
+              "path": "apps/api/src/modules/workspaces/index.ts",
+              "testedSha256": "ccad65caf56073da837671f328dad5c6a5136e8f0c08852643ad9df489ee3d86",
+              "currentSha256": "2676b70d9f157e4881c90467d07f33cd8efd6167678d5a7c0b8ccd3f23287a37"
+            },
+            {
+              "path": "apps/api/src/modules/workspaces/workspaces.module.ts",
+              "testedSha256": "12e6e30b4c99327e5a34c8c4d6aece225b316b925dd12339e691c8451be55f48",
+              "currentSha256": "f9f6188d51fc36565154cada6ed215bab579665aea2501386a29b892cb975204"
+            },
+            {
+              "path": "apps/api/src/modules/audit/domain/audit-event.ts",
+              "testedSha256": "0b10190ee10bc9c1c58673fbc32c68205183be2336f18928e51a9237203d4c6c",
+              "currentSha256": "d4bde2e3dba7e86f7ffff0a13f0cdf0556f1436c0477765738825dfd12153ec6"
+            },
+            {
+              "path": "apps/api/src/modules/workspaces/application/workspace.facade.ts",
+              "testedSha256": "c816daf3422455891eb5b466809e3d5b80b60832472700641116a994bb83188f",
+              "currentSha256": "0d0c703bd86483258fd9a51b41733914b5e9e978b565349f292b94ef47d7a454"
+            },
+            {
+              "path": "apps/api/src/modules/workspaces/application/workspace-lifecycle.facade.ts",
+              "testedSha256": "60dcf23fdcf0607c55cabee8db92d371dfb3f99a850e6c819e77dc6ea15428f2",
+              "currentSha256": "7d91cf7ef5aade297669e491533adda07549dd3fd27d018dd9f7bc41fc57cb19"
+            },
+            {
+              "path": "apps/api/src/modules/identity/domain/local-auth.ts",
+              "testedSha256": "dbfae373cc14d5f7c89a81f7bef896f42a70ce0378333fc0c576b417122b0ccf",
+              "currentSha256": "26571588f8c16315b96c979168201d9d65e3bd14873d6f19d4401432080ddd33"
+            },
+            {
+              "path": "apps/api/src/modules/identity/application/local-auth.ts",
+              "testedSha256": "55d0d6b485145229c80ca196eff601f524e14c0fdc13d03d6c6a823844ce24e2",
+              "currentSha256": "2a124a5fdb0480f6736db06044a2d7345e621451aebee5855e692410755ae30e"
+            },
+            {
+              "path": "apps/api/src/modules/identity/infrastructure/persistence/drizzle-local-auth.repository.ts",
+              "testedSha256": "1721ea4c2ff95a443cc6c2dbb00fa1a5f685a157a0da0cec434e4668bddabeb1",
+              "currentSha256": "ad3f5d77826afd0e43e84f6d79911ab44d51cab85d1a0267dfeb918998519c41"
+            },
+            {
+              "path": "packages/contracts/src/index.ts",
+              "testedSha256": "e8515bd8ad12ab8124ea2d5c64903432c7ffe4f76516b1ec6f0dc9251a1b2714",
+              "currentSha256": "a61defaeacdea68b2f8f024004b532becb0be8fa11702a51fb41e8af62676148"
+            },
+            {
+              "path": "packages/contracts/src/messagebox/errors.ts",
+              "testedSha256": "791fc9d5f24b9134247a9fd7367dccee8150bee04f94182038e8cba676e8246b",
+              "currentSha256": "39b853c85541cda8c90771262e64d16789ba9eed47a01461746498be2ef12451"
+            },
+            {
+              "path": "packages/contracts/src/messagebox/contacts.ts",
+              "testedSha256": "9b71c0b7a8778ba905ba19c9a024ccfebcfdecbda6ff2f62f9abe26161c2081b",
+              "currentSha256": "323c290a6111efee4959e1ae5afcd4a94759cb8d07b71e5ae402f336d37e45d2"
+            },
+            {
+              "path": "apps/api/src/modules/identity/infrastructure/local-auth-activation.adapter.ts",
+              "testedSha256": "532d40eddcc7af1964a24a6dfea2b4f5925ca1a701ea67aa3d3e477bb9300db4",
+              "currentSha256": "d778c44f018471a8027a312400b1a9dd2dcd18ca2c71e91a0be5101ed2653fc9"
+            },
+            {
+              "path": "apps/api/test/fixtures/local-auth.ts",
+              "testedSha256": "4ec0e6f5a5824b920ae04416eb1b20e60bf11621385eee4055572f232b78e6b6",
+              "currentSha256": "5ceead62c03570d8037d3e6cd9961ec83ed8d905e735e8a0087d41f53d947940"
+            }
+          ],
+          "currentEvidenceClass": "historical_closure_changed"
+        },
+        "reason": "Actual activation/spec source changed; rerun once only for unique local rotation/bootstrap/forged-intent obligations not replaced by missing tests."
+      },
+      {
+        "id": "ADMIT",
+        "count": 12,
+        "evidence": {
+          "path": "prog/.cache/messagebox-v4/MB4-026/mb4-026-admission-final/summary.json",
+          "sha256": "eb5faed144286bf4f8eba65281cdb8a8c5c61d97664d38922db87f86f89fad99",
+          "statusAtRun": "PASS",
+          "passed": 12,
+          "skipped": 0,
+          "spec": "apps/api/test/integration/local-auth-admission.spec.ts",
+          "testedSpecSha256": "34fbdb6ae65a98431ae20e16975ece46f14799a8f7645bda4b59586b6dc78252",
+          "currentSpecSha256": "34fbdb6ae65a98431ae20e16975ece46f14799a8f7645bda4b59586b6dc78252",
+          "declaredSourceHashCount": 94,
+          "currentDrift": [
+            {
+              "path": "apps/api/test/fixtures/local-auth.ts",
+              "testedSha256": "4ec0e6f5a5824b920ae04416eb1b20e60bf11621385eee4055572f232b78e6b6",
+              "currentSha256": "5ceead62c03570d8037d3e6cd9961ec83ed8d905e735e8a0087d41f53d947940"
+            },
+            {
+              "path": "apps/api/src/platform/database/control-operation.ts",
+              "testedSha256": "1d1bed5c56728b6c03d2e9309390a2df4192f9050f202949d1adcecf0238760f",
+              "currentSha256": "b25d06f59988d678235a712d5e4b84ec3c487a12a487f985d8051b36a5aacfa5"
+            },
+            {
+              "path": "apps/api/src/platform/config/app-config.ts",
+              "testedSha256": "7d37232ac95ef708becadb41c0b0745848b1eb33e29d36b941ff293be3cc32ed",
+              "currentSha256": "06b52115966bc7973ce9824b9b5e920edc4b1fa28c06ed25656cfa08da5533f2"
+            },
+            {
+              "path": "apps/api/src/platform/config/env.schema.ts",
+              "testedSha256": "fbfc170c2cf7dab9a8028c393be88a0cd6e86e2f5d840720035cc0297b06ef1c",
+              "currentSha256": "b71426dd7a35bac13423318fde96354a636b6c20f445f76dcba654f9fa5f339c"
+            },
+            {
+              "path": "apps/api/src/platform/database/database.module.ts",
+              "testedSha256": "cd59777c5fdfecf1a6361fef35ff3e082c75d2e82c506d3695ceb3ceff5197dd",
+              "currentSha256": "feaa67076ad07b66d6ce08d5487cd47894064644df5f7813a894ca9b93d59a8b"
+            },
+            {
+              "path": "apps/api/src/platform/database/control-operation.adapter.ts",
+              "testedSha256": "9156cd169f7f7da0b559818bb692ce3f502c5a03d7bdc4fe09d6fb1221bb33c3",
+              "currentSha256": "00b3ef2ac70a511ac3cb2aeac59f0a29748ac263a7fa0b8362d79fcb74342aaf"
+            },
+            {
+              "path": "apps/api/src/platform/database/transaction.ts",
+              "testedSha256": "2e813dcdffdf13968fe76f326dec7de44093e72d285a63d170be2609cd3b33cb",
+              "currentSha256": "d6a33ea56e0611e3786422c21034930be261e51701514b7bc788d9c5dc32eb6f"
+            },
+            {
+              "path": "apps/api/src/platform/database/transaction-runner.adapter.ts",
+              "testedSha256": "5a6f093897e56ada92ddef2ee2b6fc8e81af6bcb477faad8e9656639c53ffa7d",
+              "currentSha256": "665f5e761b3e39dda9b936c30de126c524fe081661ea422b4117b2a9e024d05b"
+            },
+            {
+              "path": "apps/api/src/modules/identity/application/local-auth.facade.ts",
+              "testedSha256": "06fdb428c3aa70dabd21a6488a0bcf27b42065f970a299d5350a89354ffa2529",
+              "currentSha256": "228b97cb765397c556b0f557aa3dcc7ae5b73909ad4cdd774b12c3d1cd90cbda"
+            },
+            {
+              "path": "apps/api/src/modules/workspaces/index.ts",
+              "testedSha256": "ccad65caf56073da837671f328dad5c6a5136e8f0c08852643ad9df489ee3d86",
+              "currentSha256": "2676b70d9f157e4881c90467d07f33cd8efd6167678d5a7c0b8ccd3f23287a37"
+            },
+            {
+              "path": "apps/api/src/modules/workspaces/workspaces.module.ts",
+              "testedSha256": "12e6e30b4c99327e5a34c8c4d6aece225b316b925dd12339e691c8451be55f48",
+              "currentSha256": "f9f6188d51fc36565154cada6ed215bab579665aea2501386a29b892cb975204"
+            },
+            {
+              "path": "apps/api/src/modules/audit/index.ts",
+              "testedSha256": "062cbf0a9ff5b678ee9459510eff3d0cc8ae1cdf979a3d1658630d5b9f69e4fb",
+              "currentSha256": "e2b6670cd9d60c459cac6c5ad1b26061c9d6d46f462ef4f12cc2c1bc7e1de974"
+            },
+            {
+              "path": "apps/api/src/modules/audit/audit.module.ts",
+              "testedSha256": "d03e13c8101d14b4aee1ccb4f4084336d79cbc72e9866493460b089ff8c19972",
+              "currentSha256": "639eba77a475eaba71a94132ff81a10de1621909f869147d4b1d090625e132da"
+            },
+            {
+              "path": "apps/api/src/modules/audit/domain/audit-event.ts",
+              "testedSha256": "0b10190ee10bc9c1c58673fbc32c68205183be2336f18928e51a9237203d4c6c",
+              "currentSha256": "d4bde2e3dba7e86f7ffff0a13f0cdf0556f1436c0477765738825dfd12153ec6"
+            },
+            {
+              "path": "apps/api/src/modules/workspaces/application/workspace.facade.ts",
+              "testedSha256": "c816daf3422455891eb5b466809e3d5b80b60832472700641116a994bb83188f",
+              "currentSha256": "0d0c703bd86483258fd9a51b41733914b5e9e978b565349f292b94ef47d7a454"
+            },
+            {
+              "path": "apps/api/src/modules/workspaces/domain/workspace-lifecycle.entity.ts",
+              "testedSha256": "155dff7666af4ed4e38b8f5eb7ba4ab50a61650e3c7b8cc0d735ceff86f0289a",
+              "currentSha256": "3571c9dea523fef69d7619ca473cb0a99c129508b98e837f78c1c24fcb8250e8"
+            },
+            {
+              "path": "apps/api/src/modules/workspaces/application/workspace-lifecycle.facade.ts",
+              "testedSha256": "60dcf23fdcf0607c55cabee8db92d371dfb3f99a850e6c819e77dc6ea15428f2",
+              "currentSha256": "7d91cf7ef5aade297669e491533adda07549dd3fd27d018dd9f7bc41fc57cb19"
+            },
+            {
+              "path": "apps/api/src/modules/workspaces/infrastructure/persistence/drizzle-workspace-lifecycle.repository.ts",
+              "testedSha256": "495126d7f4930140d3f2dcb66a88a77071282799e321a2097b5f98cb2df5146e",
+              "currentSha256": "203b1ff04c1f46ebe2cc2c76475318a3b54f1b1f6736a01cb9ec1ac79460aed6"
+            },
+            {
+              "path": "apps/api/src/modules/workspaces/infrastructure/persistence/workspace-lifecycle.table.ts",
+              "testedSha256": "0dc1a2a6dd3f097cf0a11c809c260ea7f383a88e657badbdf21bfde8cfdaddad",
+              "currentSha256": "7e7ff246889d34073bc60cb43453e2c6e0578cda9c13e115a6e93cffeb228a54"
+            },
+            {
+              "path": "apps/api/src/modules/workspaces/infrastructure/persistence/workspace-lifecycle.mapper.ts",
+              "testedSha256": "34c121e11ca20e0f5a7883c9e32cef68c0da93a3c5e9ff92268f901332f548ef",
+              "currentSha256": "2a3e65e0d4c08ae8a062eabf22f71b1053b87bba14881ea0c83b3430f67c66dc"
+            },
+            {
+              "path": "apps/api/src/modules/identity/domain/local-auth.ts",
+              "testedSha256": "dbfae373cc14d5f7c89a81f7bef896f42a70ce0378333fc0c576b417122b0ccf",
+              "currentSha256": "26571588f8c16315b96c979168201d9d65e3bd14873d6f19d4401432080ddd33"
+            },
+            {
+              "path": "apps/api/src/modules/identity/application/local-auth.ts",
+              "testedSha256": "8f1114555abfe317004a78e62d51955110f329872686ff94e6e9cab76545e4e1",
+              "currentSha256": "2a124a5fdb0480f6736db06044a2d7345e621451aebee5855e692410755ae30e"
+            },
+            {
+              "path": "apps/api/src/modules/identity/infrastructure/persistence/drizzle-local-auth.repository.ts",
+              "testedSha256": "7123e9e827fa3927ca57a5bf50f7210f1fd2f7d43ec4bfa597a9e0ca8c96b441",
+              "currentSha256": "ad3f5d77826afd0e43e84f6d79911ab44d51cab85d1a0267dfeb918998519c41"
+            },
+            {
+              "path": "packages/contracts/src/index.ts",
+              "testedSha256": "4c21f93f011109f2c58f3416e4859e3320625ceb5afd6de722952707d6028f93",
+              "currentSha256": "a61defaeacdea68b2f8f024004b532becb0be8fa11702a51fb41e8af62676148"
+            },
+            {
+              "path": "packages/contracts/src/messagebox/errors.ts",
+              "testedSha256": "791fc9d5f24b9134247a9fd7367dccee8150bee04f94182038e8cba676e8246b",
+              "currentSha256": "39b853c85541cda8c90771262e64d16789ba9eed47a01461746498be2ef12451"
+            }
+          ],
+          "currentEvidenceClass": "historical_closure_changed"
+        },
+        "reason": "Current-session/workspace/transaction closure changed; unique precommit expiry and changed-facts cases remain useful. No duplicate new tests for those exact assertions."
+      }
+    ]
+  },
+  "remainingScope": {
+    "state": "PROPOSED_NOT_LEASED",
+    "productionEdits": "None assumed; a proven defect gets exact path proposal, no broad rewrite.",
+    "paths": [
+      "apps/api/test/integration/local-auth-limits.spec.ts",
+      "apps/api/test/integration/local-auth-races.spec.ts",
+      "apps/api/test/fixtures/local-auth-acceptance.ts",
+      "apps/api/test/integration/local-auth-security-http.spec.ts",
+      "apps/api/test/fixtures/local-auth-acceptance-http.ts"
+    ],
+    "newTestCaseBudget": {
+      "limits": 10,
+      "owningRacesAndFaults": 6,
+      "securityHttp": 20,
+      "total": 36,
+      "meaning": "Planned distinct behavioral cases/groups; compound scenarios can require more assertions but not unexplained suite expansion.12 HTTP matrix cells are12 cases. Existing19 conditional reruns not new tests."
+    },
+    "limitsCases": [
+      "Sequential login reservations allow1..15 and deny16, success does not reset.",
+      "Strict15minute window equality still counted; later DB timestamp resets.",
+      "Concurrent burst on one bucket cannot accept more than15.",
+      "Same normalized email/IP across two tenants and platform shares one bucket.",
+      "IPv4 and equivalent mappedIPv6 canonicalize consistently; different IP/email remains independent.",
+      "Bootstrap30 allocations/IP/15min permits30 and denies31; restore does not charge allocation.",
+      "Bootstrap15minute hard expiry/consumed state never extends or restores authority.",
+      "Bootstrap global100000 live-row cap counts consumed rows, fails closed at capacity.",
+      "Login bucket100000 cap and bounded1000 strict-expired cleanup preserve active/reset rows.",
+      "Concurrent last-slot allocation and cleanup uses fresh post-lock snapshot and respects both caps."
+    ],
+    "racesAndFaultsCases": [
+      "Real local same-bootstrap concurrent login consumes once; independent bootstrap sessions remain independently valid.",
+      "Real local login vs committed user/membership disable is ordered by authority lock.",
+      "Real platform login vs committed principal/grant revoke is ordered using actual owner workflow.",
+      "Restore/request vs logout/revoke cannot return protected projection after committed fence.",
+      "Local activation fault after consume/insert rolls back rotation and preserves valid predecessor.",
+      "Real owner precommit revalidation failure/DB unavailable/commit-unknown never returns accepted success credential; lost logout response retry differs from request never received."
+    ],
+    "httpCases": [
+      "12 uniquely named parameter cases: anonymous/enabled/disabled x cookie/bearer x read/write; bearer has no fallback and read/write are actual auth/resource gate.",
+      "Same email in A/B resolves only explicitly selected tenant; no membership side effect.",
+      "Unknown login and wrong password return same generic safe response.",
+      "Local roles manager/supervisor/tenant_admin plus owner are server-derived; role/org/platform extra claims rejected.",
+      "Local wrong/stale/cross-session CSRF plus missing/malformed Origin deny mutation.",
+      "Two old local sessions denied after owning credential/auth revision change, other tenant unaffected.",
+      "DB stores digest not raw credential; local12h hard expiry and configured HTTPS Secure cookie asserted.",
+      "Actual full AppModule auth routes boot and expose validated contract through installed generated schema.",
+      "Authoritative lookup unavailable returns no protected projection; HTTP logout lost response retry preserves confirmed/unknown distinction."
+    ],
+    "deDuplication": "Before implementing each case compare ACT/ADMIT/CREDENTIAL/CODEC exact evidence and current owner contracts; adopt equivalent current proof and remove the proposed duplicate. Counts are missing-evidence budget, not manufactured required count.",
+    "additionalEvidenceOnly": "Consume020 generated migration receipt/grant hashes and025 codec provenance; no new migrations/API changes required by present findings.",
+    "qualityGate": "Scoped lint/types and exact new/affected specs under fresh compiled provenance, serialized runtime only; preserve all old failure history."
+  },
+  "downstreamNotPrerequisites": [
+    "068 UI behavior",
+    "029 transport/call/media revocation",
+    "082/087 SSO",
+    "090/092 migration",
+    "027/028 full projected facet UI composition"
+  ],
+  "fullTaskAcceptance": false
+}

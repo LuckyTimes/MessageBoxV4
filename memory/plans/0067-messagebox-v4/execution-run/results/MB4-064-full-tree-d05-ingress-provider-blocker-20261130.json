@@ -1,0 +1,156 @@
+{
+  "task": "MB4-064",
+  "at": "2026-11-30T08:57:54.576029+00:00",
+  "status": "blocked",
+  "taskDone": false,
+  "executorOutcome": "BLOCKED_OWNING_D05_INGRESS_PROVIDER_AND_SCOPED_AUTHORITY",
+  "evidence": {
+    "path": "prog/.cache/messagebox-v4/MB4-064/owner-tree-full-call-transport-20261130/report.md",
+    "sha256": "b74d898e0878feafd1c0b6f37c21152b3b20cebb47e27f68c59a6d8242bf241a"
+  },
+  "preflight": {
+    "path": "prog/.cache/messagebox-v4/MB4-064/owner-tree-full-call-transport-20261130/preflight.json",
+    "sha256": "39668511be5e10b5160b68a96e15d27d7338c90222f7c9d2b696f6fa09beee0b"
+  },
+  "result": "Пять прямых зависимостей DONE. Штатный Calls использует UnboundCallProvider/UnboundCallMediaReadiness. В принятом прогоне Prepare без порта — 503 DEPENDENCY_UNAVAILABLE и 0 записей звонков и команд. Для D05 нужны согласованные control/renew/upgrade, приватный WA/TG/MAX media port и scoped media authority. CAS и managed lease подтверждены по сохранённым доказательствам. Продуктовый diff отсутствует.",
+  "dependencies": [
+    {
+      "task": "MB4-046",
+      "registry": "done",
+      "queue": "done",
+      "acceptance": {
+        "path": "prog/memory/plans/0067-messagebox-v4/execution-run/continuation-20261113-here/MB4-046-own-completion-acceptance.json",
+        "sha256": "41d3708ab0882968ccdde15e32fec77addab9b70bafd6972bb43623151f2ba59"
+      },
+      "queueEvidence": {
+        "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/queue-historical-acceptance-reconciliation-20261129.json",
+        "sha256": "7b3e74212db93c20c36ec0dd018894e23b95e18a893d883cb3435d084f818b1c",
+        "matches": true
+      }
+    },
+    {
+      "task": "MB4-049",
+      "registry": "done",
+      "queue": "done",
+      "acceptance": {
+        "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-049-synthetic-closeout-20261128.json",
+        "sha256": "f5a7c6a8a21940acd76cdc85c092f23877c4b826c85b5e00f749c1d6d4291227"
+      },
+      "queueEvidence": {
+        "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-049-synthetic-closeout-20261128.json",
+        "sha256": "f5a7c6a8a21940acd76cdc85c092f23877c4b826c85b5e00f749c1d6d4291227",
+        "matches": true
+      }
+    },
+    {
+      "task": "MB4-050",
+      "registry": "done",
+      "queue": "done",
+      "acceptance": {
+        "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-050-synthetic-closeout-20261128.json",
+        "sha256": "1ade511bf764c2ae68ad7f07f8bfc2731227e58549b938bb738775eabd52c555"
+      },
+      "queueEvidence": {
+        "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-050-synthetic-closeout-20261128.json",
+        "sha256": "1ade511bf764c2ae68ad7f07f8bfc2731227e58549b938bb738775eabd52c555",
+        "matches": true
+      }
+    },
+    {
+      "task": "MB4-051",
+      "registry": "done",
+      "queue": "done",
+      "acceptance": {
+        "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-051-synthetic-closeout-20261128.json",
+        "sha256": "963cd623527d4b4fea74332869dc11012d46d456e514a1e17e2e23b52dd30be1"
+      },
+      "queueEvidence": {
+        "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-051-synthetic-closeout-20261128.json",
+        "sha256": "963cd623527d4b4fea74332869dc11012d46d456e514a1e17e2e23b52dd30be1",
+        "matches": true
+      }
+    },
+    {
+      "task": "MB4-063",
+      "registry": "done",
+      "queue": "done",
+      "acceptance": {
+        "path": "prog/memory/plans/0067-messagebox-v4/execution-run/continuation-20261115-sequential/MB4-063-own-completion.json",
+        "sha256": "415e1520fb5147611d694f3159f6fc3855e2a1a20f4f49ef821713754de22657"
+      }
+    }
+  ],
+  "blockers": [
+    {
+      "criterion": "Owning Connections port for directional readiness and private WA/TG/MAX media, including HMAC, PCM and terminal close.",
+      "owners": [
+        "MB4-049",
+        "MB4-050",
+        "MB4-051",
+        "MB4-063",
+        "MB4-064"
+      ],
+      "observed": {
+        "status": 503,
+        "code": "DEPENDENCY_UNAVAILABLE",
+        "calls": 0,
+        "commands": 0,
+        "origin": "UnboundCallProvider.observe"
+      },
+      "evidence": {
+        "path": "prog/.cache/messagebox-v4/MB4-077/prepare-owning-transaction-scope-fix-20261130/runs/published-01/http.log",
+        "sha256": "b6a3fbd6e07b7d9f2575f15eae43b5c5e4157bbc87e7d3b3c3fdf41a01dd58eb",
+        "lines": {
+          "at UnboundCallProvider.observe": [
+            7
+          ],
+          "PASS unbound prepare HTTP and SQL outcome {\"status\":503": [
+            12
+          ]
+        }
+      }
+    },
+    {
+      "criterion": "Reviewed D05 ticket/renew/upgrade routes and exact Host/Origin, actual Gateway handoff and credential stripping.",
+      "owners": [
+        "MB4-084",
+        "MB4-019",
+        "MB4-063",
+        "MB4-064"
+      ]
+    },
+    {
+      "criterion": "Owning full/dialog media authority, epoch reauthorization and terminal cleanup, plus integrated browser lifecycle.",
+      "owners": [
+        "MB4-063",
+        "MB4-064",
+        "MB4-082",
+        "MB4-083",
+        "MB4-086",
+        "MB4-087",
+        "MB4-077"
+      ]
+    }
+  ],
+  "priorEvidence": [
+    "execution-run/results/MB4-064-d05-managed-lease-published-ingress-provider-pending-20261130.json",
+    "execution-run/results/MB4-064-calls-cas-stage-b-published-d05-pending-20261129.json"
+  ],
+  "verification": {
+    "selfReview": "static",
+    "preflightPinsRechecked": 71,
+    "reportFileLinksVerified": 18,
+    "runtimeRunsThisSession": 0
+  },
+  "publishedPaths": [],
+  "workflow": "execution-run/owner-executor-self-review-20261129.md",
+  "realChecks": "deferred_to_owner",
+  "runConfigurationRequested": {
+    "model": "gpt-6.2-sol",
+    "reasoning": "high",
+    "tier": "standard"
+  },
+  "runConfigurationAttested": false,
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+"
+}

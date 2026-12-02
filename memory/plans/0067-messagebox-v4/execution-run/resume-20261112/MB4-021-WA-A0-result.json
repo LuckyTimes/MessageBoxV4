@@ -1,0 +1,265 @@
+{
+  "task": "MB4-021",
+  "status": "A0_GO_TOOL_METADATA_FAIL_MATERIAL_COMPILE_BEHAVIOR_STOPPED_BEFORE_A1",
+  "at": "2026-11-12T10:04:41.828556+00:00",
+  "agent": "/root/recover_mb4_021_wa",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "sshHost": "taskstree-local",
+  "authority": {
+    "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-021-WA-A0-A2-go.json",
+    "sha256": "7fe548ed8fe9fd733b4eb8755978186083dd060f63740a88c1657b568db13c4d"
+  },
+  "command": "make -C prog SHELL=/bin/sh -f Makefile -f .cache/messagebox-v4/MB4-021/resume-20261112-wa/tool-metadata.mk mb4-whatsapp-tool-metadata",
+  "result": {
+    "makeExit": 2,
+    "pipelineExit": 1,
+    "attachExit": 1,
+    "containerExit": 1,
+    "OOMKilled": false,
+    "stdout": "",
+    "stderr": "# runtime\ncompile: writing output: write $WORK/b011/_pkg_.a: no space left on device\n",
+    "sdkBinaryMounts": 0,
+    "sdkBinaryStarts": 0,
+    "selectedTestsExecuted": 0,
+    "fourthSdkBuild": false
+  },
+  "finding": "The root-recommended metadata query /usr/local/go/bin/go tool -n test2json unexpectedly invoked compilation of Go standard package runtime instead of emitting an immediately usable shipped tool path. It failed writing $WORK/b011/_pkg_.a with no space left on device on fixed16MiB tmpfs. NoSDK/source/modulecache/proof mounts existed and workingdir/HOME/TMPDIR were synthetic /tmp; therefore this was a trusted standard-tool compilation attempt, not another WA SDK build. Toolhelp/hash commands after query did not run. Do not infer tool binary absent solely from this output.",
+  "sequenceDecision": "Per exact GO, material tool behavior differs from proposed no-compilation A0. Stop before A1/A2; no automatic rerun, temp-size widening, dependency fetch, SDK build or runtime.",
+  "sourceExports": {
+    "status": "PASS_METADATA_COPY_BEFORE_FAILED_QUERY",
+    "files": [
+      "cmd-test2json-main.go",
+      "internal-test2json.go",
+      "testing.go"
+    ],
+    "verifiedSourceFacts": [
+      "main.go documents -p/-t, fixed single binary invocation with -test.v=test2json, package/Test separation and standard event actions.",
+      "main.go redirects child stdout+stderr into converter, c.Exited(err), nonzero child causes tool exit1.",
+      "This exported source is primary pinned-image input, but actual shipped formatter path/hash/help and testing flags are not yet fully inspected/attested; A1 remains stopped."
+    ]
+  },
+  "security": {
+    "actualCID": "0f31d65940b78e3ec8545a82b1926b1ca1605e4def71401c1a687a3d65771709",
+    "image": "sha256:53eeac89074db483fdf0ab3be1df32bf6e47562263d2d0d6baa7f26acb4957dd",
+    "configImage": "golang:1.26.5-bookworm@sha256:53eeac89074db483fdf0ab3be1df32bf6e47562263d2d0d6baa7f26acb4957dd",
+    "user": "1000:1000",
+    "network": "none",
+    "readOnly": true,
+    "capDrop": [
+      "ALL"
+    ],
+    "securityOpt": [
+      "no-new-privileges"
+    ],
+    "mounts": [],
+    "memory": 536870912,
+    "nanoCpus": 1000000000,
+    "pids": 64,
+    "tmpfs": {
+      "/tmp": "rw,nosuid,nodev,size=16m"
+    },
+    "cleanup": {
+      "containerId": "0f31d65940b78e3ec8545a82b1926b1ca1605e4def71401c1a687a3d65771709",
+      "absenceConfirmed": true
+    },
+    "absenceExit": 1,
+    "absenceStdout": "[]\n",
+    "absenceStderr": "error: no such object: 0f31d65940b78e3ec8545a82b1926b1ca1605e4def71401c1a687a3d65771709\n"
+  },
+  "changedPaths": [
+    "prog/.cache/messagebox-v4/MB4-021/resume-20261112-wa/tool-metadata.mk",
+    "prog/.cache/messagebox-v4/MB4-021/resume-20261112-wa/tool-metadata.sh"
+  ],
+  "preservation": {
+    "A1FilesCreated": 0,
+    "existingNativeProfilesEdited": false,
+    "sharedRootMakeRunnerEdited": false,
+    "APIorDBTouched": false,
+    "SDKsourceTestsModSumEdited": false,
+    "successfulTGMAXBuildListRepeated": false,
+    "networkAcquisition": 0,
+    "VMprojectFiles": false,
+    "Bash": false,
+    "extraSandbox": false,
+    "commits": false,
+    "live": false
+  },
+  "checks": [
+    {
+      "name": "CurrenthostnamecwdAGENTS and exact rootGO",
+      "status": "PASS"
+    },
+    {
+      "name": "Prestart actual image/security/env/mount/budget boundary",
+      "status": "PASS"
+    },
+    {
+      "name": "Three exact Go source copies",
+      "status": "PASS"
+    },
+    {
+      "name": "Go tool -n test2json metadata query",
+      "status": "FAIL",
+      "reason": "Actual standard-tool compile attempted;16MiB temp space exceeded"
+    },
+    {
+      "name": "ExactCIDcleanup",
+      "status": "PASS"
+    },
+    {
+      "name": "A1/A2 and SDK guard/native47",
+      "status": "NOT_RUN"
+    }
+  ],
+  "defects": [],
+  "limitations": [
+    "ActualGo1.26.5formatter executable/help not attested; cannot claim native parser/API ready.",
+    "Failed A0 attempt is retained as real overallFAIL, even though copies and boundary/cleanup passed.",
+    "Unexpected compile occurred from intended metadata command. NoSDK code was available/mounted and no native case executed.",
+    "Projectplaybooks v3/v3.1 absent root/prog, no substitute. All actions directSSHlocal only."
+  ],
+  "nextDecision": {
+    "optionA": "Authorize bounded read-only inspection of exact /usr/local/go/pkg/tool/linux_amd64/test2json and Go tool command source in same image, without invoking go driver again, to determine why -n compiles. No SDK/no rebuild. If existing executable is present, run that exact executable -h directly only after hash/provenance check.",
+    "optionB": "If formatter is not shipped, separately authorize one trusted standard Go test2json build from pinned image sources, no SDK sources/moduledeps, networknone and explicitly bounded larger tmpfs/output. This is a new tool-build scope, not fourth SDKbuild. Persist exact formatter binary/Go source/build receipt and run -h beforeA1; no silent auto-compile during native47.",
+    "optionC": "Use a separately reviewed Go verbose-stream parser without test2json only after exact testing source grammar and controls are reviewed; no lossy/unattested fallback."
+  },
+  "refs": [
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-021/resume-20261112-wa/tool-metadata-1/absence.err",
+      "sha256": "418a28f8e60d98908f146a6ba89d711a2f81a9f48767c2aa5d8ea416a3d87e8d",
+      "bytes": 88
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-021/resume-20261112-wa/tool-metadata-1/absence.exit",
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "bytes": 2
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-021/resume-20261112-wa/tool-metadata-1/absence.out",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "bytes": 3
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-021/resume-20261112-wa/tool-metadata-1/actual-env.txt",
+      "sha256": "ba1d6a4e062f6852c3fead7d37eb26368a2f5b148b964d6f322749a0289c4188",
+      "bytes": 199
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-021/resume-20261112-wa/tool-metadata-1/actual-env.unsorted",
+      "sha256": "9b33c5b8a674854f0b29a8652e20fda0ef3faf54fb65caaa88170d6e877620a8",
+      "bytes": 200
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-021/resume-20261112-wa/tool-metadata-1/attach.exit",
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "bytes": 2
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-021/resume-20261112-wa/tool-metadata-1/cleanup.json",
+      "sha256": "bfa49b2b9ae060aa81bbe02d78fda9dcf59ba622e705da268645d64e2c57d6c0",
+      "bytes": 107
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-021/resume-20261112-wa/tool-metadata-1/container.id",
+      "sha256": "543919a65b15692d0e43cb4e4f3f288ecf90795d8b83e385ac62d6129b960363",
+      "bytes": 65
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-021/resume-20261112-wa/tool-metadata-1/expected-env.txt",
+      "sha256": "ba1d6a4e062f6852c3fead7d37eb26368a2f5b148b964d6f322749a0289c4188",
+      "bytes": 199
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-021/resume-20261112-wa/tool-metadata-1/expected-env.unsorted",
+      "sha256": "f9b44665fca6e87f0e93109a77d79eb5c956c2f261d9830668e34e95a25a8580",
+      "bytes": 199
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-021/resume-20261112-wa/tool-metadata-1/go-source/cmd-test2json-main.go",
+      "sha256": "63c597b54f6be122114c8d4fcb5f80ffca02678780ba784ada5f4441a0ff1788",
+      "bytes": 5599
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-021/resume-20261112-wa/tool-metadata-1/go-source/internal-test2json.go",
+      "sha256": "ebe27d84cb890d54b6cb46bb94e983df6c93f031c65fd663ee44e04b5d9fef30",
+      "bytes": 15646
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-021/resume-20261112-wa/tool-metadata-1/go-source/testing.go",
+      "sha256": "bb48f8fd36ad46a7d67dfe720dd367a25cdac91739f568830d1b0863ae0255ce",
+      "bytes": 90780
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-021/resume-20261112-wa/tool-metadata-1/image-env.txt",
+      "sha256": "7e3926ce9eaca4a2a9401b5476a91dbb774e573c34f298595e40516a38d35bb8",
+      "bytes": 144
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-021/resume-20261112-wa/tool-metadata-1/image-inspect.json",
+      "sha256": "3a95fb10c9e592f2e37867481995e50d6b324345fd4266377cb96198bec4c34d",
+      "bytes": 1913
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-021/resume-20261112-wa/tool-metadata-1/inspect-before.json",
+      "sha256": "4b445796a044a9c1fabbc8005aae5a522c9840c6125cc2eda4693315aa63aef5",
+      "bytes": 8043
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-021/resume-20261112-wa/tool-metadata-1/inspect-final.json",
+      "sha256": "96ae75c125bc9770e4995ab590d9512833d5c2e0129bda4b2d29cbbeda7c52ee",
+      "bytes": 8604
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-021/resume-20261112-wa/tool-metadata-1/pipeline.exit",
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "bytes": 2
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-021/resume-20261112-wa/tool-metadata-1/preflight.txt",
+      "sha256": "c67165ccbe98690c909d1cc95f6249cdf3336d257a50a84961e2736ef0527c3e",
+      "bytes": 104
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-021/resume-20261112-wa/tool-metadata-1/remove.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-021/resume-20261112-wa/tool-metadata-1/remove.out",
+      "sha256": "543919a65b15692d0e43cb4e4f3f288ecf90795d8b83e385ac62d6129b960363",
+      "bytes": 65
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-021/resume-20261112-wa/tool-metadata-1/stderr.log",
+      "sha256": "86de8d625613e73ecdbec9ca511626709f934debdccc194919ad35d31324990a",
+      "bytes": 85
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-021/resume-20261112-wa/tool-metadata-1/stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-021/resume-20261112-wa/tool-metadata.mk",
+      "sha256": "42e5da47a2269233378b8acc7b9bdf7289c41ce49edee948a4f0e61a7b97eb24",
+      "bytes": 137
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-021/resume-20261112-wa/tool-metadata.sh",
+      "sha256": "619d6671f1344dda1ae129e5581d8b3b19067894befd390d14f550a8b3c00da0",
+      "bytes": 4821
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-021/resume-20261112-wa/tool-metadata-1.make.log",
+      "sha256": "71453a9f55a00d128c528bf306a952666a292ca35ac9ff4938137ebcf1d76ef7",
+      "bytes": 329
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-021/resume-20261112-wa/tool-metadata-1.make.exit",
+      "sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3",
+      "bytes": 2
+    }
+  ],
+  "fullTaskDone": false
+}

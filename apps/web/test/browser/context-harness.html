@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>MessageBox synthetic context fixture</title>
+  </head>
+  <body>
+    <div id="controls">
+      <button id="a">Context A</button><button id="b">Context B</button
+      ><button id="retire">Retire</button><button id="start">Start delayed A</button
+      ><button id="release">Release delayed A</button>
+    </div>
+    <div id="harness"></div>
+    <output id="result">idle</output>
+    <script type="module">
+      import React from 'react';
+      import { createRoot } from 'react-dom/client';
+      import { z } from 'zod';
+      import { AccessContext, Providers, useAccessContext } from '/src/app/providers.tsx';
+      import { requestJson } from '/src/shared/api/index.ts';
+      const root = createRoot(document.getElementById('harness'));
+      const a = new AccessContext('synthetic-A');
+      const b = new AccessContext('synthetic-B');
+      a.queryClient.setQueryData(a.queryKey(['dialog', 'same']), { owner: 'A' });
+      b.queryClient.setQueryData(b.queryKey(['dialog', 'same']), { owner: 'B' });
+      let current = null;
+      let release;
+      const originalFetch = window.fetch;
+      window.fetch = (url, options) => {
+        if (new URL(url, location.origin).pathname === '/api/v1/synthetic-delayed') {
+          return new Promise((resolve) => {
+            release = () =>
+              resolve(
+                new Response(JSON.stringify({ owner: 'A' }), {
+                  headers: { 'content-type': 'application/json' },
+                }),
+              );
+          });
+        }
+        return originalFetch(url, options);
+      };
+      function View() {
+        const context = useAccessContext();
+        const value = context?.queryClient.getQueryData(context.queryKey(['dialog', 'same']));
+        return React.createElement('output', { id: 'active' }, value?.owner ?? 'closed');
+      }
+      function show(context) {
+        current = context;
+        root.render(React.createElement(Providers, { context }, React.createElement(View)));
+      }
+      document.getElementById('a').onclick = () => show(a);
+      document.getElementById('b').onclick = () => show(b);
+      document.getElementById('retire').onclick = () => current?.retire();
+      document.getElementById('start').onclick = () => {
+        document.getElementById('result').textContent = 'pending';
+        requestJson({
+          endpoint: '/v1/synthetic-delayed',
+          scope: a.scope,
+          credentials: { mode: 'local' },
+          schema: z.object({ owner: z.string() }),
+        }).then(
+          (value) => {
+            document.getElementById('result').textContent = 'published-' + value.owner;
+          },
+          (error) => {
+            document.getElementById('result').textContent = error.kind;
+          },
+        );
+      };
+      document.getElementById('release').onclick = () => release?.();
+      addEventListener(
+        'pagehide',
+        () => {
+          a.retire();
+          b.retire();
+          root.unmount();
+          window.fetch = originalFetch;
+        },
+        { once: true },
+      );
+      show(null);
+    </script>
+  </body>
+</html>

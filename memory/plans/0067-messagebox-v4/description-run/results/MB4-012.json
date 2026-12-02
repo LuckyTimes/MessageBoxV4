@@ -1,0 +1,149 @@
+{
+  "taskId": "MB4-012",
+  "authorAgent": "/root/describe_mb4_012",
+  "requestedModel": "gpt-6-astra",
+  "requestedEffort": "ultra",
+  "actualModelAttestation": "not_available",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "changedFiles": [
+    "prog/memory/plans/0067-messagebox-v4/tasks/MB4-012.md",
+    "prog/memory/plans/0067-messagebox-v4/description-run/results/MB4-012.json"
+  ],
+  "artifactSha256": {
+    "prog/memory/plans/0067-messagebox-v4/tasks/MB4-012.md": "b882642f001e837426e3be49958868819c5171bfd458299f06b68232fdd24fbe"
+  },
+  "checks": [
+    {
+      "name": "host_cwd",
+      "status": "PASS",
+      "detail": "hostname/pwd подтверждены через SSH; все проектные операции выполнены на local."
+    },
+    {
+      "name": "four_required_sections",
+      "status": "PASS",
+      "detail": "Ровно четыре раздела второго уровня в заданном порядке."
+    },
+    {
+      "name": "identity_status",
+      "status": "PASS",
+      "detail": "ID, исходное название и awaiting_decision сохранены."
+    },
+    {
+      "name": "exact_traceability",
+      "status": "PASS",
+      "detail": {
+        "requirements": [
+          "FR-026",
+          "FR-027",
+          "FR-028"
+        ],
+        "capabilities": [
+          "INT-012",
+          "INT-014",
+          "TARGET-010"
+        ],
+        "dependencies": [
+          "MB4-003",
+          "MB4-007",
+          "MB4-010",
+          "MB4-011"
+        ]
+      }
+    },
+    {
+      "name": "future_write_scope",
+      "status": "PASS",
+      "detail": "Оба исходных future WRITE пути сохранены; отсутствие подтверждено."
+    },
+    {
+      "name": "audit_exact_INT-012",
+      "status": "PASS",
+      "detail": "Полный auditCriteria payload сохранён без изменений; Markdown quote prefix обратим."
+    },
+    {
+      "name": "audit_exact_INT-014",
+      "status": "PASS",
+      "detail": "Полный auditCriteria payload сохранён без изменений; Markdown quote prefix обратим."
+    },
+    {
+      "name": "audit_exact_TARGET-010",
+      "status": "PASS",
+      "detail": "Полный auditCriteria payload сохранён без изменений; Markdown quote prefix обратим."
+    },
+    {
+      "name": "relative_links",
+      "status": "PASS",
+      "detail": {
+        "checked": 23,
+        "missing": []
+      }
+    },
+    {
+      "name": "registry_unchanged",
+      "status": "PASS",
+      "detail": "95f65fea9b8c47c44611cc5f4d17d28ec50dddabd6fe9d4de0a9d518c93e1068"
+    },
+    {
+      "name": "scoped_git_diff_check",
+      "status": "PASS",
+      "detail": {
+        "command": "git -C prog diff --check -- memory/plans/0067-messagebox-v4/tasks/MB4-012.md",
+        "exitCode": 0,
+        "stdout": "",
+        "stderr": "",
+        "limit": "Whitespace only; full file independently inspected by text checks."
+      }
+    },
+    {
+      "name": "document_whitespace",
+      "status": "PASS",
+      "detail": "Нет trailing whitespace; EOF newline."
+    },
+    {
+      "name": "future_commands_not_run",
+      "status": "PASS",
+      "detail": "Будущие команды явно отделены от текущих документных проверок; runtime targets не выдуманы."
+    },
+    {
+      "name": "result_json_schema_hash_and_scope",
+      "status": "PASS",
+      "detail": "JSON parsed; required fields/model-attestation/changedFiles verified; task SHA256 matches; immutable registry SHA256 matches; both allowed files pass whitespace checks."
+    },
+    {
+      "name": "final_two_file_diff_check",
+      "status": "PASS",
+      "detail": {
+        "command": "git -C prog diff --check -- memory/plans/0067-messagebox-v4/tasks/MB4-012.md memory/plans/0067-messagebox-v4/description-run/results/MB4-012.json",
+        "exitCode": 0
+      }
+    }
+  ],
+  "limitations": [
+    "Авторизация только на описание; D10 open и implementation awaiting_decision сохранены. Будущие decision artifacts и входные артефакты зависимостей отсутствуют.",
+    "Реализация, runtime/нагрузочные/браузерные/provider проверки, Docker/DB/dependencies, live traffic, commit и cleanup не выполнялись.",
+    "Точные профильные Docker/Make targets пока отсутствуют: MB4-021 должен создать harness после MB4-015 и foundation; команды будущей проверки помечены NOT RUN.",
+    "Предложения 500мс/2с/3с не SLA и не измеренный baseline. Event→UI 2с требует разделения cabinet и iframe polling5с.",
+    "Call polling2с/lease5с в ТЗ и server lease15с при недоступном connector в INT-013 требуют отдельной привязки семантики D05/D08; значение не выбрано за владельца.",
+    "Полный TARGET-010 audit payload включает исторические предложения и устаревший вопрос logical/physical; сохранён дословно с явным приоритетом requirements-confirmed.",
+    "the-playbook-v3.md и the-playbook-v3.1.md отсутствуют в target ROOT; актуальные AGENTS прочитаны.",
+    "Source code не читался; утверждения V3 основаны на аудитах/ТЗ с указанными источниками. Фактическая модель не аттестована."
+  ],
+  "proposals": [
+    "Формат D10: workload/measurement/retention/quotas/suspension таблицы, варианты и запись подтверждения владельцем точной ревизии; пока proposal.",
+    "Разделить freshness/latency budgets по standalone/full iframe/dialog iframe и server/provider/UI границам; не переносить 2с на scoped polling автоматически.",
+    "Fixture/race/fault acceptance specification и safe evidence передать MB4-021/022/095/097; реализация runners и новые зависимости не входят в MB4-012."
+  ],
+  "authoringValidationCorrections": [
+    {
+      "check": "document_whitespace",
+      "initialResult": "FAIL",
+      "cause": "Markdown empty quote lines initially had a trailing space after >.",
+      "resolution": "Blank quote lines changed to >; original audit payload remains exactly recoverable.",
+      "finalResult": "PASS"
+    }
+  ],
+  "registrySha256": "95f65fea9b8c47c44611cc5f4d17d28ec50dddabd6fe9d4de0a9d518c93e1068",
+  "documentOnly": true,
+  "productVerification": "NOT RUN"
+}

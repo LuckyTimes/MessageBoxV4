@@ -1,0 +1,77 @@
+{
+  "task": "MB4-024",
+  "status": "CURRENT_PROVISIONING_FOUNDATION_PASS",
+  "fullTaskComplete": false,
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "sshHost": "taskstree-local",
+  "shell": "/bin/sh",
+  "login": false,
+  "finishedAt": "2026-11-11T16:11:53.137351+00:00",
+  "sourceChanged": [],
+  "buildRun": false,
+  "buildReason": "All663 files from accepted post022 MB4-023 compiled manifest match current before run; no rebuild necessary.",
+  "runtimeReleased": true,
+  "command": "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -C prog SHELL=/bin/sh test F=apps/api/test/integration/platform-provisioning.spec.ts TASK_ID=MB4-024 RUN_ID=completion-http-current-1 SEED=MB4-D10-1'",
+  "checks": {
+    "status": "PASS",
+    "selectedCases": 11,
+    "executedCases": 11,
+    "passedCases": 11,
+    "failedCases": 0,
+    "skippedCases": 0,
+    "sourceDrift": [],
+    "specSha256": "6b67f6558674e0af344350eed06dcd4b40e6c27bf6dcfed7ee9041ab7b8bc4b8",
+    "node": "v26.13.0",
+    "vitest": "5.0.5"
+  },
+  "compiledClosure": {
+    "files": 771,
+    "drift": [],
+    "before": {
+      "path": "prog/.cache/messagebox-v4/MB4-024/completion-20261111/snapshot-before.json",
+      "sha256": "3f901e70663e630a5bb9e108011b340f210ee8951258fddfe1a9e42b1be7c488"
+    },
+    "after": {
+      "path": "prog/.cache/messagebox-v4/MB4-024/completion-20261111/snapshot-after.json",
+      "sha256": "3f901e70663e630a5bb9e108011b340f210ee8951258fddfe1a9e42b1be7c488"
+    },
+    "priorBuildLinkage": {
+      "path": "prog/.cache/messagebox-v4/MB4-024/completion-20261111/prior-build-linkage.json",
+      "sha256": "7a33de38d3e31f4cf97cbec349cea8890aa13e55bb0b5120ad9a1bb0062eab16"
+    }
+  },
+  "evidence": [
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-024/completion-http-current-1/summary.json",
+      "sha256": "5c48f7d8e11476f70df359594f4f7c3e5fc773f859469a2b2285d71ec74bdd6d"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-024/completion-20261111/http-current-1.log",
+      "sha256": "975674ef382dc4f91a134b660ea2b513b22cd2ceee274ea63c7979e254998465"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/completion-20261111/MB4-024-runtime-decision.json",
+      "sha256": "9f7838e1c4ae229aea3ddad7a9420ded9484f3b7db78cb43848790c3f0974008"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/completion-20261111/MB4-023-result.json",
+      "sha256": "f7893866c24bf4d3e514310f5da4f17e3d53f717ab13eb026d5775fe8db0d02b"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/completion-20261111/MB4-022-result.json",
+      "sha256": "62f47037f4d3c0e291b0cb933cb884aa7ed9da77b656dee51640f9ea31c8dcc0"
+    }
+  ],
+  "coverage": [
+    "Actual compiled POST /api/v1/platform/workspaces creates active workspace + enabled tenant-admin initial owner + membership + credential + Access initial policy/revision/change atomically.",
+    "Isolated empty A/B, parallel identical request stable IDs and single owner, conflicting payload409, lost response durable replay, independent actor namespaces.",
+    "Revoked grant denies replay401, missing cookie/CSRF401, caller tenant/role422, email/password validation before reservation.",
+    "Real credential-table lock timeout503 rolls back workspace/user/policy and retry retains reserved operation/tenant/owner IDs."
+  ],
+  "limitations": [
+    "11-case scope only; no claim seeded nonempty noClone, actual process restart, post-owner fault, provisioning grant/commit race, or full024 acceptance.",
+    "No standalone migration replay or bcrypt/reference suite repeated; existing generated synthetic DB fixture consumed.",
+    "Current provisioning proof may be consumed by023 without reverse full-task dependency; remaining024 acceptance inventory remains open."
+  ]
+}

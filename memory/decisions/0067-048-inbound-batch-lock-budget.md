@@ -1,0 +1,5 @@
+# MB4-048 bounded native inbound batch fences
+Task-local technical decision under explicit whole-MB4-048 autonomy, 2026-11-17. No extra Root gate.
+044 accepts at most100 native events. The actual048 producer must hold exact T10/T20 plus each current subject/message fence for atomic whole-batch persistence and fresh Media readback.100distinct messages require203keys; truncating the batch/fences would violate044/Media.
+The020 admission registry permits at most256keys only for its registered ordinary native-account inbound proof. Genuine source identity remains private; bootstrap, human/cookie, receipt, integration and original-session paths retain128. No request field chooses a budget. Existing ordered key normalization,5000ms SQL/1000ms lock deadlines, concurrency limits and current before-work/before-COMMIT authentication stay unchanged.
+This finite additional lock allowance grants no business/Media/ACK permission.048 still uses027operations and genuine current target rows. Tests must execute100actual events and preserve normal128 rejection. Physical SDK/provider capacity/latency is not asserted.

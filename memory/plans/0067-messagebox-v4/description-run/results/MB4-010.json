@@ -1,0 +1,135 @@
+{
+  "taskId": "MB4-010",
+  "authorAgent": "/root/describe_mb4_010",
+  "requestedModel": "gpt-6-astra",
+  "requestedEffort": "ultra",
+  "actualModelAttestation": "not_available",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "changedFiles": [
+    "prog/memory/plans/0067-messagebox-v4/tasks/MB4-010.md",
+    "prog/memory/plans/0067-messagebox-v4/description-run/results/MB4-010.json"
+  ],
+  "artifactSha256": {
+    "prog/memory/plans/0067-messagebox-v4/tasks/MB4-010.md": "d34aef63db78dd4a492defe7a23734f492abc124c83e88d80d52abc293962be1"
+  },
+  "previousTaskSha256": "01cc8246b66e2627933655d1b8fff59cfa7a1b9a2885e8a5e8cf58ffe3abc11a",
+  "checks": [
+    {
+      "name": "ssh_host_cwd_and_applicable_rules",
+      "status": "PASS",
+      "evidence": "Direct ssh taskstree-local; hostname=vladimir-CompName; pwd=/home/vladimir/Documents/MessageBoxV4+; full /home/vladimir/AGENTS.md and prog/AGENTS.md plus description-run brief read; ancestor/nested AGENTS checked."
+    },
+    {
+      "name": "exact_four_h2_sections",
+      "status": "PASS",
+      "evidence": [
+        "Goal",
+        "Scope",
+        "Constraints",
+        "Done when"
+      ]
+    },
+    {
+      "name": "immutable_id_title_status_dependencies_fr_capabilities",
+      "status": "PASS",
+      "evidence": {
+        "taskId": "MB4-010",
+        "title": "Утвердить migration/cutover/rollback политику",
+        "status": "awaiting_decision",
+        "dependencies": [
+          "MB4-002",
+          "MB4-003",
+          "MB4-004"
+        ],
+        "requirements": [
+          "FR-023",
+          "FR-024"
+        ],
+        "capabilities": [
+          "INT-001"
+        ],
+        "source": "tasks.json"
+      }
+    },
+    {
+      "name": "audit_criteria_and_original_acceptance_verbatim",
+      "status": "PASS",
+      "evidence": {
+        "auditIds": [
+          "INT-001"
+        ],
+        "acceptanceCount": 3
+      }
+    },
+    {
+      "name": "relative_markdown_links_resolve",
+      "status": "PASS",
+      "evidence": {
+        "count": 11,
+        "links": [
+          "../tasks.json",
+          "../../0067-messagebox-v4.md",
+          "../requirements-confirmed.md",
+          "../specification.md",
+          "../architecture.md",
+          "../audit/04-integration-security.md",
+          "../audit/05-data-operations.md",
+          "../tasks.json",
+          "../description-run/brief.md",
+          "../description-run/baseline/tasks/MB4-010.md",
+          "../audit/04-integration-security.md"
+        ]
+      }
+    },
+    {
+      "name": "future_write_paths_labelled_proposal_and_absent",
+      "status": "PASS",
+      "evidence": [
+        "memory/decisions/0067-messagebox-migration-policy.md",
+        "memory/plans/0067-messagebox-v4/decision-records/migration-policy.md"
+      ]
+    },
+    {
+      "name": "whitespace",
+      "status": "PASS",
+      "evidence": "Python checked all taskfile lines; git -C prog diff --check -- memory/plans/0067-messagebox-v4/tasks/MB4-010.md exited 0. Direct Python check also covers untracked file."
+    },
+    {
+      "name": "protected_inputs_unchanged_during_write",
+      "status": "PASS",
+      "evidence": {
+        "prog/memory/plans/0067-messagebox-v4/tasks.json": "95f65fea9b8c47c44611cc5f4d17d28ec50dddabd6fe9d4de0a9d518c93e1068",
+        "prog/memory/plans/0067-messagebox-v4/specification.md": "c6abbab4e572c2e1642e6965223db062a0b96befbefaa16d9bec384904b203ef",
+        "prog/memory/plans/0067-messagebox-v4/architecture.md": "22e037f3f20653b41a06bef214df0ed25151abb5f4f1cf7f15b2a4b4711534c2",
+        "prog/memory/plans/0067-messagebox-v4/requirements-confirmed.md": "1415d15ae3acc9294b21fb7e3d78074096d126b9e3cd20d6e4f5a509e8f3e193",
+        "prog/memory/plans/0067-messagebox-v4/audit/04-integration-security.md": "3d05d94408e05f2246bc2a7cbce259c5d703e9e2140e00141570f0582b657490",
+        "prog/memory/plans/0067-messagebox-v4/audit/05-data-operations.md": "44e6f4fba1f16f720c527d2f9be3137ef0ebbaca341b0604ef0f1b7ad2547104"
+      }
+    },
+    {
+      "name": "write_scope",
+      "status": "PASS",
+      "evidence": "Author script writes only the taskfile and this result JSON. No source/runtime/code/status/registry modifications; concurrent agents not attributed to this author."
+    },
+    {
+      "name": "product_execution",
+      "status": "NOT_RUN",
+      "evidence": "No tests, build, services, DB, Docker, dependencies, live traffic, restore, migration or cutover run."
+    }
+  ],
+  "limitations": [
+    "D07 remains awaiting_decision; D02-D13 choices, numerical RPO/RTO, downtime and rollback ownership are not approved by this description.",
+    "Dependency artifacts MB4-002/003/004 are future inputs. D03/origin cabinet-auth policy may block that policy choice; registry DAG unchanged.",
+    "Actual model/effort attestation unavailable; requested parameters recorded only.",
+    "Root the-playbook-v3.md and the-playbook-v3.1.md absent; no foreign playbook substituted.",
+    "Source V3 and live deployment/runtime/secrets/data not accessed; facts grounded in existing static audits.",
+    "Future ADR and decision-record paths do not exist; runtime harness and targets await MB4-021/091-094.",
+    "Document checks establish structure and traceability only, not owner approval, provider validity, successful rollback or product PASS."
+  ],
+  "proposals": [
+    "Format D07 choices with source, alternatives, selected value or pending, rationale, owner confirmation/date, consumers and evidence; this is a documentary proposal, not an API contract.",
+    "Compare full freeze vs preliminary read-only import plus final delta; select by approved measurements, without assuming zero RPO.",
+    "For postwrite rollback choose a proved reverse delta or explicit read-only containment/forward recovery of V4-only data; owner decision remains pending."
+  ]
+}

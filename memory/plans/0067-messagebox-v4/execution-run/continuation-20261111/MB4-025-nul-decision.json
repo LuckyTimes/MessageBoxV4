@@ -1,0 +1,17 @@
+{
+  "task": "MB4-025",
+  "status": "APPROVED_EXACT_COMPATIBILITY_FIX",
+  "authority": "delegated supervisor within legacy parity task",
+  "evidence": {
+    "path": "prog/.cache/messagebox-v4/MB4-025/php-reference-1/summary.json",
+    "sha256": "01a45fa6c458e7ab5efc3ab1bc46477dfc041bbd7fa96a7dab33fd0c8cfa701f"
+  },
+  "decision": "Native independent PHP verification establishes legacy bcrypt C-string semantics for NUL. Approve minimal change in password-codec.adapter.ts legacy bcrypt compare branch only: pass prefix before first U+0000 to bcryptjs compare, preserving all other original characters/UTF8/truncation behavior. This explicitly supersedes earlier original-string rule only for native bcrypt NUL termination. New-password validation and scrypt hashing/verification remain unchanged; no automatic rehash, trimming, Unicode normalization, cost policy/concurrency change or broader fallback. Native test expectations stay authoritative, retain failing252case run.",
+  "checks": "Add regression for NUL prefix equivalence and wrong prefix rejection, prove new-password NUL still rejected and scrypt path not truncated. Re-run exact independent reference comparison against changed adapter; resource proof on prior adapter historical if source closure changed, run necessary final bounded proof once if claiming final-source resource acceptance. Scoped lint/types. No dependency/image/migration changes.",
+  "paths": [
+    "apps/api/src/modules/identity/infrastructure/password-codec.adapter.ts",
+    "apps/api/src/modules/identity/infrastructure/password-codec.php-reference.spec.ts",
+    "apps/api/src/modules/identity/infrastructure/password-codec.resources.spec.ts"
+  ],
+  "lease": "Existing025 exclusive window extends exact production path; all SSH/local constraints unchanged."
+}

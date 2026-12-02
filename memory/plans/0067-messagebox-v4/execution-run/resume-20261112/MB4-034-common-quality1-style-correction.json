@@ -1,0 +1,176 @@
+{
+  "task": "MB4-034",
+  "status": "EXACT4_STYLE_CORRECTIONS_FORMATTED_FROZEN_WAIT_ROOT_COMMON_QUALITY",
+  "at": "2026-11-12T16:40:25.211785+00:00",
+  "agent": "/root/recover_mb4_034",
+  "host": "vladimir-CompName",
+  "sshHost": "taskstree-local",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "actualModelAttestation": "not_available",
+  "authority": {
+    "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-034-common-quality1-style-fix-go.json",
+    "sha256": "1418bd18a50e293456b3ccc97dd2a873dae0fa28ae3ee5123f5fa7785ce5aa33",
+    "bytes": 3265
+  },
+  "qualityFailurePreserved": {
+    "path": "prog/.cache/messagebox-v4/coordinator/resume-20261112/shared-api-034-026-033-q1/after.json",
+    "sha256": "7d985d59d2bd640973b6d63da9cc5e9ca9b90b0b2ffa9135d99ee850e5a33d36",
+    "status": "contractscheckPASS/prodtypesPASS/testtypesPASS/fullAPIeslintFAIL18; grammar/buildNOTRUN"
+  },
+  "rules": {
+    "hostPwdIndependentlyVerified": true,
+    "currentHomeAgents": {
+      "path": "/home/vladimir/AGENTS.md",
+      "sha256": "f953a4ac70d23cbfffe2397e2d1d871192e6a35938d00ef96086722fd1ab8fa1",
+      "bytes": 20928
+    },
+    "currentProgAgents": {
+      "path": "prog/AGENTS.md",
+      "sha256": "8238291d5d17f7565f19b4fc86ba0f4ded887d0c81bcf617641dab54ee27c1a6",
+      "bytes": 6404
+    },
+    "recheck": "Hashidenticalcurrentbytes tofullyreadrules; allprojectoperations directSSHrootcd /bin/sh loginfalse. NoBash/VMartifacts/authtransfer/extrasandbox/delegation."
+  },
+  "changes": [
+    {
+      "path": "prog/apps/api/src/modules/messaging/infrastructure/persistence/dialog-list.query.ts",
+      "beforeSha256": "9696551fb153cede4c20fcbbe228edf496490e747d88f3c1281dfecdb2d30eed",
+      "afterSha256": "ac869cd0504222320e47f04a3b42dc1c8af769db448bd32eae903e9446df03a2",
+      "physicalLines": 87,
+      "diff": "--- prog/apps/api/src/modules/messaging/infrastructure/persistence/dialog-list.query.ts\n+++ prog/apps/api/src/modules/messaging/infrastructure/persistence/dialog-list.query.ts\n@@ -1,4 +1,4 @@\n-import { and, eq, inArray, isNull, or, sql } from 'drizzle-orm';\n+import { and, eq, inArray, isNull, or, sql, type SQL } from 'drizzle-orm';\n import type { CheckedAccessReadPlan } from '#modules/access';\n import { currentSubjectAccess } from './contact-list.query.js';\n import { subjects } from './subjects.table.js';\n@@ -77,7 +77,7 @@\n }\n \n /** One statement; neither a discovery cap nor a page is applied before full authorized projection. */\n-export function dialogListStatement(plan: CheckedAccessReadPlan) {\n+export function dialogListStatement(plan: CheckedAccessReadPlan): SQL {\n   return sql`SELECT floor(extract(epoch FROM statement_timestamp()))::bigint::text AS now_epoch_seconds,\n     coalesce(jsonb_agg(${rowProjection(plan)} ORDER BY ${subjects.id}), '[]'::jsonb) AS items\n     FROM ${subjects}\n"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/presentation/dialog-list.controller.ts",
+      "beforeSha256": "eb0fd185a8c1339be3fcb8ed98718328f22dd8f6bc4dc27b85fac7a7a3339fc3",
+      "afterSha256": "8dac25b51972fda5d02c404fd99e57555246b3a054720306f742b76821d7a569",
+      "physicalLines": 40,
+      "diff": "--- prog/apps/api/src/modules/messaging/presentation/dialog-list.controller.ts\n+++ prog/apps/api/src/modules/messaging/presentation/dialog-list.controller.ts\n@@ -13,7 +13,10 @@\n \n   @Get()\n   @Header('Cache-Control', 'no-store')\n-  async list(@Req() request: IncomingMessage, @Query() query: unknown) {\n+  async list(\n+    @Req() request: IncomingMessage,\n+    @Query() query: unknown,\n+  ): Promise<MessageBoxDialogListResponse> {\n     const parsed = MessageBoxDialogListQuery.safeParse(query);\n     if (!parsed.success) throw new BadRequestException();\n     if (\n"
+    },
+    {
+      "path": "prog/apps/api/test/fixtures/dialog-list-http.ts",
+      "beforeSha256": "84afdd1cdeba6ead8831854d430ee3254cb89c554f1b9a3e648a088ac5ac2242",
+      "afterSha256": "b1a46e3781fb6f83f2414896f9d60a7081b376d8b299a653efcd404b812e78ff",
+      "physicalLines": 97,
+      "diff": "--- prog/apps/api/test/fixtures/dialog-list-http.ts\n+++ prog/apps/api/test/fixtures/dialog-list-http.ts\n@@ -15,12 +15,14 @@\n     scenario: ContactsHttpScenario | undefined,\n     query = '',\n     headers: Readonly<Record<string, string>> = {},\n-  ) {\n+  ): Promise<Response> {\n     return fetch(this.http.origin + '/api/v1/subjects' + query, {\n       headers: { ...(scenario ? { cookie: scenario.cookie } : {}), ...headers },\n     });\n   }\n-  async seedRole(role: 'manager' | 'supervisor' | 'tenant_admin' | 'owner') {\n+  async seedRole(\n+    role: 'manager' | 'supervisor' | 'tenant_admin' | 'owner',\n+  ): Promise<ContactsHttpScenario> {\n     const scenario = await this.seed(role === 'owner' ? 'tenant_admin' : 'manager');\n     await this.http.access.database.admin.query(\n       'UPDATE identity.memberships SET role=$3,has_owner_grant=$4 WHERE tenant_id=$1 AND user_id=$2',\n"
+    },
+    {
+      "path": "prog/apps/api/test/fixtures/dialog-list.ts",
+      "beforeSha256": "7329a1a2388b8bad99322bed880452e9a2ba936563bcf16bea3d5db4e1f73d2f",
+      "afterSha256": "fe9198fff854ca44a12de46bbbeab06081b09ca4e0cff60d1cc19ae45ce674c3",
+      "physicalLines": 159,
+      "diff": "--- prog/apps/api/test/fixtures/dialog-list.ts\n+++ prog/apps/api/test/fixtures/dialog-list.ts\n@@ -1,7 +1,10 @@\n import { randomUUID } from 'node:crypto';\n import { AccessReadFacade } from '#modules/access';\n import { AppConfig } from '../../src/platform/config/app-config.js';\n-import type { DialogListQuery } from '../../src/modules/messaging/application/dialog-list.js';\n+import type {\n+  DialogListQuery,\n+  DialogListResult,\n+} from '../../src/modules/messaging/application/dialog-list.js';\n import { ListDialogsUseCase } from '../../src/modules/messaging/application/list-dialogs.use-case.js';\n import { AccessRecordIds } from '../../src/modules/access/application/groups-policy.js';\n import { CurrentGroupsCatalogFacade } from '../../src/modules/access/application/current-groups-catalog.facade.js';\n@@ -10,11 +13,7 @@\n import { PostgresDialogListReader } from '../../src/modules/messaging/infrastructure/dialog-list-adapter.js';\n import { EncryptedListCursor } from '../../src/modules/messaging/infrastructure/list-cursor.adapter.js';\n import { ContactDetailsFixture } from './contact-details.js';\n-import {\n-  openContactFacadeFixture,\n-  type ContactFacadeFixture,\n-  type CardScenario,\n-} from './contact-facade.js';\n+import { openContactFacadeFixture, type CardScenario } from './contact-facade.js';\n \n class DialogRecordIds extends AccessRecordIds {\n   next(): string {\n@@ -37,9 +36,6 @@\n       LIST_CURSOR_KEY: Buffer.alloc(32, 34).toString('base64url'),\n     }),\n   );\n-  constructor(cards: ContactFacadeFixture) {\n-    super(cards);\n-  }\n   override async seed(role: 'manager' | 'tenant_admin' = 'manager'): Promise<CardScenario> {\n     const scenario = await super.seed(role);\n     this.dialogTenants.push(scenario.tenantId);\n@@ -59,11 +55,13 @@\n     );\n     return scenario;\n   }\n-  dialogReader(reads: AccessReadFacade = this.cards.access.services.read) {\n+  dialogReader(\n+    reads: AccessReadFacade = this.cards.access.services.read,\n+  ): PostgresDialogListReader {\n     const services = this.cards.access.services;\n     return new PostgresDialogListReader(services.runner, services.database, reads);\n   }\n-  dialogOperation() {\n+  dialogOperation(): ListDialogsOperation {\n     const services = this.cards.access.services;\n     return new ListDialogsOperation(\n       services.facade,\n@@ -76,7 +74,10 @@\n       ),\n     );\n   }\n-  async list(scenario: CardScenario, input: Partial<DialogListQuery> = {}) {\n+  async list(\n+    scenario: CardScenario,\n+    input: Partial<DialogListQuery> = {},\n+  ): Promise<DialogListResult> {\n     const services = this.cards.access.services;\n     const useCase = new ListDialogsUseCase(\n       services.authentication,\n@@ -88,7 +89,11 @@\n     const proof = await services.authentication.verifyCookie(scenario.cookie);\n     return useCase.execute(proof, query);\n   }\n-  async message(scenario: CardScenario, subjectId: string, options: MessageSeed = {}) {\n+  async message(\n+    scenario: CardScenario,\n+    subjectId: string,\n+    options: MessageSeed = {},\n+  ): Promise<Readonly<{ id: string; conversation: Readonly<{ id: string; accountId: string }> }>> {\n     const conversation =\n       options.conversation ?? (await this.conversation(scenario, subjectId, { permitted: true }));\n     const groupId = options.hidden ? await this.cards.group(scenario, false) : scenario.groupId;\n@@ -112,7 +117,12 @@\n     );\n     return { id, conversation };\n   }\n-  async receipt(scenario: CardScenario, sessionId: string, messageId: string, readerId: string) {\n+  async receipt(\n+    scenario: CardScenario,\n+    sessionId: string,\n+    messageId: string,\n+    readerId: string,\n+  ): Promise<void> {\n     await this.cards.access.database.admin.query(\n       'INSERT INTO messaging.message_reads(id,tenant_id,session_id,message_id,reader_id) VALUES($1,$2,$3,$4,$5)',\n       [randomUUID(), scenario.tenantId, sessionId, messageId, readerId],\n"
+    }
+  ],
+  "scope": "Exactly4 named files: nine explicitreturn annotations, oneuselessconstructor removal andnowunusedContactFacadeFixture TYPEimport removal. No query/filter/authz/SQL body/caseassertion changes. No newpaths/dependencies/config/schema/helper/ownerwrites.",
+  "details": {
+    "query": "Imported actualDrizzle SQL type and annotated exported dialogListStatement():SQL.",
+    "controller": "Annotated async list():Promise<MessageBoxDialogListResponse>, existingpublictypeandschema name reused.",
+    "httpFixture": "list():Promise<Response>; seedRole():Promise<ContactsHttpScenario>.",
+    "sqlFixture": "dialogReader():PostgresDialogListReader; dialogOperation():ListDialogsOperation; list():Promise<DialogListResult>; message():Promise<Readonly<{id;conversation:{id;accountId}}>>; receipt():Promise<void>. Removedconstructor that onlyforwardedcards tosuper andprovennowunused typeimport. Inheritedbaseconstructor retained."
+  },
+  "formatter": {
+    "status": "EXECUTED_EXIT0",
+    "invocations": 1,
+    "command": "printf '%s\\n' 'pnpm exec prettier --write apps/api/src/modules/messaging/infrastructure/persistence/dialog-list.query.ts apps/api/src/modules/messaging/presentation/dialog-list.controller.ts apps/api/test/fixtures/dialog-list-http.ts apps/api/test/fixtures/dialog-list.ts' | make -C prog SHELL=/bin/sh sh",
+    "scope": "Exact4 files insideexistingDockerMake sh. NohostNode/PNPM or broad--fix.",
+    "artifacts": [
+      {
+        "path": "prog/.cache/messagebox-v4/MB4-034/resume-20261112/quality1-style/before.json",
+        "sha256": "cbcf8ee671f345994387ae2849483cd874fe140c0026e7e30f6df419407f69c1",
+        "bytes": 250244
+      },
+      {
+        "path": "prog/.cache/messagebox-v4/MB4-034/resume-20261112/quality1-style/before-format.json",
+        "sha256": "7133179dd36ac41f4ed00a33a92cc2efe4090b45ae35e6df14636cd2811e01d7",
+        "bytes": 749
+      },
+      {
+        "path": "prog/.cache/messagebox-v4/MB4-034/resume-20261112/quality1-style/format-stdout.log",
+        "sha256": "a70a9e6e30d7e7e5e0381ff607c90c3bb48dcdadcb879647405e64574e607ab2",
+        "bytes": 516
+      },
+      {
+        "path": "prog/.cache/messagebox-v4/MB4-034/resume-20261112/quality1-style/format-stderr.log",
+        "sha256": "1700ec662fdbfd9ff95a3c26442f3a3955de77305d384d67757b65c4d1a93812",
+        "bytes": 317
+      },
+      {
+        "path": "prog/.cache/messagebox-v4/MB4-034/resume-20261112/quality1-style/format-exit-code.txt",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "bytes": 2
+      },
+      {
+        "path": "prog/.cache/messagebox-v4/MB4-034/resume-20261112/quality1-style/after.json",
+        "sha256": "96510815e32b8af8432f23f56ea3cc90926bbb5936b6cd2742402653ddd3fdb8",
+        "bytes": 250981
+      }
+    ],
+    "stderr": "Pre-existingComposeorphancontainerwarning retained; no cleanup attempted."
+  },
+  "provenance": {
+    "currentBeforeCounts": {
+      "inputs": 681,
+      "generatedAfter": 490,
+      "auxiliaryAfter": 1,
+      "migrationOutputs": 33
+    },
+    "currentAfterCounts": {
+      "inputs": 681,
+      "generatedAfter": 490,
+      "auxiliaryAfter": 1,
+      "migrationOutputs": 33
+    },
+    "priorRootAuthorizedStyleAlreadyPresent": [
+      {
+        "path": "prog/apps/api/test/fixtures/local-mutation-session.ts",
+        "q1Sha256": "16e22f93099ccec5cf529f55ee995b681be16a4b33d2cd8bf53a3dbdd9c60d9b",
+        "actualBeforeSha256": "bcbe5a8d74d139ad23df2c37a151e3a5d0c178a9fc4457faab2ac8ccbbceb229"
+      }
+    ],
+    "windowActualSourceChanges": 4,
+    "unexpectedWindowChanges": [],
+    "compiledAuxMigrationAndRuntimeFixture": "All490compiled+1aux+33overlappingmigrationoutputs andruntimefixturehash byteunchanged duringownwindow. API282compiledstilloldunrebuilt; notcurrentnewsource buildclaim.",
+    "preimages": [
+      {
+        "path": "prog/.cache/messagebox-v4/MB4-034/resume-20261112/quality1-style/preimages/prog/apps/api/src/modules/messaging/infrastructure/persistence/dialog-list.query.ts",
+        "sha256": "9696551fb153cede4c20fcbbe228edf496490e747d88f3c1281dfecdb2d30eed",
+        "bytes": 4685
+      },
+      {
+        "path": "prog/.cache/messagebox-v4/MB4-034/resume-20261112/quality1-style/preimages/prog/apps/api/src/modules/messaging/presentation/dialog-list.controller.ts",
+        "sha256": "eb0fd185a8c1339be3fcb8ed98718328f22dd8f6bc4dc27b85fac7a7a3339fc3",
+        "bytes": 1514
+      },
+      {
+        "path": "prog/.cache/messagebox-v4/MB4-034/resume-20261112/quality1-style/preimages/prog/apps/api/test/fixtures/dialog-list-http.ts",
+        "sha256": "84afdd1cdeba6ead8831854d430ee3254cb89c554f1b9a3e648a088ac5ac2242",
+        "bytes": 4006
+      },
+      {
+        "path": "prog/.cache/messagebox-v4/MB4-034/resume-20261112/quality1-style/preimages/prog/apps/api/test/fixtures/dialog-list.ts",
+        "sha256": "7329a1a2388b8bad99322bed880452e9a2ba936563bcf16bea3d5db4e1f73d2f",
+        "bytes": 6353
+      }
+    ]
+  },
+  "caps": {
+    "physicalFilesAllUnder300": true,
+    "maxPhysicalLines": 159,
+    "manualReview": "Only returnannotations/constructor deletion andscopedPrettier. Formattedfunctions remain<=50physical lines, branchstructure unchanged <=10 frompriormanualreview; no compression/suppression. FormalESLint/typegatesNOTRUN."
+  },
+  "notRun": [
+    "ESLint",
+    "contractscheck/build",
+    "APIproductiontypes",
+    "testtypes",
+    "APIbuild",
+    "SQL/HTTP/coherence tests",
+    "browser",
+    "DB/runtime/SDK/provider/customeroperations"
+  ],
+  "attemptAccounting": "Original commonq1 fullAPIeslint18findings/failure preserved. Thisis ownerstylecorrection only, notproductruntimefailure/retry. No oldsuccessful17/schema13/cursor/033/045 suites repeated.",
+  "primarySourceFrozen": true,
+  "acceptanceComplete": false,
+  "artifactReadyForDownstream": false,
+  "next": "Waitparentcommonqualityafterallownerstylecorrections. No furtheractualsource/quality/build/runtime actions."
+}

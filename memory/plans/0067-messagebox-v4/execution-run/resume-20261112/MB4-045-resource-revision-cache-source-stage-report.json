@@ -1,0 +1,311 @@
+{
+  "task": "MB4-045",
+  "status": "EXACT9_CACHE_ONLY_RESOURCE_REVISION_STAGE_READY_NOT_APPLIED",
+  "at": "2026-11-12T16:47:00.165113+00:00",
+  "agent": "/root/recover_mb4_045",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "sshHost": "taskstree-local",
+  "shell": "/bin/sh",
+  "login": false,
+  "authority": {
+    "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-045-resource-revision-cache-source-stage-go.json",
+    "sha256": "d8a1e4f9a92b37933ffe40e391ceb2e87d739cfc811f29e979628b4f3bdf642c"
+  },
+  "proposal": {
+    "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-045-resource-revision-owner-readonly-proposal.json",
+    "sha256": "e85d5e83d3a26d3c60c34c96de83a4d0379fa9535b6c9f89c98fae834c99a7e1"
+  },
+  "manifest": {
+    "path": "prog/.cache/messagebox-v4/MB4-045/resume-20261112/resource-revision-stage/manifest.json",
+    "sha256": "981cf39020d374fa988204dd27c0083ad2b9e4b8a45aafb1a3313637906e4aa8"
+  },
+  "rows": [
+    {
+      "target": "prog/apps/api/src/modules/connections/domain/provider-accounts.ts",
+      "targetExists": true,
+      "beforeSha256": "bb27f109057cb9725db31576df242d13a91ee191a5a55b841e59cb667f0c5d37",
+      "preimage": {
+        "path": "prog/.cache/messagebox-v4/MB4-045/resume-20261112/resource-revision-stage/preimages/prog/apps/api/src/modules/connections/domain/provider-accounts.ts",
+        "sha256": "bb27f109057cb9725db31576df242d13a91ee191a5a55b841e59cb667f0c5d37"
+      },
+      "staged": {
+        "path": "prog/.cache/messagebox-v4/MB4-045/resume-20261112/resource-revision-stage/prog/apps/api/src/modules/connections/domain/provider-accounts.ts",
+        "sha256": "4cfd761001fdc21cab07433795513b51734abe0d24f4c45925f1a92ce9a665d6"
+      },
+      "physicalLines": 164,
+      "diff": "--- prog/apps/api/src/modules/connections/domain/provider-accounts.ts\n+++ prog/.cache/messagebox-v4/MB4-045/resume-20261112/resource-revision-stage/prog/apps/api/src/modules/connections/domain/provider-accounts.ts\n@@ -17,6 +17,7 @@\n   archived: boolean;\n   configVersion: number;\n   accountGeneration: number;\n+  resourceRevision: number;\n   nativeBinding: NativeAccountBinding | null;\n   nativeConnected: boolean | null;\n }>;\n@@ -72,6 +73,9 @@\n   if (!value.length || !value.isWellFormed() || value.includes('\\0'))\n     throw new InvalidProviderAccountError();\n }\n+function requireResourceRevision(value: number): void {\n+  if (!Number.isSafeInteger(value) || value < 1) throw new InvalidProviderAccountError();\n+}\n function nextCounter(value: number): number {\n   requireAccountCounter(value);\n   if (value === Number.MAX_SAFE_INTEGER) throw new ProviderAccountConflictError();\n@@ -100,12 +104,14 @@\n         archived: false,\n         configVersion: 0,\n         accountGeneration: 0,\n+        resourceRevision: 1,\n         nativeBinding: null,\n         nativeConnected: null,\n       }),\n     );\n   }\n   static restore(value: ProviderAccount): ProviderAccountEntity {\n+    requireResourceRevision(value.resourceRevision);\n     return new ProviderAccountEntity(Object.freeze({ ...value }));\n   }\n   snapshot(): ProviderAccount {\n@@ -149,6 +155,9 @@\n       accountGeneration: changesAuthority\n         ? nextCounter(this.value.accountGeneration)\n         : this.value.accountGeneration,\n+      resourceRevision: changesAuthority\n+        ? nextCounter(this.value.resourceRevision)\n+        : this.value.resourceRevision,\n     });\n     return Object.freeze({ account, changed: true, stopReason });\n   }\n"
+    },
+    {
+      "target": "prog/apps/api/src/modules/connections/infrastructure/persistence/provider-accounts.table.ts",
+      "targetExists": true,
+      "beforeSha256": "0d424ab91e1210fa60878e1eb98b5593ab434fad6b0c395dfa4a0abede48ebfd",
+      "preimage": {
+        "path": "prog/.cache/messagebox-v4/MB4-045/resume-20261112/resource-revision-stage/preimages/prog/apps/api/src/modules/connections/infrastructure/persistence/provider-accounts.table.ts",
+        "sha256": "0d424ab91e1210fa60878e1eb98b5593ab434fad6b0c395dfa4a0abede48ebfd"
+      },
+      "staged": {
+        "path": "prog/.cache/messagebox-v4/MB4-045/resume-20261112/resource-revision-stage/prog/apps/api/src/modules/connections/infrastructure/persistence/provider-accounts.table.ts",
+        "sha256": "fc4eecd54291c0bb4b19d2e6c0d1df3cd5b6c8b1e615fa43d5f455ebc4885dca"
+      },
+      "physicalLines": 108,
+      "diff": "--- prog/apps/api/src/modules/connections/infrastructure/persistence/provider-accounts.table.ts\n+++ prog/.cache/messagebox-v4/MB4-045/resume-20261112/resource-revision-stage/prog/apps/api/src/modules/connections/infrastructure/persistence/provider-accounts.table.ts\n@@ -30,6 +30,7 @@\n       archived: boolean('archived').notNull(),\n       configVersion: bigint('config_version', { mode: 'number' }).notNull(),\n       accountGeneration: bigint('account_generation', { mode: 'number' }).notNull(),\n+      resourceRevision: bigint('resource_revision', { mode: 'number' }).notNull().default(1),\n       nativeBinding: jsonb('native_binding').$type<NativeAccountBinding>(),\n       nativeConnected: boolean('native_connected'),\n       createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),\n@@ -41,6 +42,7 @@\n       check('accounts_provider', sql`${table.provider} IN ('telegram','whatsapp','max')`),\n       check('accounts_config_version', sql`${table.configVersion} BETWEEN 0 AND 9007199254740991`),\n       check('accounts_generation', sql`${table.accountGeneration} BETWEEN 0 AND 9007199254740991`),\n+      check('accounts_resource_revision', sql`${table.resourceRevision} BETWEEN 1 AND 9007199254740991`),\n       check('accounts_archive_disabled', sql`NOT ${table.archived} OR NOT ${table.enabled}`),\n       check('accounts_name', sql`length(${table.name}) > 0`),\n       check(\n"
+    },
+    {
+      "target": "prog/apps/api/src/modules/connections/infrastructure/persistence/provider-accounts.mapper.ts",
+      "targetExists": true,
+      "beforeSha256": "e058c76b3285193c665fc42350b9a14cb4a0317521f18b5679f121c696f06ea2",
+      "preimage": {
+        "path": "prog/.cache/messagebox-v4/MB4-045/resume-20261112/resource-revision-stage/preimages/prog/apps/api/src/modules/connections/infrastructure/persistence/provider-accounts.mapper.ts",
+        "sha256": "e058c76b3285193c665fc42350b9a14cb4a0317521f18b5679f121c696f06ea2"
+      },
+      "staged": {
+        "path": "prog/.cache/messagebox-v4/MB4-045/resume-20261112/resource-revision-stage/prog/apps/api/src/modules/connections/infrastructure/persistence/provider-accounts.mapper.ts",
+        "sha256": "03192892e83c7fb6a5b3131cdb98fb178d49aed41dc2409a724d90b06592f59c"
+      },
+      "physicalLines": 62,
+      "diff": "--- prog/apps/api/src/modules/connections/infrastructure/persistence/provider-accounts.mapper.ts\n+++ prog/.cache/messagebox-v4/MB4-045/resume-20261112/resource-revision-stage/prog/apps/api/src/modules/connections/infrastructure/persistence/provider-accounts.mapper.ts\n@@ -30,6 +30,7 @@\n   archived: z.boolean(),\n   configVersion: MessageBoxConfigVersion,\n   accountGeneration: MessageBoxAccountGeneration,\n+  resourceRevision: z.int().positive(),\n   nativeBinding,\n   nativeConnected: z.boolean().nullable(),\n });\n"
+    },
+    {
+      "target": "prog/apps/api/src/modules/connections/infrastructure/persistence/drizzle-provider-accounts.repository.ts",
+      "targetExists": true,
+      "beforeSha256": "936f8cbb31809eb44752bca5c0d86dcd18530d3d212e02198ef970766072dca8",
+      "preimage": {
+        "path": "prog/.cache/messagebox-v4/MB4-045/resume-20261112/resource-revision-stage/preimages/prog/apps/api/src/modules/connections/infrastructure/persistence/drizzle-provider-accounts.repository.ts",
+        "sha256": "936f8cbb31809eb44752bca5c0d86dcd18530d3d212e02198ef970766072dca8"
+      },
+      "staged": {
+        "path": "prog/.cache/messagebox-v4/MB4-045/resume-20261112/resource-revision-stage/prog/apps/api/src/modules/connections/infrastructure/persistence/drizzle-provider-accounts.repository.ts",
+        "sha256": "960c77f3a2494cd15a3a875f2143077e136d39e1731ba9cbaa7e245f7d6cf82e"
+      },
+      "physicalLines": 138,
+      "diff": "--- prog/apps/api/src/modules/connections/infrastructure/persistence/drizzle-provider-accounts.repository.ts\n+++ prog/.cache/messagebox-v4/MB4-045/resume-20261112/resource-revision-stage/prog/apps/api/src/modules/connections/infrastructure/persistence/drizzle-provider-accounts.repository.ts\n@@ -71,6 +71,7 @@\n         archived: next.account.archived,\n         configVersion: next.account.configVersion,\n         accountGeneration: next.account.accountGeneration,\n+        resourceRevision: next.account.resourceRevision,\n         updatedAt: new Date(),\n       })\n       .where(\n@@ -79,6 +80,7 @@\n           eq(providerAccounts.id, current.id),\n           eq(providerAccounts.configVersion, current.configVersion),\n           eq(providerAccounts.accountGeneration, current.accountGeneration),\n+          eq(providerAccounts.resourceRevision, current.resourceRevision),\n         ),\n       )\n       .returning();\n"
+    },
+    {
+      "target": "prog/apps/api/test/fixtures/provider-accounts-child.mjs",
+      "targetExists": true,
+      "beforeSha256": "374d6b13a9f32364163ccbe0322a750c9496a0db292c6e9ccbc732829e6377bc",
+      "preimage": {
+        "path": "prog/.cache/messagebox-v4/MB4-045/resume-20261112/resource-revision-stage/preimages/prog/apps/api/test/fixtures/provider-accounts-child.mjs",
+        "sha256": "374d6b13a9f32364163ccbe0322a750c9496a0db292c6e9ccbc732829e6377bc"
+      },
+      "staged": {
+        "path": "prog/.cache/messagebox-v4/MB4-045/resume-20261112/resource-revision-stage/prog/apps/api/test/fixtures/provider-accounts-child.mjs",
+        "sha256": "bace2ad6c9190e3a7d1e9397e96c64c7acb5a559ea5f27267b2e505ddec18962"
+      },
+      "physicalLines": 193,
+      "diff": "--- prog/apps/api/test/fixtures/provider-accounts-child.mjs\n+++ prog/.cache/messagebox-v4/MB4-045/resume-20261112/resource-revision-stage/prog/apps/api/test/fixtures/provider-accounts-child.mjs\n@@ -15,7 +15,7 @@\n   z.strictObject({ id: z.uuid(), command: z.literal('start') }),\n   z.strictObject({\n     id: z.uuid(),\n-    command: z.literal('read'),\n+    command: z.enum(['read', 'read_resource_revision']),\n     credential: z.string().min(1),\n     accountId: z.uuid(),\n   }),\n@@ -148,7 +148,14 @@\n         .resolve(scope, current)\n         .execute(sql`SELECT current_database() AS name`);\n       const actual = databaseName.parse(result.rows[0]);\n-      return safeSnapshot(account, pending, actual.name);\n+      const snapshot = safeSnapshot(account, pending, actual.name);\n+      if (input.command === 'read_resource_revision')\n+        return {\n+          ...snapshot,\n+          type: 'snapshot_revision',\n+          account: { ...snapshot.account, resourceRevision: account.resourceRevision },\n+        };\n+      return snapshot;\n     },\n   );\n }\n"
+    },
+    {
+      "target": "prog/apps/api/test/fixtures/provider-accounts-process.ts",
+      "targetExists": true,
+      "beforeSha256": "e8eabc004f20394193275fe0a6d3a4aee2488f182b41d297499c1424fbf122b2",
+      "preimage": {
+        "path": "prog/.cache/messagebox-v4/MB4-045/resume-20261112/resource-revision-stage/preimages/prog/apps/api/test/fixtures/provider-accounts-process.ts",
+        "sha256": "e8eabc004f20394193275fe0a6d3a4aee2488f182b41d297499c1424fbf122b2"
+      },
+      "staged": {
+        "path": "prog/.cache/messagebox-v4/MB4-045/resume-20261112/resource-revision-stage/prog/apps/api/test/fixtures/provider-accounts-process.ts",
+        "sha256": "2b3bd84c5644078dd8515798d425aa5deed58d2a39df4e69b6ede05bdd64a917"
+      },
+      "physicalLines": 275,
+      "diff": "--- prog/apps/api/test/fixtures/provider-accounts-process.ts\n+++ prog/.cache/messagebox-v4/MB4-045/resume-20261112/resource-revision-stage/prog/apps/api/test/fixtures/provider-accounts-process.ts\n@@ -28,9 +28,14 @@\n     }),\n   ),\n });\n+const revisionSnapshot = snapshot.extend({\n+  type: z.literal('snapshot_revision'),\n+  account: accountSnapshot.extend({ resourceRevision: z.int().positive() }),\n+});\n const reply = z.discriminatedUnion('type', [\n   z.strictObject({ id: z.uuid(), type: z.literal('ready'), pid: z.int().positive() }),\n   snapshot,\n+  revisionSnapshot,\n   z.strictObject({\n     id: z.uuid(),\n     type: z.literal('error'),\n@@ -39,10 +44,11 @@\n   }),\n ]);\n type Reply = z.infer<typeof reply>;\n-type Snapshot = z.infer<typeof snapshot>;\n+type RevisionSnapshot = z.infer<typeof revisionSnapshot>;\n+type Snapshot = z.infer<typeof snapshot> | RevisionSnapshot;\n type Command =\n   | Readonly<{ command: 'start' }>\n-  | Readonly<{ command: 'read'; credential: string; accountId: string }>;\n+  | Readonly<{ command: 'read' | 'read_resource_revision'; credential: string; accountId: string }>;\n type ExitReceipt = Readonly<{\n   pid: number | null;\n   code: number | null;\n@@ -56,6 +62,8 @@\n   exits: readonly ExitReceipt[];\n   artifactPath: string;\n }>;\n+export type RevisionRegistryRestartObservation = Omit<RegistryRestartObservation, 'first' | 'second'> &\n+  Readonly<{ first: RevisionSnapshot; second: RevisionSnapshot }>;\n async function requireGeneratedReceipt(\n   admitted: Readonly<{ generatedBatch: string; generatedReceiptSha256: string }>,\n ): Promise<void> {\n@@ -185,31 +193,36 @@\n   });\n }\n async function readOne(\n-  runtimeUrl: string,\n-  credential: string,\n-  accountId: string,\n+  input: Readonly<{ runtimeUrl: string; credential: string; accountId: string; revision: boolean }>,\n   observations: { exits: ExitReceipt[]; snapshots: Snapshot[] },\n ): Promise<Snapshot> {\n-  const child = launch(runtimeUrl);\n+  const child = launch(input.runtimeUrl);\n   try {\n     const ready = await request(child, { command: 'start' });\n     if (ready.type === 'error') throw new Error(ready.code + ':' + ready.phase);\n     if (ready.type !== 'ready' || ready.pid !== child.pid)\n       throw new Error('Registry child start was not confirmed');\n-    const result = await request(child, { command: 'read', credential, accountId });\n+    const result = await request(child, {\n+      command: input.revision ? 'read_resource_revision' : 'read',\n+      credential: input.credential,\n+      accountId: input.accountId,\n+    });\n     if (result.type === 'error') throw new Error(result.code + ':' + result.phase);\n-    if (result.type !== 'snapshot' || result.pid !== child.pid)\n+    if ((result.type !== 'snapshot' && result.type !== 'snapshot_revision') || result.pid !== child.pid)\n       throw new Error('Registry child snapshot was not confirmed');\n+    if (input.revision !== (result.type === 'snapshot_revision'))\n+      throw new Error('Registry snapshot projection does not match its command');\n     observations.snapshots.push(result);\n     return result;\n   } finally {\n     observations.exits.push(await stop(child));\n   }\n }\n-export async function readAcrossRegistryRestart(\n+async function readAcrossRegistryProcesses(\n   fixture: ProviderAccountsFixture,\n   scenario: AccessScenario,\n   accountId: string,\n+  revision: boolean,\n ): Promise<RegistryRestartObservation> {\n   const id = z.uuid().parse(accountId).toLowerCase();\n   const url = await syntheticUrl(fixture.access.database.runtimeUrl);\n@@ -221,11 +234,13 @@\n     '../../../../.cache/messagebox-v4/MB4-045/resume-20261112/',\n     import.meta.url,\n   );\n-  const artifact = new URL('R12-process-' + id + '.json', directory);\n+  const prefix = revision ? 'Q09-revision-process-' : 'R12-process-';\n+  const artifact = new URL(prefix + id + '.json', directory);\n   let completed = false;\n   try {\n-    const first = await readOne(url, scenario.cookie, id, observations);\n-    const second = await readOne(url, scenario.cookie, id, observations);\n+    const input = { runtimeUrl: url, credential: scenario.cookie, accountId: id, revision };\n+    const first = await readOne(input, observations);\n+    const second = await readOne(input, observations);\n     completed = true;\n     return {\n       first,\n@@ -240,3 +255,21 @@\n     });\n   }\n }\n+\n+export function readAcrossRegistryRestart(\n+  fixture: ProviderAccountsFixture,\n+  scenario: AccessScenario,\n+  accountId: string,\n+): Promise<RegistryRestartObservation> {\n+  return readAcrossRegistryProcesses(fixture, scenario, accountId, false);\n+}\n+export async function readResourceRevisionAcrossRegistryRestart(\n+  fixture: ProviderAccountsFixture,\n+  scenario: AccessScenario,\n+  accountId: string,\n+): Promise<RevisionRegistryRestartObservation> {\n+  const result = await readAcrossRegistryProcesses(fixture, scenario, accountId, true);\n+  if (result.first.type !== 'snapshot_revision' || result.second.type !== 'snapshot_revision')\n+    throw new Error('Registry resource revision projection was not returned');\n+  return { ...result, first: result.first, second: result.second };\n+}\n"
+    },
+    {
+      "target": "prog/apps/api/src/modules/connections/domain/provider-account-resource-revision.spec.ts",
+      "targetExists": false,
+      "beforeSha256": null,
+      "preimage": null,
+      "staged": {
+        "path": "prog/.cache/messagebox-v4/MB4-045/resume-20261112/resource-revision-stage/prog/apps/api/src/modules/connections/domain/provider-account-resource-revision.spec.ts",
+        "sha256": "e5c86bc290eca88461a13a3ee718d62ae0024194a701941c8190c4c00e7b91fd"
+      },
+      "physicalLines": 76,
+      "diff": "--- prog/apps/api/src/modules/connections/domain/provider-account-resource-revision.spec.ts\n+++ prog/.cache/messagebox-v4/MB4-045/resume-20261112/resource-revision-stage/prog/apps/api/src/modules/connections/domain/provider-account-resource-revision.spec.ts\n@@ -0,0 +1,76 @@\n+import { randomUUID } from 'node:crypto';\n+import { expect, it } from 'vitest';\n+import {\n+  InvalidProviderAccountError,\n+  ProviderAccountConflictError,\n+  ProviderAccountEntity,\n+  type ProviderAccount,\n+} from './provider-accounts.js';\n+\n+function initial(): ProviderAccount {\n+  return ProviderAccountEntity.create({\n+    id: randomUUID(),\n+    tenantId: randomUUID(),\n+    provider: 'telegram',\n+    name: 'Original',\n+  }).snapshot();\n+}\n+it('P01 initializes an independent persisted baseline rather than offsetting config', () => {\n+  expect(initial()).toMatchObject({\n+    configVersion: 0,\n+    accountGeneration: 0,\n+    resourceRevision: 1,\n+  });\n+});\n+it('P02 changes only config for a name outside the resource projection', () => {\n+  const entity = ProviderAccountEntity.restore({\n+    ...initial(),\n+    configVersion: 4,\n+    accountGeneration: 2,\n+    resourceRevision: 7,\n+  });\n+  const changed = entity.change({ kind: 'rename', name: 'Renamed', expectedVersion: 4 });\n+  expect(changed.account).toMatchObject({\n+    configVersion: 5,\n+    accountGeneration: 2,\n+    resourceRevision: 7,\n+  });\n+});\n+it('P03 increments the resource exactly once for each effective authority transition', () => {\n+  const disabled = ProviderAccountEntity.restore(initial()).change({\n+    kind: 'set_enabled', enabled: false, expectedVersion: 0,\n+  });\n+  const enabled = ProviderAccountEntity.restore(disabled.account).change({\n+    kind: 'set_enabled', enabled: true, expectedVersion: 1,\n+  });\n+  const archived = ProviderAccountEntity.restore(enabled.account).change({\n+    kind: 'archive', expectedVersion: 2,\n+  });\n+  expect(disabled.account.resourceRevision).toBe(2);\n+  expect(enabled.account.resourceRevision).toBe(3);\n+  expect(archived.account.resourceRevision).toBe(4);\n+});\n+it('P04 preserves resource revision for same-value and authorized archive no-ops', () => {\n+  const entity = ProviderAccountEntity.restore(initial());\n+  expect(entity.change({ kind: 'rename', name: 'Original', expectedVersion: 0 }).changed).toBe(false);\n+  expect(entity.change({ kind: 'set_enabled', enabled: true, expectedVersion: 0 }).account.resourceRevision).toBe(1);\n+  const archived = entity.change({ kind: 'archive', expectedVersion: 0 }).account;\n+  expect(ProviderAccountEntity.restore(archived).change({ kind: 'archive', expectedVersion: 0 })).toMatchObject({\n+    changed: false, account: { resourceRevision: 2 },\n+  });\n+});\n+it('P05 rejects nonpositive fractional and unsafe resource facts', () => {\n+  expect(() => ProviderAccountEntity.restore({ ...initial(), resourceRevision: 0 })).toThrow(InvalidProviderAccountError);\n+  expect(() => ProviderAccountEntity.restore({ ...initial(), resourceRevision: -1 })).toThrow(InvalidProviderAccountError);\n+  expect(() => ProviderAccountEntity.restore({ ...initial(), resourceRevision: 1.5 })).toThrow(InvalidProviderAccountError);\n+  expect(() => ProviderAccountEntity.restore({ ...initial(), resourceRevision: Number.MAX_SAFE_INTEGER + 1 })).toThrow(InvalidProviderAccountError);\n+});\n+it('P06 refuses effective resource overflow while permitting a name-only change', () => {\n+  const entity = ProviderAccountEntity.restore({\n+    ...initial(), resourceRevision: Number.MAX_SAFE_INTEGER,\n+  });\n+  expect(() => entity.change({ kind: 'set_enabled', enabled: false, expectedVersion: 0 })).toThrow(ProviderAccountConflictError);\n+  expect(entity.change({ kind: 'rename', name: 'Renamed', expectedVersion: 0 }).account).toMatchObject({\n+    configVersion: 1, accountGeneration: 0, resourceRevision: Number.MAX_SAFE_INTEGER,\n+  });\n+});\n"
+    },
+    {
+      "target": "prog/apps/api/test/fixtures/provider-account-resource-revision.ts",
+      "targetExists": false,
+      "beforeSha256": null,
+      "preimage": null,
+      "staged": {
+        "path": "prog/.cache/messagebox-v4/MB4-045/resume-20261112/resource-revision-stage/prog/apps/api/test/fixtures/provider-account-resource-revision.ts",
+        "sha256": "2e7ad90523b708647dc4ddd8b9e8c0a916e0ac81a44eb3d532c61f321374abc4"
+      },
+      "physicalLines": 61,
+      "diff": "--- prog/apps/api/test/fixtures/provider-account-resource-revision.ts\n+++ prog/.cache/messagebox-v4/MB4-045/resume-20261112/resource-revision-stage/prog/apps/api/test/fixtures/provider-account-resource-revision.ts\n@@ -0,0 +1,61 @@\n+import type { AccountChange } from '../../src/modules/connections/domain/provider-accounts.js';\n+import { CurrentConnectionFacade } from '../../src/modules/connections/infrastructure/provider-accounts-adapter.js';\n+import { DrizzleProviderAccountRepository } from '../../src/modules/connections/infrastructure/persistence/drizzle-provider-accounts.repository.js';\n+import type { AccessScenario } from './access.js';\n+import { openProviderAccountsFixture, type ProviderAccountsFixture } from './provider-accounts.js';\n+\n+export class ProviderAccountResourceRevisionFixture {\n+  constructor(readonly base: ProviderAccountsFixture) {}\n+  setEnabled(scenario: AccessScenario, id: string, enabled: boolean, expectedVersion: number): Promise<AccountChange> {\n+    return this.base.change(scenario, id, { kind: 'set_enabled', enabled, expectedVersion });\n+  }\n+  rename(scenario: AccessScenario, id: string, name: string, expectedVersion: number): Promise<AccountChange> {\n+    return this.base.change(scenario, id, { kind: 'rename', name, expectedVersion });\n+  }\n+  archive(scenario: AccessScenario, id: string, expectedVersion: number): Promise<AccountChange> {\n+    return this.base.change(scenario, id, { kind: 'archive', expectedVersion });\n+  }\n+  async seedResourceRevision(\n+    scenario: AccessScenario,\n+    id: string,\n+    resourceRevision: number,\n+  ): Promise<void> {\n+    if (!Number.isSafeInteger(resourceRevision) || resourceRevision < 1)\n+      throw new Error('Invalid synthetic resource revision');\n+    const result = await this.base.access.database.admin.query(\n+      'UPDATE connections.accounts SET resource_revision=$1 WHERE tenant_id=$2 AND id=$3',\n+      [resourceRevision, scenario.tenantId, id],\n+    );\n+    if (result.rowCount !== 1) throw new Error('Missing owning synthetic account');\n+  }\n+  async loseResourceCas(scenario: AccessScenario, id: string): Promise<AccountChange> {\n+    const services = this.base.access.services;\n+    const repository = new DrizzleProviderAccountRepository(services.runner, services.database);\n+    const originalFind = repository.find.bind(repository);\n+    // This admin fault deliberately bypasses T20; it is not a production writer.\n+    repository.find = async (scope, accountId) => {\n+      const current = await originalFind(scope, accountId);\n+      if (!current || accountId !== id) throw new Error('Unexpected resource CAS fixture read');\n+      const result = await this.base.access.database.admin.query(\n+        'UPDATE connections.accounts SET resource_revision=$1 WHERE tenant_id=$2 AND id=$3 AND resource_revision=$4',\n+        [current.resourceRevision + 1, scenario.tenantId, id, current.resourceRevision],\n+      );\n+      if (result.rowCount !== 1) throw new Error('Synthetic resource fault was not applied');\n+      return current;\n+    };\n+    const facade = new CurrentConnectionFacade(\n+      services.runner, services.facade, services.workspace, repository,\n+    );\n+    return this.base.run(\n+      scenario,\n+      id,\n+      (scope, proof) => facade.change(scope, proof, id, {\n+        kind: 'set_enabled', enabled: false, expectedVersion: 0,\n+      }),\n+      { mode: 'exclusive' },\n+    );\n+  }\n+}\n+export async function openProviderAccountResourceRevisionFixture(): Promise<ProviderAccountResourceRevisionFixture> {\n+  return new ProviderAccountResourceRevisionFixture(await openProviderAccountsFixture());\n+}\n"
+    },
+    {
+      "target": "prog/apps/api/test/integration/provider-account-resource-revision.spec.ts",
+      "targetExists": false,
+      "beforeSha256": null,
+      "preimage": null,
+      "staged": {
+        "path": "prog/.cache/messagebox-v4/MB4-045/resume-20261112/resource-revision-stage/prog/apps/api/test/integration/provider-account-resource-revision.spec.ts",
+        "sha256": "9e015ad0a2391ee03d1404be9494ca73a6fc7177a6152f1dfb8a33ad574e2a36"
+      },
+      "physicalLines": 143,
+      "diff": "--- prog/apps/api/test/integration/provider-account-resource-revision.spec.ts\n+++ prog/.cache/messagebox-v4/MB4-045/resume-20261112/resource-revision-stage/prog/apps/api/test/integration/provider-account-resource-revision.spec.ts\n@@ -0,0 +1,143 @@\n+import { afterAll, beforeAll, expect, it } from 'vitest';\n+import {\n+  openProviderAccountResourceRevisionFixture,\n+  type ProviderAccountResourceRevisionFixture,\n+} from '../fixtures/provider-account-resource-revision.js';\n+import { readResourceRevisionAcrossRegistryRestart } from '../fixtures/provider-accounts-process.js';\n+\n+let fixture: ProviderAccountResourceRevisionFixture;\n+beforeAll(async () => {\n+  fixture = await openProviderAccountResourceRevisionFixture();\n+});\n+afterAll(async () => {\n+  expect(await fixture.base.close()).toEqual({ accounts: 0, intents: 0 });\n+});\n+\n+it('Q01 persists config0 generation0 resource1 and preserves resource across a real rename', async () => {\n+  const s = await fixture.base.seed();\n+  const created = await fixture.base.create(s);\n+  expect(created).toMatchObject({ configVersion: 0, accountGeneration: 0, resourceRevision: 1 });\n+  await fixture.rename(s, created.id, 'Renamed', 0);\n+  expect(await fixture.base.read(s, created.id)).toMatchObject({\n+    configVersion: 1, accountGeneration: 0, resourceRevision: 1, name: 'Renamed',\n+  });\n+});\n+it('Q02 commits one independent resource increment per disable enable disable transition', async () => {\n+  const s = await fixture.base.seed();\n+  const account = await fixture.base.create(s);\n+  const disabled = await fixture.setEnabled(s, account.id, false, 0);\n+  const enabled = await fixture.setEnabled(s, account.id, true, 1);\n+  const disabledAgain = await fixture.setEnabled(s, account.id, false, 2);\n+  expect(disabled.account.resourceRevision).toBe(2);\n+  expect(enabled.account.resourceRevision).toBe(3);\n+  expect(disabledAgain.account).toMatchObject({ configVersion: 3, accountGeneration: 3, resourceRevision: 4 });\n+  expect(await fixture.base.stops(s, account.id)).toMatchObject([\n+    { accountGeneration: 1, state: 'pending' }, { accountGeneration: 3, state: 'pending' },\n+  ]);\n+  expect(await fixture.base.read(s, account.id)).toEqual(disabledAgain.account);\n+});\n+it('Q03 archives once and preserves the resource on an authorized stale-version repeat', async () => {\n+  const s = await fixture.base.seed();\n+  const account = await fixture.base.create(s);\n+  const archived = await fixture.archive(s, account.id, 0);\n+  const repeated = await fixture.archive(s, account.id, 0);\n+  expect(archived.account).toMatchObject({\n+    archived: true, enabled: false, configVersion: 1, accountGeneration: 1, resourceRevision: 2,\n+  });\n+  expect(repeated).toMatchObject({ changed: false, account: archived.account });\n+  expect(await fixture.base.counts(s)).toEqual({ accounts: 1, intents: 1 });\n+});\n+it('Q04 leaves the stored resource and all counters unchanged for same-value commands', async () => {\n+  const s = await fixture.base.seed();\n+  const account = await fixture.base.create(s);\n+  const renamed = await fixture.rename(s, account.id, account.name, 0);\n+  const enabled = await fixture.setEnabled(s, account.id, true, 0);\n+  expect(renamed.changed).toBe(false);\n+  expect(enabled.changed).toBe(false);\n+  expect(await fixture.base.read(s, account.id)).toEqual(account);\n+  expect(await fixture.base.counts(s)).toEqual({ accounts: 1, intents: 0 });\n+});\n+it('Q05 rolls back the resource with real staged account and stop writes before a stable retry', async () => {\n+  const s = await fixture.base.seed();\n+  const account = await fixture.base.create(s);\n+  await expect(fixture.base.failAfterChange(s, account.id)).rejects.toThrow();\n+  expect(await fixture.base.read(s, account.id)).toEqual(account);\n+  expect(await fixture.base.counts(s)).toEqual({ accounts: 1, intents: 0 });\n+  await fixture.setEnabled(s, account.id, false, 0);\n+  expect(await fixture.base.read(s, account.id)).toMatchObject({\n+    configVersion: 1, accountGeneration: 1, resourceRevision: 2,\n+  });\n+  expect(await fixture.base.counts(s)).toEqual({ accounts: 1, intents: 1 });\n+});\n+it('Q06 serializes same-version real mutations into one resource increment and one stop', async () => {\n+  const s = await fixture.base.seed();\n+  const account = await fixture.base.create(s);\n+  const outcomes = await Promise.allSettled([\n+    fixture.setEnabled(s, account.id, false, 0),\n+    fixture.setEnabled(s, account.id, false, 0),\n+  ]);\n+  expect(outcomes.filter((outcome) => outcome.status === 'fulfilled')).toHaveLength(1);\n+  expect(outcomes.find((outcome) => outcome.status === 'rejected')).toMatchObject({\n+    status: 'rejected', reason: { code: 'CONFIG_CONFLICT' },\n+  });\n+  expect(await fixture.base.read(s, account.id)).toMatchObject({\n+    configVersion: 1, accountGeneration: 1, resourceRevision: 2,\n+  });\n+  expect(await fixture.base.counts(s)).toEqual({ accounts: 1, intents: 1 });\n+});\n+it('Q07 rejects a real resource CAS after an explicitly out-of-protocol synthetic admin fault', async () => {\n+  const s = await fixture.base.seed();\n+  const account = await fixture.base.create(s);\n+  await expect(fixture.loseResourceCas(s, account.id)).rejects.toMatchObject({ code: 'CONFIG_CONFLICT' });\n+  expect(await fixture.base.read(s, account.id)).toEqual({ ...account, resourceRevision: 2 });\n+  expect(await fixture.base.counts(s)).toEqual({ accounts: 1, intents: 0 });\n+  await fixture.setEnabled(s, account.id, false, 0);\n+  expect(await fixture.base.read(s, account.id)).toMatchObject({\n+    enabled: false, configVersion: 1, accountGeneration: 1, resourceRevision: 3,\n+  });\n+});\n+it('Q08 refuses effective resource overflow without preventing a genuine name-only update', async () => {\n+  const s = await fixture.base.seed();\n+  const account = await fixture.base.create(s);\n+  await fixture.seedResourceRevision(s, account.id, Number.MAX_SAFE_INTEGER);\n+  await expect(fixture.setEnabled(s, account.id, false, 0)).rejects.toMatchObject({ code: 'CONFIG_CONFLICT' });\n+  expect(await fixture.base.read(s, account.id)).toMatchObject({\n+    enabled: true, configVersion: 0, accountGeneration: 0, resourceRevision: Number.MAX_SAFE_INTEGER,\n+  });\n+  expect(await fixture.base.counts(s)).toEqual({ accounts: 1, intents: 0 });\n+  await fixture.rename(s, account.id, 'Allowed rename', 0);\n+  expect(await fixture.base.read(s, account.id)).toMatchObject({\n+    name: 'Allowed rename', configVersion: 1, accountGeneration: 0, resourceRevision: Number.MAX_SAFE_INTEGER,\n+  });\n+});\n+it('Q09 recovers the exact persisted resource in two original compiled registry processes', async () => {\n+  const s = await fixture.base.seed();\n+  const account = await fixture.base.create(s);\n+  await fixture.setEnabled(s, account.id, false, 0);\n+  const observed = await readResourceRevisionAcrossRegistryRestart(fixture.base, s, account.id);\n+  expect(observed.first.pid).not.toBe(observed.second.pid);\n+  expect(observed.first.database).toBe('mb4_synthetic_verify');\n+  expect(observed.second.database).toBe(observed.first.database);\n+  expect(observed.first.account).toEqual({\n+    id: account.id, configVersion: 1, accountGeneration: 1, resourceRevision: 2, enabled: false, archived: false,\n+  });\n+  expect(observed.second.account).toEqual(observed.first.account);\n+  expect(observed.first.pending).toHaveLength(1);\n+  expect(observed.second.pending).toEqual(observed.first.pending);\n+  expect(observed.exits).toEqual([\n+    { pid: observed.first.pid, code: 0, signal: null, stopRequested: true, forced: false },\n+    { pid: observed.second.pid, code: 0, signal: null, stopRequested: true, forced: false },\n+  ]);\n+});\n+it('Q10 retains independent tenant resources without disclosing another tenant revision', async () => {\n+  const a = await fixture.base.seed();\n+  const b = await fixture.base.seed();\n+  const accountA = await fixture.base.create(a);\n+  const accountB = await fixture.base.create(b);\n+  await fixture.setEnabled(a, accountA.id, false, 0);\n+  await fixture.rename(b, accountB.id, 'Own B', 0);\n+  expect(await fixture.base.read(a, accountB.id)).toBeNull();\n+  expect(await fixture.base.read(b, accountA.id)).toBeNull();\n+  expect(await fixture.base.read(a, accountA.id)).toMatchObject({ resourceRevision: 2 });\n+  expect(await fixture.base.read(b, accountB.id)).toMatchObject({ configVersion: 1, resourceRevision: 1 });\n+});\n"
+    }
+  ],
+  "caseInventory": {
+    "pure": [
+      "P01 initializes an independent persisted baseline rather than offsetting config",
+      "P02 changes only config for a name outside the resource projection",
+      "P03 increments the resource exactly once for each effective authority transition",
+      "P04 preserves resource revision for same-value and authorized archive no-ops",
+      "P05 rejects nonpositive fractional and unsafe resource facts",
+      "P06 refuses effective resource overflow while permitting a name-only change"
+    ],
+    "database": [
+      "Q01 persists config0 generation0 resource1 and preserves resource across a real rename",
+      "Q02 commits one independent resource increment per disable enable disable transition",
+      "Q03 archives once and preserves the resource on an authorized stale-version repeat",
+      "Q04 leaves the stored resource and all counters unchanged for same-value commands",
+      "Q05 rolls back the resource with real staged account and stop writes before a stable retry",
+      "Q06 serializes same-version real mutations into one resource increment and one stop",
+      "Q07 rejects a real resource CAS after an explicitly out-of-protocol synthetic admin fault",
+      "Q08 refuses effective resource overflow without preventing a genuine name-only update",
+      "Q09 recovers the exact persisted resource in two original compiled registry processes",
+      "Q10 retains independent tenant resources without disclosing another tenant revision"
+    ]
+  },
+  "implementation": {
+    "domain": "Required positive independent resourceRevision, explicitcreate1/restoreguard; effective authority changes only increment via existing overflow guard. Noop/rename preserve counter.",
+    "persistence": "bigint resource_revision NOTNULL DEFAULT1 and CHECK1..MAX; mapper requirespositive z.int; same atomic UPDATE writes nextresource and CAS compares actualcurrent resource alongside cfg/gen. No input/method signature or AppModule/HTTP change.",
+    "legacyProcessCompatibility": "Original read command still returns exact snapshot legacy shape, original12 source untouched. New finite read_resource_revision returns distinct snapshot_revision discriminator with required strict positivefield. Parent validates matching command/projection, retains actualPID/awaitedcode/signal receipt and fixedsyntheticURL+actualreceiptbytes guard. No loose optionalcounter accepted asproof.",
+    "helperComposition": "Existing parent spawn/read/stop core reused via private readAcrossRegistryProcesses and two explicit exported projections. Newfixture composes genuine basefixture and actualrepo/facade. Reusable finite rename/setEnabled/archive wrappers avoid giant testbodies and keep max4params.",
+    "Q07": "One fresh actualDrizzleRepository instance has its own publicfind method wrapped ONLY in test helper: after original genuine find, fixtureadmin commits resource-only update under exacttenant/id/currentresource guard. Actual unchanged production persistChange then loses resourceCAS and createsnostop. This deliberately bypasses advisoryT20 and is explicitly fault injection; it is not a current genuine resource-only writer or normal samefence concurrency.",
+    "Q08": "AdminMAX seed is synthetic boundary data only. No runtime UPDATE grant/nativebinding privilege altered.",
+    "migration": "None authored/generated/applied; canonical045_001 inventory/journal/16migrationfiles/manifest untouched. Future045_002 review/generation/apply/backfillprobe remains separate."
+  },
+  "staticReview": {
+    "physicalLineCounts": {
+      "prog/apps/api/src/modules/connections/domain/provider-accounts.ts": 164,
+      "prog/apps/api/src/modules/connections/infrastructure/persistence/provider-accounts.table.ts": 108,
+      "prog/apps/api/src/modules/connections/infrastructure/persistence/provider-accounts.mapper.ts": 62,
+      "prog/apps/api/src/modules/connections/infrastructure/persistence/drizzle-provider-accounts.repository.ts": 138,
+      "prog/apps/api/test/fixtures/provider-accounts-child.mjs": 193,
+      "prog/apps/api/test/fixtures/provider-accounts-process.ts": 275,
+      "prog/apps/api/src/modules/connections/domain/provider-account-resource-revision.spec.ts": 76,
+      "prog/apps/api/test/fixtures/provider-account-resource-revision.ts": 61,
+      "prog/apps/api/test/integration/provider-account-resource-revision.spec.ts": 143
+    },
+    "maxPhysicalFileLines": 275,
+    "scope": "Authoredsource reviewed against <=300file/<=50function/complexity<=10/ctor<=4; no compiler/parser/linter executed. Existing helper longestcallbacks retain bounded structure; formatter may increase lines and must be checked under laterqualityGO. No PASS claimed for unrunquality.",
+    "installedAPIRead": {
+      "path": "prog/apps/api/node_modules/zod/v4/classic/schemas.d.ts",
+      "facts": "Inspected installed ZodObject.extend strictconfig return, discriminatedUnion types and ZodEnum. No newpackage/library API inferredfromweb."
+    }
+  },
+  "boundedCallerInventory": {
+    "command": "grep -R -n --include=*.ts --include=*.mjs ProviderAccount|ProviderAccountEntity|mapProviderAccount apps/api/src apps/api/test (actual quotedregex executed viaSSH)",
+    "result": "Owning application/adapter/repository/mapper/index/module and provider-accounts fixture/process/spec only. Existing publicfacadeinputs unchanged; no outsideProviderAccountliteral found.",
+    "old12TestSource": {
+      "path": "prog/apps/api/test/integration/provider-accounts.spec.ts",
+      "sha256": "373edf1b259d4d1d110323837da224a6cf98fe5cc3f94e0b688f8092c9685db3"
+    },
+    "all16NamedOwnerBaselineInputsUnchanged": [
+      {
+        "path": "prog/apps/api/src/modules/connections/domain/provider-accounts.ts",
+        "sha256": "bb27f109057cb9725db31576df242d13a91ee191a5a55b841e59cb667f0c5d37"
+      },
+      {
+        "path": "prog/apps/api/src/modules/connections/infrastructure/persistence/provider-accounts.table.ts",
+        "sha256": "0d424ab91e1210fa60878e1eb98b5593ab434fad6b0c395dfa4a0abede48ebfd"
+      },
+      {
+        "path": "prog/apps/api/src/modules/connections/infrastructure/persistence/provider-accounts.mapper.ts",
+        "sha256": "e058c76b3285193c665fc42350b9a14cb4a0317521f18b5679f121c696f06ea2"
+      },
+      {
+        "path": "prog/apps/api/src/modules/connections/infrastructure/persistence/drizzle-provider-accounts.repository.ts",
+        "sha256": "936f8cbb31809eb44752bca5c0d86dcd18530d3d212e02198ef970766072dca8"
+      },
+      {
+        "path": "prog/apps/api/test/fixtures/provider-accounts-child.mjs",
+        "sha256": "374d6b13a9f32364163ccbe0322a750c9496a0db292c6e9ccbc732829e6377bc"
+      },
+      {
+        "path": "prog/apps/api/test/fixtures/provider-accounts-process.ts",
+        "sha256": "e8eabc004f20394193275fe0a6d3a4aee2488f182b41d297499c1424fbf122b2"
+      },
+      {
+        "path": "prog/apps/api/src/modules/connections/application/provider-accounts.ts",
+        "sha256": "5c5e780d9aa5eb83e572eeaeb27866b7484f01de793bf33fcbb096ab23c3474b"
+      },
+      {
+        "path": "prog/apps/api/src/modules/connections/infrastructure/provider-accounts-adapter.ts",
+        "sha256": "ccf8baf62685490972e88ea3be508549f796a0d9051dce8d2089cec59688c028"
+      },
+      {
+        "path": "prog/apps/api/src/modules/connections/index.ts",
+        "sha256": "9e0b087417d813c362b7d09ebf03ebd87aab1608db9586a55ae5cfc9f5cac550"
+      },
+      {
+        "path": "prog/apps/api/src/modules/connections/connections.module.ts",
+        "sha256": "966667fa9e234139af45b0c6811da595f391e5d48b62a0b0735a37259ae9583a"
+      },
+      {
+        "path": "prog/apps/api/test/fixtures/provider-accounts.ts",
+        "sha256": "f6a86ddfb298b0d2d6e16b82982d6fbafaea5b7986d498d0776bd6c0ba7cee18"
+      },
+      {
+        "path": "prog/apps/api/test/integration/provider-accounts.spec.ts",
+        "sha256": "373edf1b259d4d1d110323837da224a6cf98fe5cc3f94e0b688f8092c9685db3"
+      },
+      {
+        "path": "prog/scripts/database/security-inventory.json",
+        "sha256": "a1ccaffd822f09cfad18555cc8b35ea1cb41f2ce3e02b221ab56d82fe3e03d79"
+      },
+      {
+        "path": "prog/apps/api/drizzle/meta/_journal.json",
+        "sha256": "2f99d82e269beec38a9b087eab7325795a2132b5a5de63f3423052b94e44a1bc"
+      },
+      {
+        "path": "prog/scripts/database/generate.mjs",
+        "sha256": "7533fcde5a390ed219db5f7e8f1c166890edff9cb6bde6119301396b9bd46d3e"
+      },
+      {
+        "path": "prog/scripts/database/migrate.mjs",
+        "sha256": "63f8b4f533689521a94956541d945fb15cec2f18543d553a1b76c43d69baa6e9"
+      }
+    ]
+  },
+  "notRun": {
+    "format": "NOT_RUN",
+    "types": "NOT_RUN",
+    "lint": "NOT_RUN",
+    "build": "NOT_RUN",
+    "testsPure6": "NOT_RUN",
+    "testsDatabase10": "NOT_RUN",
+    "database": "NOT_RUN",
+    "migrationGenerationApply": "NOT_RUN",
+    "browserProviderSDK": "NOT_RUN"
+  },
+  "preservation": {
+    "primarySourceWrites": 0,
+    "sharedMetadataWrites": 0,
+    "canonicalConfigInventoryWrites": 0,
+    "generatedWrites": 0,
+    "NodeMakeDockerRuntime": 0,
+    "oldSuccessfulSuitesRepeated": 0,
+    "writes": "Exact9 mirroredstage files, exact6preimages, ownmanifest andthisreport only; primarysource unchanged.",
+    "gitMutations": 0,
+    "delegation": 0
+  },
+  "limitations": [
+    "Staged source only; no implementation applied and no newruntime acceptance.",
+    "Pure6 andDB10 are declaredcaseinventory, not selected/executedresults.",
+    "Resource-only productionbinding/nativeobservation writer absent; 044 independentresource-only writer case remainsgated.",
+    "Actualpositivebackfill requires separate pre-column probe in exclusive migrationwindow; postmigrationcreate is notbackfillproof.",
+    "Full045HTTP/config/lifecycle/native/privateBearer/DispatchPermit/outbox/producer/UI still pending.",
+    "Current026/033/034 primary/compiled/DB freeze respected; no globalcurrentcandidatebuild claim."
+  ],
+  "rules": "Independently host/pwdverified, currenthome/progAGENTS read; all operations directSSH taskstree-local quotedcdroot /bin/sh loginfalse. No Bash/VMprojectfiles/temp/copies/authtransfer/extrasandbox/commit/push/live.",
+  "model": "Inheritedconfiguration, independentactualmodelattestation unavailable.",
+  "taskComplete": false,
+  "artifactReady": false,
+  "acceptanceComplete": false,
+  "next": "Root reviews fullstageddiffs/exact9manifest and grants separateprimarysource/qualitywindow; migration/runtime require further exactGO."
+}

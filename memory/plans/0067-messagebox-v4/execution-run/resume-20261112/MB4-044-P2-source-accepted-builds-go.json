@@ -1,0 +1,65 @@
+{
+  "task": "MB4-044",
+  "at": "2026-11-13T15:38:43.529645+00:00",
+  "status": "P2_SOURCE_ACCEPTED_CONTRACTS_AND_API_BUILDS_AUTHORIZED",
+  "receipt": {
+    "path": "prog/.cache/messagebox-v4/MB4-044/finish-20261113/P2/source-quality-receipt-002.json",
+    "sha256": "0c393e0da0d02b018f911f36b371a4ddeec31c88364836e53395637e719a22cc"
+  },
+  "sourceReview": "Root read fixedGETtransport/boundedstream/timeout/abort/staticfulltuple/pathnormalization, existingadapterrawschema/technicalflag/immutablebinding anddomain/config/DTOdiffs. Actual200ONLY correction reviewed; manualredirect explicitlyNOFOLLOW non200unavailable accepted. Genericconfigurationfailures/privatecredentials remainserveronly/defaultempty.",
+  "independentVerification": [
+    {
+      "path": "prog/apps/api/src/modules/connections/domain/provider-contract.ts",
+      "reversePreimageExact": true
+    },
+    {
+      "path": "prog/apps/api/src/modules/connections/infrastructure/provider-contract-adapter.ts",
+      "reversePreimageExact": true
+    },
+    {
+      "path": "prog/apps/api/test/fixtures/provider-capabilities.fixture.ts",
+      "reversePreimageExact": true
+    },
+    {
+      "path": "prog/apps/api/src/platform/config/env.schema.ts",
+      "reversePreimageExact": true
+    },
+    {
+      "path": "prog/apps/api/src/platform/config/app-config.ts",
+      "reversePreimageExact": true
+    },
+    {
+      "path": "prog/.env.example",
+      "reversePreimageExact": true
+    },
+    {
+      "path": "prog/compose.yaml",
+      "reversePreimageExact": true
+    },
+    {
+      "path": "prog/apps/api/src/modules/connections/infrastructure/provider-private-capability-transport.ts",
+      "reversePreimageExact": true
+    },
+    {
+      "path": "prog/packages/contracts/src/messagebox/provider-contract.ts",
+      "reversePreimageExact": true
+    },
+    {
+      "path": "prog/apps/api/test/integration/provider-private-capability-transport.spec.ts",
+      "reversePreimageExact": true
+    }
+  ],
+  "quality": "10current source/diffpins + all12qualitylogs and3auxproofhashes verified; all8TScoverage scopedPASS, APIprod/test004PASS, contractsprod/test001PASS. Old001/002FAILretained. No behavior tests run yet.",
+  "commands": [
+    "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -C prog SHELL=/bin/sh mb4-contracts-build mb4-api-build'"
+  ],
+  "closureHelper": {
+    "path": "prog/.cache/messagebox-v4/MB4-044/finish-20261113/P2/capture-closure.py",
+    "sha256": "813a51d3c812d71b74e7d458e84188029508c94172339e2512135a25184f9b0e",
+    "review": "Rootreadknown1308baseline+fourexplicitAPI/contracts source/dist roots, rejectsoutsideprojectpaths, writesnewprivateimmutablehash-only before/after, noDB/privatecontents output.",
+    "allowed": "Capturefreshbeforebuild/runtime-afterbuild source+compiledhashmetadata afteracceptedbuilds; compareafterfunctionalrun ONLYwhenrunlateradmitted."
+  },
+  "expectedNewCases": 38,
+  "remainingFaults": "Realremotedisconnect before/afterheaders explicitlypendingP3, notclaimedcovered bycallerabort/deadline.",
+  "scope": "One affectedcontractsbuild thenoneaffectedAPIbuild sequentialthroughMake/Docker/SSH; no functional38 orP3source untilrootgate. No Nodehost/VMfiles/credentials/sourceV3writes/livetraffic."
+}

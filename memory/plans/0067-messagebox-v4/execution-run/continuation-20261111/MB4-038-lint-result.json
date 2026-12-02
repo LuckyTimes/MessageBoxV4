@@ -1,0 +1,94 @@
+{
+  "taskId": "MB4-038",
+  "stage": "narrow_cursor_lint_correction",
+  "status": "milestone_ready_for_review",
+  "fullTaskDone": false,
+  "host": "vladimir-CompName",
+  "root": "/home/vladimir/Documents/MessageBoxV4+",
+  "execution": "All project actions direct SSH taskstree-local, shell=/bin/sh login=false; runtime existing Make/Docker targets only.",
+  "changes": [
+    "Independent list/history context booleans retain explicit version/purpose and key validation, including rejection of unsupported runtime values.",
+    "Extracted unchanged time guard at original execution position; no crypto, AAD, encoding, tenant/access binding, page size or TTL changes.",
+    "Approved existing malformed-cursor parameterized title includes case index only; test inputs/assertions unchanged."
+  ],
+  "files": {
+    "apps/api/src/modules/messaging/infrastructure/cursor-cipher.ts": "9b642693b23c32aaf09dfc85e2c1ec7b3781f90c8dbe30ae1ab2242dd71293ac",
+    "apps/api/src/modules/messaging/infrastructure/list-cursor.adapter.ts": "3c76427ee5dca76074a235e8ef460531abab34ac4ef3be0f817f4f955124830c",
+    "apps/api/test/integration/list-cursor.spec.ts": "823e3ebf2616db6f3466b87978cacaf2d7c8c4ac303a4f03b9f482a5c5827d8f"
+  },
+  "verification": {
+    "continuation-list-cursor-1": {
+      "status": "FAIL",
+      "selectedCases": 25,
+      "executedCases": 25,
+      "passedCases": 25,
+      "failedCases": 0,
+      "skippedCases": 0,
+      "sourceDrift": [],
+      "aggregateGatePassed": false,
+      "path": "prog/.cache/messagebox-v4/MB4-038/continuation-list-cursor-1/summary.json",
+      "sha256": "62cd66b7f5f91089062b5c0846a2d2f4f5b523a2295688b9bcd5af50b0745d19"
+    },
+    "continuation-history-cursor-1": {
+      "status": "PASS",
+      "selectedCases": 22,
+      "executedCases": 22,
+      "passedCases": 22,
+      "failedCases": 0,
+      "skippedCases": 0,
+      "sourceDrift": [],
+      "aggregateGatePassed": true,
+      "path": "prog/.cache/messagebox-v4/MB4-038/continuation-history-cursor-1/summary.json",
+      "sha256": "5477820add4d38a8073eb49eb74f4850d8d43d626fe527f10d3b22a9851f0afe"
+    },
+    "continuation-list-cursor-2": {
+      "status": "PASS",
+      "selectedCases": 25,
+      "executedCases": 25,
+      "passedCases": 25,
+      "failedCases": 0,
+      "skippedCases": 0,
+      "sourceDrift": [],
+      "aggregateGatePassed": true,
+      "path": "prog/.cache/messagebox-v4/MB4-038/continuation-list-cursor-2/summary.json",
+      "sha256": "d56e8bd3f10a50a8d90fac64c250c9f1a81d01f7a3860b9d75682e6a0d23c43f"
+    }
+  },
+  "checks": {
+    "continuation-cipher-lint.log": {
+      "status": "PASS",
+      "path": "prog/.cache/messagebox-v4/MB4-038/continuation-cipher-lint.log",
+      "sha256": "dbaca35e9d74ef41c3b099396bda1070b48bc2d13095e8742a65899238f500f9"
+    },
+    "continuation-list-lint.log": {
+      "status": "PASS",
+      "path": "prog/.cache/messagebox-v4/MB4-038/continuation-list-lint.log",
+      "sha256": "134f37b0e982c6ab18c6a79398518cbdf3118776190e0759153a2db20778fc13"
+    },
+    "continuation-list-spec-lint.log": {
+      "status": "PASS",
+      "path": "prog/.cache/messagebox-v4/MB4-038/continuation-list-spec-lint.log",
+      "sha256": "42f191c8532d441c8f852b0de1a89b35d790a8ac60b5d8ce4f03cb5d7f2674e2"
+    },
+    "continuation-api-check.log": {
+      "status": "PASS",
+      "path": "prog/.cache/messagebox-v4/MB4-038/continuation-api-check.log",
+      "sha256": "791022ce13c85807fec5cd44e93684a99a0a85174c5181840da3bb2b63d5ba86"
+    }
+  },
+  "commands": [
+    "make -C prog mb4-file-lint F=apps/api/src/modules/messaging/infrastructure/cursor-cipher.ts",
+    "make -C prog mb4-file-lint F=apps/api/src/modules/messaging/infrastructure/list-cursor.adapter.ts",
+    "make -C prog mb4-file-lint F=apps/api/test/integration/list-cursor.spec.ts",
+    "make -C prog test F=apps/api/test/integration/list-cursor.spec.ts TASK_ID=MB4-038 RUN_ID=continuation-list-cursor-1 SEED=MB4-D10-1",
+    "make -C prog test F=apps/api/test/integration/history-cursor.spec.ts TASK_ID=MB4-038 RUN_ID=continuation-history-cursor-1 SEED=MB4-D10-1",
+    "make -C prog mb4-api-check",
+    "make -C prog test F=apps/api/test/integration/list-cursor.spec.ts TASK_ID=MB4-038 RUN_ID=continuation-list-cursor-2 SEED=MB4-D10-1"
+  ],
+  "preservedFailure": "List run1 has25 behaviorPASS but aggregateFAIL: three identical fullName values in existing it.each violate unchanged runner unique-name gate. Exact failed evidence retained. Run2 follows approved title-only correction.",
+  "apiCheckTiming": "Production/test typechecks and entire API lint PASS after two source corrections and035 fixes, before title-only amendment. Per supervisor decision, no redundant whole API check; changed spec lint and exact suite PASS afterward.",
+  "remaining": "Full timeline still incomplete per proposal; no HTTP/DB timeline claim. Stable SQL acceptance and owning Connections/Media projections/config/composition/current-authority integration remain separate milestones.",
+  "memory": "Own continuation report only; shared registry/dashboard/status untouched.",
+  "lease": "Source/runtime released after completed checks; no background processes retained.",
+  "playbook": "v3/v3.1 absent in root/prog."
+}

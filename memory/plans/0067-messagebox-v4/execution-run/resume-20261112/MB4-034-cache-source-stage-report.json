@@ -1,0 +1,429 @@
+{
+  "task": "MB4-034",
+  "status": "CACHE_SOURCE_STAGE_COMPLETE_NOT_APPLIED_NOT_VERIFIED_DECISIONS_PENDING",
+  "at": "2026-11-12T15:27:40.211422+00:00",
+  "agent": "/root/recover_mb4_034",
+  "host": "vladimir-CompName",
+  "sshHost": "taskstree-local",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "actualModelAttestation": "not_available",
+  "authority": {
+    "dispatchPath": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-034-cache-source-stage-go.json",
+    "dispatchSha256": "9f6caab64c1889c7f6464767ef02daadec66e1468621a224785efa8cd8f085c4",
+    "preflightSha256": "4b8af607842b44396b52ad9ccc05cb8a0f7f3a50268fb25f8781b63e83d74d04",
+    "scope": "Owncache mirrored12 named paths andthisreport only. No primary source/exports/contracts, schema, runtime, Docker, DB, Node/pnpm, tests/build/checks or sharedmetadata changed. No delegation."
+  },
+  "instructions": {
+    "recheckedHostPwd": true,
+    "homeAndProgAgentsReread": true,
+    "knownRuleHashes": {
+      "home": "f953a4ac70d23cbfffe2397e2d1d871192e6a35938d00ef96086722fd1ab8fa1",
+      "prog": "8238291d5d17f7565f19b4fc86ba0f4ded887d0c81bcf617641dab54ee27c1a6"
+    },
+    "playbook": "Absent targetroot/prog as established preflight.",
+    "neighbor": "Independent readonly root hostname/pwd/HEAD confirmed vladimir-CompName /home/vladimir/Documents/MessageBox/worktrees/v3 @ c5148946340d06c9549ea3a539daab723c88fad5. Ancestor/canonical entry instructions encountered; no neighbor code or runtime was read/run in this stage. Reviewed exact bounded trace in historical034report as historical documentary evidence; not new frozenblob verification."
+  },
+  "stagedFiles": [
+    {
+      "target": "prog/apps/api/src/modules/messaging/application/dialog-list.ts",
+      "beforeExists": false,
+      "beforeSha256": null,
+      "stagedPath": "prog/.cache/messagebox-v4/MB4-034/resume-20261112/stage/prog/apps/api/src/modules/messaging/application/dialog-list.ts",
+      "stagedSha256": "0861393ea568a1632e0b067ac44d020720908c594d6a2badaaaa175e4e8ed884",
+      "physicalLines": 66,
+      "unchangedCandidate": false,
+      "exactDiff": "--- /dev/null\n+++ prog/apps/api/src/modules/messaging/application/dialog-list.ts\n@@ -0,0 +1,66 @@\n+import type { TransactionScope } from '#platform/database/transaction-scope';\n+\n+export interface DialogConversation {\n+  readonly id: string;\n+  readonly account_id: string;\n+  readonly external_conversation_id: string;\n+  readonly kind: 'direct' | 'group' | 'channel' | 'unknown';\n+  readonly identity: Readonly<{\n+    messenger: 'telegram' | 'whatsapp' | 'max';\n+    external_peer_id: string;\n+    username: string | null;\n+    phone: string | null;\n+  }>;\n+}\n+export type DialogResponsibility =\n+  | Readonly<{ state: 'none' }>\n+  | Readonly<{ state: 'active'; session_id: string; owner_user_id: string; group_id: string }>\n+  | null;\n+export interface DialogListItem {\n+  readonly id: string;\n+  readonly kind: 'contact' | 'conversation';\n+  readonly display_name: string;\n+  readonly current_group_id: string | null;\n+  readonly claim_group_ids: readonly string[];\n+  readonly conversations: readonly DialogConversation[];\n+  readonly responsibility: DialogResponsibility;\n+  readonly preview: Readonly<{ id: string; occurred_at: string; text: string | null }> | null;\n+  readonly unassigned_count: number;\n+  readonly unread_count: number;\n+}\n+export interface DialogListQuery {\n+  readonly mode: 'all' | 'queue' | 'mine';\n+  readonly groupIds: readonly string[];\n+  readonly accountId: string | null;\n+  readonly q: string;\n+  readonly cursor?: string;\n+}\n+export interface DialogListSnapshot {\n+  readonly items: readonly DialogListItem[];\n+  readonly nowEpochSeconds: number;\n+}\n+export interface DialogListResult {\n+  readonly items: readonly DialogListItem[];\n+  readonly next_cursor: string | null;\n+}\n+export abstract class DialogListReader {\n+  abstract snapshot(\n+    scope: TransactionScope,\n+    plan: unknown,\n+    query: DialogListQuery,\n+  ): Promise<DialogListSnapshot>;\n+}\n+\n+export function serializeVisibleDialog(item: DialogListItem): string {\n+  return JSON.stringify([\n+    item.id, item.kind, item.display_name, item.current_group_id, item.claim_group_ids,\n+    item.conversations.map((row) => [row.id, row.account_id, row.external_conversation_id,\n+      row.kind, row.identity.messenger, row.identity.external_peer_id,\n+      row.identity.username, row.identity.phone]),\n+    item.responsibility === null ? null : item.responsibility.state === 'none'\n+      ? ['none'] : ['active', item.responsibility.session_id,\n+        item.responsibility.owner_user_id, item.responsibility.group_id],\n+    item.preview === null ? null : [item.preview.id, item.preview.occurred_at, item.preview.text],\n+    item.unassigned_count, item.unread_count,\n+  ]);\n+}\n"
+    },
+    {
+      "target": "prog/apps/api/src/modules/messaging/application/list-dialogs.operation.ts",
+      "beforeExists": false,
+      "beforeSha256": null,
+      "stagedPath": "prog/.cache/messagebox-v4/MB4-034/resume-20261112/stage/prog/apps/api/src/modules/messaging/application/list-dialogs.operation.ts",
+      "stagedSha256": "9b94c02e94a84ff53d8392ba6b4270c8610d0be0dea8d67b639c95e4957eeb6a",
+      "physicalLines": 45,
+      "unchangedCandidate": false,
+      "exactDiff": "--- /dev/null\n+++ prog/apps/api/src/modules/messaging/application/list-dialogs.operation.ts\n@@ -0,0 +1,45 @@\n+import { Injectable } from '@nestjs/common';\n+import { AccessFacade, AccessReadFacade } from '#modules/access';\n+import type { TransactionScope } from '#platform/database/transaction-scope';\n+import {\n+  DialogListReader, serializeVisibleDialog, type DialogListQuery, type DialogListResult,\n+} from './dialog-list.js';\n+import { ListCursor } from './list-cursor.js';\n+\n+@Injectable()\n+export class ListDialogsOperation {\n+  constructor(\n+    private readonly access: AccessFacade,\n+    private readonly reads: AccessReadFacade,\n+    private readonly dialogs: DialogListReader,\n+    private readonly cursors: ListCursor,\n+  ) {}\n+\n+  async execute(\n+    scope: TransactionScope,\n+    proof: unknown,\n+    query: DialogListQuery,\n+  ): Promise<DialogListResult> {\n+    const context = await this.access.resolveCurrentContext(scope, { kind: 'local_cookie', proof });\n+    const plan = await this.reads.create(scope, context);\n+    const snapshot = await this.dialogs.snapshot(scope, plan, query);\n+    const authority = await this.reads.revalidate(scope, plan);\n+    const page = this.cursors.page({\n+      context: {\n+        authority,\n+        purpose: 'dialogs',\n+        scope: { kind: 'local_cookie' },\n+        query: {\n+          q: query.q, queue: null, groupIds: query.groupIds.join(','),\n+          accountId: query.accountId, mode: query.mode,\n+        },\n+      },\n+      orderedItems: snapshot.items,\n+      serializeVisibleItem: serializeVisibleDialog,\n+      cursor: query.cursor === '' ? undefined : query.cursor,\n+      nowEpochSeconds: snapshot.nowEpochSeconds,\n+    });\n+    await this.reads.revalidate(scope, plan);\n+    return Object.freeze({ items: page.items, next_cursor: page.nextCursor });\n+  }\n+}\n"
+    },
+    {
+      "target": "prog/apps/api/src/modules/messaging/application/list-dialogs.use-case.ts",
+      "beforeExists": false,
+      "beforeSha256": null,
+      "stagedPath": "prog/.cache/messagebox-v4/MB4-034/resume-20261112/stage/prog/apps/api/src/modules/messaging/application/list-dialogs.use-case.ts",
+      "stagedSha256": "3476653058d12991fcfc4651f41bef9624d0cc3ef964d9098d28f99a339540cc",
+      "physicalLines": 25,
+      "unchangedCandidate": false,
+      "exactDiff": "--- /dev/null\n+++ prog/apps/api/src/modules/messaging/application/list-dialogs.use-case.ts\n@@ -0,0 +1,25 @@\n+import { Injectable } from '@nestjs/common';\n+import { LocalAuthenticationFacade } from '#modules/identity';\n+import { TransactionRunner } from '#platform/database/transaction-runner';\n+import { ListDialogsOperation } from './list-dialogs.operation.js';\n+import type { DialogListQuery, DialogListResult } from './dialog-list.js';\n+\n+@Injectable()\n+export class ListDialogsUseCase {\n+  constructor(\n+    private readonly authentication: LocalAuthenticationFacade,\n+    private readonly transactions: TransactionRunner,\n+    private readonly operation: ListDialogsOperation,\n+  ) {}\n+\n+  execute(proof: unknown, query: DialogListQuery): Promise<DialogListResult> {\n+    const tenantId = this.authentication.resolve(proof).tenantId;\n+    const input = Object.freeze({ ...query, groupIds: Object.freeze([...query.groupIds]) });\n+    return this.transactions.run({\n+      admission: proof,\n+      operationId: 'dialogs:list',\n+      locks: [{ rank: 10, namespace: 'tenant-authority', tenantId,\n+        resourceId: tenantId, mode: 'shared' }],\n+    }, (scope) => this.operation.execute(scope, proof, input));\n+  }\n+}\n"
+    },
+    {
+      "target": "prog/apps/api/src/modules/messaging/index.ts",
+      "beforeExists": true,
+      "beforeSha256": "1ecc036c901bbc6bea54c3d23f1500331309cff2f8f7b3f8c0ffe75f3f2506a5",
+      "stagedPath": "prog/.cache/messagebox-v4/MB4-034/resume-20261112/stage/prog/apps/api/src/modules/messaging/index.ts",
+      "stagedSha256": "1ecc036c901bbc6bea54c3d23f1500331309cff2f8f7b3f8c0ffe75f3f2506a5",
+      "physicalLines": 2,
+      "unchangedCandidate": true,
+      "exactDiff": ""
+    },
+    {
+      "target": "prog/apps/api/src/modules/messaging/infrastructure/dialog-list-adapter.ts",
+      "beforeExists": false,
+      "beforeSha256": null,
+      "stagedPath": "prog/.cache/messagebox-v4/MB4-034/resume-20261112/stage/prog/apps/api/src/modules/messaging/infrastructure/dialog-list-adapter.ts",
+      "stagedSha256": "b60988defde298b4587a7886e3587fc7fb042f96fbb85e6a8205f3c94770061c",
+      "physicalLines": 61,
+      "unchangedCandidate": false,
+      "exactDiff": "--- /dev/null\n+++ prog/apps/api/src/modules/messaging/infrastructure/dialog-list-adapter.ts\n@@ -0,0 +1,61 @@\n+import { Inject, Injectable } from '@nestjs/common';\n+import { AccessReadFacade, type CheckedAccessReadPlan } from '#modules/access';\n+import { DATABASE, TenantDatabase } from '#platform/database/transaction';\n+import { DatabaseUnavailableError, TransactionRunner } from '#platform/database/transaction-runner';\n+import type { TransactionScope } from '#platform/database/transaction-scope';\n+import { DomainError } from '#shared/domain/domain-error';\n+import {\n+  DialogListReader, type DialogListQuery, type DialogListSnapshot,\n+} from '../application/dialog-list.js';\n+import { dialogListStatement } from './persistence/dialog-list.query.js';\n+import { restoreDialogList } from './persistence/dialog-list.mapper.js';\n+\n+class DialogFilterDeniedError extends DomainError {\n+  readonly code = 'ACCESS_DENIED';\n+  readonly kind = 'forbidden';\n+  constructor() {\n+    super('The list filter is unavailable.');\n+  }\n+}\n+function assertFilters(plan: CheckedAccessReadPlan, query: DialogListQuery): void {\n+  if (plan.isTenantAdmin) return;\n+  if (query.groupIds.some((group) => !plan.userGroupIds.includes(group)))\n+    throw new DialogFilterDeniedError();\n+  if (query.accountId !== null && !plan.permittedAccountIds.includes(query.accountId))\n+    throw new DialogFilterDeniedError();\n+}\n+@Injectable()\n+export class PostgresDialogListReader extends DialogListReader {\n+  constructor(\n+    private readonly transactions: TransactionRunner,\n+    @Inject(DATABASE) private readonly database: TenantDatabase,\n+    private readonly reads: AccessReadFacade,\n+  ) {\n+    super();\n+  }\n+\n+  async snapshot(\n+    scope: TransactionScope,\n+    plan: unknown,\n+    query: DialogListQuery,\n+  ): Promise<DialogListSnapshot> {\n+    const facts = await this.reads.revalidate(scope, plan);\n+    assertFilters(facts, query);\n+    const binding = this.assertScope(scope);\n+    const result = await this.database.resolve(scope, binding).execute(dialogListStatement(facts));\n+    await this.reads.revalidate(scope, plan);\n+    this.assertScope(scope);\n+    if (result.rows.length !== 1) throw new DatabaseUnavailableError();\n+    return restoreDialogList(result.rows[0], facts, query);\n+  }\n+\n+  private assertScope(scope: TransactionScope) {\n+    return this.transactions.assertActive(scope, {\n+      rank: 10,\n+      namespace: 'tenant-authority',\n+      tenantId: scope.tenantId,\n+      resourceId: scope.tenantId,\n+      mode: 'shared',\n+    });\n+  }\n+}\n"
+    },
+    {
+      "target": "prog/apps/api/src/modules/messaging/infrastructure/persistence/dialog-list.mapper.ts",
+      "beforeExists": false,
+      "beforeSha256": null,
+      "stagedPath": "prog/.cache/messagebox-v4/MB4-034/resume-20261112/stage/prog/apps/api/src/modules/messaging/infrastructure/persistence/dialog-list.mapper.ts",
+      "stagedSha256": "e50b105a0d78826c6312cd1d3da6751dba8786a0c9944645ae5b10def89067d1",
+      "physicalLines": 95,
+      "unchangedCandidate": false,
+      "exactDiff": "--- /dev/null\n+++ prog/apps/api/src/modules/messaging/infrastructure/persistence/dialog-list.mapper.ts\n@@ -0,0 +1,95 @@\n+import { z } from 'zod';\n+import { MessageBoxDialogResponse } from '@app/contracts';\n+import type { CheckedAccessReadPlan } from '#modules/access';\n+import { DatabaseUnavailableError } from '#platform/database/transaction-runner';\n+import {\n+  selectDialogListRows, type PreparedDialogListRow,\n+} from '../../domain/dialog-list.js';\n+import type {\n+  DialogListItem, DialogListQuery, DialogListSnapshot,\n+} from '../../application/dialog-list.js';\n+\n+const seconds = z.string().regex(/^-?[0-9]+$/).transform(Number).pipe(z.int());\n+const storedItem = MessageBoxDialogResponse.omit({ claim_group_ids: true }).extend({\n+  preview_sort_epoch_seconds: seconds.nullable(),\n+});\n+const storedSnapshot = z.strictObject({\n+  now_epoch_seconds: seconds.pipe(z.int().nonnegative()),\n+  items: z.array(storedItem),\n+});\n+type StoredItem = z.infer<typeof storedItem>;\n+\n+function claimGroups(item: StoredItem, plan: CheckedAccessReadPlan): readonly string[] {\n+  const accounts = new Set(item.conversations.map((row) => row.account_id));\n+  const groups = plan.accountGroups\n+    .filter((row) => accounts.has(row.accountId))\n+    .flatMap((row) => row.groupIds)\n+    .filter((group) => plan.isTenantAdmin || plan.userGroupIds.includes(group));\n+  return Object.freeze([...new Set(groups)].sort());\n+}\n+function restoreItem(item: StoredItem, plan: CheckedAccessReadPlan): DialogListItem {\n+  const conversations = item.conversations.map((row) => Object.freeze({\n+    ...row, identity: Object.freeze(row.identity),\n+  }));\n+  return Object.freeze({\n+    id: item.id,\n+    kind: item.kind,\n+    display_name: item.display_name,\n+    current_group_id: item.current_group_id,\n+    claim_group_ids: claimGroups(item, plan),\n+    conversations: Object.freeze(conversations),\n+    responsibility: item.responsibility === null ? null : Object.freeze(item.responsibility),\n+    preview: item.preview === null ? null : Object.freeze(item.preview),\n+    unassigned_count: item.unassigned_count,\n+    unread_count: item.unread_count,\n+  });\n+}\n+\n+/** Candidate ECMAScript Unicode folding; apply is blocked pending mb_strtolower parity review. */\n+function foldVisibleSearch(value: string): string {\n+  return value.toLowerCase();\n+}\n+function prepare(item: StoredItem, row: DialogListItem): PreparedDialogListRow {\n+  return {\n+    row: {\n+      id: row.id,\n+      displayName: row.display_name,\n+      currentGroupId: row.current_group_id,\n+      claimGroupIds: row.claim_group_ids,\n+      permittedAccountIds: row.conversations.map((conversation) => conversation.account_id),\n+      activeOwnerId: row.responsibility?.state === 'active'\n+        ? row.responsibility.owner_user_id : null,\n+      unassignedCount: row.unassigned_count,\n+      unreadCount: row.unread_count,\n+    },\n+    previewSortEpochSeconds: item.preview_sort_epoch_seconds,\n+    foldedVisibleSearchText: foldVisibleSearch(row.display_name + ' ' + (row.preview?.text ?? '')),\n+  };\n+}\n+export function restoreDialogList(\n+  value: unknown,\n+  plan: CheckedAccessReadPlan,\n+  query: DialogListQuery,\n+): DialogListSnapshot {\n+  const parsed = storedSnapshot.safeParse(value);\n+  if (!parsed.success) throw new DatabaseUnavailableError();\n+  const items = parsed.data.items.map((item) => restoreItem(item, plan));\n+  const byId = new Map(items.map((item) => [item.id, item]));\n+  const prepared = parsed.data.items.map((item, index) => {\n+    const row = items[index];\n+    if (!row) throw new DatabaseUnavailableError();\n+    return prepare(item, row);\n+  });\n+  const selected = selectDialogListRows(prepared, {\n+    mode: query.mode, viewerId: plan.actorUserId, groupIds: query.groupIds,\n+    accountId: query.accountId, foldedQuery: foldVisibleSearch(query.q),\n+  });\n+  return Object.freeze({\n+    nowEpochSeconds: parsed.data.now_epoch_seconds,\n+    items: Object.freeze(selected.map((row) => {\n+      const item = byId.get(row.id);\n+      if (!item) throw new DatabaseUnavailableError();\n+      return item;\n+    })),\n+  });\n+}\n"
+    },
+    {
+      "target": "prog/apps/api/src/modules/messaging/infrastructure/persistence/dialog-list.query.ts",
+      "beforeExists": false,
+      "beforeSha256": null,
+      "stagedPath": "prog/.cache/messagebox-v4/MB4-034/resume-20261112/stage/prog/apps/api/src/modules/messaging/infrastructure/persistence/dialog-list.query.ts",
+      "stagedSha256": "3b30018887801ad07542c5f2ff37a9ff50db887f4fa4f44a9ab43c990c5bdb1f",
+      "physicalLines": 87,
+      "unchangedCandidate": false,
+      "exactDiff": "--- /dev/null\n+++ prog/apps/api/src/modules/messaging/infrastructure/persistence/dialog-list.query.ts\n@@ -0,0 +1,87 @@\n+import { and, eq, inArray, isNull, or, sql } from 'drizzle-orm';\n+import type { CheckedAccessReadPlan } from '#modules/access';\n+import { currentSubjectAccess } from './contact-list.query.js';\n+import { subjects } from './subjects.table.js';\n+import { conversations } from './conversations.table.js';\n+import { responsibilities } from './dialog-sessions.table.js';\n+import { messages } from './messages.table.js';\n+import { contacts } from './contacts.table.js';\n+import {\n+  historySubjects, historyMessages, messageReadPredicate,\n+} from '../history-access-predicate.js';\n+import { unreadCountExpression } from '../message-reads-adapter.js';\n+\n+function previewProjection(plan: CheckedAccessReadPlan) {\n+  return sql`(SELECT jsonb_build_object('id', ${historyMessages.id},\n+    'occurred_at', ${historyMessages.occurredAt}, 'text', ${historyMessages.text})\n+    FROM ${messages} AS ${historyMessages}\n+    WHERE ${messageReadPredicate(plan)}\n+    ORDER BY ${historyMessages.occurredAt} DESC, ${historyMessages.id} DESC LIMIT 1)`;\n+}\n+function previewSortProjection(plan: CheckedAccessReadPlan) {\n+  return sql`(SELECT floor(extract(epoch FROM ${historyMessages.occurredAt}))::bigint::text\n+    FROM ${messages} AS ${historyMessages}\n+    WHERE ${messageReadPredicate(plan)}\n+    ORDER BY ${historyMessages.occurredAt} DESC, ${historyMessages.id} DESC LIMIT 1)`;\n+}\n+function unassignedProjection(plan: CheckedAccessReadPlan) {\n+  return sql`(SELECT count(*)::integer FROM ${messages} AS ${historyMessages}\n+    WHERE ${messageReadPredicate(plan)} AND ${historyMessages.sessionId} IS NULL)`;\n+}\n+function conversationProjection(plan: CheckedAccessReadPlan) {\n+  return sql`(SELECT coalesce(jsonb_agg(jsonb_build_object(\n+    'id', ${conversations.id}, 'account_id', ${conversations.accountId},\n+    'external_conversation_id', ${conversations.externalId}, 'kind', ${conversations.kind},\n+    'identity', jsonb_build_object('messenger', ${conversations.identity}->'messenger',\n+      'external_peer_id', ${conversations.identity}->'external_peer_id',\n+      'username', ${conversations.identity}->'username', 'phone', ${conversations.identity}->'phone')\n+    ) ORDER BY ${conversations.id}), '[]'::jsonb)\n+    FROM ${conversations} WHERE ${conversations.tenantId}=${plan.tenantId}::uuid\n+      AND ${conversations.subjectId}=${subjects.id}\n+      AND (${plan.isTenantAdmin}::boolean\n+        OR ${inArray(conversations.accountId, [...plan.permittedAccountIds])}))`;\n+}\n+function responsibilityProjection(plan: CheckedAccessReadPlan) {\n+  return sql`coalesce((SELECT jsonb_build_object('present', true, 'value',\n+    CASE WHEN ${plan.isTenantAdmin}::boolean\n+      OR ${inArray(responsibilities.groupId, [...plan.userGroupIds])}\n+    THEN jsonb_build_object('state','active','session_id',${responsibilities.id},\n+      'owner_user_id',${responsibilities.ownerUserId},'group_id',${responsibilities.groupId})\n+    ELSE 'null'::jsonb END)\n+    FROM ${responsibilities} WHERE ${responsibilities.tenantId}=${plan.tenantId}::uuid\n+      AND ${responsibilities.subjectId}=${subjects.id} AND ${responsibilities.endedAt} IS NULL),\n+    jsonb_build_object('present',false,'value',jsonb_build_object('state','none')))->'value'`;\n+}\n+function candidatePredicate(plan: CheckedAccessReadPlan) {\n+  return and(\n+    eq(subjects.tenantId, plan.tenantId),\n+    isNull(subjects.archivedAt),\n+    currentSubjectAccess(plan),\n+    or(\n+      sql`EXISTS (SELECT 1 FROM ${contacts} WHERE ${contacts.tenantId}=${subjects.tenantId}\n+        AND ${contacts.id}=${subjects.id})`,\n+      sql`EXISTS (SELECT 1 FROM ${conversations}\n+        WHERE ${conversations.tenantId}=${subjects.tenantId}\n+        AND ${conversations.subjectId}=${subjects.id})`,\n+    ),\n+  );\n+}\n+function rowProjection(plan: CheckedAccessReadPlan) {\n+  return sql`jsonb_build_object('id', ${subjects.id}, 'kind', ${subjects.kind},\n+    'display_name', ${subjects.displayName}, 'current_group_id', ${subjects.currentGroupId},\n+    'conversations', ${conversationProjection(plan)},\n+    'responsibility', ${responsibilityProjection(plan)},\n+    'preview', ${previewProjection(plan)},\n+    'preview_sort_epoch_seconds', ${previewSortProjection(plan)},\n+    'unassigned_count', ${unassignedProjection(plan)}, 'unread_count', ${unreadCountExpression(plan)})`;\n+}\n+\n+/** One statement; neither a discovery cap nor a page is applied before full authorized projection. */\n+export function dialogListStatement(plan: CheckedAccessReadPlan) {\n+  return sql`SELECT floor(extract(epoch FROM statement_timestamp()))::bigint::text AS now_epoch_seconds,\n+    coalesce(jsonb_agg(${rowProjection(plan)} ORDER BY ${subjects.id}), '[]'::jsonb) AS items\n+    FROM ${subjects}\n+    JOIN ${subjects} AS ${historySubjects}\n+      ON ${historySubjects.tenantId}=${subjects.tenantId} AND ${historySubjects.id}=${subjects.id}\n+    WHERE ${candidatePredicate(plan)}`;\n+}\n"
+    },
+    {
+      "target": "prog/apps/api/src/modules/messaging/messaging.module.ts",
+      "beforeExists": true,
+      "beforeSha256": "70786d6654652338ad7852c2c89afd223c6cb0c5c95e129349ff4c71a8d5981d",
+      "stagedPath": "prog/.cache/messagebox-v4/MB4-034/resume-20261112/stage/prog/apps/api/src/modules/messaging/messaging.module.ts",
+      "stagedSha256": "9234ceecbb7fbd49c1d841c291a5aef268f5e2fc653658ae462bcc5990460c3f",
+      "physicalLines": 52,
+      "unchangedCandidate": false,
+      "exactDiff": "--- prog/apps/api/src/modules/messaging/messaging.module.ts\n+++ prog/apps/api/src/modules/messaging/messaging.module.ts\n@@ -1,3 +1,8 @@\n+import { DialogListReader } from './application/dialog-list.js';\n+import { ListDialogsOperation } from './application/list-dialogs.operation.js';\n+import { ListDialogsUseCase } from './application/list-dialogs.use-case.js';\n+import { PostgresDialogListReader } from './infrastructure/dialog-list-adapter.js';\n+import { DialogListController } from './presentation/dialog-list.controller.js';\n import { GetContactDetailsUseCase } from './application/get-contact-details.use-case.js';\n import { ContactDetailsReader } from './application/contact-details.js';\n import { ReadContactDetailsOperation } from './application/read-contact-details.operation.js';\n@@ -25,8 +30,11 @@\n \n @Module({\n   imports: [ConfigModule, DatabaseModule, IdentityModule, AccessModule, AuditModule],\n-  controllers: [ContactsController],\n+  controllers: [ContactsController, DialogListController],\n   providers: [\n+    { provide: DialogListReader, useClass: PostgresDialogListReader },\n+    ListDialogsOperation,\n+    ListDialogsUseCase,\n     { provide: ContactDetailsReader, useClass: PostgresContactDetailsReader },\n     ReadContactDetailsOperation,\n     GetContactDetailsUseCase,\n"
+    },
+    {
+      "target": "prog/apps/api/src/modules/messaging/presentation/dialog-list.controller.ts",
+      "beforeExists": false,
+      "beforeSha256": null,
+      "stagedPath": "prog/.cache/messagebox-v4/MB4-034/resume-20261112/stage/prog/apps/api/src/modules/messaging/presentation/dialog-list.controller.ts",
+      "stagedSha256": "b0c388735d4b64b5aea9b47133d7aceb58ee8f93c694504853a8612770cb7e0d",
+      "physicalLines": 35,
+      "unchangedCandidate": false,
+      "exactDiff": "--- /dev/null\n+++ prog/apps/api/src/modules/messaging/presentation/dialog-list.controller.ts\n@@ -0,0 +1,35 @@\n+import type { IncomingMessage } from 'node:http';\n+import { BadRequestException, Controller, Get, Header, Query, Req } from '@nestjs/common';\n+import { MessageBoxDialogListQuery, MessageBoxDialogListResponse } from '@app/contracts';\n+import { LocalCookieAuthenticationFacade } from '#modules/identity';\n+import { ListDialogsUseCase } from '../application/list-dialogs.use-case.js';\n+\n+@Controller({ path: 'subjects', version: '1' })\n+export class DialogListController {\n+  constructor(\n+    private readonly authentication: LocalCookieAuthenticationFacade,\n+    private readonly dialogs: ListDialogsUseCase,\n+  ) {}\n+\n+  @Get()\n+  @Header('Cache-Control', 'no-store')\n+  async list(@Req() request: IncomingMessage, @Query() query: unknown) {\n+    const parsed = MessageBoxDialogListQuery.safeParse(query);\n+    if (!parsed.success) throw new BadRequestException();\n+    if (request.headers['transfer-encoding'] !== undefined ||\n+      (request.headers['content-length'] !== undefined && request.headers['content-length'] !== '0'))\n+      throw new BadRequestException();\n+    const proof = await this.authentication.verify({\n+      cookie: request.headers.cookie,\n+      authorization: request.headers.authorization,\n+    });\n+    const result = await this.dialogs.execute(proof, {\n+      mode: parsed.data.mode,\n+      groupIds: parsed.data.group_ids,\n+      accountId: parsed.data.account_id ?? null,\n+      q: parsed.data.q,\n+      cursor: parsed.data.cursor,\n+    });\n+    return MessageBoxDialogListResponse.parse(result);\n+  }\n+}\n"
+    },
+    {
+      "target": "prog/apps/api/test/integration/dialog-list.spec.ts",
+      "beforeExists": false,
+      "beforeSha256": null,
+      "stagedPath": "prog/.cache/messagebox-v4/MB4-034/resume-20261112/stage/prog/apps/api/test/integration/dialog-list.spec.ts",
+      "stagedSha256": "00b77ebfd9a8edb8ee4cda42652001a5632d169d279fe0e49532b284146d134f",
+      "physicalLines": 192,
+      "unchangedCandidate": false,
+      "exactDiff": "--- /dev/null\n+++ prog/apps/api/test/integration/dialog-list.spec.ts\n@@ -0,0 +1,192 @@\n+import { randomUUID } from 'node:crypto';\n+import { afterAll, beforeAll, expect, it } from 'vitest';\n+import { AppConfig } from '../../src/platform/config/app-config.js';\n+import { ListDialogsOperation } from '../../src/modules/messaging/application/list-dialogs.operation.js';\n+import type { DialogListQuery } from '../../src/modules/messaging/application/dialog-list.js';\n+import { PostgresDialogListReader } from '../../src/modules/messaging/infrastructure/dialog-list-adapter.js';\n+import { EncryptedListCursor } from '../../src/modules/messaging/infrastructure/list-cursor.adapter.js';\n+import { openContactDetailsFixture, type ContactDetailsFixture } from '../fixtures/contact-details.js';\n+import type { CardScenario } from '../fixtures/contact-facade.js';\n+\n+let fixture: ContactDetailsFixture;\n+let operation: ListDialogsOperation;\n+const tenants = new Set<string>();\n+beforeAll(async () => {\n+  fixture = await openContactDetailsFixture();\n+  const services = fixture.cards.access.services;\n+  operation = new ListDialogsOperation(\n+    services.facade,\n+    services.read,\n+    new PostgresDialogListReader(services.runner, services.database, services.read),\n+    new EncryptedListCursor(new AppConfig({\n+      DATABASE_URL: 'postgresql://synthetic:synthetic@db/synthetic',\n+      LIST_CURSOR_KEY: Buffer.alloc(32, 34).toString('base64url'),\n+    })),\n+  );\n+});\n+afterAll(async () => {\n+  await fixture.cards.access.database.admin.query(\n+    'DELETE FROM messaging.messages WHERE tenant_id=ANY($1::uuid[])', [[...tenants]],\n+  );\n+  await fixture.close();\n+});\n+async function seed(role: 'manager' | 'tenant_admin' = 'manager'): Promise<CardScenario> {\n+  const scenario = await fixture.seed(role);\n+  tenants.add(scenario.tenantId);\n+  return scenario;\n+}\n+function list(scenario: CardScenario, input: Partial<DialogListQuery> = {}) {\n+  const query: DialogListQuery = {\n+    mode: 'all', groupIds: [], accountId: null, q: '', ...input,\n+  };\n+  return fixture.cards.run(scenario, scenario.actorId,\n+    (scope, proof) => operation.execute(scope, proof, query), { subject: 'none' });\n+}\n+async function message(\n+  scenario: CardScenario,\n+  subjectId: string,\n+  options: Readonly<{ direction?: 'inbound' | 'outbound'; hidden?: boolean; text?: string }> = {},\n+): Promise<void> {\n+  const conversation = await fixture.conversation(scenario, subjectId, { permitted: true });\n+  const group = options.hidden ? await fixture.cards.group(scenario, false) : scenario.groupId;\n+  await fixture.cards.access.database.admin.query(\n+    'INSERT INTO messaging.messages(id,tenant_id,subject_id,conversation_id,account_id,history_group_id,direction,source,author,text,occurred_at) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9::jsonb,$10,$11)',\n+    [randomUUID(), scenario.tenantId, subjectId, conversation.id, conversation.accountId,\n+      group, options.direction ?? 'inbound', 'history', '{}', options.text ?? 'Visible preview',\n+      options.hidden ? '2040-01-01T00:00:00Z' : '2020-01-01T00:00:00.900000Z'],\n+  );\n+}\n+\n+it('retains accessible contacts without conversations and omits archived and current-hidden rows', async () => {\n+  const s = await seed();\n+  const visible = await fixture.cards.contact(s);\n+  const archived = await fixture.cards.contact(s);\n+  await fixture.cards.contact(s, { groupId: await fixture.cards.group(s, false) });\n+  await fixture.cards.access.database.admin.query(\n+    'UPDATE messaging.subjects SET archived_at=now() WHERE tenant_id=$1 AND id=$2',\n+    [s.tenantId, archived],\n+  );\n+  const result = await list(s);\n+  expect(result.items.map((row) => row.id)).toEqual([visible]);\n+  expect(result.items[0]?.preview).toBeNull();\n+  expect(result.items[0]?.conversations).toEqual([]);\n+});\n+it('aggregates multiple conversations once and strips unsafe provider identity fields', async () => {\n+  const s = await seed();\n+  const id = await fixture.cards.contact(s);\n+  await fixture.conversation(s, id, { permitted: true });\n+  await fixture.conversation(s, id, { permitted: true, kind: 'channel' });\n+  const result = await list(s);\n+  expect(result.items.map((row) => row.id)).toEqual([id]);\n+  expect(result.items[0]?.conversations).toHaveLength(2);\n+  expect(JSON.stringify(result)).not.toContain('MUST_NOT_LEAK');\n+});\n+it('requires a real same-subject account association for null current group', async () => {\n+  const s = await seed();\n+  const allowed = await fixture.cards.contact(s, { groupId: null });\n+  await fixture.cards.contact(s, { groupId: null });\n+  await fixture.conversation(s, allowed, { permitted: true });\n+  expect((await list(s)).items.map((row) => row.id)).toEqual([allowed]);\n+});\n+it('counts outgoing sessionless history as queue independently of unread', async () => {\n+  const s = await seed();\n+  const id = await fixture.cards.contact(s);\n+  await message(s, id, { direction: 'outbound' });\n+  const row = (await list(s, { mode: 'queue' })).items[0];\n+  expect(row?.id).toBe(id);\n+  expect(row?.unassigned_count).toBe(1);\n+  expect(row?.unread_count).toBe(0);\n+});\n+it('mine uses only visible current active owner without changing business rows', async () => {\n+  const s = await seed();\n+  const active = await fixture.cards.contact(s);\n+  await fixture.responsibility(s, active, { ownerUserId: s.actorId });\n+  await fixture.responsibility(s, await fixture.cards.contact(s), {\n+    ownerUserId: s.actorId, ended: true,\n+  });\n+  const before = await fixture.counts(s);\n+  expect((await list(s, { mode: 'mine' })).items.map((row) => row.id)).toEqual([active]);\n+  expect(await fixture.counts(s)).toEqual(before);\n+});\n+it('redacts hidden responsibility rather than treating it as absent or granting mine', async () => {\n+  const s = await seed();\n+  const id = await fixture.cards.contact(s);\n+  const hidden = await fixture.responsibility(s, id, {\n+    ownerUserId: s.actorId, groupId: await fixture.cards.group(s, false),\n+  });\n+  const result = await list(s);\n+  expect(result.items[0]?.responsibility).toBeNull();\n+  expect(JSON.stringify(result)).not.toContain(hidden.sessionId);\n+  expect((await list(s, { mode: 'mine' })).items).toEqual([]);\n+});\n+it('combines mode group account and visible preview search without narrowing preview', async () => {\n+  const s = await seed();\n+  const id = await fixture.cards.contact(s);\n+  await message(s, id);\n+  const other = await fixture.conversation(s, id, { permitted: true });\n+  const result = await list(s, {\n+    mode: 'queue', groupIds: [s.groupId], accountId: other.accountId, q: 'preview',\n+  });\n+  expect(result.items.map((row) => row.id)).toEqual([id]);\n+  expect(result.items[0]?.preview?.text).toBe('Visible preview');\n+});\n+it('refuses unauthorized group/account filters without revealing details', async () => {\n+  const s = await seed();\n+  await expect(list(s, { groupIds: [randomUUID()] })).rejects.toMatchObject({ code: 'ACCESS_DENIED' });\n+  await expect(list(s, { accountId: randomUUID() })).rejects.toMatchObject({ code: 'ACCESS_DENIED' });\n+});\n+it('does not expose a genuine other tenant with identical external conversation identity', async () => {\n+  const a = await seed();\n+  const b = await seed();\n+  const own = await fixture.cards.contact(a);\n+  await fixture.conversation(a, own, { permitted: true });\n+  const foreign = await fixture.cards.contact(b);\n+  await fixture.conversation(b, foreign, { permitted: true });\n+  expect((await list(a)).items.map((row) => row.id)).toEqual([own]);\n+});\n+it('retains admin historical visibility within its own organization', async () => {\n+  const s = await seed('tenant_admin');\n+  const id = await fixture.cards.contact(s);\n+  await message(s, id, { hidden: true });\n+  expect((await list(s)).items[0]?.preview?.text).toBe('Visible preview');\n+});\n+it('pages 51 equal-second previews without gaps and keeps hidden-newest continuation valid', async () => {\n+  const s = await seed();\n+  const ids: string[] = [];\n+  for (let index = 0; index < 51; index += 1) {\n+    const id = await fixture.cards.contact(s);\n+    ids.push(id);\n+    await message(s, id);\n+  }\n+  const first = await list(s);\n+  if (!first.next_cursor) throw new Error('Expected continuation');\n+  const next = await list(s, { cursor: first.next_cursor });\n+  const target = ids[0];\n+  if (!target) throw new Error('Expected subject');\n+  // Reuse an existing account: only hidden message content changes, not visible conversations.\n+  const conversation = first.items.flatMap((row) => row.conversations)[0];\n+  if (!conversation) throw new Error('Expected visible conversation');\n+  const subjectId = first.items.find((row) => row.conversations.some((c) => c.id === conversation.id))?.id;\n+  if (!subjectId) throw new Error('Expected owning subject');\n+  await fixture.cards.access.database.admin.query(\n+    'INSERT INTO messaging.messages(id,tenant_id,subject_id,conversation_id,account_id,history_group_id,direction,source,author,text,occurred_at) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9::jsonb,$10,$11)',\n+    [randomUUID(), s.tenantId, subjectId, conversation.id, conversation.account_id,\n+      await fixture.cards.group(s, false), 'inbound', 'history', '{}', 'HIDDEN_UNIQUE', '2040-01-01'],\n+  );\n+  expect((await list(s)).items).toEqual(first.items);\n+  expect((await list(s, { q: 'HIDDEN_UNIQUE' })).items).toEqual([]);\n+  expect((await list(s, { cursor: first.next_cursor })).items).toEqual(next.items);\n+  expect([...first.items, ...next.items].map((row) => row.id)).toEqual([...ids].sort());\n+});\n+it('expires a continuation when any whitelisted visible row changes', async () => {\n+  const s = await seed();\n+  const ids: string[] = [];\n+  for (let index = 0; index < 51; index += 1) ids.push(await fixture.cards.contact(s));\n+  const first = await list(s);\n+  if (!first.next_cursor) throw new Error('Expected continuation');\n+  await fixture.cards.access.database.admin.query(\n+    'UPDATE messaging.subjects SET display_name=$3 WHERE tenant_id=$1 AND id=$2',\n+    [s.tenantId, ids[50], 'Changed visible name'],\n+  );\n+  await expect(list(s, { cursor: first.next_cursor })).rejects.toMatchObject({ code: 'CURSOR_EXPIRED' });\n+});\n"
+    },
+    {
+      "target": "prog/packages/contracts/src/index.ts",
+      "beforeExists": true,
+      "beforeSha256": "18f2d5d41ae895567594467f2498071b86a652b4b167e5bb23b7b97ac15aa665",
+      "stagedPath": "prog/.cache/messagebox-v4/MB4-034/resume-20261112/stage/prog/packages/contracts/src/index.ts",
+      "stagedSha256": "824d6c93e3e1f9efc5176215c5fec502300efdfc0116b6ee45bd15d0336114bf",
+      "physicalLines": 147,
+      "unchangedCandidate": false,
+      "exactDiff": "--- prog/packages/contracts/src/index.ts\n+++ prog/packages/contracts/src/index.ts\n@@ -144,3 +144,4 @@\n } from './messagebox/provider-contract.js';\n \n export * from './messagebox/contact-details.js';\n+export * from './messagebox/dialog-list.js';\n"
+    },
+    {
+      "target": "prog/packages/contracts/src/messagebox/dialog-list.ts",
+      "beforeExists": false,
+      "beforeSha256": null,
+      "stagedPath": "prog/.cache/messagebox-v4/MB4-034/resume-20261112/stage/prog/packages/contracts/src/messagebox/dialog-list.ts",
+      "stagedSha256": "bfb118f81eba97b36720fcd94515b8c83709d5d6a9ad6483579c0cacde7234e9",
+      "physicalLines": 45,
+      "unchangedCandidate": false,
+      "exactDiff": "--- /dev/null\n+++ prog/packages/contracts/src/messagebox/dialog-list.ts\n@@ -0,0 +1,45 @@\n+import { z } from 'zod';\n+import { MessageBoxUuid } from './ids.js';\n+import { MessageBoxContactConversation, MessageBoxContactResponsibility } from './contact-details.js';\n+\n+const canonicalId = MessageBoxUuid.transform((id) => id.toLowerCase());\n+const groupFilter = z.string().default('').transform((value, context) => {\n+  if (value === '') return [];\n+  const parsed = z.array(canonicalId).safeParse(value.split(','));\n+  if (!parsed.success) {\n+    context.addIssue({ code: 'custom', message: 'Invalid group filter' });\n+    return z.NEVER;\n+  }\n+  return [...new Set(parsed.data)].sort();\n+});\n+export const MessageBoxDialogListQuery = z.strictObject({\n+  mode: z.enum(['all', 'queue', 'mine']).default('all'),\n+  group_ids: groupFilter,\n+  account_id: canonicalId.optional(),\n+  q: z.string().default(''),\n+  cursor: z.string().optional(),\n+});\n+export type MessageBoxDialogListQuery = z.infer<typeof MessageBoxDialogListQuery>;\n+export const MessageBoxDialogPreview = z.strictObject({\n+  id: MessageBoxUuid,\n+  occurred_at: z.string(),\n+  text: z.string().nullable(),\n+});\n+export const MessageBoxDialogResponse = z.strictObject({\n+  id: MessageBoxUuid,\n+  kind: z.enum(['contact', 'conversation']),\n+  display_name: z.string(),\n+  current_group_id: MessageBoxUuid.nullable(),\n+  claim_group_ids: z.array(MessageBoxUuid),\n+  conversations: z.array(MessageBoxContactConversation),\n+  responsibility: MessageBoxContactResponsibility,\n+  preview: MessageBoxDialogPreview.nullable(),\n+  unassigned_count: z.int().nonnegative(),\n+  unread_count: z.int().nonnegative(),\n+});\n+export type MessageBoxDialogResponse = z.infer<typeof MessageBoxDialogResponse>;\n+export const MessageBoxDialogListResponse = z.strictObject({\n+  items: z.array(MessageBoxDialogResponse),\n+  next_cursor: z.string().nullable(),\n+});\n+export type MessageBoxDialogListResponse = z.infer<typeof MessageBoxDialogListResponse>;\n"
+    }
+  ],
+  "counts": {
+    "mirroredNamedPaths": 12,
+    "newPrimaryCandidates": 9,
+    "changedSharedCandidates": 2,
+    "maxPhysicalLines": 192,
+    "fileLimit300Metadata": "All staged<=300 physical lines. No compression to bypass limits; formatter/types/lint/functioncomplexity gates NOT_RUN."
+  },
+  "primaryBaselineObservation": [
+    {
+      "path": "prog/apps/api/src/modules/messaging/domain/dialog-list.ts",
+      "preflightSha256": "2efb0c98b86aacda69c05e442c1893c4f7071ec1a9c9b6e4f4cf69d32c3efeb8",
+      "currentSha256": "2efb0c98b86aacda69c05e442c1893c4f7071ec1a9c9b6e4f4cf69d32c3efeb8",
+      "equal": true
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/domain/dialog-list.spec.ts",
+      "preflightSha256": "108436a056ba89ee19f9cbbc256b4930ac36bf04db7a869dfc500e408d9cda38",
+      "currentSha256": "108436a056ba89ee19f9cbbc256b4930ac36bf04db7a869dfc500e408d9cda38",
+      "equal": true
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/infrastructure/persistence/conversations.table.ts",
+      "preflightSha256": "8c29cd533d2274ba8b6dd5263110070833e1f14fe8a1f6a0aae30d342ce0966d",
+      "currentSha256": "8c29cd533d2274ba8b6dd5263110070833e1f14fe8a1f6a0aae30d342ce0966d",
+      "equal": true
+    },
+    {
+      "path": "prog/apps/api/test/integration/conversations-schema.spec.ts",
+      "preflightSha256": "a10f7a09227f418cc98aef875b9deae7d4c46e597c7aca1b83d41b673b00378d",
+      "currentSha256": "a10f7a09227f418cc98aef875b9deae7d4c46e597c7aca1b83d41b673b00378d",
+      "equal": true
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/list-cursor.ts",
+      "preflightSha256": "add7781f14cb92cee87bb2aea109e03cc57e14684b7d88e1daaf57ac918206c3",
+      "currentSha256": "add7781f14cb92cee87bb2aea109e03cc57e14684b7d88e1daaf57ac918206c3",
+      "equal": true
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/infrastructure/list-cursor.adapter.ts",
+      "preflightSha256": "3c76427ee5dca76074a235e8ef460531abab34ac4ef3be0f817f4f955124830c",
+      "currentSha256": "3c76427ee5dca76074a235e8ef460531abab34ac4ef3be0f817f4f955124830c",
+      "equal": true
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/infrastructure/cursor-cipher.ts",
+      "preflightSha256": "9b642693b23c32aaf09dfc85e2c1ec7b3781f90c8dbe30ae1ab2242dd71293ac",
+      "currentSha256": "9b642693b23c32aaf09dfc85e2c1ec7b3781f90c8dbe30ae1ab2242dd71293ac",
+      "equal": true
+    },
+    {
+      "path": "prog/apps/api/test/integration/list-cursor.spec.ts",
+      "preflightSha256": "823e3ebf2616db6f3466b87978cacaf2d7c8c4ac303a4f03b9f482a5c5827d8f",
+      "currentSha256": "823e3ebf2616db6f3466b87978cacaf2d7c8c4ac303a4f03b9f482a5c5827d8f",
+      "equal": true
+    },
+    {
+      "path": "prog/apps/api/src/modules/access/application/access-read-plan.ts",
+      "preflightSha256": "537b7612fee6e87abd84f3280b5e66afbfafe2690aad1ffeea66a8f4418a1330",
+      "currentSha256": "537b7612fee6e87abd84f3280b5e66afbfafe2690aad1ffeea66a8f4418a1330",
+      "equal": true
+    },
+    {
+      "path": "prog/apps/api/src/modules/access/infrastructure/access-read-plan.adapter.ts",
+      "preflightSha256": "0976b3601040336d619d9dc71c586366628ee33644358a16c58fbcf89593f5b3",
+      "currentSha256": "0976b3601040336d619d9dc71c586366628ee33644358a16c58fbcf89593f5b3",
+      "equal": true
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/infrastructure/persistence/contact-list.query.ts",
+      "preflightSha256": "f2878b4e427e1396acddf35909bac1b8e1bf2e43d34e020c92cbaf3ab32de48a",
+      "currentSha256": "f2878b4e427e1396acddf35909bac1b8e1bf2e43d34e020c92cbaf3ab32de48a",
+      "equal": true
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/infrastructure/persistence/contact-details.query.ts",
+      "preflightSha256": "d252d4f724e640d0c3b1f70f00dcc876abbab31f413e1157d74d148dbd67fe14",
+      "currentSha256": "d252d4f724e640d0c3b1f70f00dcc876abbab31f413e1157d74d148dbd67fe14",
+      "equal": true
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/infrastructure/history-access-predicate.ts",
+      "preflightSha256": "3af4351cb0ebc97eb4f51446cf07aa946d2e853bfcd27e63bf7cbe33ffc11112",
+      "currentSha256": "3af4351cb0ebc97eb4f51446cf07aa946d2e853bfcd27e63bf7cbe33ffc11112",
+      "equal": true
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/infrastructure/message-reads-adapter.ts",
+      "preflightSha256": "9388ea703d6e8c512ea5349827d0a2e5e277d0a2d9a80b8f585d69e038e14298",
+      "currentSha256": "9388ea703d6e8c512ea5349827d0a2e5e277d0a2d9a80b8f585d69e038e14298",
+      "equal": true
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/infrastructure/persistence/subjects.table.ts",
+      "preflightSha256": "1dc434418a2c996b602016f39a9572ae5f1663388ac33ed8d590671487ee0a33",
+      "currentSha256": "1dc434418a2c996b602016f39a9572ae5f1663388ac33ed8d590671487ee0a33",
+      "equal": true
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/infrastructure/persistence/messages.table.ts",
+      "preflightSha256": "8d5723520f4e955d175bf050cb11342159b206c95c145e9ed820a9a36917374f",
+      "currentSha256": "8d5723520f4e955d175bf050cb11342159b206c95c145e9ed820a9a36917374f",
+      "equal": true
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/infrastructure/persistence/dialog-sessions.table.ts",
+      "preflightSha256": "62e37def6610abb1a2f4ea9b3bdff8ba8f16706b7c162a1fbf28ef562204c1c6",
+      "currentSha256": "62e37def6610abb1a2f4ea9b3bdff8ba8f16706b7c162a1fbf28ef562204c1c6",
+      "equal": true
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/infrastructure/persistence/message-reads.table.ts",
+      "preflightSha256": "bbf3eeb5135672760934833ef4d5bb69e192d5accce938a47fad9bc8276879f6",
+      "currentSha256": "bbf3eeb5135672760934833ef4d5bb69e192d5accce938a47fad9bc8276879f6",
+      "equal": true
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/messaging.module.ts",
+      "preflightSha256": "70786d6654652338ad7852c2c89afd223c6cb0c5c95e129349ff4c71a8d5981d",
+      "currentSha256": "70786d6654652338ad7852c2c89afd223c6cb0c5c95e129349ff4c71a8d5981d",
+      "equal": true
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/index.ts",
+      "preflightSha256": "1ecc036c901bbc6bea54c3d23f1500331309cff2f8f7b3f8c0ffe75f3f2506a5",
+      "currentSha256": "1ecc036c901bbc6bea54c3d23f1500331309cff2f8f7b3f8c0ffe75f3f2506a5",
+      "equal": true
+    },
+    {
+      "path": "prog/apps/api/src/app.module.ts",
+      "preflightSha256": "dc4b48efa6a44afadfaecc45da61501e0eb6d94439315daa2a27404373aef19a",
+      "currentSha256": "dc4b48efa6a44afadfaecc45da61501e0eb6d94439315daa2a27404373aef19a",
+      "equal": true
+    },
+    {
+      "path": "prog/packages/contracts/src/index.ts",
+      "preflightSha256": "18f2d5d41ae895567594467f2498071b86a652b4b167e5bb23b7b97ac15aa665",
+      "currentSha256": "18f2d5d41ae895567594467f2498071b86a652b4b167e5bb23b7b97ac15aa665",
+      "equal": true
+    }
+  ],
+  "sourceDesign": {
+    "application": "Reader/snapshot+safeDTO types; localCookieAccess current immutableplan under genuineT10S; read revalidation before/afterSQL and operation aftercursor; publicAccess only crossmodule imports. Usecase snapshots groupfilter array beforeawait.",
+    "ownSQL": "One parameterizedMessaging statement; currentSubjectAccess beforehistory aggregate; own historySubjects alias correlatedfor messageReadPredicate +039 unreadCountExpression; preview/time/allvisibleNULLsession queue/conversationchannels/redactedresponsibility+SQLclock inone statement; no preACLpage/discoverycap/per-subjectlock sweep.",
+    "mapping": "Strict storedshape and explicitDTOwhitelist; malformedSQLshape failsdependency. Activehistoricalhidden responsibility=null distinctnone, ownernotbypass. Claims derived same-subjectactualconversations xreadplanaccountGroups intersection. Preparedselectedrows use retainedpurefilter/sorter; no duplicateACL/cursor logic.",
+    "cursor": "Reuse lc1 dialogs purpose, normalizedgroups/mode/account/rawq, currentauthoritytuples andsameSQLclock; fullorderedexplicitvisibleDTOserializer before50page; no rawsubjectversion/updatedAt/globalrevision.",
+    "wire": "Strict canonicalUUID filters/defaultall; qwhitespace kept, bodyless GET /api/v1/subjects and no-store. No phones exposed; no BigInt/JSONcoercion orsecretproviderfacts. Metadata.omit notneeded asno losslessphonesrenderer invoked.",
+    "registration": "Only staged MessagingModule controller/providers andcontractsindex export delta. Messaging publicindex stagedbyteidentical deliberately; AppModule alreadyimportsMessagingModule andneedsno speculativechange.",
+    "schema": "NoDDL/index/schema/table/migration proposed. 045runtimelease untouched; use existingcanonicalMessagingrows andstatelesscursor."
+  },
+  "tests": {
+    "runtime": "NOT_RUN; no sourceapply/format/lint/types/suite orDB inspection.",
+    "stagedSqlCases": 12,
+    "file": "prog/apps/api/test/integration/dialog-list.spec.ts",
+    "scope": "CandidateactualSQL+ownoperation tests under existing genuinecookie/currentAccess/T10Sfixture. Not HTTP/AppModule/fenceconcurrency/wholeproduct proof. Uses exact existing contact-details fixture without changes ornewhelpers. Cleanup owns only newscenario tenants/messages.",
+    "matrix": [
+      {
+        "case": "contact candidates",
+        "proof": "Visiblecontact withoutconversation, archive/currenthiddenomission andnullpreview."
+      },
+      {
+        "case": "conversation projection",
+        "proof": "Multipleconversations one subject, safeidentitywhitelist."
+      },
+      {
+        "case": "null current group",
+        "proof": "Actualsame-subjectaccountrelation required."
+      },
+      {
+        "case": "queue vsunread",
+        "proof": "Outgoingsessionlesshistorycountsqueue independentlyunread."
+      },
+      {
+        "case": "mine",
+        "proof": "Currentvisibleowner versusended; baselinebusinesscountsunchanged."
+      },
+      {
+        "case": "historicalresponsibilityprivacy",
+        "proof": "Hiddenactiveowner metadata null, notnone, notmine."
+      },
+      {
+        "case": "combinedfilters",
+        "proof": "mode+group+account+visiblepreviewsearch; accountfilter doesnotnarrowpreview."
+      },
+      {
+        "case": "deniedfilters",
+        "proof": "CandidateuniformACCESS_DENIEDgroup/account."
+      },
+      {
+        "case": "tenantisolation",
+        "proof": "Realotherorganization withidenticalexternalconversationidentity."
+      },
+      {
+        "case": "adminhistory",
+        "proof": "Adminownorg historicalbranch only."
+      },
+      {
+        "case": "51equalpreview+hiddennewest",
+        "proof": "Lexicaltie50+1 completeness; hidden-onlymessage onexistingconversationaltersno visiblerow/search/continuation."
+      },
+      {
+        "case": "visiblefingerprintchange",
+        "proof": "Changeanywhitelistedvisible row invalidatescontinuation409."
+      }
+    ],
+    "retained": "Old17pure sourcebyteidentical andhistoricalschema13 retained; no reassurance rerun ornew combined30suite claim. Existing sharedcursor successesnotrerun.",
+    "pendingFiniteCoverage": [
+      "ActualcompiledAppModule GET/DI/principal/request/responsecontracts, invalidbearer/headerclaims/body validation andsafeempty/error distinctions.",
+      "ControlledrealT10Sread-vs-revoke; independentactualwriter snapshotcoherence; no fake callbackrace proof.",
+      "AllrolesincludingSupervisor/Owner andselectedempty policy; current/historical crossgroupassignedsession matrix.",
+      "Sessionlessreadincoming/outgoing/history vsassignedunread andexact039current/previousreceipteligibility, no receiptsmutation.",
+      "Null/pre-epochactualDB seconds, fractional ties andPHPUnicodeexamples; earlier-visible-onlyhistorysearchexcluded.",
+      "Cursorcontextforeignactor/tenant/purpose/account/group/mode/rawq/accessrevision/tamper/TTL/missingkey at actualroute andvisibleDTOoutput, notretestsharedcrypto alone."
+    ]
+  },
+  "unresolvedApplyGates": [
+    {
+      "id": "034-COMPAT-UNICODE",
+      "candidate": "mapper foldVisibleSearch uses ECMAScript toLowerCase, explicitly commentedasunverifiedcandidate.",
+      "decisionNeeded": "Approve source-derived compatibility strategy and examples versusPHP mb_strtolower/actualUnicodeversion. Cover Greek sigma, dottedI, sharpS, Deseret, Cyrillic, composed/decomposed strings andrawwhitespace. No exactparityclaim/applyuntilresolved; may need dedicatedcompatibilityhelper namedamendment."
+    },
+    {
+      "id": "034-COMPAT-FILTER-ERROR",
+      "candidate": "Nonadminunavailablegroup/account ->nestedACCESS_DENIED403; adminunknownfilter leads safeempty becauseexistence notqueried.",
+      "decisionNeeded": "Review against019/D02 andhistoricalV3 group_forbidden; chooseexplicituniformsafecompatibilitymapping beforeapply. No newenumlegacycontract fabricated."
+    },
+    {
+      "id": "034-COMPAT-CONVERSATION",
+      "candidate": "Conversationpresentation currently limitsnonadmintoReadPlanpermittedAccountIds; preview andcounts useG+H ratherthanaccountfilter.",
+      "decisionNeeded": "Verify sourceD02 presentationpolicy forG-authorizedsubjectaccountmetadata. Existing033detailsprojectsallsubjectconversations; reconcile that exact finitepolicy ratherthanassumeaccountgroup==allpresentationrights. Strongerprivacycandidate maydropV3visiblechannels; notacceptancewaiver."
+    },
+    {
+      "id": "034-PREVIEW-SHAPE",
+      "candidate": "Safeid/time/text preview only, existingcanonicalmessagecontent notleaked.",
+      "decisionNeeded": "ConfirmUI070preview needs againstV3 trace; ifsafehas-document/attachment flagrequired, define canonicalMessagingwhitelist inoneSQL, neverinventfalse orlateMedia query."
+    }
+  ],
+  "helperPathAmendmentsNeededBeforeWriting": [
+    {
+      "path": "prog/apps/api/test/fixtures/dialog-list.ts",
+      "purpose": "OwnactualSQL/HTTPfixture composition, exactrole/receipt/hiddenmessage seeds andscopedcleanup without modifying033fixtures; keep <=300lines."
+    },
+    {
+      "path": "prog/apps/api/test/fixtures/dialog-list-http.ts",
+      "purpose": "ActualcompiledAppModule/localHTTP wiring usingexisting acceptedprincipal/fixture infrastructure; no substitute mockDI."
+    },
+    {
+      "path": "prog/apps/api/test/integration/dialog-list-http.spec.ts",
+      "purpose": "Finiteactualroute/contract/cursorcontext/failure tests, separateSQL12 soeachfile<=300lines."
+    },
+    {
+      "path": "prog/apps/api/test/integration/dialog-list-coherence.spec.ts",
+      "purpose": "DeterministicgenuineT10 fence andcoherentownSQLsnapshot proof; fixturewriter limitations explicitly recorded."
+    }
+  ],
+  "next": "Parentreviews exactstageddiffs/compatibility andgrantsnamedhelperamendments ifappropriate. Stop beforeprimaryapply or anyquality/runtimecommands. Partial034 remains notfullDone; UI070/nativeintegration/035command lifecycle separateowners withoutreversefulltaskgate.",
+  "acceptanceComplete": false,
+  "artifactReadyForDownstream": false,
+  "checks": {
+    "metadataOnly": "Pythonstdlib filenames/hashes/linecounts/unifieddiff andJSONreportserialization onlocal.",
+    "productionTypes": "NOT_RUN",
+    "testTypes": "NOT_RUN",
+    "lint": "NOT_RUN",
+    "format": "NOT_RUN",
+    "runtime": "NOT_RUN"
+  },
+  "writes": [
+    "prog/.cache/messagebox-v4/MB4-034/resume-20261112/stage/prog/apps/api/src/modules/messaging/application/dialog-list.ts",
+    "prog/.cache/messagebox-v4/MB4-034/resume-20261112/stage/prog/apps/api/src/modules/messaging/application/list-dialogs.operation.ts",
+    "prog/.cache/messagebox-v4/MB4-034/resume-20261112/stage/prog/apps/api/src/modules/messaging/application/list-dialogs.use-case.ts",
+    "prog/.cache/messagebox-v4/MB4-034/resume-20261112/stage/prog/apps/api/src/modules/messaging/index.ts",
+    "prog/.cache/messagebox-v4/MB4-034/resume-20261112/stage/prog/apps/api/src/modules/messaging/infrastructure/dialog-list-adapter.ts",
+    "prog/.cache/messagebox-v4/MB4-034/resume-20261112/stage/prog/apps/api/src/modules/messaging/infrastructure/persistence/dialog-list.mapper.ts",
+    "prog/.cache/messagebox-v4/MB4-034/resume-20261112/stage/prog/apps/api/src/modules/messaging/infrastructure/persistence/dialog-list.query.ts",
+    "prog/.cache/messagebox-v4/MB4-034/resume-20261112/stage/prog/apps/api/src/modules/messaging/messaging.module.ts",
+    "prog/.cache/messagebox-v4/MB4-034/resume-20261112/stage/prog/apps/api/src/modules/messaging/presentation/dialog-list.controller.ts",
+    "prog/.cache/messagebox-v4/MB4-034/resume-20261112/stage/prog/apps/api/test/integration/dialog-list.spec.ts",
+    "prog/.cache/messagebox-v4/MB4-034/resume-20261112/stage/prog/packages/contracts/src/index.ts",
+    "prog/.cache/messagebox-v4/MB4-034/resume-20261112/stage/prog/packages/contracts/src/messagebox/dialog-list.ts",
+    "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-034-cache-source-stage-report.json"
+  ]
+}

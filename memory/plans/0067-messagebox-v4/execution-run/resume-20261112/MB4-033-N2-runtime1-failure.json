@@ -1,0 +1,41 @@
+{
+  "task": "MB4-033",
+  "status": "RUNTIME1_FAIL_FIXTURE_CORRECTIONS_ONLY",
+  "at": "2026-11-12T08:26:38.693349+00:00",
+  "outcome": {
+    "selected": 23,
+    "executed": 23,
+    "passed": 19,
+    "failed": 4,
+    "skipped": 0,
+    "sourceDrift": [],
+    "compiledSourcePins": 772,
+    "compiledSourceMismatches": []
+  },
+  "causes": [
+    {
+      "case": "malformed persistedphones",
+      "actual": "Owning contacts_phones_container rejects SQLJSONnull atseed, beforereader. Testinput impossible underrealconstraint.",
+      "correction": "Test malformed NEW phoneinput throughactualfacade.create, requireexistingInvalidContactError VALIDATION_FAILED andzero subject/contact/audit. No SQLconstraint or parser weakened."
+    },
+    {
+      "case": "otherlivescope plan",
+      "actual": "Fixture nested .run invoked lookup/checkout inside existing DatabasePoolAsyncLocalStoragecontext; explicit020no-nested-transaction guard denied beforeintendedcrossscopecheck.",
+      "correction": "Two genuine independent concurrent top-level scope calls with explicitplan/completionbarriers, shared compatiblefences, no nestedcheckout."
+    },
+    {
+      "case": "reconstructed originalproof andactualmembershiprevision",
+      "actual": "RealIdentity authority reports SESSION_UNAVAILABLE, not generic ACCESS_DENIED. Callercontract delegates actualownerdenial.",
+      "correction": "Exact assertions now require owning SESSION_UNAVAILABLE; no denial remap or productionchange."
+    }
+  ],
+  "productionChanges": false,
+  "compiledDI": "Actualcompiled Nestfacade case PASSED firstattempt; no repeatsolelyreassurance. Subsequenttargetspec rerunobject changedtestsource; reportcountsnotduplicatecoverage.",
+  "attempts": {
+    "runtimeFailed": 1,
+    "runtime2": "NOT_RUN",
+    "quality1": "FAIL3returntype lint",
+    "quality2": "PASS",
+    "build1": "PASS"
+  }
+}

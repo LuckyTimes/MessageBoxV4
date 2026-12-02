@@ -1,0 +1,15 @@
+{
+  "task": "MB4-068",
+  "status": "RETURN_OWN_B_CONCRETE_AUTH_FAILURE_GAP_CACHE_ONLY",
+  "candidate": {
+    "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-068-B-own-route-cache-source-stage-report.json",
+    "sha256": "f1d5bd9ae31eb6104f809630a5181d8bb856a33c74a7c70ffff758aab5fd77df"
+  },
+  "reviewed": "Root read CabinetLifetime, CabinetSession, Page, router, Providers and cabinet-session.spec. Positive generation/cache cleanup logic reviewed; A17 still not applied/qualitychecked.",
+  "finding": "CabinetLifetime only subscribes to scope abort, not actual protected request/query/mutation authentication errors. A genuine401 from a protected request currently leaves its AccessContext/old protected query data active. The test directly invokes context.retire(); it proves abort projection, not actual401/revoke handling required in own068 task. Even external retire only nulls protected context: auth Page retains ready principal/session display unless actual feature lifecycle is reset/revalidated.",
+  "requested": "Propose and implement minimal concrete app-owned handling inside already approved B10 cache paths. Verify installed TanStack cache subscription/event types first. On genuine HttpFailure401 (and only additional exact session-invalid codes supported by current approved contract), synchronously retire exact current protected context/cache/queries/mutations and hide protected tree. Do not globally logout on ordinary resource403/404 or invent revoke stream/current-access backend dependency. Reset/retire stale auth display/lane through actual Page/auth lifetime ownership, optionally safe session GET revalidation; no automatic auth mutation replay. Bind errors/reset callbacks to original setup/auth generation so old failures cannot close replacement context. Preserve A AuthTransition bytes unless root separately authorizes necessary minimal amendment.",
+  "tests": "Within existing B cabinet-session.spec add/replace one narrow meaningful requested regression: actual protected QueryClient operation rejects real HttpFailure401, observe aborted originalsignal/empty query+mutation caches, protected tree hidden and old principal not still reported ready; include late old-context error after replacement. Existing direct retire test may remain but must not be labelled401proof. No test runtime yet.",
+  "scope": "Only immutable new B correction cache within exact prior10; no primary/build/types/lint/runtime ornewpaths.032 runtime failure/cleanup sourcefreeze remains. Keep oldcache/report/format evidence intact. <=300 physical/file <=50/function complexity<=10 ctor<=4; if extrahelperneeded return exactpath proposal before write.",
+  "finishReport": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-068-B-own-401-corrected-cache-source-stage-report.json",
+  "rules": "SSH taskstree-local root /home/vladimir/Documents/MessageBoxV4+ independentlyhost/cwd/currentAGENTS; shell /bin/sh login=false; all materials only direct SSH/localproject, noVM/Bash/authtransfer/sandbox/delegation."
+}

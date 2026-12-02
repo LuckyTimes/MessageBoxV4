@@ -1,0 +1,31 @@
+{
+  "task": "MB4-038",
+  "phase": "R2",
+  "at": "2026-11-13T13:04:00.202055+00:00",
+  "status": "SOURCE_APPROVED_ONLY",
+  "paths": [
+    "apps/api/src/modules/messaging/domain/history.ts",
+    "apps/api/test/integration/history-http-pagination.spec.ts",
+    "apps/api/test/integration/history-http-reversal.spec.ts",
+    "apps/api/test/fixtures/history-closure.ts",
+    "memory/decisions/0067-038-history-timeline.md"
+  ],
+  "confirmedFailure": {
+    "originalRun": "mb4038_h_pagination_20261113_001",
+    "case": "reverses mixed history from only the bottom event-only page without losing a message boundary",
+    "actualUnion": 192,
+    "independentNativeExpected": 193,
+    "missingMessage": "e759954a-2399-45a3-a2ad-000000000001@2026-11-09T12:00:00.000010+00:00",
+    "sourceDiagnosis": "Newer message boundary fallback carries consumed state.message on older event-only page, skips earliest message when reversing from that page alone."
+  },
+  "constraints": [
+    "Preserve initial48 raw results/1FAIL/47PASS/source360pins/preimages and all counters; no hidden expected adjustment/Oracle weakening.",
+    "Domain ONLY newest-message-boundary fallbackNULL for directionolder empty messagepage; preserve initial/newer empty polling state, existingmessage/service quotas/order/floors/ACL/query/crypto/envelope/context.",
+    "Move EXACTfailed HTTPcase into new history-http-reversal.spec.ts, unchanged seed/oracle/assertions; removeONLY its original declaration from pagination.spec.ts to avoid duplicatefullName in later fullsuite. Preserve raworiginal sourcepreimage and8passed cases unchanged/no rerun.",
+    "Closure helper explicitly adds newfocusedspec pin and currentdomain+compiled; no broadscan; ADRappendonly confirmation/failure pointer/retainedpollstate semantics.",
+    "Sourcequality APIprod/testtypes +strict3changedTS (domain/original/new/helper as actuallychanged=4TS) and one affectedAPIbuild, exactsource+compiled closurepins. No old47crypto/old15domain/H47 suites repeated; historicalproof remains truthfully versioned, no newPASSinflation.",
+    "No runtime until separatefocused1 admission; no otherproductsource changes/GEN/APPLY/probes/global resets/provider/UIclaims."
+  ],
+  "qualityClarification": "4TS source paths plus ADR; run strict on all4 changedTS, not shorthand3 in workerproposal.",
+  "next": "Send exactdiff/currentpins/quality/currentclosure and case relocation equality proof for focused1 actualruntime."
+}

@@ -1,0 +1,97 @@
+{
+  "taskId": "MB4-079",
+  "authorAgent": "/root/describe_mb4_079",
+  "requestedModel": "gpt-6-astra",
+  "requestedEffort": "ultra",
+  "actualModelAttestation": "not_available",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "changedFiles": [
+    "prog/memory/plans/0067-messagebox-v4/tasks/MB4-079.md",
+    "prog/memory/plans/0067-messagebox-v4/description-run/results/MB4-079.json"
+  ],
+  "artifactSha256": "a4e8780e4cc940a309e888abce8139a100e2b27e05dbda4a41e8e8ae44107e14",
+  "checks": [
+    {
+      "name": "required_h2_sections",
+      "status": "PASS",
+      "details": "Ровно четыре обязательных H2 в заданном порядке."
+    },
+    {
+      "name": "identity_title_status",
+      "status": "PASS",
+      "details": "ID, исходное название и planned сохранены."
+    },
+    {
+      "name": "direct_dependencies",
+      "status": "PASS",
+      "details": "Сохранены все 8 direct dependencies в порядке tasks.json."
+    },
+    {
+      "name": "fr_capabilities",
+      "status": "PASS",
+      "details": "FR-007/021/027, INT-012/QA-023/UI-043 сохранены."
+    },
+    {
+      "name": "future_write_scope",
+      "status": "PASS",
+      "details": "Ровно 9 исходных WRITE путей, milestones A=6/B=3."
+    },
+    {
+      "name": "audit_criteria_verbatim",
+      "status": "PASS",
+      "details": "Три исходных auditCriteria дословно совпадают с реестром и baseline."
+    },
+    {
+      "name": "markdown_links",
+      "status": "PASS",
+      "details": "Проверено 32 локальных ссылок, отсутствующих нет."
+    },
+    {
+      "name": "future_paths_absent",
+      "status": "PASS",
+      "details": "Девять будущих путей отсутствуют, отмечены proposal."
+    },
+    {
+      "name": "harness_gap_recorded",
+      "status": "PASS",
+      "details": "Три named harness артефакта отсутствуют; browser target/scenario не объявлен существующим."
+    },
+    {
+      "name": "registry_unchanged",
+      "status": "PASS",
+      "details": "SHA-256 tasks.json до/после авторской правки совпадает."
+    },
+    {
+      "name": "playbook_absence",
+      "status": "PASS",
+      "details": "Playbook v3/v3.1 отсутствуют в target root."
+    },
+    {
+      "name": "final_document_readback",
+      "status": "PASS",
+      "details": "После устранения форматирования ссылок на разделы повторно проверены четыре H2, audit criteria, WRITE scope, все Markdown-ссылки и парность inline-code delimiters; prog/apps отсутствует."
+    },
+    {
+      "name": "result_json_readback",
+      "status": "PASS",
+      "details": "JSON повторно прочитан; taskId, changedFiles и artifactSha256 соответствуют фактическому taskfile."
+    }
+  ],
+  "limitations": [
+    "Документная проверка не является продуктовым PASS; код, тесты, сервисы, DB/Docker, live traffic не запускались.",
+    "Все 9 WRITE путей и named browser harness артефакты отсутствуют. Recipes check/test существуют, но Makefile задаёт Bash; runtime coverage не проверено.",
+    "MB4-021 должен определить approved Docker/Make browser target, scenario/file, A/B seed и broker; browser spec вне девяти путей MB4-079.",
+    "Source V3 повторно не читался: использованы целевые audit reports и спецификация.",
+    "Freshness confirmation/watchdog start/reset и cleanup interfaces зависимостей требуют согласования, сохраняющего 20с mask и отсутствие cabinet idle polling.",
+    "D02/D03/D05/D06/D13 не утверждаются этой детализацией. Реализация/live/cutover требуют своих разрешений.",
+    "Playbook v3/v3.1 отсутствуют в target root; actual model/effort attestation недоступна."
+  ],
+  "proposals": [
+    "Milestone A: шесть feature-файлов; отдельный handoff, затем B: три composition-файла и сериализованный router wiring.",
+    "Согласовать public freshness/cleanup входы на Page; если APIs зависимостей недостаточны, передать named scope gap координатору.",
+    "Route inclusion/state enum/context epoch tuple/coalescing согласовать с зависимостями, не вводить новый public URL/DTO автоматически."
+  ],
+  "verificationMethod": "Python stdlib через прямой ssh taskstree-local, shell=/bin/sh, login=false, remote cwd внутри target; временный скрипт не сохранялся.",
+  "productChecks": "NOT RUN"
+}

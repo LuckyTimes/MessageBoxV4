@@ -1,0 +1,88 @@
+{
+  "taskId": "MB4-034",
+  "authorAgent": "/root/describe_mb4_034",
+  "requestedModel": "gpt-6-astra",
+  "requestedEffort": "ultra",
+  "actualModelAttestation": "not_available",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "changedFiles": [
+    "prog/memory/plans/0067-messagebox-v4/tasks/MB4-034.md",
+    "prog/memory/plans/0067-messagebox-v4/description-run/results/MB4-034.json"
+  ],
+  "artifactSha256": "72614fe47d717748ab5626f583f919b8df04102c97dfd6d90755840cea9cad4e",
+  "checks": [
+    {
+      "name": "required_headings",
+      "status": "PASS",
+      "detail": "Ровно четыре требуемых H2 в заданном порядке."
+    },
+    {
+      "name": "identity_status",
+      "status": "PASS",
+      "detail": "ID, название и planned совпадают с tasks.json; реализация не разрешена."
+    },
+    {
+      "name": "preserved_dependencies",
+      "status": "PASS",
+      "detail": "['MB4-019', 'MB4-020', 'MB4-027', 'MB4-028']"
+    },
+    {
+      "name": "preserved_requirements",
+      "status": "PASS",
+      "detail": "['FR-005', 'FR-011']"
+    },
+    {
+      "name": "preserved_capabilities",
+      "status": "PASS",
+      "detail": "['BE-004', 'BE-005', 'QA-005', 'UI-003', 'UI-004', 'UI-005']"
+    },
+    {
+      "name": "audit_criteria_verbatim",
+      "status": "PASS",
+      "detail": "Все 6 исходных auditCriteria сохранены дословно из неизменяемого реестра."
+    },
+    {
+      "name": "future_write_paths",
+      "status": "PASS",
+      "detail": "Все 14 исходных WRITE paths сохранены; A=10 и B=4 с ролями и условиями."
+    },
+    {
+      "name": "relative_links",
+      "status": "PASS",
+      "detail": "Проверено 14 относительных Markdown ссылок; отсутствующих нет."
+    },
+    {
+      "name": "protected_files_unchanged",
+      "status": "PASS",
+      "detail": "SHA-256 tasks.json/specification/architecture/requirements/status/project/AGENTS/contracts index до и после записи совпадают."
+    },
+    {
+      "name": "host_cwd",
+      "status": "PASS",
+      "detail": "hostname и pwd проверены через SSH, подтверждены повторно Python."
+    },
+    {
+      "name": "implementation_not_run",
+      "status": "PASS",
+      "detail": "Будущие product/UI проверки отделены от текущей документной приёмки."
+    }
+  ],
+  "checkMethod": "Все проверки выполнены встроенным Python3 документным validator через прямой ssh taskstree-local с cd в target ROOT, shell=/bin/sh login=false. Product Make/DB/tests не запускались.",
+  "limitations": [
+    "Реализация planned; только описание и JSON. Ни product tests, ни Docker/DB, ни live traffic не запускались.",
+    "Actual model/effort attestation недоступна; requested параметры не выдаются за доказанный runtime.",
+    "В target ROOT отсутствуют the-playbook-v3.md и the-playbook-v3.1.md.",
+    "Из 14 будущих путей существует только packages/contracts/src/index.ts; остальные предложены. Generated placeholders не являются существующими файлами.",
+    "D12 parity/search и D13 ownership/fences остаются open. Расхождение messaging/conversations не исправлено без решения.",
+    "Makefile принуждает Bash; MB4-015 POSIX и MB4-021 HTTP/DB harness должны предшествовать будущим проверкам, DAG не менялся.",
+    "Полные UI-003/004/005 browser proofs ожидают MB4-070; API evidence не заменяет browser evidence.",
+    "V3 заново не читался; использованы точные статические audit criteria и specification, продуктовые факты не проверялись запуском."
+  ],
+  "proposals": [
+    "Утвердить в D13 facade/read context/revision fencing, materialized read-model necessity и naming messaging/conversations до product implementation.",
+    "Сохранить отдельно UI-local display_name substring и API display_name+visible preview; не добавлять fulltext и не менять UI surface без D12.",
+    "При отсутствии schema delta документировать используемый применённый upstream schema baseline, не создавать пустую table/migration ради шаблона.",
+    "Привязать late UI evidence к тем же audit IDs без ложного закрытия backend-only проверками."
+  ]
+}

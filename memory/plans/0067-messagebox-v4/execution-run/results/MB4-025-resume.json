@@ -1,0 +1,925 @@
+{
+  "taskId": "MB4-025",
+  "revision": "astra-medium-creation-platform-wip-r6",
+  "status": "creation_email_verified_platform_and_http_in_progress",
+  "preparedAt": "2026-11-09T21:11:38.546406+00:00",
+  "agent": "/root/astra_medium_mb4_025",
+  "environment": {
+    "host": "vladimir-CompName",
+    "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+    "execution": "direct SSH only; runtime Make/Docker local; no VM project files"
+  },
+  "acceptanceComplete": false,
+  "artifactReadyForDownstream": false,
+  "implemented": [
+    "Accepted versioned async scrypt codec, exact canonical parsing, two-active no-queue shared-instance limit and abort publication fence",
+    "Legacy bcryptjs3.0.3 compare preserves original string, supported prefixes2a/2b/2y costs4..12, explicit unsupported state and no auto-rehash",
+    "Membership immutable updates, tenant/admin/owner authority gates, optimistic version conflict, eligible-last-owner projection and separate bigint revisions",
+    "A/J source subset: owning users/memberships/password_credentials/change_intents Drizzle schemas with tenant policies and same-schema constraints; generated migration NOT RUN.",
+    "Scope-free domain repository and factory bind only actual020 guarded Drizzle scope; Identity current read/update uses tenant authority S/X and actor from registered binding.",
+    "Update CAS/last-owner/credential mutation and mandatory sanitized change intent share caller transaction; no BEGIN/COMMIT or own rawclient.",
+    "Finite025-owned ICU check/normalization/private credential lookup SQL declarations and selector/cardinality guards; privileged registry NOT IMPLEMENTED.",
+    "IdentityModule/public IdentityFacade current reads and updates plus journal consumer facade use concrete DatabaseModule; no production HTTP route mounted.",
+    "Batch findMemberships copies100unique nonempty IDs before await, one same-tenant query, preserves requested order; missing denies entire operation.028 retainsX across complete chunks before writes.",
+    "Closed realtime journal receipts have tenant/event/consumer uniqueness and same-schema FK; repeated acknowledgements are idempotent, no MAXsequence cursor.",
+    "Real PostgreSQL tenant-race/rollback/currentreader behavior verified against manager-generated0002 and security0003 migrations."
+  ],
+  "changedPaths": [
+    {
+      "path": "prog/apps/api/src/modules/identity/application/password-codec.ts",
+      "sha256": "6e7e8872c606507349500da28cd72eb86e1aa08a4ae44cab646dea5166c2316d"
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/infrastructure/password-codec.adapter.ts",
+      "sha256": "39363db0b626d8310ed9d56aa4ed757c9f80265f1f26dd61ca6136d6fd8c31c2"
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/infrastructure/password-codec.adapter.spec.ts",
+      "sha256": "0d3d5d5f1746001a0cd18d9cf8250e9a2a6739a37db160ac3dad5e5c791108a3"
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/domain/memberships.ts",
+      "sha256": "7a07f54e4e8b913279fe5e6887b519381d91b2d94b7e513d05524320bd1fa860"
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/domain/memberships.spec.ts",
+      "sha256": "ae729a726d866c0fdc5e3b5d46f8b3665c8e7b87deebf2eafb9679c8e2f34c77"
+    },
+    {
+      "path": "prog/apps/api/package.json",
+      "sha256": "d0dc854857983d666f5d8a12961d3ee36dcf9bb0f53385f0901f707e3952f4dc"
+    },
+    {
+      "path": "prog/pnpm-workspace.yaml",
+      "sha256": "ef697a27d58111f1ea3158ab920dfa1bca03de75fe924ba07fe872bd93c2dcda"
+    },
+    {
+      "path": "prog/pnpm-lock.yaml",
+      "sha256": "8cfaf7db374337887f5cec9608998bcce749cf78fe9ae611d5a4cb19eaa22a21"
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/domain/memberships.repository.ts",
+      "sha256": "20f475c17b3f76af656f6a7bb5b32a007fbab57b049659afe1a31ff99cba25b1"
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/application/memberships.ts",
+      "sha256": "4889b353e9e6e3dad938adc39b01b0c753a82034b7e4ea0f6d3629b46fc920c8"
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/infrastructure/persistence/memberships.mapper.ts",
+      "sha256": "2c1696c22176c007e25c8ec42d7a3b6c312b90a6b01c5943bc9f7097a5bf2058"
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/infrastructure/persistence/drizzle-memberships.repository.ts",
+      "sha256": "1890da2e1395cf7c66ac4188c2b716467c09f24b5e94aef732a55e00356adbc8"
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/infrastructure/persistence/memberships.table.ts",
+      "sha256": "06300ced6db309e1b210de4eab2818fff76b4e7721bacb264be4820c95147eb9"
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/infrastructure/persistence/change-intents.table.ts",
+      "sha256": "02a4943ccb104efbb044afd9d399429c87278777c1e2c634c6f2e07d5091e604"
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/infrastructure/persistence/credential-lookup.ts",
+      "sha256": "b624cf11ebf6bdc3be68daab82c0e7c641ae427114fdfa5170546ea8be9728b9"
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/infrastructure/persistence/credential-lookup.spec.ts",
+      "sha256": "1cbd3b95e38832c4b14913f13f127c61078086c40b1df88105dc8b088c18d9bf"
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/application/change-intents.facade.ts",
+      "sha256": "65c282b2ce67530112e4248d6552e2ef05859a40f1023aa79580ff06ce29f84f"
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/identity.module.ts",
+      "sha256": "93ded6382372bd609cac0b75d82bffbbcbebfa257c72691b09fe98e11c5bafda"
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/index.ts",
+      "sha256": "c5d8d7e1c993c3d5d73077ccd85645d2aee7d3cbd73c2d6cfdc3280c85d6fa50"
+    },
+    {
+      "path": "prog/apps/api/test/integration/memberships.spec.ts",
+      "sha256": "838a0722e760bfe8cc9990b640e51a06f020181fc85d3b3bf7d35ccbd0e81b20"
+    }
+  ],
+  "checks": [
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-025/codec-4/summary.json",
+      "sha256": "6a4171a3ff94b1a5632b93226fefe997475daa837a1c32293a677fc21ca7d910",
+      "result": {
+        "schemaVersion": "messagebox-verification-v1",
+        "taskId": "MB4-025",
+        "runId": "codec-4",
+        "seed": "2506",
+        "project": "api",
+        "file": "apps/api/src/modules/identity/infrastructure/password-codec.adapter.spec.ts",
+        "specSha256": "0d3d5d5f1746001a0cd18d9cf8250e9a2a6739a37db160ac3dad5e5c791108a3",
+        "node": "v26.13.0",
+        "cwd": "/workspace",
+        "startedAt": "2026-11-09T19:25:31.265Z",
+        "argv": [
+          "run",
+          "apps/api/src/modules/identity/infrastructure/password-codec.adapter.spec.ts",
+          "--project",
+          "api",
+          "--maxWorkers=1",
+          "--passWithNoTests=false"
+        ],
+        "selectedCases": 19,
+        "executedCases": 19,
+        "passedCases": 19,
+        "failedCases": 0,
+        "skippedCases": 0,
+        "rawChildExitCode": 0,
+        "signal": null,
+        "aggregateGatePassed": true,
+        "status": "PASS",
+        "reason": "",
+        "finishedAt": "2026-11-09T19:25:40.426Z"
+      }
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-025/domain-2/summary.json",
+      "sha256": "15b512dce8181644daeeee79a131e9e4153dd9c419385fb1bb433f3448552f0b",
+      "result": {
+        "schemaVersion": "messagebox-verification-v1",
+        "taskId": "MB4-025",
+        "runId": "domain-2",
+        "seed": "2504",
+        "project": "api",
+        "file": "apps/api/src/modules/identity/domain/memberships.spec.ts",
+        "specSha256": "ae729a726d866c0fdc5e3b5d46f8b3665c8e7b87deebf2eafb9679c8e2f34c77",
+        "node": "v26.13.0",
+        "cwd": "/workspace",
+        "startedAt": "2026-11-09T19:24:16.765Z",
+        "argv": [
+          "run",
+          "apps/api/src/modules/identity/domain/memberships.spec.ts",
+          "--project",
+          "api",
+          "--maxWorkers=1",
+          "--passWithNoTests=false"
+        ],
+        "selectedCases": 10,
+        "executedCases": 10,
+        "passedCases": 10,
+        "failedCases": 0,
+        "skippedCases": 0,
+        "rawChildExitCode": 0,
+        "signal": null,
+        "aggregateGatePassed": true,
+        "status": "PASS",
+        "reason": "",
+        "finishedAt": "2026-11-09T19:24:19.924Z"
+      }
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-025/lookup-2/summary.json",
+      "sha256": "a4c072439c32886d49dc6cd96917d968fb46ac9ccc0accff099a2cdf55944cf7",
+      "result": {
+        "schemaVersion": "messagebox-verification-v1",
+        "taskId": "MB4-025",
+        "runId": "lookup-2",
+        "seed": "2508",
+        "project": "api",
+        "file": "apps/api/src/modules/identity/infrastructure/persistence/credential-lookup.spec.ts",
+        "specSha256": "1cbd3b95e38832c4b14913f13f127c61078086c40b1df88105dc8b088c18d9bf",
+        "node": "v26.13.0",
+        "cwd": "/workspace",
+        "startedAt": "2026-11-09T19:51:42.559Z",
+        "argv": [
+          "run",
+          "apps/api/src/modules/identity/infrastructure/persistence/credential-lookup.spec.ts",
+          "--project",
+          "api",
+          "--maxWorkers=1",
+          "--passWithNoTests=false",
+          "--allowOnly=false"
+        ],
+        "selectedCases": 5,
+        "executedCases": 5,
+        "passedCases": 5,
+        "failedCases": 0,
+        "skippedCases": 0,
+        "rawChildExitCode": 0,
+        "signal": null,
+        "aggregateGatePassed": true,
+        "status": "PASS",
+        "reason": "",
+        "finishedAt": "2026-11-09T19:51:45.535Z"
+      }
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-025/database-1/summary.json",
+      "sha256": "bb75631ba9f78c7865562fdd5e69091787b2869897797568a5d4b747283b694b",
+      "result": {
+        "schemaVersion": "messagebox-verification-v1",
+        "taskId": "MB4-025",
+        "runId": "database-1",
+        "seed": "2509",
+        "project": "api",
+        "file": "apps/api/test/integration/memberships.spec.ts",
+        "specSha256": "838a0722e760bfe8cc9990b640e51a06f020181fc85d3b3bf7d35ccbd0e81b20",
+        "node": "v26.13.0",
+        "cwd": "/workspace",
+        "startedAt": "2026-11-09T19:54:06.988Z",
+        "argv": [
+          "run",
+          "apps/api/test/integration/memberships.spec.ts",
+          "--project",
+          "api",
+          "--maxWorkers=1",
+          "--passWithNoTests=false",
+          "--allowOnly=false"
+        ],
+        "selectedCases": 7,
+        "executedCases": 7,
+        "passedCases": 7,
+        "failedCases": 0,
+        "skippedCases": 0,
+        "rawChildExitCode": 0,
+        "signal": null,
+        "aggregateGatePassed": true,
+        "status": "PASS",
+        "reason": "",
+        "finishedAt": "2026-11-09T19:54:12.509Z"
+      }
+    },
+    {
+      "command": "make -C prog SHELL=/bin/sh mb4-api-check",
+      "status": "PASS",
+      "log": "prog/.cache/messagebox-v4/MB4-025/aj3-check.log",
+      "scope": "Application types, test types, wholeAPI lint snapshot"
+    },
+    {
+      "command": "make -C prog SHELL=/bin/sh install; make -C prog SHELL=/bin/sh mb4-lock-verify",
+      "status": "PASS",
+      "logs": [
+        "prog/.cache/messagebox-v4/MB4-025/install.log",
+        "prog/.cache/messagebox-v4/MB4-025/frozen.log"
+      ]
+    }
+  ],
+  "limitations": [
+    "Full025 incomplete: no create/initialowner/provisioning proof, fullAdministration HTTP workflow, controller/DTOs, legacyfixtureparity or publicauth.",
+    "CurrentIdentityFacade read/update requires registered tenant scope and S/X identity locks; publicworkflow MUST also enforce actualactiveWorkspace+trustedactor/purpose. No publicroute exists inthisstage. D13 permits Identity->Workspaces where concrete contract requires; prior blanketprohibition was corrected.",
+    "PHP8.5-generated cost10/12 vectors, fullcredentialinventory, KDFresourcebenchmark and sessionreset/revoke race remainpending.",
+    "Prepared codec/domain tests were run before added supports() format-inspection method; actualDB owners tests exercise supports with live newcredentials. No fabricated whole-product acceptance.",
+    "Private verified-password opaque proof, lookup and revalidation exist and pass real PostgreSQL cases. Separate closed-purpose login activation/CSRF/rate/session issuance remains pending026; candidate routing is not ordinary transaction authority."
+  ],
+  "attemptHistory": [
+    "Initial invocation without required TASK_ID/RUN_ID rejected by new021 harness before tests; corrected invocation ran17/17.",
+    "Codec-2 new surrogate fixture incorrectly contained literal backslash-u;17/18. Corrected to String.fromCharCode, codec-3 18/18; additional scrypt Unicode regression codec-4 19/19.",
+    "Own lint corrected type/interface style and nextState complexity without rule weakening; targeted checks then passed.",
+    {
+      "stage": "closed-lookup",
+      "facts": [
+        "Initial test invocation rejected unsupported seed before execution; corrected to MB4-D10-1.",
+        "database-2 executes8/8 PASS but aggregateFAIL on concurrent runner source drift; no acceptance claim.",
+        "API check caught duplicate abstract provider introduced by025;026 acknowledged removal under module lease."
+      ]
+    },
+    {
+      "stage": "credential-proof",
+      "facts": [
+        "Production/test TypeScript PASS; lint caught2own test callbacks, corrected without rule weakening.",
+        "Private proof8/8 and membership/lookup8/8 PASS with sourceDrift[] on final revisions.",
+        "Earlier proof5case PASS runs retained; final8case run adds auth/membership revision and disabled membership regressions."
+      ]
+    }
+  ],
+  "sharedLease": {
+    "paths": [
+      "apps/api/package.json",
+      "pnpm-workspace.yaml",
+      "pnpm-lock.yaml"
+    ],
+    "state": "released",
+    "delta": "exact catalog bcryptjs3.0.3 + API catalog dependency + manager-generated lock",
+    "postRuntimeHashesUnchanged": true
+  },
+  "nextSteps": [
+    "026 closed-purpose login activation bridge; do not register private credential candidate as ordinary admission.",
+    "024/020 actual provisioning bridge before initialowner creation.",
+    "Complete missing MB4-025 full acceptance, including legacy vectors/resource benchmark and application workflows."
+  ],
+  "fixedLookupProposal": {
+    "status": "proposal_only_pending_control_registry_schema_and_collation",
+    "id": "identity.local_credentials.lookup",
+    "input": [
+      "candidateTenantId",
+      "email"
+    ],
+    "tables": [
+      "identity.users",
+      "identity.memberships",
+      "identity.password_credentials"
+    ],
+    "query": "Fixed same-schema INNER JOIN on tenant_id+user_id, candidate tenant equality and lower(email COLLATE accepted)=lower(parameter COLLATE same), LIMIT2.0 or >1 rows fail closed.",
+    "privateProjection": [
+      "credential hash",
+      "user/membership IDs",
+      "enabled flags",
+      "role/owner",
+      "config/membership/credential/auth revisions"
+    ],
+    "authority": "Private candidate enters025 codec verification only; no TrustedTenantBinding, lookup row/DTO never authentication.026 rechecks owning current facts under admitted tenant scope.",
+    "limiterNormalization": "Separate fixed SELECT lower(parameter COLLATE same), no user table lookup, can feed026 keyed global rate bucket; no JS lower substitution.",
+    "emailAdmission": "No new per-email max/min; string preserved untrimmed, total HTTP body bound belongs026017. Removed unapproved320 limit with regression5casesPASS."
+  },
+  "collationEvidence": {
+    "decision": "Root delegated technical acceptance newV4 explicit pg_catalog.und-x-icu deterministic version153.128 with startup/migration failclosed mismatch; legacy inventory remains migration gate.",
+    "image": "postgres:18-trixie@sha256:e3d24f6906d0760bf4da0dae872415391ededefad23fd471c47dc53b0ddf3c42",
+    "files": [
+      {
+        "path": "prog/.cache/messagebox-v4/MB4-020/icu-probe.json",
+        "sha256": "28748d60b5af06ec62cce029aede7336e573228511fdd9f2e467d646ec1b7b3f"
+      },
+      {
+        "path": "prog/.cache/messagebox-v4/MB4-020/icu-probe.mjs",
+        "sha256": "8904634ab03c256fb50cd786e701484e25c1eca34f1d1c89a4277d223e05b3f2"
+      },
+      {
+        "path": "prog/docker/verification/compose.database.yaml",
+        "sha256": "ec7fa5aafe9ee35597ba7fbe70db72346d3eac21894f4430da0ac9dbabf9fae1"
+      }
+    ],
+    "actual": "PostgreSQL18.6;provideri/deterministictrue/catalog153.128=actual153.128; Ä→ä,Я→я,İ→i+combiningdot",
+    "runtimeGuard": "SQL and strict bool-row guard declared; actual startup/migration registration pending020 finite catalog API"
+  },
+  "revisionHistory": [
+    {
+      "revision": "resume-codec-domain-r1",
+      "status": "implemented_partial_waiting_database_and_workflow",
+      "checks": [
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-025/codec-4/summary.json",
+          "sha256": "6a4171a3ff94b1a5632b93226fefe997475daa837a1c32293a677fc21ca7d910",
+          "result": {
+            "schemaVersion": "messagebox-verification-v1",
+            "taskId": "MB4-025",
+            "runId": "codec-4",
+            "seed": "2506",
+            "project": "api",
+            "file": "apps/api/src/modules/identity/infrastructure/password-codec.adapter.spec.ts",
+            "specSha256": "0d3d5d5f1746001a0cd18d9cf8250e9a2a6739a37db160ac3dad5e5c791108a3",
+            "node": "v26.13.0",
+            "cwd": "/workspace",
+            "startedAt": "2026-11-09T19:25:31.265Z",
+            "argv": [
+              "run",
+              "apps/api/src/modules/identity/infrastructure/password-codec.adapter.spec.ts",
+              "--project",
+              "api",
+              "--maxWorkers=1",
+              "--passWithNoTests=false"
+            ],
+            "selectedCases": 19,
+            "executedCases": 19,
+            "passedCases": 19,
+            "failedCases": 0,
+            "skippedCases": 0,
+            "rawChildExitCode": 0,
+            "signal": null,
+            "aggregateGatePassed": true,
+            "status": "PASS",
+            "reason": "",
+            "finishedAt": "2026-11-09T19:25:40.426Z"
+          }
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-025/domain-2/summary.json",
+          "sha256": "15b512dce8181644daeeee79a131e9e4153dd9c419385fb1bb433f3448552f0b",
+          "result": {
+            "schemaVersion": "messagebox-verification-v1",
+            "taskId": "MB4-025",
+            "runId": "domain-2",
+            "seed": "2504",
+            "project": "api",
+            "file": "apps/api/src/modules/identity/domain/memberships.spec.ts",
+            "specSha256": "ae729a726d866c0fdc5e3b5d46f8b3665c8e7b87deebf2eafb9679c8e2f34c77",
+            "node": "v26.13.0",
+            "cwd": "/workspace",
+            "startedAt": "2026-11-09T19:24:16.765Z",
+            "argv": [
+              "run",
+              "apps/api/src/modules/identity/domain/memberships.spec.ts",
+              "--project",
+              "api",
+              "--maxWorkers=1",
+              "--passWithNoTests=false"
+            ],
+            "selectedCases": 10,
+            "executedCases": 10,
+            "passedCases": 10,
+            "failedCases": 0,
+            "skippedCases": 0,
+            "rawChildExitCode": 0,
+            "signal": null,
+            "aggregateGatePassed": true,
+            "status": "PASS",
+            "reason": "",
+            "finishedAt": "2026-11-09T19:24:19.924Z"
+          }
+        },
+        {
+          "command": "make -C prog SHELL=/bin/sh install",
+          "status": "PASS",
+          "log": "prog/.cache/messagebox-v4/MB4-025/install.log"
+        },
+        {
+          "command": "make -C prog SHELL=/bin/sh mb4-lock-verify",
+          "status": "PASS",
+          "log": "prog/.cache/messagebox-v4/MB4-025/frozen.log"
+        },
+        {
+          "command": "make -C prog SHELL=/bin/sh mb4-file-lint F=<each of five identity paths>",
+          "status": "PASS_SCOPED",
+          "notes": "Port/domain and spec lint passed; codec final changed files passed lint-final.log. No whole-app acceptance."
+        },
+        {
+          "command": "make -C prog SHELL=/bin/sh mb4-api-check",
+          "status": "BLOCKED_SIBLING_PARSE_ERRORS",
+          "log": "prog/.cache/messagebox-v4/MB4-025/api-check-1.log"
+        },
+        {
+          "command": "make -C prog SHELL=/bin/sh mb4-api-check",
+          "status": "TYPECHECK_PASS_LINT_PENDING_SIBLING",
+          "log": "prog/.cache/messagebox-v4/MB4-025/stage-aj-check.log",
+          "details": "API tsc PASS; initial lint5 own +3 siblings. Own ==/voidcallback fixes followed targeted lint PASS; no sibling edits."
+        },
+        {
+          "command": "make -C prog SHELL=/bin/sh mb4-file-lint F=apps/api/src/modules/identity/application/memberships.ts; same for infrastructure/persistence/credential-lookup.spec.ts",
+          "status": "PASS",
+          "details": "After fixes, tool exit0; production and tests frozen for017 snapshot."
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-025/lookup-1/summary.json",
+          "sha256": "778faddffcdba6dd0cc76dc4c4560bc29cda6dc527ed7bb4256a7771887ba843",
+          "result": {
+            "schemaVersion": "messagebox-verification-v1",
+            "taskId": "MB4-025",
+            "runId": "lookup-1",
+            "seed": "2507",
+            "project": "api",
+            "file": "apps/api/src/modules/identity/infrastructure/persistence/credential-lookup.spec.ts",
+            "specSha256": "8c5c8e2b740d412a753f1f336814869590f0da66f9ab70b147857d09715e47a7",
+            "node": "v26.13.0",
+            "cwd": "/workspace",
+            "startedAt": "2026-11-09T19:36:28.866Z",
+            "argv": [
+              "run",
+              "apps/api/src/modules/identity/infrastructure/persistence/credential-lookup.spec.ts",
+              "--project",
+              "api",
+              "--maxWorkers=1",
+              "--passWithNoTests=false",
+              "--allowOnly=false"
+            ],
+            "selectedCases": 4,
+            "executedCases": 4,
+            "passedCases": 4,
+            "failedCases": 0,
+            "skippedCases": 0,
+            "rawChildExitCode": 0,
+            "signal": null,
+            "aggregateGatePassed": true,
+            "status": "PASS",
+            "reason": "",
+            "finishedAt": "2026-11-09T19:36:30.787Z"
+          },
+          "note": "4cases PASS; subsequent lint-only callback braces and formatting changed spec bytes, no behavior change."
+        }
+      ],
+      "limitations": [
+        "No Identity DI module/singleton registration, public facade, database tables/repositories, mandatory intent journal, generated migrations, HTTP route or sessions implemented in these bounded stages.",
+        "Membership otherEligibleOwners is a trusted transaction snapshot input; unit PASS does not prove database lock/race semantics.",
+        "PHP8.5-generated cost10/12 interoperability vectors, legacy inventory, real resource latency/event-loop budgets and reset/revoke races are pending. bcrypt test fixture hashes currently generated with accepted bcryptjs inside Docker.",
+        "New hash validates UTF8 byte12..4096/NUL/wellformed; legacy verify never applies these creation limits. Scrypt verification alone rejects illformed Unicode to avoid UTF8 replacement aliases.",
+        "Exact PostgreSQL Unicode collation remains pending synthetic PG ICU availability/version and vector probe; ASCII-only C collation was not selected.",
+        "023 provisioning proof withheld pending024/020 sameconnection control bridge. No raw DTO authority fabricated.",
+        "Full API typecheck attempted but blocked by contemporaneous sibling access-policy.spec.ts parse errors; not a product PASS.",
+        "Requested model from prior brief not attested by current inherited session."
+      ]
+    },
+    {
+      "revision": "resume-a-j-source-r2",
+      "status": "implemented_partial_waiting_database_and_workflow",
+      "checks": [
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-025/codec-4/summary.json",
+          "sha256": "6a4171a3ff94b1a5632b93226fefe997475daa837a1c32293a677fc21ca7d910",
+          "result": {
+            "schemaVersion": "messagebox-verification-v1",
+            "taskId": "MB4-025",
+            "runId": "codec-4",
+            "seed": "2506",
+            "project": "api",
+            "file": "apps/api/src/modules/identity/infrastructure/password-codec.adapter.spec.ts",
+            "specSha256": "0d3d5d5f1746001a0cd18d9cf8250e9a2a6739a37db160ac3dad5e5c791108a3",
+            "node": "v26.13.0",
+            "cwd": "/workspace",
+            "startedAt": "2026-11-09T19:25:31.265Z",
+            "argv": [
+              "run",
+              "apps/api/src/modules/identity/infrastructure/password-codec.adapter.spec.ts",
+              "--project",
+              "api",
+              "--maxWorkers=1",
+              "--passWithNoTests=false"
+            ],
+            "selectedCases": 19,
+            "executedCases": 19,
+            "passedCases": 19,
+            "failedCases": 0,
+            "skippedCases": 0,
+            "rawChildExitCode": 0,
+            "signal": null,
+            "aggregateGatePassed": true,
+            "status": "PASS",
+            "reason": "",
+            "finishedAt": "2026-11-09T19:25:40.426Z"
+          }
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-025/domain-2/summary.json",
+          "sha256": "15b512dce8181644daeeee79a131e9e4153dd9c419385fb1bb433f3448552f0b",
+          "result": {
+            "schemaVersion": "messagebox-verification-v1",
+            "taskId": "MB4-025",
+            "runId": "domain-2",
+            "seed": "2504",
+            "project": "api",
+            "file": "apps/api/src/modules/identity/domain/memberships.spec.ts",
+            "specSha256": "ae729a726d866c0fdc5e3b5d46f8b3665c8e7b87deebf2eafb9679c8e2f34c77",
+            "node": "v26.13.0",
+            "cwd": "/workspace",
+            "startedAt": "2026-11-09T19:24:16.765Z",
+            "argv": [
+              "run",
+              "apps/api/src/modules/identity/domain/memberships.spec.ts",
+              "--project",
+              "api",
+              "--maxWorkers=1",
+              "--passWithNoTests=false"
+            ],
+            "selectedCases": 10,
+            "executedCases": 10,
+            "passedCases": 10,
+            "failedCases": 0,
+            "skippedCases": 0,
+            "rawChildExitCode": 0,
+            "signal": null,
+            "aggregateGatePassed": true,
+            "status": "PASS",
+            "reason": "",
+            "finishedAt": "2026-11-09T19:24:19.924Z"
+          }
+        },
+        {
+          "command": "make -C prog SHELL=/bin/sh install",
+          "status": "PASS",
+          "log": "prog/.cache/messagebox-v4/MB4-025/install.log"
+        },
+        {
+          "command": "make -C prog SHELL=/bin/sh mb4-lock-verify",
+          "status": "PASS",
+          "log": "prog/.cache/messagebox-v4/MB4-025/frozen.log"
+        },
+        {
+          "command": "make -C prog SHELL=/bin/sh mb4-file-lint F=<each of five identity paths>",
+          "status": "PASS_SCOPED",
+          "notes": "Port/domain and spec lint passed; codec final changed files passed lint-final.log. No whole-app acceptance."
+        },
+        {
+          "command": "make -C prog SHELL=/bin/sh mb4-api-check",
+          "status": "BLOCKED_SIBLING_PARSE_ERRORS",
+          "log": "prog/.cache/messagebox-v4/MB4-025/api-check-1.log"
+        },
+        {
+          "command": "make -C prog SHELL=/bin/sh mb4-api-check",
+          "status": "TYPECHECK_PASS_LINT_PENDING_SIBLING",
+          "log": "prog/.cache/messagebox-v4/MB4-025/stage-aj-check.log",
+          "details": "API tsc PASS; initial lint5 own +3 siblings. Own ==/voidcallback fixes followed targeted lint PASS; no sibling edits."
+        },
+        {
+          "command": "make -C prog SHELL=/bin/sh mb4-file-lint F=apps/api/src/modules/identity/application/memberships.ts; same for infrastructure/persistence/credential-lookup.spec.ts",
+          "status": "PASS",
+          "details": "After fixes, tool exit0; production and tests frozen for017 snapshot."
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-025/lookup-1/summary.json",
+          "sha256": "778faddffcdba6dd0cc76dc4c4560bc29cda6dc527ed7bb4256a7771887ba843",
+          "result": {
+            "schemaVersion": "messagebox-verification-v1",
+            "taskId": "MB4-025",
+            "runId": "lookup-1",
+            "seed": "2507",
+            "project": "api",
+            "file": "apps/api/src/modules/identity/infrastructure/persistence/credential-lookup.spec.ts",
+            "specSha256": "8c5c8e2b740d412a753f1f336814869590f0da66f9ab70b147857d09715e47a7",
+            "node": "v26.13.0",
+            "cwd": "/workspace",
+            "startedAt": "2026-11-09T19:36:28.866Z",
+            "argv": [
+              "run",
+              "apps/api/src/modules/identity/infrastructure/persistence/credential-lookup.spec.ts",
+              "--project",
+              "api",
+              "--maxWorkers=1",
+              "--passWithNoTests=false",
+              "--allowOnly=false"
+            ],
+            "selectedCases": 4,
+            "executedCases": 4,
+            "passedCases": 4,
+            "failedCases": 0,
+            "skippedCases": 0,
+            "rawChildExitCode": 0,
+            "signal": null,
+            "aggregateGatePassed": true,
+            "status": "PASS",
+            "reason": "",
+            "finishedAt": "2026-11-09T19:36:30.787Z"
+          },
+          "note": "4cases PASS; subsequent lint-only callback braces and formatting changed spec bytes, no behavior change."
+        }
+      ],
+      "limitations": [
+        "Full025 remains incomplete; no IdentityModule/public index/consumer journal ack facade, create/provisioning entry, generated migrations, realRLS/HTTP/DB concurrency acceptance yet.",
+        "A/J source typed/linted but repository save/rollback/currentowner race behavior still requires actual DB fixture; schema enableRLS alone does not prove FORCE/grants/admission.",
+        "Candidate email max320 in unregistered descriptor rejected byroot as unsupported new per-email login restriction; remove after017snapshot freeze, rely existing whole-body transport bound. Not approved for privileged registration.",
+        "No actual closed control gateway is ready020; SQL declarations are not authority and may not be executed as generic privileged callbacks.",
+        "Startup/migration version pin must be actually enforced before lookup/write; current catalog evidence does not substitute runtime guard.",
+        "Partial codec/domain limitations in revisionHistory remain, including missing PHP8.5 vectors, resourcebenchmark and real reset/revoke races."
+      ]
+    },
+    {
+      "revision": "resume-a-j-postgres-r3",
+      "status": "current_identity_read_update_journal_verified_provisioning_http_auth_pending",
+      "reportSha256": "693ae3cab4d2f8d3541173208c8564694dd70105879be73c8a08d1fadfffd2dd"
+    },
+    {
+      "revision": "resume-closed-credential-lookup-r4",
+      "status": "current_identity_read_update_journal_verified_provisioning_http_auth_pending",
+      "reportSha256": "f8690f1ea68d6e7403f2a44b9568c3a122ffa6906284e3200c4ed324a9219e3b"
+    },
+    {
+      "revision": "resume-closed-credential-proof-r5",
+      "reportSha256": "6040571016edd8ac19b037407cd7b4a4dab793c1bb058718de6e640bc4806a28"
+    }
+  ],
+  "sourceFreeze": {
+    "state": "released_by_root_after017snapshot",
+    "schemaFreeze": "025026batch applied, hashes unchanged"
+  },
+  "consumedMigrationEvidence": [
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-020/generated-batch-025_026.json",
+      "sha256": "7f725af9cf41ca5304f0b43aa8472abe9053148ca6fcd13e5ca8d2252b923479"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-020/migration-verification-025_026.json",
+      "sha256": "c1865683852e1eedf3f2556e560b1c8a03f11e94ea9d47c70f78269f9c54c62c"
+    }
+  ],
+  "schemaInventory": {
+    "schemaFiles": [
+      {
+        "path": "prog/apps/api/src/modules/identity/infrastructure/persistence/memberships.table.ts",
+        "sha256": "06300ced6db309e1b210de4eab2818fff76b4e7721bacb264be4820c95147eb9"
+      },
+      {
+        "path": "prog/apps/api/src/modules/identity/infrastructure/persistence/change-intents.table.ts",
+        "sha256": "02a4943ccb104efbb044afd9d399429c87278777c1e2c634c6f2e07d5091e604"
+      }
+    ],
+    "tables": [
+      "identity.users",
+      "identity.memberships",
+      "identity.password_credentials",
+      "identity.change_intents",
+      "identity.change_intent_receipts"
+    ],
+    "privileges": {
+      "users": "SELECT,INSERT;UPDATE(name,enabled,updated_at)",
+      "memberships": "SELECT,INSERT;UPDATE(role,enabled,has_owner_grant,config_version,membership_revision,auth_revision,updated_at)",
+      "password_credentials": "SELECT,INSERT;UPDATE(encoded_hash,credential_revision,updated_at)",
+      "change_intents": "SELECT,INSERT only",
+      "change_intent_receipts": "SELECT,INSERT only"
+    },
+    "guards": "FORCE RLS all5; noDELETE orimmutable tenant/id/user/email UPDATE;ICU153.128 catalog+actual check beforemigration and eachownedrepository operation"
+  },
+  "candidateDownstreamArtifact": {
+    "readyForReview": true,
+    "scope": "Same-registered-scope Identity current facts, batchfacts, CASupdate and mandatoryjournal; not login/provisioning/fulltask",
+    "consumers": [
+      "MB4-026",
+      "MB4-027",
+      "MB4-028"
+    ]
+  },
+  "closedCredentialLookupStage": {
+    "status": "PASS scoped stage; full025 remains open",
+    "startup": "PrivateCredentialCandidateLookup registers exact three fixed SQL statements and checks pinned ICU via real LocalCredentialLookupPort on module initialization",
+    "policyReceipt": "prog/.cache/messagebox-v4/MB4-020/generated-batch-025_026_002.json",
+    "migrationVerification": "prog/.cache/messagebox-v4/MB4-020/migration-verification-025_026_002.json",
+    "integration": "prog/.cache/messagebox-v4/MB4-025/database-3/summary.json",
+    "actualCaseCounts": {
+      "selected": 8,
+      "passed": 8,
+      "failed": 0
+    },
+    "aggregateStatus": "PASS sourceDrift[]",
+    "scopedLint": [
+      "lookup-adapter-lint.log",
+      "lookup-port-lint.log",
+      "lookup-integration-lint.log"
+    ],
+    "fixtureAdmission": "mintTestAdmission only in test; no production test issuer",
+    "noPublicAuthenticationAuthority": true,
+    "hashes": {
+      "prog/apps/api/src/modules/identity/application/memberships.ts": "4b8bbacbb1072d9b26293fca63d51b24f3f4d27100c2e14fce14c46139b13992",
+      "prog/apps/api/src/modules/identity/infrastructure/persistence/credential-lookup.ts": "3f9c1edb824466d207a59ee480b15622540501c7f351a915e29456714c684b4b",
+      "prog/apps/api/src/modules/identity/infrastructure/persistence/memberships.table.ts": "9ff2a262226f1a3a83e567fd8f8cf353bf2871db49293bb0d81b17af07d3f4c4",
+      "prog/apps/api/src/modules/identity/infrastructure/persistence/change-intents.table.ts": "1519dfacea0851c44599e9b7eb315f197dd0426c1cbad30f72cda4834f48070a",
+      "prog/apps/api/test/integration/memberships.spec.ts": "2555b539d923616e442a3f3f09915a6ba1327a5bc4d8d9672114082c774b8c43",
+      "prog/apps/api/test/integration/credential-verification.spec.ts": "ed37ef8b5595765dd889ca7c6fc1689449fca95ce3bfde36678ec9903c10a337"
+    },
+    "privateProof": {
+      "methods": [
+        "verifyLocalCredential",
+        "resolveCredential",
+        "revalidateCredential",
+        "consumeCredential"
+      ],
+      "implementation": "CurrentIdentityFacade private owning API, not ordinary IdentityFacade or HTTP route",
+      "storage": "Opaque frozen reference registered WeakMap; stored reference excludes encoded hash",
+      "revalidation": "Registered tenant lock, actor match, enabled user/membership, usable credential and exact credential/auth/membership revisions",
+      "consumption": "Separate synchronous oneuse consumption; revalidation nonconsuming",
+      "admission": "NOT registered in ordinary session admission registry. Purpose-specific login/CSRF/rate bridge pending026.",
+      "test": "prog/.cache/messagebox-v4/MB4-025/credential-proof-3/summary.json",
+      "caseCounts": {
+        "selected": 8,
+        "passed": 8,
+        "failed": 0
+      },
+      "caveat": "The test rejecting candidate in ordinary transaction admission uses fixture admission issuer, not a product login implementation."
+    },
+    "apiCheck": {
+      "log": "prog/.cache/messagebox-v4/MB4-025/proof-api-check.log",
+      "productionTypecheck": "PASS",
+      "testTypecheck": "PASS",
+      "aggregateLint": "FAIL: 027 in-progress access lint errors; own2callback errors corrected and scoped lint PASS afterwards"
+    }
+  },
+  "astraMediumStage": {
+    "revision": "astra-medium-creation-platform-wip-r6",
+    "at": "2026-11-09T20:53:31.631209+00:00",
+    "requestedModel": "gpt-6-astra",
+    "requestedReasoning": "medium",
+    "runtimeAttestation": "not_available",
+    "host": "vladimir-CompName",
+    "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+    "implemented": [
+      "Exact PHP8.5.12 ASCII creation-only email expression with PHP/Rushton license attribution; lookup unchanged",
+      "IdentityMembershipCreationFacade actual three-row+journal write and exactscope opaque creationproof; Administration create composition with actual027permission and028initializer",
+      "Strict membership contracts positive signed64 decimalstring; membership-only update rejects group/policy; combinededitor032 uses separately authorized paired Identity+Access versions",
+      "Separate platform principal/credential/grant three-table schema, fixedscope currentfacts and privatepasswordproof; exact globalemail lookup policy",
+      "Initial-owner prepare hashes credential before ledgerreserve; create uses020reservedrelation, actualeligibleowner readback, privatecompletion producer",
+      "POST/PATCH memberships thin controllers through actual026cookie/origin/CSRF, servertenant T10X and knowncommit-only response; same-servercorrelation admin.change audit",
+      "Administration DI includes024provisioning and023lifecycle actual providers/controllers; sharedappmodule owned024"
+    ],
+    "checks": [
+      {
+        "path": "prog/.cache/messagebox-v4/MB4-025/email-oracle/comparison.json",
+        "sha256": "a81040ca0b484eafe6f715f4a3c2b730b248c2cec1b0184ce1b630c9bf12c614",
+        "status": "PASS",
+        "passedCases": 724,
+        "note": "Exact historical source hash; later helper/writer changes mean downstream integration snapshot not final current acceptance."
+      },
+      {
+        "path": "prog/.cache/messagebox-v4/MB4-025/email-4/summary.json",
+        "sha256": "60d9632a173d2d45024bf387cb933403d0d5b7e7693de8b84d226c2e8b2463c5",
+        "status": "PASS",
+        "passedCases": 44,
+        "note": "Exact historical source hash; later helper/writer changes mean downstream integration snapshot not final current acceptance."
+      },
+      {
+        "path": "prog/.cache/messagebox-v4/MB4-025/contracts-membership-1/summary.json",
+        "sha256": "0632a297379f3cecf60711a918f4758a137e07c482cc9eb200b78a9910be262c",
+        "status": "PASS",
+        "passedCases": 13,
+        "note": "Exact historical source hash; later helper/writer changes mean downstream integration snapshot not final current acceptance."
+      },
+      {
+        "path": "prog/.cache/messagebox-v4/MB4-021/php-email-canonical-2/summary.json",
+        "sha256": "62ff6c8c03665c5426eea257d3dc9e92b5ea2a8edce3b74b6cb608f769eac92b",
+        "status": "PASS",
+        "passedCases": null,
+        "note": "Exact historical source hash; later helper/writer changes mean downstream integration snapshot not final current acceptance."
+      },
+      {
+        "path": "prog/.cache/messagebox-v4/MB4-028/astra028-memberinit-3/summary.json",
+        "sha256": "0a439f6c749efeef090b6cf722b9661bc59f73131a83a003f39f3f65092d5a7c",
+        "status": "PASS",
+        "passedCases": 6,
+        "note": "Exact historical source hash; later helper/writer changes mean downstream integration snapshot not final current acceptance."
+      },
+      {
+        "path": "prog/.cache/messagebox-v4/MB4-025/astra-admin-1/summary.json",
+        "sha256": "92e51267fc113f32819e6520aa2ae2b599806ac7271e9d728256ac76ddd7f727",
+        "status": "PASS",
+        "passedCases": 15,
+        "failedCases": 0,
+        "sourceDrift": [],
+        "scope": "component/owning boundary, not full compiled root DI"
+      },
+      {
+        "path": "prog/.cache/messagebox-v4/MB4-025/membership-http-1/summary.json",
+        "sha256": "9bccda59e935eeb2922cb0d4723a18016cbba5b04ca523f64aa5ed8a8d83770f",
+        "status": "FAIL",
+        "passedCases": 11,
+        "failedCases": 0,
+        "sourceDrift": [
+          "apps/api/src/modules/access/infrastructure/current-session-resource-authority.ts"
+        ],
+        "scope": "component/owning boundary, not full compiled root DI"
+      },
+      {
+        "path": "prog/.cache/messagebox-v4/MB4-025/platform-authority-1/summary.json",
+        "sha256": "940dfbf9aa633b58b4e3c8107c4da8b7ae214505cd6f6eed01b11b2be2e84c3a",
+        "status": "PASS",
+        "passedCases": 8,
+        "failedCases": 0,
+        "sourceDrift": [],
+        "scope": "component/owning boundary, not full compiled root DI"
+      }
+    ],
+    "failures": [
+      {
+        "run": "email-1",
+        "result": "runner preflight Unapproved seed2510; no cases executed"
+      },
+      {
+        "run": "email-2",
+        "result": "runner preflight Unapproved seed2507; no cases executed"
+      },
+      {
+        "run": "email-3",
+        "result": "44/44 behavioral PASS but aggregate FAIL due duplicated names; ordinal names corrected, retry authorized root"
+      },
+      {
+        "run": "membership-creation lint",
+        "result": "complexity17 and optional-chain warnings corrected; targetedlint PASS"
+      }
+    ],
+    "limitations": [
+      "No full025Done",
+      "GET membership list scoped approved, implementation deferred024testwindow",
+      "Positive platformpassword-to-p1 activation gate remains026020; testedcandidateproof is NOT publicauthadmission",
+      "Initialowner actualfullprovisioning acceptance belongs024shared020028protocol;025 producer onlycurrenttypes/lint",
+      "FullcompiledAdministration route DI snapshot and finalcurrent-source HTTP/15cases acceptance pending",
+      "Nonempty selectedaccounts waits actualConnections; combinedmembership/groupeditor032 usespairedversions",
+      "Realrevoke streams/media/UI downstream notclaimed"
+    ],
+    "changedHashes": {
+      "prog/apps/api/src/modules/identity/domain/membership-email.ts": "ae557c88880dc47a04209e921f17f901ae6197dfe33b6f6a65f702cd715f24f9",
+      "prog/apps/api/src/modules/identity/domain/membership-email.spec.ts": "7c91d8aa931ea31936cbfe0a4ceb93e4d31a43df051e659f9c4cc58952dda786",
+      "prog/apps/api/src/modules/identity/application/membership-creation.ts": "dd6850be56e20e67f7de974bb8bc391fbe78c48524f95ddc07410bed499567a3",
+      "prog/apps/api/src/modules/identity/infrastructure/persistence/membership-creation.writer.ts": "2554c3895b0914322da1433842db19b368e99b1008646a77cd4c32173bb3c228",
+      "prog/apps/api/src/modules/administration/application/create-membership.use-case.ts": "b732cfe37248d7527485fe8d087c1e8e90dbd902339b1d9f5439fe182839daa2",
+      "prog/apps/api/src/modules/administration/administration.module.ts": "d1884bd0decf7088a4eb0f36c31f676bb257f51e353ff09c946372a8c61312e4",
+      "prog/apps/api/test/integration/membership-administration.spec.ts": "846c681a9aadf898773a25c77ce300a4e11201fde532074a61d7a018f0d3769a",
+      "prog/packages/contracts/src/messagebox/memberships.ts": "37852fb14a3767d5ce9c18d6a79635b834e80d63d9960b7728743292d76d8c1e",
+      "prog/packages/contracts/src/messagebox/memberships.spec.ts": "a03e96e75be1c6da87fe66e315aacef4e984a7fe60bc355a35be5c373fa3283a",
+      "prog/apps/api/src/modules/identity/domain/platform-principals.ts": "4670b6fe609642585db85b3632e2a8e3fe29db6c16a5e9e8dc4422ecb7463fa1",
+      "prog/apps/api/src/modules/identity/application/platform-authority.ts": "aa36ab30f0c928df0756fe23e6c7e789a4598e584214bd3c68e285b892e60be2",
+      "prog/apps/api/src/modules/identity/infrastructure/persistence/platform-principals.table.ts": "d0dc9468788e170fa4f5458e884d125778e78ab3df025a20c58853c619ee8849",
+      "prog/apps/api/src/modules/identity/infrastructure/persistence/drizzle-platform-authority.repository.ts": "192a87f9cf3ab584c829980154e27aa1f022778789e994d8e64cd23d42898043",
+      "prog/apps/api/src/modules/identity/application/initial-owner.ts": "2378ae7deeeb118ded28e852ce65a82d94c964757ce592ab4985fc1e06e48552",
+      "prog/apps/api/src/modules/identity/infrastructure/persistence/initial-owner.repository.ts": "2d8ac2af977fa80d8e57453890b6a5aed8fc885b2015eb2ff38e7df43593d673",
+      "prog/apps/api/src/modules/identity/infrastructure/initial-owner.registration.ts": "d98130835a07516babdd42e971ac3f8312f0efaca863151d3674788c8f570ed0",
+      "prog/apps/api/src/modules/administration/application/membership-http.use-case.ts": "6243da23ea611f7402450c4788644b0ee6774ffd8c744f6f563c8d3d04d13049",
+      "prog/apps/api/src/modules/administration/presentation/memberships.controller.ts": "535a6bff846344af61fe10456336a402beae8998756d8aa860ecd98c8610a281",
+      "prog/apps/api/test/integration/membership-http.spec.ts": "cd607eb71e1503598c27b2516f176bc1497427203f54faf41ae205fa673c446d",
+      "prog/apps/api/test/integration/platform-authority.spec.ts": "070e5fb59e8e8db4c40ea9f9f01f63fd506a30c30d16dfc9a35624313a9a97ba"
+    },
+    "freeze": {
+      "state": "released_then_waiting_024_exclusive_window",
+      "next": "Approved listMemberships/private directory reader/GET contract deferred until024window finishes"
+    },
+    "integrationInputs": {
+      "initialOwner": "InitialOwnerFacade.prepare({email,name,password})->opaque proof; create(actual020provisioningTenantScope,proof)->registered020completion; no caller IDs or encoded credential public",
+      "platformCurrent": "PlatformAuthorityFacade.findCurrent(actual020PlatformControlScope); private DrizzlePlatformAuthority password proof verify/resolve/revalidate/consume; current registration and email lookup statements pinned",
+      "platformSchemaSha256": "d0dc9468788e170fa4f5458e884d125778e78ab3df025a20c58853c619ee8849",
+      "platformCurrentStatementSha256": "a4fc8660b2011962c41857dc4da7e6b4cc1291231739bc4fa2bc2205080f8148",
+      "platformCredentialLookupStatementSha256": "9648c137335605f2cfa50c4f561b56e5d0a647896c8ab581f28148b2dbb48a99"
+    },
+    "scopedLint": "Currentinitialowner3/platform2/contracts2/createusecase+HTTPbridge/controller+splitwriter PASS; HTTPspec emptyfixtureclass lint corrected with actualinit hook; finalfilelint pending"
+  }
+}

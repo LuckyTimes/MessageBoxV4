@@ -1,0 +1,138 @@
+{
+  "taskId": "MB4-016",
+  "authorAgent": "/root/describe_mb4_016",
+  "requestedModel": "gpt-6-astra",
+  "requestedEffort": "ultra",
+  "actualModelAttestation": "not_available",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "changedFiles": [
+    "prog/memory/plans/0067-messagebox-v4/tasks/MB4-016.md",
+    "prog/memory/plans/0067-messagebox-v4/description-run/results/MB4-016.json"
+  ],
+  "artifactSha256": "a38e31fe5976c71a32c14bd360d2f57a2d85cc2840e4ac50b760bc7d5f190503",
+  "checks": [
+    {
+      "name": "ssh_identity",
+      "status": "PASS",
+      "evidence": {
+        "host": "vladimir-CompName",
+        "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+        "command": "ssh taskstree-local \"cd -- /home/vladimir/Documents/MessageBoxV4+ && hostname && pwd\""
+      }
+    },
+    {
+      "name": "required_sections",
+      "status": "PASS",
+      "evidence": [
+        "## Goal",
+        "## Scope",
+        "## Constraints",
+        "## Done when"
+      ]
+    },
+    {
+      "name": "immutable_task_metadata",
+      "status": "PASS",
+      "evidence": {
+        "id": "MB4-016",
+        "title": "Согласовать manifests/catalog и сгенерировать lock",
+        "status": "planned",
+        "dependencies": [
+          "MB4-009",
+          "MB4-015"
+        ],
+        "requirements": [
+          "FR-025",
+          "FR-026"
+        ],
+        "capabilities": [
+          "TARGET-008"
+        ]
+      }
+    },
+    {
+      "name": "original_audit_criteria_verbatim",
+      "status": "PASS",
+      "evidence": {
+        "ids": [
+          "TARGET-008"
+        ],
+        "sources": [
+          "original taskfile",
+          "baseline taskfile",
+          "tasks.json"
+        ],
+        "count": 1
+      }
+    },
+    {
+      "name": "relative_markdown_links",
+      "status": "PASS",
+      "evidence": {
+        "checked": 16,
+        "missing": []
+      }
+    },
+    {
+      "name": "future_write_scope",
+      "status": "PASS",
+      "evidence": {
+        "registryPaths": [
+          "package.json",
+          "pnpm-workspace.yaml",
+          "pnpm-lock.yaml",
+          "apps/api/package.json",
+          "apps/web/package.json",
+          "Makefile"
+        ],
+        "milestones": "A=4 manifests/catalog; B=lock+serialized Makefile"
+      }
+    },
+    {
+      "name": "tasks_registry_unchanged",
+      "status": "PASS",
+      "evidence": {
+        "sha256": "95f65fea9b8c47c44611cc5f4d17d28ec50dddabd6fe9d4de0a9d518c93e1068"
+      }
+    },
+    {
+      "name": "documentation_readback",
+      "status": "PASS",
+      "evidence": {
+        "utf8": true,
+        "sha256": "a38e31fe5976c71a32c14bd360d2f57a2d85cc2840e4ac50b760bc7d5f190503"
+      }
+    },
+    {
+      "name": "final_document_validation",
+      "status": "PASS",
+      "evidence": {
+        "sections": [
+          "## Goal",
+          "## Scope",
+          "## Constraints",
+          "## Done when"
+        ],
+        "relativeLinks": 16,
+        "noTrailingWhitespace": true,
+        "noMergeMarkers": true,
+        "resultJsonValid": true,
+        "futureVerification": "NOT RUN; five input files hashed before and after both frozen runs"
+      }
+    }
+  ],
+  "limitations": [
+    "Product implementation remains planned and unauthorized; installs, Docker, services, product tests and future verification commands were NOT RUN.",
+    "D09 artifacts and app manifests are absent; mb4-lock-verify does not exist and must be created by future MB4-016. Runtime check/build belongs to MB4-021 after skeleton tasks.",
+    "the-playbook-v3.md and the-playbook-v3.1.md are absent at target root; actual model/effort attestation is not available.",
+    "Registry availability/API compatibility/security of reference versions were not reverified; this description preserves audited declarations and requires approved MB4-009 evidence.",
+    "If approved pnpm cannot read the original multi-document lock, a supported package-manager regeneration procedure must be agreed; no manual YAML repair or deletion is authorized.",
+    "Cold/offline install and runtime tenant/role/ACL security are not proven by frozen lock verification."
+  ],
+  "proposals": [
+    "Execute future work as A: four manifests/catalog paths; B: generated lock and serialized mb4-lock-verify Makefile wiring, with a separate milestone go-ahead.",
+    "Store future redacted diagnostics and hash evidence under prog/.cache/messagebox-v4/MB4-016/ only after implementation authorization; no such directory was created.",
+    "Escalate any required contracts manifest, image, registry, rules or new workspace changes without changing the task DAG or writeScope."
+  ]
+}

@@ -1,0 +1,141 @@
+{
+  "task": "MB4-029",
+  "status": "B8_WRITTEN_WAIT_ONE_EXACT_STUB_PATH_APPROVAL",
+  "at": "2026-11-12T10:32:16.159236+00:00",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "agent": "/root/mb4_029",
+  "authority": {
+    "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-029-B-source-go.json",
+    "sha256": "1955feceb341288ebb651fdb94b1026b9af666f3b7a308ee25d617d8b6667b9e"
+  },
+  "changedPaths": [
+    {
+      "path": "prog/apps/api/src/modules/identity/domain/memberships.ts",
+      "beforeSha256": "7a07f54e4e8b913279fe5e6887b519381d91b2d94b7e513d05524320bd1fa860",
+      "sha256": "5376743a66d4a9fc3992bacb970a0aec97b5fc6f8318c9179bf586f1ae6f18db",
+      "physicalLines": 173
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/application/memberships.ts",
+      "beforeSha256": "4b8bbacbb1072d9b26293fca63d51b24f3f4d27100c2e14fce14c46139b13992",
+      "sha256": "dee4f5ebcc07e861b7698962683e37756951e6d5ab69f6c11320c0f8c33e74a8",
+      "physicalLines": 259
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/application/membership-self-change.facade.ts",
+      "beforeSha256": "e1310dd24298c0db1a6454c577d3ce4bdd02d31fd26d9607b579efd263522b3a",
+      "sha256": "8ba858413181b2f1de7443bb2464724a03ff57b50922ea563b8fa4f2cd870a2d",
+      "physicalLines": 26
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/application/current-membership-self-change.facade.ts",
+      "beforeSha256": "a317900e0270ba3fdd222ec4870141ab49e28f584376423504dae8d8317150a5",
+      "sha256": "f9efb98c3dc0f3bb7ffee09629f12a175325e159c2b77f5c89e4531576552cab",
+      "physicalLines": 175
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/index.ts",
+      "beforeSha256": "390a0c9e0bd575eb80ff409ebd3830d0416acd9f24b8f88be9709d96e386b7d7",
+      "sha256": "ee488cd7dd97d70b8ad0c046f36e623b4d69c78db11bfbfe42c1ecb4b7ced9f2",
+      "physicalLines": 48
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/domain/memberships-revocation.spec.ts",
+      "beforeSha256": null,
+      "sha256": "ba371951446f2471da62e3184f48fffb3bdc587fdd7dc1927a4bb3a37efde920",
+      "physicalLines": 172
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/domain/memberships.repository.ts",
+      "beforeSha256": "20f475c17b3f76af656f6a7bb5b32a007fbab57b049659afe1a31ff99cba25b1",
+      "sha256": "7906fe299f52efb939d86d32ac910e69e6ed603e54a544fa0156f974426a0e17",
+      "physicalLines": 14
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/infrastructure/persistence/drizzle-memberships.repository.ts",
+      "beforeSha256": "1890da2e1395cf7c66ac4188c2b716467c09f24b5e94aef732a55e00356adbc8",
+      "sha256": "b745b7937fb63cfd8d6770ea5ab19a4557db050b9c8d8823db8f02528aac5110",
+      "physicalLines": 299
+    }
+  ],
+  "preservation": {
+    "path": "prog/.cache/messagebox-v4/MB4-029/resume-20261112/B-preservation.json",
+    "sha256": "7c30e79b4873ac50f101cd5d9c38ada96bf708188701b80ab7fa6cc3c7a384c6"
+  },
+  "behavior": {
+    "domain": "NewrevokeSessions uses activeactualactor/target,sameTenant,selfanyrole or existingotheradmin/owner safeguards,CAS IdentityconfigVersion. Only authRevision/configVersion +1, signed64 positive/max bounds; no owner/role/password/credential/membership change.",
+    "application": "Boundactor from genuineTransactionRunner T10X, sameownrepo finds actualactorandtarget; no browser actor fields. SaveactualCAS plus authentication_revoked intent, existingdefaultreason unchanged forotherwrites.",
+    "receipt": "NewapplyRevocation addssameT10X actualIdentityrevoke/reread ->existingprivateWeakMap record. Existingapply andterminalproof/session/CSRF/expiry/RLS/platformfilesnotmodified.",
+    "scope": "ExactB8only. NoC/D/Administration/Access/contracts/main/package/lock/Make/schema."
+  },
+  "newDomainSpec": {
+    "path": "prog/apps/api/src/modules/identity/domain/memberships-revocation.spec.ts",
+    "intendedCases": 19,
+    "executedCases": 0,
+    "inventory": [
+      "3selfroles preserveotherstate",
+      "onlyeligibleowner selfrevocation retainseligibility",
+      "admin->ordinaryother",
+      "manager->other denied",
+      "nonowneradmin->owner denied",
+      "eligibleowner->otherowner",
+      "crossTenant sameUserID denied",
+      "3inactiveactor states",
+      "2inactivetarget states",
+      "staleIdentityconfig denied",
+      "4zero/exhausted signed64auth/config counters"
+    ],
+    "oldSpec": "Existingmemberships.spec.ts exactprior937snapshot hashunchanged."
+  },
+  "checks": [
+    {
+      "name": "Own8fileformatter",
+      "status": "PASS",
+      "command": "make -C prog SHELL=/bin/sh mb4-file-format F=<exactBpathwithoutprog/>",
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-029/resume-20261112/B-format-1.log",
+        "sha256": "007a50f40913a50a94811806b97a4179ae7fcd1500f78b1df6cbe2b949fecd90"
+      }
+    },
+    {
+      "name": "Physicalsize",
+      "status": "PASS",
+      "maxLines": 299
+    },
+    {
+      "name": "APIwidequality/build/domainspec/DB",
+      "status": "NOT_RUN",
+      "reason": "SourceonlyGO; pendingcombinedfreeze."
+    }
+  ],
+  "pending": {
+    "amendment": {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-029-B-stub-amendment-request.json",
+      "sha256": "7ed3a68b2cdd965b1e006cee9690e16b35daa909e41f46c58317a0e56bae3aa6"
+    },
+    "knownFact": "Existinglocal-auth.facade.spec.ts IdentityStub extendsnewabstractIdentityFacade andneeds explicitunusedrevokeSessions signature. NoteditedwithoutnamedGO; noproductiondefaultfallback added.",
+    "minimalPreferredCorrection": "Sameexistingtypedstubpattern: revokeSessions: IdentityFacade['revokeSessions'] = unused; existingunused throws ifcalled. Nooldtestbody/expectationchanges andoldsuitedoesnotneedrun."
+  },
+  "sourceLease": "B8frozen aftersourcewrite; waitexactstubsourceapproval androotC/combinedfreeze schedule.",
+  "fullTaskDone": false,
+  "defects": [],
+  "limitations": [
+    "Bcodecurrentlynotcompiled/tested; knownstubsignatureamendment neededbeforefullAPItypecheck.",
+    "No newactualsessionwrite, migration orRLSchange. Real HTTPnewroute/terminalvariantC/D remainsunimplemented."
+  ],
+  "refs": [
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-029/resume-20261112/B-source-before.json",
+      "sha256": "07f5e6c7431f57b027bc32ec934bfc7a3a90263479825fe5f5eb526fb4c6f174"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-029/resume-20261112/B-preservation.json",
+      "sha256": "7c30e79b4873ac50f101cd5d9c38ada96bf708188701b80ab7fa6cc3c7a384c6"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-029/resume-20261112/B-format-1.log",
+      "sha256": "007a50f40913a50a94811806b97a4179ae7fcd1500f78b1df6cbe2b949fecd90"
+    }
+  ]
+}

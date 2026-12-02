@@ -1,0 +1,149 @@
+{
+  "taskId": "MB4-053",
+  "authorAgent": "/root/describe_mb4_053",
+  "requestedModel": "gpt-6-astra",
+  "requestedEffort": "ultra",
+  "actualModelAttestation": "not_available",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "changedFiles": [
+    "prog/memory/plans/0067-messagebox-v4/tasks/MB4-053.md",
+    "prog/memory/plans/0067-messagebox-v4/description-run/results/MB4-053.json"
+  ],
+  "artifactSha256": "3584bfbb5b8a9bb83211f007191ead15ae0d183797f07d041eed4eb5e272ace9",
+  "artifactSha256Path": "prog/memory/plans/0067-messagebox-v4/tasks/MB4-053.md",
+  "checks": [
+    {
+      "name": "four_required_sections",
+      "status": "PASS",
+      "detail": [
+        "Goal",
+        "Scope",
+        "Constraints",
+        "Done when"
+      ]
+    },
+    {
+      "name": "identity_title_status",
+      "status": "PASS",
+      "detail": {
+        "taskId": "MB4-053",
+        "title": "Реализовать realtime events/reconnect/reauth adapter",
+        "implementationStatus": "planned"
+      }
+    },
+    {
+      "name": "immutable_traceability",
+      "status": "PASS",
+      "detail": {
+        "dependencies": [
+          "MB4-007",
+          "MB4-029",
+          "MB4-038",
+          "MB4-039",
+          "MB4-047",
+          "MB4-048"
+        ],
+        "FR": [
+          "FR-007",
+          "FR-027"
+        ],
+        "capabilities": [
+          "BE-034",
+          "INT-012",
+          "OPS-018",
+          "QA-023",
+          "TARGET-006",
+          "UI-043"
+        ]
+      }
+    },
+    {
+      "name": "audit_criteria_verbatim",
+      "status": "PASS",
+      "detail": [
+        "BE-034",
+        "INT-012",
+        "OPS-018",
+        "QA-023",
+        "TARGET-006",
+        "UI-043"
+      ]
+    },
+    {
+      "name": "future_write_scope_preserved",
+      "status": "PASS",
+      "detail": {
+        "count": 14,
+        "milestones": {
+          "A": 10,
+          "B": 4
+        }
+      }
+    },
+    {
+      "name": "relative_markdown_links",
+      "status": "PASS",
+      "detail": {
+        "checked": 17,
+        "missing": []
+      }
+    },
+    {
+      "name": "document_whitespace",
+      "status": "PASS",
+      "detail": "No trailing whitespace; terminal newline present"
+    },
+    {
+      "name": "protected_documents_unchanged",
+      "status": "PASS",
+      "detail": {
+        "compared": 13,
+        "changed": []
+      }
+    },
+    {
+      "name": "baseline_and_initial_task_match",
+      "status": "PASS",
+      "detail": "Initial task bytes equal immutable baseline; baseline unchanged"
+    },
+    {
+      "name": "targeted_git_diff_check",
+      "status": "PASS",
+      "detail": {
+        "command": "git -C prog diff --check -- memory/plans/0067-messagebox-v4/tasks/MB4-053.md memory/plans/0067-messagebox-v4/description-run/results/MB4-053.json",
+        "exitCode": 0,
+        "output": ""
+      }
+    },
+    {
+      "name": "execution_location",
+      "status": "PASS",
+      "detail": {
+        "host": "vladimir-CompName",
+        "cwd": "/home/vladimir/Documents/MessageBoxV4+"
+      }
+    },
+    {
+      "name": "result_json_integrity",
+      "status": "PASS",
+      "detail": "Required metadata present; exactly two existing changedFiles; task SHA-256 matches written artifact; preceding 11 document checks PASS."
+    }
+  ],
+  "limitations": [
+    "Documentation only; implementation remains planned and unauthorized. No product, runtime, Docker, DB, build, browser or provider tests were run.",
+    "D05 transport ADR and D13 module-boundaries ADR are absent; pending D02/D05/D09/D10/D13 choices are not approved by this description.",
+    "Architecture names conversations while immutable task paths use messaging; resolution is deferred to D13 without changing paths or DAG.",
+    "verification-harness.md and named API/schema/generated artifacts are absent except packages/contracts/src/index.ts; browser/broker/proxy/fault targets must be supplied by MB4-021. Existing Makefile forces Bash by default; MB4-015 prerequisite remains.",
+    "Atomic durable invalidation hooks must be present in dependency ports; missing producer hooks or UI/broker wiring require a separately approved scope, not edits to dependency files here.",
+    "UI watchdog/revoke/freshness evidence needs future consumers, especially MB4-079, and real broker/browser harness; API-only evidence cannot close these audit criteria.",
+    "Playbooks v3/v3.1 are absent in target root. Source V3 was not re-opened; factual baseline references are from the preserved audit.",
+    "Artifact hash covers the task Markdown; result JSON cannot contain its own final SHA-256."
+  ],
+  "proposals": [
+    "Retain original A=10 source/schema/contract/test paths and B=4 composition/generated paths; serialize messaging/index/contracts wiring and migration journal.",
+    "Final transport envelope, cursor/replay/gap policy, authority binding, persistence ownership and transaction mechanics require D05/D13; retry/retention/workload values require D10.",
+    "No extra table or empty migration if an approved existing durable owner demonstrably preserves privacy intents and recovery; document exact reuse evidence."
+  ],
+  "verificationScope": "Document structure, immutable registry traceability, verbatim audit preservation, local links, named paths, whitespace, selected protected hashes and execution location only."
+}

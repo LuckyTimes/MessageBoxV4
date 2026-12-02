@@ -1,0 +1,170 @@
+{
+  "taskId": "MB4-013",
+  "authorAgent": "/root/describe_mb4_013",
+  "requestedModel": "gpt-6-astra",
+  "requestedEffort": "ultra",
+  "actualModelAttestation": "not_available",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "changedFiles": [
+    "prog/memory/plans/0067-messagebox-v4/tasks/MB4-013.md",
+    "prog/memory/plans/0067-messagebox-v4/description-run/results/MB4-013.json"
+  ],
+  "artifactSha256": {
+    "prog/memory/plans/0067-messagebox-v4/tasks/MB4-013.md": "460ef886a187a4cb21ec223da027e167f6ecb17dfe5dda3131fda14f0f8991e7"
+  },
+  "checks": [
+    {
+      "name": "ssh_host_cwd",
+      "status": "PASS",
+      "details": {
+        "host": "vladimir-CompName",
+        "cwd": "/home/vladimir/Documents/MessageBoxV4+"
+      }
+    },
+    {
+      "name": "exact_required_h2",
+      "status": "PASS",
+      "details": [
+        "Goal",
+        "Scope",
+        "Constraints",
+        "Done when"
+      ]
+    },
+    {
+      "name": "identity_title_status",
+      "status": "PASS",
+      "details": {
+        "id": "MB4-013",
+        "title": "Согласовать module ownership, транзакции и события",
+        "status": "awaiting_decision",
+        "decisionId": "D13"
+      }
+    },
+    {
+      "name": "registry_traceability",
+      "status": "PASS",
+      "details": {
+        "dependencies": [
+          "MB4-003",
+          "MB4-004",
+          "MB4-007",
+          "MB4-010"
+        ],
+        "requirements": [
+          "FR-025",
+          "FR-027"
+        ],
+        "capabilities": [
+          "TARGET-003"
+        ]
+      }
+    },
+    {
+      "name": "audit_criterion_verbatim_TARGET-003",
+      "status": "PASS",
+      "details": {
+        "id": "TARGET-003",
+        "criterionSha256": "ca9a642aec54da4a055061d340d50cc1e9f91445c769a3c31913a851f728f366"
+      }
+    },
+    {
+      "name": "baseline_audit_section_verbatim",
+      "status": "PASS",
+      "details": "Original audit explanation, TARGET-003 heading, report link and full criterion retained"
+    },
+    {
+      "name": "relative_document_links",
+      "status": "PASS",
+      "details": {
+        "checked": 12,
+        "missing": []
+      }
+    },
+    {
+      "name": "future_write_scope_preserved",
+      "status": "PASS",
+      "details": [
+        "memory/decisions/0067-messagebox-module-boundaries.md",
+        "memory/plans/0067-messagebox-v4/decision-records/module-boundaries.md"
+      ]
+    },
+    {
+      "name": "future_paths_are_absent_and_labelled",
+      "status": "PASS",
+      "details": [
+        {
+          "path": "memory/decisions/0067-messagebox-module-boundaries.md",
+          "exists": false
+        },
+        {
+          "path": "memory/plans/0067-messagebox-v4/decision-records/module-boundaries.md",
+          "exists": false
+        }
+      ]
+    },
+    {
+      "name": "direct_consumers_covered",
+      "status": "PASS",
+      "details": [
+        "MB4-014",
+        "MB4-017",
+        "MB4-019",
+        "MB4-020",
+        "MB4-027",
+        "MB4-044",
+        "MB4-090"
+      ]
+    },
+    {
+      "name": "immutable_tasks_registry",
+      "status": "PASS",
+      "details": "95f65fea9b8c47c44611cc5f4d17d28ec50dddabd6fe9d4de0a9d518c93e1068"
+    },
+    {
+      "name": "document_whitespace",
+      "status": "PASS",
+      "details": {
+        "trailingWhitespaceLines": [],
+        "finalNewline": true
+      }
+    },
+    {
+      "name": "baseline_execution_gate_preserved",
+      "status": "PASS",
+      "details": "No code authorization or automatic live/cutover approval"
+    },
+    {
+      "name": "scoped_git_diff_check",
+      "status": "PASS",
+      "details": {
+        "command": "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && git -C prog diff --check -- memory/plans/0067-messagebox-v4/tasks/MB4-013.md'",
+        "stdout": "",
+        "stderr": "",
+        "limitation": "Tracked diff only; direct whitespace check separately covers full document"
+      }
+    },
+    {
+      "name": "result_json_required_fields_and_hash",
+      "status": "PASS",
+      "details": "Parsed result JSON; required fields, own two-file scope, requested settings and document SHA-256 verified against saved artifact"
+    }
+  ],
+  "limitations": [
+    "Current work refines documentation only; D13 remains open and implementation status awaiting_decision. No owner approval was inferred.",
+    "Future decision files do not exist. Expected prerequisite decision artifacts are inputs to a future task, not evidence of completed dependencies.",
+    "Root the-playbook-v3.md and the-playbook-v3.1.md are absent. Explicit description brief authorizes documentation despite DRAFT; no onboarding was run.",
+    "Actual model/effort attestation is unavailable; requested values are recorded without claiming verification.",
+    "No product tests, services, Docker/DB, dependency installs, source runtime/secrets or live provider operations were run. Source code itself was not accessed; existing audit evidence was used.",
+    "Runtime boundary/security/race verification is future work. MB4-015 must provide POSIX Make readiness and MB4-021 must provide an appropriate harness before exact runtime commands can be established.",
+    "Only own allowed document and result writes were performed. Other authors work concurrently; global workspace cleanliness is not asserted.",
+    "Result JSON does not contain a self-referential hash; artifactSha256 records the reviewed task document."
+  ],
+  "proposals": [
+    "Future D13 decision record should contain ownership, transaction, event/job and race/fault matrices plus explicit approval of an exact ADR revision.",
+    "Evaluate contacts placement and a single membership/ACL authority across identity/access/conversations; the access path in MB4-027 must be reconciled with architecture without duplicating grants.",
+    "One application transaction context with owning facades, deterministic authority/resource lock order, durable ledger/outbox and post-commit publication remains a proposal pending D13.",
+    "Document milestones A (proposal) and B (owner choice record) affect only the two existing registry-proposed future paths; no DAG, path, rule or product-contract changes were made."
+  ]
+}

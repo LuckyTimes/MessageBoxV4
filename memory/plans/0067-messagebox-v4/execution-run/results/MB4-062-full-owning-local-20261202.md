@@ -1,0 +1,58 @@
+# MB4-062 · Community/group/channel hierarchy
+
+## Done
+
+**BLOCKED по полному объёму FR-009.** На опубликованном AppModule и синтетической PostgreSQL 18.6 подтверждены A09 для существующего child, точное чтение joined pair и переименование существующей WA-группы. Изолированная повторная проверка также установила границы реализации для отсутствующего child, обратного перехода и полного дерева. [Поручение и зависимости](../../../../../.cache/messagebox-v4/MB4-062/full-owning-local-20261202/evidence/provenance.json) · [Карточка](../../tasks/MB4-062.md)
+
+- A09 сохранил исходный scope во время двух параллельных наблюдений. Победитель получил 200 и зафиксировал child с ревизией 2, конкурент получил 409 `VERSION_CONFLICT`. При потере ответа snapshot прочитал child и revision 2, повтор со старой revision завершился до вызова WA. Deferred fault откатил subject и revision вместе. Таймаут доказательства вернул 503 и сохранил revision 1. Отдельный сценарий T10 подтвердил согласованное чтение истории и scope после COMMIT. [HTTP/PG](../../../../../.cache/messagebox-v4/MB4-062/full-owning-local-20261202/evidence/open-community.log) · [T10](../../../../../.cache/messagebox-v4/MB4-062/full-owning-local-20261202/evidence/open-commit.log)
+- Два точечных прогона joined pair дали 4/4. Локальная сессия открыла существующий разрешённый child по идентичности без страницы списка. Текущий iframe прочитал child с тем же subject и revision. В каждом случае исполнена одна последовательность `epoch → joined_pair → epoch`. Совпали PostgreSQL-выборки, в том числе точный local receipt и отдельный provider watermark. Длительность получения и защищённого чтения 2101–2855 мс. Полная матрица также прошла 8/8. [Первый прогон](../../../../../.cache/messagebox-v4/MB4-062/full-owning-local-20261202/evidence/positive-pair.log) · [Повтор](../../../../../.cache/messagebox-v4/MB4-062/full-owning-local-20261202/evidence/positive-pair-repeat.log) · [8 сценариев](../../../../../.cache/messagebox-v4/MB4-062/full-owning-local-20261202/evidence/acceptance.log)
+- HTTP poll с контролируемым native `conversation`-событием вернул 201. В существующей группе изменился только `messaging.subjects.display_name`. Совпали ID диалога, subject, сообщения, имя и идентичность sender/contact, история, responsibility и оба вида прочтения. Из транспортных операций зарегистрированы один poll и один ACK, заголовок прочитан из PostgreSQL перед ACK. [Rename](../../../../../.cache/messagebox-v4/MB4-062/full-owning-local-20261202/evidence/rename-replay-02.log) · [Owning обработчик](../../../../../apps/api/src/modules/messaging/infrastructure/inbound-event-effects.ts#L204)
+
+## Changed
+
+- [Синтетический HTTP/PG сценарий](../../../../../.cache/messagebox-v4/MB4-062/full-owning-local-20261202/workspace/.cache/mb4062-fixture/community-open.mjs) — три проверки открытых критериев. [Preimage](../../../../../.cache/messagebox-v4/MB4-062/full-owning-local-20261202/evidence/community-open.preimage.mjs) · [Diff](../../../../../.cache/messagebox-v4/MB4-062/full-owning-local-20261202/evidence/community-open.patch)
+- [Сценарий rename](../../../../../.cache/messagebox-v4/MB4-062/full-owning-local-20261202/workspace/.cache/mb4062-rename-contact.mjs) — повтор через текущий AppModule. [Preimage](../../../../../.cache/messagebox-v4/MB4-062/full-owning-local-20261202/evidence/rename-contact.preimage.mjs) · [Diff](../../../../../.cache/messagebox-v4/MB4-062/full-owning-local-20261202/evidence/rename-contact.patch)
+- [Оснастка Docker/Make](../../../../../.cache/messagebox-v4/MB4-062/full-owning-local-20261202/verify.sh) и [повтор PostgreSQL](../../../../../.cache/messagebox-v4/MB4-062/full-owning-local-20261202/recheck-db.sh) — точный профиль 078_001 и раздельные журналы.
+- [Пофайловая сверка](../../../../../.cache/messagebox-v4/MB4-062/full-owning-local-20261202/evidence/canonical-inputs-after.sha256) подтвердила 1990 SHA-256 исходных файлов, SQL и тестов между рабочим деревом и снимком. [Саморевью](../../../../../.cache/messagebox-v4/MB4-062/full-owning-local-20261202/evidence/self-review.log)
+
+## Verified
+
+Хост `vladimir-CompName`, корень `/home/vladimir/Documents/MessageBoxV4+/prog`. Системный SSH include отклонён по правам. Хост и cwd подтверждены через `ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes`. Применён `prog/AGENTS.md`. Playbook v3.1 отсутствует. [Host/cwd/HEAD](../../../../../.cache/messagebox-v4/MB4-062/full-owning-local-20261202/evidence/host.log)
+
+В таблице цели запускались из PROG командой `env -i PATH=/usr/bin:/bin /bin/sh .cache/messagebox-v4/MB4-062/full-owning-local-20261202/verify.sh TARGET`. Повтор PostgreSQL запускался через `/bin/sh .cache/messagebox-v4/MB4-062/full-owning-local-20261202/recheck-db.sh`.
+
+| Цель | Результат |
+| --- | --- |
+| `up`, `build` | PostgreSQL 18.6, 90 миграций, 69 FORCE RLS, сборка Contracts/API. [Миграции](../../../../../.cache/messagebox-v4/MB4-062/full-owning-local-20261202/evidence/up.log) · [Сборка](../../../../../.cache/messagebox-v4/MB4-062/full-owning-local-20261202/evidence/build.log) |
+| `open-community`, `open-commit` | 17/17 и 1/1, 0 SKIP. Три из 17 подтверждают фактические отказы по открытым критериям. [HTTP и границы](../../../../../.cache/messagebox-v4/MB4-062/full-owning-local-20261202/evidence/open-community.log) · [COMMIT](../../../../../.cache/messagebox-v4/MB4-062/full-owning-local-20261202/evidence/open-commit.log) |
+| `positive-pair` дважды, `acceptance` | 2/2 + 2/2 и 8/8, 0 SKIP. [Повтор](../../../../../.cache/messagebox-v4/MB4-062/full-owning-local-20261202/evidence/positive-pair-repeat.log) · [Матрица](../../../../../.cache/messagebox-v4/MB4-062/full-owning-local-20261202/evidence/acceptance.log) |
+| `regressions` | 52/52: 38 Media/domain, 13 PostgreSQL CAS/RLS, 1 Messaging ACL. [Повтор](../../../../../.cache/messagebox-v4/MB4-062/full-owning-local-20261202/evidence/regressions-02.log) |
+| `rename-replay`, `web-view` | 1 переименование на HTTP/PG, 22/22 проверки компонента. [Rename](../../../../../.cache/messagebox-v4/MB4-062/full-owning-local-20261202/evidence/rename-replay-02.log) · [Web](../../../../../.cache/messagebox-v4/MB4-062/full-owning-local-20261202/evidence/web-view.log) |
+| `check`, `mb4-api-check`, `api-types` | Типы и lint PROG, включая API tests. [Общий](../../../../../.cache/messagebox-v4/MB4-062/full-owning-local-20261202/evidence/check.log) · [API](../../../../../.cache/messagebox-v4/MB4-062/full-owning-local-20261202/evidence/mb4-api-check.log) · [Типы тестов](../../../../../.cache/messagebox-v4/MB4-062/full-owning-local-20261202/evidence/api-types.log) |
+| `down` | 0 контейнеров, томов и сетей проекта стенда. PostgreSQL с сетью `none`, 0 опубликованных портов, WA fixture на loopback. [Изоляция](../../../../../.cache/messagebox-v4/MB4-062/full-owning-local-20261202/evidence/running-isolation.log) · [Демонтаж](../../../../../.cache/messagebox-v4/MB4-062/full-owning-local-20261202/evidence/recheck-down.log) |
+
+Изначально копирование стенда исключило вложенный `dist` зависимости, из-за чего bootstrap завершился до миграций. Исправлен фильтр копирования. Первый запуск PostgreSQL-регрессий и rename остановился на отсутствии копии предыдущей квитанции `052_002`. Квитанция и предыдущий журнал `078_001` восстановлены в рабочем снимке из точных опубликованных байтов. [Bootstrap 01](../../../../../.cache/messagebox-v4/MB4-062/full-owning-local-20261202/evidence/up-01-missing-dependency-dist.log) · [Регрессии 01](../../../../../.cache/messagebox-v4/MB4-062/full-owning-local-20261202/evidence/regressions.log) · [Rename 01](../../../../../.cache/messagebox-v4/MB4-062/full-owning-local-20261202/evidence/rename.log) · [Коды возврата](../../../../../.cache/messagebox-v4/MB4-062/full-owning-local-20261202/evidence/exit-codes.log)
+
+## Остаток по исходным критериям
+
+| Критерий | Воспроизводимый результат и вход для завершения | Владелец |
+| --- | --- | --- |
+| BE-035, CH-016, OPS-013, UI-028 | Штатный Connections `observe` вернул `authority_unavailable` с 0 вызовов провайдера. `062_001` и CAS/RLS проверены. Для штатных discover/refresh нужны account-bound полный WA-снимок с исчерпанным перечислением до 256, capability `group_hierarchy`, exact membership/link и актуальная topology revision либо invalidation между наблюдением и публикацией. После этого требуется допущенный HTTP-контракт чтения/refresh, stock Media wiring и повтор матрицы поколений, rollback и двух видов квитанций через него. [Проба](../../../../../.cache/messagebox-v4/MB4-062/full-owning-local-20261202/evidence/open-community.log) · [Границы кода](../../../../../.cache/messagebox-v4/MB4-062/full-owning-local-20261202/evidence/owning-boundaries.log) | MB4-049/102 — Connections и native runtime. MB4-062 — Media и HTTP после ввода. |
+| BE-035, QA-028 | Два запроса tenant admin с точным synthetic joined proof для отсутствующего child получили 404. Строки subject/conversation, история, assignment, responsibility и scope сохранили исходное состояние. `CommunityDialogReader` читает существующий target, Conversation Resolve создаёт direct, входящий rename требует существующую conversation. Нужна точно допущенная owning команда Messaging/Access для group child под общими T10/T20/T30/T40. Критерий её приёмки — одна unassigned conversation при двух одновременных запросах и повторе, ноль сообщений и назначений, rollback вместе со scope. [HTTP/PG](../../../../../.cache/messagebox-v4/MB4-062/full-owning-local-20261202/evidence/open-community.log) · [Owning пути](../../../../../.cache/messagebox-v4/MB4-062/full-owning-local-20261202/evidence/owning-boundaries.log) | Messaging/Access и MB4-062. |
+| BE-035, QA-028, UI-028, A08/A09 | После подтверждённого root→child текущий child получил 404 на том же входе при новой revision, 0 provider I/O, scope остался child/2. Действующий контракт принимает целевой child. Нужен именованный допуск обратного перехода с проверкой текущего child как source, actual parent link и отдельной ACL для root как единственного target, atomic replacement и readback revision. [Проба](../../../../../.cache/messagebox-v4/MB4-062/full-owning-local-20261202/evidence/open-community.log) · [Действующий допуск](../dialog-community-open-local-contract-20261201.md) | MB4-083, MB4-062, Messaging/Access. |
+| QA-028, UI-028 | Компонент прошёл 22/22. Полная проверка действующего браузерного маршрута ждёт owning HTTP discover/refresh/open и двустороннего scoped transition. Требуются keyboard expand, одна запись child, фильтры/can_open, unknown/empty/error, child без страницы parent и подавление позднего ответа. [Web](../../../../../.cache/messagebox-v4/MB4-062/full-owning-local-20261202/evidence/web-view.log) · [Квитанция потребителя](MB4-076-page-timeline-b-published-authoritative-sources-pending-20261130.json) | MB4-076/066 после MB4-062 и MB4-083. |
+
+Боевые аккаунты, подключения, production и cutover отложены владельцу. Provenance исходного V3 сохранён по предыдущим audit receipts на `c5148946340d06c9549ea3a539daab723c88fad5`. [Provenance](../../../../../.cache/messagebox-v4/MB4-062/full-owning-local-20261202/evidence/provenance.json)
+
+## Memory
+
+Новая именованная квитанция MB4-062 в `execution-run/results`. Учёт ведёт координатор.
+
+## Noticed, not fixed
+
+Причина исторического `null` в широкой joined-pair матрице остаётся неизвестной. В свежей проверке на текущих байтах матрица прошла 8/8.
+PostgreSQL ACL-тест вывел предупреждение об одновременных запросах одного клиента. Тест завершился успешно. [Журнал](../../../../../.cache/messagebox-v4/MB4-062/full-owning-local-20261202/evidence/regressions-02.log)
+
+## Questions
+
+Нет.

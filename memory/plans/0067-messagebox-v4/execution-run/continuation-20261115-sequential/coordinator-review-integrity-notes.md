@@ -1,0 +1,3 @@
+2026-11-16 coordinator handoff integrity:
+Once a coordinator review is referenced by SHA in worker plan/manifest, keep its bytes immutable. terminalClosed=false is the historical state at review time, not a live session flag. Store later close receipts in a separate dated closure/launch record. Do not mutate a hash-bound review just to flip terminalClosed.
+MB4-102-expanded-r2-static-coordinator-review.json exact snapshot SHA c5f1769185cd769f0ed6df4369c59f63d3f9dcb82ddbd5386f17b9e88f1dd771 restored after an accidental close-marker update. The later marker is preserved in MB4-102-expanded-r2-static-review-closure-record.json, and actual closure also in metadata002-launch. Current source references remain valid. No product/runtime artifact changed.

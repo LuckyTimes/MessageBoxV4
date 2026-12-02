@@ -1,0 +1,208 @@
+{
+  "task": "MB4-042",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+/prog",
+  "stage": "A",
+  "implementation": "read_only_preview",
+  "fullTaskDone": false,
+  "stageB": "not_run_separate_gate",
+  "liveChecksDeferred": true,
+  "playbookPresent": false,
+  "route": {
+    "method": "GET",
+    "path": "/api/v1/subjects/:id/deletion-preview",
+    "scope": "local_cookie_tenant_admin",
+    "availableOperations": [],
+    "channelLabel": null
+  },
+  "inputs": [
+    {
+      "path": "memory/plans/0067-messagebox-v4/tasks/MB4-042.md",
+      "sha256": "25ec85fd4e647228185cd9f468608fd2b29361cd33c27fa0003ebc79c5a0caa1"
+    },
+    {
+      "path": "memory/plans/0067-messagebox-v4/execution-run/continuation-20261115-sequential/owner-stage-a-api-worker-20261126.json",
+      "sha256": "a2c70064aa2165a23a5541ec9e74dbf1299e2fd01892dfefcd42caa3c67d0b04"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-042/20261126-stage-a-proposal/report.md",
+      "sha256": "de92999fae68a59fb1e777b253f76b7c1b49ab358c5a9c0772fd35345d3112e9"
+    }
+  ],
+  "sourceFiles": [
+    {
+      "path": "apps/api/src/modules/messaging/domain/dialog-delete.ts",
+      "sha256": "78f7b1b0d5cf06cc2025b2f7d224109f1108500ba3cec80be46764efbc1f9638"
+    },
+    {
+      "path": "apps/api/src/modules/messaging/application/dialog-delete.ts",
+      "sha256": "ab3a7ee9cda4d11160313793a68479a32bee80fa2e57cf888c67bec10c2a5df7"
+    },
+    {
+      "path": "apps/api/src/modules/messaging/infrastructure/dialog-delete-adapter.ts",
+      "sha256": "af60f58905c1e80f5740eec3a99f2e4f262f8874dfa2b8a92b66946ffaf934fe"
+    },
+    {
+      "path": "apps/api/src/modules/messaging/presentation/dialog-delete.controller.ts",
+      "sha256": "bc9f6f13af8509aeb15e6db96be784502333dfe16364bbaa912c2dda50ecebab"
+    },
+    {
+      "path": "apps/api/src/modules/messaging/messaging.module.ts",
+      "sha256": "da755ef49a1f70907d5afcb2ef2615a2978a4eed1ab1f158e7a88ffe62d49ed0"
+    },
+    {
+      "path": "packages/contracts/src/messagebox/dialog-delete.ts",
+      "sha256": "546ade8a05d79f4d837ecd08f419d35a064c14e74fc46f42f60f3fffe1533346"
+    },
+    {
+      "path": "packages/contracts/src/index.ts",
+      "sha256": "c93c46dcc186a54e8656283482e63b486ccc515766ba236f8e337793ff660c3e"
+    }
+  ],
+  "namedStageAWriteCheck": "PASS",
+  "report": {
+    "path": ".cache/messagebox-v4/MB4-042/20261127-stage-a-preview/report.md",
+    "sha256": "cc3b3c39c2af503c4ee9c53c6cfb2143f10c5f9c71d61ff688489becfb76943e"
+  },
+  "verification": {
+    "build": {
+      "status": "PASS",
+      "evidence": {
+        "path": ".cache/messagebox-v4/MB4-042/20261127-stage-a-preview/api-build-final.log",
+        "sha256": "22a695277198a4353de00eada1252bbdc8dcb9c1b3a64843e98f91a6b5fc9a2a"
+      }
+    },
+    "syntheticHttp": {
+      "passed": 12,
+      "failed": 0,
+      "scenarios": [
+        "MessagingModule registers the GET preview controller",
+        "admin receives canonical no-store preview under ordered shared fences",
+        "archived preview reflects new generation and closed session",
+        "canonicalization ignores channel input order and UUID case and includes revisions",
+        "manager is denied before repository read",
+        "supervisor is denied before repository read",
+        "foreign tenant receives the same unavailable result",
+        "missing cookie and out-of-purpose bearer are denied",
+        "ID, query and body validation reject invalid requests",
+        "account-set change denies preview before account read",
+        "incomplete account metadata fails closed",
+        "authority revalidation after account read suppresses the response"
+      ],
+      "status": "PASS",
+      "boundary": "compiled controller, use case, local cookie transport, DTO and exception filter with synthetic authority, transactions and repositories",
+      "evidence": {
+        "path": ".cache/messagebox-v4/MB4-042/20261127-stage-a-preview/self-check-final.log",
+        "sha256": "9b8989deedca117641a4950607673a2574a6d3f90aed64746cf33760dc38c03f"
+      },
+      "script": {
+        "path": ".cache/messagebox-v4/MB4-042/20261127-stage-a-preview/self-check.mjs",
+        "sha256": "8dfb4d00f7702ee12c2e5b8f544cf6cb58b51d5136b09b16448abc83349ad42f"
+      }
+    },
+    "domainRegressions": {
+      "passed": 65,
+      "failed": 0,
+      "skipped": 0,
+      "runs": [
+        {
+          "name": "dialog-sessions",
+          "passed": 20,
+          "evidence": {
+            "path": ".cache/messagebox-v4/MB4-042/20261127-preview-dialog-sessions/summary.json",
+            "sha256": "029390d584bf03310a5d470684028139f2d3fa488559403985f67870d9669e8f"
+          }
+        },
+        {
+          "name": "history",
+          "passed": 15,
+          "evidence": {
+            "path": ".cache/messagebox-v4/MB4-042/20261127-preview-history/summary.json",
+            "sha256": "d0a03354ccd2106e7b8097089df8abe1e7e90916f72c56449e09de0ec2aff865"
+          }
+        },
+        {
+          "name": "inbound-ingest",
+          "passed": 30,
+          "evidence": {
+            "path": ".cache/messagebox-v4/MB4-042/20261127-preview-inbound-ingest/summary.json",
+            "sha256": "ba1b33195e786791c5de5e87b2d6c23a8229a62f05d8bd876812eab57a77ee5b"
+          }
+        }
+      ]
+    },
+    "scopedLint": {
+      "status": "PASS",
+      "files": [
+        "apps/api/src/modules/messaging/domain/dialog-delete.ts",
+        "apps/api/src/modules/messaging/application/dialog-delete.ts",
+        "apps/api/src/modules/messaging/infrastructure/dialog-delete-adapter.ts",
+        "apps/api/src/modules/messaging/presentation/dialog-delete.controller.ts",
+        "apps/api/src/modules/messaging/messaging.module.ts",
+        "packages/contracts/src/messagebox/dialog-delete.ts",
+        "packages/contracts/src/index.ts"
+      ],
+      "evidence": {
+        "path": ".cache/messagebox-v4/MB4-042/20261127-stage-a-preview/lint-scoped.log",
+        "sha256": "b5e30ed76c392d78145754d0a60d3c62aa2090f46daa3701e2375fc997bf3899"
+      }
+    },
+    "contractsCheck": {
+      "status": "PASS",
+      "evidence": {
+        "path": ".cache/messagebox-v4/MB4-042/20261127-stage-a-preview/contracts-check.log",
+        "sha256": "55065f87ac21bb1a39c86ea66d0ad0f68bd0a4febbe231a7033f0f28c7002e5b"
+      }
+    },
+    "apiCheck": {
+      "status": "FAIL",
+      "productTypecheck": "PASS",
+      "testTypecheck": "FAIL",
+      "fixtureErrors": [
+        "apps/api/test/fixtures/attachment-workflows.ts",
+        "apps/api/test/fixtures/call-control-http.ts",
+        "apps/api/test/fixtures/membership-self-mutation-fault.ts",
+        "apps/api/test/fixtures/revocation.ts",
+        "apps/api/test/fixtures/tenant-infrastructure-subject.ts",
+        "apps/api/test/fixtures/tenant-infrastructure.ts"
+      ],
+      "evidence": {
+        "path": ".cache/messagebox-v4/MB4-042/20261127-stage-a-preview/api-check.log",
+        "sha256": "e9bd7dfd68a171a42b7a3fe725614dd47f3aac9b67f5ab63a8a390c5809a5f37"
+      }
+    },
+    "globalCheck": {
+      "status": "FAIL",
+      "typecheck": "PASS",
+      "lintErrorsOutsideScope": 39,
+      "lintFiles": [
+        "apps/web/src/features/contacts-ui/ui/View.spec.tsx",
+        "apps/web/src/features/contacts-ui/ui/contacts-ui.fixture.tsx",
+        "memory/plans/0067-messagebox-v4/dashboard/graph-layout.js",
+        "memory/plans/0067-messagebox-v4/dashboard/graph.js",
+        "memory/plans/0067-messagebox-v4/dashboard/task-status.js",
+        "memory/plans/0067-messagebox-v4/dashboard/tasks-data.js"
+      ],
+      "evidence": {
+        "path": ".cache/messagebox-v4/MB4-042/20261127-stage-a-preview/check-final.log",
+        "sha256": "2ad3711ee993f12470fecff857d8691b55a2fdd37fe503c3b597338cd600c062"
+      },
+      "priorAttempt": {
+        "path": ".cache/messagebox-v4/MB4-042/20261127-stage-a-preview/check.log",
+        "sha256": "a7819b1a205118fc92dbbbcfed156392019534a2f7690ee717f53eb5aa1aec36"
+      }
+    },
+    "productHttpDbAcceptance": "NOT_RUN",
+    "migrations": "NOT_RUN",
+    "browser": "NOT_RUN"
+  },
+  "handoff": {
+    "MB4-035": "own archive closure and explicit resume with atomic generation change, fresh ACL and idempotent replay",
+    "MB4-038": "read archived history under existing ACL, invalidate stale cursors and coordinate historical attachment generation with MB4-058",
+    "MB4-020": "own destructive NOWAIT opt-in",
+    "MB4-040/047": "own ledger result interpretation and proven-unsent/unknown reconciliation under fence",
+    "MB4-048": "own fresh inbound recovery and late replay fence",
+    "MB4-065": "own Messaging call-history purge participant",
+    "MB4-072": "consume preview with empty capabilities; full UX acceptance remains open"
+  }
+}

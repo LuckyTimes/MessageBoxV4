@@ -1,0 +1,37 @@
+{
+  "task": "MB4-071",
+  "status": "BROWSER4_APPLIED_FORMAT_PASS_ESLINT1_TWO_IMPORT_BOUNDARY_FINDINGS_STOP",
+  "at": "2026-11-12T15:54:54.970003+00:00",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "format": {
+    "exit": 0,
+    "log": {
+      "path": "prog/.cache/messagebox-v4/MB4-071/resume-20261112/P0-runtime/browser-format-1.log",
+      "sha256": "1d4d56d877a1ae2ae3577b8ac25c9acdf64034c459f15233d6060c284b7030ef"
+    },
+    "physicalLines": {
+      "contacts-json.spec.ts": 202,
+      "playwright.config.ts": 26,
+      "messagebox-browser.mjs": 295,
+      "messagebox-browser-specs.mjs": 5
+    }
+  },
+  "eslint": {
+    "exit": 2,
+    "log": {
+      "path": "prog/.cache/messagebox-v4/MB4-071/resume-20261112/P0-runtime/browser-eslint-1.log",
+      "sha256": "fd82bd3af7db15c1085feba07cb5c6e688347e8f3b3be5b16fbf0519760f3483"
+    },
+    "findings": "Exactly two no-restricted-imports findings at browser spec1:1 and2:1 for deep relative type imports ../../src/shared/api/contact-json and ../../src/shared/api. Other3 paths zero findings.",
+    "proposal": "Replace ONLY these2 type import statements with one public import type {ContactResponse,ContactResponseKind,AccessScope,Credentials} from #shared/api. All4 types are already actually exported by existing public index. Actual runtime Vite module imports/case bodies unchanged. Provenance AST already recognizes #shared/api and will traverse same real index/decoder/http-client sources. No new file or API/helper export."
+  },
+  "currentSpec": {
+    "path": "prog/apps/web/test/browser/contacts-json.spec.ts",
+    "sha256": "e6f019fe87ea8504ee794e00b43bc416b2d6e3e8aca33e098004a1511d440abd"
+  },
+  "typecheck": "NOT_RUN after first ESLint failure",
+  "unit30": "NOT_RUN",
+  "browser5": "NOT_RUN",
+  "next": "Root exact single-spec type-import correction GO; formatter/lint thatspec only then current web typecheck. Preserve first failure; no successful old tests repeated."
+}

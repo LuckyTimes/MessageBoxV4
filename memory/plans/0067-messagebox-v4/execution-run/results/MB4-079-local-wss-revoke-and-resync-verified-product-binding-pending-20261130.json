@@ -1,0 +1,130 @@
+{
+  "task": "MB4-079",
+  "at": "2026-11-30T02:01:07.841912+00:00",
+  "status": "blocked",
+  "scopedStatus": "done",
+  "executorOutcome": "DONE_LOCAL_WSS_REVOKE_RESYNC_PRODUCT_BINDING_AND_COMBINED_CLEANUP_PENDING",
+  "host": "vladimir-CompName",
+  "sshHost": "taskstree-local",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "gitRoot": "/home/vladimir/Documents/MessageBoxV4+/prog",
+  "requestedSession": {
+    "model": "gpt-6.2-sol",
+    "reasoning": "high",
+    "tier": "standard",
+    "attested": false
+  },
+  "evidence": {
+    "path": "prog/.cache/messagebox-v4/MB4-079/local-wss-revoke-and-resync-evidence-20261130/report.md",
+    "sha256": "95f0c9f2434ff4e58bcfaed2157ec8934a0fcf6a8c2694adaa5520309b81dce0"
+  },
+  "browserEvidence": {
+    "path": "prog/.cache/messagebox-v4/MB4-079/local-wss-revoke-and-resync-evidence-20261130/runs/pagewss02/browser/results.json",
+    "sha256": "6abc0ed4f42d73380435da111849fbfab05cb9366c7e5d80b95046e467f9f8ed"
+  },
+  "review": {
+    "path": "prog/.cache/messagebox-v4/MB4-079/local-wss-revoke-and-resync-evidence-20261130/self-review.md",
+    "sha256": "b4d3b9927e434e079397ec5fb6eabf45bd72eb2bc161cc41aef692fb141c7a24"
+  },
+  "fixtures": {
+    "web": "MB4-079 K80 build-published",
+    "api": "MB4-053 wss11 AppModule",
+    "migration": "042_001",
+    "broker": "Centrifugo 6.9.6",
+    "browserWiring": "synthetic",
+    "targetDisconnect": "synthetic broker API after owning revoke"
+  },
+  "cases": [
+    {
+      "name": "isolated-cabinets-and-hint-triggered-Page-read",
+      "status": "PASS",
+      "scopes": 2,
+      "ownHints": [
+        1,
+        1
+      ],
+      "foreignHints": 0,
+      "foreignProof": 403
+    },
+    {
+      "name": "lost-hint-and-real-broker-restart",
+      "status": "PASS",
+      "droppedHints": 1,
+      "closeCode": 3001,
+      "reauth": 200,
+      "recovery": "resync",
+      "replayedHints": 0,
+      "restoredBrokerMissedPreview": true,
+      "authoritativeSessionReads": 1
+    },
+    {
+      "name": "cabinet-change-retires-old-subscription",
+      "status": "PASS",
+      "logoutStatus": 200,
+      "closeCode": 1000,
+      "oldProofAfterLogout": 401,
+      "oldProofInC": 403,
+      "newChannel": true
+    },
+    {
+      "name": "owning-membership-revoke-and-targeted-WSS-disconnect",
+      "status": "PASS",
+      "revoke": 200,
+      "brokerDisconnect": 200,
+      "closeCode": 3503,
+      "deniedProof": 401,
+      "otherScopeConnected": true,
+      "protectedProjectionRemoved": true,
+      "recoveryProductMutations": 0
+    }
+  ],
+  "productionCodeChanged": false,
+  "remaining": [
+    {
+      "codes": [
+        "QA-023",
+        "FR-007",
+        "INT-012"
+      ],
+      "owners": [
+        "MB4-053 Realtime",
+        "D05 Gateway",
+        "MB4-079 Web"
+      ],
+      "condition": "Штатные issuer/signing, WSS ingress, browser binding и целевой автоматический disconnect после revoke."
+    },
+    {
+      "codes": [
+        "INT-012",
+        "UI-043",
+        "FR-021"
+      ],
+      "owners": [
+        "MB4-075",
+        "MB4-077",
+        "MB4-029",
+        "MB4-053"
+      ],
+      "condition": "Совместный revoke/expiry с Media/Blob/Range, записью, Call mic/lease и поздними ответами."
+    },
+    {
+      "codes": [
+        "UI-043",
+        "FR-027"
+      ],
+      "owners": [
+        "MB4-072",
+        "MB4-074",
+        "MB4-077"
+      ],
+      "condition": "Durable readback send/delete/call после демонтажа проекции и transfer → cleanup."
+    }
+  ],
+  "priorEvidence": [
+    "execution-run/results/MB4-079-mobile-refresh-selection-scroll-fix-published-20261130.json",
+    "execution-run/results/MB4-079-protected-page-freshness-published-wss-pending-20261130.json",
+    "execution-run/results/MB4-053-owning-realtime-delivery-published-runtime-broker-pending-20261130.json"
+  ],
+  "workflow": "execution-run/owner-executor-self-review-20261129.md",
+  "realChecks": "deferred_to_owner"
+}

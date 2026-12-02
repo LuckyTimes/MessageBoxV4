@@ -1,0 +1,158 @@
+{
+  "task": "MB4-102",
+  "status": "TG_PHASE_A_PRODUCER_RESULT_READY_FOR_009_021_REVIEW",
+  "taskComplete": false,
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "bundle": {
+    "path": "prog/.cache/messagebox-v4/MB4-102/ssh-resume-20261111/derived-fixtures/telegram/bundle.json",
+    "sha256": "8c40f05eca3ab1d88703222dee2ca7f85097dd6c9a99b88236febcc6b87b6d38",
+    "bytes": 76870
+  },
+  "image": {
+    "id": "sha256:76e2203da0b71752165e135e7e51284e58acec6e66edfb7bfffccb018eff8b8a",
+    "platform": "linux/amd64",
+    "base": "python:3.12.12-slim-bookworm@sha256:593bd06efe90efa80dc4eee3948be7c0fde4134606dd40d8dd8dbcade98e669c",
+    "baseChildPinFrom009": "sha256:2986c55feb36e6cae00fa1fefb454283e4b33f35e75ff8bdd123b134130be301",
+    "baseChildIndependentManifestCheckThisTurn": false,
+    "dockerfile": {
+      "path": "prog/docker/providers/telegram-fixture.Dockerfile",
+      "sha256": "2f50310759bae35391093674b8abef62fb9805cc2a084ad0be27aba632952a45",
+      "bytes": 1192
+    },
+    "inspect": {
+      "path": "prog/.cache/messagebox-v4/MB4-102/ssh-resume-20261111/derived-fixtures/telegram/image-inspect.json",
+      "sha256": "1c018e38bb3901033a8dc1a10874bf3bd248ab839beac2c82ebd8b3530436c55",
+      "bytes": 3083
+    },
+    "config": {
+      "path": "prog/.cache/messagebox-v4/MB4-102/ssh-resume-20261111/derived-fixtures/telegram/context/fixture-config.json",
+      "sha256": "ffd1c3542d5ad1f75b231f31bb9632580009e4c6121bc61064ac8f3a5d7f526b",
+      "bytes": 18327
+    }
+  },
+  "checks": {
+    "archiveCount": 25,
+    "archiveSizesAndFullSha": true,
+    "buildExit": 0,
+    "offlinePipCheck": true,
+    "runtimeVersionAssertions": 23,
+    "nativeImportModules": [
+      "aiohttp",
+      "telethon",
+      "pytgcalls",
+      "ntgcalls"
+    ],
+    "probeActualContainerExit": 0,
+    "probeAttachExit": 0,
+    "probeStderrBytes": 0,
+    "cleanupRemovedExactCID": true,
+    "currentContextHashEntries": 126,
+    "contextMismatches": [],
+    "pythonRuntimeCollectedCases": 0,
+    "suiteCasesExecuted": 0,
+    "range206Exercised": false
+  },
+  "commands": [
+    {
+      "command": "make -C prog mb4-native-telegram-context RUN_ID=MB4-102-tg-context-r1",
+      "outcome": "PASS context125/dependencyArtifactsReadyfalse"
+    },
+    {
+      "command": "make -C prog mb4-native-telegram-acquire RUN_ID=MB4-102-tg-acquire-r1",
+      "outcome": "ENVIRONMENT_FAIL actualcontainer1,bridgeerrno101"
+    },
+    {
+      "command": "make -C prog mb4-native-telegram-acquire RUN_ID=MB4-102-tg-acquire-r2",
+      "outcome": "HELPER_PREFLIGHT_FAIL beforeDocker"
+    },
+    {
+      "command": "make -C prog mb4-native-telegram-acquire RUN_ID=MB4-102-tg-acquire-r3",
+      "outcome": "TRANSPORT_FAIL actualcontainer1/socketreadtimeout;20archivespreserved"
+    },
+    {
+      "command": "make -C prog mb4-native-telegram-acquire RUN_ID=MB4-102-tg-acquire-r4",
+      "outcome": "PASS25archive sizes/fullSHA actualcontainer0 cleanup0"
+    },
+    {
+      "command": "make -C prog mb4-native-telegram-build RUN_ID=MB4-102-tg-build-r1",
+      "outcome": "PASS offlineexact25 dependencyinstallation+pipcheck+immutableimage"
+    },
+    {
+      "command": "make -C prog mb4-native-telegram-probe RUN_ID=MB4-102-tg-probe-r1",
+      "outcome": "PASS guarded23versions+4actualimports;container0/attach0/cleanup;NOTcodec/hook acceptance"
+    }
+  ],
+  "currentChangedPaths": [
+    {
+      "path": "prog/Makefile",
+      "sha256": "e25cba6914c37725c0984031a0b961bd16712942684e31966d4a24fa10f6662f",
+      "bytes": 17211
+    },
+    {
+      "path": "prog/docker/providers/telegram-fixture.Dockerfile",
+      "sha256": "2f50310759bae35391093674b8abef62fb9805cc2a084ad0be27aba632952a45",
+      "bytes": 1192
+    }
+  ],
+  "ownedCacheRoot": "prog/.cache/messagebox-v4/MB4-102/ssh-resume-20261111/derived-fixtures/telegram",
+  "entrypoint": {
+    "argv": [
+      "python",
+      "-I",
+      "/fixture/fixture.py"
+    ],
+    "allowedModes": [
+      "collect",
+      "run",
+      "probe"
+    ],
+    "imageDefaultMode": "collect",
+    "runtimeEntrypointSource": {
+      "path": "prog/.cache/messagebox-v4/MB4-102/ssh-resume-20261111/derived-fixtures/telegram/fixture.py",
+      "sha256": "b1dcf58883d9c7ed8d81467992104230ababa3a981e9996441de071f671b119a",
+      "bytes": 9884
+    },
+    "collectorExecuted": false,
+    "testExecutionCases": 0,
+    "expectedStaticCases": 95,
+    "expectedSuite": {
+      "path": "prog/.cache/messagebox-v4/MB4-102/ssh-resume-20261111/derived-fixtures/telegram/expected-suite.json",
+      "sha256": "2043061ac94f6bf6e7038b7ea9d3d417f76e8bd5cf98dc5a758cbd50c1bdbbe6",
+      "bytes": 8781
+    },
+    "sourceManifestSha256": "a92c9cd1c4d1f813722e1516eea566103d42e3fcb9bdd4f7bb5b04cefd6bb883",
+    "configSha256": "ffd1c3542d5ad1f75b231f31bb9632580009e4c6121bc61064ac8f3a5d7f526b",
+    "denyStatus": {
+      "path": "prog/.cache/messagebox-v4/MB4-102/ssh-resume-20261111/derived-fixtures/telegram/deny-status.json",
+      "sha256": "8d676b3bd6f94947bb57cac38a00dc20dc60e060aaefc6b61e6def5de3c38030",
+      "bytes": 79
+    }
+  },
+  "independent009Review": {
+    "path": "prog/memory/plans/0067-messagebox-v4/execution-run/ssh-resume-20261111/MB4-009-TG-artifact-review.json",
+    "sha256": "40f6a16234827ecd8a047abc03efa4d0d4d9a4294a1b1dab7c85b2c082a70ec9",
+    "bytes": 128349
+  },
+  "history": {
+    "acquireR1": "Dockerbridge errno101; actualexit1/AutoRemove confirmed;0archives",
+    "acquireR2": "helperPOSIX dollar preflight defect;exit2 beforeDocker/fetch;fixed,notlost",
+    "acquireR3": "hostnetwork20archives then socketreadtimeout;actualexit1,cleanup0;oldfinallyremovedpartial,notadopted",
+    "acquireR4": "same25pins,persistentpartialguard;all25fullsizeSHA;native42000KiB started0 andcompleted42618265; no actual206 response used;exit0cleanup0",
+    "utilityErrors": "Historicalmetadata summary AttributeError and JS template parsing preparation errors retained in priorreadiness/preparation and this turn; no provider runtime side effects, no counter reset"
+  },
+  "limitations": [
+    "This is one TG internal native fixture producer milestone, not full102 or full009.",
+    "Import/versionprobe is not fullELF/ABI/CPU/PCM/codec/privatehook failure acceptance; four imports do not prove allprovider capabilities.",
+    "95case IDs remain sourceAST expectations;021 must independently collect exact actual IDs beforeexecution and rejectzero/extra/skip/error/timeout/signal.",
+    "Source/relink/buildflags obligations for LGPLNTgCalls/PyTgCalls/FFmpeg/WebRTC/OS closure remain explicit009 gates. Native notices are not independent source distribution proof.",
+    "/fixture/notices contains historical frozen source metadata including rejectedaiohttp3.13.2 provenance; installedaiohttp3.14.5 actualwheel is in artifactmanifest and site-packages. Historicalmetadata is not claimed installed.",
+    "OptionalTGOpenAPI schema branch unexercised because separatelyreviewed /contracts/openapi.json notacquired; do notclaimcontractschema validation.",
+    "Range resume strict206/200 rejection is implemented/staticparsed; successfularchive transfer r4 usedstart0, so no actual206behavioral acceptance claim.",
+    "MAX/WA packaging, productioncontroller,055tunnels/namespace/DNS/mountorder/singlewriter,live103/cutover remainowning tasks/stages.",
+    "Buildhelpers/docs/logs persistedonlylocalproject; no sharedregistry/status closure claimed."
+  ],
+  "runtimeLease": "RELEASED after immutable TG bundle/result; no further sharedMake/Docker/runtime until next coordinatorGO",
+  "nextStage": "021 finiteTGcollector/dispatch consumes exactimage/proof/config/suite;102 may prepare MAXphaseB read-only/owncache proposal separately",
+  "memory": "Onlyownreadiness/preparation/result andowncache; sharedregistry/dashboard/status coordinator-owned"
+}

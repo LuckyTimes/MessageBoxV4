@@ -1,0 +1,132 @@
+{
+  "task": "MB4-027",
+  "owner": "/root/ssh_mb4_027",
+  "status": "STOPPED_OWNER_REQUEST",
+  "at": "2026-11-11T19:48:48.547079+00:00",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "actualChangedPaths": {
+    "prog/apps/api/src/modules/access/application/access-policy.ts": "2b11d01481e8c6549b72ea94b98ec590bc5b9d5d98bfd7678705c1cd7931bc3a",
+    "prog/apps/api/src/modules/access/application/access-context.ts": "c0989d10e09f18af438abbf3b033d5d326bc83be117930c56527793e1ed5873a",
+    "prog/apps/api/src/modules/access/infrastructure/access-policy-adapter.ts": "f0c6422a017e8a9d1c440e8cd4c9116edebf5d731487e2bee44a6ca1719dced8",
+    "prog/apps/api/test/integration/user-group-policy-read-permission.spec.ts": "6c7e8f6195a840b5bdc15c5afd41fa457ea03a33bcdb9e672b1ba26047b5d13a",
+    "prog/apps/api/test/integration/session-resource-authority.spec.ts": "3dfca4fd2a9a985a8b52fa92f18fd575701b2f00cddf8277cf53e38c7bf854a9"
+  },
+  "baseline": "prog/.cache/messagebox-v4/MB4-027/ssh-policy-resource/before.json",
+  "implementation": "Exact3productionpaths: finite user_group_policy_read, shared target LockMode, exact readonly owner exemption. New read permission matrix authored. Session actual account_assignment_states prerequisite seeded. Not accepted/tested yet.",
+  "checks": [
+    {
+      "check": "Scopedformatter on5paths",
+      "status": "PASS",
+      "logs": [
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-027/ssh-policy-resource/format-1.log",
+          "sha256": "6bb5f0ba83b88c2e3b8b19ac44bcc241d83939f1ce1e6b60db873cdf24d15e81"
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-027/ssh-policy-resource/format-2.log",
+          "sha256": "e0ac5dee0865d07a58b9ee72e6acf38f1578369ac2fa786386938b2f06a81df8"
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-027/ssh-policy-resource/format-3.log",
+          "sha256": "e84a4c2e803a87cee2c155784eea2e54bba9fee93475fa91e65a06c20e1fcd8e"
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-027/ssh-policy-resource/format-4.log",
+          "sha256": "70dcf5dadb0bd6b35365b20ec1727d327db84c1117d7db06689a342a82600ef5"
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-027/ssh-policy-resource/format-5.log",
+          "sha256": "0425a91a6d6bb2fd1ca04bb2de4dd4a6591d1b70e30aee923816eb577de86335"
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-027/ssh-policy-resource/format-6.log",
+          "sha256": "90f4feefc05e19ee3318429524580a5bbeedf1284a9985d1f80b58dad81f452f"
+        }
+      ]
+    },
+    {
+      "check": "mb4-api-check first attempt",
+      "status": "FAIL",
+      "toolSession": 90432,
+      "toolExit": 130,
+      "log": "prog/.cache/messagebox-v4/MB4-027/ssh-policy-resource/api-check-1.log",
+      "sha256": "f3daf8439e8c4af7ee7d6b33c7888200e88b06b50507456af49de56a09ffc2a0",
+      "logTail": [
+        "make: Entering directory '/home/vladimir/Documents/MessageBoxV4+/prog'",
+        "docker compose --project-name messageboxv4 -f compose.yaml --env-file /dev/null run --rm --no-deps tools pnpm --filter @app/api --fail-if-no-match run typecheck",
+        "time=\"2026-11-11T22:47:22+03:00\" level=warning msg=\"Found orphan containers ([messageboxv4-fixture-web-1 messageboxv4-fixture-api-1 messageboxv4-fixture-web-dev-1]) for this project. If you removed or renamed this service in your compose file, you can run this command with the --remove-orphans flag to clean it up.\"",
+        "$ tsc --noEmit -p tsconfig.json",
+        "docker compose --project-name messageboxv4 -f compose.yaml --env-file /dev/null run --rm --no-deps tools pnpm exec tsc --noEmit -p apps/api/tsconfig.test.json",
+        "time=\"2026-11-11T22:47:29+03:00\" level=warning msg=\"Found orphan containers ([messageboxv4-fixture-web-1 messageboxv4-fixture-api-1 messageboxv4-fixture-web-dev-1]) for this project. If you removed or renamed this service in your compose file, you can run this command with the --remove-orphans flag to clean it up.\"",
+        "docker compose --project-name messageboxv4 -f compose.yaml --env-file /dev/null run --rm --no-deps tools pnpm exec eslint apps/api",
+        "time=\"2026-11-11T22:47:38+03:00\" level=warning msg=\"Found orphan containers ([messageboxv4-fixture-web-1 messageboxv4-fixture-api-1 messageboxv4-fixture-web-dev-1]) for this project. If you removed or renamed this service in your compose file, you can run this command with the --remove-orphans flag to clean it up.\"",
+        "",
+        "/workspace/apps/api/test/integration/user-group-policy-read-permission.spec.ts",
+        "  187:9  error  Unsafe argument of type `any` assigned to a parameter of type `Promise<unknown>`  @typescript-eslint/no-unsafe-argument",
+        "",
+        "✖ 1 problem (1 error, 0 warnings)",
+        "",
+        "",
+        "make: *** [Makefile:144: mb4-api-check] Error 1",
+        "make: Leaving directory '/home/vladimir/Documents/MessageBoxV4+/prog'"
+      ],
+      "productionTypes": "PASS",
+      "testTypes": "PASS",
+      "wholeApiLint": "FAIL",
+      "actualMakeExit": 1,
+      "toolExitMeaning": "Cancellation returned130, but saved remote log proves make already finished with lint exit1.",
+      "failure": "Newspec187:9 Reflect.apply has any return passed into typed Promise<unknown> denied helper; no-unsafe-argument."
+    },
+    {
+      "check": "New read permission matrix35cases",
+      "status": "NOT_RUN"
+    },
+    {
+      "check": "Affected existing access-policy15/membership-list13",
+      "status": "NOT_RUN"
+    },
+    {
+      "check": "Actual session-resource10cases",
+      "status": "NOT_RUN"
+    },
+    {
+      "check": "Final source snapshot/diff/staticchecks",
+      "status": "NOT_RUN"
+    }
+  ],
+  "stopActions": {
+    "toolSession90432": "Ctrl-C returned exit130",
+    "remoteMakesSignalled": [],
+    "ownedContainersStopped": []
+  },
+  "processesAndLeases": {
+    "ownActiveProjectCommands": "none after cancellation/own-container stop",
+    "sourceLease": "released by pause; no further writes",
+    "apiDbRuntimeLease": "released by pause; coordinator owns metadata",
+    "compiledSnapshot": "previous808pins precede these3sourceedits, not current fornew027source"
+  },
+  "attempts": {
+    "newReadSpecRuntime": 0,
+    "sessionResourceRuntime": 0,
+    "affectedPermissionRuntime": 0,
+    "apiQuality": 1,
+    "apiQualityInterrupted": 0,
+    "apiQualityFailed": 1,
+    "formatterInvocations": "Five initial paths plus5same-new-spec formatting refinements; no test execution failures",
+    "history": "Old readiness0869.../integrationproposalbd68.../accepted permission15+13 history retained, no attempt reset."
+  },
+  "unfinished": [
+    "Current formatted new spec has303physical/299nonblanknoncommentlines; review strict physical<=300 requirement before final gate, preferably remove3emptylines without dropping assertions.",
+    "Production/test types PASS; wholeAPIlint FAIL once at newspec187:9: Reflect.apply return typed any to Promise<unknown> helper. No fix after ownerpause.",
+    "No new runtime matrix executed; no claim productPASS or full027Done.",
+    "No integrationI1/I2 implementationGO; source remains untouched there."
+  ],
+  "nextStep": "Only on explicit owner resume and root renewedAPI/DB/sourceGO: independently hostname/pwd+AGENTS; read thishandoff; fix new spec unsafe Reflect.apply assertion by direct expect(...).rejects without casting/weakening rules; resolve303physical spec size within5paths; APIcheck second attempt; execute new read35+affected15+13+session10 using uniqueRUN_ID/approvedseed; preserve attempts and stop after3failures; report exactsource/evidencepins. Never auto-resume from coordinator status.",
+  "notPerformed": [
+    "commit/push/live/cutover",
+    "sharedqueue/dashboard/status orRootMake/runners edits",
+    "VM project operations",
+    "new tests/checks after ownerpause"
+  ]
+}

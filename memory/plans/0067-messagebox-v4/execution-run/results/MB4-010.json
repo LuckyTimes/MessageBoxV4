@@ -1,0 +1,398 @@
+{
+  "taskId": "MB4-010",
+  "decisionId": "D07",
+  "authorAgent": "/root/implement_mb4_010",
+  "requestedModel": "gpt-6-astra",
+  "requestedEffort": "ultra",
+  "actualModelAttestation": "not_available",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "transport": "ssh taskstree-local",
+  "shell": "/bin/sh",
+  "login": false,
+  "status": "accepted_delegated_technical",
+  "decisionStatus": "accepted_delegated_technical",
+  "releaseStatus": "pending_release",
+  "revision": "D07-r2",
+  "decisionMaker": "Supervisor /root explicitly accepted D07-r1 in same-task finalization; executor consumed exact finalized dependencies and recorded D07-r2",
+  "scope": [
+    "prog/memory/decisions/0067-messagebox-migration-policy.md",
+    "prog/memory/plans/0067-messagebox-v4/decision-records/migration-policy.md",
+    "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-010.json"
+  ],
+  "changedFiles": [
+    "prog/memory/decisions/0067-messagebox-migration-policy.md",
+    "prog/memory/plans/0067-messagebox-v4/decision-records/migration-policy.md",
+    "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-010.json"
+  ],
+  "dependencies": [
+    "MB4-002",
+    "MB4-003",
+    "MB4-004"
+  ],
+  "dependencyEvidenceStatus": "verified_finalized_consumed",
+  "requirements": [
+    "FR-023",
+    "FR-024"
+  ],
+  "capabilities": [
+    "INT-001"
+  ],
+  "sourceBaseline": "c5148946340d06c9549ea3a539daab723c88fad5",
+  "checks": [
+    {
+      "check": "document_structure_links_traceability_state_and_scenarios",
+      "status": "PASS",
+      "command": "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && python3 - <<'\\''PY'\\''\nfrom pathlib import Path\nimport json,re,hashlib\nbase=Path(\"prog\")\npaths=[base/\"memory/decisions/0067-messagebox-migration-policy.md\",base/\"memory/plans/0067-messagebox-v4/decision-records/migration-policy.md\"]\nallowed_pending=(base/\"memory/plans/0067-messagebox-v4/execution-run/results/MB4-010.json\").resolve()\nchecks=[]\nfor p in paths:\n    s=p.read_text()\n    assert s.endswith(\"\\n\") and not s.endswith(\"\\n\\n\"),str(p)\n    assert all(line==line.rstrip() for line in s.splitlines()),\"whitespace \"+str(p)\n    for token in [\"D07\",\"MB4-010\",\"FR-023\",\"FR-024\",\"INT-001\",\"prepared_waiting_dependencies\",\"pending_release\",\"MB4-002\",\"MB4-003\",\"MB4-004\",\"MB4-012\",\"MB4-013\",\"MB4-090\",\"MB4-094\"]:\n        assert token in s,(str(p),token)\n    links=re.findall(r\"\\[[^\\]]+\\]\\(([^)]+)\\)\",s)\n    for link in links:\n        if \"://\" in link or link.startswith(\"#\"): continue\n        resolved=(p.parent/link.split(\"#\")[0]).resolve()\n        assert resolved.exists() or resolved==allowed_pending,(str(p),link)\n    checks.append({\"path\":str(p),\"sha256\":hashlib.sha256(p.read_bytes()).hexdigest(),\"lines\":len(s.splitlines()),\"linkCount\":len(links)})\ntask=(base/\"memory/plans/0067-messagebox-v4/tasks/MB4-010.md\").read_text()\ncriterion=task.split(\"#### INT-001\\n\",1)[1].split(\"\\nEvidence в границах\",1)[0].strip()\nmatrix=paths[1].read_text()\nassert criterion in matrix,\"INT-001 exact criterion missing\"\nfor i in range(1,12): assert f\"S{i:02d}\" in matrix,\"scenario missing\"\nfor i in range(6): assert f\"R{i}:\" in matrix,\"recovery branch missing\"\nfor term in [\"WAL\",\"Telethon\",\"session.db\",\"connector-calls.sqlite\",\"device UUID\",\"unknown\",\"ACK\",\"COMMIT\",\"tombstones\",\"cutoff\",\"TTL\",\"historical\",\"read\",\"media\",\"credentials\",\"owner\"]:\n    assert term in matrix,term\nfor p in paths: print(json.dumps(next(c for c in checks if c[\"path\"]==str(p)),ensure_ascii=False))\nprint(\"PASS: UTF-8/whitespace, links (own result path reserved), status/traceability/consumers, exact INT-001, S01-S11/R0-R5, state coverage\")\nPY'",
+      "exitCode": 0,
+      "output": "{\"path\": \"prog/memory/decisions/0067-messagebox-migration-policy.md\", \"sha256\": \"b055b87bf0a0cc7c949e425a4ec4b85582e35bd445b0e210f9d21ed79a160646\", \"lines\": 68, \"linkCount\": 4}\n{\"path\": \"prog/memory/plans/0067-messagebox-v4/decision-records/migration-policy.md\", \"sha256\": \"0cb2d4d85c39404db67d5ebe28ea8bad1de1f5030d30b2dd66724567349f156f\", \"lines\": 140, \"linkCount\": 4}\nPASS: UTF-8/whitespace, links (own result path reserved), status/traceability/consumers, exact INT-001, S01-S11/R0-R5, state coverage\n",
+      "limitations": "Checks documentation only; reserved own result link is materialized in this result write.",
+      "revision": "D07-r1"
+    },
+    {
+      "check": "scoped_git_diff_check_and_status",
+      "status": "PASS",
+      "command": "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && git -C prog diff --check -- memory/decisions/0067-messagebox-migration-policy.md memory/plans/0067-messagebox-v4/decision-records/migration-policy.md && git -C prog status --short -- memory/decisions/0067-messagebox-migration-policy.md memory/plans/0067-messagebox-v4/decision-records/migration-policy.md memory/plans/0067-messagebox-v4/execution-run/results/MB4-010.json'",
+      "exitCode": 0,
+      "output": "?? memory/decisions/0067-messagebox-migration-policy.md\n?? memory/plans/0067-messagebox-v4/decision-records/migration-policy.md\n",
+      "limitations": "New documents are untracked; Python explicitly checked their whitespace/content because git diff --check alone does not cover them.",
+      "revision": "D07-r1"
+    },
+    {
+      "check": "policy_walkthrough",
+      "status": "PASS_DOCUMENT_ONLY",
+      "scenarios": [
+        "S01 freeze/final delta",
+        "S02 before/after write rollback",
+        "S03 snapshot-after-send rejection",
+        "S04 restart/fencing race",
+        "S05 COMMIT/ACK and unknown",
+        "S06 interruption/checksum/owner",
+        "S07 INT-001 A/B/C",
+        "S08 historical group/author/media",
+        "S09 purge/TTL/origin",
+        "S10 calls/drafts/login",
+        "S11 release no-go"
+      ],
+      "limitations": "Author review of expected behavior and evidence ownership, no independent runtime or owner acceptance.",
+      "revision": "D07-r1"
+    },
+    {
+      "check": "product_runtime_migration_restore_live",
+      "status": "NOT_RUN",
+      "reason": "MB4-010 is a bounded decision-document task. Import/backup/reconciliation/restore/recovery tooling belongs to downstream named tasks. No source/runtime/secrets, real provider traffic or migration performed.",
+      "revision": "D07-r1"
+    },
+    {
+      "check": "final_upstream_report_pins",
+      "status": "PASS",
+      "command": "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && python3 - <<'\\''PY'\\''\nfrom pathlib import Path\nimport json,hashlib\nbase=Path(\"prog/memory/plans/0067-messagebox-v4/execution-run/results\")\nexpected={\"MB4-002\":\"b5b8ba7ddfca045bb4cde21e33d63402a575aed18e606086c66821d21d6afa1a\",\"MB4-003\":\"398a02cc5ea3abde3fbe3f29b5984e9c3cf217faee214f3a048ca6300a226d2d\",\"MB4-004\":\"a580e1f097a01130f8483b323e9d6991bf48402ec6d8df0b27fcbd6d253746df\"}\nfor task,sha in expected.items():\n p=base/(task+\".json\")\n assert hashlib.sha256(p.read_bytes()).hexdigest()==sha,task+\" hash mismatch\"\n r=json.loads(p.read_text())\n print(\"\\nRESULT\",task)\n print(json.dumps({k:v for k,v in r.items() if k in [\"status\",\"outcome\",\"decisionStatus\",\"dependencies\",\"dependencyEvidence\",\"artifactSha256\",\"artifacts\",\"changedFiles\",\"limitations\",\"approval\",\"acceptance\",\"decisionMaker\"]},ensure_ascii=False,indent=2))\nprint(\"PASS: 3 exact report hashes match supervisor evidence\")\nPY'",
+      "exitCode": 0,
+      "output": "\nRESULT MB4-002\n{\n  \"outcome\": \"completed_with_limitations\",\n  \"dependencies\": {\n    \"MB4-001\": {\n      \"revision\": \"D11-r3\",\n      \"outcome\": \"completed_with_limitations\",\n      \"status\": \"accepted_delegated_technical\",\n      \"hashes\": {\n        \"prog/memory/decisions/0067-messagebox-baseline.md\": \"9d54cec7259d3a5fe8a9ffe2ff0ebdc03095b80f8c746f00f568c7c91ef1e1a4\",\n        \"prog/memory/plans/0067-messagebox-v4/decision-records/baseline.md\": \"6c84c13098bd2af98606dd2b8a4257a5b3f6eb79f0531dcc05c1b44f10cc8fb9\",\n        \"prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-001.json\": \"cfa43b9f9bd24769cfba59160f250125de48894f3b4eef8d858b84d33a227ffe\"\n      },\n      \"consumed\": true\n    }\n  },\n  \"changedFiles\": [\n    \"prog/memory/decisions/0067-messagebox-parity-decisions.md\",\n    \"prog/memory/plans/0067-messagebox-v4/decision-records/parity-decisions.md\",\n    \"prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-002.json\"\n  ],\n  \"artifacts\": {\n    \"prog/memory/decisions/0067-messagebox-parity-decisions.md\": {\n      \"sha256\": \"9b67c342b46007ae5f0bc0a2eb5b1c709bea3fba87192dd2bf0fbc1afbbe5b08\",\n      \"bytes\": 12622\n    },\n    \"prog/memory/plans/0067-messagebox-v4/decision-records/parity-decisions.md\": {\n      \"sha256\": \"504c8548134572f5359bfa251125f19ddd29296c48b8d01f12b1f8596909a91a\",\n      \"bytes\": 71451\n    }\n  },\n  \"limitations\": [\n    \"Root target Playbook v3/v3.1 absent; source Playbook not applied to target\",\n    \"rg unavailable on local; two read-only searches exited127, fallback grep\",\n    \"Original D12-r1 claims no direct source reads are historical, superseded by append r2\",\n    \"No product runtime, browser or provider readiness attestation\",\n    \"Exact future Make/Docker targets remain downstream MB4-015/MB4-021\",\n    \"Shared tasks/status/dashboard/plan untouched by this agent\"\n  ]\n}\n\nRESULT MB4-003\n{\n  \"outcome\": \"completed_with_limitations\"\n}\n\nRESULT MB4-004\n{\n  \"outcome\": \"completed_with_limitations\",\n  \"status\": \"accepted_delegated_technical\",\n  \"changedFiles\": [\n    \"prog/memory/decisions/0067-messagebox-role-scope.md\",\n    \"prog/memory/plans/0067-messagebox-v4/decision-records/role-scope.md\",\n    \"prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-004.json\"\n  ],\n  \"artifactSha256\": {\n    \"prog/memory/decisions/0067-messagebox-role-scope.md\": \"383bf5362f963bcecd4424a7a24ea6acb8ac69f8838d17a23530f8056cd87da0\",\n    \"prog/memory/plans/0067-messagebox-v4/decision-records/role-scope.md\": \"0ceedf568586e599b30a2a9711d6d83713bb9c129900b90713c88078d708a29b\"\n  },\n  \"dependencies\": [\n    {\n      \"taskId\": \"MB4-002\",\n      \"revision\": \"D12-r4\",\n      \"status\": \"accepted_delegated_technical\",\n      \"finalizedConsumed\": true,\n      \"artifacts\": {\n        \"prog/memory/decisions/0067-messagebox-parity-decisions.md\": \"9b67c342b46007ae5f0bc0a2eb5b1c709bea3fba87192dd2bf0fbc1afbbe5b08\",\n        \"prog/memory/plans/0067-messagebox-v4/decision-records/parity-decisions.md\": \"504c8548134572f5359bfa251125f19ddd29296c48b8d01f12b1f8596909a91a\",\n        \"prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-002.json\": \"b5b8ba7ddfca045bb4cde21e33d63402a575aed18e606086c66821d21d6afa1a\"\n      }\n    },\n    {\n      \"taskId\": \"MB4-003\",\n      \"revision\": \"D01-r2\",\n      \"status\": \"accepted_delegated_technical\",\n      \"finalizedConsumed\": true,\n      \"artifacts\": {\n        \"prog/memory/decisions/0067-messagebox-tenant-isolation-design.md\": \"49072160d7b98619e37627b81dba8a28a9617501f7d4fcb2e2bdfce7dee1a110\",\n        \"prog/memory/plans/0067-messagebox-v4/decision-records/tenant-isolation-design.md\": \"4ee9405e985d3f2d27a4fb291763f06aa26296f924cf5d3332831a6bfe644753\",\n        \"prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-003.json\": \"398a02cc5ea3abde3fbe3f29b5984e9c3cf217faee214f3a048ca6300a226d2d\"\n      }\n    }\n  ],\n  \"limitations\": [\n    \"Playbook v3 and v3.1 absent in target root; no foreign playbook applied.\",\n    \"Actual model attestation unavailable.\",\n    \"rg absent on local; exact-path reads/grep/Python fallback used.\",\n    \"Owner selection for real legacy tenants, production lifecycle/recovery, real migration and live provider/cutover remain separate operational gates.\",\n    \"D03/D05/D07/D13 choose protocol, transport/lease, real migration mapping and atomic implementation respectively.\"\n  ]\n}\nPASS: 3 exact report hashes match supervisor evidence\n",
+      "revision": "D07-r2"
+    },
+    {
+      "check": "final_upstream_artifact_pins",
+      "status": "PASS",
+      "command": "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && python3 - <<'\\''PY'\\''\nfrom pathlib import Path\nimport hashlib,json\nexpected={\n\"prog/memory/decisions/0067-messagebox-parity-decisions.md\":\"9b67c342b46007ae5f0bc0a2eb5b1c709bea3fba87192dd2bf0fbc1afbbe5b08\",\n\"prog/memory/plans/0067-messagebox-v4/decision-records/parity-decisions.md\":\"504c8548134572f5359bfa251125f19ddd29296c48b8d01f12b1f8596909a91a\",\n\"prog/memory/decisions/0067-messagebox-tenant-isolation-design.md\":\"49072160d7b98619e37627b81dba8a28a9617501f7d4fcb2e2bdfce7dee1a110\",\n\"prog/memory/plans/0067-messagebox-v4/decision-records/tenant-isolation-design.md\":\"4ee9405e985d3f2d27a4fb291763f06aa26296f924cf5d3332831a6bfe644753\",\n\"prog/memory/decisions/0067-messagebox-role-scope.md\":\"383bf5362f963bcecd4424a7a24ea6acb8ac69f8838d17a23530f8056cd87da0\",\n\"prog/memory/plans/0067-messagebox-v4/decision-records/role-scope.md\":\"0ceedf568586e599b30a2a9711d6d83713bb9c129900b90713c88078d708a29b\"}\nfor f,sha in expected.items():\n assert hashlib.sha256(Path(f).read_bytes()).hexdigest()==sha,f\n print(sha,f)\nprint(\"PASS: six finalized dependency artifacts match report hashes\")\nPY'",
+      "exitCode": 0,
+      "output": "9b67c342b46007ae5f0bc0a2eb5b1c709bea3fba87192dd2bf0fbc1afbbe5b08 prog/memory/decisions/0067-messagebox-parity-decisions.md\n504c8548134572f5359bfa251125f19ddd29296c48b8d01f12b1f8596909a91a prog/memory/plans/0067-messagebox-v4/decision-records/parity-decisions.md\n49072160d7b98619e37627b81dba8a28a9617501f7d4fcb2e2bdfce7dee1a110 prog/memory/decisions/0067-messagebox-tenant-isolation-design.md\n4ee9405e985d3f2d27a4fb291763f06aa26296f924cf5d3332831a6bfe644753 prog/memory/plans/0067-messagebox-v4/decision-records/tenant-isolation-design.md\n383bf5362f963bcecd4424a7a24ea6acb8ac69f8838d17a23530f8056cd87da0 prog/memory/decisions/0067-messagebox-role-scope.md\n0ceedf568586e599b30a2a9711d6d83713bb9c129900b90713c88078d708a29b prog/memory/plans/0067-messagebox-v4/decision-records/role-scope.md\nPASS: six finalized dependency artifacts match report hashes\n",
+      "revision": "D07-r2"
+    },
+    {
+      "check": "final_semantic_dependency_alignment",
+      "status": "PASS_DOCUMENT_ONLY",
+      "coverage": [
+        "D12 PAR-005-008 preserved history vs bounded provider history/cutoffs/precision",
+        "D12 ACL-001-015 and D02 exact predicates including NULL history, selected-empty, calls listing/control",
+        "D01 explicit company map, RLS/runtime isolation and non-DB fences",
+        "D02 local identity/membership, eligible owner/last-owner and approved connector binding"
+      ],
+      "limitations": "Runtime remains NOT RUN; release values/real owners are not invented",
+      "revision": "D07-r2"
+    },
+    {
+      "check": "final_document_validation",
+      "revision": "D07-r2",
+      "status": "PASS",
+      "command": "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && python3 - <<'\\''PY'\\''\nfrom pathlib import Path\nimport json,hashlib,re\np=Path(\"prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-010.json\")\nr=json.loads(p.read_text())\nassert r[\"revision\"]==\"D07-r2\"\nassert r[\"status\"]==r[\"decisionStatus\"]==\"accepted_delegated_technical\"\nassert r[\"outcome\"]==\"completed_with_limitations\" and r[\"releaseStatus\"]==\"pending_release\"\nassert r[\"productAcceptance\"] is False and r[\"blockingDependencies\"]==[]\nassert r[\"supervisorAcceptance\"][\"by\"]==\"/root\" and r[\"supervisorAcceptance\"][\"ownerSignature\"] is None\nassert r[\"attemptsUsed\"]==1 and r[\"failedChecks\"]==0\nold=r[\"revisionHistory\"][0]\nold_bytes=(json.dumps(old[\"previousResult\"],ensure_ascii=False,indent=2)+\"\\n\").encode()\nassert hashlib.sha256(old_bytes).hexdigest()==old[\"reportSha256\"]\nfor item in old[\"artifactPrefixes\"]:\n assert hashlib.sha256(Path(item[\"path\"]).read_bytes()[:item[\"bytes\"]]).hexdigest()==item[\"sha256\"],\"r1 prefix changed\"\nfor d in r[\"dependencyEvidence\"]:\n assert d[\"finalizedConsumed\"]\n for name,sha in {**d[\"artifacts\"],d[\"report\"]:d[\"reportSha256\"]}.items():\n  assert hashlib.sha256(Path(name).read_bytes()).hexdigest()==sha,name\nlink_count=0\nfor name,sha in r[\"artifactSha256\"].items():\n f=Path(name); b=f.read_bytes();s=b.decode()\n assert hashlib.sha256(b).hexdigest()==sha,name\n assert s.endswith(\"\\n\") and not s.endswith(\"\\n\\n\")\n assert all(x==x.rstrip() for x in s.splitlines())\n for link in re.findall(r\"\\[[^\\]]+\\]\\(([^)]+)\\)\",s):\n  if \"://\" in link or link.startswith(\"#\"):continue\n  assert (f.parent/link.split(\"#\")[0]).resolve().exists(),(name,link)\n  link_count+=1\n for token in [\"D07-r2\",\"Accepted\",\"completed_with_limitations\",\"pending_release\",\"MB4-002\",\"MB4-003\",\"MB4-004\",\"D12-r4\",\"D01-r2\",\"MB4-004-r4\",\"supervisor\",\"NOT RUN\"]:\n  assert token in s,(name,token)\na=Path(\"prog/memory/decisions/0067-messagebox-migration-policy.md\").read_text()\nm=Path(\"prog/memory/plans/0067-messagebox-v4/decision-records/migration-policy.md\").read_text()\nassert hashlib.sha256(m.encode()).hexdigest() in a,\"exact final matrix hash absent in ADR\"\nfor i in range(1,12):assert f\"S{i:02d}\" in m\nfor i in range(6):assert f\"R{i}:\" in m\nt=Path(\"prog/memory/plans/0067-messagebox-v4/tasks/MB4-010.md\").read_text()\ncriterion=t.split(\"#### INT-001\\n\",1)[1].split(\"\\nEvidence в границах\",1)[0].strip()\nassert criterion in m\nfor token in [\"company UUID\",\"tenant UUID\",\"eligible owner\",\"usable local password\",\"NULL→group\",\"Selected-empty\",\"HistorySync\",\"JavaScript Number\",\"RLS\",\"NOBYPASSRLS\",\"platform-approved\"]:\n assert token in m,token\nassert set(r[\"changedFiles\"])==set(r[\"scope\"])\nprint(f\"PASS: final D07-r2 status/acceptance; 9 dependency pins; 2 artifact hashes; r1 document prefixes and report preserved; {link_count} relative links; UTF-8/whitespace; exact INT-001; S01-S11/R0-R5; D12/D01/D02 alignment markers\")\nPY'",
+      "exitCode": 0,
+      "output": "PASS: final D07-r2 status/acceptance; 9 dependency pins; 2 artifact hashes; r1 document prefixes and report preserved; 12 relative links; UTF-8/whitespace; exact INT-001; S01-S11/R0-R5; D12/D01/D02 alignment markers\n",
+      "limitations": "Document integrity/coverage and acceptance provenance only; no runtime or production approval."
+    },
+    {
+      "check": "final_scoped_git_diff_check",
+      "revision": "D07-r2",
+      "status": "PASS",
+      "command": "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && git -C prog diff --check -- memory/decisions/0067-messagebox-migration-policy.md memory/plans/0067-messagebox-v4/decision-records/migration-policy.md memory/plans/0067-messagebox-v4/execution-run/results/MB4-010.json && git -C prog status --short -- memory/decisions/0067-messagebox-migration-policy.md memory/plans/0067-messagebox-v4/decision-records/migration-policy.md memory/plans/0067-messagebox-v4/execution-run/results/MB4-010.json'",
+      "exitCode": 0,
+      "output": "?? memory/decisions/0067-messagebox-migration-policy.md\n?? memory/plans/0067-messagebox-v4/decision-records/migration-policy.md\n?? memory/plans/0067-messagebox-v4/execution-run/results/MB4-010.json\n",
+      "limitations": "Untracked documents separately validated byte-for-byte by final_document_validation."
+    }
+  ],
+  "attemptsUsed": 1,
+  "attemptLimit": 3,
+  "failedChecks": 0,
+  "technicalChoices": [
+    "Preserve company UUID as tenant UUID in explicit immutable injective mapping; collisions quarantine without regeneration/default tenant/merge",
+    "D01 shared DB/schema-per-module, scoped repositories and RLS; privileged importer outside runtime pool; non-DB fences",
+    "D02 tenant-local identity/one membership, tenant+normalized-email scope; admin->tenant_admin; explicit owner grant and >=1 eligible owner with usable local password",
+    "Full SQL/provider/SDK/media/private keys/ledgers/ACK/cutoffs/tombstones and exact D12/D02 ACL preservation",
+    "Cold fixture import with full quiescence; optional pre-copy with proven final delta; one fenced writer per provider session/job scope",
+    "Fresh controlled target browser login; D03 compatibility before real auth/origin change; provider authorizations preserved privately",
+    "Before effects verified frozen source return; after effects default containment/forward recovery; reverse delta only fully representable and rehearsed",
+    "No blind resend of unknown; by-key reconciliation, COMMIT-before-ACK and exact provider history/cutoff semantics",
+    "Tenant-specific binding to platform-approved connector profile with stable private provider state",
+    "Measurable budget structure without invented production numbers"
+  ],
+  "releaseOnlyUnresolved": [
+    "Business RPO/RTO and allowed loss classes",
+    "Production downtime/observation/retention/calls drain windows",
+    "Exact deployed inventory/store sizes/backup and provider validity",
+    "Named incident commander/data custodian/runtime owner and contacts",
+    "Real company-specific bootstrap owners and D03 session policy compatibility",
+    "Restore/reconciliation/rollback/provider evidence and separate exact live/cutover authorization"
+  ],
+  "limitations": [
+    "Two root Playbooks absent: the-playbook-v3.md and the-playbook-v3.1.md; not substituted",
+    "rg unavailable; used narrowly scoped grep/find/Python reads through SSH",
+    "No runtime/code/tests/Docker/dependencies, live inventory, actual restore/import or sends",
+    "No commit/push/shared registry/dashboard/status/plan/queue writes and no owner-dirty cleanup",
+    "Model/effort independently unattested",
+    "Technical policy accepted by delegated supervisor; business production values and live/cutover remain pending_release; no personal owner signature claimed"
+  ],
+  "nextAction": "Coordinator may consume completed technical D07 for downstream MB4-012/013/090/094 after their own DAG gates; operational release fields and evidence remain pending_release",
+  "memoryUpdated": [
+    "prog/memory/decisions/0067-messagebox-migration-policy.md",
+    "prog/memory/plans/0067-messagebox-v4/decision-records/migration-policy.md"
+  ],
+  "sharedMemoryUpdated": false,
+  "updatedAt": "2026-11-09T16:32:10.869422+00:00",
+  "artifactSha256": {
+    "prog/memory/decisions/0067-messagebox-migration-policy.md": "4a2560b89f4b8e07a0265f5dc6f93a3fa5c82094e6b7923a61a5a85c2a2ae0a4",
+    "prog/memory/plans/0067-messagebox-v4/decision-records/migration-policy.md": "bc90aa5027bba457c072520d9a9faefc810180f5b793f5030c20ab2005020dad"
+  },
+  "inputSha256": {
+    "prog/AGENTS.md": "8238291d5d17f7565f19b4fc86ba0f4ded887d0c81bcf617641dab54ee27c1a6",
+    "prog/memory/plans/0067-messagebox-v4/tasks/MB4-010.md": "d34aef63db78dd4a492defe7a23734f492abc124c83e88d80d52abc293962be1",
+    "prog/memory/plans/0067-messagebox-v4/execution-run/brief.md": "28fd8b698473afb05667b2667b5a8e3e1e8f142f7652c5ab8bef1d6da6f78324",
+    "prog/memory/plans/0067-messagebox-v4/execution-run/owner-rules.md": "f953a4ac70d23cbfffe2397e2d1d871192e6a35938d00ef96086722fd1ab8fa1",
+    "prog/memory/plans/0067-messagebox-v4/audit/05-data-operations.md": "44e6f4fba1f16f720c527d2f9be3137ef0ebbaca341b0604ef0f1b7ad2547104",
+    "prog/memory/plans/0067-messagebox-v4/audit/04-integration-security.md": "3d05d94408e05f2246bc2a7cbce259c5d703e9e2140e00141570f0582b657490"
+  },
+  "revisionHistory": [
+    {
+      "revision": "2026-11-09-r1",
+      "reportSha256": "3981fcbb18b81a42f33492a1d1d61d68aaf8d88bbc5aee9c483d160702ab3da0",
+      "previousResult": {
+        "taskId": "MB4-010",
+        "decisionId": "D07",
+        "authorAgent": "/root/implement_mb4_010",
+        "requestedModel": "gpt-6-astra",
+        "requestedEffort": "ultra",
+        "actualModelAttestation": "not_available",
+        "host": "vladimir-CompName",
+        "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+        "transport": "ssh taskstree-local",
+        "shell": "/bin/sh",
+        "login": false,
+        "status": "prepared_waiting_dependencies",
+        "decisionStatus": "prepared_waiting_dependencies",
+        "releaseStatus": "pending_release",
+        "revision": "2026-11-09-r1",
+        "decisionMaker": "MB4-010 agent under owner-delegated autonomous development instruction in execution-run/brief.md; no fabricated personal owner approval",
+        "scope": [
+          "prog/memory/decisions/0067-messagebox-migration-policy.md",
+          "prog/memory/plans/0067-messagebox-v4/decision-records/migration-policy.md",
+          "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-010.json"
+        ],
+        "changedFiles": [
+          "prog/memory/decisions/0067-messagebox-migration-policy.md",
+          "prog/memory/plans/0067-messagebox-v4/decision-records/migration-policy.md",
+          "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-010.json"
+        ],
+        "dependencies": [
+          "MB4-002",
+          "MB4-003",
+          "MB4-004"
+        ],
+        "dependencyEvidenceStatus": "awaiting coordinator finalized predecessor evidence; presence of a draft is not acceptance",
+        "requirements": [
+          "FR-023",
+          "FR-024"
+        ],
+        "capabilities": [
+          "INT-001"
+        ],
+        "sourceBaseline": "c5148946340d06c9549ea3a539daab723c88fad5",
+        "checks": [
+          {
+            "check": "document_structure_links_traceability_state_and_scenarios",
+            "status": "PASS",
+            "command": "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && python3 - <<'\\''PY'\\''\nfrom pathlib import Path\nimport json,re,hashlib\nbase=Path(\"prog\")\npaths=[base/\"memory/decisions/0067-messagebox-migration-policy.md\",base/\"memory/plans/0067-messagebox-v4/decision-records/migration-policy.md\"]\nallowed_pending=(base/\"memory/plans/0067-messagebox-v4/execution-run/results/MB4-010.json\").resolve()\nchecks=[]\nfor p in paths:\n    s=p.read_text()\n    assert s.endswith(\"\\n\") and not s.endswith(\"\\n\\n\"),str(p)\n    assert all(line==line.rstrip() for line in s.splitlines()),\"whitespace \"+str(p)\n    for token in [\"D07\",\"MB4-010\",\"FR-023\",\"FR-024\",\"INT-001\",\"prepared_waiting_dependencies\",\"pending_release\",\"MB4-002\",\"MB4-003\",\"MB4-004\",\"MB4-012\",\"MB4-013\",\"MB4-090\",\"MB4-094\"]:\n        assert token in s,(str(p),token)\n    links=re.findall(r\"\\[[^\\]]+\\]\\(([^)]+)\\)\",s)\n    for link in links:\n        if \"://\" in link or link.startswith(\"#\"): continue\n        resolved=(p.parent/link.split(\"#\")[0]).resolve()\n        assert resolved.exists() or resolved==allowed_pending,(str(p),link)\n    checks.append({\"path\":str(p),\"sha256\":hashlib.sha256(p.read_bytes()).hexdigest(),\"lines\":len(s.splitlines()),\"linkCount\":len(links)})\ntask=(base/\"memory/plans/0067-messagebox-v4/tasks/MB4-010.md\").read_text()\ncriterion=task.split(\"#### INT-001\\n\",1)[1].split(\"\\nEvidence в границах\",1)[0].strip()\nmatrix=paths[1].read_text()\nassert criterion in matrix,\"INT-001 exact criterion missing\"\nfor i in range(1,12): assert f\"S{i:02d}\" in matrix,\"scenario missing\"\nfor i in range(6): assert f\"R{i}:\" in matrix,\"recovery branch missing\"\nfor term in [\"WAL\",\"Telethon\",\"session.db\",\"connector-calls.sqlite\",\"device UUID\",\"unknown\",\"ACK\",\"COMMIT\",\"tombstones\",\"cutoff\",\"TTL\",\"historical\",\"read\",\"media\",\"credentials\",\"owner\"]:\n    assert term in matrix,term\nfor p in paths: print(json.dumps(next(c for c in checks if c[\"path\"]==str(p)),ensure_ascii=False))\nprint(\"PASS: UTF-8/whitespace, links (own result path reserved), status/traceability/consumers, exact INT-001, S01-S11/R0-R5, state coverage\")\nPY'",
+            "exitCode": 0,
+            "output": "{\"path\": \"prog/memory/decisions/0067-messagebox-migration-policy.md\", \"sha256\": \"b055b87bf0a0cc7c949e425a4ec4b85582e35bd445b0e210f9d21ed79a160646\", \"lines\": 68, \"linkCount\": 4}\n{\"path\": \"prog/memory/plans/0067-messagebox-v4/decision-records/migration-policy.md\", \"sha256\": \"0cb2d4d85c39404db67d5ebe28ea8bad1de1f5030d30b2dd66724567349f156f\", \"lines\": 140, \"linkCount\": 4}\nPASS: UTF-8/whitespace, links (own result path reserved), status/traceability/consumers, exact INT-001, S01-S11/R0-R5, state coverage\n",
+            "limitations": "Checks documentation only; reserved own result link is materialized in this result write."
+          },
+          {
+            "check": "scoped_git_diff_check_and_status",
+            "status": "PASS",
+            "command": "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && git -C prog diff --check -- memory/decisions/0067-messagebox-migration-policy.md memory/plans/0067-messagebox-v4/decision-records/migration-policy.md && git -C prog status --short -- memory/decisions/0067-messagebox-migration-policy.md memory/plans/0067-messagebox-v4/decision-records/migration-policy.md memory/plans/0067-messagebox-v4/execution-run/results/MB4-010.json'",
+            "exitCode": 0,
+            "output": "?? memory/decisions/0067-messagebox-migration-policy.md\n?? memory/plans/0067-messagebox-v4/decision-records/migration-policy.md\n",
+            "limitations": "New documents are untracked; Python explicitly checked their whitespace/content because git diff --check alone does not cover them."
+          },
+          {
+            "check": "policy_walkthrough",
+            "status": "PASS_DOCUMENT_ONLY",
+            "scenarios": [
+              "S01 freeze/final delta",
+              "S02 before/after write rollback",
+              "S03 snapshot-after-send rejection",
+              "S04 restart/fencing race",
+              "S05 COMMIT/ACK and unknown",
+              "S06 interruption/checksum/owner",
+              "S07 INT-001 A/B/C",
+              "S08 historical group/author/media",
+              "S09 purge/TTL/origin",
+              "S10 calls/drafts/login",
+              "S11 release no-go"
+            ],
+            "limitations": "Author review of expected behavior and evidence ownership, no independent runtime or owner acceptance."
+          },
+          {
+            "check": "product_runtime_migration_restore_live",
+            "status": "NOT_RUN",
+            "reason": "MB4-010 is a bounded decision-document task. Import/backup/reconciliation/restore/recovery tooling belongs to downstream named tasks. No source/runtime/secrets, real provider traffic or migration performed."
+          }
+        ],
+        "attemptsUsed": 1,
+        "attemptLimit": 3,
+        "failedChecks": 0,
+        "technicalChoices": [
+          "Preserve graph/IDs/provider identity; immutable company-to-tenant mapping conditional on D01, explicit owner mapping conditional on D02",
+          "Cold fixture import with full quiescence; optional pre-copy plus proven final delta, no online active-active",
+          "One fenced writer per provider session and job scope; no shared writable SDK/WAL",
+          "Full SQL/provider/SDK/media/private keys/ledgers/ACK/cutoffs/tombstones/ACL preservation",
+          "Fresh controlled target browser login; D03 compatibility before real auth/origin change; provider authorizations preserved privately",
+          "Before effects: verified frozen source return; after effects default containment/forward recovery, reverse delta only when fully representable and rehearsed",
+          "No blind resend of unknown; preserve by-key reconciliation and COMMIT-before-ACK",
+          "Measured budgets structure defined without invented production numbers"
+        ],
+        "releaseOnlyUnresolved": [
+          "Business RPO/RTO and allowed loss classes",
+          "Production downtime/observation/retention/calls drain windows",
+          "Exact deployed inventory/store sizes/backup and provider validity",
+          "Named incident commander/data custodian/runtime owner and contacts",
+          "Real company-specific bootstrap owners and D03 session policy compatibility",
+          "Restore/reconciliation/rollback/provider evidence and separate exact live/cutover authorization"
+        ],
+        "limitations": [
+          "Two root Playbooks absent: the-playbook-v3.md and the-playbook-v3.1.md; not substituted",
+          "rg unavailable; used narrowly scoped grep/find/Python reads through SSH",
+          "No runtime/code/tests/Docker/dependencies, live inventory, actual restore/import or sends",
+          "No commit/push/shared registry/dashboard/status/plan/queue writes and no owner-dirty cleanup",
+          "Model/effort independently unattested",
+          "Upstream inputs pending; do not mark MB4-010 fully done until same-task finalization"
+        ],
+        "nextAction": "Coordinator supplies finalized MB4-002/003/004 evidence; same agent verifies revisions and appends D07 acceptance record or concrete conflict. Business production parameters remain separate release gates.",
+        "memoryUpdated": [
+          "prog/memory/decisions/0067-messagebox-migration-policy.md",
+          "prog/memory/plans/0067-messagebox-v4/decision-records/migration-policy.md"
+        ],
+        "sharedMemoryUpdated": false,
+        "updatedAt": "2026-11-09T16:17:24.441780+00:00",
+        "artifactSha256": {
+          "prog/memory/decisions/0067-messagebox-migration-policy.md": "b055b87bf0a0cc7c949e425a4ec4b85582e35bd445b0e210f9d21ed79a160646",
+          "prog/memory/plans/0067-messagebox-v4/decision-records/migration-policy.md": "0cb2d4d85c39404db67d5ebe28ea8bad1de1f5030d30b2dd66724567349f156f"
+        },
+        "inputSha256": {
+          "prog/AGENTS.md": "8238291d5d17f7565f19b4fc86ba0f4ded887d0c81bcf617641dab54ee27c1a6",
+          "prog/memory/plans/0067-messagebox-v4/tasks/MB4-010.md": "d34aef63db78dd4a492defe7a23734f492abc124c83e88d80d52abc293962be1",
+          "prog/memory/plans/0067-messagebox-v4/execution-run/brief.md": "28fd8b698473afb05667b2667b5a8e3e1e8f142f7652c5ab8bef1d6da6f78324",
+          "prog/memory/plans/0067-messagebox-v4/execution-run/owner-rules.md": "f953a4ac70d23cbfffe2397e2d1d871192e6a35938d00ef96086722fd1ab8fa1",
+          "prog/memory/plans/0067-messagebox-v4/audit/05-data-operations.md": "44e6f4fba1f16f720c527d2f9be3137ef0ebbaca341b0604ef0f1b7ad2547104",
+          "prog/memory/plans/0067-messagebox-v4/audit/04-integration-security.md": "3d05d94408e05f2246bc2a7cbce259c5d703e9e2140e00141570f0582b657490"
+        }
+      },
+      "artifactPrefixes": [
+        {
+          "path": "prog/memory/decisions/0067-messagebox-migration-policy.md",
+          "bytes": 14403,
+          "sha256": "b055b87bf0a0cc7c949e425a4ec4b85582e35bd445b0e210f9d21ed79a160646"
+        },
+        {
+          "path": "prog/memory/plans/0067-messagebox-v4/decision-records/migration-policy.md",
+          "bytes": 32695,
+          "sha256": "0cb2d4d85c39404db67d5ebe28ea8bad1de1f5030d30b2dd66724567349f156f"
+        }
+      ]
+    }
+  ],
+  "outcome": "completed_with_limitations",
+  "implementationArtifactStatus": "complete",
+  "productAcceptance": false,
+  "formalD07Gate": "closed_for_delegated_technical_policy; production release gates remain pending_release",
+  "supervisorAcceptance": {
+    "by": "/root",
+    "date": "2026-11-09",
+    "messageReference": "/root -> /root/implement_mb4_010 same-task finalization",
+    "transportMessageId": null,
+    "quote": "Прочитал ADR D07-r1 и принимаю как супервизор техническую политику: полный state preservation, cold fixture import, single-writer/freeze, no blind resend; после новых V4 effects containment/forward recovery, reverse delta только при доказанном полном отображении. Production budgets/реальные операции остаются pending_release.",
+    "reviewedRevision": "D07-r1",
+    "reviewedAdrSha256": "b055b87bf0a0cc7c949e425a4ec4b85582e35bd445b0e210f9d21ed79a160646",
+    "associatedPreparedMatrixSha256": "0cb2d4d85c39404db67d5ebe28ea8bad1de1f5030d30b2dd66724567349f156f",
+    "ownerSignature": null,
+    "ownerSignatureRequiredForRoutineTechnicalAcceptance": false,
+    "finalRevision": "D07-r2"
+  },
+  "dependencyEvidence": [
+    {
+      "taskId": "MB4-002",
+      "revision": "D12-r4",
+      "report": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-002.json",
+      "reportSha256": "b5b8ba7ddfca045bb4cde21e33d63402a575aed18e606086c66821d21d6afa1a",
+      "artifacts": {
+        "prog/memory/decisions/0067-messagebox-parity-decisions.md": "9b67c342b46007ae5f0bc0a2eb5b1c709bea3fba87192dd2bf0fbc1afbbe5b08",
+        "prog/memory/plans/0067-messagebox-v4/decision-records/parity-decisions.md": "504c8548134572f5359bfa251125f19ddd29296c48b8d01f12b1f8596909a91a"
+      },
+      "status": "accepted_delegated_technical",
+      "finalizedConsumed": true
+    },
+    {
+      "taskId": "MB4-003",
+      "revision": "D01-r2",
+      "report": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-003.json",
+      "reportSha256": "398a02cc5ea3abde3fbe3f29b5984e9c3cf217faee214f3a048ca6300a226d2d",
+      "artifacts": {
+        "prog/memory/decisions/0067-messagebox-tenant-isolation-design.md": "49072160d7b98619e37627b81dba8a28a9617501f7d4fcb2e2bdfce7dee1a110",
+        "prog/memory/plans/0067-messagebox-v4/decision-records/tenant-isolation-design.md": "4ee9405e985d3f2d27a4fb291763f06aa26296f924cf5d3332831a6bfe644753"
+      },
+      "status": "accepted_delegated_technical",
+      "finalizedConsumed": true
+    },
+    {
+      "taskId": "MB4-004",
+      "revision": "MB4-004-r4",
+      "report": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-004.json",
+      "reportSha256": "a580e1f097a01130f8483b323e9d6991bf48402ec6d8df0b27fcbd6d253746df",
+      "artifacts": {
+        "prog/memory/decisions/0067-messagebox-role-scope.md": "383bf5362f963bcecd4424a7a24ea6acb8ac69f8838d17a23530f8056cd87da0",
+        "prog/memory/plans/0067-messagebox-v4/decision-records/role-scope.md": "0ceedf568586e599b30a2a9711d6d83713bb9c129900b90713c88078d708a29b"
+      },
+      "status": "accepted_delegated_technical",
+      "finalizedConsumed": true
+    }
+  ],
+  "blockingDependencies": [],
+  "finalization": {
+    "sameTask": true,
+    "followupCount": 1,
+    "dependencyPinsVerified": 9,
+    "previousFailedChecks": 0,
+    "finalDocumentValidation": "PASS",
+    "appendOnlyHistoryPreserved": true,
+    "allDependencyConditionsFulfilled": true
+  },
+  "reportHashPolicy": "Report SHA-256 emitted after final write; no self-referential hash stored"
+}

@@ -1,0 +1,68 @@
+{
+  "task": "MB4-023",
+  "status": "FAULT_AND_BARRIER_CONTRACT_PROPOSED_READ_ONLY",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "runtimeRun": false,
+  "sourceEdits": false,
+  "lease": "none;025 active",
+  "scope": [
+    "apps/api/test/fixtures/workspace-lifecycle.ts",
+    "apps/api/test/integration/workspace-lifecycle.spec.ts",
+    "apps/api/test/integration/workspace-platform-lifecycle.spec.ts"
+  ],
+  "fixture": {
+    "boot": "New helper boots a dedicated child from existing compiled AppModule via NestFactory, installs same global prefix/version/filter as actual app, overrides only AppConfig with synthetic database/origin/provisioning key configuration as accepted026 fixture pattern. Bind127.0.0.1 ephemeral; no live traffic. Child takes closed IPC commands for target UUID and fault mode only; no injected callbacks/SQL/authority from HTTP.",
+    "providerSeam": "After NestFactory.create, use public app.get(WorkspaceLifecycleRepository,{strict:false}), app.get(AuditRepository,{strict:false}), app.get(DATABASE,{strict:false}) to obtain actual scoped repository instances/TenantDatabase. Installed Nest application-context types confirm nonstrict get. Bind and retain original save/append methods; wrap ONLY these instances and ONLY selected target+workspace.suspend. No provider registration/production module edits. All non-target calls delegate unchanged; one shot faults; teardown restores methods and closes app/child.",
+    "realAuthority": "Actual AppModule, WorkspacesModule, Administration workflow/controller,020 lifecycle executor/control verifier,026 platform auth,027 permission and actual DB/RLS remain. Seed p1 through unchanged existing fixture pattern; local user operations use existing local-auth fixture.run actual verified cookie/admission. No minted platform proofs, replaced permissions, test authority scope, shortened lock plan or alternate transaction.",
+    "size": "Keep helper <=300 lines and functions<=50; move repeated existing test setup into helper only as needed. If exact implementation cannot fit, report a distinct helper-script path before writing additional source."
+  },
+  "auditPolicy": {
+    "authority": "D13 module-boundaries.md \u00a7audit: optional diagnostic INSERT failure isolated in savepoint and cannot undo permitted business command; mandatory events are not diagnostic. MB4-022 task constraints agree. Source RecordEventUseCase returns failed_safe on known savepoint rollback; WorkspaceLifecycleFacade rejects invalid_input/conflict only. transaction.ts rejects fatal/unknown/cancel/40001/40P01/57014/08xx as outer abort.",
+    "recoverable": "Wrapper awaits REAL AuditRepository.append(child,binding,event) so diagnostic row is staged; then executes actual SELECT 1/0 via TenantDatabase.resolve(child,binding).execute(sql tagged literal). Real PG22012 is caught by actual020 savepoint; rollback removes staged audit; RecordEventUseCase failed_safe; lifecycle state/revision commits. Assert HTTP200, changed=true, new state/revision, audit count unchanged, B unchanged, next tenant operation denied.",
+    "fatal": "After actual append, wrapper throws new Error with no SQLSTATE (closed synthetic message). Actual020 classifies unknown failure fatal, destroys checkout, aborts whole transaction. Assert503 DEPENDENCY_UNAVAILABLE, unchanged state/revision, zero new audit, subsequent actual tenant activity still valid. This is a fatal fault seam, not a recoverable diagnostics failure.",
+    "noFakeErrors": "Recoverable case uses actual DB division-by-zero, not fabricated code property. Fatal case explicitly tests unknown non-SQL failure path; no swallowed failures/no production fallback."
+  },
+  "stateRollback": {
+    "seam": "WorkspaceLifecycleRepository.save wrapper awaits original real UPDATE then executes SELECT1/0 on same scope/binding TenantDatabase. No schema/migration/trigger modifications. It cannot run without actual authorized platform scope from real request.",
+    "assertions": [
+      "HTTP503 DEPENDENCY_UNAVAILABLE with safe correlation/error body",
+      "before and after state/revision/displayName/immutable IDs equal",
+      "no new committed workspace.suspend audit",
+      "B and existing identity rows unchanged",
+      "actual tenant operation still succeeds after failed suspend; clear fault then exact same expected revision succeeds once"
+    ]
+  },
+  "barrier": {
+    "correction": "Earlier pg_locks pending-row proposal was invalid:020 loops pg_try_advisory_xact_lock, which does not leave a waiting lock. Do not poll for impossible granted=false row.",
+    "seam": "In isolated child wrap public PostgresAdvisoryLocks.acquire. For plan including selected target rank10 exclusive tuple computed by existing normalizeLocks, temporarily observe this supplied client.query only for exact SELECT pg_try_advisory_xact_lock($1,$2) AS acquired and matching tuple. Always call original query with original client/arguments, return its original result, and emit IPC first actual acquired=false. Restore client.query in finally. No result mocking, lock replacement, SQL rewriting, private registry access or timeout extension. Ignore all other calls; only one selected request live.",
+    "order": [
+      "Parent opens real local-auth fixture, selects active A/B. local.run(A,shared) executes actual requireActive then signals entered and waits bounded release promise, retaining actual rank10 shared fence.",
+      "After entered, child begins real authenticated PATCH suspend A; wait for IPC observer of actual DB false exclusive attempt.",
+      "Before releasing shared operation assert no HTTP success/result and state/revision unchanged in separate admin read.",
+      "Release held operation within unchanged1s lock deadline; await local op complete and actual suspend200. Assert one audit and changed revision, B unchanged.",
+      "Subsequent real local.run(A) must deny. Always resolve release in finally and close every resource; missing marker/timeout FAIL, no sleep-only proof."
+    ],
+    "caseCount": 1
+  },
+  "provisioningEvidence": {
+    "report": "execution-run/results/MB4-024-resume.json latest nested astraMediumHttpStage is stale relative to actual cached HTTP evidence. Do not rely on top-level pending sentence as evidence that runtime never ran.",
+    "actual": "MB4-024/astra-medium-http-1 summary PASS11,0skip;73 declared static import hashes match now. Exact cases cover atomic owner/access activation, A/B different IDs, parallel single-owner replay, conflict/recovery same result, auth denial before allocation, failed-owner rollback and retry same durable IDs.",
+    "compiledLimitation": "Full024 compiled manifests were also checked: source312 has6 drifts; dist409 has4 drifts in IdentityModule/local-auth termination/platform-control and providers. Therefore historical PASS is applicable stage evidence, not unqualified current compiled admission. Request coordinator024 owner execute targeted refreshed existing matrix when convenient; do not edit024 tests or duplicate its whole matrix here.",
+    "noCloneBound": "Existing024 test creates empty A/B and asserts0contacts,0sessions,2credentials; it does not seed an A canary before B creation and does not prove provider/message cloning negatives. Adopt exactly that limited proof. Current023 adds no-purge2users after suspend. Scoped canary for existing contacts/session schema can be proposed only if needed, without waiting full providers/UI.",
+    "noReverseDependencies": "Full provider/UI capabilities are not prerequisites to closing023 own workspace identity/lifecycle scope. Report broader INT-001 consumer mapping separately; do not keep023 blocked solely on full-provider/UI evidence."
+  },
+  "verification": {
+    "afterGo": "Reuse exact accepted compiled inputs if current hashes match; no production build needed for test helper only. Hash whole API source/dist/contracts dist before+after, because child dynamic imports exceed static closure. Scoped lint+API/test types; targeted current changed specs only, record cases and actual failed attempts; unchanged domain19/contracts12 retained.",
+    "unchanged": "No current runtime, no migrations, new dependencies, commits, registry/status edits or cleanup. All commands via SSH taskstree-local cd project /bin/sh login=false. Playbooks absent."
+  },
+  "inputHashes": {
+    "prog/apps/api/src/modules/workspaces/workspaces.module.ts": "f9f6188d51fc36565154cada6ed215bab579665aea2501386a29b892cb975204",
+    "prog/apps/api/src/modules/audit/application/record-event.ts": "d8d3d76c54422adad51c55dfbd61148ac7abfa406de810676a23cc7ba7ae0c5e",
+    "prog/apps/api/src/platform/database/transaction.ts": "d6a33ea56e0611e3786422c21034930be261e51701514b7bc788d9c5dc32eb6f",
+    "prog/apps/api/src/platform/database/advisory-lock.adapter.ts": "70ef0eaaac191f58155db2c7b3b3f116f4b6da9fc175e7fc19b2c981430b17eb",
+    "prog/.cache/messagebox-v4/MB4-024/astra-medium-http-1/summary.json": "0a9f47c73ff6b2e80942572446139ce78193f9a162d35df0619967af3e896219",
+    "prog/.cache/messagebox-v4/MB4-024/http-source-after-build.json": "e439ba610c8b7cf328de0b52b50e49c07e5844ce8d8f4599c9f7d9e19a63d148",
+    "prog/.cache/messagebox-v4/MB4-024/http-dist-manifest-1.json": "4f5d072171a3001615fa6e4fe20137f5b1942bd8525c8874845931c7b4b80a5b"
+  }
+}

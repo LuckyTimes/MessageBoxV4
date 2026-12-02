@@ -1,0 +1,43 @@
+{
+  "task": "MB4-071",
+  "status": "NEEDS_EXACT_NAMED_HELPER_SCOPE_BEFORE_A_SOURCE_WRITES",
+  "at": "2026-11-12T16:15:34.342020+00:00",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "go": {
+    "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-071-A-cache-source-stage-go.json",
+    "sha256": "109bf80ff0b01935afb57ff307ac35bf085e222e7487f51ff6b8860ba5c5d1a1"
+  },
+  "current": "No A primary/cache source written yet. Exact9 inspected/proposed design. Existing P0 unchanged. Runtime/hooks type signatures inspected from installed TanStack and current React fixtures; no Node/runtime.",
+  "proposal": [
+    {
+      "path": "prog/apps/web/src/features/contacts-ui/model/contact-request-state.ts",
+      "responsibility": "Cohesive lifetime/current-request state and concrete search/selection/reset actions. Separate query/selection generations plus overall mutation intent, actual scope identity/abort and mounted/lost checks; local401 retirement/onAccessLost and own query cache clearing. Shared by list/details/create within SAME feature only.",
+      "reason": "Putting all refs/state/generation guards/actions plus list/details/useMutation into one use-state.ts either exceeds physical300 or creates a hook over50 lines. This is actual reusable lifecycle for three real consumers, not an unused abstraction/grant/serialized authority. Concrete readonly request snapshots and genuine callbacks only."
+    },
+    {
+      "path": "prog/apps/web/src/features/contacts-ui/model/use-contact-creation.ts",
+      "responsibility": "Concrete nonidempotent creation workflow: synchronous ref gate before mutation, retryfalse, exact generation checks after await and before success, no selection on stale known response, network/protocol uncertain state with no replay.",
+      "reason": "This finite mutation workflow has separate reasons to change from read pagination/details and deserves a bounded hook instead of compressing a single hook or duplicating lifecycle fences."
+    },
+    {
+      "path": "prog/apps/web/test/fixtures/contacts-ui.tsx",
+      "responsibility": "Actual React root+TanStackQueryClient fixture, DOM input/button helpers, fetch routing/deferred responses and safe synthetic list/detail/create wire fixtures. No backend auth issuer/proof factory.",
+      "reason": "Meaningful search/page/detail/create/retire component assertions cannot fit with all setup and cleanup in one300-line View.spec.tsx. Dedicated owning test fixture keeps public UI behavior assertions readable and bounded; source provenance walker follows imports. Existing policy permits test helpers only after exact amendment."
+    }
+  ],
+  "implementationPlan": {
+    "public": "Only ContactsView and props/access types exported; caller passes actual live AccessScope/localCredentials/context identity and real onAccessLost. Feature never imports app/providers or another feature. View subscribes to actual abort; per-context surface remount clears form/selection. No fake navigation or resolve/bind buttons.",
+    "reads": "Real useInfiniteQuery/useQuery + accepted requestContactJson. Raw q preserved; cursor scoped to query/purpose/context; separate query/selection generation prevents old page/detail results entering current view/cache when abort is ignored. Dedupe by actual id only within current page stream;409 hides/discards old pages and offers explicit fresh GET restart.",
+    "create": "Name plus string phone lines, no mandatory phone, omitted default group. useMutation retryfalse plus immediate ref lane. Current201 selects actual id and starts a fresh list snapshot; no optimistic merge. Network/protocol after POST becomes uncertain and blocks repeat; no invented key/reconcile. Retired component never stores late result or form data.",
+    "view": "Use existing #shared/ui and --mb tokens; safe plaintext phonesJson, actual opaque IDs/kinds/multiple identities, none versus redacted responsibility and history explanation. No source Page/router/auth/contract changes.",
+    "tests": "Actual component/transport fixtures only. Planned scenarios: raw search A/B and old nextpage, old details selection,50+remaining and409 reset, single double-submit request, uncertain0replay, retirement/lateresponse0restoration, perresource403 versus401 retirement, exact phones/metadata/privacy. No Node/browser/backend acceptance claimed at stage."
+  },
+  "limits": "All existing9 plus only these3 exact additional paths cache-only first. <=300 physical lines/file, <=50/function, complexity<=10. No newdeps/packages/config/framework/shared global store or authority token.",
+  "next": "Root may approve exact3 cache mirrors, then full staged A report for review before primary apply/runtime. If root prefers smaller source milestone, finite read/details stage can precede creation with same pending criteria; no requirements waived.",
+  "mutations": {
+    "A_productSource": false,
+    "A_cacheSource": false,
+    "onlyThisProposal": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-071-A-cohesive-helper-scope-proposal.json"
+  }
+}

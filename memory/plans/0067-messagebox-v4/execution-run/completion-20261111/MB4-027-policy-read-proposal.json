@@ -1,0 +1,77 @@
+{
+  "task": "MB4-027",
+  "status": "POLICY_READ_SCOPE_PROPOSAL_WAIT_LEASE",
+  "acceptanceComplete": false,
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "requestSha256": "bf86cbcc9f8b5e6b1df5d864aab6db9a4518fdb2c988f0b10469ebf9b1a9e506",
+  "peerDecisionSha256": "075b3e6e33388820db386fe879934aab3d1c238f3285a5d003aa3b693be2413b",
+  "approvedBehaviorProposal": {
+    "operation": "user_group_policy_read",
+    "targetCardinality": "Exactly one nonempty userId; request target array frozen before any await. No subject/browser-derived authority.",
+    "actor": "Current active same-tenant local_cookie tenant_admin, owner or nonowner. Manager/supervisor denied; no platform/iframe fallback.",
+    "target": "Current same-tenant Identity membership required. Ordinary tenant_admin may read owner target. Target disabled status does not itself forbid administration inspection; active/enabled requirements apply to actor. No grants, credentials or session data disclosed.",
+    "lock": "rank10 tenant-authority shared (exclusive is stronger and also valid); no forced upgrade to exclusive for reading target facts",
+    "opaqueResult": "Same existing opaque permission. revalidateAdministration returns CheckedAdministrationFacts operation=user_group_policy_read, targets=[{userId,hasOwnerGrant,configVersion:bigint}], current actor/access/workspace revisions. It does not itself contain target groups/send policy.",
+    "downstream": "028 GET uses verifyRead, genuine current context, this exact permission, reads owning current target policy under same live transaction/fence, then revalidates permission after I/O. Check exact operation and target binding before safe DTO; version pair is Identity decimal-string + Access integer. Missing target policy is not inherit fallback.",
+    "mutationInvariant": "user_groups_replace/user_send_policy_set/membership_update still require exclusive fence and owner actor for protected owner target. Read permission cannot authorize write or replace mutation permission. No owner mutation policy change."
+  },
+  "paths": [
+    {
+      "path": "prog/apps/api/src/modules/access/application/access-policy.ts",
+      "change": "Add finite operation only",
+      "observedSha256": "6929397ce88bbc5deec4ac93661a8479c73451cc751ec8993ec4f7dd838d6184"
+    },
+    {
+      "path": "prog/apps/api/src/modules/access/application/access-context.ts",
+      "change": "targets(scope,context,userIds,mode:LockMode) explicit fourth argument; use mode for both current-context checks. Identity findMemberships already asserts shared, so no025 edit needed.",
+      "observedSha256": "0cbef5ab5889ef1d2d31627d54f8af90206c7f9b09ab581e531a46d3ec0ff29c"
+    },
+    {
+      "path": "prog/apps/api/src/modules/access/infrastructure/access-policy-adapter.ts",
+      "change": "Operation map target=true; read shared mode; pass operation-derived requiredMode to targets; bypass owner-target mutation restriction only for exact user_group_policy_read. Keep hasOwn unknown/prototype denial.",
+      "observedSha256": "fd4c6d60020d2b39a4cc208be0f36b72da89b8d6c951b8c41b390aa5fa1bbc28"
+    },
+    {
+      "path": "prog/apps/api/test/integration/user-group-policy-read-permission.spec.ts",
+      "change": "New focused real-owner DB spec under300lines; current fixture no change expected"
+    }
+  ],
+  "ownerInput": {
+    "path": "prog/apps/api/src/modules/identity/application/memberships.ts",
+    "sha256": "4b8bbacbb1072d9b26293fca63d51b24f3f4d27100c2e14fce14c46139b13992",
+    "finding": "findMemberships validates1..100 unique nonempty IDs, exact order, requires shared fence and throws ACCESS_DENIED for absent/foreign target; existing public contract sufficient."
+  },
+  "testMatrix": [
+    "Owner and nonowner tenant_admin read exact owner/nonowner/self target on shared fence; selected-empty actor does not block administration read",
+    "Disabled target still inspectable by active admin, but disabled actor denied",
+    "Manager/supervisor denied; current platform/full_iframe/dialog_iframe fail closed without cookie fallback",
+    "Zero/two/empty/foreign/nonexistent targets rejected without metadata; missing and foreign same denial contract",
+    "Permission scope/context reconstruction, closed scope, cross-tenant replay rejected",
+    "Request target array mutation after authorization does not retarget registered permission",
+    "After awaited actor role change, disable, session revoke or workspace suspend, revalidation denies with owning typed errors; runner commit denial retained",
+    "After target config change revalidation returns current exact target version, not captured stale snapshot; after target removal missing denial; injection tests not legitimate shared-fence writes",
+    "Read does not permit protected-owner mutation; all existing write ops remain exclusive; unknown/prototype keys denied by unchanged own-key map"
+  ],
+  "verification": {
+    "afterLease": [
+      "make -C prog SHELL=/bin/sh mb4-api-check",
+      "make -C prog SHELL=/bin/sh test F=apps/api/test/integration/user-group-policy-read-permission.spec.ts TASK_ID=MB4-027 RUN_ID=<unique> SEED=MB4-D10-1",
+      "Targeted access-policy.spec.ts existing15 and membership-list-permission.spec.ts13 because common operation/target-mode policy changes",
+      "Scoped formatter; git diff --check exactpaths"
+    ],
+    "notRun": true
+  },
+  "selfEditBoundary": "Existing permissions revalidate fresh current target facts rather than pinning original configVersion.028 must own paired-version CAS and intentional own-update semantics, not turn this read contract into a precommit bypass. Identity config-only bump behavior and actor membership/auth revision changes stay owning025/028 tests.",
+  "limits": [
+    "Report-only; no source/runtime writes while025 holds lease",
+    "No new schema/DI/export/025/028 changes needed for this finite permission",
+    "Full027 integration/platform/session-resource acceptance remains separate",
+    "Playbook absent, permanentSSH rules retained; no children or model/auth transfer"
+  ],
+  "lease": {
+    "source": false,
+    "runtime": false,
+    "activeCommands": 0
+  }
+}

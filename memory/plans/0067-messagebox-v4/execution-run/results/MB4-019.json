@@ -1,0 +1,1694 @@
+{
+  "taskId": "MB4-019",
+  "revision": "MB4-019-proposal-r2",
+  "status": "prepared_waiting_dependencies",
+  "outcome": "Targeted prep reconciliation: strict support/readiness/provenance primitives, required server correlation UUID, accepted transaction409 errors; no product writes.",
+  "artifactReadyForDownstream": false,
+  "acceptanceComplete": false,
+  "behavioralStatus": "NOT_RUN",
+  "requestedModel": {
+    "model": "gpt-6-astra",
+    "reasoning": "ultra",
+    "actualRuntimeAttestation": "not available; requested settings are not an independent attestation"
+  },
+  "execution": {
+    "sshHost": "taskstree-local",
+    "verifiedHost": "vladimir-CompName",
+    "verifiedCwd": "/home/vladimir/Documents/MessageBoxV4+",
+    "shell": "/bin/sh",
+    "login": false,
+    "sourceAccess": "Read-only absolute paths from verified target cwd; no source runtime/env/data/credentials",
+    "projectRuntimeCommands": [],
+    "subagents": 0
+  },
+  "authority": {
+    "brief": "prog/memory/plans/0067-messagebox-v4/execution-run/brief.md",
+    "coordinator": "/root",
+    "currentWrite": "Only this execution report until a same-task implementation followup.",
+    "acceptedClarifications": [
+      "Preserve all current TakeRoom source files and root exports. MessageBox exports are additive and explicitly named.",
+      "Foundation-only original six paths; resource/auth/SSO/renewal DTO implementations stay with owning tasks026/027/081/082/083. This report supplies reviewed boundaries rather than growing ids.ts/events.ts into resource DTO collections.",
+      "Additional exact path packages/contracts/src/messagebox/health.ts approved by /root on 2026-11-09: liveness {status:ok}, readiness {status:ready}; GET /api/health and /api/health/ready; readiness refusal503 DEPENDENCY_UNAVAILABLE. Bounded DB probe1000ms belongs020.",
+      "204 is an explicit no-schema/no-body transport convention. JSON null, HTML and malformed success are not empty success.",
+      "Central DomainError kind gone -> HTTP410 approved. Source-backed single LAUNCH_UNAVAILABLE code approved; no public distinction expired/consumed/missing/revoked launch.",
+      "New /api/v1 endpoints use nested MessageBox envelope; legacy flat errors remain on explicit compatibility adapters.",
+      "Source READ extension approved for DialogIntegration.php and its error mapper to verify410/401/409 semantics.",
+      "Supervisor followup2026-11-09 accepts strict boolean|null support (no coercion/default), separate ready|unavailable|unknown readiness plus allowlisted reason/provenance; telegram/whatsapp/max provider enum. Operation/direction/chat-kind vocabulary and concrete DTO remain044 under later same capabilities.ts lease.",
+      "Supervisor accepts TRANSACTION_BUSY409 and COMMAND_OUTCOME_UNKNOWN409 with safe details/no automatic mutation retry; foundation-runtime-amendments.json is authoritative.",
+      "New /api/v1 MessageBox error envelope requires server-generated correlation UUID; exact seam selected here: MessageBoxCorrelationId schema/type and error.correlationId. Legacy flat envelope unchanged."
+    ],
+    "supersededProposal": "Initial idea of separate code_expired/code_consumed is rejected by source evidence and supervisor clarification. Original seven-operation ceiling and five-state provider capability representation are also superseded; no derived UI-state export is introduced."
+  },
+  "dependencies": [
+    {
+      "task": "MB4-002",
+      "revision": "D12-r4",
+      "observedStatus": "accepted_delegated_technical",
+      "usage": "No fabricated capabilities; preserve full permitted dialog parity; current and historical ACL stay separate."
+    },
+    {
+      "task": "MB4-005",
+      "revision": "1.0-accepted",
+      "observedStatus": "accepted_delegated_technical",
+      "usage": "Server-derived identity, separate legacy/cabinet purposes, one-use code, lineage/renewal and safe denial."
+    },
+    {
+      "task": "MB4-007",
+      "revision": "D05-r3",
+      "observedStatus": "accepted_delegated_technical",
+      "usage": "Minimal private invalidation; scoped polling separate; opaque cursor; no global sequence or implicit mutation retry."
+    },
+    {
+      "task": "MB4-013",
+      "revision": "D13-r2",
+      "observedStatus": "accepted_delegated_technical",
+      "usage": "Accepted final ownership/version/wire-hint and same-frame staged-renewal additions consumed in targeted reconciliation; transaction proofs close, DispatchPermit is separate."
+    },
+    {
+      "task": "MB4-016",
+      "revision": "MB4-016-preparation-r1",
+      "observedStatus": "implementing",
+      "usage": "Actual install/lock work in progress per coordinator and observed report; final artifact and explicit code lease still required."
+    },
+    {
+      "task": "MB4-006",
+      "revision": "D04-r2-accepted",
+      "observedStatus": "accepted_delegated_technical",
+      "directRegistryDependency": false,
+      "usage": "Supplemental SDK consumer reconciliation: staged HTTPS two-proof renewal, strict private coordination, no code through postMessage."
+    },
+    {
+      "task": "MB4-044",
+      "revision": "MB4-044-preparation-r1",
+      "observedStatus": "prepared_waiting_dependencies",
+      "directRegistryDependency": false,
+      "usage": "Exact442fa0eeb8927e202b46a14606f3c3ce0355a1f7351db9bf6f4b7318b3f02b0e handoff: primitive ownership019; finite41 provider operation vocabulary187 CAP rows and concrete DTO044; no new DAG dependency."
+    }
+  ],
+  "implementationScope": [
+    {
+      "path": "packages/contracts/src/messagebox/ids.ts",
+      "stage": "A",
+      "exports": [
+        "MessageBoxUuid",
+        "MessageBoxLegacyId",
+        "MessageBoxExternalId",
+        "MessageBoxCursor",
+        "MessageBoxTimestamp",
+        "MessageBoxConfigVersion",
+        "MessageBoxAccessRevision",
+        "MessageBoxSubjectVersion",
+        "MessageBoxAssignmentVersion",
+        "MessageBoxDialogGeneration",
+        "MessageBoxScopeRevision",
+        "MessageBoxAccountGeneration",
+        "MessageBoxClientEpoch",
+        "MessageBoxCorrelationId"
+      ],
+      "boundary": "Only schemas and inferred types; no UUID generator, legacy mapper, cursor decoder, principal/ACL or transaction logic."
+    },
+    {
+      "path": "packages/contracts/src/messagebox/errors.ts",
+      "stage": "A",
+      "exports": [
+        "MessageBoxApiError",
+        "MessageBoxErrorCode",
+        "MessageBoxLegacyApiError"
+      ],
+      "boundary": "Closed per-code envelope/details and legacy shape only; no exception classes, mapping function, logger or retry runner. Exact HTTP/kind table is handed to017."
+    },
+    {
+      "path": "packages/contracts/src/messagebox/capabilities.ts",
+      "stage": "A",
+      "exports": [
+        "MessageBoxProvider",
+        "MessageBoxCapabilitySupport",
+        "MessageBoxCapabilityReadiness",
+        "MessageBoxCapabilityReadinessReason",
+        "MessageBoxCapabilityProvenance"
+      ],
+      "boundary": "Strict primitive schemas/types only. No operation enum, capabilities aggregate DTO, normalization/default/coercion, derived UI state, app authority or outcome.044 later extends this same path under serialized lease."
+    },
+    {
+      "path": "packages/contracts/src/messagebox/events.ts",
+      "stage": "A",
+      "exports": [
+        "MessageBoxRealtimeEvent",
+        "MessageBoxFrameEvent",
+        "MessageBoxRenewalRequest"
+      ],
+      "boundary": "Minimal versioned public invalidation and frame lifecycle/selector coordination. No internal business envelopes or arbitrary payload."
+    },
+    {
+      "path": "packages/contracts/src/messagebox/health.ts",
+      "stage": "A",
+      "exports": [
+        "MessageBoxLivenessResponse",
+        "MessageBoxReadinessResponse"
+      ],
+      "boundary": "Approved status literals only; no operational details, DB credentials, timestamp or fake ready."
+    },
+    {
+      "path": "packages/contracts/src/messagebox/contracts.spec.ts",
+      "stage": "A",
+      "exports": [],
+      "boundary": "Named synthetic contract fixtures through public schemas; explicit test task. Harness021 execution is pending."
+    },
+    {
+      "path": "packages/contracts/src/index.ts",
+      "stage": "B",
+      "exports": "Explicit additive named MessageBox re-exports, preserving all existing export statements.",
+      "boundary": "Shared-file lease and immediate reread required. No manifest/subpath changes, deletion of ApiError or legacy DTO exports."
+    }
+  ],
+  "contractReview": {
+    "ids": {
+      "wire": "UUID strings for new internal resource IDs; opaque nonempty strings for external/provider/legacy IDs and cursors. No trim/casefold/Number conversion.",
+      "limitsProposal": "Core opaque atoms do not invent resource-specific maximum lengths. Feature request schemas apply D03/D10 approved limits; legacy external subject255 and JWT16384 are source-backed feature limits, not generic provider-ID limits.",
+      "versionsProposal": "Distinct schema/type names for nonnegative safe JSON integers; no coercion or updated_at substitution. Positive-only minimums belong to resource schema where evidenced (legacy scope starts1). Compile-time branding can be used only after verified installed Zod API; never force casts. D13 owner review before code.",
+      "timestamp": "UTC ISO8601 string retaining supplied fractional precision; no Date conversion that silently rounds microseconds. Ordering and tie-breakers remain the resource owner.",
+      "mappingBoundary": {
+        "owner": "MB4-090 plus owning domain schema",
+        "key": "tenant + resource kind + source namespace + legacy ID; provider identity additionally account/provider/chat as required by its owner",
+        "result": "Explicit internal UUID. Identical legacy string in another tenant/account is another mapping; a syntactically valid UUID-looking legacy string is still legacy evidence.",
+        "prohibited": "No inferred conversion, global legacy-ID uniqueness, shared resource mapping DTO, migration execution or authorization by UUID syntax.",
+        "examples": [
+          {
+            "tenant": "11111111-1111-4111-8111-111111111111",
+            "legacyId": "000123",
+            "internalId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa"
+          },
+          {
+            "tenant": "22222222-2222-4222-8222-222222222222",
+            "legacyId": "000123",
+            "internalId": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb"
+          },
+          {
+            "provider": "telegram",
+            "externalId": "-1009007199254740993"
+          },
+          {
+            "provider": "whatsapp",
+            "externalId": "000123@lid"
+          },
+          {
+            "provider": "max",
+            "externalId": "900719925474099312345"
+          }
+        ],
+        "negative": "Numeric -1009007199254740993 or numeric123 never accepted as an opaque string. A foreign-tenant UUID with valid syntax parses; server authorization must reject access."
+      },
+      "correlation": "MessageBoxCorrelationId is a UUID schema/type distinct by name from resource selectors. Server mints it; it conveys no tenant/role/ACL."
+    },
+    "errors": {
+      "newEnvelope": {
+        "error": {
+          "code": "LAUNCH_UNAVAILABLE",
+          "message": "Launch unavailable.",
+          "correlationId": "eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee"
+        }
+      },
+      "envelopeVersion": "HTTP namespace /api/v1 carries this format revision; do not add a mandatory schemaVersion to legacy errors. Event and capability schema versions are separate literals.",
+      "legacyShape": {
+        "code": "launch_unavailable",
+        "message": "Некорректные данные",
+        "retryable": false,
+        "details": {}
+      },
+      "legacyEvidence": "Problem.php body returns flat code/message/retryable/details; client.ts parses that flat structure. Current @app/contracts ApiError is nested and has unrestricted details; preserve it and add MessageBoxApiError under a distinct name.",
+      "policy": "Clients branch on recognized code, never localized message. A safe fixed message must be produced by017/022; a Zod string cannot prove absence of secrets inside text. Unknown codes become a local compatibility/protocol error, with no raw body echo and no assumed retry.",
+      "detailsPolicy": "Per-code strict objects only. Denial/not-found/launch/session envelopes expose no resource ID, version, actor, provider response or state. Conflict defaults to no current version; optional retry delay only for rate-limited/temporary dependency codes, never a general mutation retry permission. Validation details must use bounded approved field identifiers/reasons, not rejected values or arbitrary paths.",
+      "unknownFields": "New ordinary JSON response extension keys may be stripped deliberately. Per-code safe details and frame messages are strict. Never passthrough unknown data into UI/logging. Field removal/type change/required addition requires new route major or explicit migration ADR.",
+      "centralMappingOwner": "MB4-017 shared/domain/domain-error.ts and platform/http/errors.ts global filter. DomainError remains framework/contracts-free. Presentation maps safe DTOs. Controllers do not catch errors for410.",
+      "mapping": [
+        {
+          "status": 401,
+          "kind": "unauthorized",
+          "legacy": [
+            "invalid_bearer",
+            "invalid_integration_token",
+            "invalid_user_token",
+            "embed_session_unavailable"
+          ],
+          "newProposal": [
+            "AUTHENTICATION_REQUIRED",
+            "SESSION_UNAVAILABLE"
+          ],
+          "details": "none",
+          "next": "Close affected authority; no cookie fallback. Separate credential-specific server codes may be retained by integration contracts if needed, without disclosing mapping state.",
+          "evidence": "DialogIntegration.php:11,74-94,105-114,134; client.ts:12-17"
+        },
+        {
+          "status": 403,
+          "kind": "forbidden",
+          "legacy": [
+            "origin_forbidden",
+            "mapping_unavailable"
+          ],
+          "newProposal": [
+            "ACCESS_DENIED"
+          ],
+          "details": "none",
+          "next": "Deny without mapping/foreign-tenant existence; protected context cleanup/revalidation according to scope.",
+          "evidence": "DialogIntegration.php:95-98"
+        },
+        {
+          "status": 404,
+          "kind": "not_found",
+          "legacy": "Resource-specific names not established in the narrowly read source.",
+          "newProposal": [
+            "RESOURCE_UNAVAILABLE"
+          ],
+          "details": "none",
+          "next": "Hidden and absent resource indistinguishable; no existence/currentVersion. Preserve legacy status when explicit adapter semantics require it.",
+          "evidence": "INT-007 and D05-r3 authority rules; code name is a new proposal, not a claimed V3 name"
+        },
+        {
+          "status": 409,
+          "kind": "conflict",
+          "legacy": [
+            "cursor_expired",
+            "embed_scope_changed"
+          ],
+          "newProposal": [
+            "CURSOR_EXPIRED",
+            "SCOPE_CHANGED",
+            "VERSION_CONFLICT",
+            "IDEMPOTENCY_CONFLICT",
+            "COMMAND_OUTCOME_UNKNOWN",
+            "TRANSACTION_BUSY"
+          ],
+          "details": "No arbitrary details/current hidden version. TRANSACTION_BUSY and COMMAND_OUTCOME_UNKNOWN need no details; correlationId supplies diagnostic reference.",
+          "next": "TRANSACTION_BUSY: report bounded admission contention, no automatic mutation retry. COMMAND_OUTCOME_UNKNOWN: reconcile original key/command under current authority, never replay unknown commit/network outcome or create a new key. Cursor/scope conflicts require an authorized fresh snapshot.",
+          "evidence": "DialogIntegration.php:157,176,185; D05/D13. Additional names are explicit new proposals. Accepted runtime amendments databaseSemantics busyCode/unknownCommit/retry.",
+          "acceptedCodes": [
+            "TRANSACTION_BUSY",
+            "COMMAND_OUTCOME_UNKNOWN"
+          ]
+        },
+        {
+          "status": 410,
+          "kind": "gone",
+          "legacy": [
+            "launch_unavailable"
+          ],
+          "newProposal": [
+            "LAUNCH_UNAVAILABLE"
+          ],
+          "details": "none",
+          "next": "Remain closed. Trusted backend reconciles/revokes known launch before explicit fresh issuance; no automatic replay.",
+          "evidence": "DialogIntegration.php:105-123 unifies malformed/missing/expired/consumed/revoked/ACL-invalid launch. Mapping accepted by /root."
+        },
+        {
+          "status": 422,
+          "kind": "validation",
+          "legacy": [
+            "invalid_query",
+            "invalid_scope_revision"
+          ],
+          "newProposal": [
+            "VALIDATION_FAILED"
+          ],
+          "details": "Approved bounded field/reason entries only; no values",
+          "next": "Fix input. Never coerce external IDs, tenant claims or code.",
+          "evidence": "DialogIntegration.php:151,184; Store.php:23"
+        },
+        {
+          "status": 429,
+          "kind": "rate_limited",
+          "legacy": "Exact legacy code not established in the allowed source excerpt.",
+          "newProposal": [
+            "RATE_LIMITED"
+          ],
+          "details": "optional retryAfterSeconds safe integer",
+          "next": "Respect bounded wait only when the operation is proven safe to retry; unknown mutations reconcile first.",
+          "evidence": "Task019 required class; new code proposal"
+        },
+        {
+          "status": 503,
+          "kind": "unavailable",
+          "legacy": "Exact general legacy code not established in the allowed source excerpt.",
+          "newProposal": [
+            "DEPENDENCY_UNAVAILABLE"
+          ],
+          "details": "optional retryAfterSeconds safe integer; no dependency URL or internal name",
+          "next": "Readiness remains unavailable. Safe read retry is consumer-owned; no implicit launch/exchange/send retry.",
+          "evidence": "Health503 code accepted by /root; D03/D05 temporary-failure boundary"
+        },
+        {
+          "status": 500,
+          "kind": "internal",
+          "legacy": "Not asserted",
+          "newProposal": [
+            "INTERNAL_ERROR"
+          ],
+          "details": "none",
+          "next": "Safe generic failure/correlation only, no exception text. Necessary fallback for unknown backend failures, proposed to017.",
+          "evidence": "Security/code-quality rules; new proposal"
+        }
+      ],
+      "sessionExpiry": "No new HTTP EXPIRED/REVOKED disclosure inferred from legacy401. D03/D04 allow already established frame lifecycle expired/revoked notifications; actual own-session HTTP distinctions remain with082/083 after proof review.",
+      "idempotency": "tenant+actor+key uniqueness, operation included only in canonical fingerprint; contracts do not implement hash/ledger. Accepted/queued/unknown is not delivered. Business result DTOs belong040.",
+      "correlation": {
+        "export": "MessageBoxCorrelationId",
+        "shape": "UUID string schema/type in ids.ts; required error.correlationId in every new-version MessageBoxApiError.",
+        "owner": "017/022 create one fresh server-owned request correlation at trusted ingress and reuse it in safe HTTP error, logger and audit;019 validates syntax only and contains no UUID generator.",
+        "externalInput": "Client request headers/body may not set authoritative correlation or access scope. Do not echo an unvalidated/unsanitized caller identifier.",
+        "legacy": "No mandatory field is added to MessageBoxLegacyApiError. Explicit adapter preserves code/message/retryable/details wire shape.",
+        "frame": "Optional safe server-originated correlationId can be forwarded for an associated frame error; local compatibility errors do not fabricate a server audit ID."
+      },
+      "transactionRules": {
+        "TRANSACTION_BUSY": {
+          "status": 409,
+          "kind": "conflict",
+          "details": "none",
+          "automaticMutationRetry": false
+        },
+        "COMMAND_OUTCOME_UNKNOWN": {
+          "status": 409,
+          "kind": "conflict",
+          "details": "none",
+          "automaticMutationRetry": false
+        },
+        "dbRetry": "Default one attempt. Only explicitly opted-in DB-only40001/40P01 up to3 belongs020; no transport/network/unknown-commit retry implied by error DTO."
+      }
+    },
+    "capabilities": {
+      "foundationExports": {
+        "MessageBoxProvider": {
+          "wire": [
+            "telegram",
+            "whatsapp",
+            "max"
+          ],
+          "unknown": "reject"
+        },
+        "MessageBoxCapabilitySupport": {
+          "wire": "boolean|null",
+          "strict": true,
+          "coercion": false,
+          "default": false,
+          "meaning": {
+            "true": "Supported in exactly the documented provider/profile/context.",
+            "false": "Evidenced absence in that exact context.",
+            "null": "Unknown; never treated as false or granted as true."
+          },
+          "missing": "Missing field remains a separately observed raw fact. Required support schema rejects undefined; only044 normalizer may explicitly classify missing as unknown under approved profile rules."
+        },
+        "MessageBoxCapabilityReadiness": {
+          "wire": [
+            "ready",
+            "unavailable",
+            "unknown"
+          ],
+          "meaning": "Independent current operational observation; timeout/unavailable never overwrites support=false and never makes global app readiness fail."
+        },
+        "MessageBoxCapabilityReadinessReason": {
+          "wire": [
+            "account_disabled",
+            "account_disconnected",
+            "provider_unavailable",
+            "invalid_observation",
+            "not_observed"
+          ],
+          "meaning": "Small proposed allowlist; feature044 defines omission when no reason and observed-state mapping. No raw backend text/URL/provider response."
+        },
+        "MessageBoxCapabilityProvenance": {
+          "wire": [
+            "advertised",
+            "legacy_profile",
+            "source_preservation",
+            "unknown"
+          ],
+          "meaning": "advertised=current validated native field; legacy_profile=explicitly reviewed exact-profile compatibility fallback; source_preservation=static obligation only; unknown=no applicable evidence. Never treat static preservation as live readiness."
+        }
+      },
+      "reasonProvenanceReview": "Exact proposed names/allowlists sent to044 for narrow reconciliation; boolean|null, readiness enum and separation accepted by supervisor. No code exists yet.",
+      "featureOwner": "044 defines MessageBoxCapabilityOperation, MessageBoxCapabilityDirection, MessageBoxCapabilityChatKind and concrete provider/account response in the existing agreed capabilities.ts/provider-contract.ts scope after019 and coordinator lease. No duplicate enum in019.",
+      "featureVocabulary": "The044 report proposes41 provider operations over187 CAP rows. Incoming/outgoing/not_applicable and direct/group/channel/unknown/not_applicable are044 vocabulary;019 does not define a seven-name ceiling.",
+      "rawPresenceAndProfile": "Raw field/map presence, profile revision, observedAt, provenance references and CAP references belong044 concrete DTO/normalizer. A present directional map's missing/null/false entry cannot fall back to a legacy flag.",
+      "accountState": "Account enabled/configuration are owning facts, not capability support. Readiness reason can explain account unavailability without rewriting provider support.",
+      "applicationBoundary": "CAP164-187 express application authority, listing/hints/acquisition/control/cleanup constraints. They are not provider grants and do not become support=true. Role/current ACL/send policy and accepted/failed/unknown native outcome remain separate.",
+      "derivedPresentation": "No derived available/disabled/unavailable/unsupported/unknown UI-state export in019; any later projection is explicitly derived and never authorizes a call.",
+      "versionBoundary": "Primitive enums have no aggregate schemaVersion.044 owns versioned resource DTO schemaVersion1 and compatibility vocabulary. Unknown primitive enum values reject, null support remains explicit unknown.",
+      "examples": [
+        {
+          "support": true,
+          "readiness": "unavailable",
+          "reasonCode": "provider_unavailable",
+          "provenance": "advertised",
+          "meaning": "Known support remains true during outage; readiness unavailable."
+        },
+        {
+          "support": null,
+          "readiness": "unknown",
+          "reasonCode": "not_observed",
+          "provenance": "unknown",
+          "meaning": "Not observed does not become false."
+        },
+        {
+          "support": false,
+          "readiness": "ready",
+          "provenance": "advertised",
+          "meaning": "Healthy provider may explicitly lack this operation; readiness does not enable it."
+        }
+      ],
+      "negative": [
+        "Reject strings true/false/null, numbers, undefined support, missing readiness and unknown readiness/reason/provenance enum values.",
+        "Do not silently enable missing operation, infer incoming from outgoing, label static evidence runtime PASS or report accepted as delivered."
+      ],
+      "source": "Accepted supervisor direction and exact044 report contractHandoff019/normalizationProposal; full D08 matrix remains044 responsibility, not reread or reimplemented here."
+    },
+    "events": {
+      "realtimeProposal": {
+        "schemaVersion": 1,
+        "type": "state_invalidated",
+        "eventId": "cccccccc-cccc-4ccc-8ccc-cccccccccccc",
+        "occurredAt": "2026-11-09T00:00:00.123456Z"
+      },
+      "realtimeTypes": [
+        "state_invalidated",
+        "access_revalidation_required",
+        "resync_required"
+      ],
+      "realtimeBoundary": "No tenant/user/subject/resource ID, content, preview, count, business payload or current hidden version. EventId identifies the notification only. Separate internal business event types remain backend-owner plain types and do not become shared/public contracts.",
+      "realtimeSemantics": "Authorization is derived from the established personal channel; duplicate/reordered hints trigger current authorized reads. No total order, exactly-once, replay authority or cursor lexicographic ordering is promised. Cursor atoms are opaque and server bound to actor/tenant/filter/access/scope.",
+      "frameBase": {
+        "schemaVersion": 1,
+        "type": "ready",
+        "instanceId": "dddddddd-dddd-4ddd-8ddd-dddddddddddd",
+        "generation": 1,
+        "requestNonce": "synthetic-request-nonce"
+      },
+      "frameTypes": [
+        "ready",
+        "error",
+        "expired",
+        "revoked"
+      ],
+      "frameError": "Strict allowed lifecycle code + optional UUID correlationId only; no free-form message, full ApiError/details, bearer, code or identity.",
+      "privateRenewalProposal": {
+        "schemaVersion": 1,
+        "type": "renewal_requested",
+        "instanceId": "dddddddd-dddd-4ddd-8ddd-dddddddddddd",
+        "generation": 1,
+        "requestNonce": "synthetic-request-nonce",
+        "renewalSelector": "synthetic-nonauthorizing-selector"
+      },
+      "privateRenewalBoundary": "Separate schema/export from public lifecycle event union. Frame->host coordination only; selector and nonce are not authority. Exact origin/source/active instance/generation/nonce are checked by087. No callback URL, launch code, bearer, JWT, tenant/user/role or arbitrary payload.",
+      "versions": "schemaVersion literal1. Client generation/nonce are correlation; they are not accessRevision, dialogGeneration or scopeRevision. Unknown trusted-peer version/discriminator fails mount closed; unrelated origin/source messages ignored.",
+      "extensionPolicy": "Strict security messages reject unknown fields, including forbidden credential fields. Adding a field cannot silently be labelled compatible with an old strict consumer: release tuple/manifest must explicitly identify supported schemas; breaking required shape uses new event major.",
+      "constraints": "D13-r2 accepted ownership/wire-hint separation consumed. Foundation schemas do not serialize internal journals, publish WSS events or implement event bus/replay/ACL."
+    },
+    "health": {
+      "liveness": {
+        "export": "MessageBoxLivenessResponse",
+        "method": "GET",
+        "path": "/api/health",
+        "success": 200,
+        "body": {
+          "status": "ok"
+        }
+      },
+      "readiness": {
+        "export": "MessageBoxReadinessResponse",
+        "method": "GET",
+        "path": "/api/health/ready",
+        "success": 200,
+        "body": {
+          "status": "ready"
+        },
+        "failure": {
+          "status": 503,
+          "code": "DEPENDENCY_UNAVAILABLE"
+        }
+      },
+      "emptyResponse": "Caller chooses an explicit no-content operation;204 requires an empty body and bypasses JSON/schema parsing. A JSON operation requires its named response schema; null/missing/HTML are protocol failures."
+    },
+    "integrationHandoff": {
+      "foundationScope": "Do not implement feature launch/exchange/user/tenant principal schemas inside ids.ts/errors.ts/events.ts.026/027 own auth context;081/082/083 own integration resource schemas.",
+      "d03_d04": "D03 1.0-accepted and D04-r2-accepted are reconciled. This is a concrete contract boundary/handoff, not evidence of runtime proof.",
+      "initialBootstrap": "Nonsecret launch reference resolves server-bound exact parent origin/CSP; one-use code initially in fragment, immediately cleared. Legacy query-code route preserved behind compatibility; no code in postMessage.",
+      "renewalBindings": "Intent server record binds exact predecessor session/lineage/generation, tenant/user/membership/integration, external-session reference, purpose, scope revision, parent origin and frame correlation. None are taken as browser authority.",
+      "renewalStages": [
+        {
+          "owner": "082",
+          "channel": "Current frame -> same-origin HTTPS with current memory bearer/credentials:omit",
+          "body": "Only admitted frame correlation; no claimed identity.",
+          "result": "Non-authorizing renewal selector bound server-side to current authority."
+        },
+        {
+          "owner": "087; foundation schema019",
+          "channel": "Frame -> exact parent postMessage",
+          "body": "renewal_requested strict selector/correlation schema only",
+          "result": "Host invokes its own first-party authenticated backend with CSRF; no caller URL."
+        },
+        {
+          "owner": "081/082",
+          "channel": "Trusted backend -> authenticated MessageBox HTTPS",
+          "body": "Fresh D03 assertion/new jti plus intent selector; server resolves external identity",
+          "result": "Fresh replacement launch/code bound to same lineage/current scope; code stays on backend."
+        },
+        {
+          "owner": "082",
+          "channel": "Trusted backend -> authenticated MessageBox HTTPS",
+          "body": "Renewal selector and freshly obtained code possession proof",
+          "result": "Stage code hash only; no bearer/consume/expiry extension."
+        },
+        {
+          "owner": "082",
+          "channel": "Same current frame -> authenticated readiness HTTPS read",
+          "body": "Selector",
+          "result": "Strict pending/ready/denied state only; no code/bearer/protected identity."
+        },
+        {
+          "owner": "082",
+          "channel": "Same current frame -> mutating same-origin HTTPS finalize",
+          "body": "Selector; still-valid current bearer in Authorization",
+          "result": "Atomic two-proof consume+successor and new bearer only in this HTTPS response."
+        }
+      ],
+      "downstreamChecks": "Expiry/revoke and scope changes checked at finalize; one winner per predecessor generation; logout covers pending codes and successor; no lookup reissues bearer. Lost final response closes protected context and uses backend revoke confirmation before explicit new launch. Successful timely renewal preserves frame/allowed draft, reauthorizes workflows/call leases; no ticket copy or business mutation replay.",
+      "legacyReference": "ApiClient credentials:omit, memory bearer, X-Embed-Scope-Revision, abort/revoke, Blob fetch; PHP authenticated session+dialog allowlist+CSRF+server signing. Source read-only; no code copied or feature implementation claimed."
+    }
+  },
+  "verificationPlan": {
+    "current": "Documentary/read-only review only. No Make, Docker, install, typecheck, lint or tests were run.",
+    "proposedNamedCases": [
+      "accepts UUID internal IDs and preserves signed/large/leading-zero legacy/provider strings",
+      "rejects numeric external IDs and malformed UUID without claiming tenant authorization",
+      "preserves microsecond timestamp wire string and independent version fields",
+      "rejects unsafe numeric versions, coercion and missing required version/discriminator",
+      "parses each agreed401/403/404/409/410/422/429/503 safe envelope",
+      "rejects credential/stack/provider payload in strict error details",
+      "keeps all unavailable launch reasons observationally identical410",
+      "parses legacy flat envelope only as legacy and nested v1 only as v1",
+      "handles unknown error code/version as incompatible without mutation retry",
+      "distinguishes cursor expired, scope changed, version conflict, idempotency conflict and uncertain outcome",
+      "never treats queued/accepted/unknown as delivered",
+      "rejects message/identity/resource/credential payload in minimal wire events",
+      "rejects missing/unknown frame schemaVersion and extra code/bearer/assertion fields",
+      "accepts selector-only private renewal coordination separately from public lifecycle union",
+      "does not treat nonce/client epoch as scope or access authority",
+      "parses liveness ok and readiness ready distinctly and rejects fake status",
+      "preserves existing TakeRoom exports and unique ApiError names",
+      "accepts true/false/null support exactly and rejects strings/numbers/missing values without coercion or default",
+      "preserves support true during unavailable readiness and support null during unknown readiness",
+      "rejects unknown provider/readiness/reason/provenance values without deriving authority",
+      "requires new-version server correlation UUID and rejects malformed/missing correlation",
+      "keeps legacy flat error shape without imposing correlationId",
+      "parses TRANSACTION_BUSY409 and COMMAND_OUTCOME_UNKNOWN409 without retry instructions or hidden details"
+    ],
+    "futureCommands": [
+      {
+        "command": "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -C prog SHELL=/bin/sh check'",
+        "status": "NOT_RUN; wait015/016 and explicit code/testing handoff"
+      },
+      {
+        "command": "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -C prog SHELL=/bin/sh test F=packages/contracts/src/messagebox/contracts.spec.ts'",
+        "status": "NOT_RUN;021 must prove this runner selects the file and fails zero tests first"
+      }
+    ],
+    "stageEdges": [
+      {
+        "edge": "019->017",
+        "gate": "Exact reviewed implemented schemas+exports hash; artifactReady only after source exists",
+        "pendingOwner": "019 after021"
+      },
+      {
+        "edge": "019->018",
+        "gate": "Exact reviewed implemented errors/capabilities+exports hash",
+        "pendingOwner": "019 after021"
+      },
+      {
+        "edge": "019->021",
+        "gate": "Exact reviewed implemented schemas+named contracts.spec.ts",
+        "pendingOwner": "021 executes;019 accepts nonzero results"
+      },
+      {
+        "edge": "019->020",
+        "gate": "Normal completed gate retained; not implicitly relaxed",
+        "pendingOwner": "coordinator"
+      }
+    ],
+    "rejectFakePass": "Zero tests, passWithNoTests, missing workspace/file, skipped mandatory cases or typecheck alone cannot satisfy behavioral acceptance. Current root vitest has passWithNoTests:true.",
+    "downstreamPending": [
+      {
+        "owner": "017",
+        "evidence": "HTTP status/kind global mapping, safe message fallback, readiness failure/shutdown"
+      },
+      {
+        "owner": "018/079",
+        "evidence": "Explicit204/JSON parsing, abort/context epochs, no mutation retry, late-response cleanup"
+      },
+      {
+        "owner": "022",
+        "evidence": "Redaction/correlation, no raw provider/credential/body leakage"
+      },
+      {
+        "owner": "026/027",
+        "evidence": "Local email/tenant auth, authenticated principal and ACL; schema parsing does not establish it"
+      },
+      {
+        "owner": "040",
+        "evidence": "Concurrent idempotency/revoke-before-replay and original-key reconciliation"
+      },
+      {
+        "owner": "053",
+        "evidence": "Authorized post-commit invalidation, duplicate/out-of-order/reconnect cursor recovery"
+      },
+      {
+        "owner": "081/082/083/087/089",
+        "evidence": "Actual SSO/launch/exchange/revoke/renewal two-proof protocol, browser origin/source/CSP, same-frame continuity and no postMessage secrets"
+      },
+      {
+        "owner": "090",
+        "evidence": "Tenant/provider namespace UUID mapping and lossless migration evidence"
+      }
+    ]
+  },
+  "auditCoverage": [
+    {
+      "id": "INT-010",
+      "status": "documentary proposal; runtime UNVERIFIED",
+      "evidence": "Read-only V3 SDK/PHP + D03/D04 boundaries; error/event/version proposal",
+      "remaining": "Full integrator launch/revoke/expiry/dispose/browser and PHP executable reference owned081/082/083/087/089."
+    },
+    {
+      "id": "TARGET-004",
+      "status": "proposal only; no implemented schema/public surface yet",
+      "evidence": "Existing TakeRoom index/error read, original six paths and named health amendment, compatibility/error mapping",
+      "remaining": "Implementation, serialized exports, type/lint and nonzero contracts execution after021."
+    }
+  ],
+  "limitations": [
+    "Product code and tests remain absent; MB4-016 install/lock is implementing, explicit019 code lease is not yet issued.",
+    "D13-r2 and014-r3 are accepted documentary inputs; this reconciliation does not execute their transaction/renewal behavior.",
+    "Core capability support/readiness separation and transaction codes/correlation are accepted. Exact minimal reason/provenance allowlists are sent to044 for review before code.",
+    "015 is completed_with_limitations and Makefile now selects /bin/sh; this agent has run no Make/Docker/install/type/lint/test command. Root Vitest harness acceptance still belongs021.",
+    "Both playbook versions remain absent at target ROOT/prog; no source Playbook is adopted.",
+    "Only own report changed; no source/shared status/registry/dashboard/rules/product files edited.",
+    "Schema validation establishes neither server origin of UUID nor tenant/ACL correctness, redaction of free text, atomic commit, native readiness or real revocation."
+  ],
+  "toolingAttempts": [
+    {
+      "operation": "rg bounded discovery",
+      "exit": 127,
+      "count": 1,
+      "resolution": "rg absent on local; used bounded find/grep. Not a product check."
+    },
+    {
+      "operation": "Read guessed audit filename03-channels-providers.md",
+      "exitObserved": "grep missing-file diagnostic",
+      "count": 1,
+      "resolution": "Read exact existing03-connectors.md. Not a product check."
+    }
+  ],
+  "questions": [],
+  "nextStep": "Obtain044 narrow reason/provenance correction if needed; wait016 final toolchain artifact and same-task019 code lease. Implement only seven approved paths, then exact artifact handoff017/018/021; nonzero021 behavior required for acceptance.",
+  "generatedAt": "2026-11-09T17:27:24.267973+00:00",
+  "baseline": {
+    "sourceHead": "c5148946340d06c9549ea3a539daab723c88fad5",
+    "targetHead": "5d2f32ef0ca42d7582840528a91cba08a749be0f"
+  },
+  "observedInputHashes": [
+    {
+      "path": "prog/AGENTS.md",
+      "sha256": "8238291d5d17f7565f19b4fc86ba0f4ded887d0c81bcf617641dab54ee27c1a6"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/tasks/MB4-019.md",
+      "sha256": "38c3df72091bde345f259a6892e510b3cc08a5aa568696ccf7c4389c9f3bfb85"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/brief.md",
+      "sha256": "28fd8b698473afb05667b2667b5a8e3e1e8f142f7652c5ab8bef1d6da6f78324"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/owner-rules.md",
+      "sha256": "f953a4ac70d23cbfffe2397e2d1d871192e6a35938d00ef96086722fd1ab8fa1"
+    },
+    {
+      "path": "prog/memory/decisions/0067-messagebox-parity-decisions.md",
+      "sha256": "9b67c342b46007ae5f0bc0a2eb5b1c709bea3fba87192dd2bf0fbc1afbbe5b08"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/decision-records/parity-decisions.md",
+      "sha256": "504c8548134572f5359bfa251125f19ddd29296c48b8d01f12b1f8596909a91a"
+    },
+    {
+      "path": "prog/memory/decisions/0067-messagebox-sso-protocol.md",
+      "sha256": "b9da49302f39473e0999c25a6dcdec6621696e7b6bfb474c9c1c23dee5ddd4c9"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/decision-records/sso-protocol.md",
+      "sha256": "60e32978dbf565839db1b51606d9c3d4fe51c1fc87a27a19f64b750c265a48e5"
+    },
+    {
+      "path": "prog/memory/decisions/0067-messagebox-sdk-distribution.md",
+      "sha256": "413a0167ca67add7b860366eb16532ab11a41a07bf36ab9b014c3dc4489125ce"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/decision-records/sdk-distribution.md",
+      "sha256": "397692fc9ea15148174ad73a10e17016ce5bbab3bc5b6984512ffd397cee9ad7"
+    },
+    {
+      "path": "prog/memory/decisions/0067-messagebox-transport.md",
+      "sha256": "938e58a5e558975ac5b3a6e69ef1cc2f225bca31340b651f034c81593ae3f553"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/decision-records/transport.md",
+      "sha256": "68fe2f79b07c4e008b08495bfe7827f53d6ab05293d65e7c0c00e9bbdd7d80c4"
+    },
+    {
+      "path": "prog/packages/contracts/src/index.ts",
+      "sha256": "fd9d80202f271d26704f721a6f9332734f8cb224c40f9c322e3951588b9df8c3"
+    },
+    {
+      "path": "prog/packages/contracts/src/errors.ts",
+      "sha256": "381d53f137599e540ac6c6047676f580a48dba2292bf63b1cc6ef7d01490eda8"
+    },
+    {
+      "path": "prog/packages/contracts/package.json",
+      "sha256": "e61be22d00d48a00cbe5a5ab6f0e2a42193d786153f42cf7c92507fa28c3453d"
+    },
+    {
+      "path": "prog/vitest.config.ts",
+      "sha256": "c5910a8f5fb934d0d0f93092a125d400de2057829dba70203da623835e511c28"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-002.json",
+      "sha256": "b5b8ba7ddfca045bb4cde21e33d63402a575aed18e606086c66821d21d6afa1a"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-005.json",
+      "sha256": "a070ee046e81046aa81f7315a70ceaee901173461f712f705b18104168ddf095"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-006.json",
+      "sha256": "7f6ef535277d1aaa5245762729939205f476feddf633682158202ec0d85508e5"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-007.json",
+      "sha256": "7ad3eabeaf1b96c05f4d3cd07eac1707e449fc2fb44b1ea5df914340b1d3503e"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-013.json",
+      "sha256": "39b339b3ad0bedcb3890d11add9fe9491c733baae1a2ee12ec73c707f1daefbe"
+    },
+    {
+      "path": "/home/vladimir/Documents/MessageBox/worktrees/v3/packages/messagebox/typescript/sdk/client.ts",
+      "sha256": "4d45ba6effd05233f8a1d5366a1149dbdd791f73ab53306539cd6fb2ded6e8ac"
+    },
+    {
+      "path": "/home/vladimir/Documents/MessageBox/worktrees/v3/docs/examples/embed-dialog.php",
+      "sha256": "badb66d3e6ba83a7b446baced051bab6acb6c4923a987e8efa829528c5de51b3"
+    },
+    {
+      "path": "/home/vladimir/Documents/MessageBox/worktrees/v3/solutions/messagebox/service/src/DialogIntegration.php",
+      "sha256": "74b1aee5b23f3445d58793d7e5c7db0a878d9505bb780be2f653549d1d50944f"
+    },
+    {
+      "path": "/home/vladimir/Documents/MessageBox/worktrees/v3/solutions/messagebox/service/src/Problem.php",
+      "sha256": "c1d46c6ec7f2e9e721440c6df40decb12a0bc6e337aed6d03ea5d1a09d3adf04"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/foundation-runtime-amendments.json",
+      "sha256": "4adb6d97f398605940f697bd357dcda8e4ed58fa91d9e63a4fc9dcd206a98dce",
+      "observation": "prep-r2 targeted reconciliation"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-044.json",
+      "sha256": "442fa0eeb8927e202b46a14606f3c3ce0355a1f7351db9bf6f4b7318b3f02b0e",
+      "observation": "prep-r2 targeted reconciliation"
+    },
+    {
+      "path": "prog/memory/decisions/0067-messagebox-module-boundaries.md",
+      "sha256": "5799abbf2c9a9233d7ab7eef037694f01143ff9557e5e57b8071576cb2cd4a06",
+      "observation": "prep-r2 targeted reconciliation"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/decision-records/module-boundaries.md",
+      "sha256": "5af9f16c3105aaa911a12391ad17c81ef48a7084985f4b69837c6bedda434bea",
+      "observation": "prep-r2 targeted reconciliation"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/implementation-foundation.md",
+      "sha256": "edc097460b1b2fc3271529095981c728e651d66597cfa941c3278d831945c873",
+      "observation": "prep-r2 targeted reconciliation"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-015.json",
+      "sha256": "8eeb752348e4c6882824733e94e563139c62e05063ff8530ec1a62936c0f4d1e",
+      "observation": "prep-r2 targeted reconciliation"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-016.json",
+      "sha256": "d5d6d76fba59c289508199fd0f496634c063cf89a571842840e9fe9205bdbfbf",
+      "observation": "prep-r2 targeted reconciliation"
+    },
+    {
+      "path": "prog/memory/project.md",
+      "sha256": "4d1a07f37aca3c67901f6d8b2527014a4bc278f0b6057a731fbb2f59d9837eb6",
+      "observation": "prep-r2 targeted reconciliation"
+    },
+    {
+      "path": "prog/memory/status.md",
+      "sha256": "f466d629598a0edfdaafb0be7059561ba5791a2a4119941bfeed8cbc17d36abc",
+      "observation": "prep-r2 targeted reconciliation"
+    },
+    {
+      "path": "prog/Makefile",
+      "sha256": "d221062eb2c8318ea1127f2bbdaec9b129253e57bdf9321f221197cdbd062065",
+      "observation": "prep-r2 targeted reconciliation"
+    }
+  ],
+  "changedPaths": [
+    "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-019.json"
+  ],
+  "checks": [
+    {
+      "name": "ssh_identity",
+      "command": "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && hostname && pwd'",
+      "result": "vladimir-CompName; /home/vladimir/Documents/MessageBoxV4+",
+      "exit": 0
+    },
+    {
+      "name": "contracts_dirty_inventory",
+      "command": "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && git -C prog status --short -- packages/contracts'",
+      "result": "Pre-existing owner changes including index.ts; no edits by019",
+      "exit": 0
+    },
+    {
+      "name": "static_source_error_review",
+      "command": "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && sed -n \"88,142p\" /home/vladimir/Documents/MessageBox/worktrees/v3/solutions/messagebox/service/src/DialogIntegration.php && cat /home/vladimir/Documents/MessageBox/worktrees/v3/solutions/messagebox/service/src/Problem.php'",
+      "result": "single410 launch_unavailable and flat legacy body confirmed",
+      "exit": 0
+    },
+    {
+      "name": "proposal_json",
+      "command": "Remote inline python3: JSON parse, seven unique named paths, eight required HTTP classes, accepted410 privacy, artifactReady=false and behavioral NOT_RUN; SHA256 printed separately",
+      "result": "Documentary validation at write",
+      "exit": 0
+    }
+  ],
+  "revisionHistory": [
+    {
+      "revision": "MB4-019-proposal-r1",
+      "sha256": "a4a3c3851d1265f3a45463f92b7af484ed41790103dfa3dd0c917fff120f20b2",
+      "report": {
+        "taskId": "MB4-019",
+        "revision": "MB4-019-proposal-r1",
+        "status": "prepared_waiting_dependencies",
+        "outcome": "Read-only contract review and concrete implementation proposal; product implementation is not started.",
+        "artifactReadyForDownstream": false,
+        "acceptanceComplete": false,
+        "behavioralStatus": "NOT_RUN",
+        "requestedModel": {
+          "model": "gpt-6-astra",
+          "reasoning": "ultra",
+          "actualRuntimeAttestation": "not available; requested settings are not an independent attestation"
+        },
+        "execution": {
+          "sshHost": "taskstree-local",
+          "verifiedHost": "vladimir-CompName",
+          "verifiedCwd": "/home/vladimir/Documents/MessageBoxV4+",
+          "shell": "/bin/sh",
+          "login": false,
+          "sourceAccess": "Read-only absolute paths from verified target cwd; no source runtime/env/data/credentials",
+          "projectRuntimeCommands": [],
+          "subagents": 0
+        },
+        "authority": {
+          "brief": "prog/memory/plans/0067-messagebox-v4/execution-run/brief.md",
+          "coordinator": "/root",
+          "currentWrite": "Only this execution report until a same-task implementation followup.",
+          "acceptedClarifications": [
+            "Preserve all current TakeRoom source files and root exports. MessageBox exports are additive and explicitly named.",
+            "Foundation-only original six paths; resource/auth/SSO/renewal DTO implementations stay with owning tasks026/027/081/082/083. This report supplies reviewed boundaries rather than growing ids.ts/events.ts into resource DTO collections.",
+            "Additional exact path packages/contracts/src/messagebox/health.ts approved by /root on 2026-11-09: liveness {status:ok}, readiness {status:ready}; GET /api/health and /api/health/ready; readiness refusal503 DEPENDENCY_UNAVAILABLE. Bounded DB probe1000ms belongs020.",
+            "204 is an explicit no-schema/no-body transport convention. JSON null, HTML and malformed success are not empty success.",
+            "Central DomainError kind gone -> HTTP410 approved. Source-backed single LAUNCH_UNAVAILABLE code approved; no public distinction expired/consumed/missing/revoked launch.",
+            "New /api/v1 endpoints use nested MessageBox envelope; legacy flat errors remain on explicit compatibility adapters.",
+            "Source READ extension approved for DialogIntegration.php and its error mapper to verify410/401/409 semantics."
+          ],
+          "supersededProposal": "Initial idea of separate code_expired/code_consumed is rejected by source evidence and supervisor clarification."
+        },
+        "dependencies": [
+          {
+            "task": "MB4-002",
+            "revision": "D12-r4",
+            "observedStatus": "accepted_delegated_technical",
+            "usage": "No fabricated capabilities; preserve full permitted dialog parity; current and historical ACL stay separate."
+          },
+          {
+            "task": "MB4-005",
+            "revision": "1.0-accepted",
+            "observedStatus": "accepted_delegated_technical",
+            "usage": "Server-derived identity, separate legacy/cabinet purposes, one-use code, lineage/renewal and safe denial."
+          },
+          {
+            "task": "MB4-007",
+            "revision": "D05-r3",
+            "observedStatus": "accepted_delegated_technical",
+            "usage": "Minimal private invalidation; scoped polling separate; opaque cursor; no global sequence or implicit mutation retry."
+          },
+          {
+            "task": "MB4-013",
+            "revision": "D13-r1",
+            "observedStatus": "prepared_waiting_acceptance",
+            "usage": "Proposed authority owners, distinct versions, private events vs wire hints; must reread accepted final bytes before code."
+          },
+          {
+            "task": "MB4-016",
+            "revision": "MB4-016-preparation-r1",
+            "observedStatus": "prepared_waiting_dependencies",
+            "usage": "Must supply approved installed Zod/TS/toolchain and reproducible Docker workspace."
+          },
+          {
+            "task": "MB4-006",
+            "revision": "D04-r2-accepted",
+            "observedStatus": "accepted_delegated_technical",
+            "directRegistryDependency": false,
+            "usage": "Supplemental SDK consumer reconciliation: staged HTTPS two-proof renewal, strict private coordination, no code through postMessage."
+          }
+        ],
+        "implementationScope": [
+          {
+            "path": "packages/contracts/src/messagebox/ids.ts",
+            "stage": "A",
+            "exports": [
+              "MessageBoxUuid",
+              "MessageBoxLegacyId",
+              "MessageBoxExternalId",
+              "MessageBoxCursor",
+              "MessageBoxTimestamp",
+              "MessageBoxConfigVersion",
+              "MessageBoxAccessRevision",
+              "MessageBoxSubjectVersion",
+              "MessageBoxAssignmentVersion",
+              "MessageBoxDialogGeneration",
+              "MessageBoxScopeRevision",
+              "MessageBoxAccountGeneration",
+              "MessageBoxClientEpoch"
+            ],
+            "boundary": "Only schemas and inferred types; no UUID generator, legacy mapper, cursor decoder, principal/ACL or transaction logic."
+          },
+          {
+            "path": "packages/contracts/src/messagebox/errors.ts",
+            "stage": "A",
+            "exports": [
+              "MessageBoxApiError",
+              "MessageBoxErrorCode",
+              "MessageBoxLegacyApiError"
+            ],
+            "boundary": "Closed per-code envelope/details and legacy shape only; no exception classes, mapping function, logger or retry runner. Exact HTTP/kind table is handed to017."
+          },
+          {
+            "path": "packages/contracts/src/messagebox/capabilities.ts",
+            "stage": "A",
+            "exports": [
+              "MessageBoxProvider",
+              "MessageBoxCapabilityName",
+              "MessageBoxCapabilityState",
+              "MessageBoxCapability",
+              "MessageBoxCapabilities"
+            ],
+            "boundary": "Versioned finite capability descriptions without default provider claims, role authorization or executable enablement logic."
+          },
+          {
+            "path": "packages/contracts/src/messagebox/events.ts",
+            "stage": "A",
+            "exports": [
+              "MessageBoxRealtimeEvent",
+              "MessageBoxFrameEvent",
+              "MessageBoxRenewalRequest"
+            ],
+            "boundary": "Minimal versioned public invalidation and frame lifecycle/selector coordination. No internal business envelopes or arbitrary payload."
+          },
+          {
+            "path": "packages/contracts/src/messagebox/health.ts",
+            "stage": "A",
+            "exports": [
+              "MessageBoxLivenessResponse",
+              "MessageBoxReadinessResponse"
+            ],
+            "boundary": "Approved status literals only; no operational details, DB credentials, timestamp or fake ready."
+          },
+          {
+            "path": "packages/contracts/src/messagebox/contracts.spec.ts",
+            "stage": "A",
+            "exports": [],
+            "boundary": "Named synthetic contract fixtures through public schemas; explicit test task. Harness021 execution is pending."
+          },
+          {
+            "path": "packages/contracts/src/index.ts",
+            "stage": "B",
+            "exports": "Explicit additive named MessageBox re-exports, preserving all existing export statements.",
+            "boundary": "Shared-file lease and immediate reread required. No manifest/subpath changes, deletion of ApiError or legacy DTO exports."
+          }
+        ],
+        "contractReview": {
+          "ids": {
+            "wire": "UUID strings for new internal resource IDs; opaque nonempty strings for external/provider/legacy IDs and cursors. No trim/casefold/Number conversion.",
+            "limitsProposal": "Core opaque atoms do not invent resource-specific maximum lengths. Feature request schemas apply D03/D10 approved limits; legacy external subject255 and JWT16384 are source-backed feature limits, not generic provider-ID limits.",
+            "versionsProposal": "Distinct schema/type names for nonnegative safe JSON integers; no coercion or updated_at substitution. Positive-only minimums belong to resource schema where evidenced (legacy scope starts1). Compile-time branding can be used only after verified installed Zod API; never force casts. D13 owner review before code.",
+            "timestamp": "UTC ISO8601 string retaining supplied fractional precision; no Date conversion that silently rounds microseconds. Ordering and tie-breakers remain the resource owner.",
+            "mappingBoundary": {
+              "owner": "MB4-090 plus owning domain schema",
+              "key": "tenant + resource kind + source namespace + legacy ID; provider identity additionally account/provider/chat as required by its owner",
+              "result": "Explicit internal UUID. Identical legacy string in another tenant/account is another mapping; a syntactically valid UUID-looking legacy string is still legacy evidence.",
+              "prohibited": "No inferred conversion, global legacy-ID uniqueness, shared resource mapping DTO, migration execution or authorization by UUID syntax.",
+              "examples": [
+                {
+                  "tenant": "11111111-1111-4111-8111-111111111111",
+                  "legacyId": "000123",
+                  "internalId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa"
+                },
+                {
+                  "tenant": "22222222-2222-4222-8222-222222222222",
+                  "legacyId": "000123",
+                  "internalId": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb"
+                },
+                {
+                  "provider": "telegram",
+                  "externalId": "-1009007199254740993"
+                },
+                {
+                  "provider": "whatsapp",
+                  "externalId": "000123@lid"
+                },
+                {
+                  "provider": "max",
+                  "externalId": "900719925474099312345"
+                }
+              ],
+              "negative": "Numeric -1009007199254740993 or numeric123 never accepted as an opaque string. A foreign-tenant UUID with valid syntax parses; server authorization must reject access."
+            }
+          },
+          "errors": {
+            "newEnvelope": {
+              "error": {
+                "code": "LAUNCH_UNAVAILABLE",
+                "message": "Launch unavailable."
+              }
+            },
+            "envelopeVersion": "HTTP namespace /api/v1 carries this format revision; do not add a mandatory schemaVersion to legacy errors. Event and capability schema versions are separate literals.",
+            "legacyShape": {
+              "code": "launch_unavailable",
+              "message": "Некорректные данные",
+              "retryable": false,
+              "details": {}
+            },
+            "legacyEvidence": "Problem.php body returns flat code/message/retryable/details; client.ts parses that flat structure. Current @app/contracts ApiError is nested and has unrestricted details; preserve it and add MessageBoxApiError under a distinct name.",
+            "policy": "Clients branch on recognized code, never localized message. A safe fixed message must be produced by017/022; a Zod string cannot prove absence of secrets inside text. Unknown codes become a local compatibility/protocol error, with no raw body echo and no assumed retry.",
+            "detailsPolicy": "Per-code strict objects only. Denial/not-found/launch/session envelopes expose no resource ID, version, actor, provider response or state. Conflict defaults to no current version; optional retry delay only for rate-limited/temporary dependency codes, never a general mutation retry permission. Validation details must use bounded approved field identifiers/reasons, not rejected values or arbitrary paths.",
+            "unknownFields": "New ordinary JSON response extension keys may be stripped deliberately. Per-code safe details and frame messages are strict. Never passthrough unknown data into UI/logging. Field removal/type change/required addition requires new route major or explicit migration ADR.",
+            "centralMappingOwner": "MB4-017 shared/domain/domain-error.ts and platform/http/errors.ts global filter. DomainError remains framework/contracts-free. Presentation maps safe DTOs. Controllers do not catch errors for410.",
+            "mapping": [
+              {
+                "status": 401,
+                "kind": "unauthorized",
+                "legacy": [
+                  "invalid_bearer",
+                  "invalid_integration_token",
+                  "invalid_user_token",
+                  "embed_session_unavailable"
+                ],
+                "newProposal": [
+                  "AUTHENTICATION_REQUIRED",
+                  "SESSION_UNAVAILABLE"
+                ],
+                "details": "none",
+                "next": "Close affected authority; no cookie fallback. Separate credential-specific server codes may be retained by integration contracts if needed, without disclosing mapping state.",
+                "evidence": "DialogIntegration.php:11,74-94,105-114,134; client.ts:12-17"
+              },
+              {
+                "status": 403,
+                "kind": "forbidden",
+                "legacy": [
+                  "origin_forbidden",
+                  "mapping_unavailable"
+                ],
+                "newProposal": [
+                  "ACCESS_DENIED"
+                ],
+                "details": "none",
+                "next": "Deny without mapping/foreign-tenant existence; protected context cleanup/revalidation according to scope.",
+                "evidence": "DialogIntegration.php:95-98"
+              },
+              {
+                "status": 404,
+                "kind": "not_found",
+                "legacy": "Resource-specific names not established in the narrowly read source.",
+                "newProposal": [
+                  "RESOURCE_UNAVAILABLE"
+                ],
+                "details": "none",
+                "next": "Hidden and absent resource indistinguishable; no existence/currentVersion. Preserve legacy status when explicit adapter semantics require it.",
+                "evidence": "INT-007 and D05-r3 authority rules; code name is a new proposal, not a claimed V3 name"
+              },
+              {
+                "status": 409,
+                "kind": "conflict",
+                "legacy": [
+                  "cursor_expired",
+                  "embed_scope_changed"
+                ],
+                "newProposal": [
+                  "CURSOR_EXPIRED",
+                  "SCOPE_CHANGED",
+                  "VERSION_CONFLICT",
+                  "IDEMPOTENCY_CONFLICT",
+                  "COMMAND_OUTCOME_UNKNOWN"
+                ],
+                "details": "none by default",
+                "next": "Authorized fresh snapshot/cursor or original-key reconciliation; no blind send/transfer/bind or new key after timeout.",
+                "evidence": "DialogIntegration.php:157,176,185; D05/D13. Additional names are explicit new proposals."
+              },
+              {
+                "status": 410,
+                "kind": "gone",
+                "legacy": [
+                  "launch_unavailable"
+                ],
+                "newProposal": [
+                  "LAUNCH_UNAVAILABLE"
+                ],
+                "details": "none",
+                "next": "Remain closed. Trusted backend reconciles/revokes known launch before explicit fresh issuance; no automatic replay.",
+                "evidence": "DialogIntegration.php:105-123 unifies malformed/missing/expired/consumed/revoked/ACL-invalid launch. Mapping accepted by /root."
+              },
+              {
+                "status": 422,
+                "kind": "validation",
+                "legacy": [
+                  "invalid_query",
+                  "invalid_scope_revision"
+                ],
+                "newProposal": [
+                  "VALIDATION_FAILED"
+                ],
+                "details": "Approved bounded field/reason entries only; no values",
+                "next": "Fix input. Never coerce external IDs, tenant claims or code.",
+                "evidence": "DialogIntegration.php:151,184; Store.php:23"
+              },
+              {
+                "status": 429,
+                "kind": "rate_limited",
+                "legacy": "Exact legacy code not established in the allowed source excerpt.",
+                "newProposal": [
+                  "RATE_LIMITED"
+                ],
+                "details": "optional retryAfterSeconds safe integer",
+                "next": "Respect bounded wait only when the operation is proven safe to retry; unknown mutations reconcile first.",
+                "evidence": "Task019 required class; new code proposal"
+              },
+              {
+                "status": 503,
+                "kind": "unavailable",
+                "legacy": "Exact general legacy code not established in the allowed source excerpt.",
+                "newProposal": [
+                  "DEPENDENCY_UNAVAILABLE"
+                ],
+                "details": "optional retryAfterSeconds safe integer; no dependency URL or internal name",
+                "next": "Readiness remains unavailable. Safe read retry is consumer-owned; no implicit launch/exchange/send retry.",
+                "evidence": "Health503 code accepted by /root; D03/D05 temporary-failure boundary"
+              },
+              {
+                "status": 500,
+                "kind": "internal",
+                "legacy": "Not asserted",
+                "newProposal": [
+                  "INTERNAL_ERROR"
+                ],
+                "details": "none",
+                "next": "Safe generic failure/correlation only, no exception text. Necessary fallback for unknown backend failures, proposed to017.",
+                "evidence": "Security/code-quality rules; new proposal"
+              }
+            ],
+            "sessionExpiry": "No new HTTP EXPIRED/REVOKED disclosure inferred from legacy401. D03/D04 allow already established frame lifecycle expired/revoked notifications; actual own-session HTTP distinctions remain with082/083 after proof review.",
+            "idempotency": "tenant+actor+key uniqueness, operation included only in canonical fingerprint; contracts do not implement hash/ledger. Accepted/queued/unknown is not delivered. Business result DTOs belong040."
+          },
+          "capabilities": {
+            "schemaVersion": 1,
+            "providerNames": [
+              "telegram",
+              "whatsapp",
+              "max"
+            ],
+            "finiteInitialNames": [
+              "send.text",
+              "send.document",
+              "send.voice",
+              "receipt.delivered",
+              "receipt.read",
+              "call.audio.incoming",
+              "call.audio.outgoing"
+            ],
+            "stateSemantics": {
+              "available": "Known supported and operationally available.",
+              "disabled": "Known supported but explicitly disabled by account/provider configuration.",
+              "unavailable": "Known supported but currently not operationally ready.",
+              "unsupported": "Known unsupported by this provider profile.",
+              "unknown": "Support has not been established; never enabled."
+            },
+            "shapeProposal": {
+              "schemaVersion": 1,
+              "provider": "telegram",
+              "accountId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+              "accountGeneration": 2,
+              "capabilities": [
+                {
+                  "name": "receipt.read",
+                  "state": "available"
+                },
+                {
+                  "name": "receipt.delivered",
+                  "state": "unsupported"
+                }
+              ]
+            },
+            "providerEvidence": "03-connectors.md:52-77 documents text/document/voice, directional personal audio, TG read only, WA delivered with read=false, MAX no delivery/read. Fixtures show evidence-bound examples, not startup defaults or live provider proof.",
+            "exclusions": "No macros/bulk/edit/reply/webhook/export or outgoing rich editor capability claim. No global supported=true default. Other feature capabilities are added by044/owning tasks with their schema version/review.",
+            "authority": "Capabilities describe provider/account ability, not membership/role/dialog/send/selected permissions. Runtime owner Connections044; UI067/current policy separately determines enabled actions.",
+            "unknownPolicy": "Unknown provider/name/state/schemaVersion rejects this known schema and leaves corresponding actions disabled with compatibility explanation. An omitted capability is unknown. Do not interpret missing as true. Supported new names require a new explicitly compatible capability schema/release tuple."
+          },
+          "events": {
+            "realtimeProposal": {
+              "schemaVersion": 1,
+              "type": "state_invalidated",
+              "eventId": "cccccccc-cccc-4ccc-8ccc-cccccccccccc",
+              "occurredAt": "2026-11-09T00:00:00.123456Z"
+            },
+            "realtimeTypes": [
+              "state_invalidated",
+              "access_revalidation_required",
+              "resync_required"
+            ],
+            "realtimeBoundary": "No tenant/user/subject/resource ID, content, preview, count, business payload or current hidden version. EventId identifies the notification only. Separate internal business event types remain backend-owner plain types and do not become shared/public contracts.",
+            "realtimeSemantics": "Authorization is derived from the established personal channel; duplicate/reordered hints trigger current authorized reads. No total order, exactly-once, replay authority or cursor lexicographic ordering is promised. Cursor atoms are opaque and server bound to actor/tenant/filter/access/scope.",
+            "frameBase": {
+              "schemaVersion": 1,
+              "type": "ready",
+              "instanceId": "dddddddd-dddd-4ddd-8ddd-dddddddddddd",
+              "generation": 1,
+              "requestNonce": "synthetic-request-nonce"
+            },
+            "frameTypes": [
+              "ready",
+              "error",
+              "expired",
+              "revoked"
+            ],
+            "frameError": "Strict allowed lifecycle code + optional UUID correlationId only; no free-form message, full ApiError/details, bearer, code or identity.",
+            "privateRenewalProposal": {
+              "schemaVersion": 1,
+              "type": "renewal_requested",
+              "instanceId": "dddddddd-dddd-4ddd-8ddd-dddddddddddd",
+              "generation": 1,
+              "requestNonce": "synthetic-request-nonce",
+              "renewalSelector": "synthetic-nonauthorizing-selector"
+            },
+            "privateRenewalBoundary": "Separate schema/export from public lifecycle event union. Frame->host coordination only; selector and nonce are not authority. Exact origin/source/active instance/generation/nonce are checked by087. No callback URL, launch code, bearer, JWT, tenant/user/role or arbitrary payload.",
+            "versions": "schemaVersion literal1. Client generation/nonce are correlation; they are not accessRevision, dialogGeneration or scopeRevision. Unknown trusted-peer version/discriminator fails mount closed; unrelated origin/source messages ignored.",
+            "extensionPolicy": "Strict security messages reject unknown fields, including forbidden credential fields. Adding a field cannot silently be labelled compatible with an old strict consumer: release tuple/manifest must explicitly identify supported schemas; breaking required shape uses new event major.",
+            "constraints": "D13-r1 ownership is proposal until accepted. Foundation schemas do not serialize internal journals, publish WSS events or implement event bus/replay/ACL."
+          },
+          "health": {
+            "liveness": {
+              "export": "MessageBoxLivenessResponse",
+              "method": "GET",
+              "path": "/api/health",
+              "success": 200,
+              "body": {
+                "status": "ok"
+              }
+            },
+            "readiness": {
+              "export": "MessageBoxReadinessResponse",
+              "method": "GET",
+              "path": "/api/health/ready",
+              "success": 200,
+              "body": {
+                "status": "ready"
+              },
+              "failure": {
+                "status": 503,
+                "code": "DEPENDENCY_UNAVAILABLE"
+              }
+            },
+            "emptyResponse": "Caller chooses an explicit no-content operation;204 requires an empty body and bypasses JSON/schema parsing. A JSON operation requires its named response schema; null/missing/HTML are protocol failures."
+          },
+          "integrationHandoff": {
+            "foundationScope": "Do not implement feature launch/exchange/user/tenant principal schemas inside ids.ts/errors.ts/events.ts.026/027 own auth context;081/082/083 own integration resource schemas.",
+            "d03_d04": "D03 1.0-accepted and D04-r2-accepted are reconciled. This is a concrete contract boundary/handoff, not evidence of runtime proof.",
+            "initialBootstrap": "Nonsecret launch reference resolves server-bound exact parent origin/CSP; one-use code initially in fragment, immediately cleared. Legacy query-code route preserved behind compatibility; no code in postMessage.",
+            "renewalBindings": "Intent server record binds exact predecessor session/lineage/generation, tenant/user/membership/integration, external-session reference, purpose, scope revision, parent origin and frame correlation. None are taken as browser authority.",
+            "renewalStages": [
+              {
+                "owner": "082",
+                "channel": "Current frame -> same-origin HTTPS with current memory bearer/credentials:omit",
+                "body": "Only admitted frame correlation; no claimed identity.",
+                "result": "Non-authorizing renewal selector bound server-side to current authority."
+              },
+              {
+                "owner": "087; foundation schema019",
+                "channel": "Frame -> exact parent postMessage",
+                "body": "renewal_requested strict selector/correlation schema only",
+                "result": "Host invokes its own first-party authenticated backend with CSRF; no caller URL."
+              },
+              {
+                "owner": "081/082",
+                "channel": "Trusted backend -> authenticated MessageBox HTTPS",
+                "body": "Fresh D03 assertion/new jti plus intent selector; server resolves external identity",
+                "result": "Fresh replacement launch/code bound to same lineage/current scope; code stays on backend."
+              },
+              {
+                "owner": "082",
+                "channel": "Trusted backend -> authenticated MessageBox HTTPS",
+                "body": "Renewal selector and freshly obtained code possession proof",
+                "result": "Stage code hash only; no bearer/consume/expiry extension."
+              },
+              {
+                "owner": "082",
+                "channel": "Same current frame -> authenticated readiness HTTPS read",
+                "body": "Selector",
+                "result": "Strict pending/ready/denied state only; no code/bearer/protected identity."
+              },
+              {
+                "owner": "082",
+                "channel": "Same current frame -> mutating same-origin HTTPS finalize",
+                "body": "Selector; still-valid current bearer in Authorization",
+                "result": "Atomic two-proof consume+successor and new bearer only in this HTTPS response."
+              }
+            ],
+            "downstreamChecks": "Expiry/revoke and scope changes checked at finalize; one winner per predecessor generation; logout covers pending codes and successor; no lookup reissues bearer. Lost final response closes protected context and uses backend revoke confirmation before explicit new launch. Successful timely renewal preserves frame/allowed draft, reauthorizes workflows/call leases; no ticket copy or business mutation replay.",
+            "legacyReference": "ApiClient credentials:omit, memory bearer, X-Embed-Scope-Revision, abort/revoke, Blob fetch; PHP authenticated session+dialog allowlist+CSRF+server signing. Source read-only; no code copied or feature implementation claimed."
+          }
+        },
+        "verificationPlan": {
+          "current": "Documentary/read-only review only. No Make, Docker, install, typecheck, lint or tests were run.",
+          "proposedNamedCases": [
+            "accepts UUID internal IDs and preserves signed/large/leading-zero legacy/provider strings",
+            "rejects numeric external IDs and malformed UUID without claiming tenant authorization",
+            "preserves microsecond timestamp wire string and independent version fields",
+            "rejects unsafe numeric versions, coercion and missing required version/discriminator",
+            "parses each agreed401/403/404/409/410/422/429/503 safe envelope",
+            "rejects credential/stack/provider payload in strict error details",
+            "keeps all unavailable launch reasons observationally identical410",
+            "parses legacy flat envelope only as legacy and nested v1 only as v1",
+            "handles unknown error code/version as incompatible without mutation retry",
+            "distinguishes cursor expired, scope changed, version conflict, idempotency conflict and uncertain outcome",
+            "never treats queued/accepted/unknown as delivered",
+            "distinguishes unsupported/unknown/disabled/unavailable/available capability states",
+            "rejects unknown capability/version without granting a feature",
+            "rejects message/identity/resource/credential payload in minimal wire events",
+            "rejects missing/unknown frame schemaVersion and extra code/bearer/assertion fields",
+            "accepts selector-only private renewal coordination separately from public lifecycle union",
+            "does not treat nonce/client epoch as scope or access authority",
+            "parses liveness ok and readiness ready distinctly and rejects fake status",
+            "preserves existing TakeRoom exports and unique ApiError names"
+          ],
+          "futureCommands": [
+            {
+              "command": "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -C prog SHELL=/bin/sh check'",
+              "status": "NOT_RUN; wait015/016 and explicit code/testing handoff"
+            },
+            {
+              "command": "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -C prog SHELL=/bin/sh test F=packages/contracts/src/messagebox/contracts.spec.ts'",
+              "status": "NOT_RUN;021 must prove this runner selects the file and fails zero tests first"
+            }
+          ],
+          "stageEdges": [
+            {
+              "edge": "019->017",
+              "gate": "Exact reviewed implemented schemas+exports hash; artifactReady only after source exists",
+              "pendingOwner": "019 after021"
+            },
+            {
+              "edge": "019->018",
+              "gate": "Exact reviewed implemented errors/capabilities+exports hash",
+              "pendingOwner": "019 after021"
+            },
+            {
+              "edge": "019->021",
+              "gate": "Exact reviewed implemented schemas+named contracts.spec.ts",
+              "pendingOwner": "021 executes;019 accepts nonzero results"
+            },
+            {
+              "edge": "019->020",
+              "gate": "Normal completed gate retained; not implicitly relaxed",
+              "pendingOwner": "coordinator"
+            }
+          ],
+          "rejectFakePass": "Zero tests, passWithNoTests, missing workspace/file, skipped mandatory cases or typecheck alone cannot satisfy behavioral acceptance. Current root vitest has passWithNoTests:true.",
+          "downstreamPending": [
+            {
+              "owner": "017",
+              "evidence": "HTTP status/kind global mapping, safe message fallback, readiness failure/shutdown"
+            },
+            {
+              "owner": "018/079",
+              "evidence": "Explicit204/JSON parsing, abort/context epochs, no mutation retry, late-response cleanup"
+            },
+            {
+              "owner": "022",
+              "evidence": "Redaction/correlation, no raw provider/credential/body leakage"
+            },
+            {
+              "owner": "026/027",
+              "evidence": "Local email/tenant auth, authenticated principal and ACL; schema parsing does not establish it"
+            },
+            {
+              "owner": "040",
+              "evidence": "Concurrent idempotency/revoke-before-replay and original-key reconciliation"
+            },
+            {
+              "owner": "053",
+              "evidence": "Authorized post-commit invalidation, duplicate/out-of-order/reconnect cursor recovery"
+            },
+            {
+              "owner": "081/082/083/087/089",
+              "evidence": "Actual SSO/launch/exchange/revoke/renewal two-proof protocol, browser origin/source/CSP, same-frame continuity and no postMessage secrets"
+            },
+            {
+              "owner": "090",
+              "evidence": "Tenant/provider namespace UUID mapping and lossless migration evidence"
+            }
+          ]
+        },
+        "auditCoverage": [
+          {
+            "id": "INT-010",
+            "status": "documentary proposal; runtime UNVERIFIED",
+            "evidence": "Read-only V3 SDK/PHP + D03/D04 boundaries; error/event/version proposal",
+            "remaining": "Full integrator launch/revoke/expiry/dispose/browser and PHP executable reference owned081/082/083/087/089."
+          },
+          {
+            "id": "TARGET-004",
+            "status": "proposal only; no implemented schema/public surface yet",
+            "evidence": "Existing TakeRoom index/error read, original six paths and named health amendment, compatibility/error mapping",
+            "remaining": "Implementation, serialized exports, type/lint and nonzero contracts execution after021."
+          }
+        ],
+        "limitations": [
+          "D13-r1 is not yet accepted; MB4-016 and runtime tooling are not ready. No product file or shared registry/status/plan/rules was written.",
+          "All names/shapes not explicitly accepted above are concrete review proposals, not already published wire contracts.",
+          "Current Makefile explicitly selects /bin/bash and root Vitest permits no tests; no prohibited Make invocation was attempted.",
+          "Both playbook versions are absent at target ROOT and prog; no source Playbook is adopted for target.",
+          "Source SDK/PHP and exact DialogIntegration/Problem excerpts were inspected statically. No provider/IdP/runtime/security behavior was executed.",
+          "Schema validation cannot establish tenant ownership, current ACL, safe free text, transaction atomicity or actual revocation.",
+          "Current source/target HEAD are historical dirty-workspace baselines; no clean tree or full-file conservation outside inspected scope is asserted."
+        ],
+        "toolingAttempts": [
+          {
+            "operation": "rg bounded discovery",
+            "exit": 127,
+            "count": 1,
+            "resolution": "rg absent on local; used bounded find/grep. Not a product check."
+          },
+          {
+            "operation": "Read guessed audit filename03-channels-providers.md",
+            "exitObserved": "grep missing-file diagnostic",
+            "count": 1,
+            "resolution": "Read exact existing03-connectors.md. Not a product check."
+          }
+        ],
+        "questions": [],
+        "nextStep": "Coordinator reviews finite proposal; after accepted final D13/tooling016 and same-task followup, implement A, obtain index lease for B, hand exact artifact hashes to017/018/021, then complete behavioral acceptance only on021 evidence.",
+        "generatedAt": "2026-11-09T16:41:37.671324+00:00",
+        "baseline": {
+          "sourceHead": "c5148946340d06c9549ea3a539daab723c88fad5",
+          "targetHead": "5d2f32ef0ca42d7582840528a91cba08a749be0f"
+        },
+        "observedInputHashes": [
+          {
+            "path": "prog/AGENTS.md",
+            "sha256": "8238291d5d17f7565f19b4fc86ba0f4ded887d0c81bcf617641dab54ee27c1a6"
+          },
+          {
+            "path": "prog/memory/plans/0067-messagebox-v4/tasks/MB4-019.md",
+            "sha256": "38c3df72091bde345f259a6892e510b3cc08a5aa568696ccf7c4389c9f3bfb85"
+          },
+          {
+            "path": "prog/memory/plans/0067-messagebox-v4/execution-run/brief.md",
+            "sha256": "28fd8b698473afb05667b2667b5a8e3e1e8f142f7652c5ab8bef1d6da6f78324"
+          },
+          {
+            "path": "prog/memory/plans/0067-messagebox-v4/execution-run/owner-rules.md",
+            "sha256": "f953a4ac70d23cbfffe2397e2d1d871192e6a35938d00ef96086722fd1ab8fa1"
+          },
+          {
+            "path": "prog/memory/plans/0067-messagebox-v4/implementation-foundation.md",
+            "sha256": "3175771184dbb758afa5509db7277b2e9e7bbba772f4ea2c3671e86c6dd2f591"
+          },
+          {
+            "path": "prog/memory/decisions/0067-messagebox-parity-decisions.md",
+            "sha256": "9b67c342b46007ae5f0bc0a2eb5b1c709bea3fba87192dd2bf0fbc1afbbe5b08"
+          },
+          {
+            "path": "prog/memory/plans/0067-messagebox-v4/decision-records/parity-decisions.md",
+            "sha256": "504c8548134572f5359bfa251125f19ddd29296c48b8d01f12b1f8596909a91a"
+          },
+          {
+            "path": "prog/memory/decisions/0067-messagebox-sso-protocol.md",
+            "sha256": "b9da49302f39473e0999c25a6dcdec6621696e7b6bfb474c9c1c23dee5ddd4c9"
+          },
+          {
+            "path": "prog/memory/plans/0067-messagebox-v4/decision-records/sso-protocol.md",
+            "sha256": "60e32978dbf565839db1b51606d9c3d4fe51c1fc87a27a19f64b750c265a48e5"
+          },
+          {
+            "path": "prog/memory/decisions/0067-messagebox-sdk-distribution.md",
+            "sha256": "413a0167ca67add7b860366eb16532ab11a41a07bf36ab9b014c3dc4489125ce"
+          },
+          {
+            "path": "prog/memory/plans/0067-messagebox-v4/decision-records/sdk-distribution.md",
+            "sha256": "397692fc9ea15148174ad73a10e17016ce5bbab3bc5b6984512ffd397cee9ad7"
+          },
+          {
+            "path": "prog/memory/decisions/0067-messagebox-transport.md",
+            "sha256": "938e58a5e558975ac5b3a6e69ef1cc2f225bca31340b651f034c81593ae3f553"
+          },
+          {
+            "path": "prog/memory/plans/0067-messagebox-v4/decision-records/transport.md",
+            "sha256": "68fe2f79b07c4e008b08495bfe7827f53d6ab05293d65e7c0c00e9bbdd7d80c4"
+          },
+          {
+            "path": "prog/memory/decisions/0067-messagebox-module-boundaries.md",
+            "sha256": "2d2def8f32201fdd3c679efdf97f45290fe6bcc24d214f55ca981c02cd109cd2"
+          },
+          {
+            "path": "prog/memory/plans/0067-messagebox-v4/decision-records/module-boundaries.md",
+            "sha256": "78cbb8f7f218593c86ed1852d086f4cc61e49a640c243575a73cded01e7dd88b"
+          },
+          {
+            "path": "prog/packages/contracts/src/index.ts",
+            "sha256": "fd9d80202f271d26704f721a6f9332734f8cb224c40f9c322e3951588b9df8c3"
+          },
+          {
+            "path": "prog/packages/contracts/src/errors.ts",
+            "sha256": "381d53f137599e540ac6c6047676f580a48dba2292bf63b1cc6ef7d01490eda8"
+          },
+          {
+            "path": "prog/packages/contracts/package.json",
+            "sha256": "e61be22d00d48a00cbe5a5ab6f0e2a42193d786153f42cf7c92507fa28c3453d"
+          },
+          {
+            "path": "prog/vitest.config.ts",
+            "sha256": "c5910a8f5fb934d0d0f93092a125d400de2057829dba70203da623835e511c28"
+          },
+          {
+            "path": "prog/Makefile",
+            "sha256": "dcc3ca0a7112d44703d73fd6985d7b7a4bf5e25e9f7c3cc9fff45786cf12d6cc"
+          },
+          {
+            "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-002.json",
+            "sha256": "b5b8ba7ddfca045bb4cde21e33d63402a575aed18e606086c66821d21d6afa1a"
+          },
+          {
+            "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-005.json",
+            "sha256": "a070ee046e81046aa81f7315a70ceaee901173461f712f705b18104168ddf095"
+          },
+          {
+            "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-006.json",
+            "sha256": "7f6ef535277d1aaa5245762729939205f476feddf633682158202ec0d85508e5"
+          },
+          {
+            "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-007.json",
+            "sha256": "7ad3eabeaf1b96c05f4d3cd07eac1707e449fc2fb44b1ea5df914340b1d3503e"
+          },
+          {
+            "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-013.json",
+            "sha256": "39b339b3ad0bedcb3890d11add9fe9491c733baae1a2ee12ec73c707f1daefbe"
+          },
+          {
+            "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-016.json",
+            "sha256": "4a17f612ca0964278f7b8cf89bb2f368cd8e89aa9adc7199b1f0746c95b89471"
+          },
+          {
+            "path": "/home/vladimir/Documents/MessageBox/worktrees/v3/packages/messagebox/typescript/sdk/client.ts",
+            "sha256": "4d45ba6effd05233f8a1d5366a1149dbdd791f73ab53306539cd6fb2ded6e8ac"
+          },
+          {
+            "path": "/home/vladimir/Documents/MessageBox/worktrees/v3/docs/examples/embed-dialog.php",
+            "sha256": "badb66d3e6ba83a7b446baced051bab6acb6c4923a987e8efa829528c5de51b3"
+          },
+          {
+            "path": "/home/vladimir/Documents/MessageBox/worktrees/v3/solutions/messagebox/service/src/DialogIntegration.php",
+            "sha256": "74b1aee5b23f3445d58793d7e5c7db0a878d9505bb780be2f653549d1d50944f"
+          },
+          {
+            "path": "/home/vladimir/Documents/MessageBox/worktrees/v3/solutions/messagebox/service/src/Problem.php",
+            "sha256": "c1d46c6ec7f2e9e721440c6df40decb12a0bc6e337aed6d03ea5d1a09d3adf04"
+          }
+        ],
+        "changedPaths": [
+          "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-019.json"
+        ],
+        "checks": [
+          {
+            "name": "ssh_identity",
+            "command": "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && hostname && pwd'",
+            "result": "vladimir-CompName; /home/vladimir/Documents/MessageBoxV4+",
+            "exit": 0
+          },
+          {
+            "name": "contracts_dirty_inventory",
+            "command": "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && git -C prog status --short -- packages/contracts'",
+            "result": "Pre-existing owner changes including index.ts; no edits by019",
+            "exit": 0
+          },
+          {
+            "name": "static_source_error_review",
+            "command": "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && sed -n \"88,142p\" /home/vladimir/Documents/MessageBox/worktrees/v3/solutions/messagebox/service/src/DialogIntegration.php && cat /home/vladimir/Documents/MessageBox/worktrees/v3/solutions/messagebox/service/src/Problem.php'",
+            "result": "single410 launch_unavailable and flat legacy body confirmed",
+            "exit": 0
+          },
+          {
+            "name": "proposal_json",
+            "command": "Remote inline python3: JSON parse, seven unique named paths, eight required HTTP classes, accepted410 privacy, artifactReady=false and behavioral NOT_RUN; SHA256 printed separately",
+            "result": "Documentary validation at write",
+            "exit": 0
+          }
+        ]
+      },
+      "superseded": "Capabilities operation ceiling/five-state model and missing new-envelope correlation field replaced by explicit supervisor reconciliation."
+    }
+  ],
+  "reconciliation": {
+    "requestedBy": "/root same-task followup2026-11-09",
+    "reviewed044Sha256": "442fa0eeb8927e202b46a14606f3c3ce0355a1f7351db9bf6f4b7318b3f02b0e",
+    "runtimeAmendmentsSha256": "4adb6d97f398605940f697bd357dcda8e4ed58fa91d9e63a4fc9dcd206a98dce",
+    "messagesSent": [
+      "044 exact five primitive names/enum proposal",
+      "022 required error.correlationId/MessageBoxCorrelationId seam",
+      "033 feature snake_case/strip input compatible; strict trust schemas stay strict"
+    ],
+    "freshHostCwdVerified": true,
+    "actualRuntime": "NOT_RUN",
+    "sourceReaudit": "Not repeated",
+    "currentWrite": "own execution report only"
+  }
+}

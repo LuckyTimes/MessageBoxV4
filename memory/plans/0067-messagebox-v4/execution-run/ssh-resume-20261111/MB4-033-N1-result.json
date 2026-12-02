@@ -1,0 +1,121 @@
+{
+  "taskId": "MB4-033",
+  "stage": "N1_PROVIDER_NAMESPACES_COHERENT_CONTACT_SNAPSHOT",
+  "taskComplete": false,
+  "stageComplete": true,
+  "agent": "/root/ssh_mb4_033",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "sshHost": "taskstree-local",
+  "recordedAt": "2026-11-11T18:02:46.740067+00:00",
+  "sourceChanges": [
+    {
+      "path": "prog/apps/api/test/integration/contacts-list-snapshot.spec.ts",
+      "sha256": "f6dff477a8fe2b86b701d0e4bfad1da1c246724d460faaf5df828e75ba7c2f87",
+      "lines": 212
+    }
+  ],
+  "commands": [
+    {
+      "command": "ssh taskstree-local quoted cd root && make -C prog SHELL=/bin/sh mb4-file-format F=apps/api/test/integration/contacts-list-snapshot.spec.ts",
+      "exitCode": 0
+    },
+    {
+      "command": "ssh taskstree-local quoted cd root && make -C prog SHELL=/bin/sh mb4-file-lint F=apps/api/test/integration/contacts-list-snapshot.spec.ts",
+      "exitCode": 0
+    },
+    {
+      "command": "ssh taskstree-local quoted cd root && make -C prog SHELL=/bin/sh test F=apps/api/test/integration/contacts-list-snapshot.spec.ts TASK_ID=MB4-033 RUN_ID=ssh-n1-1 SEED=MB4-D10-1",
+      "exitCode": 0
+    }
+  ],
+  "checks": {
+    "selectedCases": 4,
+    "executedCases": 4,
+    "passedCases": 4,
+    "failedCases": 0,
+    "skippedCases": 0,
+    "sourceClosureFiles": 219,
+    "sourceDrift": []
+  },
+  "assertions": [
+    {
+      "case": "All3provider namespaces",
+      "proof": "One subject returns Telegram/WhatsApp/MAX identities with identical external peer/user/phone across three distinct accountUUIDs. Exact whitelisted four-field identity DTOs, private provider field removed."
+    },
+    {
+      "case": "Account/tenant namespace and no merge",
+      "proof": "Same tenant+account+externalID duplicate rejected SQLSTATE23505. Different accounts same peer admitted. Same accountUUID+peer under foreign tenant admitted independently and hidden from caller. Equal names/phones/usernames never merge two contact subjects; two versus one identities preserved; failed duplicate leaves account row count1."
+    },
+    {
+      "case": "Coherent MVCC projection",
+      "proof": "Actual admin writer BEGIN changes subject name and all three identity usernames atomically. Concurrent real authenticated ListContactsUseCase/AccessReadFacade/realSQL sees full old tuple while writes uncommitted; after COMMIT sees full new tuple. No mixed subject/identity result. Actual runtime-role reader and independent admin writer."
+    },
+    {
+      "case": "Actual visible fingerprint cursor invalidation",
+      "proof": "51contacts yield50+1 with unchanged cursor accepted. Updating visible contact name invalidates old cursor CURSOR_EXPIRED. Refreshed cursor accepted; updating stored identity username invalidates refreshed cursor. New first-page reflects changed username. No minted fake principal or checked plan."
+    }
+  ],
+  "quality": "Scoped lint PASS. Whole API/test type gate intentionally delegated to coordinator025M2 combined quality once all source ready; not claimed current typecheck here.",
+  "fixture": {
+    "runId": "mb4020_20261109_2225",
+    "database": "mb4_synthetic_verify",
+    "seed": "MB4-D10-1",
+    "scope": "existing approved dedicated generated synthetic fixture, no productionDB"
+  },
+  "limitations": [
+    "These fixtures prove SQL identity namespace/projection semantics, not native messenger account behavior.",
+    "Atomic writer is controlled before/after commit, not instrumentation that pauses a reader inside PostgreSQL statement execution. Single-statement query inspected and exercised; no stronger timing claim.",
+    "No new public HTTP field, provider adapter, ACL helper or facade.",
+    "N2internal ContactFacade and reviewed035responsibility/037channel/038history explanation stages remain pending explicitGO.",
+    "OriginalPHP numeric/key-order compatibility and071browser acceptance remain separate."
+  ],
+  "history": "No prior successful52+6cases or existing8list cases rerun. This stage first targeted run PASS. Earlier033failures/history unchanged.",
+  "lease": "N1 source ready and DBwriter lease released to coordinator and025 after run. No background process retained.",
+  "artifacts": [
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-033/ssh-n1-1/results.json",
+      "sha256": "049e99392dd298cefed4a8b8935b071196041c3de704d157e332d4b2266e41f9"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-033/ssh-n1-1/run-manifest.json",
+      "sha256": "4b07baae444a4ff2ffbff7267579b3d460b173e65f99f0135fda138484ba1e4a"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-033/ssh-n1-1/selection.json",
+      "sha256": "1b0a689713aad4e6c0aeac042f5d8b20b575eee4a15d79fcc80cad1fdc3ea9e9"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-033/ssh-n1-1/selection.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-033/ssh-n1-1/selection.stdout.log",
+      "sha256": "ab4ec43384af625cc1512627492680a3af5e8bdd343476352c36fcb0fe6f7b3f"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-033/ssh-n1-1/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-033/ssh-n1-1/stdout.log",
+      "sha256": "c7649d00216399c9ab110223fa26ce12393fb5e53872d93012e66b87cbe0a31f"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-033/ssh-n1-1/summary.json",
+      "sha256": "c9684a3757c9b3cf1038e59413452ea0a8d996b332d7d6b8c92f809b1c68f55f"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-033/ssh-resume-20261111/n1-format.log",
+      "sha256": "c6e0f3901045cb04168f9226231f40dd4ec935ab1865cebc259d3b73785d3b05"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-033/ssh-resume-20261111/n1-lint.log",
+      "sha256": "ce71834c378c3e4a2b8ca06cbb06438f9c7e94ec37ea17ca46c886c481ee742d"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-033/ssh-resume-20261111/n1-1.log",
+      "sha256": "41e79496d0329813a40963b406f915283c72a6d05ced63b3197c56e10b1919a8"
+    }
+  ]
+}

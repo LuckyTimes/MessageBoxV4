@@ -1,0 +1,76 @@
+{
+  "task": "MB4-009",
+  "revision": "browser-discrepancy-r1",
+  "agent": "/root/resume_mb4_009",
+  "updatedAt": "2026-11-09T19:55:31.204724+00:00",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "result": "Provenance explained; narrow admission proposed pending coordinator review",
+  "runtimeAccepted": false,
+  "taskComplete": false,
+  "facts": {
+    "installedManifest": "2cfd419f71ac6475d81e1301fa86c34cf2a2a6bae2a0da4b5a2b18310216b6bf",
+    "upstreamVersionedManifestMatchesInstalled": true,
+    "npmExpectedChromium": "156.0.8078.4",
+    "imageEmbeddedExpectedChromium": "156.0.8078.80",
+    "bothChromiumRevisions": "1248",
+    "imageEmbeddedManifest": "386f2bb595023f4a005f6032cca209c2e2c70e536bcb1a7d2d479d54b7b0c2c0",
+    "imageEmbeddedPackage": "playwright-core1.64.1",
+    "imageEmbeddedPackageTarSha256": "19efc171704b4089e219921916aacc5606d49769a463146ac17f210308aa231f",
+    "packageComparison": {
+      "identicalFiles": 112,
+      "differentFiles": [
+        "browsers.json"
+      ]
+    },
+    "mcrPlatformManifest": "sha256:ee15712262f017b8157421b212b12099146645f44b1bc5c0514cbbe6a229b1d0",
+    "mcrConfig": "sha256:a0d7b2b49ffa0e99787a00b7ec2af46eca58020082713f002ca9f0f1cfd1a017",
+    "copyLayer": "sha256:1838e4eb65d9b0066da474c58f70385b0257631df21f66ba87e92b1f86cb829e",
+    "derivedImage": "sha256:208be842b5472d41448ac8d54391719046cfd3c3fa9e84a5bd9e3cf71fea89b3",
+    "firstSevenDiffIdsMatchOfficialBase": true,
+    "observedBrowserFrom021": "156.0.8078.80",
+    "observedBinaryFrom021": "/ms-playwright/chromium-1248/chrome-linux64/chrome",
+    "observedBinarySha256From021": "1bcad71ad1bff85955db13c6d8dd9f32374934d5a5cb079b526c46fb51f9bd97"
+  },
+  "proposal": {
+    "scope": "Only MB4-021 exact pinned image full Chromium synthetic harness",
+    "admitVersion": "156.0.8078.80",
+    "conditions": [
+      "Coordinator explicit acceptance before dependent browser cases",
+      "Do not edit installed package browsers.json; record npm expected.4 and image expected.80 separately",
+      "Require exact base/derivedimage and binary hashes, revision1248 and actual launched browser.version equality.80",
+      "Keep sandbox:true and previously reviewed security profile unchanged; no fallback executable/download",
+      "Capture launched executable provenance (explicit executablePath plus debug launch or proc executable evidence); do not infer headless-shell equality",
+      "Any package/image/binary/version mismatch blocks; no wildcard patch/version acceptance",
+      "Real nonempty browser tests still required before harness acceptance"
+    ]
+  },
+  "limitations": [
+    "No browser or package runtime executed by009; launch and binary evidence supplied by021 and reviewed by source/evidence hashes.",
+    "Image provenance discrepancy is explained by immutable official image embedded manifest; reason upstream built divergent package is unknown.",
+    "Full browser/system security/license/ABI and provider/native parity not established by provenance.",
+    "No source/manifests/node_modules/image/security profile edits or installs made.",
+    "Official image config history says Node26 while previously fetched sourceDockerfile said24; actual021 Node26 runtime evidence remains authoritative, source history is not runtime proof."
+  ],
+  "evidence": {
+    "prog/.cache/messagebox-v4/MB4-009/browser-discrepancy/image-playwright-core.tar.gz": "19efc171704b4089e219921916aacc5606d49769a463146ac17f210308aa231f",
+    "prog/.cache/messagebox-v4/MB4-009/browser-discrepancy/mcr-config.json": "a0d7b2b49ffa0e99787a00b7ec2af46eca58020082713f002ca9f0f1cfd1a017",
+    "prog/.cache/messagebox-v4/MB4-009/browser-discrepancy/upstream-browsers.json": "2cfd419f71ac6475d81e1301fa86c34cf2a2a6bae2a0da4b5a2b18310216b6bf",
+    "prog/.cache/messagebox-v4/MB4-009/browser-discrepancy/mcr-platform-manifest.json": "ee15712262f017b8157421b212b12099146645f44b1bc5c0514cbbe6a229b1d0",
+    "prog/.cache/messagebox-v4/MB4-009/browser-discrepancy/image-package-layer.tar.gz": "1838e4eb65d9b0066da474c58f70385b0257631df21f66ba87e92b1f86cb829e",
+    "prog/.cache/messagebox-v4/MB4-009/browser-discrepancy/image-browsers.json": "386f2bb595023f4a005f6032cca209c2e2c70e536bcb1a7d2d479d54b7b0c2c0",
+    "prog/.cache/messagebox-v4/MB4-009/browser-discrepancy/image-package.json": "8aa1c9863fa8dea324e674254158cdc79440f4124ef2d84d38053013541cb7d6",
+    "prog/.cache/messagebox-v4/MB4-009/browser-discrepancy/embedded-vs-installed.json": "45cc7252877f158b690842dbacb6c0e61b50ca81d5747c53269842d030bd70d6",
+    "prog/.cache/messagebox-v4/MB4-009/browser-discrepancy/fetch.json": "e911eb0c37416e817cc3bd5d67f4d66fa7cf59f7bbdeaf11760e7988d80616b8",
+    "prog/.cache/messagebox-v4/MB4-009/browser-discrepancy/derived-image-inspect.json": "c0b191d54bc6048e65c5e28b37e5144fbc1744533da26099bfc261bbfb9cc239",
+    "prog/.cache/messagebox-v4/MB4-021/image-probe-1/image-probe.json": "798f00cec7122493bf3cf60051a18ddb5fbd37d8ee122078bfb295d17a6766fe",
+    "prog/docker/verification/browser.Dockerfile": "0d13a7f23462b64fd4c08d84e7fe52da3774cb191a7dedee9ae2f9ebc30907c0",
+    "prog/docker/verification/messagebox-browser.mjs": "da6cd97481aaeb6d1a802362c2f8e9642316e9e4a434dbbaa86a9ec172a7c0d4"
+  },
+  "primarySources": [
+    "https://raw.githubusercontent.com/microsoft/playwright/v1.64.1/packages/playwright-core/browsers.json",
+    "https://mcr.microsoft.com/v2/playwright/manifests/sha256:ee15712262f017b8157421b212b12099146645f44b1bc5c0514cbbe6a229b1d0",
+    "https://mcr.microsoft.com/v2/playwright/blobs/sha256:a0d7b2b49ffa0e99787a00b7ec2af46eca58020082713f002ca9f0f1cfd1a017",
+    "https://mcr.microsoft.com/v2/playwright/blobs/sha256:1838e4eb65d9b0066da474c58f70385b0257631df21f66ba87e92b1f86cb829e"
+  ]
+}

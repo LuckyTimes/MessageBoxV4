@@ -1,0 +1,28 @@
+{
+  "task": "MB4-035",
+  "at": "2026-11-13T02:57:03.069889+00:00",
+  "status": "APPROVED_FORWARD_QA003_EVIDENCE_OWNERSHIP_NOT_A_FUNCTIONAL_WAIVER",
+  "reason": "035 backend session commands precede040/047 actual enqueue/dispatch in existing DAG. Requiring completed future send inside035 makes a reverse dependency; owner requests own-task completion without extra combined integration stage.",
+  "globalRequirement": "QA-003 real claim/claim, takeover/send and close/send both orders, no duplicate/out-of-scope outbox/provider effects and unchanged old session/author remains mandatory. Missing send execution is NOT PASS.",
+  "035Own": [
+    "Actual start/claim/takeover/finish persisted backend, exact CAS/generation/assignment/currentACL/own activeowner guards.",
+    "Genuine commands, single active row, idempotency/revoke/rollback/unknown-commit recovery, actual own route/facade/readsummary and producer registration.",
+    "Actual claim/claim and authority-revoke races; expose only installed genuine session/resource authorities, not fabricatedsend/DispatchPermit.",
+    "Preserve QA003 full real-send portion as explicitly unverified forward owner obligation."
+  ],
+  "040Own": [
+    "Actual enqueue command vs genuine035 takeover/finish, both orders, deterministic barriers and actual outbox/command/message delta.",
+    "Mutation winning denies stale enqueue/no extra intent; enqueue winning preserves accepted originalsession/author and one intent. Never claim provider POST from enqueue."
+  ],
+  "047Own": [
+    "Actual dispatch/worker boundary vs genuine035 takeover/finish, both orders and current actor/session/assignment reauthorization.",
+    "Use actual non-bypassable provider gateway/permit path in synthetic runner; assert allowed provider attempt count/no duplicateoutbox/native effect and historicalsession/author preservation. No live provider required/authorized."
+  ],
+  "notAllowed": [
+    "Delete or silently pass QA003.",
+    "Fake send/worker/outbox/DispatchPermit in035 to satisfy a label.",
+    "Implement all040/047 under035.",
+    "Add a new total-product integration gate or require072browser completion for035."
+  ],
+  "authority": "Owner autonomous backlog and explicit own-task sequential acceptance; delegated technical ownership reconciliation. Original audit/requirements text retained."
+}

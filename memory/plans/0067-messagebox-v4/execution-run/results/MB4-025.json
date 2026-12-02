@@ -1,0 +1,1625 @@
+{
+  "taskId": "MB4-025",
+  "revision": "MB4-025-preparation-r2",
+  "status": "prepared_waiting_dependencies_scope_and_code_lease",
+  "outcome": "Read-only tenant/owner preparation plus root-requested bounded V3 password verification and separate platform-identity/bootstrap scope proposal. Password codec parameters accepted by root; code/installation/runtime still not authorized by a lease.",
+  "preparedAt": "2026-11-09T17:30:50.398558+00:00",
+  "requestedModel": "gpt-6-astra",
+  "requestedReasoning": "ultra",
+  "actualModelAttestation": "not_available",
+  "environment": {
+    "sshHost": "taskstree-local",
+    "host": "vladimir-CompName",
+    "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+    "gitRoot": "/home/vladimir/Documents/MessageBoxV4+/prog",
+    "head": "5d2f32ef0ca42d7582840528a91cba08a749be0f",
+    "branch": "feat/ui-functional-reaudit-2026-11-03",
+    "shell": "/bin/sh",
+    "login": false,
+    "allProjectActionsThroughDirectSSH": true,
+    "sourceReadByThisWorker": true,
+    "sourceBaselineFromAcceptedEvidence": "c5148946340d06c9549ea3a539daab723c88fad5"
+  },
+  "authority": {
+    "source": "Owner execution-run/brief.md and /root task dispatch; preparation only until020/023 acceptance and explicit code lease.",
+    "ownWrite": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-025.json",
+    "historicalPlanningOnlyText": "Superseded by execution brief; does not itself grant this worker a code lease.",
+    "sharedFiles": "Registry/dashboard/queue/status/project/plan owned by coordinator; app.module/contracts barrel/migration journal require serialized future leases.",
+    "delegation": "No subagents spawned; peer messages coordinate only this task's public boundary."
+  },
+  "artifactReadyForDownstream": false,
+  "acceptanceComplete": false,
+  "productWritesPerformed": false,
+  "runtimeStatus": "NOT_RUN",
+  "databaseStatus": "NOT_RUN",
+  "migrationStatus": "NOT_RUN",
+  "httpStatus": "NOT_RUN",
+  "browserStatus": "NOT_RUN",
+  "playbooks": {
+    "checked": [
+      "the-playbook-v3.md",
+      "the-playbook-v3.1.md",
+      "prog/the-playbook-v3.md",
+      "prog/the-playbook-v3.1.md"
+    ],
+    "result": "All absent; reported, no substitute used."
+  },
+  "dependencyGate": {
+    "directDependencies": [
+      "MB4-004",
+      "MB4-020",
+      "MB4-023"
+    ],
+    "decisions": {
+      "D01": "Accepted D01-r2 scoped repositories+mandatory RLS",
+      "D02": "Accepted MB4-004-r4",
+      "D03": "Accepted1.0 lower(email), tenant-local login, password changes revoke-all semantics",
+      "D12": "Accepted D12-r4 PAR001-012/ACL001-015, no exceptions",
+      "D13": "Accepted D13-r2 staged Administration and owning transaction fences"
+    },
+    "MB4-020": "Preparation report only; actual transaction-runner/scope and DB seam absent at check.",
+    "MB4-023": "No result or public WorkspaceFacade/lifecycle implementation present at check; peer proposal only.",
+    "executionPrerequisites": [
+      "Accepted020/023 exact outputs and hashes",
+      "Coordinator approval of concrete source amendments/milestones and lease",
+      "Accepted codec parameters consumed; pin DB collation, final009bcrypt admission and installationlease; runtime crypto evidence before acceptance.",
+      "Actual019 contracts and017 error mapping",
+      "021 real HTTP/DB harness and generated/applicable migration",
+      "022 actual audit facade for FR016 evidence"
+    ],
+    "noNewDagEdges": true
+  },
+  "implementationMilestones": [
+    {
+      "id": "A",
+      "name": "Identity core and shared password codec",
+      "files": [
+        "apps/api/src/modules/identity/domain/memberships.ts",
+        "apps/api/src/modules/identity/domain/memberships.repository.ts",
+        "apps/api/src/modules/identity/application/memberships.ts",
+        "apps/api/src/modules/identity/application/password-codec.ts",
+        "apps/api/src/modules/identity/infrastructure/persistence/memberships.table.ts",
+        "apps/api/src/modules/identity/infrastructure/persistence/drizzle-memberships.repository.ts",
+        "apps/api/src/modules/identity/infrastructure/persistence/memberships.mapper.ts",
+        "apps/api/src/modules/identity/infrastructure/password-codec.adapter.ts",
+        "apps/api/src/modules/identity/identity.module.ts",
+        "apps/api/src/modules/identity/index.ts"
+      ],
+      "gate": "Accepted020/023 exact ports, approved codec/collation proposal, supervisor exact source lease. Source only; not exposed to public HTTP and not artifact-ready before mandatory journal wiring.",
+      "doneWhen": "make -C prog SHELL=/bin/sh check; inspect domain purity, no foreign SQL, constraints, no credential in public DTO. Runtime NOT RUN at this stage."
+    },
+    {
+      "id": "J",
+      "name": "Mandatory identity change intents",
+      "files": [
+        "apps/api/src/modules/identity/infrastructure/persistence/change-intents.table.ts",
+        "apps/api/src/modules/identity/application/change-intents.facade.ts",
+        "apps/api/src/modules/identity/infrastructure/persistence/drizzle-memberships.repository.ts",
+        "apps/api/src/modules/identity/application/memberships.ts",
+        "apps/api/src/modules/identity/identity.module.ts"
+      ],
+      "gate": "Explicit producer-path amendment and same-task lease;022 actual AuditFacade consumed separately. No generic event bus/package.",
+      "doneWhen": "Identity authority writes and durable sanitized intent are one transaction; facade exports pending/ack by event+consumer, no MAX(sequence). Mandatory failure rolls back; optional audit follows022 savepoint policy."
+    },
+    {
+      "id": "W",
+      "name": "Administration workflow, contracts, named integration cases",
+      "files": [
+        "apps/api/src/modules/administration/administration.module.ts",
+        "apps/api/src/modules/administration/index.ts",
+        "apps/api/src/modules/administration/application/manage-membership.use-case.ts",
+        "apps/api/src/modules/administration/presentation/memberships.controller.ts",
+        "packages/contracts/src/messagebox/memberships.ts",
+        "packages/contracts/src/index.ts",
+        "apps/api/test/integration/memberships.spec.ts"
+      ],
+      "gate": "Identity/Workspaces only, exact shared contracts-barrel lease; use actual AuditFacade only if available. No Access027/Groups028 import. Trusted actor boundary must be reviewed; test fixture DI never becomes production header/query bypass.",
+      "doneWhen": "make check plus contract/DI review. API behavior only after G and real HTTP/DB fixture. Group/send-policy persistence, production auth/scope, cross-surface revocation remain named pending."
+    },
+    {
+      "id": "G",
+      "name": "Generated owning schema delta",
+      "files": [
+        "apps/api/drizzle/<exact-tool-emitted-SQL-for-MB4-025>",
+        "apps/api/drizzle/meta/<exact-tool-emitted-snapshot-for-MB4-025>",
+        "apps/api/drizzle/meta/_journal.json"
+      ],
+      "generated": true,
+      "gate": "Coordinator predicts exact names from current sequence/tool/name before generation and grants one journal writer. Placeholders are bounded output slots, not authorization to unknown filenames.020 generation/role/RLS checks complete; synthetic DB only.",
+      "doneWhen": "Approved Docker make db-generate name=mb4-025, review emitted owned tables/RLS/grants/no foreign FK, then approved db-migrate. Record actual emitted paths, hashes and migration ID; no hand edits."
+    },
+    {
+      "id": "I",
+      "name": "Composition and behavioral acceptance",
+      "files": [
+        "apps/api/src/app.module.ts",
+        "apps/api/test/integration/memberships.spec.ts"
+      ],
+      "gate": "Exact composition lease; real021 HTTP/DB fixture and applied G. Import Administration in publicly serving app only with actual trusted actor/session/purpose adapter; no permissive default. Until026/027 integration, synthetic fixture acceptance is limited and public routing remains unavailable.",
+      "doneWhen": "make -C prog SHELL=/bin/sh test F=apps/api/test/integration/memberships.spec.ts, nonzero mandatory case count, then make check. Later027/028/029/069 owners close outstanding production authority/groups/revoke/UI gates; no circular dependency added."
+    }
+  ],
+  "scopeAmendments": {
+    "D13Workflow": {
+      "status": "Architecture required; exact code scope/lease pending supervisor",
+      "remove": [
+        "apps/api/src/modules/identity/presentation/memberships.controller.ts"
+      ],
+      "add": [
+        "apps/api/src/modules/administration/administration.module.ts",
+        "apps/api/src/modules/administration/index.ts",
+        "apps/api/src/modules/administration/application/manage-membership.use-case.ts",
+        "apps/api/src/modules/administration/presentation/memberships.controller.ts"
+      ],
+      "ownership": "Administration has no schema or grants.025 initially imports only Identity and Workspaces capabilities; later027/028 wire actual Access authorization/groups/send policies,024 owns provisioning workflow."
+    },
+    "RepositoryPlacement": {
+      "status": "Proposed required by database rule",
+      "replace": {
+        "apps/api/src/modules/identity/infrastructure/memberships-adapter.ts": "apps/api/src/modules/identity/infrastructure/persistence/drizzle-memberships.repository.ts"
+      },
+      "add": [
+        "apps/api/src/modules/identity/infrastructure/persistence/memberships.mapper.ts",
+        "apps/api/src/modules/identity/domain/memberships.repository.ts"
+      ],
+      "reason": "Owning Drizzle adapter+row mapper and narrow abstract-class repository port; no framework/rows in domain/public facade."
+    },
+    "CredentialCodec": {
+      "status": "Exact codec/limits accepted byroot; two file paths and future install/source leases remain pending.",
+      "add": [
+        "apps/api/src/modules/identity/application/password-codec.ts",
+        "apps/api/src/modules/identity/infrastructure/password-codec.adapter.ts"
+      ],
+      "reason": "025 creates usable local password;026 consumes same codec. No duplicate algorithm or added package. Current D09/D03 do not select password hash format/parameters."
+    },
+    "IdentityProducerIntent": {
+      "status": "D13 requires atomic authority intent; exact producer paths pending lease",
+      "add": [
+        "apps/api/src/modules/identity/infrastructure/persistence/change-intents.table.ts",
+        "apps/api/src/modules/identity/application/change-intents.facade.ts"
+      ],
+      "reason": "Durable membership/credential/owner change intent commits with authority. This is not provider outbox, audit storage or realtime payload."
+    },
+    "LaterAccessOwnership": {
+      "status": "Explicit staged handoff, not a change to ownership",
+      "025": "No groups/send-policy tables/columns/current accessRevision mirror in Identity. Reject requested unfinished Access assignments as unavailable without partial identity write.",
+      "028": "Own groups/user-group/account-group/selected-inherit and tenant accessRevision. Combined employee configuration uses one same-scope Identity CAS and Access mutation; protected owner target requires owner actor.",
+      "auth": "025 emits revision facts;026/027/029 validate actual sessions/scope/credential revocation across surfaces. No new025->027->025 dependency."
+    },
+    "PlatformIdentity": "New root-requested preparation; exactP1/PJ/PCLI/PG paths and finite globaltwo-table exception in platformIdentityProposal, no code or operatorcreation."
+  },
+  "publicPortsProposal": {
+    "status": "Names/shapes shared with026/027/028 as proposal; final implementation awaits020/023 and supervisor review.",
+    "export": "identity/index.ts exports IdentityModule, abstract IdentityFacade and plain DTO types only; declaration/implementation in application/memberships.ts. No table/repository/hash/transaction implementation export.",
+    "findMembership": "findMembership(scope,{userId}) -> null|MembershipSnapshot; tenant comes exclusively from active opaque scope, rank10 S or X already held. Foreign/missing user returns null without hidden details.",
+    "membershipSnapshot": {
+      "fields": [
+        "tenantId",
+        "userId",
+        "membershipId",
+        "name",
+        "email",
+        "role",
+        "userEnabled",
+        "membershipEnabled",
+        "hasOwnerGrant",
+        "configVersion",
+        "membershipRevision",
+        "credentialRevision",
+        "authRevision",
+        "hasUsableLocalCredential"
+      ],
+      "roles": [
+        "manager",
+        "supervisor",
+        "tenant_admin"
+      ],
+      "excluded": [
+        "password",
+        "passwordHash",
+        "cookie/session token",
+        "Access-owned group/send grants",
+        "Access accessRevision"
+      ]
+    },
+    "verifyLocalCredential": "verifyLocalCredential(scope,{email,password}) -> safe null/failure or same fresh enabled MembershipSnapshot. Owning query uses DB lower(email) and pinned collation, exactly one membership required. No hash exits owning infrastructure/application.026 session issuance rechecks current revisions under same S fence; an optional future pre-lock KDF candidate is non-authorizing and must be reread under lock, never a surviving closed-scope proof.",
+    "writes": [
+      "createMembership(scope,{actorUserId,member})",
+      "updateMembership(scope,{actorUserId,userId,expectedConfigVersion,patch})",
+      "replaceOwner(scope,{actorUserId,fromUserId,toUserId,expectedFromConfigVersion,expectedToConfigVersion})",
+      "createInitialOwner(scope,{provisioningProof,owner})"
+    ],
+    "writeSemantics": "Tenant X from start, authoritative actor/target checks then whole projected eligible-owner invariant and CAS, one repository transaction and mandatory intent. No facade BEGIN/COMMIT or foreign SQL. createInitialOwner is internal, consumes023 proof, not tenant/public registration.",
+    "workspacesPeerProposal": {
+      "source": "/root/implement_mb4_023 same-task collaboration message2026-11-09",
+      "requireActive": "WorkspaceFacade.requireActive(scope)->{tenantId,lifecycleRevision}, rank10 S/X, current live scope only.",
+      "provisioning": "prepareProvisioning(scope,{tenantId,operationId}) creates opaque WorkspaceProvisioningProof bound scope/tenant/operation/row revision; validateProvisioning(scope,proof) accepts only same initializing operation.024 coordinates prepare023 -> create/require eligible owner025 -> activate023;023 never imports/counts Identity.",
+      "unresolved": "Exact activation receipt/check handshake requires supervisor approval and020 scope registry; no generic browser-constructible proof."
+    },
+    "actorBoundary": "Membership snapshot is not authentication. Administration accepts only a trusted server auth/purpose resolver supplied by026/027; no caller-selected actor/tenant/role header/body. Internal MembershipActorPort can be declared in the named workflow file; absent binding is unavailable. Synthetic021 DI may inject a test principal only in fixture. App composition cannot expose an anonymous route.",
+    "peerAlignment": [
+      "026 agrees tenant-qualified findMembership/verifyLocalCredential and distinct revisions; hash compatibility pending.",
+      "027 receives same current identity projection; owns policy composition, no Identity->Access import.",
+      "028 agrees protected owner assignments/send-policy require owner actor; ordinary tenant_admin group administration remains allowed.",
+      "026 confirms LocalAuthenticationFacade.resolveCurrent(scope,server-created credentialRef) -> opaque same-live-scope VerifiedLocalAuthContext.027 consumes context then fresh Identity/Workspace/Access facts; Access does not inject LocalAuthenticationFacade.026 logout will share identity change-intents journal after exact amendment; no second local-auth journal."
+    ]
+  },
+  "contractProposal": {
+    "resourceFile": "packages/contracts/src/messagebox/memberships.ts",
+    "routes": [
+      {
+        "method": "GET",
+        "path": "/api/v1/memberships",
+        "purpose": "Authorized scoped staff list and create-outcome reconciliation; bounded pagination/filter contract to match019 conventions."
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/memberships/:id",
+        "purpose": "Safe current membership projection."
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/memberships",
+        "purpose": "Create ordinary tenant-local employee from admin-supplied password; no plaintext returned."
+      },
+      {
+        "method": "PATCH",
+        "path": "/api/v1/memberships/:id",
+        "purpose": "CAS update name/role/enabled/password and ownerGrant only per protected-target rule."
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/membership-owner-transfers",
+        "purpose": "Atomically grant/promote validated existing replacement and remove old grant, with two expected config versions; no sequential zero-owner window."
+      }
+    ],
+    "wire": "Strict Zod requests; UUID internal IDs; expectedConfigVersion distinct. Role manager|supervisor|tenant_admin only; actor/tenant omitted. New password string12..4096UTF8bytes,no trim/normalization,NUL/illformedUnicode denied; PATCHnull/missing preserves. These bounds and safe wrongtype validation explicitly accepted byroot; legacylogin no min/max inheritance.",
+    "response": "Safe user/membership IDs,name,email,role,enabled,hasOwnerGrant,configVersion and authorized needed revision metadata. Password/hash never returned in create/list/update/reconciliation/error. No auto email/invite/reset or forced first-login rotation.",
+    "accessFacet": "Reserve no fabricated defaults. GroupIds and discriminated sendPolicy inherit|selected(accountIds) supplied only when actual Access facade is installed; selected[] is explicit deny and never normalized to inherit. Before028, an assignment-changing request fails unavailable without partial change. Typed response must not pretend actual policy exists; exact availability shape reviewed with028 before contract write.",
+    "retry": "No new command ledger/key proposed for employee create. Tenant lower(email) uniqueness + one membership guarantees at most one account. Lost response: repeat yields safe duplicate conflict, then current authorized list/detail reconciliation; does not reset password or return initial plaintext. PATCH retry with consumed expectedConfigVersion conflicts and requires reread.024 owns initial-owner provisioning idempotency/IDs.",
+    "errors": [
+      {
+        "case": "unauthenticated",
+        "status": 401,
+        "code": "AUTHENTICATION_REQUIRED"
+      },
+      {
+        "case": "forbidden role/purpose/protected owner",
+        "status": 403,
+        "code": "ACCESS_DENIED"
+      },
+      {
+        "case": "foreign/missing target",
+        "status": 404,
+        "code": "RESOURCE_UNAVAILABLE"
+      },
+      {
+        "case": "stale config",
+        "status": 409,
+        "code": "VERSION_CONFLICT"
+      },
+      {
+        "case": "duplicate normalized email",
+        "status": 409,
+        "code": "MEMBERSHIP_ALREADY_EXISTS (resource code proposed)"
+      },
+      {
+        "case": "last eligible owner",
+        "status": 409,
+        "code": "LAST_ELIGIBLE_OWNER (resource code proposed)"
+      },
+      {
+        "case": "malformed/invalid input",
+        "status": "400 parse or422 domain per final017/019 mapping",
+        "code": "VALIDATION_FAILED"
+      },
+      {
+        "case": "missing required capability/DB",
+        "status": 503,
+        "code": "DEPENDENCY_UNAVAILABLE"
+      }
+    ],
+    "noLeak": "No hidden currentVersion, email, target/grant counts, SQL/provider exception or credential material in denial/conflict."
+  },
+  "persistenceProposal": {
+    "schema": "identity only; Administration no schema. One named memberships.table.ts may declare owning users,memberships,password_credentials; no second identity data source.",
+    "users": "UUID id with unique(tenant_id,id), immutable tenant_id, display email/name,user_enabled,timestamps. Unique index(tenant_id,lower(email) using one pinned PostgreSQL collation); lookup/creation/index use same DB lower. No trim,+suffix/dot alias/provider normalization; same email in A/B separate.",
+    "memberships": "UUID id, tenant_id,user_id same-schema composite FK to users(tenant_id,id), UNIQUE(user_id) plus tenant-scoped lookup index enforces at most one membership per local identity. Successful create transaction always creates exactly one; zero/>1 lookup fails integrity closed. Local role CHECK three values; has_owner_grant CHECK implies tenant_admin; membership_enabled,config_version,membership_revision,auth_revision nonnegative monotonic. Separate grant field is not a fourth role or duplicate workspace grant.",
+    "credentials": "Same-tenant user FK and unique(user_id) password credential, versioned hash format/salt/parameters/digest only inside owning adapter, credential_revision. hasUsableLocalCredential derived from available supported valid password record, not an unchecked browser boolean. Imported legacy hash preserved; unsupported verifier cannot count as eligible owner.",
+    "owners": "Minimum eligible count cannot be represented by a simple row CHECK. Rank10 tenant X before all authority reads serializes full projected-state count and credential/role/enabled/grant update. Count uses owning Identity tables only. Same-schema FK/UNIQUE/CHECK enforce row/cardinality basics; no cross-module FK to Workspaces/Access.",
+    "revisions": {
+      "configVersion": "Every applied employee configuration mutation increments once; stale version changes zero rows/credential/intent. Later combined Access assignments CAS/increment identity config in same transaction.",
+      "membershipRevision": "Role, enabled or grant authority changes increment; harmless name edit need not invalidate membership authority.",
+      "credentialRevision": "Password mutation increments; failed/stale operation no change.",
+      "authRevision": "Password change and user/membership disable increment to revoke old local/external sessions/codes; re-enable never rolls back or resurrects.",
+      "accessRevision": "Owned Access027/028/029; no mirror in Identity. Future coordinated authority edits invoke actual Access revision facade same transaction when installed."
+    },
+    "intents": "identity.change_intents with tenant,event UUID,producer,aggregate ID,reason and relevant revisions; zero password/email/body; business mutation+intent atomic. Pending event/consumer acknowledgements are not sequence MAX.022 optional audit owns its separate table/policy.",
+    "rls": "Every tenant Identity/intent table has generated RLS policies with tenant predicate+WITH CHECK; immutable tenant and minimally granted actual nonowner NOBYPASSRLS runtime role.020 decides supported native/tool-generated FORCE/grants after pinned API inspection; never hand-edit SQL.",
+    "hashCodecGate": "Concrete codec accepted byroot; see acceptedPasswordCodec.009bcrypt dependency exact admission/install lease and runtime vectors pending. No Argon API/package guessed.",
+    "collationGate": "D03 requires one pinned DB collation, but no explicit actual selected collation was found in consumed inputs.020/025 must record exact collation and Unicode test vectors before expression/index generation; no JS toLowerCase substitute."
+  },
+  "raceAcceptance": [
+    {
+      "id": "M01",
+      "scenario": "Owner and ordinary tenant_admin create manager/supervisor/tenant_admin within A; safe reread equals persisted state.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "M02",
+      "scenario": "Password length11 rejected and12 accepted; email required; update email, platform_admin, unknown fields rejected atomically.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "M03",
+      "scenario": "A/B same email succeeds as separate identities; concurrent same-tenant mixed-case create yields exactly one user/membership/credential; pinned-collation Unicode vectors match creation/lookup/index.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "M04",
+      "scenario": "A actor targeting B member/user/group/account receives indistinguishable denied/unavailable without B existence/count/version or mutations.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "M05",
+      "scenario": "Unauthenticated, manager, supervisor, dialog purpose and platform-only principal cannot use tenant administration; valid cabinet/full-purpose actor still needs local admin.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "M06",
+      "scenario": "Non-owner tenant_admin cannot grant/remove owner or change owner role/enabled/password/group/send authority; ordinary employee edits remain allowed.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "M07",
+      "scenario": "Single eligible owner self-disable/demotion/grant removal rejected; logout remains allowed and suspend preserves structural owner.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "M08",
+      "scenario": "Two eligible owners concurrently self-disable or demote: at least one remains; loser observes conflict/denial under tenant X. Cross-disable additionally rechecks now-disabled actor.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "M09",
+      "scenario": "Atomic replaceOwner with invalid credential/membership/replacement or injected write fault leaves original grant and all versions unchanged.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "M10",
+      "scenario": "Two updates with same expectedConfigVersion: one commits, one conflicts; losing password/role/enabled/assignments/revisions/intent all unchanged.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "M11",
+      "scenario": "Password change vs login/session creation in both orders: old verifier observation cannot create valid new session after credential/auth revision change; previous sessions/codes rejected by026/029 consumers.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "M12",
+      "scenario": "Actor revoke or workspace suspend wins tenant X before employee mutation: no mutation/intent success; if mutation wins first, later revoke gates subsequent effect/result.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "M13",
+      "scenario": "Lost create response followed by repeat produces safe duplicate conflict and authorized reconciliation, one identity only; no password echoed or new grant.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "M14",
+      "scenario": "Fault after user/credential write or mandatory intent insert rolls back user/membership/credential/grants/versions/intent; optional audit failure follows022 policy without false audit success.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "M15",
+      "scenario": "Initial owner creation uses023 provisioning proof same live scope+tenant+operation; forged/closed/cross-tenant/replayed proof rejected;024 transaction failure never leaves active ownerless tenant.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "M16",
+      "scenario": "RLS actual nonowner NOBYPASSRLS runtime role: A/B SELECT/INSERT/UPDATE/DELETE, omitted app predicate, mismatched tenant FK, reused connection after rollback; absence of tenant scope fails closed.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "M17",
+      "scenario": "Distinct membership/config/credential/auth revisions advance only for documented changes; re-enable never reduces revision or revives prior credentials.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "M18",
+      "scenario": "Future028 integration persists inherit vs selected=[] distinctly; invalid B groups/accounts and protected-owner assignments deny; selected-empty send/history assertions remain downstream.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "M19",
+      "scenario": "Secret-safe read/list/update/error/retry/log/audit: no plaintext/hash/credential material; current authority rechecked before replay/reconciliation response.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "M20",
+      "scenario": "HTTP controller -> Administration -> Identity/Workspaces uses one real database transaction, applied generated migration and nonzero021 runner; missing capability/runner mandatory skip never PASS.",
+      "status": "NOT_RUN"
+    }
+  ],
+  "verificationPlan": {
+    "commands": [
+      "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -C prog SHELL=/bin/sh check'",
+      "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -C prog SHELL=/bin/sh db-generate name=mb4-025'",
+      "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -C prog SHELL=/bin/sh db-migrate'",
+      "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -C prog SHELL=/bin/sh test F=apps/api/test/integration/memberships.spec.ts'"
+    ],
+    "status": "FUTURE_ONLY_NOT_RUN; actual approved020/021 Make targets/roles may refine before execution.",
+    "evidenceRoot": "prog/.cache/messagebox-v4/MB4-025/ (future, not created)",
+    "required": "Applied exact migration, actual runtime DB role, synthetic tenants, nonzero named HTTP+DB cases and assertions for both race orders. Unit-only/schema-only does not prove last-owner or A/B isolation. Count executed/failed/skipped; any required skip/empty selection remains incomplete."
+  },
+  "auditCoverage": {
+    "BE-002": "Identity CRUD allowed fields,password>=12,immutable email,CAS and safe retry here; Groups/send facet remains028 wiring.",
+    "INT-002": "Tenant-local authority, platform denial and last eligible owner through same transaction; full HTTP scope/session enforcement026/027/029 pending.",
+    "UI-038": "Safe contract and inherit/selected preservation handshake; actual group storage028 and employees browser069, no UI PASS here."
+  },
+  "limitations": [
+    "No code, migration, install, services, Docker, runtime tests, live traffic, commits or source operations.",
+    "No full product/artifact readiness inferred from prepared report or accepted design.",
+    "Task025 full staff group/send/audit/scope acceptance remains open until actual later owning capability wiring; root must explicitly record staged delivery without a DAG cycle.",
+    "Global/shared mutable files and historical deleted/dirty paths untouched by this worker; no blanket claim about concurrent agents' changes."
+  ],
+  "questionsForUser": [],
+  "questionsForCoordinator": [
+    "Approve exact tenant and new platform source milestones/leases after020/023 prerequisites.",
+    "Finalize003/020 finite two-table global exception, closed lookup/mutation handles and D13 proposedrank5+sameclient provisioning bridge.",
+    "Pin actual PostgreSQL email collation shared creation/lookup/UNIQUE.",
+    "Consume accepted009bcrypt dependency admission and serialize future025 apps/api/catalog/generatedlock install; no core016 blockage.",
+    "Confirm proposed membershipowner-transfer/reconciliation route shapes and trusted026/027 production wiring stage."
+  ],
+  "nextAction": "Continue only same-task preparation/review reconciliation; no code/install/DB until root exact lease and accepted020/023 + platformscope prerequisites.",
+  "attempts": {
+    "taskAttempt": 1,
+    "productCheckAttempts": 0,
+    "toolIncidents": [
+      "rg unavailable on local; used grep fallback.",
+      "One exec aborted before dispatch; reissued read-only call successfully."
+    ]
+  },
+  "changedPaths": [
+    "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-025.json"
+  ],
+  "memoryUpdated": "Own execution report only; shared memory left to coordinator.",
+  "inputSnapshot": {
+    "/home/vladimir/AGENTS.md": "f953a4ac70d23cbfffe2397e2d1d871192e6a35938d00ef96086722fd1ab8fa1",
+    "prog/AGENTS.md": "8238291d5d17f7565f19b4fc86ba0f4ded887d0c81bcf617641dab54ee27c1a6",
+    "prog/memory/status.md": "f466d629598a0edfdaafb0be7059561ba5791a2a4119941bfeed8cbc17d36abc",
+    "prog/memory/project.md": "4d1a07f37aca3c67901f6d8b2527014a4bc278f0b6057a731fbb2f59d9837eb6",
+    "prog/memory/plans/0067-messagebox-v4/execution-run/owner-rules.md": "f953a4ac70d23cbfffe2397e2d1d871192e6a35938d00ef96086722fd1ab8fa1",
+    "prog/memory/plans/0067-messagebox-v4/execution-run/brief.md": "28fd8b698473afb05667b2667b5a8e3e1e8f142f7652c5ab8bef1d6da6f78324",
+    "prog/memory/plans/0067-messagebox-v4/implementation-foundation.md": "edc097460b1b2fc3271529095981c728e651d66597cfa941c3278d831945c873",
+    "prog/memory/plans/0067-messagebox-v4/tasks/MB4-025.md": "f70f33618a1ac1006a54f9ea5461f09274b1521d13637f11f028be4811336ef4",
+    "prog/memory/plans/0067-messagebox-v4/tasks/MB4-026.md": "4439e3b0dafaef18019bf6869dcd7ff8a5f870e7703f2927a76c7b2b4a79c73a",
+    "prog/memory/plans/0067-messagebox-v4/tasks.json": "ac8e9e9be25600325c9e34441714a04e94754175691802b3efa726d6525a0eba",
+    "prog/memory/plans/0067-messagebox-v4/specification.md": "c6abbab4e572c2e1642e6965223db062a0b96befbefaa16d9bec384904b203ef",
+    "prog/memory/plans/0067-messagebox-v4/audit/02-backend.md": "5e375bf74adc409146efeb4df5814255ba04cf82c39658a7b34e61a413c62805",
+    "prog/memory/plans/0067-messagebox-v4/audit/04-integration-security.md": "3d05d94408e05f2246bc2a7cbce259c5d703e9e2140e00141570f0582b657490",
+    "prog/memory/plans/0067-messagebox-v4/audit/01-ui.md": "b07fab98729fe3a064186af489f65d2ddc220f01ac3b4e54d1eb94f0c39e1744",
+    "prog/rules/workflow.md": "9217933b351f7363a604a2d2f12521daddc73732e5629a25d272c3179ab4014b",
+    "prog/rules/architecture.md": "15a82e5dc878f027309740fa9a9b4c08f1c2699f135c1dd6fd8aeace4207fd11",
+    "prog/rules/backend.md": "c9b0a2491b1588f06d2a62ad7bbaf6c8beda3568ec328759afee101d23aca12b",
+    "prog/rules/contracts.md": "dfcd7daab0f9ac9058ff9cc96f1eece6b2d6be3f64a2661ba4e99d25371f5495",
+    "prog/rules/database.md": "6d0cee872be40217874da66418cf6f633d5ca6db27e7ef559a2793b5e23a0a4b",
+    "prog/rules/security.md": "8bc9781e1982a89a0d4a1eb49cb5efd78940c4852721ff3c7d38b85ab464a331",
+    "prog/rules/testing.md": "c8b628da9e2dd4b7361a9fc91f6381038a33014bcdd7ec20376e8b85604689a5",
+    "prog/rules/code-quality.md": "fe37a2aa5b1499eff2051ee4459b089c1ba0ece5bf50f08711b1b8904fabaea9",
+    "prog/memory/decisions/0067-messagebox-tenant-isolation-design.md": "49072160d7b98619e37627b81dba8a28a9617501f7d4fcb2e2bdfce7dee1a110",
+    "prog/memory/decisions/0067-messagebox-role-scope.md": "383bf5362f963bcecd4424a7a24ea6acb8ac69f8838d17a23530f8056cd87da0",
+    "prog/memory/decisions/0067-messagebox-sso-protocol.md": "b9da49302f39473e0999c25a6dcdec6621696e7b6bfb474c9c1c23dee5ddd4c9",
+    "prog/memory/decisions/0067-messagebox-parity-decisions.md": "9b67c342b46007ae5f0bc0a2eb5b1c709bea3fba87192dd2bf0fbc1afbbe5b08",
+    "prog/memory/decisions/0067-messagebox-module-boundaries.md": "5799abbf2c9a9233d7ab7eef037694f01143ff9557e5e57b8071576cb2cd4a06",
+    "prog/memory/plans/0067-messagebox-v4/decision-records/tenant-isolation-design.md": "4ee9405e985d3f2d27a4fb291763f06aa26296f924cf5d3332831a6bfe644753",
+    "prog/memory/plans/0067-messagebox-v4/decision-records/role-scope.md": "0ceedf568586e599b30a2a9711d6d83713bb9c129900b90713c88078d708a29b",
+    "prog/memory/plans/0067-messagebox-v4/decision-records/sso-protocol.md": "60e32978dbf565839db1b51606d9c3d4fe51c1fc87a27a19f64b750c265a48e5",
+    "prog/memory/plans/0067-messagebox-v4/decision-records/parity-decisions.md": "504c8548134572f5359bfa251125f19ddd29296c48b8d01f12b1f8596909a91a",
+    "prog/memory/plans/0067-messagebox-v4/decision-records/module-boundaries.md": "5af9f16c3105aaa911a12391ad17c81ef48a7084985f4b69837c6bedda434bea",
+    "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-002.json": "b5b8ba7ddfca045bb4cde21e33d63402a575aed18e606086c66821d21d6afa1a",
+    "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-003.json": "398a02cc5ea3abde3fbe3f29b5984e9c3cf217faee214f3a048ca6300a226d2d",
+    "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-004.json": "a580e1f097a01130f8483b323e9d6991bf48402ec6d8df0b27fcbd6d253746df",
+    "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-005.json": "a070ee046e81046aa81f7315a70ceaee901173461f712f705b18104168ddf095",
+    "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-013.json": "d5d8e968fc2e7acab61771d538c5d645926f39e970a60abbae6f14e9040d12ac",
+    "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-019.json": "a4a3c3851d1265f3a45463f92b7af484ed41790103dfa3dd0c917fff120f20b2",
+    "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-020.json": "8575dcac1317bcd802c0f2d5f1d77f75f0b7ee216ec8cdeff19fa14d8b0e9de2",
+    "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-021.json": "18b437f4f52420bd9ce23f8c02f1b03e833cc2858c530b3708f9793d1d5347cf"
+  },
+  "targetSnapshot": {
+    "proposedSourceBefore": {
+      "apps/api/drizzle/meta/_journal.json": null,
+      "apps/api/src/app.module.ts": null,
+      "apps/api/src/modules/administration/administration.module.ts": null,
+      "apps/api/src/modules/administration/application/manage-membership.use-case.ts": null,
+      "apps/api/src/modules/administration/index.ts": null,
+      "apps/api/src/modules/administration/presentation/memberships.controller.ts": null,
+      "apps/api/src/modules/identity/application/change-intents.facade.ts": null,
+      "apps/api/src/modules/identity/application/memberships.ts": null,
+      "apps/api/src/modules/identity/application/password-codec.ts": null,
+      "apps/api/src/modules/identity/domain/memberships.repository.ts": null,
+      "apps/api/src/modules/identity/domain/memberships.ts": null,
+      "apps/api/src/modules/identity/identity.module.ts": null,
+      "apps/api/src/modules/identity/index.ts": null,
+      "apps/api/src/modules/identity/infrastructure/password-codec.adapter.ts": null,
+      "apps/api/src/modules/identity/infrastructure/persistence/change-intents.table.ts": null,
+      "apps/api/src/modules/identity/infrastructure/persistence/drizzle-memberships.repository.ts": null,
+      "apps/api/src/modules/identity/infrastructure/persistence/memberships.mapper.ts": null,
+      "apps/api/src/modules/identity/infrastructure/persistence/memberships.table.ts": null,
+      "apps/api/test/integration/memberships.spec.ts": null,
+      "packages/contracts/src/index.ts": "fd9d80202f271d26704f721a6f9332734f8cb224c40f9c322e3951588b9df8c3",
+      "packages/contracts/src/messagebox/memberships.ts": null
+    },
+    "sourceFilesExistingCount": 1
+  },
+  "preparationChecks": [
+    {
+      "name": "SSH host/cwd",
+      "status": "PASS",
+      "observed": "vladimir-CompName /home/vladimir/Documents/MessageBoxV4+"
+    },
+    {
+      "name": "Applicable AGENTS and permanent owner rules",
+      "status": "READ",
+      "notes": "Root/project AGENTS absent; parent /home/vladimir and prog read. Named ancestor/nestedAGENTS under proposed API/contracts paths checked absent."
+    },
+    {
+      "name": "Final decision report hashes",
+      "status": "PASS",
+      "expected": {
+        "MB4-002": "b5b8ba7ddfca045bb4cde21e33d63402a575aed18e606086c66821d21d6afa1a",
+        "MB4-003": "398a02cc5ea3abde3fbe3f29b5984e9c3cf217faee214f3a048ca6300a226d2d",
+        "MB4-004": "a580e1f097a01130f8483b323e9d6991bf48402ec6d8df0b27fcbd6d253746df",
+        "MB4-005": "a070ee046e81046aa81f7315a70ceaee901173461f712f705b18104168ddf095",
+        "MB4-013": "d5d8e968fc2e7acab61771d538c5d645926f39e970a60abbae6f14e9040d12ac"
+      }
+    },
+    {
+      "name": "Direct dependencies preserved",
+      "status": "PASS",
+      "dependencies": [
+        "MB4-004",
+        "MB4-020",
+        "MB4-023"
+      ]
+    },
+    {
+      "name": "Milestone file ceiling",
+      "status": "PASS",
+      "counts": {
+        "A": 10,
+        "J": 5,
+        "W": 7,
+        "G": 3,
+        "I": 2
+      }
+    },
+    {
+      "name": "Product/runtime checks",
+      "status": "NOT_RUN",
+      "executedCases": 0
+    },
+    {
+      "name": "Final JSON/scope/hash validation",
+      "status": "PASS",
+      "checkedAt": "2026-11-09T17:13:36.318248+00:00",
+      "details": "Own report parses; five milestones each <=10 unique project-relative paths; final five decision reports unchanged; all twenty product cases remain NOT_RUN; no product source writes."
+    },
+    {
+      "name": "Frozen V3 password source evidence",
+      "status": "PASS_STATIC_ONLY",
+      "filesMatched": 4,
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "Expanded milestone ceiling",
+      "status": "PASS",
+      "counts": {
+        "A": 10,
+        "J": 5,
+        "W": 7,
+        "G": 3,
+        "I": 2,
+        "P1": 9,
+        "PJ": 5,
+        "PCLI": 4,
+        "PG": 3
+      }
+    },
+    {
+      "name": "Actual installed Node types",
+      "status": "PASS_STATIC_ONLY",
+      "path": "prog/node_modules/.pnpm/@types+node@26.6.6/node_modules/@types/node/crypto.d.ts",
+      "sha256": "9019e48ace02a7f39315d84261f4a3dd23b7a3b1f6584e694001ac93971791b7",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "Primary reference availability",
+      "status": "PARTIAL_ROUTE_FAILURE_WITH_PRIMARY_FALLBACK",
+      "detail": "OWASP website HTTP error; official OWASP GitHub markdown fetched/hashrecorded. PHP/Node official pages and PHP8.5 source fetched. No productruntime."
+    }
+  ],
+  "passwordReferencePreparation": {
+    "references": [
+      {
+        "url": "https://www.php.net/manual/en/function.password-hash.php",
+        "sha256": "de7189399f6973d396a18e5caba282c2e8c766b48262b0c24405794b36a5e589",
+        "bytes": 76311,
+        "fetchedAt": "2026-11-09T17:17:04.362104+00:00"
+      },
+      {
+        "url": "https://www.php.net/manual/en/function.strlen.php",
+        "sha256": "396795f748f13bb0051a93f81a8691ceb866b647462a6a0dfbbc5b074dfc5e52",
+        "bytes": 82622,
+        "fetchedAt": "2026-11-09T17:17:04.683892+00:00"
+      },
+      {
+        "url": "https://www.php.net/manual/en/function.password-verify.php",
+        "sha256": "3892d7602b833a52d452b1ad9d5a1eab79976f7f575d37aa4b77f8170cab482e",
+        "bytes": 40911,
+        "fetchedAt": "2026-11-09T17:17:05.041297+00:00"
+      },
+      {
+        "url": "https://registry.npmjs.org/bcryptjs/latest",
+        "sha256": "9e15fc0a0d344237c298b6cb31f5af17cde72c299f6c514f4c2ab67f64282914",
+        "bytes": 2592,
+        "fetchedAt": "2026-11-09T17:17:05.496589+00:00"
+      },
+      {
+        "url": "https://registry.npmjs.org/bcryptjs/-/bcryptjs-3.0.3.tgz",
+        "sha256": "419a1c3122155f61c46eda54e851ba238272f8bd3859005a91b891020b0efc2c",
+        "bytes": 32384,
+        "fetchedAt": "2026-11-09T17:17:05.758831+00:00"
+      },
+      {
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html",
+        "error": "HTTPError",
+        "status": "NOT_VERIFIED"
+      },
+      {
+        "url": "https://nodejs.org/api/crypto.html",
+        "sha256": "1aa0f3ad2e2b04c382cbba5b7ad9b192d35a495e75b42ef934b0d77459395fcc",
+        "bytes": 1190370,
+        "fetchedAt": "2026-11-09T17:25:53.782298+00:00"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/php/php-src/PHP-8.5/ext/standard/password.c",
+        "sha256": "6ec0ded2e38ed74fabd3b92403fd20799c1e345aa05486a836d30a8ba6c608e2",
+        "bytes": 18852,
+        "fetchedAt": "2026-11-09T17:25:54.443231+00:00"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/master/cheatsheets/Password_Storage_Cheat_Sheet.md",
+        "sha256": "5004d1ead2dfa8270df8be7789c9decb39746261639ddf271e24ba1ac68b32a1",
+        "bytes": 20550,
+        "fetchedAt": "2026-11-09T17:26:26.918158+00:00",
+        "notes": "Official OWASP source fallback after website HTTP error; recommendation only, actual benchmark pending."
+      }
+    ],
+    "packageCandidate": {
+      "name": "bcryptjs",
+      "version": "3.0.3",
+      "license": "BSD-3-Clause",
+      "dependencies": null,
+      "engines": null,
+      "dist": {
+        "shasum": "4b93d6a398c48bfc9f32ee65d301174a8a8ea56f",
+        "tarball": "https://registry.npmjs.org/bcryptjs/-/bcryptjs-3.0.3.tgz",
+        "fileCount": 11,
+        "integrity": "sha512-GlF5wPWnSa/X5LKM1o0wz0suXIINz1iHRLvTS+sLyi7XPbe5ycmYI3DlZqVGZZtDgl4DmasFg7gOB3JYbphV5g==",
+        "signatures": [
+          {
+            "sig": "MEQCIFHegryuJgdifssRES4vYL42bVukzAdIJE9K2mprrHmMAiBeviGM1aSAbsA/tfFCfxQ2rbiULXR9bVHqaMUO2+tQGg==",
+            "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+          }
+        ],
+        "unpackedSize": 112292
+      },
+      "integrityMatch": true,
+      "installed": false,
+      "executed": false
+    },
+    "boundary": "Read-only primary reference and package source inspection; no install/runtime/DB.009 must perform actual admission before dependency change.",
+    "installedTypeEvidence": {
+      "path": "prog/node_modules/.pnpm/@types+node@26.6.6/node_modules/@types/node/crypto.d.ts",
+      "sha256": "9019e48ace02a7f39315d84261f4a3dd23b7a3b1f6584e694001ac93971791b7",
+      "lines": "1964-2019",
+      "observed": "ScryptOptions N/r/p/maxmem; async callback scrypt(password:BinaryLike,salt:BinaryLike,keylen,options,callback)->void; salt>=16 bytes guidance. Types inspected, runtime NOT RUN."
+    },
+    "packageStaticEvidence": {
+      "index.js": {
+        "sha256": "e2f9a84ca97cf0330da7af00f4b93dd4672f391c912306f7047d244cc19e0a5b",
+        "line": 1058,
+        "observation": "Explicit permitted bcrypt minor versions a,b,y."
+      },
+      "index.d.ts": {
+        "sha256": "b887a4575db46263f82d7bde681bdc14526e4a2618a1172fef4206c467752d8f"
+      },
+      "types.d.ts": {
+        "sha256": "07fcc9be98e12bd2f0f71a501a9bfbe2e53d38c50e8a5e84223fdd05bd8749c5",
+        "observation": "Independent009 review declares compare(password,hash):Promise<boolean>."
+      },
+      "README.md": {
+        "sha256": "7f83d3e49e2460f1ac5916d8540b3470cd0ca9595ec45fbc73d686d3c8f19353",
+        "observation": "PureJS async chunking does not mean native worker/cancellation; 72 UTF8 byte truncation documented."
+      },
+      "rawTarSHA256": "419a1c3122155f61c46eda54e851ba238272f8bd3859005a91b891020b0efc2c",
+      "independent009Message": "D09-r5 proposal static13checksPASS; exact root admission pending at message. No runtime/import/installed consumer PASS."
+    },
+    "d09ReviewProposal": {
+      "revision": "D09-r5",
+      "adrSha256": "f01df9173bb164727ba4b352db161e3ea421acf67af09196c58388b42063299c",
+      "recordSha256": "fe6cde791c5bbdac6671f1bc2c7f59930d2793110e19e2244ecb8b5830bfa99b",
+      "resultSha256": "eb134c03cc98119dc5774d3f7e3bc11b05f6397e56fb65fefb67017f5309e636",
+      "status": "Proposal conveyed by009; consume final admitted bytes before installation."
+    }
+  },
+  "revisionHistory": [
+    {
+      "revision": "MB4-025-preparation-r1",
+      "sha256": "7139c14d98b0bd7acb7329dd91cb7c68ef074b0faca941189972ce40b6055bc0",
+      "preservedDocument": {
+        "taskId": "MB4-025",
+        "revision": "MB4-025-preparation-r1",
+        "status": "prepared_waiting_dependencies_scope_and_code_lease",
+        "outcome": "Read-only implementation preparation completed; only this own execution report is written. Product implementation and acceptance have not started.",
+        "preparedAt": "2026-11-09T17:12:18.763215+00:00",
+        "requestedModel": "gpt-6-astra",
+        "requestedReasoning": "ultra",
+        "actualModelAttestation": "not_available",
+        "environment": {
+          "sshHost": "taskstree-local",
+          "host": "vladimir-CompName",
+          "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+          "gitRoot": "/home/vladimir/Documents/MessageBoxV4+/prog",
+          "head": "5d2f32ef0ca42d7582840528a91cba08a749be0f",
+          "branch": "feat/ui-functional-reaudit-2026-11-03",
+          "shell": "/bin/sh",
+          "login": false,
+          "allProjectActionsThroughDirectSSH": true,
+          "sourceReadByThisWorker": true,
+          "sourceBaselineFromAcceptedEvidence": "c5148946340d06c9549ea3a539daab723c88fad5"
+        },
+        "authority": {
+          "source": "Owner execution-run/brief.md and /root task dispatch; preparation only until020/023 acceptance and explicit code lease.",
+          "ownWrite": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-025.json",
+          "historicalPlanningOnlyText": "Superseded by execution brief; does not itself grant this worker a code lease.",
+          "sharedFiles": "Registry/dashboard/queue/status/project/plan owned by coordinator; app.module/contracts barrel/migration journal require serialized future leases.",
+          "delegation": "No subagents spawned; peer messages coordinate only this task's public boundary."
+        },
+        "artifactReadyForDownstream": false,
+        "acceptanceComplete": false,
+        "productWritesPerformed": false,
+        "runtimeStatus": "NOT_RUN",
+        "databaseStatus": "NOT_RUN",
+        "migrationStatus": "NOT_RUN",
+        "httpStatus": "NOT_RUN",
+        "browserStatus": "NOT_RUN",
+        "playbooks": {
+          "checked": [
+            "the-playbook-v3.md",
+            "the-playbook-v3.1.md",
+            "prog/the-playbook-v3.md",
+            "prog/the-playbook-v3.1.md"
+          ],
+          "result": "All absent; reported, no substitute used."
+        },
+        "dependencyGate": {
+          "directDependencies": [
+            "MB4-004",
+            "MB4-020",
+            "MB4-023"
+          ],
+          "decisions": {
+            "D01": "Accepted D01-r2 scoped repositories+mandatory RLS",
+            "D02": "Accepted MB4-004-r4",
+            "D03": "Accepted1.0 lower(email), tenant-local login, password changes revoke-all semantics",
+            "D12": "Accepted D12-r4 PAR001-012/ACL001-015, no exceptions",
+            "D13": "Accepted D13-r2 staged Administration and owning transaction fences"
+          },
+          "MB4-020": "Preparation report only; actual transaction-runner/scope and DB seam absent at check.",
+          "MB4-023": "No result or public WorkspaceFacade/lifecycle implementation present at check; peer proposal only.",
+          "executionPrerequisites": [
+            "Accepted020/023 exact outputs and hashes",
+            "Coordinator approval of concrete source amendments/milestones and lease",
+            "Accepted codec parameters consumed; pin DB collation, final009bcrypt admission and installationlease; runtime crypto evidence before acceptance.",
+            "Actual019 contracts and017 error mapping",
+            "021 real HTTP/DB harness and generated/applicable migration",
+            "022 actual audit facade for FR016 evidence"
+          ],
+          "noNewDagEdges": true
+        },
+        "implementationMilestones": [
+          {
+            "id": "A",
+            "name": "Identity core and shared password codec",
+            "files": [
+              "apps/api/src/modules/identity/domain/memberships.ts",
+              "apps/api/src/modules/identity/domain/memberships.repository.ts",
+              "apps/api/src/modules/identity/application/memberships.ts",
+              "apps/api/src/modules/identity/application/password-codec.ts",
+              "apps/api/src/modules/identity/infrastructure/persistence/memberships.table.ts",
+              "apps/api/src/modules/identity/infrastructure/persistence/drizzle-memberships.repository.ts",
+              "apps/api/src/modules/identity/infrastructure/persistence/memberships.mapper.ts",
+              "apps/api/src/modules/identity/infrastructure/password-codec.adapter.ts",
+              "apps/api/src/modules/identity/identity.module.ts",
+              "apps/api/src/modules/identity/index.ts"
+            ],
+            "gate": "Accepted020/023 exact ports, approved codec/collation proposal, supervisor exact source lease. Source only; not exposed to public HTTP and not artifact-ready before mandatory journal wiring.",
+            "doneWhen": "make -C prog SHELL=/bin/sh check; inspect domain purity, no foreign SQL, constraints, no credential in public DTO. Runtime NOT RUN at this stage."
+          },
+          {
+            "id": "J",
+            "name": "Mandatory identity change intents",
+            "files": [
+              "apps/api/src/modules/identity/infrastructure/persistence/change-intents.table.ts",
+              "apps/api/src/modules/identity/application/change-intents.facade.ts",
+              "apps/api/src/modules/identity/infrastructure/persistence/drizzle-memberships.repository.ts",
+              "apps/api/src/modules/identity/application/memberships.ts",
+              "apps/api/src/modules/identity/identity.module.ts"
+            ],
+            "gate": "Explicit producer-path amendment and same-task lease;022 actual AuditFacade consumed separately. No generic event bus/package.",
+            "doneWhen": "Identity authority writes and durable sanitized intent are one transaction; facade exports pending/ack by event+consumer, no MAX(sequence). Mandatory failure rolls back; optional audit follows022 savepoint policy."
+          },
+          {
+            "id": "W",
+            "name": "Administration workflow, contracts, named integration cases",
+            "files": [
+              "apps/api/src/modules/administration/administration.module.ts",
+              "apps/api/src/modules/administration/index.ts",
+              "apps/api/src/modules/administration/application/manage-membership.use-case.ts",
+              "apps/api/src/modules/administration/presentation/memberships.controller.ts",
+              "packages/contracts/src/messagebox/memberships.ts",
+              "packages/contracts/src/index.ts",
+              "apps/api/test/integration/memberships.spec.ts"
+            ],
+            "gate": "Identity/Workspaces only, exact shared contracts-barrel lease; use actual AuditFacade only if available. No Access027/Groups028 import. Trusted actor boundary must be reviewed; test fixture DI never becomes production header/query bypass.",
+            "doneWhen": "make check plus contract/DI review. API behavior only after G and real HTTP/DB fixture. Group/send-policy persistence, production auth/scope, cross-surface revocation remain named pending."
+          },
+          {
+            "id": "G",
+            "name": "Generated owning schema delta",
+            "files": [
+              "apps/api/drizzle/<exact-tool-emitted-SQL-for-MB4-025>",
+              "apps/api/drizzle/meta/<exact-tool-emitted-snapshot-for-MB4-025>",
+              "apps/api/drizzle/meta/_journal.json"
+            ],
+            "generated": true,
+            "gate": "Coordinator predicts exact names from current sequence/tool/name before generation and grants one journal writer. Placeholders are bounded output slots, not authorization to unknown filenames.020 generation/role/RLS checks complete; synthetic DB only.",
+            "doneWhen": "Approved Docker make db-generate name=mb4-025, review emitted owned tables/RLS/grants/no foreign FK, then approved db-migrate. Record actual emitted paths, hashes and migration ID; no hand edits."
+          },
+          {
+            "id": "I",
+            "name": "Composition and behavioral acceptance",
+            "files": [
+              "apps/api/src/app.module.ts",
+              "apps/api/test/integration/memberships.spec.ts"
+            ],
+            "gate": "Exact composition lease; real021 HTTP/DB fixture and applied G. Import Administration in publicly serving app only with actual trusted actor/session/purpose adapter; no permissive default. Until026/027 integration, synthetic fixture acceptance is limited and public routing remains unavailable.",
+            "doneWhen": "make -C prog SHELL=/bin/sh test F=apps/api/test/integration/memberships.spec.ts, nonzero mandatory case count, then make check. Later027/028/029/069 owners close outstanding production authority/groups/revoke/UI gates; no circular dependency added."
+          }
+        ],
+        "scopeAmendments": {
+          "D13Workflow": {
+            "status": "Architecture required; exact code scope/lease pending supervisor",
+            "remove": [
+              "apps/api/src/modules/identity/presentation/memberships.controller.ts"
+            ],
+            "add": [
+              "apps/api/src/modules/administration/administration.module.ts",
+              "apps/api/src/modules/administration/index.ts",
+              "apps/api/src/modules/administration/application/manage-membership.use-case.ts",
+              "apps/api/src/modules/administration/presentation/memberships.controller.ts"
+            ],
+            "ownership": "Administration has no schema or grants.025 initially imports only Identity and Workspaces capabilities; later027/028 wire actual Access authorization/groups/send policies,024 owns provisioning workflow."
+          },
+          "RepositoryPlacement": {
+            "status": "Proposed required by database rule",
+            "replace": {
+              "apps/api/src/modules/identity/infrastructure/memberships-adapter.ts": "apps/api/src/modules/identity/infrastructure/persistence/drizzle-memberships.repository.ts"
+            },
+            "add": [
+              "apps/api/src/modules/identity/infrastructure/persistence/memberships.mapper.ts",
+              "apps/api/src/modules/identity/domain/memberships.repository.ts"
+            ],
+            "reason": "Owning Drizzle adapter+row mapper and narrow abstract-class repository port; no framework/rows in domain/public facade."
+          },
+          "CredentialCodec": {
+            "status": "Exact codec/limits accepted byroot; two file paths and future install/source leases remain pending.",
+            "add": [
+              "apps/api/src/modules/identity/application/password-codec.ts",
+              "apps/api/src/modules/identity/infrastructure/password-codec.adapter.ts"
+            ],
+            "reason": "025 creates usable local password;026 consumes same codec. No duplicate algorithm or added package. Current D09/D03 do not select password hash format/parameters."
+          },
+          "IdentityProducerIntent": {
+            "status": "D13 requires atomic authority intent; exact producer paths pending lease",
+            "add": [
+              "apps/api/src/modules/identity/infrastructure/persistence/change-intents.table.ts",
+              "apps/api/src/modules/identity/application/change-intents.facade.ts"
+            ],
+            "reason": "Durable membership/credential/owner change intent commits with authority. This is not provider outbox, audit storage or realtime payload."
+          },
+          "LaterAccessOwnership": {
+            "status": "Explicit staged handoff, not a change to ownership",
+            "025": "No groups/send-policy tables/columns/current accessRevision mirror in Identity. Reject requested unfinished Access assignments as unavailable without partial identity write.",
+            "028": "Own groups/user-group/account-group/selected-inherit and tenant accessRevision. Combined employee configuration uses one same-scope Identity CAS and Access mutation; protected owner target requires owner actor.",
+            "auth": "025 emits revision facts;026/027/029 validate actual sessions/scope/credential revocation across surfaces. No new025->027->025 dependency."
+          },
+          "PlatformIdentity": "New root-requested preparation; exactP1/PJ/PCLI/PG paths and finite globaltwo-table exception in platformIdentityProposal, no code or operatorcreation."
+        },
+        "publicPortsProposal": {
+          "status": "Names/shapes shared with026/027/028 as proposal; final implementation awaits020/023 and supervisor review.",
+          "export": "identity/index.ts exports IdentityModule, abstract IdentityFacade and plain DTO types only; declaration/implementation in application/memberships.ts. No table/repository/hash/transaction implementation export.",
+          "findMembership": "findMembership(scope,{userId}) -> null|MembershipSnapshot; tenant comes exclusively from active opaque scope, rank10 S or X already held. Foreign/missing user returns null without hidden details.",
+          "membershipSnapshot": {
+            "fields": [
+              "tenantId",
+              "userId",
+              "membershipId",
+              "name",
+              "email",
+              "role",
+              "userEnabled",
+              "membershipEnabled",
+              "hasOwnerGrant",
+              "configVersion",
+              "membershipRevision",
+              "credentialRevision",
+              "authRevision",
+              "hasUsableLocalCredential"
+            ],
+            "roles": [
+              "manager",
+              "supervisor",
+              "tenant_admin"
+            ],
+            "excluded": [
+              "password",
+              "passwordHash",
+              "cookie/session token",
+              "Access-owned group/send grants",
+              "Access accessRevision"
+            ]
+          },
+          "verifyLocalCredential": "verifyLocalCredential(scope,{email,password}) -> safe null/failure or same fresh enabled MembershipSnapshot. Owning query uses DB lower(email) and pinned collation, exactly one membership required. No hash exits owning infrastructure/application.026 session issuance rechecks current revisions under same S fence; an optional future pre-lock KDF candidate is non-authorizing and must be reread under lock, never a surviving closed-scope proof.",
+          "writes": [
+            "createMembership(scope,{actorUserId,member})",
+            "updateMembership(scope,{actorUserId,userId,expectedConfigVersion,patch})",
+            "replaceOwner(scope,{actorUserId,fromUserId,toUserId,expectedFromConfigVersion,expectedToConfigVersion})",
+            "createInitialOwner(scope,{provisioningProof,owner})"
+          ],
+          "writeSemantics": "Tenant X from start, authoritative actor/target checks then whole projected eligible-owner invariant and CAS, one repository transaction and mandatory intent. No facade BEGIN/COMMIT or foreign SQL. createInitialOwner is internal, consumes023 proof, not tenant/public registration.",
+          "workspacesPeerProposal": {
+            "source": "/root/implement_mb4_023 same-task collaboration message2026-11-09",
+            "requireActive": "WorkspaceFacade.requireActive(scope)->{tenantId,lifecycleRevision}, rank10 S/X, current live scope only.",
+            "provisioning": "prepareProvisioning(scope,{tenantId,operationId}) creates opaque WorkspaceProvisioningProof bound scope/tenant/operation/row revision; validateProvisioning(scope,proof) accepts only same initializing operation.024 coordinates prepare023 -> create/require eligible owner025 -> activate023;023 never imports/counts Identity.",
+            "unresolved": "Exact activation receipt/check handshake requires supervisor approval and020 scope registry; no generic browser-constructible proof."
+          },
+          "actorBoundary": "Membership snapshot is not authentication. Administration accepts only a trusted server auth/purpose resolver supplied by026/027; no caller-selected actor/tenant/role header/body. Internal MembershipActorPort can be declared in the named workflow file; absent binding is unavailable. Synthetic021 DI may inject a test principal only in fixture. App composition cannot expose an anonymous route.",
+          "peerAlignment": [
+            "026 agrees tenant-qualified findMembership/verifyLocalCredential and distinct revisions; hash compatibility pending.",
+            "027 receives same current identity projection; owns policy composition, no Identity->Access import.",
+            "028 agrees protected owner assignments/send-policy require owner actor; ordinary tenant_admin group administration remains allowed.",
+            "026 confirms LocalAuthenticationFacade.resolveCurrent(scope,server-created credentialRef) -> opaque same-live-scope VerifiedLocalAuthContext.027 consumes context then fresh Identity/Workspace/Access facts; Access does not inject LocalAuthenticationFacade.026 logout will share identity change-intents journal after exact amendment; no second local-auth journal."
+          ]
+        },
+        "contractProposal": {
+          "resourceFile": "packages/contracts/src/messagebox/memberships.ts",
+          "routes": [
+            {
+              "method": "GET",
+              "path": "/api/v1/memberships",
+              "purpose": "Authorized scoped staff list and create-outcome reconciliation; bounded pagination/filter contract to match019 conventions."
+            },
+            {
+              "method": "GET",
+              "path": "/api/v1/memberships/:id",
+              "purpose": "Safe current membership projection."
+            },
+            {
+              "method": "POST",
+              "path": "/api/v1/memberships",
+              "purpose": "Create ordinary tenant-local employee from admin-supplied password; no plaintext returned."
+            },
+            {
+              "method": "PATCH",
+              "path": "/api/v1/memberships/:id",
+              "purpose": "CAS update name/role/enabled/password and ownerGrant only per protected-target rule."
+            },
+            {
+              "method": "POST",
+              "path": "/api/v1/membership-owner-transfers",
+              "purpose": "Atomically grant/promote validated existing replacement and remove old grant, with two expected config versions; no sequential zero-owner window."
+            }
+          ],
+          "wire": "Strict Zod requests; UUID internal IDs; expectedConfigVersion distinct. Role manager|supervisor|tenant_admin only; actor/tenant omitted. New password string12..4096UTF8bytes,no trim/normalization,NUL/illformedUnicode denied; PATCHnull/missing preserves. These bounds and safe wrongtype validation explicitly accepted byroot; legacylogin no min/max inheritance.",
+          "response": "Safe user/membership IDs,name,email,role,enabled,hasOwnerGrant,configVersion and authorized needed revision metadata. Password/hash never returned in create/list/update/reconciliation/error. No auto email/invite/reset or forced first-login rotation.",
+          "accessFacet": "Reserve no fabricated defaults. GroupIds and discriminated sendPolicy inherit|selected(accountIds) supplied only when actual Access facade is installed; selected[] is explicit deny and never normalized to inherit. Before028, an assignment-changing request fails unavailable without partial change. Typed response must not pretend actual policy exists; exact availability shape reviewed with028 before contract write.",
+          "retry": "No new command ledger/key proposed for employee create. Tenant lower(email) uniqueness + one membership guarantees at most one account. Lost response: repeat yields safe duplicate conflict, then current authorized list/detail reconciliation; does not reset password or return initial plaintext. PATCH retry with consumed expectedConfigVersion conflicts and requires reread.024 owns initial-owner provisioning idempotency/IDs.",
+          "errors": [
+            {
+              "case": "unauthenticated",
+              "status": 401,
+              "code": "AUTHENTICATION_REQUIRED"
+            },
+            {
+              "case": "forbidden role/purpose/protected owner",
+              "status": 403,
+              "code": "ACCESS_DENIED"
+            },
+            {
+              "case": "foreign/missing target",
+              "status": 404,
+              "code": "RESOURCE_UNAVAILABLE"
+            },
+            {
+              "case": "stale config",
+              "status": 409,
+              "code": "VERSION_CONFLICT"
+            },
+            {
+              "case": "duplicate normalized email",
+              "status": 409,
+              "code": "MEMBERSHIP_ALREADY_EXISTS (resource code proposed)"
+            },
+            {
+              "case": "last eligible owner",
+              "status": 409,
+              "code": "LAST_ELIGIBLE_OWNER (resource code proposed)"
+            },
+            {
+              "case": "malformed/invalid input",
+              "status": "400 parse or422 domain per final017/019 mapping",
+              "code": "VALIDATION_FAILED"
+            },
+            {
+              "case": "missing required capability/DB",
+              "status": 503,
+              "code": "DEPENDENCY_UNAVAILABLE"
+            }
+          ],
+          "noLeak": "No hidden currentVersion, email, target/grant counts, SQL/provider exception or credential material in denial/conflict."
+        },
+        "persistenceProposal": {
+          "schema": "identity only; Administration no schema. One named memberships.table.ts may declare owning users,memberships,password_credentials; no second identity data source.",
+          "users": "UUID id with unique(tenant_id,id), immutable tenant_id, display email/name,user_enabled,timestamps. Unique index(tenant_id,lower(email) using one pinned PostgreSQL collation); lookup/creation/index use same DB lower. No trim,+suffix/dot alias/provider normalization; same email in A/B separate.",
+          "memberships": "UUID id, tenant_id,user_id same-schema composite FK to users(tenant_id,id), UNIQUE(user_id) plus tenant-scoped lookup index enforces at most one membership per local identity. Successful create transaction always creates exactly one; zero/>1 lookup fails integrity closed. Local role CHECK three values; has_owner_grant CHECK implies tenant_admin; membership_enabled,config_version,membership_revision,auth_revision nonnegative monotonic. Separate grant field is not a fourth role or duplicate workspace grant.",
+          "credentials": "Same-tenant user FK and unique(user_id) password credential, versioned hash format/salt/parameters/digest only inside owning adapter, credential_revision. hasUsableLocalCredential derived from available supported valid password record, not an unchecked browser boolean. Imported legacy hash preserved; unsupported verifier cannot count as eligible owner.",
+          "owners": "Minimum eligible count cannot be represented by a simple row CHECK. Rank10 tenant X before all authority reads serializes full projected-state count and credential/role/enabled/grant update. Count uses owning Identity tables only. Same-schema FK/UNIQUE/CHECK enforce row/cardinality basics; no cross-module FK to Workspaces/Access.",
+          "revisions": {
+            "configVersion": "Every applied employee configuration mutation increments once; stale version changes zero rows/credential/intent. Later combined Access assignments CAS/increment identity config in same transaction.",
+            "membershipRevision": "Role, enabled or grant authority changes increment; harmless name edit need not invalidate membership authority.",
+            "credentialRevision": "Password mutation increments; failed/stale operation no change.",
+            "authRevision": "Password change and user/membership disable increment to revoke old local/external sessions/codes; re-enable never rolls back or resurrects.",
+            "accessRevision": "Owned Access027/028/029; no mirror in Identity. Future coordinated authority edits invoke actual Access revision facade same transaction when installed."
+          },
+          "intents": "identity.change_intents with tenant,event UUID,producer,aggregate ID,reason and relevant revisions; zero password/email/body; business mutation+intent atomic. Pending event/consumer acknowledgements are not sequence MAX.022 optional audit owns its separate table/policy.",
+          "rls": "Every tenant Identity/intent table has generated RLS policies with tenant predicate+WITH CHECK; immutable tenant and minimally granted actual nonowner NOBYPASSRLS runtime role.020 decides supported native/tool-generated FORCE/grants after pinned API inspection; never hand-edit SQL.",
+          "hashCodecGate": "Concrete codec accepted byroot; see acceptedPasswordCodec.009bcrypt dependency exact admission/install lease and runtime vectors pending. No Argon API/package guessed.",
+          "collationGate": "D03 requires one pinned DB collation, but no explicit actual selected collation was found in consumed inputs.020/025 must record exact collation and Unicode test vectors before expression/index generation; no JS toLowerCase substitute."
+        },
+        "raceAcceptance": [
+          {
+            "id": "M01",
+            "scenario": "Owner and ordinary tenant_admin create manager/supervisor/tenant_admin within A; safe reread equals persisted state.",
+            "status": "NOT_RUN"
+          },
+          {
+            "id": "M02",
+            "scenario": "Password length11 rejected and12 accepted; email required; update email, platform_admin, unknown fields rejected atomically.",
+            "status": "NOT_RUN"
+          },
+          {
+            "id": "M03",
+            "scenario": "A/B same email succeeds as separate identities; concurrent same-tenant mixed-case create yields exactly one user/membership/credential; pinned-collation Unicode vectors match creation/lookup/index.",
+            "status": "NOT_RUN"
+          },
+          {
+            "id": "M04",
+            "scenario": "A actor targeting B member/user/group/account receives indistinguishable denied/unavailable without B existence/count/version or mutations.",
+            "status": "NOT_RUN"
+          },
+          {
+            "id": "M05",
+            "scenario": "Unauthenticated, manager, supervisor, dialog purpose and platform-only principal cannot use tenant administration; valid cabinet/full-purpose actor still needs local admin.",
+            "status": "NOT_RUN"
+          },
+          {
+            "id": "M06",
+            "scenario": "Non-owner tenant_admin cannot grant/remove owner or change owner role/enabled/password/group/send authority; ordinary employee edits remain allowed.",
+            "status": "NOT_RUN"
+          },
+          {
+            "id": "M07",
+            "scenario": "Single eligible owner self-disable/demotion/grant removal rejected; logout remains allowed and suspend preserves structural owner.",
+            "status": "NOT_RUN"
+          },
+          {
+            "id": "M08",
+            "scenario": "Two eligible owners concurrently self-disable or demote: at least one remains; loser observes conflict/denial under tenant X. Cross-disable additionally rechecks now-disabled actor.",
+            "status": "NOT_RUN"
+          },
+          {
+            "id": "M09",
+            "scenario": "Atomic replaceOwner with invalid credential/membership/replacement or injected write fault leaves original grant and all versions unchanged.",
+            "status": "NOT_RUN"
+          },
+          {
+            "id": "M10",
+            "scenario": "Two updates with same expectedConfigVersion: one commits, one conflicts; losing password/role/enabled/assignments/revisions/intent all unchanged.",
+            "status": "NOT_RUN"
+          },
+          {
+            "id": "M11",
+            "scenario": "Password change vs login/session creation in both orders: old verifier observation cannot create valid new session after credential/auth revision change; previous sessions/codes rejected by026/029 consumers.",
+            "status": "NOT_RUN"
+          },
+          {
+            "id": "M12",
+            "scenario": "Actor revoke or workspace suspend wins tenant X before employee mutation: no mutation/intent success; if mutation wins first, later revoke gates subsequent effect/result.",
+            "status": "NOT_RUN"
+          },
+          {
+            "id": "M13",
+            "scenario": "Lost create response followed by repeat produces safe duplicate conflict and authorized reconciliation, one identity only; no password echoed or new grant.",
+            "status": "NOT_RUN"
+          },
+          {
+            "id": "M14",
+            "scenario": "Fault after user/credential write or mandatory intent insert rolls back user/membership/credential/grants/versions/intent; optional audit failure follows022 policy without false audit success.",
+            "status": "NOT_RUN"
+          },
+          {
+            "id": "M15",
+            "scenario": "Initial owner creation uses023 provisioning proof same live scope+tenant+operation; forged/closed/cross-tenant/replayed proof rejected;024 transaction failure never leaves active ownerless tenant.",
+            "status": "NOT_RUN"
+          },
+          {
+            "id": "M16",
+            "scenario": "RLS actual nonowner NOBYPASSRLS runtime role: A/B SELECT/INSERT/UPDATE/DELETE, omitted app predicate, mismatched tenant FK, reused connection after rollback; absence of tenant scope fails closed.",
+            "status": "NOT_RUN"
+          },
+          {
+            "id": "M17",
+            "scenario": "Distinct membership/config/credential/auth revisions advance only for documented changes; re-enable never reduces revision or revives prior credentials.",
+            "status": "NOT_RUN"
+          },
+          {
+            "id": "M18",
+            "scenario": "Future028 integration persists inherit vs selected=[] distinctly; invalid B groups/accounts and protected-owner assignments deny; selected-empty send/history assertions remain downstream.",
+            "status": "NOT_RUN"
+          },
+          {
+            "id": "M19",
+            "scenario": "Secret-safe read/list/update/error/retry/log/audit: no plaintext/hash/credential material; current authority rechecked before replay/reconciliation response.",
+            "status": "NOT_RUN"
+          },
+          {
+            "id": "M20",
+            "scenario": "HTTP controller -> Administration -> Identity/Workspaces uses one real database transaction, applied generated migration and nonzero021 runner; missing capability/runner mandatory skip never PASS.",
+            "status": "NOT_RUN"
+          }
+        ],
+        "verificationPlan": {
+          "commands": [
+            "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -C prog SHELL=/bin/sh check'",
+            "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -C prog SHELL=/bin/sh db-generate name=mb4-025'",
+            "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -C prog SHELL=/bin/sh db-migrate'",
+            "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -C prog SHELL=/bin/sh test F=apps/api/test/integration/memberships.spec.ts'"
+          ],
+          "status": "FUTURE_ONLY_NOT_RUN; actual approved020/021 Make targets/roles may refine before execution.",
+          "evidenceRoot": "prog/.cache/messagebox-v4/MB4-025/ (future, not created)",
+          "required": "Applied exact migration, actual runtime DB role, synthetic tenants, nonzero named HTTP+DB cases and assertions for both race orders. Unit-only/schema-only does not prove last-owner or A/B isolation. Count executed/failed/skipped; any required skip/empty selection remains incomplete."
+        },
+        "auditCoverage": {
+          "BE-002": "Identity CRUD allowed fields,password>=12,immutable email,CAS and safe retry here; Groups/send facet remains028 wiring.",
+          "INT-002": "Tenant-local authority, platform denial and last eligible owner through same transaction; full HTTP scope/session enforcement026/027/029 pending.",
+          "UI-038": "Safe contract and inherit/selected preservation handshake; actual group storage028 and employees browser069, no UI PASS here."
+        },
+        "limitations": [
+          "No code, migration, install, services, Docker, runtime tests, live traffic, commits or source operations.",
+          "No full product/artifact readiness inferred from prepared report or accepted design.",
+          "Task025 full staff group/send/audit/scope acceptance remains open until actual later owning capability wiring; root must explicitly record staged delivery without a DAG cycle.",
+          "Global/shared mutable files and historical deleted/dirty paths untouched by this worker; no blanket claim about concurrent agents' changes."
+        ],
+        "questionsForUser": [],
+        "questionsForCoordinator": [
+          "Approve exact D13/repository/codec/producer amendments and five <=10-file milestones before code lease.",
+          "Pin shared025/026 password codec parameters/legacy compatibility strategy and DB collation.",
+          "Approve proposed create uniqueness+reconciliation and owner-transfer wire contract; avoid new password-derived fast fingerprint ledger.",
+          "Specify trusted actor HTTP fixture/production wiring stage; required Access capabilities remain explicitly unavailable before027/028."
+        ],
+        "nextAction": "Wait for accepted020/023 artifacts and supervisor exact code lease; re-read current instructions/input hashes and changed files before implementing this same MB4-025 task.",
+        "attempts": {
+          "taskAttempt": 1,
+          "productCheckAttempts": 0,
+          "toolIncidents": [
+            "rg unavailable on local; used grep fallback.",
+            "One exec aborted before dispatch; reissued read-only call successfully."
+          ]
+        },
+        "changedPaths": [
+          "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-025.json"
+        ],
+        "memoryUpdated": "Own execution report only; shared memory left to coordinator.",
+        "inputSnapshot": {
+          "/home/vladimir/AGENTS.md": "f953a4ac70d23cbfffe2397e2d1d871192e6a35938d00ef96086722fd1ab8fa1",
+          "prog/AGENTS.md": "8238291d5d17f7565f19b4fc86ba0f4ded887d0c81bcf617641dab54ee27c1a6",
+          "prog/memory/status.md": "f466d629598a0edfdaafb0be7059561ba5791a2a4119941bfeed8cbc17d36abc",
+          "prog/memory/project.md": "4d1a07f37aca3c67901f6d8b2527014a4bc278f0b6057a731fbb2f59d9837eb6",
+          "prog/memory/plans/0067-messagebox-v4/execution-run/owner-rules.md": "f953a4ac70d23cbfffe2397e2d1d871192e6a35938d00ef96086722fd1ab8fa1",
+          "prog/memory/plans/0067-messagebox-v4/execution-run/brief.md": "28fd8b698473afb05667b2667b5a8e3e1e8f142f7652c5ab8bef1d6da6f78324",
+          "prog/memory/plans/0067-messagebox-v4/implementation-foundation.md": "edc097460b1b2fc3271529095981c728e651d66597cfa941c3278d831945c873",
+          "prog/memory/plans/0067-messagebox-v4/tasks/MB4-025.md": "f70f33618a1ac1006a54f9ea5461f09274b1521d13637f11f028be4811336ef4",
+          "prog/memory/plans/0067-messagebox-v4/tasks/MB4-026.md": "4439e3b0dafaef18019bf6869dcd7ff8a5f870e7703f2927a76c7b2b4a79c73a",
+          "prog/memory/plans/0067-messagebox-v4/tasks.json": "ac8e9e9be25600325c9e34441714a04e94754175691802b3efa726d6525a0eba",
+          "prog/memory/plans/0067-messagebox-v4/specification.md": "c6abbab4e572c2e1642e6965223db062a0b96befbefaa16d9bec384904b203ef",
+          "prog/memory/plans/0067-messagebox-v4/audit/02-backend.md": "5e375bf74adc409146efeb4df5814255ba04cf82c39658a7b34e61a413c62805",
+          "prog/memory/plans/0067-messagebox-v4/audit/04-integration-security.md": "3d05d94408e05f2246bc2a7cbce259c5d703e9e2140e00141570f0582b657490",
+          "prog/memory/plans/0067-messagebox-v4/audit/01-ui.md": "b07fab98729fe3a064186af489f65d2ddc220f01ac3b4e54d1eb94f0c39e1744",
+          "prog/rules/workflow.md": "9217933b351f7363a604a2d2f12521daddc73732e5629a25d272c3179ab4014b",
+          "prog/rules/architecture.md": "15a82e5dc878f027309740fa9a9b4c08f1c2699f135c1dd6fd8aeace4207fd11",
+          "prog/rules/backend.md": "c9b0a2491b1588f06d2a62ad7bbaf6c8beda3568ec328759afee101d23aca12b",
+          "prog/rules/contracts.md": "dfcd7daab0f9ac9058ff9cc96f1eece6b2d6be3f64a2661ba4e99d25371f5495",
+          "prog/rules/database.md": "6d0cee872be40217874da66418cf6f633d5ca6db27e7ef559a2793b5e23a0a4b",
+          "prog/rules/security.md": "8bc9781e1982a89a0d4a1eb49cb5efd78940c4852721ff3c7d38b85ab464a331",
+          "prog/rules/testing.md": "c8b628da9e2dd4b7361a9fc91f6381038a33014bcdd7ec20376e8b85604689a5",
+          "prog/rules/code-quality.md": "fe37a2aa5b1499eff2051ee4459b089c1ba0ece5bf50f08711b1b8904fabaea9",
+          "prog/memory/decisions/0067-messagebox-tenant-isolation-design.md": "49072160d7b98619e37627b81dba8a28a9617501f7d4fcb2e2bdfce7dee1a110",
+          "prog/memory/decisions/0067-messagebox-role-scope.md": "383bf5362f963bcecd4424a7a24ea6acb8ac69f8838d17a23530f8056cd87da0",
+          "prog/memory/decisions/0067-messagebox-sso-protocol.md": "b9da49302f39473e0999c25a6dcdec6621696e7b6bfb474c9c1c23dee5ddd4c9",
+          "prog/memory/decisions/0067-messagebox-parity-decisions.md": "9b67c342b46007ae5f0bc0a2eb5b1c709bea3fba87192dd2bf0fbc1afbbe5b08",
+          "prog/memory/decisions/0067-messagebox-module-boundaries.md": "5799abbf2c9a9233d7ab7eef037694f01143ff9557e5e57b8071576cb2cd4a06",
+          "prog/memory/plans/0067-messagebox-v4/decision-records/tenant-isolation-design.md": "4ee9405e985d3f2d27a4fb291763f06aa26296f924cf5d3332831a6bfe644753",
+          "prog/memory/plans/0067-messagebox-v4/decision-records/role-scope.md": "0ceedf568586e599b30a2a9711d6d83713bb9c129900b90713c88078d708a29b",
+          "prog/memory/plans/0067-messagebox-v4/decision-records/sso-protocol.md": "60e32978dbf565839db1b51606d9c3d4fe51c1fc87a27a19f64b750c265a48e5",
+          "prog/memory/plans/0067-messagebox-v4/decision-records/parity-decisions.md": "504c8548134572f5359bfa251125f19ddd29296c48b8d01f12b1f8596909a91a",
+          "prog/memory/plans/0067-messagebox-v4/decision-records/module-boundaries.md": "5af9f16c3105aaa911a12391ad17c81ef48a7084985f4b69837c6bedda434bea",
+          "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-002.json": "b5b8ba7ddfca045bb4cde21e33d63402a575aed18e606086c66821d21d6afa1a",
+          "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-003.json": "398a02cc5ea3abde3fbe3f29b5984e9c3cf217faee214f3a048ca6300a226d2d",
+          "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-004.json": "a580e1f097a01130f8483b323e9d6991bf48402ec6d8df0b27fcbd6d253746df",
+          "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-005.json": "a070ee046e81046aa81f7315a70ceaee901173461f712f705b18104168ddf095",
+          "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-013.json": "d5d8e968fc2e7acab61771d538c5d645926f39e970a60abbae6f14e9040d12ac",
+          "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-019.json": "a4a3c3851d1265f3a45463f92b7af484ed41790103dfa3dd0c917fff120f20b2",
+          "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-020.json": "8575dcac1317bcd802c0f2d5f1d77f75f0b7ee216ec8cdeff19fa14d8b0e9de2",
+          "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-021.json": "18b437f4f52420bd9ce23f8c02f1b03e833cc2858c530b3708f9793d1d5347cf"
+        },
+        "targetSnapshot": {
+          "proposedSourceBefore": {
+            "apps/api/drizzle/meta/_journal.json": null,
+            "apps/api/src/app.module.ts": null,
+            "apps/api/src/modules/administration/administration.module.ts": null,
+            "apps/api/src/modules/administration/application/manage-membership.use-case.ts": null,
+            "apps/api/src/modules/administration/index.ts": null,
+            "apps/api/src/modules/administration/presentation/memberships.controller.ts": null,
+            "apps/api/src/modules/identity/application/change-intents.facade.ts": null,
+            "apps/api/src/modules/identity/application/memberships.ts": null,
+            "apps/api/src/modules/identity/application/password-codec.ts": null,
+            "apps/api/src/modules/identity/domain/memberships.repository.ts": null,
+            "apps/api/src/modules/identity/domain/memberships.ts": null,
+            "apps/api/src/modules/identity/identity.module.ts": null,
+            "apps/api/src/modules/identity/index.ts": null,
+            "apps/api/src/modules/identity/infrastructure/password-codec.adapter.ts": null,
+            "apps/api/src/modules/identity/infrastructure/persistence/change-intents.table.ts": null,
+            "apps/api/src/modules/identity/infrastructure/persistence/drizzle-memberships.repository.ts": null,
+            "apps/api/src/modules/identity/infrastructure/persistence/memberships.mapper.ts": null,
+            "apps/api/src/modules/identity/infrastructure/persistence/memberships.table.ts": null,
+            "apps/api/test/integration/memberships.spec.ts": null,
+            "packages/contracts/src/index.ts": "fd9d80202f271d26704f721a6f9332734f8cb224c40f9c322e3951588b9df8c3",
+            "packages/contracts/src/messagebox/memberships.ts": null
+          },
+          "sourceFilesExistingCount": 1
+        },
+        "preparationChecks": [
+          {
+            "name": "SSH host/cwd",
+            "status": "PASS",
+            "observed": "vladimir-CompName /home/vladimir/Documents/MessageBoxV4+"
+          },
+          {
+            "name": "Applicable AGENTS and permanent owner rules",
+            "status": "READ",
+            "notes": "Root/project AGENTS absent; parent /home/vladimir and prog read. Named ancestor/nestedAGENTS under proposed API/contracts paths checked absent."
+          },
+          {
+            "name": "Final decision report hashes",
+            "status": "PASS",
+            "expected": {
+              "MB4-002": "b5b8ba7ddfca045bb4cde21e33d63402a575aed18e606086c66821d21d6afa1a",
+              "MB4-003": "398a02cc5ea3abde3fbe3f29b5984e9c3cf217faee214f3a048ca6300a226d2d",
+              "MB4-004": "a580e1f097a01130f8483b323e9d6991bf48402ec6d8df0b27fcbd6d253746df",
+              "MB4-005": "a070ee046e81046aa81f7315a70ceaee901173461f712f705b18104168ddf095",
+              "MB4-013": "d5d8e968fc2e7acab61771d538c5d645926f39e970a60abbae6f14e9040d12ac"
+            }
+          },
+          {
+            "name": "Direct dependencies preserved",
+            "status": "PASS",
+            "dependencies": [
+              "MB4-004",
+              "MB4-020",
+              "MB4-023"
+            ]
+          },
+          {
+            "name": "Milestone file ceiling",
+            "status": "PASS",
+            "counts": {
+              "A": 10,
+              "J": 5,
+              "W": 7,
+              "G": 3,
+              "I": 2
+            }
+          },
+          {
+            "name": "Product/runtime checks",
+            "status": "NOT_RUN",
+            "executedCases": 0
+          },
+          {
+            "name": "Final JSON/scope/hash validation",
+            "status": "PASS",
+            "checkedAt": "2026-11-09T17:13:36.318248+00:00",
+            "details": "Own report parses; five milestones each <=10 unique project-relative paths; final five decision reports unchanged; all twenty product cases remain NOT_RUN; no product source writes."
+          },
+          {
+            "name": "Frozen V3 password source evidence",
+            "status": "PASS_STATIC_ONLY",
+            "filesMatched": 4,
+            "runtime": "NOT_RUN"
+          },
+          {
+            "name": "Expanded milestone ceiling",
+            "status": "PASS",
+            "counts": {
+              "A": 10,
+              "J": 5,
+              "W": 7,
+              "G": 3,
+              "I": 2,
+              "P1": 9,
+              "PJ": 5,
+              "PCLI": 4,
+              "PG": 3
+            }
+          },
+          {
+            "name": "Actual installed Node types",
+            "status": "PASS_STATIC_ONLY",
+            "path": "prog/node_modules/.pnpm/@types+node@26.6.6/node_modules/@types/node/crypto.d.ts",
+            "sha256": "9019e48ace02a7f39315d84261f4a3dd23b7a3b1f6584e694001ac93971791b7",
+            "runtime": "NOT_RUN"
+          },
+          {
+            "name": "Primary reference availability",
+            "status": "PARTIAL_ROUTE_FAILURE_WITH_PRIMARY_FALLBACK",
+            "detail": "OWASP website HTTP error; official OWASP GitHub markdown fetched/hashrecorded. PHP/Node official pages and PHP8.5 source fetched. No productruntime."
+          }
+        ]
+      }
+    }
+  ],
+  "sourcePasswordEvidence": {
+    "authorization": "/root same-task message2026-11-09 requested bounded exact V3 password usages before codec selection.",
+    "host": "vladimir-CompName",
+    "verifiedSourceCwd": "/home/vladimir/Documents/MessageBox/worktrees/v3",
+    "sourceWorkspaceRoot": "/home/vladimir/Documents/MessageBox",
+    "revision": "c5148946340d06c9549ea3a539daab723c88fad5",
+    "files": [
+      {
+        "path": "/home/vladimir/Documents/MessageBox/worktrees/v3/solutions/messagebox/service/src/Api.php",
+        "sha256": "9f574df458f66cf69cb91afec31ae10433b9c40dfcb865e6fdc89c90971b53d2",
+        "frozenGitBlobMatch": true
+      },
+      {
+        "path": "/home/vladimir/Documents/MessageBox/worktrees/v3/solutions/messagebox/service/bin/console.php",
+        "sha256": "4d4468705c2a9d9f4f2d1dcc4e2a498dcfc357c3eead791ccdb22c06dc07368c",
+        "frozenGitBlobMatch": true
+      },
+      {
+        "path": "/home/vladimir/Documents/MessageBox/worktrees/v3/solutions/messagebox/service/composer.json",
+        "sha256": "b9e806f823090138431739974d95cc4361bc41e1c9425383718299b1f6e2b1bf",
+        "frozenGitBlobMatch": true
+      },
+      {
+        "path": "/home/vladimir/Documents/MessageBox/worktrees/v3/solutions/messagebox/service/migrations/001.sql",
+        "sha256": "10860f98b425cac27bcf3720486896c707e13f007b7c5ca0730a7d6fc820b554",
+        "frozenGitBlobMatch": true
+      }
+    ],
+    "instructions": "Resolved root AGENTS to memory/AGENT_INSTRUCTIONS.md and source AGENTS to product-memory/AGENT_INSTRUCTIONS.md; read mandatory universal rules and product indices. Source read-only; newer target scoped owner rules control this task. No source runtime/data/env/private credential file read.",
+    "facts": [
+      {
+        "ref": "Api.php:2,70,172",
+        "fact": "strict_types=1, JSON decoded to array. Create requires allowed role, strlen(password ?? empty)>=12 and valid email; password_hash(password,PASSWORD_DEFAULT) with no options."
+      },
+      {
+        "ref": "Api.php:173",
+        "fact": "Update password only when isset(password); missing and null preserve existing hash. Non-null supplied password must have strlen>=12; no explicit max or normalization."
+      },
+      {
+        "ref": "Api.php:92",
+        "fact": "Login password_verify(password ?? empty, stored hash); login does not apply create minimum. No prehash/trim/automatic rehash call."
+      },
+      {
+        "ref": "Api.php:12",
+        "fact": "Wrong non-string password types reaching strict PHP functions can become caught500; proposed V4 strict validation safely rejects instead."
+      },
+      {
+        "ref": "bin/console.php:8-11",
+        "fact": "Legacy seed generates random bytes rendered as hex, hashes PASSWORD_DEFAULT/no options, creates company-local admin. Its default email/secret-file behavior is NOT copied into new platform bootstrap."
+      },
+      {
+        "ref": "composer.json:5",
+        "fact": "Declared PHP8.5.*, not a measurement of deployed binary."
+      }
+    ],
+    "semantics": "PHP strlen counts bytes, so accepted new credential contract uses UTF8 byte length. Official PHP8.5 primary source/default docs establish bcrypt default/cost12/2y output/72-byte truncation and NUL rejection for bcrypt hashing. No explicit Argon algorithm call in bounded production src/bin. Existing database hash formats were not inventoried.",
+    "sourceUnchanged": "Four read files match frozen Git blobs; no source writes/runtime."
+  },
+  "acceptedPasswordCodec": {
+    "status": "accepted_delegated_technical_by_root; implementation and runtime evidence pending",
+    "authority": "Actual /root -> /root/implement_mb4_025 same-task message2026-11-09 accepting concrete parameters/bounds; no owner exact-byte signature claimed.",
+    "newCredentials": {
+      "algorithm": "async Node crypto.scrypt",
+      "N": 32768,
+      "r": 8,
+      "p": 3,
+      "saltBytes": 16,
+      "derivedKeyBytes": 64,
+      "maxmemBytes": 67108864,
+      "salt": "CSPRNG fresh per creation/change, never deterministic",
+      "input": "String only; exact UTF8, no trim/normalization; reject NUL and ill-formed Unicode.12<=UTF8bytes<=4096. PATCH null/missing preserves old credential.",
+      "encoding": "$mb4$scrypt$v=1$N=32768,r=8,p=3$<22-char canonical unpadded base64url salt>$<86-char canonical unpadded base64url derived key>",
+      "parser": "Exact literal version/parameter fields, bounded exact string length, expected decoded16/64 lengths and reencode-canonical base64url; unsupported version/params rejected before KDF. maxmem fixed local bound, not browser/hash-selected.",
+      "comparison": "Constant-time equal-length derived buffers; no sync scrypt and no secret logs."
+    },
+    "guidance": {
+      "primary": "OWASP official Password Storage Cheat Sheet source explicitly lists N2^15/r8/p3 as one accepted tradeoff; Node docs approximate128*N*r=33554432 bytes<67108864 maxmem.",
+      "installedAPI": "Installed @types/node26.6.6 crypto.d.ts1964-2019 inspected: N/r/p/maxmem and asynchronous callback overload. Actual Node26 import/runtime and resource behavior remain required."
+    },
+    "admission": {
+      "maxActive": 2,
+      "maxQueued": 0,
+      "scope": "One shared application-instance codec limiter for tenant/platform login and credential create/change; per-instance, not claimed cluster-global.",
+      "busy": "Immediate safe503 DEPENDENCY_UNAVAILABLE; existing login rate limiter still applies. No hidden retry/queue.",
+      "abort": "Abort/timeout prevents new session/result publication, but active slot retained until actual callback/compare settles; Promise.race cannot free an executing KDF slot.",
+      "memory": "maxmem is per derivation; cap2 bounds simultaneous configured budgets. Full RSS/latency not claimed before benchmark."
+    },
+    "legacyBcrypt": {
+      "package": "bcryptjs3.0.3 after accepted009 admission and explicit future install lease",
+      "api": "async compare(password,storedHash)",
+      "prefixes": [
+        "2a",
+        "2b",
+        "2y"
+      ],
+      "acceptedCosts": {
+        "min": 4,
+        "max": 12
+      },
+      "input": "Preserve original string UTF8/72-byte legacy comparison; no create minimum/maximum, trim, prehash or silent suffix normalization. Overall HTTP body/transport bound must still be finite under026/017; do not introduce4096 legacy-password rejection.",
+      "higherCostOrUnsupported": "Internal unsupported-hash/migration gate and safe generic external auth failure, not a false wrong-password finding; actual legacy inventory/benchmark is needed to widen cap.",
+      "rehash": "Never automatically rehash at login, including >72-byte inputs whose suffix was not verified. New scrypt only for new creation or explicit authorized password change.",
+      "argon": "No unsupported built-in Argon API or native package selected. Unknown actual Argon legacy record blocks that compatibility slice until concrete evidence/admission, not silently accepted or discarded."
+    },
+    "compatibilityChanges": [
+      "4096-byte maximum is an explicitly approved NEW credential boundary, not a claimed V3 limit.",
+      "Wrong-type input safe validation replaces V3 caught500. PATCHnull preservation and minimum12UTF8bytes remain exact.",
+      "Legacy verify does not inherit new-credential min/max."
+    ],
+    "requiredRuntimeCases": [
+      "Node26ESM/TypeScript import plus accepted bcryptjs",
+      "Known scrypt/bcrypt vectors across PHP fixtures",
+      "ASCII/multibyte minimum12bytes,4096/4097 newcredential boundary",
+      "Legacy71/72/73UTF8bytes and multibyte crossing72",
+      "Legacy >4096-byte password reaches byte-prefix compare subject to finite transport bound",
+      "NUL/illformedUnicode/wrongtype/null semantics",
+      "Malformed encoded alphabets/cost/version/length rejected beforeKDF",
+      "Two activeKDF maximum, thirdbusy503, no queue and slot retained afterabort",
+      "Password change vs login/revoke race; no post-revoke session and no hashauto-upgrade"
+    ]
+  },
+  "platformIdentityProposal": {
+    "status": "Root requested concrete preparation; source/write/code/DB scopes pending rootreview and D01/D13/020 integration.",
+    "authorization": "Actual root message: prepare Identity-owned platform credentials/grants and bootstrap CLI capability, no defaultcredentials or real operator; separate readonly verifiedPlatformPrincipal seam for026/027.",
+    "milestones": [
+      {
+        "id": "P1",
+        "name": "Separate platform authority owner",
+        "files": [
+          "apps/api/src/modules/identity/domain/platform-identity.ts",
+          "apps/api/src/modules/identity/domain/platform-identity.repository.ts",
+          "apps/api/src/modules/identity/application/platform-identity.facade.ts",
+          "apps/api/src/modules/identity/application/bootstrap-platform-admin.use-case.ts",
+          "apps/api/src/modules/identity/infrastructure/persistence/platform-identity.table.ts",
+          "apps/api/src/modules/identity/infrastructure/persistence/drizzle-platform-identity.repository.ts",
+          "apps/api/src/modules/identity/infrastructure/persistence/platform-identity.mapper.ts",
+          "apps/api/src/modules/identity/identity.module.ts",
+          "apps/api/src/modules/identity/index.ts"
+        ],
+        "gate": "Root exact path lease plus accepted D01/D13/020 finite control-plane exception;025 accepted codec ready. No operator created and no platform HTTP auth implemented here.",
+        "doneWhen": "Types/lint and public import/ownership review; future real DB cases throughPCLI, no tenant content grants."
+      },
+      {
+        "id": "PJ",
+        "name": "Platform authority intent journal",
+        "files": [
+          "apps/api/src/modules/identity/infrastructure/persistence/platform-change-intents.table.ts",
+          "apps/api/src/modules/identity/application/platform-change-intents.facade.ts",
+          "apps/api/src/modules/identity/infrastructure/persistence/drizzle-platform-identity.repository.ts",
+          "apps/api/src/modules/identity/application/bootstrap-platform-admin.use-case.ts",
+          "apps/api/src/modules/identity/identity.module.ts"
+        ],
+        "gate": "Exact two global Identity table exception and producer path lease, not nullable tenant_id in existing journal.",
+        "doneWhen": "Platform principal/grant/credential creation+sanitized intent same scoped transaction; no global tenant data or duplicated audit schema."
+      },
+      {
+        "id": "PCLI",
+        "name": "Explicit bootstrap capability and synthetic acceptance",
+        "files": [
+          "apps/api/src/cli/bootstrap-platform-admin.ts",
+          "apps/api/src/cli/bootstrap-platform-admin.spec.ts",
+          "apps/api/test/integration/platform-identity.spec.ts",
+          "Makefile"
+        ],
+        "gate": "Makefile owned by coordinator-serialized writer; actual CLI execution creating real operator remains unperformed/not authorized by preparation. Synthetic DB only for future tests.",
+        "doneWhen": "Dry-run/default cannot mutate; explicit apply with caller-supplied input through secret stdin only, no default credential/argv/log secret; bounded request; required platform tests nonzero. Make invokes approved Docker/runtime."
+      },
+      {
+        "id": "PG",
+        "name": "Generated platform schema delta if separate fromG",
+        "files": [
+          "apps/api/drizzle/<exact-tool-emitted-SQL-for-MB4-025-platform>",
+          "apps/api/drizzle/meta/<exact-tool-emitted-snapshot-for-MB4-025-platform>",
+          "apps/api/drizzle/meta/_journal.json"
+        ],
+        "generated": true,
+        "gate": "Exact predicted emitted names and serialized generator lease; omit as separate stage ifG coherently owns same approved totaldelta.",
+        "doneWhen": "Reviewed tool-generated explicit two global tables plus RLS/privileges, synthetic application; no handmade SQL/meta."
+      }
+    ],
+    "minimalTables": {
+      "identity.platform_principals": "Platform-only UUID identity, distinct normalized-email uniqueness namespace, display name, enabled, active platform_admin grant flag, private versioned password credential, credential/auth/grant/config revisions and timestamps. One row is minimum storage; no tenant_id, tenant membership/user FK or owner derivation.",
+      "identity.platform_change_intents": "Global control-plane-only sanitized actor/principal/revisions/action/outcome intent; separate from tenant journal. Mandatory creation/revoke intent shares owningtransaction. No messages/email/password/hash/cookie in payload."
+    },
+    "noInheritedRights": "Tenant owner/admin, legacy admin, matching tenant email, configured workspace selector and external assertion never become platformprincipal. Platform grant cannot read tenant messages/media/history/search/credentials; no implicit membership or impersonation.",
+    "fixedOperations": {
+      "preauthLookup": "Closed identity owner statement for normalized platform email returns private credential candidate only to owning verifier. No list/enumeration/raw rows or secretprojection to caller/browser.",
+      "currentAuthority": "PlatformIdentityFacade.findAuthority(controlScope,{platformPrincipalId}) returns safe {platformPrincipalId,enabled,hasPlatformAdminGrant,credentialRevision,authRevision,grantRevision,configVersion} only for verified same-principal binding. A DTO alone is not authentication.",
+      "verifyCredential": "PlatformIdentityFacade.verifyLocalCredential uses same accepted codec; private preauth candidate is non-authorizing.026 rechecks current enabled/grant/credential/auth revisions under principal fence before issuing distinct-purpose session/context.",
+      "bootstrap": "Explicit offline CLI trusted BootstrapIntent creates a NEW platform principal+grant+credential+intent, no arbitrary role string, no update-existing/recovery/tenant promotion or HTTP route. Duplicate normalized-email refuses and never resets password. Unknown commit -> reconcile explicit current outcome, no credential replay."
+    },
+    "scopeSafety": "020 same application pool, distinct sealed purpose-bound control handle with registered fixed owner statements. Authentication lookup and verified mutation/admission handles differ; purpose string alone grants nothing. No generic query/rawconnection/schema wildcard. Ordinary TenantScope cannot access global records; controlhandle cannot become tenantScope. Global exception names exactly these two Identity tables;026 must separately enumerate its own platform sessions/attempts.",
+    "lockAmendment": {
+      "status": "PROPOSED material D13 extension pending explicit root/D13 coordination",
+      "order": "Rank0 platform provisioning intentX -> rank5 per-platform-principal S for verification/session/read/admission or X for grant/enabled/credential/logout-revoke -> rank10 tenant gate, then existing resource ranks.",
+      "rules": "Strongest mode initially, no S->X upgrade, sorted namespace/key, no late earlier lock; abort/replan changeddiscovery. Session operations026 participate same principal fence. No platform-global TakeRoom lock.",
+      "bootstrapAbsentRow": "Server-generated principal UUIDX plus normalized-email UNIQUE handles concurrent same-email creations; no new global cardinality invariant imposed."
+    },
+    "initialOwner024": "Verified platformprincipal admits provisioning only.024 plans full intent/principal/newtenant lock set;020 provides explicit sameclient sibling control/provisioning scopes, never generic promotion/cast or independent secondtxn.023 creates live-scope opaque provisioning proof;025 creates tenant-local eligible owner from caller-supplied new password;023 activates only after samecommit ownerconfirmation. Platformprincipal remains distinct and receives zero tenant content access.",
+    "bootstrapCLI": {
+      "path": "apps/api/src/cli/bootstrap-platform-admin.ts",
+      "target": "Proposed make mb4-platform-admin-bootstrap inside approved Docker; only explicit requested run with project DB binding and trusted CLI authority.",
+      "input": "Strict finite JSON through stdin containing explicit email/displayName/password, no defaults. Password never argv/env/log/stdout. Apply is an explicit action flag; default validates/dry-run without creatingoperator.",
+      "authority": "CLI obtains dedicated registered BootstrapIntent from020 trusted process boundary; merely sending purpose=bootstrap or an HTTP payload cannot mint it. Exact issuer/DB privilege and RLS policy need root/003/020 approval.",
+      "output": "Safe principal/operation IDs and outcome only after knowncommit; no plaintext/hash. No existing operator update or automatic recovery.",
+      "currentState": "Capability proposal only; actual real operators created0."
+    },
+    "runtimeCases": [
+      "Tenant owner/admin/legacyadmin andsame email cannot authenticate platform or read platformauthority.",
+      "Platform principal can provision/suspend/resume only through027allowedcontrol capabilities; contentread denied and no tenantmembership auto-created.",
+      "Distinct platformcookie/purpose cannot be used as tenant/dialog cookie or viceversa (026).",
+      "Preauth lookup returns genericfailure without list/existence/digest; forged purpose/binding/closedhandle rejected.",
+      "Bootstrap defaultdryrun creates0; no input defaults; explicit syntheticapply createsone principal+grant+credential+intent.",
+      "Concurrent sameemail bootstrap givesone winner; replay/duplicate never resets credential or grants tenant rights.",
+      "Principal revoke/disable/credentialchangeX wins before session/provisionadmissionS -> no accepted authority; opposite order is linearized and later continuation denied.",
+      "Bad credential/mandatory intent/fault rolls back wholebootstrap, no audit-success lie.",
+      "Tenant-scoped DB/RLS cannot select global tables; controlhandle cannot select tenant tables even when browser supplies tenantid.",
+      "All source/migration/fixture/bootstrap evidence synthetic and secretfree; realoperatorcreated0."
+    ],
+    "peerReview": "003 accepts D01 direction as proposal only; exact P1/PJ/CLI paths and rank5 remain review/seriallease gates.020 assembling samepool fixedpurposeexecutor.026 owns platformauth routes/cookie/session/limiter separately.024 agrees admin-supplied ownerpassword/no plaintextreplay."
+  }
+}

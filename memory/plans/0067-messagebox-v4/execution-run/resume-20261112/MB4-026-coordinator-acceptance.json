@@ -1,0 +1,341 @@
+{
+  "task": "MB4-026",
+  "status": "ACCEPTED_BACKEND_OWN_SCOPE",
+  "at": "2026-11-12T07:08:39.326482+00:00",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "sourceReport": {
+    "path": "prog/memory/plans/0067-messagebox-v4/execution-run/ssh-resume-20261111/MB4-026-final-acceptance.json",
+    "sha256": "1f0eb6516c83ade08aca8231afde7a3f86f4aa0e0b85d8dbe06f83148b9f61cd"
+  },
+  "referenceChecks": 98,
+  "mismatches": [],
+  "acceptanceMatrix": [
+    {
+      "id": "AUTH_LOGIN_RESTORE_LOGOUT",
+      "audit": [
+        "BE-001",
+        "INT-003"
+      ],
+      "status": "PASS_OWN_BACKEND",
+      "evidence": [
+        "own-races-1",
+        "own-security-http-3",
+        "MB4-026-terminal-final-review.json",
+        "historical StageB18platform+8local"
+      ],
+      "observed": "Actual local login/bootstrap rotation and independent sessions, authoritative restore, logout and stale-cookie denial; actual compiled AppModule routes used. Core principal is the accepted026 response ownership; full user/group/config/access composition remains025/027/028."
+    },
+    {
+      "id": "AUTH_COOKIE_BOOTSTRAP",
+      "audit": [
+        "INT-003",
+        "OPS-014"
+      ],
+      "status": "PASS_OWN_BACKEND",
+      "evidence": [
+        "own-limits-2",
+        "own-security-http-3",
+        "terminal14+10+12"
+      ],
+      "observed": "Digest-only persistence, exact43200s local session DB TTL, Secure/HttpOnly/SameSite=Lax/Path cookie. Normal auth cookie remains a session cookie; no invented Max-Age43200. Consumed anonymous bootstrap denies restore; allocation TTL900s. Exact original credential/CSRF and scope proof remain authoritative."
+    },
+    {
+      "id": "TENANT_ROLE_ENABLED",
+      "audit": [
+        "BE-001",
+        "QA-001"
+      ],
+      "status": "PASS_OWN_BACKEND",
+      "evidence": [
+        "own-security-http-3",
+        "own-races-1",
+        "accepted025actualRootHTTP14+fault7",
+        "terminal36"
+      ],
+      "observed": "Same email in selectedA/B resolves distinct current principals; three persisted local roles and owner grants derive from server state. Extra tenant/role/platform claims rejected without session or state side effects. Actual self-disable ordering rejects admission after committed disable and invalidates earlier cookies. Resource ACL is027, not inferred from login."
+    },
+    {
+      "id": "ORIGIN_CSRF_PURPOSE_MATRIX",
+      "audit": [
+        "QA-001",
+        "INT-003"
+      ],
+      "status": "PASS_OWN_BACKEND",
+      "evidence": [
+        "own-security-http-3:10matrixcells",
+        "accepted025actualHTTP:enabledcookieReadWrite",
+        "terminal12ordinaryAdmission"
+      ],
+      "observed": "Anonymous/enabled/disabled x cookie/bearer x read/write complete by10new denied cells plus2already accepted enabled-cookie cells on real GET/PATCH memberships. Bearer presence has no cookie fallback. Cross-session/missing CSRF and missing/wrong Origin deny logout while valid server session persists. Existing null/stale/wrong-purpose cases retained through accepted terminal/ordinary evidence."
+    },
+    {
+      "id": "LIMITS_CAPACITY",
+      "audit": [
+        "INT-003"
+      ],
+      "status": "PASS_OWN_BACKEND",
+      "evidence": [
+        "own-limits-2",
+        "own-security-http-3:sharedLocalPlatformRetry"
+      ],
+      "observed": "15accepted then16denied; concurrent20 admits15; email/IP normalization; active window retained and actual expired window reset; success does not reset shared local/platform budget. Bootstrap30/IP then31denied and restore costs no allocation. Both real100000 caps and consumed-bootstrap counting;1000cleanup and post-lock last-slot concurrency verified with2actual advisory-lock waiters. Synthetic inserts/cleanup bounded to own markers and tracked keys."
+    },
+    {
+      "id": "RACE_ORDERING",
+      "audit": [
+        "BE-001",
+        "QA-001",
+        "INT-003"
+      ],
+      "status": "PASS_OWN_BACKEND",
+      "evidence": [
+        "own-races-1",
+        "own-security-http-3:canonicalPlatformFence",
+        "accepted025M3fourOrderedHTTP"
+      ],
+      "observed": "Real same-bootstrap single consumption, independent valid sessions, login/self-disable in both orderings, restore/logout ordering and post-activation SQL rollback. Platform login really waits on canonicalP0 principal fence and reads persisted disabled grant after release. Its maintenance writer is controlled synthetic SQL, explicitly not production101."
+    },
+    {
+      "id": "FAULT_COMMIT_RECEIPT",
+      "audit": [
+        "QA-001",
+        "INT-003"
+      ],
+      "status": "PASS_OWN_BACKEND",
+      "evidence": [
+        "own-races-1:postActivationSQLFault",
+        "own-security-http-3:actualLookupTimeout",
+        "terminal14+10+12",
+        "accepted025M2fault7",
+        "MB4-020-terminal-review.json"
+      ],
+      "observed": "Actual consume/session-insert fault rolls back; authoritative HTTP lookup timeout emits503 and no protected projection/cookie. Actual020finite executor and025receipts supply commit/rollback/commit-unknown and self-mutation outcome boundary evidence. No fake production receipt or generic verifier bypass."
+    },
+    {
+      "id": "REVISION_REVOKE_EXPIRY",
+      "audit": [
+        "BE-001",
+        "QA-001",
+        "INT-003"
+      ],
+      "status": "PASS_OWN_BACKEND",
+      "evidence": [
+        "MB4-026-terminal-runtime.json",
+        "MB4-026-terminal-final-review.json",
+        "accepted025FullOwnScope",
+        "own-races-1"
+      ],
+      "observed": "Original cookie/proof/CSRF and captured row version/poststate pinned in sameScope; self-name/revoke receipt guards and current membership/workspace validation. Controlled immutable expiresAt crosses authoritative DB clock during final025await: actual bug reproduced before fix, fixed by final awaited exact session/CSRF/expiry check. Following checks and completion synchronous. Validation point is before COMMIT, not network ACK."
+    },
+    {
+      "id": "OPS014_HASH_COMPATIBILITY",
+      "audit": [
+        "OPS-014"
+      ],
+      "status": "PASS_OWN_PRODUCER_ONLY",
+      "evidence": [
+        "MB4-025-result.json:255independentComparisons+11resourceCases",
+        "unchangedCodecAdapterSHA"
+      ],
+      "observed": "Adopted accepted independentPHP password verifier evidence including NUL correction, current adapter pin unchanged. No rehash of unknown password, no rerun or aggregation of255+11 into current suites. Real legacy sessions/import/origin transfer/mappings are migration and SSO obligations below."
+    },
+    {
+      "id": "WIRING_SCHEMA_EXPORTS",
+      "audit": [
+        "BE-001",
+        "QA-001"
+      ],
+      "status": "PASS_OWN_BACKEND",
+      "evidence": [
+        "own-security-http-3",
+        "MB4-026-own-handoff-coordinator-review.json",
+        "MB4-020-terminal-review.json",
+        "MB4-026-terminal-final-review.json"
+      ],
+      "observed": "Actual compiled AppModule/IdentityModule controllers, contracts and generated synthetic PostgreSQL fixture; real025receipt and020executor DI. Full808compiled/source pins equal before/after runtime and independently checked at handoff before027GO. Finalprod/test types and APIlintPASS; build accepted at terminal025M2 and actual current dist exercised."
+    }
+  ],
+  "remainingOwn": [],
+  "counting": {
+    "newAcceptanceCases": {
+      "limits": 11,
+      "races": 6,
+      "compiledSecurityHTTP": 19,
+      "total": 36,
+      "runs": [
+        "own-limits-2",
+        "own-races-1",
+        "own-security-http-3"
+      ],
+      "selectedExecutedPassed": 36,
+      "failed": 0,
+      "skipped": 0,
+      "sourceDrift": []
+    },
+    "previouslyAcceptedTerminalCases": {
+      "primary": 14,
+      "lifecycle": 10,
+      "affectedOrdinaryAdmission": 12,
+      "total": 36,
+      "report": {
+        "path": "prog/memory/plans/0067-messagebox-v4/execution-run/ssh-resume-20261111/MB4-026-terminal-final-review.json",
+        "sha256": "042d5b3db55b1278835ffd24ef9b8ade2f32e76f38ab07b4280a7f0c80a6f949"
+      },
+      "rerunInThisContinuation": false
+    },
+    "borrowed025Integration": {
+      "actualRootHTTP": 14,
+      "fault": 7,
+      "purpose": "Real026/025/020DI and known/unknown commit workflow integration; counted only in025stage, not new026suite"
+    },
+    "historicalStageB": {
+      "platformHTTP": 18,
+      "localHTTP": 8,
+      "status": "historical accepted evidence, not newly executed and not a current fullglobal closureclaim"
+    },
+    "retainedPasswordOracle": {
+      "independentComparisons": 255,
+      "resourceCases": 11,
+      "rerun": false,
+      "producerOnly": true,
+      "report": {
+        "path": "prog/memory/plans/0067-messagebox-v4/execution-run/continuation-20261111/MB4-025-result.json",
+        "sha256": "7d4d6ae2d40d3d09b042c0561df3e8225e3f828084d4f60aec8dfd1aa86a88bc"
+      }
+    },
+    "rule": "No singlefresh72suite claim. New36 and previously accepted terminal36 are distinct milestones. Historical26HTTP, retained255+11 and025shared integration are not added into new counts. Repeated failed runs are history, not extra coverage."
+  },
+  "quality": {
+    "command": "make -C prog SHELL=/bin/sh mb4-api-check",
+    "exit": 0,
+    "prodTypes": "PASS",
+    "testTypes": "PASS",
+    "wholeApiLint": "PASS",
+    "log": "prog/.cache/messagebox-v4/MB4-026/own-acceptance-20261111/quality-final.log",
+    "sha256": "de96a4f0f48557b4f7bd1639f7a454ec3117d4775c968d10354b904f5a434c7b"
+  },
+  "downstream": [
+    {
+      "id": "UI001_FR002",
+      "audit": [
+        "UI-001"
+      ],
+      "status": "NOT_RUN",
+      "owners": [
+        "MB4-068"
+      ],
+      "scope": "Browser login/error/double-submit/logout UX; immediate draft/media/subscription cleanup despite network error; late response suppression. Backend DB/HTTP evidence is prerequisite only."
+    },
+    {
+      "id": "INT003_TRANSPORT",
+      "audit": [
+        "INT-003",
+        "QA-001"
+      ],
+      "status": "NOT_RUN",
+      "owners": [
+        "MB4-029",
+        "MB4-027"
+      ],
+      "scope": "Ongoing WS/media/call capabilities, late events and leases after logout/revoke-all; full resource ACL consumers. Session deletion and HTTP denial do not prove transport closure."
+    },
+    {
+      "id": "CURRENT_ACCESS_PROJECTIONS",
+      "audit": [
+        "BE-001"
+      ],
+      "status": "NOT_RUN_DOWNSTREAM_COMPOSITION",
+      "owners": [
+        "MB4-027",
+        "MB4-028",
+        "MB4-068"
+      ],
+      "scope": "Full user/group/config/access facets and UI cache/org-switch cleanup, beyond accepted026 core principal;025producer is accepted. No Identity-to-Access dependency added."
+    },
+    {
+      "id": "SSO_MAPPING_LAUNCH",
+      "audit": [
+        "INT-003",
+        "OPS-014"
+      ],
+      "status": "NOT_RUN",
+      "owners": [
+        "MB4-082",
+        "MB4-087"
+      ],
+      "scope": "Real SSO/integration mappings, revisions, consumed/expired launch and controlled login for changed origin."
+    },
+    {
+      "id": "MIGRATION_SESSION_COMPATIBILITY",
+      "audit": [
+        "OPS-014"
+      ],
+      "status": "NOT_RUN",
+      "owners": [
+        "MB4-090",
+        "MB4-092"
+      ],
+      "scope": "Real legacy cabinet-session import/expiry/CSRF retention and actual data reconciliation/cutover. Password producer comparison is not migration acceptance."
+    },
+    {
+      "id": "PLATFORM101_WRITER",
+      "status": "NOT_RUN_PRODUCTION_WRITER",
+      "owners": [
+        "MB4-101"
+      ],
+      "scope": "Future real platform grant/revoke writer must acquire the same canonicalP0 fence used by actual auth admission. Controlled synthetic maintenance transaction proves026 admission/lock contract only; no production101writer/API created."
+    }
+  ],
+  "limitations": [
+    "Full browser/UI and ongoing transport success are not inferred from DB sessions or backend HTTP tests.",
+    "Platform login-vs-grant uses actual auth/persisted grant/canonicalP0 wait with controlled synthetic maintenance writer; production101producer absent and remains separate.",
+    "Runtime fixed-window tests cover active and DB-expired sides; exact microsecond equality not injected. Pinned SQL uses strict less-than15minutes for reset and cleanup; no comparator/policy change.",
+    "Unknown login/wrong password generic safe code/message match; no broader constant-time claim under all resource exhaustion.",
+    "Authoritative terminal validation before COMMIT does not promise expiry validity at network ACK; CommitUnknown remains020classification.",
+    "Only generated synthetic MB4-D10-1 existing fixture used.100000capacity rows represented by counts/markers, not report dump. Cleanup belongs only to owned prefixes/tenant/principal/tracked keys; foreign rows not removed.",
+    "No full020/255/generic/26historical blanket reruns; accepted evidence retained with scope pins and current actual DI path.",
+    "All historic failures/reports/cache retained; no resets or cleanup, no quota-generated cases. Final dashboard/status decision belongs coordinator."
+  ],
+  "compiledProvenance": {
+    "handoff": {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/ssh-resume-20261111/MB4-026-own-handoff.json",
+      "sha256": "33f2e963e79aedf5fda6eddaf666e8057877c048c2422b440094a09bcd145b04"
+    },
+    "coordinatorReview": {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/ssh-resume-20261111/MB4-026-own-handoff-coordinator-review.json",
+      "sha256": "9e20ee159f3ebd1eec57667ec79a47d882c8a5dbe14d9924fa7a35b680061cde"
+    },
+    "closure": [
+      {
+        "before": "prog/.cache/messagebox-v4/MB4-026/security-1179809d-d406-449c-9296-544bdffc3c66/before.json",
+        "beforeSha256": "ba29ceb87b80e485638456f070f3585c3289b90ff6ae2f2835719640095b3ae0",
+        "after": "prog/.cache/messagebox-v4/MB4-026/security-1179809d-d406-449c-9296-544bdffc3c66/after.json",
+        "afterSha256": "ba29ceb87b80e485638456f070f3585c3289b90ff6ae2f2835719640095b3ae0",
+        "files": 808,
+        "drift": []
+      }
+    ],
+    "claimBoundary": "808pins were current at pre027handoff, independently verified then.027 now owns3Accesssources; this report does not assert global808closure remains current after legitimate027deltas. No rerun due solely to that delta.",
+    "sourceClosureHandoffMismatches": {
+      "own-limits-2": [],
+      "own-races-1": [],
+      "own-security-http-3": []
+    }
+  },
+  "checks": [
+    {
+      "name": "mechanical exact-reference verification",
+      "status": "PASS",
+      "count": 98
+    },
+    {
+      "name": "product test rerun",
+      "status": "NOT_RUN",
+      "reason": "Existing successful exact-version evidence retained; no blanket repeat. Access027 deltas downstream explicitly excluded from own-current-source pins."
+    }
+  ],
+  "defects": [],
+  "fullProductAcceptance": false,
+  "decision": "Accept026 backend-own implementation; preserve explicit downstream browser/transport/SSO/migration/101 obligations with named owners; no inference of their PASS."
+}

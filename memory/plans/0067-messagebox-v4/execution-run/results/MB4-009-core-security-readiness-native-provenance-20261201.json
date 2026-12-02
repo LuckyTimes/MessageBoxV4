@@ -1,0 +1,312 @@
+{
+  "artifactManifest": {
+    "bytes": 213465,
+    "path": "prog/.cache/messagebox-v4/MB4-009/core-security-readiness-20261201/evidence.sha256",
+    "sha256": "32e88a13aa9dd2d09f9920da1b1a77e333b145340ff37869e1cec997e61681f4"
+  },
+  "at": "2026-12-01T00:28:08.860358+03:00",
+  "candidate": {
+    "api": {
+      "appLayer": "sha256:b389c0658760f2322dec5a491ee8b0caa2c0c5e9ac1f3a9e9bb24c207235bf8e",
+      "archive": {
+        "bytes": 87500800,
+        "path": "prog/.cache/messagebox-v4/MB4-009/core-security-readiness-20261201/api-compose-c/api-core.oci.tar",
+        "sha256": "f41e7e9853b1ee9deccd7ec9abc461f8e2b913fba6f2aedf0af488014021c62e"
+      },
+      "baseManifest": "sha256:73c2e404ecdc6a8a8d7febe36ac62fab221fb61627659334a8855a2c198da7a0",
+      "config": "sha256:cc782d1595462b9b3fbeaa60f996929b9d4d4bc95de8cb9c72b5798ff86404eb",
+      "index": "sha256:48ac133b38ebaefb5a427b27b771254488752b14dbd83e61c67a18db8e018ccf",
+      "manifest": "sha256:74c7f0ba969412bbce2ac2ac569221ba11e408de93e354d535e6198d9beb5b09",
+      "platform": "linux/amd64"
+    },
+    "postgres": {
+      "archive": {
+        "bytes": 171324928,
+        "path": "prog/.cache/messagebox-v4/MB4-009/debian-fixed-core-20261130/postgres-fixed.oci.tar",
+        "sha256": "dc1e5fc466e55caf8f9534e7addf6f2ef76406b1f58fe00666b2e4e6a77adc11"
+      },
+      "baseManifest": "sha256:32f5fdbf4d27ebe0d4552313126a593400f40b21bff207e43617b2305838bce3",
+      "config": "sha256:fbf37a5bbd1f781ac8d09f9e41e5f2039731a9104e7f35915002cf738cb18dfe",
+      "index": "sha256:5ee60b4f7cfdb1418ee9e321020d4e25312e8922630571d8b37aa8ea084e2906",
+      "manifest": "sha256:daac1dcceae348005d2883c77fd8e636657620ea7ea14c15bacf85a104e8d6e7",
+      "platform": "linux/amd64"
+    },
+    "web": {
+      "appLayer": "sha256:cddcf7afaaba81e176178c3f2598135748b9658870535eb327f97c8ebce01acd",
+      "archive": {
+        "bytes": 8611840,
+        "path": "prog/.cache/messagebox-v4/MB4-009/core-security-readiness-20261201/web-compose-a/web-core.oci.tar",
+        "sha256": "98d95edf301c588a0cc6563d39e976ab7455fd52dc08354763d79d20779149c7"
+      },
+      "baseIndex": "sha256:e9eaa7298465eab06d618c51556fdcf3fb5061f9ff40bd28ee898fbd7ee7f900",
+      "baseManifest": "sha256:2ffee964b2052318d42de4243ea2a4eca5d2260049f872a95f115987e80cc81e",
+      "config": "sha256:a6d5a4f11fe0ca97d78146563c37b248c7b2d4c9c30e78646d5b9055d56da08d",
+      "index": "sha256:8389c7a87c74701cfed45aba4028a73552b3d5af784379e735d81e6dad3eff86",
+      "manifest": "sha256:35c8adc6def2dd957c150aec3aefd6a8412fd0d0c3d5a12afa538f2e2610f259",
+      "platform": "linux/amd64"
+    }
+  },
+  "checks": [
+    "cd /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-009/owner-primary-provenance-20261130 && sha256sum --strict -c evidence.sha256",
+    "python3 -B /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-009/core-security-readiness-20261201/compose-core.py api-compose-c and api-compose-d; cmp two api-core.oci.tar",
+    "python3 -B /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-009/core-security-readiness-20261201/web-core.py web-compose-a and web-compose-b; cmp two web-core.oci.tar",
+    "python3 -B /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-009/core-security-readiness-20261201/smoke.py",
+    "python3 -B /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-009/core-security-readiness-20261201/verify-signed-pins.py",
+    "python3 -B /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-009/core-security-readiness-20261201/verify-pgdg.py",
+    "python3 -B /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-009/core-security-readiness-20261201/core-slim-notices.py /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-009/core-security-readiness-20261201/core-slim-notices",
+    "python3 -B /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-009/core-security-readiness-20261201/npm-notices.py",
+    "python3 -B /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-009/core-security-readiness-20261201/compare-alpine-slim.py",
+    "python3 -B /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-009/core-security-readiness-20261201/defensive-review.py",
+    "python3 -B /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-009/core-security-readiness-20261201/web-exact-review.py",
+    "python3 -B /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-009/core-security-readiness-20261201/native-static.py",
+    "python3 -B /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-009/core-security-readiness-20261201/supplement-provenance.py",
+    "cd /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-009/core-security-readiness-20261201 && sha256sum --strict -c evidence.sha256"
+  ],
+  "coreCompatibility": {
+    "globalNpmPresent": false,
+    "optionalNginxModulesPresent": false,
+    "postgresProfile": {
+      "jitExecuted": true,
+      "logicalDumpRestoreRows": "2,3",
+      "rlsRows": "2,3"
+    },
+    "syntheticHttp": [
+      200,
+      503,
+      200,
+      200,
+      200,
+      200,
+      200,
+      503,
+      503,
+      200,
+      200
+    ]
+  },
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+/prog",
+  "decisionDocuments": {
+    "prog/memory/decisions/0067-messagebox-dependency-versions.md": {
+      "append": {
+        "bytes": 2302,
+        "path": "prog/.cache/messagebox-v4/MB4-009/core-security-readiness-20261201/adr.append.md",
+        "sha256": "a20d83faed2b193f2b571e540dc9a791a6ab236b6cc147320234ddff4f0658b8"
+      },
+      "before": {
+        "bytes": 56516,
+        "path": "prog/memory/decisions/0067-messagebox-dependency-versions.md",
+        "sha256": "e2f439fa653482a51a7f613cf4165b93c445193bcd2379cadcb835159128ce43"
+      },
+      "published": {
+        "bytes": 58818,
+        "path": "prog/memory/decisions/0067-messagebox-dependency-versions.md",
+        "sha256": "7ba449efc5fcc3c72217beb5fc41266b3fc9587e732fd8d6f2aab1938b675af3"
+      }
+    },
+    "prog/memory/plans/0067-messagebox-v4/decision-records/dependency-versions.md": {
+      "append": {
+        "bytes": 2283,
+        "path": "prog/.cache/messagebox-v4/MB4-009/core-security-readiness-20261201/matrix.append.md",
+        "sha256": "0939dce4fa420f721f387033786fb6bf20e8057b1420c765fc4c5871d7976e6c"
+      },
+      "before": {
+        "bytes": 125662,
+        "path": "prog/memory/plans/0067-messagebox-v4/decision-records/dependency-versions.md",
+        "sha256": "0cfaab9c35a3cedadf7d913d440ec5e1c13c6be3a16e6edfa04d8daff0854ba3"
+      },
+      "published": {
+        "bytes": 127945,
+        "path": "prog/memory/plans/0067-messagebox-v4/decision-records/dependency-versions.md",
+        "sha256": "6eeedff88237348f716717a455fab0e4ab9189cfd7e5222beb89f074f5b55fd4"
+      }
+    }
+  },
+  "decisionGate": "open",
+  "downstream": "MB4-102 awaits complete MB4-009",
+  "evidence": {
+    "bytes": 14827,
+    "path": "prog/.cache/messagebox-v4/MB4-009/core-security-readiness-20261201/report.md",
+    "sha256": "02feee359742174fddfec07ceca60e034518d11cf06e03556d890e8686a69e2b"
+  },
+  "executor": "direct",
+  "executorOutcome": "blocked",
+  "host": "vladimir-CompName",
+  "knownCoordinatorRecords": [
+    "prog/memory/plans/0067-messagebox-v4/dashboard/tasks-data.js",
+    "prog/memory/plans/0067-messagebox-v4/execution-run/queue.json",
+    "prog/memory/plans/0067-messagebox-v4/tasks.json",
+    "prog/memory/status.md"
+  ],
+  "openCriteria": [
+    "96",
+    "97",
+    "100"
+  ],
+  "preservedFirstAttempts": [
+    {
+      "bytes": 6857,
+      "path": "prog/.cache/messagebox-v4/MB4-009/debian-fixed-core-20261130/api-build-https-failure.log",
+      "sha256": "c6b78fa645b77370b58301724451b66be7d7b3871280af92d6200e86ee718efc"
+    },
+    {
+      "bytes": 3401,
+      "path": "prog/.cache/messagebox-v4/MB4-009/debian-fixed-core-20261130/db-build-https-failure.log",
+      "sha256": "77775b546b61d47ec61596c0c48d2def22078c5e10b9b1fac4b6949ab7319f94"
+    },
+    {
+      "bytes": 176,
+      "path": "prog/.cache/messagebox-v4/MB4-009/core-security-readiness-20261201/smoke-01.log",
+      "sha256": "dd9fd452991869bfeaafda454593c1c32316d5bf3866f0c5defeda8e1bab5af3"
+    },
+    {
+      "bytes": 260,
+      "path": "prog/.cache/messagebox-v4/MB4-009/core-security-readiness-20261201/smoke-03.log",
+      "sha256": "6075f572bc4ba5f5bb95e0339628cd14047a832f656be88ea7525e10a7d4ae20"
+    },
+    {
+      "bytes": 207,
+      "path": "prog/.cache/messagebox-v4/MB4-009/core-security-readiness-20261201/smoke-04.log",
+      "sha256": "4e7bda48fb3a02e0512d65737497e6f01e5333c7f5317d77b1c8792e6ae3078c"
+    },
+    {
+      "bytes": 430,
+      "path": "prog/.cache/messagebox-v4/MB4-009/core-security-readiness-20261201/api-compose-a.log",
+      "sha256": "da20f33ea549ef49a7d425c352189267e182c5041b378320bac5739a21930cc4"
+    },
+    {
+      "bytes": 430,
+      "path": "prog/.cache/messagebox-v4/MB4-009/core-security-readiness-20261201/api-compose-b.log",
+      "sha256": "da20f33ea549ef49a7d425c352189267e182c5041b378320bac5739a21930cc4"
+    },
+    {
+      "bytes": 395,
+      "path": "prog/.cache/messagebox-v4/MB4-009/core-security-readiness-20261201/signed-debian-check.log",
+      "sha256": "84ec9af9166d16842cc82977e6ca623ef71f0467eedf78e54c671e6ae22b2e39"
+    },
+    {
+      "bytes": 840,
+      "path": "prog/.cache/messagebox-v4/MB4-009/core-security-readiness-20261201/signed-debian-check-02.log",
+      "sha256": "527498291466cf4bbcb3d704b6e0437b076584a7cf42466898a5f1b69a3c9544"
+    },
+    {
+      "bytes": 483,
+      "path": "prog/.cache/messagebox-v4/MB4-009/core-security-readiness-20261201/defensive-review.log",
+      "sha256": "230f8e3bef360437707efa64d1ff826f96e45b4165c22f8fbf94cbb182772136"
+    },
+    {
+      "bytes": 309,
+      "path": "prog/.cache/messagebox-v4/MB4-009/core-security-readiness-20261201/web-exact-review.log",
+      "sha256": "8bce6975d8facb562a534a0baf3e61c6af6b0f5fdbcaa7971bd9eec5eb36fad1"
+    }
+  ],
+  "priorEvidence": {
+    "bytes": 2851,
+    "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-009-exact-notices-native-provenance-delta-20261130.json",
+    "sha256": "3c17348977caec5f86ca0b16c1aa16001259974527aeed2c8640df78b4ca0f94"
+  },
+  "projectRoot": "/home/vladimir/Documents/MessageBoxV4+",
+  "publication": {
+    "bytes": 4580,
+    "path": "prog/.cache/messagebox-v4/MB4-009/core-security-readiness-20261201/publication.json",
+    "sha256": "e63103a814feee949d2d9ffe9e7c83c55445f1928b8cda7d3cd1232b8f7a3b75"
+  },
+  "realChecks": "deferred_to_owner",
+  "remaining": {
+    "100": [
+      "Telegram exact wheel-to-build binding and static component provenance",
+      "MAX bundled ELF source, distribution terms and OpenSSL/libSRTP disposition, PyCA trust chain",
+      "WhatsApp corresponding MLOW source, exact generation chain and GPLv3/MPL-2.0 distribution terms"
+    ],
+    "96": [
+      "Debian API/PG and Alpine special/no-match records need profile-level applicability or disposition",
+      "four Alpine origins still require complete package attribution, notices and corresponding source terms",
+      "optional Telegram/MAX/WhatsApp primary provenance and notices incomplete"
+    ],
+    "97": [
+      "release gate remains blocked for unverified advisory outcomes and native supply evidence"
+    ]
+  },
+  "sourceOfTruth": "prog/memory/plans/0067-messagebox-v4/tasks/MB4-009.md",
+  "status": "blocked",
+  "task": "MB4-009",
+  "taskDone": false,
+  "verification": {
+    "alpineSecdb": {
+      "bytes": 34765,
+      "path": "prog/.cache/messagebox-v4/MB4-009/core-security-readiness-20261201/alpine-slim-security.json",
+      "sha256": "6ba9e9ad70b77c068da81cd94bd29c36848ea6ab47caf3ce02f02c1a58a1e809"
+    },
+    "apiIndependentComposition": {
+      "bytes": 4,
+      "path": "prog/.cache/messagebox-v4/MB4-009/core-security-readiness-20261201/api-compose-02.exit",
+      "sha256": "0ccdb5a77ba5bf7687f2565a8ed97dfb9c1af45503c496fb646312239fab5101"
+    },
+    "canonicalManifestCheck": {
+      "bytes": 101865,
+      "path": "prog/.cache/messagebox-v4/MB4-009/core-security-readiness-20261201/published-evidence-verify.log",
+      "sha256": "98dbbce42ab4a655d4ec88c94d2342c91adb3db1db9e23bfaa6529a262675c0c"
+    },
+    "coreNotices": {
+      "bytes": 341324,
+      "path": "prog/.cache/messagebox-v4/MB4-009/core-security-readiness-20261201/core-slim-notices/core-notices.json",
+      "sha256": "2eaccea1d52ff6ea70debeaf85a3d5364a6461126ed3f24db25269e320c18a49"
+    },
+    "coreSmoke": {
+      "bytes": 32771,
+      "path": "prog/.cache/messagebox-v4/MB4-009/core-security-readiness-20261201/mb4009-fixed-250cb1faf05e/runtime.json",
+      "sha256": "f209b0259e75092462b4cf6c0d2b56597fb9e3dccbad378fc015e2917b054ade"
+    },
+    "debianAndNativeAdvisories": {
+      "bytes": 1455454,
+      "path": "prog/.cache/messagebox-v4/MB4-009/core-security-readiness-20261201/defensive-review.json",
+      "sha256": "31130b610a37f396545a898ab04abccc25f7fe80aad6f13d9da0f6f3ccf74d99"
+    },
+    "exactWebReview": {
+      "bytes": 16107,
+      "path": "prog/.cache/messagebox-v4/MB4-009/core-security-readiness-20261201/web-exact-review.json",
+      "sha256": "df2e808626d7f86ad36af1351a2d2d5450c18b29679f336b620cde957757fce9"
+    },
+    "nativeAndNoticeSupplement": {
+      "bytes": 3412,
+      "path": "prog/.cache/messagebox-v4/MB4-009/core-security-readiness-20261201/supplement-provenance.json",
+      "sha256": "bbe94df6cd4f35dfc4aaac07ab4895c6f97354b6807cb1053122f5db9100e6d7"
+    },
+    "nativeStatic": {
+      "bytes": 45001,
+      "path": "prog/.cache/messagebox-v4/MB4-009/core-security-readiness-20261201/native-static.json",
+      "sha256": "59e388654dbd278a1f629915dd47eefb8ba877ed63cfce9f25e3cb7518350500"
+    },
+    "npmNotices": {
+      "bytes": 3764,
+      "path": "prog/.cache/messagebox-v4/MB4-009/core-security-readiness-20261201/npm-notices.json",
+      "sha256": "0a828e391457fa86d1675ebcad6ca7ee9f8079b62cf73e769b0d097dfc45c925"
+    },
+    "preservedPrevious": {
+      "bytes": 32203,
+      "path": "prog/.cache/messagebox-v4/MB4-009/core-security-readiness-20261201/prior-evidence-verify.log",
+      "sha256": "f2aa76c4bea6de5c01d034e3c0ea394e065d3da5ede9f1c6954c32bd7d35bfcd"
+    },
+    "signedDebianFileVerification": {
+      "bytes": 2,
+      "path": "prog/.cache/messagebox-v4/MB4-009/core-security-readiness-20261201/signed-debian-check-03.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "signedPgdgVerification": {
+      "bytes": 2,
+      "path": "prog/.cache/messagebox-v4/MB4-009/core-security-readiness-20261201/pgdg.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "webIndependentComposition": [
+      {
+        "bytes": 2,
+        "path": "prog/.cache/messagebox-v4/MB4-009/core-security-readiness-20261201/web-compose-a.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      {
+        "bytes": 2,
+        "path": "prog/.cache/messagebox-v4/MB4-009/core-security-readiness-20261201/web-compose-b.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      }
+    ]
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "taskId": "MB4-028",
+  "agent": "/root/complete_mb4_028",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "status": "scope_ready_waiting_lease",
+  "acceptanceComplete": false,
+  "requestedStage": "Expose existing real catalog operations through authenticated HTTP with transactional audit and real DB/HTTP checks",
+  "requestedPaths": [
+    "apps/api/src/modules/administration/application/groups-http.use-case.ts",
+    "apps/api/src/modules/administration/presentation/groups.controller.ts",
+    "apps/api/src/modules/administration/administration.module.ts",
+    "apps/api/test/integration/groups-http.spec.ts"
+  ],
+  "runtime": "make mb4-file-format/lint; mb4-api-check; targeted test groups-http.spec.ts using current synthetic fixture; no shared Make/migration edits",
+  "acceptanceMatrix": [
+    {
+      "area": "catalog create/list/rename",
+      "current": "real authorized use-case and DB tests exist; HTTP absent",
+      "next": "GET/POST/PATCH /api/v1/groups with026 cookie admission027 current context, CAS and022 audit same transaction"
+    },
+    {
+      "area": "user assignments/send policy/protected owner",
+      "current": "storage delta and pruning exist; authorized public workflow absent",
+      "next": "separate stage using027 opaque permission+025 target facts; preserve selected-empty"
+    },
+    {
+      "area": "account assignment/candidates",
+      "current": "storage exists; Connections owner facts absent",
+      "next": "failclosed; requires real Connections public account facts before acceptance"
+    },
+    {
+      "area": "safe deletion",
+      "current": "absent intentionally",
+      "next": "requires Messaging reference proof and write fences; cannot treat absent facts as zero"
+    },
+    {
+      "area": "revision/CAS/intent/rollback",
+      "current": "historical realDB evidence, not HTTP",
+      "next": "new HTTP CAS race/rollback/tenant/role/CSRF cases; reuse unchanged historical checks only"
+    },
+    {
+      "area": "UI/worker/full operation parity",
+      "current": "downstream acceptance pending",
+      "next": "069/047/031 evidence; no own mock parity claim"
+    }
+  ],
+  "limitations": [
+    "Playbooks absent root and prog",
+    "No Connections module present",
+    "No group controller present",
+    "No source/runtime mutations performed",
+    "Historical counters/evidence preserved"
+  ],
+  "existingSourceHashes": {
+    "apps/api/src/modules/administration/administration.module.ts": "d1884bd0decf7088a4eb0f36c31f676bb257f51e353ff09c946372a8c61312e4"
+  }
+}

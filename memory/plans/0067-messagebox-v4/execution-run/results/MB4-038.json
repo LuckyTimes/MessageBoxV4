@@ -1,0 +1,163 @@
+{
+  "taskId": "MB4-038",
+  "status": "in_progress",
+  "stage": "canonical_SQL_pagination_and_typed_cursor_codec",
+  "fullTaskDone": false,
+  "host": "vladimir-CompName",
+  "root": "/home/vladimir/Documents/MessageBoxV4+",
+  "runtime": "direct SSH /bin/sh login=false; Make/Docker only",
+  "requestedModel": "gpt-6-astra",
+  "requestedReasoning": "medium",
+  "modelAttestation": "Requested parameters inherited from coordinator; no independent attestation",
+  "authorization": "Supervisor /root approved canonical messages.table.ts replacement for derived history.table.ts, domain/history.spec.ts and internal infrastructure/history-access-predicate.ts. Full task acceptance remains dependent on actual upstream behavior.",
+  "files": {
+    "apps/api/src/modules/messaging/infrastructure/persistence/messages.table.ts": "8d5723520f4e955d175bf050cb11342159b206c95c145e9ed820a9a36917374f",
+    "apps/api/src/modules/messaging/domain/history.ts": "e6f869f955082ea8636d6f952ffff886d46d4455f9c72e56d0ca15983e735159",
+    "apps/api/src/modules/messaging/domain/history.spec.ts": "e58ebc0aa582db9f92df3ab3161a89730d9fce2562633f49637c88df987ec147",
+    "apps/api/src/modules/messaging/infrastructure/history-access-predicate.ts": "3af4351cb0ebc97eb4f51446cf07aa946d2e853bfcd27e63bf7cbe33ffc11112",
+    "apps/api/test/integration/history.spec.ts": "194eb52ec5eed461ed23e80da962e6c7ba51e181c9fb5ee845064d23d07ac525",
+    "apps/api/src/modules/messaging/application/history.ts": "68217c3ed4cd80164497510efc6679c8e248ab9b7fa22aff1953191f91d7bee7",
+    "apps/api/src/modules/messaging/infrastructure/history-cursor.ts": "ebf43dcc61520fa020b5c41fcb9ba1aae580c74c751c823fdd1d31e2b9cc56f7",
+    "apps/api/test/integration/history-cursor.spec.ts": "83d09e25391b28c05a7b18fb35f697c29b3224f4453b154792051e15708ae3aa"
+  },
+  "decisions": [
+    "Canonical messages own provider identity/content/sender/status, not a duplicate history table.",
+    "occurred_at precision6 string, inbound/history nullable status, private unknown JSON payloads preserved; no synthetic Media metadata or preview completeness.",
+    "Same-owner FK(T,conversation,account) prevents mismatched account; FK(T,session) intentionally does not force subject equality because bind keeps linked historical sessions.",
+    "SELECT/INSERT only initially; no update/delete policy or runtime grant. Scoped NULL history group assignment and session attachment remain pending035 operation.",
+    "Current NULL-group fallback through actual conversations applies to bound contacts as well; no subject-kind exclusion. Contact with no associated conversations gets no fallback. Confirmed027/034/root against exact005 source.",
+    "Shared owning SQL predicates are internal composition only; consumer must revalidate opaque Access plan in same live scope. Session history predicate alone is not complete current authorization.",
+    "Raw Drizzle FROM alias requires owning base table AS fixed alias; checked installed sql/sql.js before correcting helper.",
+    "No source/schema edits after root global build freeze.",
+    "Pure source-compatible pagination added: fifty messages separate fifty service facts, m/e/floor state, explicit event-only older continuation and newer refresh. Fifteen domain casesPASS."
+  ],
+  "sourceEvidence": {
+    "root": "/home/vladimir/Documents/MessageBox/worktrees/v3",
+    "host": "vladimir-CompName",
+    "readOnly": true,
+    "read": [
+      "AGENTS.md",
+      "solutions/messagebox/service/src/Timeline.php:8-90",
+      "solutions/messagebox/service/src/Api.php:127",
+      "solutions/messagebox/service/src/Store.php:32-35,77-78,179,183-184,211-250",
+      "solutions/messagebox/service/migrations/001.sql:10,17,23-24",
+      "solutions/messagebox/service/migrations/005.sql",
+      "message ALTER clauses in 003,008,009,014,015"
+    ],
+    "groupsMigrationSha256": "34cd5861a2935d43fa5d6a1a1a0fc028aeeeeb9b7ca748ca8e1613748eaafb16"
+  },
+  "verification": {
+    "domain": {
+      "command": "make -C prog test F=apps/api/src/modules/messaging/domain/history.spec.ts TASK_ID=MB4-038 RUN_ID=mb4-038-pagination-20261109-01 SEED=MB4-D10-1",
+      "exit": 0,
+      "passed": 15,
+      "failed": 0,
+      "skipped": 0,
+      "sourceDrift": [],
+      "evidence": ".cache/messagebox-v4/MB4-038/mb4-038-pagination-20261109-01/summary.json"
+    },
+    "fileLint": {
+      "command": "make -C prog mb4-file-lint F=<each of five changed source files>",
+      "exit": 0
+    },
+    "apiCheck": {
+      "command": "make -C prog mb4-api-check",
+      "exit": 2,
+      "sourceTypecheck": "PASS",
+      "testTypecheck": "foreign failures",
+      "log": ".cache/messagebox-v4/MB4-038/api-check-continued.log",
+      "blockers": [
+        "WorkspaceLifecycleFacade constructor changed while Access/local-auth/workspace fixture callers still pass PlatformCompletionRegistry instead of WorkspaceAuthorityFacade.",
+        "membership-http.spec.ts:227 headers optional undefined incompatible Record<string,string>."
+      ]
+    },
+    "integration": {
+      "file": "apps/api/test/integration/history.spec.ts",
+      "authoredCases": 13,
+      "runs": [
+        {
+          "runId": "mb4-038-sql-20261109-01",
+          "passed": 13,
+          "failed": 0,
+          "skipped": 0,
+          "aggregate": "FAIL",
+          "sourceDrift": [
+            "apps/api/src/modules/access/index.ts",
+            "apps/api/src/modules/access/access.module.ts"
+          ]
+        },
+        {
+          "runId": "mb4-038-sql-20261109-02",
+          "passed": 13,
+          "failed": 0,
+          "skipped": 0,
+          "aggregate": "FAIL",
+          "sourceDrift": [
+            "apps/api/src/platform/config/app-config.ts",
+            "apps/api/src/platform/config/env.schema.ts",
+            "apps/api/src/modules/workspaces/workspaces.module.ts"
+          ]
+        }
+      ],
+      "status": "behavior_pass_but_aggregate_failed_source_drift"
+    },
+    "initialAttempts": [
+      "Initial lint found HistoryOrderingFacts interface convention and function complexity; corrected without suppression, targeted lint passed.",
+      "First domain run rejected noncanonical seed38001 before test execution; rerun with approved MB4-D10-1 passed."
+    ],
+    "cursor": {
+      "file": "apps/api/test/integration/history-cursor.spec.ts",
+      "status": "authored_not_run",
+      "fileLint": "PASS",
+      "meaning": "Cryptographic codec tests only, not HTTP or authorization. Separate hc1/history AAD, context digest, microsecond state, tamper/purpose/keyrotation negatives."
+    }
+  },
+  "remaining": [
+    "Final stable-source SQL run after owningAccessFixture/lifecycle constructor correction; previous two runs13/13behaviorPASS but aggregateFAIL due concurrent edits.",
+    "Timeline HTTP application/adapter/controller/DTO awaits actual Connections account/messenger and Media fullpayload owning projections; no fabricatedempty fields.",
+    "History cursor parameterized cases pending actual execution. HISTORY_CURSOR_KEY addition waits024 configlease; actual HTTP wiring stillblockedowningprojectioninputs.",
+    "035 pending history group/session protectedNULL-only operation exactscope requested; no general mutablehistorygrants.",
+    "UI073 and optionalTelegram call065 integration pending; no full auditPASS.",
+    "Shared source module/index033/config/barrel writes remain coordinated; only named own files changed."
+  ],
+  "memory": "Only own execution result added; shared status/registry/dashboard not edited",
+  "constraints": "No commits/push/cleanup/restore/live provider/real data/VM work/extra sandbox/Orca/Superpowers. Playbook absent per verified project brief.",
+  "previousReportSha256": "1614f63d9731d473f5d74b839ee3d08ef4916cc0c8710dfb3ae8a04947c66b84",
+  "previousReportArtifact": ".cache/messagebox-v4/MB4-038/producer-stage-report.json",
+  "schemaApplied": {
+    "owner": "MB4-020",
+    "migrations": [
+      "0010",
+      "0011"
+    ],
+    "evidence": ".cache/messagebox-v4/MB4-020/migration-verification-025_026_034_035_038.json",
+    "reportedVerification": "30 tables FORCE RLS/exact grants verified by020; independent historySQL cases did execute against actual schema"
+  },
+  "globalFreeze": "FREEZE-2 acknowledged; source writes finished before snapshot, no further edits.024 exclusive HTTP/DB first;038 SQL rerun only coordinator signal.",
+  "cursorProtocol": {
+    "authority": "Supervisor delegated technical approval2026-11-09",
+    "kind": "m/e/floor source-compatible keyset",
+    "version": "hc1",
+    "purpose": "history",
+    "maxTokenLength": 4096,
+    "expiration": "No invented TTL; sourceTimeline has none. Current authority/structural context and key rotation invalidate.",
+    "context": [
+      "tenantId",
+      "actorUserId",
+      "subjectId",
+      "authenticationPurpose=local_cookie",
+      "accessRevision",
+      "lifecycleRevision",
+      "membershipRevision",
+      "credentialRevision",
+      "authRevision",
+      "subjectVersion",
+      "dialogGeneration",
+      "messenger",
+      "includeCalls"
+    ],
+    "digest": "SHA256 of fixed strict parsed schema order, encrypted with state",
+    "key": "Separate HISTORY_CURSOR_KEY optionalcanonical32; config addition waits024 lease, not yet present",
+    "noAuthorityClaim": "Caller must derive currentcontext and authorize in actual scope; codec is not authority. Full iframe/dialog integration unsupported until owning integrations exists."
+  }
+}

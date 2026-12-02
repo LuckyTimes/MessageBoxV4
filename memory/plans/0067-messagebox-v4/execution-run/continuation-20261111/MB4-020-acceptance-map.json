@@ -1,0 +1,510 @@
+{
+  "task": "MB4-020",
+  "status": "RECONCILED_NOT_DONE",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "mode": "read-only project inspection and this report write; no runtime/source edits while023 owns window",
+  "taskSource": {
+    "path": "prog/memory/plans/0067-messagebox-v4/tasks/MB4-020.md",
+    "sha256": "2daa02a144458d2603a10d8864c4709e03204abdfa26c9d1d4104295f009a6cd"
+  },
+  "documentaryAcceptance": {
+    "classification": "historical_separate",
+    "meaning": "Original description-only acceptance is not implementation acceptance; task text and description-run result are preserved. Current user execution scope supersedes historical no-implementation prose."
+  },
+  "scopeAuthority": [
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/foundation-runtime-amendments.json",
+      "sha256": "42a0bfa20ca2a6f9331ffa7d8a62046dafdedc8885d0a2d48c7fce000bf5a525"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/continuation-20261111/MB4-020-platform-decision.json",
+      "sha256": "41bca842bddbf7f969f2ba67ec6346c4c605dd375bacc7e1fa35e76bae5b5658"
+    }
+  ],
+  "latestOwnReports": [
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/continuation-20261111/MB4-020-result.json",
+      "sha256": "67f5fdc1c8ba8dc51aa409d423f0d9f56c60521a8ca2a42c37b4bf0ba36f4ef5"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/continuation-20261111/MB4-020-platform-result.json",
+      "sha256": "ee4bc4a647f5018fcd1efb9347f0e87017963ebcc94de01471746f8aa17ec613"
+    }
+  ],
+  "criteria": [
+    {
+      "id": "AC1",
+      "criterion": "Tenant positive/negative",
+      "observableRequirement": "В контексте A доступны только разрешённые rows A; такой же внешний ID/key у B независим. Попытка подставить B, отсутствующий context или mismatched context/transaction отклоняется без чтения/изменения B и утечки существования/версий.",
+      "requiredEvidence": "Именованные cases A/B, безопасные результат/row counts и проверки отсутствия side effects.",
+      "classification": "covered",
+      "evidenceRefs": [
+        "tenant",
+        "transaction"
+      ],
+      "covered": "RLS predicate-free SELECT/UPDATE and foreign INSERT denial; independent same key namespaces; mismatched binding, forged admission before checkout, copied/expired scope denied. Source closure exact current.",
+      "missingOwn": [],
+      "downstreamObligations": [
+        "Actual resource/dialog ACL decisions belong owning modules, not platform."
+      ]
+    },
+    {
+      "id": "AC2",
+      "criterion": "Один transaction context",
+      "observableRequirement": "Два cooperating owning adapters используют один connection; успех фиксирует обе части, fault до commit откатывает обе. Независимая внутренняя транзакция и использование завершённого handle не допускаются.",
+      "requiredEvidence": "DB assertions до/после, deterministic fault point и подтверждение общего context.",
+      "classification": "covered",
+      "evidenceRefs": [
+        "transaction",
+        "lifecycle",
+        "provisioning"
+      ],
+      "covered": "Same pg_backend_pid through cooperating technical calls; both writes committed or constraint-fault rollback; closed/lazy handle rejection; nested independent transaction rejected. Core transaction closure unchanged. Lifecycle nested-case snapshot is historical after two control-only dependency edits; no nested runner implementation changed.",
+      "missingOwn": [],
+      "downstreamObligations": [
+        "Full multi-module business workflows use this same scope; their complete features do not block the foundation."
+      ]
+    },
+    {
+      "id": "AC3",
+      "criterion": "Revoke/block race",
+      "observableRequirement": "Две контролируемые очередности «revoke/change-access» и «проверка → запись» соблюдают approved D13 fence: после победившего revoke нет stale commit; если разрешённая операция победила, revoke завершается после неё. HTTP guard без повторной проверки этот критерий не закрывает.",
+      "requiredEvidence": "Barrier-controlled interleaving, revisions и commit outcomes без персональных данных.",
+      "classification": "partial",
+      "evidenceRefs": [
+        "transaction",
+        "platformWrite",
+        "accessRaceHistorical"
+      ],
+      "covered": "Both lock orderings are real DB evidence; new platform logout X excludes reader S. Tenant transaction cases only gate callback booleans, not persistent authority revision plus forbidden effect. Old027 actual authority race report exists but source/spec drift means not current evidence.",
+      "missingOwn": [
+        "One exact foundation test with real synthetic authority revision/effect under T10 S/X and owning revalidation, in both orderings; or accept a matching current owner023/027 report that proves precisely this criterion. Do not repeat mere lock ordering."
+      ],
+      "downstreamObligations": [
+        "Specific role/grant/session business changes and all downstream consumers remain module obligations."
+      ]
+    },
+    {
+      "id": "AC4",
+      "criterion": "Optimistic/generation conflict",
+      "observableRequirement": "При двух writers с одной expected version ровно один допустимый commit; второй получает безопасный conflict и не оставляет частичных rows. Stale generation также не меняет состояние.",
+      "requiredEvidence": "Обе транзакционные трассы и итоговые версии/число effects.",
+      "classification": "missing",
+      "evidenceRefs": [],
+      "covered": "No exact two-writer expected-version and stale-generation DB cases located in MB4-020 evidence. Existing deadlock retry is not optimistic CAS. Business version/generation policy belongs owners; required foundation composition proof remains ours.",
+      "missingOwn": [
+        "Add real synthetic two-writer expected-version case: exactly one success, safe conflict, no partial effects; stale-generation case changes no rows. Use existing fixture amount/payload to model technical CAS; no new production CAS API/table."
+      ],
+      "downstreamObligations": [
+        "Business-specific counter rules and all provider/message flows remain owner tasks."
+      ]
+    },
+    {
+      "id": "AC5",
+      "criterion": "Pool concurrency и cleanup",
+      "observableRequirement": "Параллельные A/B и последовательное повторное использование connection после error/rollback не переносят tenant/access state; connection освобождается, shutdown закрывает единственный pool. Если ADR выбрал RLS, те же проверки покрывают DB role/transaction-local tenant и reuse.",
+      "requiredEvidence": "Synthetic pool-reuse/fault cases; отсутствие leaked transaction/connection; без новой численной SLA.",
+      "classification": "partial",
+      "evidenceRefs": [
+        "lifecycle",
+        "transaction",
+        "fault",
+        "platformWrite"
+      ],
+      "covered": "Sequential physical A/B reuse, saturation/readiness/shutdown, timeout and post-unknown/abort fresh-pool recovery are covered. No explicit simultaneous A/B plus error/rollback-to-other-tenant selector-cleanup trace found. Lifecycle source drift only control providers/adapter, core pool unchanged.",
+      "missingOwn": [
+        "Add only simultaneous A/B isolation plus failed A transaction then B reuse assertions. Reuse same fixture, inspect actual tenant/GUC and counts; no replay of unchanged scalar/readiness cases."
+      ],
+      "downstreamObligations": [
+        "Production capacity/SLA and deployment/load acceptance are downstream."
+      ]
+    },
+    {
+      "id": "AC6",
+      "criterion": "Ошибки/неизвестный commit",
+      "observableRequirement": "DB failure не выдаётся за успех; timeout/deadlock следуют approved bounded retry policy; неизвестный commit outcome не запускает новый business effect автоматически. SQL/connection string и чужие metadata отсутствуют в error/log output.",
+      "requiredEvidence": "Fault cases с точным outcome, retry count и sanitization assertions.",
+      "classification": "partial",
+      "evidenceRefs": [
+        "fault",
+        "transaction",
+        "platformWrite",
+        "errorsHistorical"
+      ],
+      "covered": "Native deadlock victim retry, three-attempt exhaustion, deferred COMMIT rejection, false COMMIT tag, ack-loss no-replay and timeout demonstrated. Error classes have safe public messages; existing HTTP redaction test report is historical and current spec changed.",
+      "missingOwn": [
+        "Close sanitizer composition proof with exact current existing MB4-017/022 evidence or one targeted fault->existing HTTP error mapping/log redaction assertion; internal DatabaseError is allowed internally, must not escape transport."
+      ],
+      "downstreamObligations": [
+        "Broader app logging wiring/observability is022/017; do not recreate that implementation."
+      ]
+    },
+    {
+      "id": "AC7",
+      "criterion": "Ownership/ACL",
+      "observableRequirement": "Ни один adapter не читает/join/FK чужую schema и не делает deep import; facades выполняют собственные authority проверки в общей транзакции. Нет blanket admin bypass и platform business ACL.",
+      "requiredEvidence": "Targeted boundary/type review и fixture проверки current access в том объёме, который допускают реализованные владельцы.",
+      "classification": "covered",
+      "evidenceRefs": [
+        "provisioning",
+        "platformWrite"
+      ],
+      "covered": "Owned production sources pass boundary lint and typechecks; platform consumes exact registered owner SQL without importing business modules. Finite pinned control scopes are authorized amendments, not generic unscoped ACL. Existing module-owned policies revalidate on common scope; no blanket admin bypass.",
+      "missingOwn": [],
+      "downstreamObligations": [
+        "Complete per-domain authorization and consumer stale-data behavior remain owning tasks."
+      ]
+    },
+    {
+      "id": "AC8",
+      "criterion": "Типы и миграции",
+      "observableRequirement": "Round-trip synthetic UUID, bigint за пределом JS safe integer, microsecond timestamp, jsonb и NULL сохраняет значения/ordering. Применимая generated migration проходит review, повторное применение не удваивает schema effects; sequence/constraints/functions/triggers учтены по mapping.",
+      "requiredEvidence": "Manifest tool/SQL/hash/schema inventory и targeted DB assertions; если schema-дельты нет — явное «неприменимо», не ложный PASS миграции.",
+      "classification": "partial",
+      "evidenceRefs": [
+        "lifecycle",
+        "generation",
+        "migration",
+        "migrationRepeat",
+        "icu"
+      ],
+      "covered": "UUID, >safe-int bigint, microseconds with ordering, JSONB/NULL and prepared reuse proved. Real generated batches and FORCE/minimum privileges verified, old earlier repeat log exists. Current full-chain sequence/constraint/function/trigger inventory and latest-chain repeat evidence are not in the cited report.",
+      "missingOwn": [
+        "Document exact current generated chain/hash inventory including explicit empty categories for sequences/functions/triggers where true; reconcile known catalog checks and read-only synthetic schema catalog. Verify latest already-applied frozen chain idempotence only if earlier repeat cannot be tied to it, with supervisor-approved runtime; no new migration/table solely for acceptance."
+      ],
+      "downstreamObligations": [
+        "V3 001-016 live-data equivalence, import/export and real migration/cutover are091/092 and explicitly excluded here."
+      ]
+    },
+    {
+      "id": "AC9",
+      "criterion": "Regression post-commit",
+      "observableRequirement": "Rollback не публикует событие; успешная транзакция допускает только agreed post-commit signal. Foundation не выполняет provider calls и не теряет distinct version/generation semantics MB4-019.",
+      "requiredEvidence": "Contract/fault evidence и явная передача durable delivery проверки MB4-047/048.",
+      "classification": "covered",
+      "evidenceRefs": [
+        "transaction",
+        "fault",
+        "platformWrite"
+      ],
+      "covered": "Foundation has no event publisher/provider dependency. Its only completion signal is fulfilled run/activate promise after known COMMIT; rollback/unknown paths reject. Savepoint result explicitly staged; committed return invalidates scope. Existing real DB rollback, swallowed-SQL and ack-loss tests establish these paths; static source proof shows no before-commit publication hook.",
+      "missingOwn": [],
+      "downstreamObligations": [
+        "Durable events/inbox/outbox/provider effect delivery/recovery are explicitly047/048. No new event bus or provider tests needed for020."
+      ]
+    }
+  ],
+  "evidence": {
+    "tenant": {
+      "path": "prog/.cache/messagebox-v4/MB4-020/continuation-20261111-tenant-repository-2/summary.json",
+      "sha256": "a40a1fce44dee024332e8bab5f22c33a64df3a17c2e72cd3b1d9a7cbc9ac9d07",
+      "status": "PASS",
+      "cases": 4,
+      "sourceHashes": {
+        "apps/api/src/platform/database/tenant-repository.spec.ts": "0e48590f65a4ea278a33eb5a8d7956701152b368e733eedaff21c694cf6959a3",
+        "apps/api/test/fixtures/database.ts": "8ce678ec8ed1e1ef8b79b53d21dcbc34c2135a66c22b1163c019c9ec4bf1bebd",
+        "apps/api/src/platform/database/transaction-runner.adapter.ts": "665f5e761b3e39dda9b936c30de126c524fe081661ea422b4117b2a9e024d05b",
+        "apps/api/src/platform/database/tenant-admission.ts": "ae7819184a08608eb1839dc64bb272efde5a8dd02661ea601f032da4594a43d3",
+        "apps/api/src/platform/database/advisory-lock.adapter.ts": "70ef0eaaac191f58155db2c7b3b3f116f4b6da9fc175e7fc19b2c981430b17eb",
+        "apps/api/src/platform/database/transaction-runner.ts": "0e75c7beb84e36b9c383d9182584f050940badbd8528ee6e3dfafc514ec91371",
+        "apps/api/src/shared/domain/domain-error.ts": "b5370245f922a0996e7c6f0ae7658865a269c8b1bf4da9a2553ad305f839614c",
+        "apps/api/src/platform/database/transaction-scope.ts": "1998f152c0517ee4dc8c1fb7f6bd2cd383a4ecf75c7586c9b98782c55e2698af",
+        "apps/api/src/platform/database/transaction.ts": "d6a33ea56e0611e3786422c21034930be261e51701514b7bc788d9c5dc32eb6f",
+        "docker/verification/messagebox-result.mjs": "7a29941e67f1a30ec7f2b420377f4c44b1aad0c0e379f559b9caa79d198dd1d0",
+        "docker/verification/messagebox-provenance.mjs": "9b9bc692bb39790dbaf0509f4cf6475b88d3b3a0f697372d9dffaeebef53efce",
+        "docker/verification/messagebox-canonical.mjs": "dc81c73f3c27bac33e6da8c92916f991c6d06749452c4e4e3941fa66abe31dbc"
+      },
+      "currentSourceDrift": []
+    },
+    "transaction": {
+      "path": "prog/.cache/messagebox-v4/MB4-020/continuation-20261111-transaction-2/summary.json",
+      "sha256": "f25d3f9410a62a0cbc294fe0914a1702923f7507f9b19a9cd62e154c57678ece",
+      "status": "PASS",
+      "cases": 12,
+      "sourceHashes": {
+        "apps/api/src/platform/database/transaction.spec.ts": "ea7fa3f3d4161013163448e6c4de0a3901dd3d4c86ccc38124db038192d0d12f",
+        "apps/api/src/platform/database/advisory-lock.adapter.ts": "70ef0eaaac191f58155db2c7b3b3f116f4b6da9fc175e7fc19b2c981430b17eb",
+        "apps/api/src/platform/database/transaction-runner.ts": "0e75c7beb84e36b9c383d9182584f050940badbd8528ee6e3dfafc514ec91371",
+        "apps/api/src/shared/domain/domain-error.ts": "b5370245f922a0996e7c6f0ae7658865a269c8b1bf4da9a2553ad305f839614c",
+        "apps/api/src/platform/database/transaction-scope.ts": "1998f152c0517ee4dc8c1fb7f6bd2cd383a4ecf75c7586c9b98782c55e2698af",
+        "apps/api/src/platform/database/transaction-runner.adapter.ts": "665f5e761b3e39dda9b936c30de126c524fe081661ea422b4117b2a9e024d05b",
+        "apps/api/src/platform/database/tenant-admission.ts": "ae7819184a08608eb1839dc64bb272efde5a8dd02661ea601f032da4594a43d3",
+        "apps/api/src/platform/database/transaction.ts": "d6a33ea56e0611e3786422c21034930be261e51701514b7bc788d9c5dc32eb6f",
+        "apps/api/test/fixtures/database.ts": "8ce678ec8ed1e1ef8b79b53d21dcbc34c2135a66c22b1163c019c9ec4bf1bebd",
+        "docker/verification/messagebox-result.mjs": "7a29941e67f1a30ec7f2b420377f4c44b1aad0c0e379f559b9caa79d198dd1d0",
+        "docker/verification/messagebox-provenance.mjs": "9b9bc692bb39790dbaf0509f4cf6475b88d3b3a0f697372d9dffaeebef53efce",
+        "docker/verification/messagebox-canonical.mjs": "dc81c73f3c27bac33e6da8c92916f991c6d06749452c4e4e3941fa66abe31dbc"
+      },
+      "currentSourceDrift": []
+    },
+    "fault": {
+      "path": "prog/.cache/messagebox-v4/MB4-020/continuation-20261111-transaction-fault-2/summary.json",
+      "sha256": "54464660651846c7387a178826bab15454274528e9d7affd685d36e0f14cd280",
+      "status": "PASS",
+      "cases": 4,
+      "sourceHashes": {
+        "apps/api/src/platform/database/transaction-fault.spec.ts": "5881371653d255224db1b767424e4024c9dd26cb28118fddaa318fbf76f54a76",
+        "apps/api/test/fixtures/database.ts": "8ce678ec8ed1e1ef8b79b53d21dcbc34c2135a66c22b1163c019c9ec4bf1bebd",
+        "apps/api/src/platform/database/transaction-runner.adapter.ts": "665f5e761b3e39dda9b936c30de126c524fe081661ea422b4117b2a9e024d05b",
+        "apps/api/src/platform/database/tenant-admission.ts": "ae7819184a08608eb1839dc64bb272efde5a8dd02661ea601f032da4594a43d3",
+        "apps/api/src/platform/database/advisory-lock.adapter.ts": "70ef0eaaac191f58155db2c7b3b3f116f4b6da9fc175e7fc19b2c981430b17eb",
+        "apps/api/src/platform/database/transaction-runner.ts": "0e75c7beb84e36b9c383d9182584f050940badbd8528ee6e3dfafc514ec91371",
+        "apps/api/src/shared/domain/domain-error.ts": "b5370245f922a0996e7c6f0ae7658865a269c8b1bf4da9a2553ad305f839614c",
+        "apps/api/src/platform/database/transaction-scope.ts": "1998f152c0517ee4dc8c1fb7f6bd2cd383a4ecf75c7586c9b98782c55e2698af",
+        "apps/api/src/platform/database/transaction.ts": "d6a33ea56e0611e3786422c21034930be261e51701514b7bc788d9c5dc32eb6f",
+        "docker/verification/messagebox-result.mjs": "7a29941e67f1a30ec7f2b420377f4c44b1aad0c0e379f559b9caa79d198dd1d0",
+        "docker/verification/messagebox-provenance.mjs": "9b9bc692bb39790dbaf0509f4cf6475b88d3b3a0f697372d9dffaeebef53efce",
+        "docker/verification/messagebox-canonical.mjs": "dc81c73f3c27bac33e6da8c92916f991c6d06749452c4e4e3941fa66abe31dbc"
+      },
+      "currentSourceDrift": []
+    },
+    "lifecycle": {
+      "path": "prog/.cache/messagebox-v4/MB4-020/continuation-20261111-lifecycle-3/summary.json",
+      "sha256": "63822c36ef3cc28e5e68cb1858841ddfa23b52ae7fc0723c346711c657dfd39f",
+      "status": "PASS",
+      "cases": 8,
+      "sourceHashes": {
+        "apps/api/src/platform/database/database.module.spec.ts": "0435347b3699f87ccb42573cb52595636c67b3cc06086e02c74606ce62855870",
+        "apps/api/src/platform/config/app-config.ts": "06b52115966bc7973ce9824b9b5e920edc4b1fa28c06ed25656cfa08da5533f2",
+        "apps/api/src/platform/config/env.schema.ts": "b71426dd7a35bac13423318fde96354a636b6c20f445f76dcba654f9fa5f339c",
+        "apps/api/test/fixtures/database.ts": "8ce678ec8ed1e1ef8b79b53d21dcbc34c2135a66c22b1163c019c9ec4bf1bebd",
+        "apps/api/src/platform/database/transaction-runner.adapter.ts": "665f5e761b3e39dda9b936c30de126c524fe081661ea422b4117b2a9e024d05b",
+        "apps/api/src/platform/database/tenant-admission.ts": "ae7819184a08608eb1839dc64bb272efde5a8dd02661ea601f032da4594a43d3",
+        "apps/api/src/platform/database/advisory-lock.adapter.ts": "70ef0eaaac191f58155db2c7b3b3f116f4b6da9fc175e7fc19b2c981430b17eb",
+        "apps/api/src/platform/database/transaction-runner.ts": "0e75c7beb84e36b9c383d9182584f050940badbd8528ee6e3dfafc514ec91371",
+        "apps/api/src/shared/domain/domain-error.ts": "b5370245f922a0996e7c6f0ae7658865a269c8b1bf4da9a2553ad305f839614c",
+        "apps/api/src/platform/database/transaction-scope.ts": "1998f152c0517ee4dc8c1fb7f6bd2cd383a4ecf75c7586c9b98782c55e2698af",
+        "apps/api/src/platform/database/transaction.ts": "d6a33ea56e0611e3786422c21034930be261e51701514b7bc788d9c5dc32eb6f",
+        "apps/api/src/platform/database/database.module.ts": "feaa67076ad07b66d6ce08d5487cd47894064644df5f7813a894ca9b93d59a8b",
+        "apps/api/src/platform/database/platform-control.providers.ts": "6f0da737e8558da7f39ed7e922e201534c95a4030e66791eeb5ffa7adea91119",
+        "apps/api/src/platform/database/platform-workspace-lifecycle.ts": "17b07a20d1c6dc40b6439c2b1a1b9bc2370a86a304413dc33b796a8bf54b05e8",
+        "apps/api/src/platform/database/platform-control.ts": "6c9accfea96f387c5b5781ce318b8cb70e94ab0e76cac3e0b2f121fe3e351da1",
+        "apps/api/src/platform/database/platform-workspace-lifecycle.adapter.ts": "dfde8897f81fd12a27a9aebe2694a8ad34a756b6337c4154460bcdaeca0902be",
+        "apps/api/src/platform/database/platform-control.adapter.ts": "2eef0e98ad81fce2a8a3a8ec44aa4abb14fc7e503a95ca43440c2bed37845ed3",
+        "apps/api/src/platform/database/control-operation.ts": "b25d06f59988d678235a712d5e4b84ec3c487a12a487f985d8051b36a5aacfa5",
+        "apps/api/src/platform/database/platform-provisioning.adapter.ts": "552799d88d4b3717f0be6e1bf173608bed38962cf459580d552efe77bec4d203",
+        "apps/api/src/platform/database/platform-provisioning.ts": "a130d16d354e6324211ef0c547c28b5ef01ee5e6cde1798e2899bd8dcaa23d4b",
+        "apps/api/src/platform/database/platform-completion.adapter.ts": "635ce716229cc719f3870694a4519c2c5e163a79d047c0d4f8e53f402cbcf240",
+        "apps/api/src/platform/database/control-write.transaction.ts": "76ed05543e51e0519b4be2c337e79c650f59fe901501ab595686ddc9aaa52ea6",
+        "apps/api/src/platform/database/platform-lookup.adapter.ts": "1c4623cb500c862b777d2e3a12fdfc7961bed990a46ddd1c1fc54433abdce942",
+        "apps/api/src/platform/database/control-operation.adapter.ts": "00b3ef2ac70a511ac3cb2aeac59f0a29748ac263a7fa0b8362d79fcb74342aaf",
+        "apps/api/src/platform/database/local-session-termination.ts": "7194035195ce191a9f1c510d0a5121563af93dbe77cba4b41168fd92c07d297e",
+        "apps/api/src/platform/database/local-session-termination.adapter.ts": "70395d8c30f609e28a1fcc5487ee6e5688e93dedbd0aa015447d79e6115d5a42",
+        "apps/api/src/platform/database/bootstrap-control.ts": "f6713f88c343d0a21ddbbdb4cfda824b0bf507e06280daf1a147f951bb0b22c4",
+        "apps/api/src/platform/database/bootstrap-control.adapter.ts": "10f32382248cec88f36279ab85a7102583f6116f6a9c698601fd5e70fa12e856",
+        "apps/api/src/platform/database/local-session-activation.ts": "2f6e0619a9485e76f7695f032c1a5313fdbfb39d7eba24139adfed4e2865b24d",
+        "apps/api/src/platform/database/local-session-activation.adapter.ts": "88e51fc1fce55e91bd433a1384a39a3d4312671e7e39464ffdfb42660d555489",
+        "apps/api/src/platform/database/control-write.ts": "c0d9b119e3462566bcf9ed67a0be2989e9407ad3eda95e93e89e50f0056393ca",
+        "apps/api/src/platform/database/control-write.adapter.ts": "ec4b006eac695eda7eecdfca18616eec569184c39b698133d2f37b81673b44b6",
+        "apps/api/src/platform/config/config.module.ts": "5b7f19fae3dbac59f86d1f079b71c21eeb06acde1b3c1327ab30f481ddb02a55",
+        "apps/api/src/platform/health/readiness.port.ts": "058a5529dc100c43e0861c3bc2875cb7d34e3c397d62f2250bf70a0258ff7318",
+        "docker/verification/messagebox-result.mjs": "7a29941e67f1a30ec7f2b420377f4c44b1aad0c0e379f559b9caa79d198dd1d0",
+        "docker/verification/messagebox-provenance.mjs": "9b9bc692bb39790dbaf0509f4cf6475b88d3b3a0f697372d9dffaeebef53efce",
+        "docker/verification/messagebox-canonical.mjs": "dc81c73f3c27bac33e6da8c92916f991c6d06749452c4e4e3941fa66abe31dbc"
+      },
+      "currentSourceDrift": [
+        "apps/api/src/platform/database/platform-control.providers.ts",
+        "apps/api/src/platform/database/platform-control.adapter.ts"
+      ]
+    },
+    "platformWrite": {
+      "path": "prog/.cache/messagebox-v4/MB4-020/platform-executor-20261111-2/summary.json",
+      "sha256": "861c8170d1dc6764214a7ba8d64a574cc0b945c1fc3d7c2bf37224fd522f3c2e",
+      "status": "PASS",
+      "cases": 21,
+      "sourceHashes": {
+        "apps/api/test/integration/platform-auth-write.spec.ts": "6454f38476abc9049f101496bfd864d4dd2a76f0ecf52852f61e8d5637d584cc",
+        "apps/api/test/fixtures/database.ts": "8ce678ec8ed1e1ef8b79b53d21dcbc34c2135a66c22b1163c019c9ec4bf1bebd",
+        "apps/api/src/platform/database/transaction-runner.adapter.ts": "665f5e761b3e39dda9b936c30de126c524fe081661ea422b4117b2a9e024d05b",
+        "apps/api/src/platform/database/tenant-admission.ts": "ae7819184a08608eb1839dc64bb272efde5a8dd02661ea601f032da4594a43d3",
+        "apps/api/src/platform/database/advisory-lock.adapter.ts": "70ef0eaaac191f58155db2c7b3b3f116f4b6da9fc175e7fc19b2c981430b17eb",
+        "apps/api/src/platform/database/transaction-runner.ts": "0e75c7beb84e36b9c383d9182584f050940badbd8528ee6e3dfafc514ec91371",
+        "apps/api/src/shared/domain/domain-error.ts": "b5370245f922a0996e7c6f0ae7658865a269c8b1bf4da9a2553ad305f839614c",
+        "apps/api/src/platform/database/transaction-scope.ts": "1998f152c0517ee4dc8c1fb7f6bd2cd383a4ecf75c7586c9b98782c55e2698af",
+        "apps/api/src/platform/database/transaction.ts": "d6a33ea56e0611e3786422c21034930be261e51701514b7bc788d9c5dc32eb6f",
+        "apps/api/test/fixtures/platform-auth-write.ts": "39e465be48201f5a9ccb8d20bc0e5ced7481bb0af28bc341eb3ff94e46612adf",
+        "apps/api/src/platform/database/platform-control.adapter.ts": "09f0bce07070bc784835210c4fa7ec913fc8a52f760d7b3d97c67744fe29b5d0",
+        "apps/api/src/platform/database/platform-session-write.validation.ts": "6d38a79feff99c5a5967f773529bdeae302d3f4937ca8cfd2a03062f86e2458d",
+        "apps/api/src/platform/database/platform-control.ts": "6c9accfea96f387c5b5781ce318b8cb70e94ab0e76cac3e0b2f121fe3e351da1",
+        "apps/api/src/platform/database/control-operation.ts": "b25d06f59988d678235a712d5e4b84ec3c487a12a487f985d8051b36a5aacfa5",
+        "apps/api/src/platform/database/platform-session-write.adapter.ts": "cb8ff2a7841540ea9856c2baf89a13945304414e5892315de8a7ef37d5104d77",
+        "apps/api/src/platform/database/platform-session-write.ts": "3c770773b2f3b53e0dd6ba2cd6ab42569103ead9312dde88691fca40dcb54d7a",
+        "apps/api/src/platform/database/platform-provisioning.ts": "a130d16d354e6324211ef0c547c28b5ef01ee5e6cde1798e2899bd8dcaa23d4b",
+        "apps/api/src/platform/database/control-write.transaction.ts": "76ed05543e51e0519b4be2c337e79c650f59fe901501ab595686ddc9aaa52ea6",
+        "apps/api/src/modules/identity/infrastructure/persistence/platform-session-lookup.ts": "ae9b58a3660d8e7df414c413f5d455dc400ca2fab984832aefc5256e5da3b30b",
+        "apps/api/src/modules/identity/domain/local-auth.ts": "26571588f8c16315b96c979168201d9d65e3bd14873d6f19d4401432080ddd33",
+        "docker/verification/messagebox-result.mjs": "7a29941e67f1a30ec7f2b420377f4c44b1aad0c0e379f559b9caa79d198dd1d0",
+        "docker/verification/messagebox-provenance.mjs": "9b9bc692bb39790dbaf0509f4cf6475b88d3b3a0f697372d9dffaeebef53efce",
+        "docker/verification/messagebox-canonical.mjs": "dc81c73f3c27bac33e6da8c92916f991c6d06749452c4e4e3941fa66abe31dbc"
+      },
+      "currentSourceDrift": []
+    },
+    "provisioning": {
+      "path": "prog/.cache/messagebox-v4/MB4-020/platform-executor-provisioning-20261111-1/summary.json",
+      "sha256": "dfea6b037b7e1545f07325aa5d7d0dd130614f0be2966ccda967b02b3237f7b1",
+      "status": "PASS",
+      "cases": 12,
+      "sourceHashes": {
+        "apps/api/test/integration/platform-provisioning-technical.spec.ts": "9571682469def673422f81fd6e15fa285bacda2c7f151ade9a0a6500bed8fb7b",
+        "apps/api/test/fixtures/database.ts": "8ce678ec8ed1e1ef8b79b53d21dcbc34c2135a66c22b1163c019c9ec4bf1bebd",
+        "apps/api/src/platform/database/transaction-runner.adapter.ts": "665f5e761b3e39dda9b936c30de126c524fe081661ea422b4117b2a9e024d05b",
+        "apps/api/src/platform/database/tenant-admission.ts": "ae7819184a08608eb1839dc64bb272efde5a8dd02661ea601f032da4594a43d3",
+        "apps/api/src/platform/database/advisory-lock.adapter.ts": "70ef0eaaac191f58155db2c7b3b3f116f4b6da9fc175e7fc19b2c981430b17eb",
+        "apps/api/src/platform/database/transaction-runner.ts": "0e75c7beb84e36b9c383d9182584f050940badbd8528ee6e3dfafc514ec91371",
+        "apps/api/src/shared/domain/domain-error.ts": "b5370245f922a0996e7c6f0ae7658865a269c8b1bf4da9a2553ad305f839614c",
+        "apps/api/src/platform/database/transaction-scope.ts": "1998f152c0517ee4dc8c1fb7f6bd2cd383a4ecf75c7586c9b98782c55e2698af",
+        "apps/api/src/platform/database/transaction.ts": "d6a33ea56e0611e3786422c21034930be261e51701514b7bc788d9c5dc32eb6f",
+        "apps/api/src/modules/workspaces/infrastructure/platform-provisioning-adapter.ts": "97fd2ba7fbc1f1a38f22ae325cba798904842b866e559fdc898dc49f4e2450e7",
+        "apps/api/src/platform/database/platform-control.ts": "6c9accfea96f387c5b5781ce318b8cb70e94ab0e76cac3e0b2f121fe3e351da1",
+        "apps/api/src/platform/config/app-config.ts": "06b52115966bc7973ce9824b9b5e920edc4b1fa28c06ed25656cfa08da5533f2",
+        "apps/api/src/platform/config/env.schema.ts": "b71426dd7a35bac13423318fde96354a636b6c20f445f76dcba654f9fa5f339c",
+        "apps/api/src/modules/workspaces/application/platform-provisioning-ledger.ts": "779660f08a265cec9f67d508e10ebd52a24fcf0192ff21b60b2ab9c2ca4640d1",
+        "apps/api/src/modules/workspaces/domain/platform-provisioning.ts": "fb0d6ea1fa82d9751002aa2399abde60e9602e04c9af1391a598a415d1d87b9e",
+        "apps/api/src/modules/workspaces/infrastructure/persistence/platform-provisioning.mapper.ts": "25160a0bea6c8e04d60b5a7c0a63312c1f8ea2f16484274fdde339d7184eb9c4",
+        "apps/api/src/modules/workspaces/infrastructure/provisioning-fingerprint.ts": "792cb2cf2846f29589a797e8f71965b2f63df3302cbd20b03125d8b6dbcf1def",
+        "apps/api/src/platform/database/platform-control.adapter.ts": "09f0bce07070bc784835210c4fa7ec913fc8a52f760d7b3d97c67744fe29b5d0",
+        "apps/api/src/platform/database/platform-session-write.validation.ts": "6d38a79feff99c5a5967f773529bdeae302d3f4937ca8cfd2a03062f86e2458d",
+        "apps/api/src/platform/database/control-operation.ts": "b25d06f59988d678235a712d5e4b84ec3c487a12a487f985d8051b36a5aacfa5",
+        "apps/api/src/platform/database/platform-completion.adapter.ts": "635ce716229cc719f3870694a4519c2c5e163a79d047c0d4f8e53f402cbcf240",
+        "apps/api/src/platform/database/platform-provisioning.ts": "a130d16d354e6324211ef0c547c28b5ef01ee5e6cde1798e2899bd8dcaa23d4b",
+        "apps/api/src/platform/database/platform-provisioning.adapter.ts": "552799d88d4b3717f0be6e1bf173608bed38962cf459580d552efe77bec4d203",
+        "apps/api/src/platform/database/control-write.transaction.ts": "76ed05543e51e0519b4be2c337e79c650f59fe901501ab595686ddc9aaa52ea6",
+        "docker/verification/messagebox-result.mjs": "7a29941e67f1a30ec7f2b420377f4c44b1aad0c0e379f559b9caa79d198dd1d0",
+        "docker/verification/messagebox-provenance.mjs": "9b9bc692bb39790dbaf0509f4cf6475b88d3b3a0f697372d9dffaeebef53efce",
+        "docker/verification/messagebox-canonical.mjs": "dc81c73f3c27bac33e6da8c92916f991c6d06749452c4e4e3941fa66abe31dbc"
+      },
+      "currentSourceDrift": []
+    },
+    "migration": {
+      "path": "prog/.cache/messagebox-v4/MB4-020/migration-verification-026_039_006.json",
+      "sha256": "697f7a700eb369567fc462cfb05aecc0dd576e8fd37f60a95f30611f5e121261"
+    },
+    "generation": {
+      "path": "prog/.cache/messagebox-v4/MB4-020/generated-batch-026_039_006.json",
+      "sha256": "988b01e025353275d15d48055864ec2e08c39d757b395fc6fd0d6b5a86f544d8"
+    },
+    "migrationRepeat": {
+      "path": "prog/.cache/messagebox-v4/MB4-020/migration-repeat.log",
+      "sha256": "e97d44d36301be5e6b4c93d7e879a0a5c9295938bb6502da36e0ae43934a87d4"
+    },
+    "icu": {
+      "path": "prog/.cache/messagebox-v4/MB4-020/icu-probe.json",
+      "sha256": "28748d60b5af06ec62cce029aede7336e573228511fdd9f2e467d646ec1b7b3f"
+    },
+    "errorsHistorical": {
+      "path": "prog/.cache/messagebox-v4/MB4-017/resume017-source-errors-20261109-1/summary.json",
+      "sha256": "eab4e6093226827b4ef7d9d2057f48b4e9e15ca04de62b1709c10ffc9702c00e"
+    },
+    "accessRaceHistorical": {
+      "path": "prog/.cache/messagebox-v4/MB4-027/astra027-race-2/summary.json",
+      "sha256": "c280cfa1c7b489eb1ce22a05ad4cabf378b801d91f4e190e9b78709f8ead7949"
+    }
+  },
+  "currentSourceHashes": [
+    {
+      "path": "prog/apps/api/src/platform/database/transaction-runner.adapter.ts",
+      "sha256": "665f5e761b3e39dda9b936c30de126c524fe081661ea422b4117b2a9e024d05b"
+    },
+    {
+      "path": "prog/apps/api/src/platform/database/transaction.ts",
+      "sha256": "d6a33ea56e0611e3786422c21034930be261e51701514b7bc788d9c5dc32eb6f"
+    },
+    {
+      "path": "prog/apps/api/src/platform/database/transaction-scope.ts",
+      "sha256": "1998f152c0517ee4dc8c1fb7f6bd2cd383a4ecf75c7586c9b98782c55e2698af"
+    },
+    {
+      "path": "prog/apps/api/src/platform/database/transaction-runner.ts",
+      "sha256": "0e75c7beb84e36b9c383d9182584f050940badbd8528ee6e3dfafc514ec91371"
+    },
+    {
+      "path": "prog/apps/api/src/platform/database/platform-session-write.adapter.ts",
+      "sha256": "cb8ff2a7841540ea9856c2baf89a13945304414e5892315de8a7ef37d5104d77"
+    },
+    {
+      "path": "prog/apps/api/src/platform/database/control-write.transaction.ts",
+      "sha256": "76ed05543e51e0519b4be2c337e79c650f59fe901501ab595686ddc9aaa52ea6"
+    },
+    {
+      "path": "prog/apps/api/src/platform/http/errors.ts",
+      "sha256": "9b346eb251a5f9f6279d64c469d02d625f69d8093450e4d0c6e22066ebd44b7e"
+    },
+    {
+      "path": "prog/apps/api/src/platform/http/errors.spec.ts",
+      "sha256": "6ba889a1dbf42d9545fd9252defd1a8341f792cd9acdb4460cc2a509326819ed"
+    },
+    {
+      "path": "prog/apps/api/drizzle.config.ts",
+      "sha256": "2d955eb05ab5393d2f0aae52f356804fc4c687dda3e9cf34b22fd7457726c817"
+    },
+    {
+      "path": "prog/scripts/database/migrate.mjs",
+      "sha256": "63f8b4f533689521a94956541d945fb15cec2f18543d553a1b76c43d69baa6e9"
+    },
+    {
+      "path": "prog/scripts/database/generate.mjs",
+      "sha256": "7533fcde5a390ed219db5f7e8f1c166890edff9cb6bde6119301396b9bd46d3e"
+    }
+  ],
+  "auditCapabilities": [
+    {
+      "id": "INT-001",
+      "classification": "covered_foundation_scope",
+      "refs": [
+        "tenant",
+        "transaction",
+        "provisioning"
+      ],
+      "own": "A/B namespace/RLS/no copying/atomicity proven within technical fixtures.",
+      "downstream": "Create A/B through full platform admin, full V3 service and additional-access UI remain023/024/025 and feature acceptance; explicitly not prerequisite for020."
+    },
+    {
+      "id": "OPS-001",
+      "classification": "partial",
+      "refs": [
+        "lifecycle",
+        "generation",
+        "migration",
+        "icu"
+      ],
+      "ownRemaining": "Current chain and sequence/constraint/function/trigger mapping and latest repeat linkage, as AC8. Scalar preservation already demonstrated; do not repeat unchanged cases.",
+      "downstream": "Real V3 data migration and cutover excluded."
+    },
+    {
+      "id": "TARGET-007",
+      "classification": "partial",
+      "refs": [
+        "tenant",
+        "transaction",
+        "platformWrite"
+      ],
+      "ownRemaining": "AC3/4/5 proof gaps; actual foundational locks/context already implemented. Schema ownership is distinct from tenant binding.",
+      "downstream": "Subscriptions/media/search/export/background/iframe implementations do not gate020 once own matrix is closed."
+    }
+  ],
+  "minimalRemainingOwnWork": {
+    "productionImplementation": "No demonstrated missing production implementation from reconciliation; add only proof gaps and fix a concrete defect if those checks expose one.",
+    "newProposedSpec": "apps/api/test/integration/persistence-acceptance.spec.ts",
+    "proposedCases": [
+      "Two authority revision/effect race orderings on actual synthetic DB",
+      "Exactly-one-success same expected-version CAS with rollback of losing effects",
+      "Stale-generation no state change",
+      "Concurrent A/B and failed-A-to-B pooled selector cleanup",
+      "Sanitized transport/log fault assertion only if no exact existing owner evidence can be adopted"
+    ],
+    "fixture": "Reuse apps/api/test/fixtures/database.ts without changing its schema/production roles; technical amount/payload fields sufficient. Test-local owner registration and states stay in named spec; request helper split only if size limit requires.",
+    "documentaryArtifact": "execution-run/continuation-20261111/MB4-020-schema-acceptance.json",
+    "migrationCheck": "Read-only catalog/manifest reconciliation first; any latest fully-applied-chain replay requires serial approved runtime and verified complete migration freeze. No handwritten SQL/migration or live data.",
+    "quality": "Scoped type/lint for actual new delta; broad API lint only after external fixes. Old unchanged successful cases are retained, not rerun merely for freshness."
+  },
+  "nonGatesFor020": [
+    "Platform auth full HTTP/UI composition026 beyond technical executor",
+    "Full provider parity/messaging workflows",
+    "Real migration/cutover",
+    "Durable delivery047/048",
+    "Global full-product quality gate unrelated module errors"
+  ],
+  "decisionNeeded": "Approve exact new acceptance spec and schema report/runtime window, or supply current owner evidence that closes named proof gaps. No silent waiver of AC3/4/5/6/8.",
+  "limitations": "Historical evidence hashes are immutable references; current source hash list and per-summary currentSourceDrift explicitly distinguish tested snapshot from current closure. Technical tests are not a claim of complete owning business authorization."
+}

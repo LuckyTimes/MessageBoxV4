@@ -1,0 +1,175 @@
+{
+  "task": "MB4-020",
+  "stage": "finite identity terminal executor readiness",
+  "status": "READY_FOR_SERIALIZED_SOURCE_RUNTIME_LEASE",
+  "taskComplete": false,
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "sshHost": "taskstree-local",
+  "agent": "/root/ssh_mb4_020",
+  "createdAt": "2026-11-11T17:10:21.077239+00:00",
+  "authorization": "Read-only analysis plus this own report only; no source/test/runtime lease. MB4-033 source/runtime owner.",
+  "priorFoundation": "Accepted foundation checks are preserved; no blanket rerun or attempt reset.",
+  "instructions": {
+    "read": [
+      "/home/vladimir/AGENTS.md",
+      "prog/AGENTS.md"
+    ],
+    "nestedInstructions": "None under platform or test paths",
+    "playbooks": "v3/v3.1 absent in root and prog",
+    "shell": "/bin/sh",
+    "login": false
+  },
+  "acceptedInputs": [
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/completion-20261111/MB4-020-terminal-abi-proposal.json",
+      "sha256": "ad13e3383c8e5bacbe7d6c94fad69d338f610fdd5aa93c8e873394cc6805e8ab"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/completion-20261111/MB4-020-terminal-decision.json",
+      "sha256": "3817632e9b3f28f33faca4dd48911fd02af19e879572ad421c4119ede015337b"
+    }
+  ],
+  "currentSourceInputs": [
+    {
+      "path": "prog/apps/api/src/platform/database/local-session-termination.ts",
+      "sha256": "7194035195ce191a9f1c510d0a5121563af93dbe77cba4b41168fd92c07d297e",
+      "matchesApprovedProposal": true
+    },
+    {
+      "path": "prog/apps/api/src/platform/database/local-session-termination.adapter.ts",
+      "sha256": "70395d8c30f609e28a1fcc5487ee6e5688e93dedbd0aa015447d79e6115d5a42",
+      "matchesApprovedProposal": true
+    },
+    {
+      "path": "prog/apps/api/src/platform/database/transaction-runner.adapter.ts",
+      "sha256": "665f5e761b3e39dda9b936c30de126c524fe081661ea422b4117b2a9e024d05b",
+      "matchesApprovedProposal": true
+    },
+    {
+      "path": "prog/apps/api/src/platform/database/database.module.ts",
+      "sha256": "feaa67076ad07b66d6ce08d5487cd47894064644df5f7813a894ca9b93d59a8b",
+      "matchesApprovedProposal": true
+    },
+    {
+      "path": "prog/apps/api/src/platform/database/transaction.ts",
+      "sha256": "d6a33ea56e0611e3786422c21034930be261e51701514b7bc788d9c5dc32eb6f",
+      "matchesApprovedProposal": true
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/infrastructure/persistence/local-auth.table.ts",
+      "sha256": "b0db46c1c6efa99f2a775088cb9cb6ca76e06d63b6405108a13b8daed1d98ca8",
+      "matchesApprovedProposal": true
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/infrastructure/persistence/drizzle-local-auth.repository.ts",
+      "sha256": "ad3f5d77826afd0e43e84f6d79911ab44d51cab85d1a0267dfeb918998519c41",
+      "matchesApprovedProposal": true
+    }
+  ],
+  "ownedPaths": [
+    {
+      "path": "prog/apps/api/src/platform/database/identity-terminal-mutation.ts",
+      "exists": false,
+      "action": "create"
+    },
+    {
+      "path": "prog/apps/api/src/platform/database/identity-terminal-mutation.adapter.ts",
+      "exists": false,
+      "action": "create"
+    },
+    {
+      "path": "prog/apps/api/src/platform/database/database.module.ts",
+      "exists": true,
+      "action": "update DI providers/exports only"
+    },
+    {
+      "path": "prog/apps/api/test/integration/identity-terminal-mutation.spec.ts",
+      "exists": false,
+      "action": "create"
+    }
+  ],
+  "remainingImplementation": [
+    "Create abstract Workflow/Registration/Port declarations with accepted resolve/sessionDigest/revalidate/execute/synchronous finish ABI.",
+    "Create pinned registration and dedicated private runner/verifier; claim non-null object intent synchronously in WeakSet before resolve/await and permanently retire it.",
+    "Capture immutable tenant/actor binding and original lowercase hex64 digest, assert stable resolve/digest, same live scope, childActive=false and exact exclusive rank10 tenant-authority fence on both verifier calls.",
+    "Set only transaction-local terminate and original digest; invoke owning revalidation then work; default one attempt with no replay, callback or generic privileged escape hatch.",
+    "Defensively call synchronous finish exactly once for claimed invocation; a finish exception emits constant safe diagnostic and cannot mask known commit, original failure or CommitUnknownError. Duplicate rejection never calls finish.",
+    "Add DI registration/port factories and exports to DatabaseModule; preserve ordinary runner, local activation/termination, RLS/schema/grants.",
+    "Implement meaningful finite executor + real application-role RLS/fault checks under accepted test path; full025/026 integration remains their owners."
+  ],
+  "lineBudget": {
+    "databaseModuleLines": 272,
+    "limit": 300,
+    "assessment": "Minimal DI delta should fit; if necessary request an explicit providers split path before exceeding scope/limit."
+  },
+  "plannedChecks": [
+    {
+      "owner": "020",
+      "case": "real DB successful finite transaction",
+      "assert": "same backend/scope; exact current session revoke and technical effect atomic; revalidate called before/after work; no returned success before known COMMIT"
+    },
+    {
+      "owner": "020",
+      "case": "actual application-role RLS",
+      "assert": "terminate permits own digest UPDATE only; wrong same-tenant token untouched; foreign-tenant token untouched; INSERT under terminate denied; unscoped/ordinary session UPDATE denied; unchanged catalog/grants"
+    },
+    {
+      "owner": "020",
+      "case": "registration/intents",
+      "assert": "missing/replaced registration, forged intent, mutable binding/digest, malformed digest, replay and simultaneous same intent denied before unauthorized writes; duplicate rejection does not finish first running intent"
+    },
+    {
+      "owner": "020",
+      "case": "scope authority",
+      "assert": "copied/closed/expired/aborted scope, different actor/tenant, absent X fence, child scope and a changed second-call scope rejected; no stale continuation writes"
+    },
+    {
+      "owner": "020",
+      "case": "workflow/final-verifier failures",
+      "assert": "throw during execute or final validation rolls back all effects; finish once; scope closed and same connection reuse has empty action/digest/tenant"
+    },
+    {
+      "owner": "020",
+      "case": "commit outcomes and cleanup",
+      "assert": "actual fault-injection harness known rejection versus ACK-loss unknown classification retained; finish throwing cannot mask original rejection/CommitUnknownError or turn acknowledged commit into failure; retired intent cannot run again"
+    },
+    {
+      "owner": "020",
+      "case": "abort during awaited workflow",
+      "assert": "scope becomes unusable, late continuation cannot perform writes/recreate capabilities; finish idempotent; no automatic retries"
+    },
+    {
+      "owner": "020",
+      "case": "targeted unchanged regressions",
+      "assert": "ordinary transaction self-change still rolls back; existing local-auth activation/logout admission still behaves unchanged"
+    },
+    {
+      "owner": "025/026",
+      "case": "full owning integration",
+      "assert": "compiled login->self password/reset/disable/role mutation, exact receipt tamper/replay checks, sole owner and concurrent dual-owner protection, name-only session preservation, suspend/revoke ordered barriers, per-stage SQL rollback, safe HTTP/cookie recovery"
+    }
+  ],
+  "plannedCommands": [
+    "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -C prog test F=apps/api/test/integration/identity-terminal-mutation.spec.ts TASK_ID=MB4-020 RUN_ID=ssh_terminal_1 SEED=MB4-020-terminal-r1'",
+    "Scoped Docker lint/types for changed production and test source, followed by requested composition gate; exact supported recipe selected after lease."
+  ],
+  "checkDependencies": [
+    "Existing generated synthetic DB fixture and nonprivileged runtime role; only inspect/open/start after source/runtime GO.",
+    "Existing transaction-fault.spec.ts fault-injection classification retained as reference; do not rerun unchanged accepted classifications.",
+    "025/026 owning workflows are not needed to prove technical executor with bounded fixture, but required for full self-mutation HTTP acceptance."
+  ],
+  "verification": {
+    "runtimeExecuted": false,
+    "testsExecuted": 0,
+    "sourceChanged": false,
+    "hashMetadataOnly": true
+  },
+  "limitations": [
+    "This report proves readiness only, not implementation or runtime acceptance.",
+    "Cannot start implementation/runtime while MB4-033 owns source/runtime.",
+    "No evidence that actual025/026 integration exists; do not treat executor completion as completion of those tasks.",
+    "No current failing runtime attempt; prior task history preserved.",
+    "rg unavailable on local; grep/find used."
+  ]
+}

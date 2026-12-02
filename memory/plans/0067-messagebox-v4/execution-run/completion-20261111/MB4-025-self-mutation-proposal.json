@@ -1,0 +1,75 @@
+{
+  "task": "MB4-025",
+  "status": "CONCRETE_PROPOSAL_NOT_IMPLEMENTED",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "problem": "Ordinary PostgresTransactionRunner revalidates original cookie authority before COMMIT. Own credential/disable/membership change invalidates that authority, so correct writes roll back. Existing membership-administration self credential case explicitly proves rollback. Existing logout bridge only tolerates session termination while requiring unchanged active membership and original credential/auth/membership revisions, so it cannot safely be reused as-is.",
+  "inputHashes": {
+    "apps/api/src/modules/identity/infrastructure/local-auth-termination.adapter.ts": "f004cbce1ae23144b253b92a1c5e35b5f250cb28b0baf5341911817beb27234d",
+    "apps/api/src/platform/database/local-session-termination.ts": "7194035195ce191a9f1c510d0a5121563af93dbe77cba4b41168fd92c07d297e",
+    "apps/api/src/platform/database/local-session-termination.adapter.ts": "70395d8c30f609e28a1fcc5487ee6e5688e93dedbd0aa015447d79e6115d5a42",
+    "apps/api/src/platform/database/transaction-runner.adapter.ts": "665f5e761b3e39dda9b936c30de126c524fe081661ea422b4117b2a9e024d05b",
+    "apps/api/src/modules/administration/application/membership-http.use-case.ts": "6243da23ea611f7402450c4788644b0ee6774ffd8c744f6f563c8d3d04d13049",
+    "apps/api/src/modules/administration/application/manage-membership.use-case.ts": "0de3092e3cbbaee167129fd3951302346b919adeba5bf46736590217048adc02",
+    "apps/api/src/modules/identity/application/memberships.ts": "4b8bbacbb1072d9b26293fca63d51b24f3f4d27100c2e14fce14c46139b13992",
+    "apps/api/test/integration/membership-administration.spec.ts": "846c681a9aadf898773a25c77ce300a4e11201fde532074a61d7a018f0d3769a"
+  },
+  "design": {
+    "authority": "New finite self-membership terminal executor; do not weaken ordinary verifier, skip final validation, refresh browser-supplied revisions, or expose arbitrary callback/SQL.",
+    "transaction": "Same rank10 tenant-authority exclusive fence, same DB transaction and RLS. Precheck original active session/member/workspace, actual027 membership_update permission, same-tenant selftarget, expectedConfigVersion, eligible owner invariants. Own identity writes, mandatory identity intent, audit event and current-session revoke are atomic.",
+    "receipt": "025 owning IdentitySelfChangeFacade.apply(scope, IdentityUpdate) requires input.userId===asserted binding.actorId, snapshots before/after from actual IdentityFacade, returns safe member plus opaque WeakMap receipt bound to exact live scope and self actor. No caller-supplied expected revisions or terminal success boolean. revalidate(scope,receipt) rereads current member and checks exact own-produced poststate; forged/reused/crossscope receipts denied.",
+    "session": "026 new terminal session facade privately captures original cookie/session/CSRF evidence. It provides original registered local proof for pre-mutation027 checks, original digest for020 finite session-write purpose, and after mutation revokes current session using existing guarded revokePredecessor. Final validation requires original session ID/tokenHash/expiry/tenant/membership IDs and exact expected rowVersion+revoked outcome, plus025 opaque poststate validation and active unchanged workspace. Disabled poststate is allowed only when exact025 receipt proves this same operation produced it; unrelated stale/revoked authority never accepted.",
+    "finalValidation": "020 runner retains pre/post verifier calls. New registered workflow tracks private phase initial/applied, transitions only after all025 mutation/audit/026 revoke steps succeed. Initial uses unchanged active original authority. Applied validates exact poststate receipt and terminal session rather than original active-member condition. Every call checks scope identity and live X fence. Any failure/abort rolls back and invalidates intent/receipt in finally.",
+    "routing": "025 HTTP bridge routes self PATCH through this finite workflow; foreign/nonself continues existing ordinary runner. Terminal revocation only when actual owning before/after authority or credential state differs. Name-only self updates retain existing session semantics. Safe membership response unchanged; after committed terminal revoke expire mb_session cookie. No auto-login/new session. Failed/unknown COMMIT must never publish success; unknown result requires authoritative login/reload and does not blindly replay.",
+    "ownerSafety": "Underlying025 domain/countOtherEligibleOwners remain authoritative and inside same X fence. Self disable succeeds only with another eligible active owner; last-owner denial and dual-owner simultaneous self disables keep one owner. No owner-grant transfer or new reset endpoint."
+  },
+  "ownership": {
+    "MB4-020": {
+      "proposedPaths": [
+        "apps/api/src/platform/database/identity-terminal-mutation.ts",
+        "apps/api/src/platform/database/identity-terminal-mutation.adapter.ts",
+        "apps/api/src/platform/database/database.module.ts",
+        "apps/api/test/integration/identity-terminal-mutation.spec.ts"
+      ],
+      "interface": "IdentityTerminalMutationWorkflow resolve(intent)->TrustedTenantBinding, sessionDigest(intent)->hex64, revalidate(scope,intent)->void, execute(scope,intent)->void; singleton registration rejects replacement; IdentityTerminalMutationPort.execute(intent,signal?) owns private registered runner and X fence. Mirror finite local-session-termination adapter purpose=terminate/digest; ordinary TransactionRunner unchanged. No caller callback or dynamic SQL.",
+      "handoff": "020 approves exact finite ABI before025/026 implementation; verify current session RLS accepts existing terminate purpose. No migration presumed; if privilege catalog needs delta it remains020-owned."
+    },
+    "MB4-026": {
+      "proposedPaths": [
+        "apps/api/src/modules/identity/application/local-membership-terminal-session.facade.ts",
+        "apps/api/src/modules/identity/infrastructure/local-membership-terminal-session.adapter.ts",
+        "apps/api/src/modules/identity/identity.module.ts",
+        "apps/api/src/modules/identity/index.ts",
+        "apps/api/test/integration/local-membership-terminal-session.spec.ts"
+      ],
+      "interface": "prepare(headers)->opaque intent; resolve, originalProof, sessionDigest; revalidateBefore(scope,intent); terminate(scope,intent); revalidateAfter(scope,intent, owning025Receipt); finish(intent). Exact signature finalized with020/025 to keep all evidence opaque and scope bound. Existing DrizzleLocalAuthRepository.findCurrent/revokePredecessor reusable; new repository edits only if precise missing predicate found.",
+      "constraints": "Keep ordinary local auth and logout semantics unchanged; return cookie-expiry decision only after known successful commit. Unknown commit does not resurrect original session."
+    },
+    "MB4-025": {
+      "proposedPaths": [
+        "apps/api/src/modules/identity/application/membership-self-change.facade.ts",
+        "apps/api/src/modules/identity/identity.module.ts",
+        "apps/api/src/modules/identity/index.ts",
+        "apps/api/src/modules/administration/application/self-membership-mutation.use-case.ts",
+        "apps/api/src/modules/administration/application/membership-http.use-case.ts",
+        "apps/api/src/modules/administration/presentation/memberships.controller.ts",
+        "apps/api/src/modules/administration/administration.module.ts",
+        "apps/api/test/integration/membership-self-mutation.spec.ts"
+      ],
+      "scope": "Own scoped poststate receipts; actual027 permission before identity update; mandatory022 audit; register finite administration workflow. Consume026 session facade and020 executor without crossmodule deep imports. Existing intentional rollback spec kept as historical lower-level ordinary-runner baseline, not flipped to PASS for wrong path."
+    }
+  },
+  "tests": [
+    "Real compiled login->own password change commits once; old session/old password fail, new password login works; no secret response/audit.",
+    "Self-disable with second eligible owner commits and own sessions fail; sole-owner rejection is atomic.",
+    "Two owners concurrent self-disable: one commit, other rejected; persisted eligible owner remains.",
+    "Self name-only change keeps session; authority-changing role or disable respects exact current D02 and terminal behavior.",
+    "Concurrent same-config self mutation or reset gives one winner, loser no credential/revision/intent/audit change.",
+    "Actual ordered barriers: session revoke or workspace suspend before authority fence makes request fail; revoke/suspend waiting behind committed mutation applies after it; no stale precommit permission.",
+    "Inject real SQL failure after credential save, identity intent, audit, session revoke separately; all state and owner count roll back, current session remains usable after definite rollback.",
+    "Tampered/stale/crossscope/reused receipt/intent, fake terminal phase and wrong digest denied.",
+    "Unknown COMMIT/response loss no success publication or automatic retry; subsequent authoritative login/reload observes actual outcome.",
+    "Nonself mutations and existing logout/login regression remain unchanged; final source/dist/contracts closure verified."
+  ],
+  "lease": "Proposal only. No source/runtime changes beyond currently approved stage. Dedicated020/026 agents required; shared identity/composition files serialized."
+}

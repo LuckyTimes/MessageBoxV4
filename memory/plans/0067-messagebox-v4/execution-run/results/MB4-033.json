@@ -1,0 +1,532 @@
+{
+  "taskId": "MB4-033",
+  "revision": "MB4-033-preparation-r1",
+  "status": "prepared_waiting_dependencies_and_exact_scope_lease",
+  "artifactReadyForDownstream": false,
+  "acceptanceComplete": false,
+  "productWritesPerformed": false,
+  "requestedModel": {
+    "model": "gpt-6-astra",
+    "reasoning": "ultra",
+    "actualRuntimeAttestation": "unavailable"
+  },
+  "authority": {
+    "task": "Read-only preparation plus own execution result only",
+    "ownerBrief": "memory/plans/0067-messagebox-v4/execution-run/brief.md",
+    "coordinator": "/root",
+    "scopeSelection": "Supervisor preliminarily accepted single messaging-owned subjects/contacts/conversations/list-cursors and one cursor repository via task message; exact fields/constraints still reviewed against this report before code lease.",
+    "sourceCompatibilityCorrection": "Supervisor directly instructed preserve admin nullable/omitted-group CREATE and no contact idempotency; this supersedes task text that otherwise denies all no-group cases.",
+    "forbidden": "No product code, installation, runtime, migration, shared barrel/composition/journal writes before dependencies and lease. No source writes, commit/push/branch switching/cleanup, real provider calls or customer data."
+  },
+  "environment": {
+    "sshHost": "taskstree-local",
+    "verifiedHost": "vladimir-CompName",
+    "verifiedCwd": "/home/vladimir/Documents/MessageBoxV4+",
+    "gitRoot": "/home/vladimir/Documents/MessageBoxV4+/prog",
+    "shell": "/bin/sh",
+    "login": false,
+    "sourceCwd": "/home/vladimir/Documents/MessageBox/worktrees/v3",
+    "sourceHead": "c5148946340d06c9549ea3a539daab723c88fad5",
+    "subagents": 0,
+    "projectOperations": "Direct SSH only; inline documentary Python, file reads and read-only Git. No CLI filesystem project artifacts.",
+    "targetPlaybooks": "the-playbook-v3.md and the-playbook-v3.1.md absent in target ROOT and prog. No source Playbook substituted for target rules.",
+    "rg": "Unavailable on local; bounded grep/find/Python used."
+  },
+  "requirements": {
+    "goal": "Create/list/search/page contacts and authorized multi-messenger identity projection with stable contact=subject identity, including contacts without conversations.",
+    "dependencies": [
+      "MB4-019",
+      "MB4-020",
+      "MB4-027"
+    ],
+    "requirements": [
+      "FR-008"
+    ],
+    "auditCapabilities": [
+      "BE-003",
+      "UI-006",
+      "UI-012"
+    ],
+    "outOfScope": [
+      "PATCH/DELETE contact",
+      "phone/name/username auto-merge",
+      "login identity or membership creation",
+      "bind/rebind MB4-037",
+      "history MB4-038",
+      "provider resolve/new conversation MB4-054",
+      "contacts UI MB4-071",
+      "data migration MB4-090",
+      "live messenger traffic"
+    ]
+  },
+  "observedUpstreams": {
+    "MB4_019": "Prepared proposal only; artifactReadyForDownstream=false; contracts source absent at read.",
+    "MB4_020": "Prepared proposal only; artifactReadyForDownstream=false; database source absent at read.",
+    "MB4_027": "Peer is preparing AccessFacade; no implemented/accepted runtime seam consumed.",
+    "D12": "Accepted D12-r4, PAR-001–012 and ACL-001–015, no feature exceptions.",
+    "D02": "Accepted MB4-004-r4; current tenant/role/group/scope fencing; contacts not admin-only.",
+    "D13": "Accepted D13-r2; physical modules/messaging owns contacts, subjects, conversation bindings and history. Separate contacts/conversations schema prohibited."
+  },
+  "sourceFindings": [
+    {
+      "id": "SRC033-01",
+      "refs": [
+        "Api.php:116",
+        "Store.php:29–30"
+      ],
+      "fact": "Only GET/POST /api/contacts. POST whitelists display_name/phones/group_id using array_intersect_key. No standalone GET contact-by-id route here and no PATCH/DELETE. Contact read happens through list or subject projection."
+    },
+    {
+      "id": "SRC033-02",
+      "refs": [
+        "Store.php:30",
+        "Groups.php:11–14",
+        "migrations/005.sql:31"
+      ],
+      "fact": "Create trims nonempty name; requires phones PHP array. Omitted group selects first available by display_name,id. Manager/supervisor must have permitted group; admin bypasses group membership, may pass null or fall back to null with no groups. Nonnull cross-company group fails same-company FK. Internal binding_unassigned bypass exists only for trusted bind flow and is excluded by HTTP whitelist."
+    },
+    {
+      "id": "SRC033-03",
+      "refs": [
+        "Store.php:30",
+        "Store.php:37–40",
+        "Api.php:116",
+        "App.tsx:257"
+      ],
+      "fact": "Create allocates fresh UUID on every request; no command()/responseCommand() call and no idempotency key. Unknown idempotency_key is stripped. Concurrent/equal-name/equal-phone POSTs are distinct contacts, not dedup. This differs from outbound-command idempotency."
+    },
+    {
+      "id": "SRC033-04",
+      "refs": [
+        "Api.php:116"
+      ],
+      "fact": "GET same-company+mb_dialog_access, name-only SQL ILIKE '%' + raw q + '%' (SQL % and _ wildcard semantics retained), ORDER BY display_name,s.id. No contact phone/username/history search. GET does not exclude archived contact subjects."
+    },
+    {
+      "id": "SRC033-05",
+      "refs": [
+        "Api.php:72",
+        "Store.php:67–71",
+        "migrations/001.sql:31"
+      ],
+      "fact": "50-item stateful opaque cursor; token random32 bytes encoded hex, only SHA256 stored. Cursor binds user/company/path+[q,queue,group_ids], hash(role + sorted user group IDs + full projected items), offset and1h expiry. Null/empty cursor starts first page. Invalid/expired/context/permission/result change =>409 cursor_expired. Final/empty page next_cursor=null. No client page-size knob."
+    },
+    {
+      "id": "SRC033-06",
+      "refs": [
+        "Store.php:29",
+        "Store.php:27–28,36",
+        "migrations/001.sql:4–8"
+      ],
+      "fact": "contact.id equals subject.id. contacts hold phones; subject owns display_name/current group. Identities come from linked conversation.identity; conversation uniqueness is account_id+external_id, not phone/name/username or global raw external ID. Source contactView performs subject ACL once; V4 task additionally requires permitted channel projection without leaking hidden channels."
+    },
+    {
+      "id": "SRC033-07",
+      "refs": [
+        "ClientDetails.tsx:5–13",
+        "App.tsx:232,257",
+        "App.tsx:194–196"
+      ],
+      "fact": "UI contact cards show name, phones, messenger labels and open subject by contact.id. Read-only client details use Subject.conversations with channel kind and username||phone||external_peer_id plus current responsibility/history explanation. UI request epoch/request counter rejects late search results and appends pages by unique contact id."
+    },
+    {
+      "id": "SRC033-08",
+      "refs": [
+        "service/tests/contract-regressions.php:41–42"
+      ],
+      "fact": "Existing source fixture explicitly creates56 Pagination contacts; HTTP pages assert50+6, terminal null and56 unique IDs. Source files read only, no test execution."
+    },
+    {
+      "id": "SRC033-09",
+      "refs": [
+        "contracts/openapi.json",
+        "packages/messagebox/typescript/model/api.ts:3–4,9,18"
+      ],
+      "fact": "Source declared Contact phones:string[]; Identity messenger+opaque external_peer_id+nullable username/phone. OpenAPI disallows extra fields/group null, but actual HTTP whitelist ignores extras and actual admin create allows null; preserve evidenced behavior as explicitly directed. Non-string/object phones accepted accidentally by PHP is_array are not declared source contract and require explicit compatibility decision rather than fabricated supported feature."
+    },
+    {
+      "id": "SRC033-10",
+      "refs": [
+        "ProviderPolicy.php:20–27"
+      ],
+      "fact": "Stored kind wins if known. Unknown WhatsApp kind may resolve from proven JID shape to group/direct; Telegram/MAX unknown remain unknown. Never generic unknown=>direct. Exact provider-classification owner seam must remain evidence-bound."
+    }
+  ],
+  "scopeAmendments": {
+    "status": "OWNERSHIP_PRELIMINARILY_ACCEPTED_EXACT_FIELDS_AND_CODE_LEASE_PENDING",
+    "replaceRoot": "apps/api/src/modules/contacts/** -> apps/api/src/modules/messaging/**",
+    "rejectDuplicateTables": [
+      "contacts schema",
+      "conversations schema",
+      "dialog-list.table.ts as duplicate canonical storage"
+    ],
+    "repositoryPlacement": "Follow rules/database.md: infrastructure/persistence/drizzle-*.repository.ts plus mapper, replacing original contacts-adapter.ts.",
+    "sharedOwnership": "033 introduces named tables and cursor port/adapter;034 consumes and extends only under serialized lease; future035–048/065 extend same owner, no shadow canonical schema.",
+    "publicComposition": "MessagingModule and ContactFacade from modules/messaging/index.ts; later MessagingFacade can compose/export scoped capabilities without duplicate state. Exact names are proposals, not deployed API."
+  },
+  "implementationProposal": {
+    "milestones": [
+      {
+        "id": "A1",
+        "purpose": "Foundational messaging schema, framework-free ports and owning repositories; only after dependency acceptance and exact lease.",
+        "files": [
+          "apps/api/src/modules/messaging/domain/contact.entity.ts",
+          "apps/api/src/modules/messaging/domain/contact.repository.ts",
+          "apps/api/src/modules/messaging/domain/list-cursor.repository.ts",
+          "apps/api/src/modules/messaging/application/contact.facade.ts",
+          "apps/api/src/modules/messaging/infrastructure/persistence/subjects.table.ts",
+          "apps/api/src/modules/messaging/infrastructure/persistence/contacts.table.ts",
+          "apps/api/src/modules/messaging/infrastructure/persistence/conversations.table.ts",
+          "apps/api/src/modules/messaging/infrastructure/persistence/list-cursors.table.ts",
+          "apps/api/src/modules/messaging/infrastructure/persistence/drizzle-contact.repository.ts",
+          "apps/api/src/modules/messaging/infrastructure/persistence/drizzle-list-cursor.repository.ts"
+        ],
+        "gate": "No separate contacts schema, no foreign SQL/FK, exact020/027 interfaces and future owned conversation fixture seam."
+      },
+      {
+        "id": "A2",
+        "purpose": "Named HTTP/use-case mapping, DI, contracts and explicitly required integration scenarios; shared files lease-serialized.",
+        "files": [
+          "apps/api/src/modules/messaging/application/create-contact.use-case.ts",
+          "apps/api/src/modules/messaging/application/list-contacts.use-case.ts",
+          "apps/api/src/modules/messaging/application/contact-facade.adapter.ts",
+          "apps/api/src/modules/messaging/infrastructure/persistence/contact.mapper.ts",
+          "apps/api/src/modules/messaging/presentation/contacts.controller.ts",
+          "apps/api/src/modules/messaging/messaging.module.ts",
+          "apps/api/src/modules/messaging/index.ts",
+          "packages/contracts/src/messagebox/contacts.ts",
+          "packages/contracts/src/index.ts",
+          "apps/api/test/integration/contacts.spec.ts"
+        ],
+        "gate": "API/types/check evidence separate from HTTP/DB acceptance. Source contract keys preserved; implementation file sizes may require prior explicit split, never silent growth."
+      },
+      {
+        "id": "B",
+        "purpose": "Serialized composition and actual generated migration; tool output paths must be predicted from journal before generation and then pinned.",
+        "files": [
+          "apps/api/src/app.module.ts",
+          "apps/api/drizzle/<actual-generated-MB4-033-SQL-name>",
+          "apps/api/drizzle/meta/<actual-generated-MB4-033-snapshot-name>",
+          "apps/api/drizzle/meta/_journal.json"
+        ],
+        "gate": "Separate exact milestone lease and source review; approved Docker db-generate only, no manual SQL/journal; applied synthetic schema and real HTTP/DB runner required."
+      }
+    ]
+  },
+  "schemaProposal": {
+    "schema": "messaging",
+    "allTables": "Explicit immutable tenant_id, FORCE RLS under020 runtime role, created_at/updated_at per database rules. Tenant/actor/group/account external references are plain UUIDs checked through owning facades; same-module composite FKs allowed.",
+    "subjects": {
+      "path": "infrastructure/persistence/subjects.table.ts",
+      "columns": [
+        "id UUID primary key; unique(tenant_id,id)",
+        "tenant_id UUID not null",
+        "kind contact|conversation",
+        "display_name text not null",
+        "current_group_id UUID nullable",
+        "version safe nonnegative integer default0",
+        "assignment_version safe nonnegative integer default0",
+        "dialog_generation safe nonnegative integer default0",
+        "archived_at timestamptz nullable",
+        "requires_send_acknowledgement boolean default false",
+        "created_at/updated_at timestamptz"
+      ],
+      "constraints": "No unique name/phone. Group is access-owned reference; no access-table FK/join. Tenant+display_name+id ordering index and actual tenant/group lookup indices. Subject locking/mutation remains single messaging owner."
+    },
+    "contacts": {
+      "path": "infrastructure/persistence/contacts.table.ts",
+      "columns": [
+        "tenant_id UUID",
+        "id UUID equals subject.id",
+        "phones jsonb string[] preserving ordering/format/duplicates",
+        "created_at/updated_at"
+      ],
+      "constraints": "PK id plus unique(tenant_id,id), composite FK (tenant_id,id)->messaging.subjects(tenant_id,id). No separate independent contact UUID, no unique phone."
+    },
+    "conversations": {
+      "path": "infrastructure/persistence/conversations.table.ts",
+      "columns": [
+        "tenant_id UUID",
+        "id UUID",
+        "subject_id UUID",
+        "account_id UUID",
+        "external_id opaque text",
+        "identity jsonb with proven messenger/external_peer_id/nullable username/phone",
+        "kind direct|group|channel|unknown default unknown",
+        "created_at/updated_at"
+      ],
+      "constraints": "Unique(tenant_id,account_id,external_id), unique(tenant_id,id), same-module composite subject FK; account UUID is owning-facade checked plain reference. Include tenant+subject and tenant+account indices. Only foundational schema in033; no bind/resolve/provider mutation route. Raw external ID never normalized/coerced or used as global key."
+    },
+    "listCursors": {
+      "path": "infrastructure/persistence/list-cursors.table.ts",
+      "columns": [
+        "id UUID per local table rule",
+        "tenant_id UUID",
+        "token_hash text unique",
+        "actor_id UUID",
+        "context text",
+        "permissions_fingerprint text",
+        "position integer nonnegative",
+        "expires_at timestamptz",
+        "created_at/updated_at"
+      ],
+      "constraints": "Opaque bearer value never stored; only hash. Actor/tenant/context/scope validated fresh before page. One-hour non-sliding expiry source baseline. Internal fingerprint derives only visible DTO+authority/context; hidden subject versions/updatedAt/hidden channels must not perturb it. No phone/name/content stored in cursor row."
+    }
+  },
+  "proposedHttpContracts": {
+    "status": "NOT_FROZEN_UNTIL_019_027_REVIEW",
+    "routes": [
+      {
+        "method": "POST",
+        "path": "/api/v1/contacts",
+        "success": 201,
+        "request": "CreateContactRequest={display_name:string,phones:string[],group_id?:UUID|null}; unknown keys stripped at boundary, never mass assigned.",
+        "response": "ContactResponse={id:UUID,display_name:string,phones:string[],identities:ContactIdentityResponse[]}",
+        "behavior": "Trim display_name exactly at create; retain phone strings without normalization/merge. Default first available group ordered display_name,id. Tenant_admin/owner explicit null or no available group accepted; manager/supervisor null/no available group denied. Nonnull group must belong to tenant. No idempotency field/ledger, repeated request creates fresh contact; no responsibility/conversation/message/login membership."
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/contacts",
+        "success": 200,
+        "request": "ContactsQuery={q?:string,cursor?:OpaqueCursor|empty-string}; q default empty, raw server q retained; no caller limit/page number.",
+        "response": "ContactListResponse={items:ContactResponse[],next_cursor:OpaqueCursor|null}",
+        "behavior": "Name-only ILIKE with source wildcard semantics, ORDER BY display_name,id,50 rows; archived contact remains listed if current ACL permits. Entire projection is ACL filtered before fingerprint/page. Empty cursor means first page. Cursor from another query/actor/tenant/scope/permissions/result state or expired=>409 CURSOR_EXPIRED through019 mapping."
+      }
+    ],
+    "identityResponse": "Preserve declared Identity fields: messenger telegram|whatsapp|max, external_peer_id opaque string, username:string|null, phone:string|null. Additional account/conversation/kind info belongs to authorized internal ContactChannelProjection/subject details, not an invented editable contact field.",
+    "readOnlyDetails": "No new contact PATCH/DELETE/detail endpoint. Internal projection returns stable subject ID and authorized channels with conversationId/accountId/externalConversationId/kind plus identity.034/038/071 compose the actual Subject detail with current responsible/history explanation through owning messaging capability. Missing responsibility implementation remains explicit downstream pending, never invented null.",
+    "errors": "Use019 finite codes/envelope and017 global mapping: authentication401, safe forbidden403, hidden/absent404, cursor409, invalid body400/domain422, dependency503. GROUP_REQUIRED exact uppercase code must be coordinated019; no raw SQL/PII/current foreign versions. DB uncertain commit cannot be claimed rollback or retried as a new contact automatically.",
+    "compatibilityOpen": [
+      "Source PHP accepts broader phones arrays than declared OpenAPI string[]; proposed string[] follows declared schema, explicit compatibility review pending.",
+      "Source cursor context also incorporates otherwise-unused queue/group_ids query params; preserve context binding if legacy adapter exposes them, do not implement new filters.",
+      "Source DB collation determines name ordering; retain deterministic id tie-break and pin synthetic collation evidence before claiming identical locale ordering.",
+      "Legacy routes are source evidence, not a request to create duplicate /api/contacts aliases."
+    ]
+  },
+  "publicPorts": {
+    "status": "PROPOSAL_ONLY",
+    "exports": "modules/messaging/index.ts exports MessagingModule, abstract ContactFacade and public internal DTO types only; no tables/rows/repository adapters exported.",
+    "ContactFacade": {
+      "location": "application/contact.facade.ts",
+      "proposedMethods": [
+        "findInScope(scope:TransactionScope, principal:VerifiedAccessContext, subjectId:SubjectId):Promise<ContactProjection|null>",
+        "createMinimalInScope(scope:TransactionScope, principal:VerifiedAccessContext, request:{input:ContactCreateInput,grant:ContactCreationGrant}):Promise<ContactProjection>",
+        "readChannelsInScope(scope:TransactionScope, principal:VerifiedAccessContext, subjectIds:readonly SubjectId[]):Promise<readonly ContactChannelProjection[]>"
+      ],
+      "meaning": "Caller passes existing same-connection scope; facade never begins/commits/changes tenant. Only trusted same-scope grant from Access allows group selection. Future037 bind obtains source-scoped grant and uses same scope; no public binding_unassigned boolean. Hidden and absent not distinguished by HTTP. Candidate surface uses at most4 parameters and remains pending exact type review."
+    },
+    "ContactRepository": "domain/contact.repository.ts abstract owning port: createSubjectAndContact(scope,input), findBySubject(scope,tenantId,id), listCandidates(scope,tenantId,query), readChannels(scope,tenantId,subjectIds). Actual API uses bounded input objects and owns SQL only inside persistence adapter. No arbitrary foreign SQL callback.",
+    "ListCursorRepository": {
+      "location": "domain/list-cursor.repository.ts",
+      "adapter": "infrastructure/persistence/drizzle-list-cursor.repository.ts",
+      "proposedSignature": "page(scope:TransactionScope, request:{principal:CursorPrincipalContext,context:string,visibleFingerprint:string,rowCount:number,cursor?:string}):Promise<{offset:number,nextCursor:string|null}>",
+      "semantics": "Fixed50 size; owner validates current auth before port. Port returns offset/token, not business DTO.033/034 each supply their visible projection hash and exact context; no duplicate cursor table or timeline-keyset substitution. Null/empty cursor starts0. Only real repository can insert persisted hashed cursor after known snapshot. Consumer slices already-authorized immutable result at returned offset."
+    },
+    "AccessFacade": {
+      "peer": "/root/implement_mb4_027",
+      "operations": [
+        "contacts.list",
+        "contacts.create",
+        "contacts.readProjection"
+      ],
+      "resourceFacts": "SubjectAccessFacts={tenantId,subjectId,kind,currentGroupId|null,subjectVersion,assignmentVersion,dialogGeneration,archived,conversations:[{conversationId,accountId}]} from locked messaging repository, never browser JSON. Access resolves its own current grants for server-proven accounts.",
+      "selection": "chooseContactGroup(scope,verifiedAuth,requestedGroupId|undefined) returns same-scope grant; admin null/source behavior relayed to027 and acknowledged. Full/dialog purpose remains separate; restricted dialog bearer cannot use global contacts list/create. Exact permitted subject details are projected only by subject entrypoint.",
+      "pending": "Current group tables belong028 and account ownership Connections; exact staged availability must be explicitly wired, no permissive fake empty grants. VerifiedAccessContext/ContactCreationGrant names not yet accepted types."
+    },
+    "TransactionRunner": {
+      "peer": "/root/implement_mb4_020",
+      "proposal": "run(request,work): one scope/client, READ COMMITTED, explicit TrustedTenantBinding, bounded complete lock plan. Owning infrastructure resolves TenantRepositoryContext/DATABASE. Closed/mismatched scope rejected. No public SQL/ORM, nested transaction or facade commit.",
+      "pending": "Exact signatures/registered proof API not yet final; no concrete import guessed."
+    }
+  },
+  "consistencyReview": {
+    "status": "OPEN_IMPLEMENTATION_GATE",
+    "authority": "Every protected read/create obtains tenant rank10S; authority writer/revoke obtains rank10X. Resource facts read under corresponding subject/account fences. Fresh principal/group/scope before projection/commit.",
+    "hazard": "Whole visible result fingerprint and multi-subject projection under READ COMMITTED cannot be called consistent merely because each row passes independent ACL. Bind/create/projection changes can race; snapshot must have a defined linearization and hidden-only mutations must not invalidate public cursor.",
+    "proposalForReview": "Sent020 proposal for dedicated messaging list/catalogue read/write lane under complete deterministic lock plan (S protected list, X affecting contact/bind catalogue projection). NOT accepted yet. Must avoid lock inversion, unbounded subject-lock plans or broad tenant throughput change. Alternative source-backed coherent projection strategy requires exact review with020/034; no new lock namespace or duplicated ACL implemented.",
+    "codeGate": "Do not implement fake empty identity adapter, arbitrary unscoped repository or cache-based auth to bypass this pending design.",
+    "unknownCommit": "Non-idempotent contact create with uncertain COMMIT returns safe unknown outcome and requires explicit user reconciliation, not automatic repeated POST. Pre-commit rollback tests prove atomic subject/contact; post-commit uncertainty never reported as zero rows."
+  },
+  "verificationPlan": {
+    "status": "ALL_PRODUCT_CHECKS_NOT_RUN",
+    "harness": "Requires021 real HTTP+Postgres harness,015 approved POSIX Docker/Make,020 non-bypass runtime role and generated owning migration; no stub as integration evidence.",
+    "fixtureSet": [
+      {
+        "id": "C033-CREATE-01",
+        "expect": "Admin/owner,manager,supervisor create contact without conversations; stable subject/contact same UUID, trimmed name/unchanged phone[]; empty identities; no login/responsibility/message rows."
+      },
+      {
+        "id": "C033-GROUP-02",
+        "expect": "Default alphabetical permitted group/id tie; explicit group override; admin null and empty group catalogue allowed; manager/supervisor null/no group denied; foreign tenant group safe denial and zero writes."
+      },
+      {
+        "id": "C033-INPUT-03",
+        "expect": "Unknown tenant/user/role/identities/binding_unassigned/idempotency_key cannot affect stored state. Invalid known field types safe errors. Empty name/phones shape follows reviewed compatibility."
+      },
+      {
+        "id": "C033-NOMERGE-04",
+        "expect": "Concurrent equal name/phone POSTs have distinct subject IDs; repeating exact POST, including stripped same idempotency_key, creates distinct contacts. No cross-tenant/account/provider raw-ID merge."
+      },
+      {
+        "id": "C033-IDENTITY-05",
+        "expect": "One contact with TG/WA/MAX linked channels, direct/group/channel/unknown; same external peer across two accounts kept separate; hidden channel omitted; unknown stays unknown; plain contact with no channels valid."
+      },
+      {
+        "id": "C033-PAGE-06",
+        "expect": "Source56 Pagination fixture returns50+6 unique IDs and terminal null; empty page []; equal names stable id order. Name-only case-insensitive ILIKE and literal SQL wildcard cases; phone/history-only needle no match; archived permitted contact still listed."
+      },
+      {
+        "id": "C033-CURSOR-07",
+        "expect": "q1 token at q2, other actor/tenant/purpose/scope, expired/tampered token, changed visible identities/result/access =>409 safe CURSOR_EXPIRED. Empty cursor starts first page; unchanged replay no duplicated stored contacts."
+      },
+      {
+        "id": "C033-PRIVACY-08",
+        "expect": "Hidden-only message/channel/private metadata change creates no hit,count,order,preview or cursor side-channel; fingerprint omits raw hidden subject version/updatedAt. Platform principal without tenant membership denied; dialog bearer cannot use global API or union with cookie."
+      },
+      {
+        "id": "C033-FENCE-09",
+        "expect": "Barrier-controlled revoke/group change before create commit or list projection prevents stale authority. A/B parallel work cannot mix; declared winning linearization outcomes only. Protected projection is a coherent state, not mix across bind/catalogue updates."
+      },
+      {
+        "id": "C033-ROLLBACK-10",
+        "expect": "Fault between subject/contact inserts rolls back both. Projection dependency failure safe503 not successful empty identity result; commit-unknown remains unknown and does not automatically retry. Closed scope and foreign scope rejected."
+      },
+      {
+        "id": "C033-SQL-11",
+        "expect": "Applied generated schema under real messagebox_runtime proves RLS omitted-predicate A/B isolation, same-tenant FK, namespace uniqueness and no foreign-module FK/SQL/import. Actual HTTP routing/DI/contract exports exercised."
+      },
+      {
+        "id": "C033-UI-HANDOFF-12",
+        "expect": "071 receives exact contact fixtures plus q1-delayed-after-q2 and load-next; browser proves no mixing, contact opens single allowed subject, read-only details preserve channels/kinds/responsible/history explanation. Pending071 evidence, not asserted API-only UI PASS."
+      }
+    ],
+    "futureCommands": [
+      "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -C prog SHELL=/bin/sh check'",
+      "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -C prog SHELL=/bin/sh db-generate name=mb4-033'",
+      "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -C prog SHELL=/bin/sh db-migrate'",
+      "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -C prog SHELL=/bin/sh test F=apps/api/test/integration/contacts.spec.ts'"
+    ],
+    "futureArtifactRoot": "prog/.cache/messagebox-v4/MB4-033",
+    "forbidFalsePass": "Zero cases, missing runner, mandatory skip, unimplemented owning facade, unit-only stub or unapplied schema do not satisfy HTTP/DB behavior."
+  },
+  "auditCoverage": [
+    {
+      "id": "BE-003",
+      "evidence": "SRC033-01–06,09; fixtures CREATE/GROUP/INPUT/NOMERGE/IDENTITY/SQL",
+      "state": "source traced; implementation NOT_RUN"
+    },
+    {
+      "id": "UI-006",
+      "evidence": "SRC033-04,05,07,08; fixtures PAGE/CURSOR/FENCE and071 UI handoff",
+      "state": "API/DB NOT_RUN; browser071 pending"
+    },
+    {
+      "id": "UI-012",
+      "evidence": "SRC033-07,10; authorized channels projection proposal and071 Subject details",
+      "state": "Projection NOT_RUN; responsibility/history owning capabilities and browser071 pending"
+    }
+  ],
+  "blockers": [
+    "019/020/027 implementation and exact accepted public interfaces absent; no code lease.",
+    "Exact schema/contract amendments and file milestones require supervisor review; foundational ownership only preliminarily accepted.",
+    "Coherent whole-list snapshot/fingerprint locking under D13 READ COMMITTED requires020/034 agreement.",
+    "Real group/account/resource projection owners and same-scope proof must be available; no fake empty identity/authority ports.",
+    "021 HTTP/SQL harness and generated/applied tenant-isolated schema missing.",
+    "UI006/UI012 browser acceptance belongs071 and remains pending."
+  ],
+  "attempts": {
+    "dispatchAttempt": 1,
+    "productCheckFailures": 0,
+    "productRuntimeCommands": [],
+    "note": "No failing product-check retries occurred; no attempt counter reset."
+  },
+  "changedPaths": [
+    "memory/plans/0067-messagebox-v4/execution-run/results/MB4-033.json"
+  ],
+  "memoryUpdated": [],
+  "questionsForUser": [],
+  "nextAction": "Supervisor reviews concrete scopes/compatibility/facade and snapshot issue; accept finalized upstream hashes and exact product write lease before A1. Same task only; no next task or subagents.",
+  "inputSnapshot": {
+    "prog/memory/plans/0067-messagebox-v4/tasks/MB4-033.md": "80f92240dd37af3f69b48c8b02483d2685cc40ae1b1fcaff8b6550e7c09ce050",
+    "prog/memory/plans/0067-messagebox-v4/execution-run/owner-rules.md": "f953a4ac70d23cbfffe2397e2d1d871192e6a35938d00ef96086722fd1ab8fa1",
+    "prog/memory/plans/0067-messagebox-v4/execution-run/brief.md": "28fd8b698473afb05667b2667b5a8e3e1e8f142f7652c5ab8bef1d6da6f78324",
+    "prog/memory/plans/0067-messagebox-v4/implementation-foundation.md": "edc097460b1b2fc3271529095981c728e651d66597cfa941c3278d831945c873",
+    "prog/memory/plans/0067-messagebox-v4/decision-records/module-boundaries.md": "5af9f16c3105aaa911a12391ad17c81ef48a7084985f4b69837c6bedda434bea",
+    "prog/memory/plans/0067-messagebox-v4/decision-records/parity-decisions.md": "504c8548134572f5359bfa251125f19ddd29296c48b8d01f12b1f8596909a91a",
+    "prog/memory/plans/0067-messagebox-v4/decision-records/role-scope.md": "0ceedf568586e599b30a2a9711d6d83713bb9c129900b90713c88078d708a29b",
+    "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-019.json": "a4a3c3851d1265f3a45463f92b7af484ed41790103dfa3dd0c917fff120f20b2",
+    "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-020.json": "8575dcac1317bcd802c0f2d5f1d77f75f0b7ee216ec8cdeff19fa14d8b0e9de2"
+  },
+  "sourceSnapshot": {
+    "solutions/messagebox/service/src/Api.php": {
+      "sha256": "9f574df458f66cf69cb91afec31ae10433b9c40dfcb865e6fdc89c90971b53d2",
+      "matchesFrozenGitBlob": true
+    },
+    "solutions/messagebox/service/src/Store.php": {
+      "sha256": "499c22253a4b3d31cd8f6445b7f93a5129efba89e4ed87d4712baf9d1091beb8",
+      "matchesFrozenGitBlob": true
+    },
+    "solutions/messagebox/service/src/Groups.php": {
+      "sha256": "5c0487e9cf63151dbe47cf85cc3e2c684ca94b6b2819a601dee55b0b981b5b13",
+      "matchesFrozenGitBlob": true
+    },
+    "solutions/messagebox/service/src/ProviderPolicy.php": {
+      "sha256": "41ef3ceb9c22007ab7e35278911455102ad4905fac4f90590164289da1c89ef9",
+      "matchesFrozenGitBlob": true
+    },
+    "solutions/messagebox/service/migrations/001.sql": {
+      "sha256": "10860f98b425cac27bcf3720486896c707e13f007b7c5ca0730a7d6fc820b554",
+      "matchesFrozenGitBlob": true
+    },
+    "solutions/messagebox/service/migrations/005.sql": {
+      "sha256": "34cd5861a2935d43fa5d6a1a1a0fc028aeeeeb9b7ca748ca8e1613748eaafb16",
+      "matchesFrozenGitBlob": true
+    },
+    "solutions/messagebox/service/tests/contract-regressions.php": {
+      "sha256": "4950a63b97e1fd849f8c96cbc5d7bf3f87dfe9d5bd3e9313de9b7552974a5c42",
+      "matchesFrozenGitBlob": true
+    },
+    "solutions/messagebox/service/tests/api.php": {
+      "sha256": "b8cba53b95dda96dc10d6fec38cd8b74ceca0e46ee8e4cd8a4f291ab39c88db0",
+      "matchesFrozenGitBlob": true
+    },
+    "apps/console/src/App.tsx": {
+      "sha256": "af2bbbe02511b63874c347a611fd7a9cb655cf6b5df5e4af6d9e0f42f809de62",
+      "matchesFrozenGitBlob": true
+    },
+    "apps/console/src/ClientDetails.tsx": {
+      "sha256": "a30b898a446b0e11e4a1378e7b4d6f5cce8fe67e362d244a37c5397394811ae2",
+      "matchesFrozenGitBlob": true
+    },
+    "apps/console/src/App.test.tsx": {
+      "sha256": "499e715b82dc2bccd7e2d69faa54bfc35051d693f1cc6ad37f77654077550b73",
+      "matchesFrozenGitBlob": true
+    },
+    "packages/messagebox/typescript/model/api.ts": {
+      "sha256": "e7ac6595af9fb81a9b0d756ef5dc1fa206e1438cda9b7a701d0484d0a7b672be",
+      "matchesFrozenGitBlob": true
+    },
+    "solutions/messagebox/contracts/openapi.json": {
+      "sha256": "be5ebe2c4244b19391e0bedf999a900fa42b0d6f65996a20d72ecc58f871f981",
+      "matchesFrozenGitBlob": true
+    }
+  },
+  "targetHead": "5d2f32ef0ca42d7582840528a91cba08a749be0f",
+  "recordedAt": "2026-11-09T17:16:58.505686+00:00",
+  "preparationChecks": {
+    "hostCwd": "PASS",
+    "sourceHead": "PASS",
+    "sourceFileHashesMatchFrozenGit": true,
+    "namedMilestoneFileCounts": [
+      10,
+      10,
+      4
+    ],
+    "productTests": "NOT_RUN",
+    "schemaMigration": "NOT_RUN",
+    "browser": "NOT_RUN",
+    "noProductWrites": true,
+    "jsonParseAndTaskScope": "PASS",
+    "scopeNotes": "Only own result written; proposed public signatures use at most4 parameters. No actual product paths created."
+  }
+}

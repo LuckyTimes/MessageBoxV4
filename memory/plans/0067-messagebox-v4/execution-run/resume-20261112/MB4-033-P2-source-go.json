@@ -1,0 +1,58 @@
+{
+  "task": "MB4-033",
+  "status": "GO_P2_SOURCE_ONLY_SHARED_FREEZE_REQUIRED",
+  "at": "2026-11-12T09:45:58.289699+00:00",
+  "authorityRefs": [
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-033-P1-production-result.json",
+      "sha256": "92a3ef743f4e170150fdaf9cbec2ab4cce64e5ab11ce75991d4da12db30c0855"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/parallel-033P2-029A-source-window.json",
+      "sha256": "67139a34e830df554b5db90f68795e0d57449ffcd9ce66e0633ad941616c5f2b"
+    }
+  ],
+  "P1review": {
+    "artifactRefsVerified": 25,
+    "currentSourcePinsVerified": 890,
+    "mismatches": [],
+    "code": "Root read Contact entity adoption, ownership error conversion and unchanged staged decoder/encoder.63 actual package integration cases PASS; old stage failures retained.",
+    "metadataReadCorrection": "First verifier assumed map but snapshot is list; corrected explicit path/sha traversal. No product/test rerun."
+  },
+  "paths": [
+    {
+      "path": "prog/apps/api/src/modules/messaging/infrastructure/persistence/drizzle-contact.repository.ts",
+      "mode": "modify",
+      "reason": "Bind encoded phones as parameterized SQL ::jsonb to bypass default JSONB encoder only for this field. Select phones::text on find; decode before existing restoreContact. After insert reread same admitted subject inside same transaction so create response reflects actual storedJSONB+source response conversion."
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/infrastructure/persistence/contact-card.query.ts",
+      "mode": "modify",
+      "reason": "Select phones::text in same existingACL/lock query; validate metadata and decode field losslessly before Contact.restore. Preserve all AccessRead/T10+30 barriers."
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/infrastructure/persistence/contact-list.query.ts",
+      "mode": "modify",
+      "reason": "Only nested phones value projected as ::text; aggregation/identities/query/sorting/access/clock unchanged. Standard PG parser sees encoded phones string; no global type parser."
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/infrastructure/persistence/contact-list.mapper.ts",
+      "mode": "modify",
+      "reason": "Private Zod row schema validates metadata/identities and phone text, then owning lossless decoder; public wire contracts unchanged."
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/list-contacts.operation.ts",
+      "mode": "modify",
+      "reason": "Use fixed lossless encoder for visible item hash; bigint must never reach default JSON.stringify. Same content and bytes for current ordinary JSON values; integer exactness binds cursor snapshot."
+    }
+  ],
+  "implementation": "API typecheck/test typecheck/lint/build as required after bounded changes; add no schema/migration/table/policy/access broadening. Reread before audit commit; any failure rolls back complete transaction. No historic suite rerun solely for reassurance; target identified affected query/cursor tests only if changed behaviors or new failures justify.",
+  "requirements": [
+    "Only phones field parameterized JSON::jsonb and phones::text on read; no global parser or SQL string interpolation.",
+    "Reread actual same admitted contact in caller transaction before returning create, preserving locks/audit rollback. No separate nested transaction or fallback.",
+    "List/card metadata validation remains strict; rawphones decoded only own field. Exact encoded values bind existing cursor snapshot; no bigint to JSON.stringify.",
+    "Preserve query ACL predicates/current scope/tenant/sort/clock/locking and public DTO wire shapes. No API build/quality/runtime until combined freeze GO.",
+    "If affected existing fixture/test schemas need edits, name exact paths and proposed cases before source changes outside five paths."
+  ],
+  "sourceReadyReport": "Own exact5-path diff/hash and concrete proposed targeted cases/source fixtures. Root freezes together with029A; no full parity claim."
+}

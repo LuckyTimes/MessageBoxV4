@@ -1,0 +1,255 @@
+{
+  "task": "MB4-033",
+  "status": "P3_P4_READONLY_SEAMS_FINALIZED_EXACT_SCOPE_PROPOSED",
+  "at": "2026-11-12T10:27:03.672352+00:00",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "authorization": {
+    "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-033-P3-P4-readonly-go.json",
+    "sha256": "1568694bd91f32797500da159d2bce3a96ccea25e16e8c952cee7575e888a17c",
+    "bytes": 2827
+  },
+  "priorDesign": {
+    "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-033-phone-fix-design-r2.json",
+    "sha256": "93086d8dfa1006a7e919f8a9f2031c3c2fdbf103406cff04e9ea90ba46e3add2",
+    "bytes": 28239
+  },
+  "P2Outcome": {
+    "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-033-P2-runtime-result.json",
+    "sha256": "c55d86e6a959868e92524bfb68d10082ca669c032603f47d8e5fbdaf9982e736",
+    "bytes": 12231
+  },
+  "sourceEdits": 0,
+  "P3RuntimeOrDependencyChanges": 0,
+  "sourceBackedFindings": {
+    "realMainFixture": "openContactsHttpFixture in test/fixtures/contacts-http.ts spawns process.execPath ../../dist/main.js, waits actualhealthready, seeds actualAccess scenario then password bootstrap/login, returns endpoint/headers/seed/access/close. Reuse unchanged for P4: compiledmain itself calls production installer after P3. No custom AppModule startup can substitute for this proof.",
+    "customFixtureGap": "test/integration/contacts-http.spec.ts separately creates custom NestFactory module with actual ContactsController and listeners, currently only correlation/filter/prefix/version. It must call same installer; add exact path to P3 scope. No other ContactsController test bootstrap found in scoped contacts test sources.",
+    "formReachability": "Installed Nest registerParserMiddleware uses express.json(defaults) AND express.urlencoded({extended:true}). Express exports exact body-parser factories. Current controller does not check JSONcontenttype; schema-valid display_name=Form&phones[0]=%2B1 is statically reachable as array ofstrings. No checked-in JSON-only policy found in actual route/contracts. Actual baseline not run. JSON-only missingcapture rejection would regress this currenttarget behavior.",
+    "formLimits": "Native installed urlencoded default extendeddepth32/parameterLimit1000, strictDepthtrue, charsetutf8/iso88591, allowPrototypestrue. Preserve these native defaults, never parse form phone strings as JSON. Actual status/header baselines still required.",
+    "typedNativeSeam": "Nest public useBodyParser options explicitly Omit verify; direct exact body-parser import is needed for legitimate capture, no casts/private import. iconv decode(buffer,encoding) uses encodingExists typeguard, supports UTF32LE/BE and BOM semantics; Buffer.toString subset would regress current decoder.",
+    "errorMapping": "Installed ExpressAdapter.mapException maps SyntaxError/URIError to BadRequest and http-errors<500 to HttpException. Current DomainExceptionFilter then maps known publicstatus descriptors, with explicit400 validation specialcase;413/415 have no descriptor and may become500 under currentfilter. Do not repair unrelatedfilter silently: actual baseline will pin status/code/no-write behavior; not fullsourcePHPHTTPerror parity.",
+    "depthBoundary": "Current phone encoder copies with depthlimit512 relative its value. Whole list envelope adds object/items/item wrappers; valid deepest phone510 could exceed encoder limit despite source-admitted fullrequest. P3 presenter must encode phones relative to field, not normalize/copy full envelope through phone codec. Preserve existing P1encoder bytes."
+  },
+  "P3DecisionAmendments": {
+    "installerName": "registerContactBodyParsers accurately covers JSON+urlencoded, superseding R2 proposed registerContactJsonBodyParser.",
+    "registration": "Install native body-parser.json({verify:captureJSON}) then body-parser.urlencoded({extended:true,verify:captureForm}), then own bodybinding finalizer before app.init/listen. Both functionnames jsonParser/urlencodedParser are recognized by installed Nest isMiddlewareApplied; defaults not duplicated. No limit/strict/type/inflate/charset/reviver/depth/parameter overrides.",
+    "provenance": "Propose private immutable module Symbols, modeled on existing serverCorrelation Symbol, instead of modulemutable WeakMap (project forbids singleton mutable state outside DI). Verify stores owned Buffer copy+charset+kind+original request identity under nonenumerable/nonwritable private captureSymbol only for matching POSTcontacts. Own postparser finalizer binds actual req.body reference under second private Symbol before route handler. Controller requires both original request and original Body object identity. No arbitrary Body/rawBody/header fallback; these markers are byte provenance, NEVER authentication/admission.",
+    "JSONField": "After existing safeParse(body), decode rawservercapture via exact iconv charset and current fullrequest contact decoder, extract only phones. All other DTO fields/groupauthority still existing parsed DTO. Phone decode failure maps owning BadRequest validation as reviewed; rejectedphase changes explicitly documented.",
+    "formField": "If private native form capture plus originalbody binding exists, use alreadyvalidated DTOphones (string leaves, no lossless numeric parse needed) and normal Contact deepcopy. Preserve target form behavior, nativeqs depth/charset/array semantics and unknown stripping. Never infer parserkind from caller header alone or decode phone field string as rawJSON.",
+    "presenter": "Validate created/contact/list envelope metadata and four safe identity fields using existing public schemas omitting phones. Encode only each phones value with existing fixed codec; assemble fixed trusted envelope JSON from nativeJSON.stringify(metadata) plus validated fieldJSON. No arbitrary caller-provided fragment, no wrapper object/phone_json/new field, no generic rewrite/prototype patch. Explicit application/json and original201/200 statuses.",
+    "exactPaths": [
+      {
+        "path": "prog/apps/api/package.json",
+        "mode": "modify",
+        "purpose": "Promote exactly alreadyinstalled body-parser2.4.0/iconv-lite0.7.3 as direct dependencies; no newJSONlibrary."
+      },
+      {
+        "path": "prog/pnpm-lock.yaml",
+        "mode": "generated only",
+        "purpose": "Only workspace apps/api importer direct dependency links; preserve both PNPM12 YAMLdocuments, CLI bootstrap document, all existing resolutions/SRIs/package/snapshot/catalog/override sections."
+      },
+      {
+        "path": "prog/apps/api/src/main.ts",
+        "mode": "modify",
+        "purpose": "Call sole public registerContactBodyParsers after existing correlation/CORS and before init/listen."
+      },
+      {
+        "path": "prog/apps/api/src/modules/messaging/index.ts",
+        "mode": "modify",
+        "purpose": "Bootstrap-only export registerContactBodyParsers; no authority/facade or wire API."
+      },
+      {
+        "path": "prog/apps/api/src/modules/messaging/presentation/contact-body-parser.ts",
+        "mode": "new, supersedes old proposed contact-json-body.ts",
+        "purpose": "Install identical native JSON and extendedURLencoded factories with route-only server-owned capture/bodybinding; controller helper reads only phones."
+      },
+      {
+        "path": "prog/apps/api/src/modules/messaging/presentation/body-parser.d.ts",
+        "mode": "new",
+        "purpose": "Precise verified used json/urlencoded/options/verify/NodeIncomingMessage/ServerResponse/Buffer/charset/middleware declaration; no any or bypassing reserved Nest verify types."
+      },
+      {
+        "path": "prog/apps/api/src/modules/messaging/presentation/contact-json-response.ts",
+        "mode": "new",
+        "purpose": "Fixed contact/list JSON envelope composed only from publicschema-validated metadata JSON and independently encoded phones field; preserve depth and unsafe integers without raw-wrapper objects."
+      },
+      {
+        "path": "prog/apps/api/src/modules/messaging/presentation/contacts.controller.ts",
+        "mode": "modify",
+        "purpose": "Same DTO validation/unknown stripping/auth/Origin/CSRF/group/order; require private capture and original parsedbody binding, JSONphones from raw decoder or formphones from alreadyvalidated native parse; render field-only fixedJSONstring with explicit JSONcontenttype."
+      },
+      {
+        "path": "prog/apps/api/test/integration/contacts-http.spec.ts",
+        "mode": "modify",
+        "purpose": "Existing custom Nest fixture app must call same public installer before listen. This test currently bypasses main and would falsely exercise another parser if left unchanged."
+      }
+    ]
+  },
+  "dependencyPlan": {
+    "status": "PROPOSED_NOT_RUN",
+    "exactVersions": {
+      "body-parser": "2.4.0",
+      "iconv-lite": "0.7.3"
+    },
+    "existingSRI": {
+      "body-parser": "sha512-Ifk1KcLrxaGt1occQagQNFNNOqRt1LFuehEnHHzB8Z6cRgIxRU1TBaiIsUiCdA+gy5PL7Y1IX31DNKkRmxtXjQ==",
+      "iconv-lite": "sha512-IKXpvIzjnC9XTAUbVBcMfGS0EPaIXtW6v+zr+RRp+hqULEpo0owZax6wyRwPOJbWbzjYspQwusTsfVr0ifh4uQ=="
+    },
+    "lockStructure": "Actual PNPM12 lock has TWO YAMLdocuments: first CLI bootstrap pnpm12.16.1; second workspace. Only second apps/api importer should gain two directentries. Preserve both documents and every existing package/snapshot/version/SRI/catalog/override; do not naive-parse as one YAML map or hand edit.",
+    "existingMakeHelpCommand": "printf '%s\\n' 'pnpm install --help' | make -C prog SHELL=/bin/sh sh",
+    "generateOnceCommand": "printf '%s\\n' 'set -eu' 'pnpm install --offline --lockfile-only --ignore-scripts --frozen-lockfile=false' | make -C prog SHELL=/bin/sh sh",
+    "linkExactLockCommand": "printf '%s\\n' 'set -eu' 'pnpm install --offline --frozen-lockfile --ignore-scripts' | make -C prog SHELL=/bin/sh sh",
+    "execution": "All commands proposed inside directquotedSSH cdROOT and exact existing Make sh->TOOLS_COMPOSE Docker. First read actual12.16.1 help under future lease; verify flags before manifestwrite. Manifest exactdirectpromotions then ONE generatedlock, inspect importer-onlydiff and unchanged graph/SRI, then frozenoffline link because lockfile-only alone does not expose API node_modules imports. No dependency fetch, version upgrade, auth copy or manual lock fix; offline cache miss stops for report."
+  },
+  "P4Plan": {
+    "sourcePaths": [
+      {
+        "path": "prog/apps/api/test/fixtures/contact-phone-http-vectors.ts",
+        "mode": "new",
+        "purpose": "Exact62 HTTP case descriptors; raw31 bodystrings retained unchanged, controlled charset/gzip bytes/nativeforms/aliases/security cases."
+      },
+      {
+        "path": "prog/apps/api/test/fixtures/contact-phone-http.ts",
+        "mode": "new",
+        "purpose": "Reuse existing compiled-main fixture unchanged; bounded rawHTTP/body SQLtext/count evidence to own run; cookie/CSRF/auth/password headers never logged."
+      },
+      {
+        "path": "prog/apps/api/test/integration/contact-phone-parity-http.spec.ts",
+        "mode": "new",
+        "purpose": "Exactly62 realHTTP requests/cases under actual compiledmain, baseline beforeP3 andafter; raw evidence mandatory, semanticfinal gate independentPython."
+      },
+      {
+        "path": "prog/apps/api/test/integration/contact-phone-capture.spec.ts",
+        "mode": "new afterP3",
+        "purpose": "Exactly2 provenance negative components using real Node request/middleware objects, not claimed HTTP/auth parity; no fake successscope/SQLreceipt."
+      }
+    ],
+    "ownCacheHelpers": [
+      {
+        "path": "prog/.cache/messagebox-v4/MB4-033/resume-20261112-p4/verification.mk",
+        "purpose": "Supplemental finite standardMake driver plus independent comparison; unique baseline/after RUN_ID, no rootMake/oldrunner edit."
+      },
+      {
+        "path": "prog/.cache/messagebox-v4/MB4-033/resume-20261112-p4/compare-http.py",
+        "purpose": "Pinned existing Python3.12.12 image, -I -S, networknone/nonroot/readonly/limits; JSON parse_int/parse_float Decimal and strict dict/list/bool distinctions, no double-rounding. Separate baselineMEASURED and aftergated comparison."
+      }
+    ],
+    "inventory": [
+      {
+        "group": "frozen-source-values",
+        "count": 31,
+        "cases": "Exact existing rawBody31, already includes valid display_name.24 source accepted and7 source rejects. Raw accepted responses PLUS actual SQLcanonical compared to frozen source stages; source rejected phases/status limitations explicit."
+      },
+      {
+        "group": "native-parser-controls",
+        "count": 10,
+        "cases": [
+          "malformedJSON",
+          "strictJSONscalar",
+          "JSONrootarrayDTOrejection",
+          "text/plainignored",
+          "emptybodyDTOrejection",
+          "validbodyexact100KiB",
+          "overlimit100KiB+1",
+          "gzipexact-numberJSON",
+          "unsupportedContentEncoding",
+          "unsupportedJSONcharset"
+        ]
+      },
+      {
+        "group": "charset-and-BOM",
+        "count": 5,
+        "cases": [
+          "UTF8 BOM",
+          "UTF16LE BOM",
+          "UTF16BE BOM",
+          "UTF32LE BOM",
+          "UTF32BE BOM"
+        ],
+        "meaning": "Use exact iconv supportedcodec bytes, no parse/stringify numeric path; compare native baseline andafter."
+      },
+      {
+        "group": "urlencoded-preservation",
+        "count": 4,
+        "cases": [
+          "display_name plus phones[0]/phones[1] including longdigitSTRING",
+          "nestedassociativephones",
+          "ISO8859-1 formcharset",
+          "extendedqs depthoverflowreject"
+        ],
+        "meaning": "Native form values stay strings; do not reinterpret phone field text as JSON or make form numeric strings into JSONnumbers."
+      },
+      {
+        "group": "route-aliases",
+        "count": 3,
+        "cases": [
+          "uppercasepath",
+          "one trailing slash",
+          "querysuffix"
+        ],
+        "meaning": "Capture predicate must cover actual accepted Nest/Express aliases. Baseline verifies exact accepted forms."
+      },
+      {
+        "group": "authority-and-no-business-writes",
+        "count": 7,
+        "cases": [
+          "missingcookie",
+          "invalidcookie",
+          "wrongOrigin",
+          "missingCSRF",
+          "wrongCSRF",
+          "foreigngroupinowncookiebody",
+          "otherTenantGETlistnodisclosure"
+        ],
+        "meaning": "Use schema-valid nonrounded rawphone body/displayname first; genuine proof/Origin/CSRF gates, before/after subject/contact/contact.create-audit counts, never allfail due missing metadata."
+      },
+      {
+        "group": "noncontact-controls",
+        "count": 2,
+        "cases": [
+          "GET health ordinaryJSON",
+          "schema-invalid auth/login JSON"
+        ],
+        "meaning": "No rawauthcredentials or bootstrapCSRF responses logged. Existing fixture also does genuine password bootstrap/login for all HTTPscenarios and validates authenticated state."
+      },
+      {
+        "group": "provenance-negative-components-afterP3",
+        "count": 2,
+        "cases": [
+          "forged public body/rawBody/header cannot replace missing privatecapture",
+          "original parsedbody replaced after capture fails closed"
+        ],
+        "meaning": "Separate2case componentspec after P3; not mislabeled rawHTTP or included baseline before helper exists."
+      }
+    ],
+    "counts": {
+      "realHTTP": 62,
+      "source31": 31,
+      "targetCompatibilityAndSecurity": 31,
+      "negativeComponents": 2,
+      "totalAfter": 64,
+      "baselineHTTP": 62
+    },
+    "rawInputRules": "All frozen31 already include display_name; .seed admin andauthheaders avoid any bodyaugmentation/group requirement. Send exact rawBody strings as bytes, never JSON.parse/spread/stringify. If a separately generated group case needs UUID field, construct fixed safe JSONtext outside frozen31 and maintain phonesrawtoken unchanged; no extra nesting. Charset/gzip controls transform bytes from originalrawstring only.",
+    "rawOutputRules": "Persist authoritative response.text/fullrawbytes, case rawrequestbytes or base64+sha, actual phones::text/type, safe selectedheaders/contenttype/status/errorcode/correlation and before/after owned DB counts. JS may parse IDmetadata only; never feed rounded phone parse into evidence or serializer. No cookies/CSRF/Authorization/SetCookie/bootstrap tokens/connectionURL/password logs. Existing fixture auth interactions are not dumped.",
+    "gates": "Baseline62 is MEASURED, not parityPASS: records currenttarget quirks and knownsource differences before P3. After: independent Python must enforce source31 acceptedvalues+actualSQLsource shape/number and intendedrejection; compare31 targetcontrols to baseline plus normativeauth/no-business-write expectations.62 drivertransport successes alone cannot mark P4PASS.2 provenance components onlyafterhelperexists, separatelyselected. Seven reject phase differences not mislabeled fullPHPHTTPerror parity.",
+    "cleanupAndProvenance": "Exact compiledmain/source/dist/contracts/schema/fixture/oldharness/config pins before/after; exact9 newWAfiles excluded only per amendments. Real approved synthetic DB loader/manifest; each freshownedtenant cleanup and await actualchild termination via existingfixture. Bound artifacts/time/bodylength; no provider/live/cutover. No rerun previous52/23 unchanged suites."
+  },
+  "missingFacts": [
+    "Runtime baseline currenttarget form/charset/compression/bodylimit/aliases and errors not yet executed; cannot claim measured compatibility from source alone.",
+    "Actual pnpm12.16.1 offline/lockfile-only/frozen flag behavior must be confirmed by permitted help before dependency mutation; no Docker was run for this readonly report.",
+    "Private Symbol provenance/form preservation/fixed field-envelope assembly and new9P3/4P4 paths require root technical/source GO; none implemented.",
+    "P2 emitted PASS rawtest results, not separate percaseactual value dumps; P4 evidence design remedies that explicit receipt limitation."
+  ],
+  "inputPins": {
+    "path": "prog/.cache/messagebox-v4/MB4-033/resume-20261112-n3/phone-fix-design/P3-P4-input-pins.json",
+    "sha256": "88e03ced72c75f49b51aa191aac68f39ef192e9244a692f646ab6c644aac01a2",
+    "bytes": 3930
+  },
+  "parallelAmendment": {
+    "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-021-WA-selfcheck-split-go.json",
+    "sha256": "0c041b70a632b19d521daa92680284b584aaf0d5d7111f3414634762c84a0aad",
+    "bytes": 1462
+  },
+  "scopePreservation": "This report and own metadata only; P3source/package/lock/controller/parser/presenter/P4test/Make helpers not created. P2runtimefinished11PASS andlease released; API sources remain frozen."
+}

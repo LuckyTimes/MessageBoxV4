@@ -1,0 +1,234 @@
+{
+  "task": "MB4-033",
+  "status": "P2_EXACT_FIVE_SOURCE_READY_CHECKS_PENDING_SHARED_FREEZE",
+  "at": "2026-11-12T09:53:01.199856+00:00",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "authorization": {
+    "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-033-P2-source-go.json",
+    "sha256": "81499295acfdbab374b7b518c1c18aae7f53f4b047a1468d214cf1a6a7d2be21",
+    "bytes": 4116
+  },
+  "parallelContract": {
+    "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/parallel-033P2-029A-source-window.json",
+    "sha256": "67139a34e830df554b5db90f68795e0d57449ffcd9ce66e0633ad941616c5f2b",
+    "bytes": 856
+  },
+  "currentFiles": [
+    {
+      "path": "prog/apps/api/src/modules/messaging/infrastructure/persistence/drizzle-contact.repository.ts",
+      "sha256": "202795b3d72507fe335be0fbe41a2580dd3ff7dfa27107d48db64366ed17f76f",
+      "bytes": 4017,
+      "physicalLines": 114
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/infrastructure/persistence/contact-card.query.ts",
+      "sha256": "a2e46adb37eae4d3c513814c053d1de283146d3d5eec782b9c6691101ffac34a",
+      "bytes": 4168,
+      "physicalLines": 124
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/infrastructure/persistence/contact-list.query.ts",
+      "sha256": "f2878b4e427e1396acddf35909bac1b8e1bf2e43d34e020c92cbaf3ab32de48a",
+      "bytes": 3580,
+      "physicalLines": 81
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/infrastructure/persistence/contact-list.mapper.ts",
+      "sha256": "55c6f0b9a46713863b1e999ae38a984d6c52c059df0a652a31a967c808b6805b",
+      "bytes": 1398,
+      "physicalLines": 42
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/list-contacts.operation.ts",
+      "sha256": "f5acd4456c98a551cda6c4293a5383f8e666caedbb59dff53f51fc0dc4635bae",
+      "bytes": 2253,
+      "physicalLines": 69
+    }
+  ],
+  "beforeRefs": [
+    {
+      "path": "prog/apps/api/src/modules/messaging/infrastructure/persistence/drizzle-contact.repository.ts",
+      "sha256": "fd532446529de9e06f1cbf2b334fe5188e24794e04b3423aa14befdbce700c9b",
+      "bytes": 3220
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/infrastructure/persistence/contact-card.query.ts",
+      "sha256": "3c85da91806445837e22e6f533aa29e974f6cfbfe456629ab45d75a9a2c787fc",
+      "bytes": 3772
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/infrastructure/persistence/contact-list.query.ts",
+      "sha256": "3869bf6f18b7a9435b91460025c4042ba41b03f01d5cd26a7de0f5bc5b178022",
+      "bytes": 3574
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/infrastructure/persistence/contact-list.mapper.ts",
+      "sha256": "7a54282183b17451f3c6a50c62f096a00431b67782edc766cd5dc41d0571f9ca",
+      "bytes": 948
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/list-contacts.operation.ts",
+      "sha256": "d1574c959859a928d2744f44c04d87ffd686f4777c0b6ecc3a951325cb9ae837",
+      "bytes": 2179
+    }
+  ],
+  "sourceChanges": {
+    "drizzleContactRepository": "Encode only phones as parameterized sql JSON::jsonb; select only that field ::text, decode losslessly before original restore mapper. After both inserts, same-scope this.find rereads actual JSONB; absent row fails owning transaction. No new transaction, no query strings interpolated outside SQLparams.",
+    "contactCard": "Strict fourfield card row schema now expects phone text; native own decoder and Contact.restore produce frozen ContactPhones. Same ACL/readrevalidation/tenants/id/kind/fences/versions. Decode validation errors map existing DatabaseUnavailableError.",
+    "contactListQuery": "Exactly one SQLtoken addition ::text for phones inside jsonb_build_object. Same identityprojection/tenants/complete list/name search/order/serverclock. Standard PG parser sees only serializedphone string and never rounds its nestedvalues.",
+    "contactListMapper": "Private existing metadata/identity schema extended phone->string; only that field decoded to immutable ContactPhones. Other validation/unknown stripping unchanged, identities frozen. Decode errors remain owning DatabaseUnavailableError.",
+    "listOperation": "Only visible tuple encoder switched from JSON.stringify to safe encodeContactJson, retaining exact same whitelist/context/ordering/cursor purpose/clock. Exact unsafe integers now bind snapshot hash; no global JSON/PG parser."
+  },
+  "preservationChecks": {
+    "currentSubjectAccessByteIdentical": true,
+    "repositoryConnectionFenceByteIdentical": true,
+    "cardSubjectAndTenantFenceByteIdentical": true,
+    "listOperationClassExecuteByteIdentical": true,
+    "functionPhysicalLines": {
+      "repository.create": 36,
+      "repository.find": 26,
+      "card.restoreCard": 27,
+      "card.find": 36
+    },
+    "physicalFileLimit": 300,
+    "ownChangedPaths": 5,
+    "other033SourceNotEdited": true,
+    "029ASource": "Explicitly excluded from own unexpected-change findings: scope tracks ONLY named Messagingfive paths. Root owns combined candidate after bothSOURCE_READY; no whole-source no-drift claim during parallel writes."
+  },
+  "verification": {
+    "status": "NOT_RUN_PER_SHARED_FREEZE_CONTRACT",
+    "APIWideCheck": false,
+    "build": false,
+    "unitOrIntegrationRuntime": false,
+    "databaseRuntime": false,
+    "formatterRuntime": false,
+    "only": "Direct SSH source reads/writes and own stdlib metadata/hash/diff preparation. Manual bounded source review complete, no compile/lint/testPASS claimed. Formatting, APIcheck and anytargeted runtime wait rootfreezeGO.",
+    "sourceEditHistory": "First metadata/source edit attempt stopped on an escaped dollar marker assertion after two owned partial edits; subsequent owned-source correction removed literalbackslashes and completed remainingthree paths. No test/DB/API runtime occurred against transient files. Exact original beforebytes preserved. SourceOnly edit failure retained, not a quality/test attempt."
+  },
+  "proposedTargetedVerification": {
+    "status": "PROPOSAL_ONLY_NO_TEST_SOURCE_WRITES",
+    "exactNewPaths": [
+      {
+        "path": "prog/apps/api/test/fixtures/contact-phone-persistence.ts",
+        "reason": "Reuse genuine existing Access/ContactFacade fixture, construct actual owner services for list and explicit reread/audit fault delegates, named rawcanonical read/count and finite scoped51 batch. Independent lexical decimal+container comparator and frozenvector access; all functions<=50/file<=300, no credentials logs."
+      },
+      {
+        "path": "prog/apps/api/test/integration/contacts-phone-persistence.spec.ts",
+        "reason": "Exactly11 named actualDB owning-path regressions below; six frozen vectors parameterized, positive/negative cursor, tenant/hidden read and two fault rollback checks. Test-only gates, no HTTP/server yet."
+      }
+    ],
+    "reuseWithoutEdits": [
+      "prog/apps/api/test/fixtures/access.ts",
+      "prog/apps/api/test/fixtures/contact-facade.ts",
+      "prog/apps/api/test/fixtures/contact-phone-parity.json"
+    ],
+    "selectedPlanned": 11,
+    "cases": [
+      {
+        "id": "frozen-stored-values",
+        "count": 6,
+        "vectors": [
+          "empty-object",
+          "numeric-list-ordered",
+          "numeric-list-reversed",
+          "nested-empty-containers",
+          "unsafe-integer-neighbors",
+          "signed-int64"
+        ],
+        "proof": "Decode fixed rawbody via current contact decoder, call genuine create owner operation with real proof/T10+30 admitted transaction. Compare actual phones::text and jsonb_typeof from synthetic DB to frozen source canonicaltext/shape, plus independently lexical-compared create snapshot, actual repository.find, card and list values. Audit one row; no HTTP parity claim. Reversed key source remains stored object but response becomes list."
+      },
+      {
+        "id": "cursor-unchanged-replay",
+        "count": 1,
+        "proof": "Actual ListContactsUseCase+EncryptedListCursor+same oneSQL snapshot for51 scoped syntheticcontacts; one has unsafeint64. First50 and next1 unique, unchangedcursor replay succeeds without bigint stringify exception."
+      },
+      {
+        "id": "cursor-unsafe-neighbor-change",
+        "count": 1,
+        "proof": "Actual stored phones changes9007199254740992 to9007199254740993 between committed snapshots, holding all other metadata unchanged. Old continuation must CURSOR_EXPIRED; fresh snapshot returns exactnew bigint. Catches previous JSnumber rounding collision."
+      },
+      {
+        "id": "foreign-and-hidden-phones",
+        "count": 1,
+        "proof": "Genuine other-tenant/hidden same-tenant scopes with original AccessRead proof and subjectfences return no card/list/foreign repository row; no raw int64/identity disclosure, publicerror behavior unchanged."
+      },
+      {
+        "id": "owning-reread-fault-rollback",
+        "count": 1,
+        "proof": "Fault subclass of actual DrizzleContactRepository overrides find: await real same-scope SQL read then throws fixedsynthetic fault during create reread before audit. Verify subjects/contacts/audit zero, no nested transaction or fabricated scope."
+      },
+      {
+        "id": "post-audit-fault-rollback",
+        "count": 1,
+        "proof": "Delegate actual audit owner execute after successful real write+reread then throw fixedsynthetic fault; whole admitted transaction rolls back allthree tables. No production fault flags/new permission."
+      }
+    ],
+    "qualityAfterFreeze": "Existing make -C prog mb4-api-check production/testTS+ESLint; no fullsuite or historical identical reruns. Source fixture additions need root exactpathGO before edits. Then one targeted standard make test with freshRUN_ID and actual selected/executed/skip/sourceDrift checks. No API build until compiled source checks actually require it, coordinated with029freeze.",
+    "syntheticDB": "Existing approved loader/manifest/role/namespace only, genuine Access admissions/fences, own seeded tenant cleanup; no customer/sourceDB/provider. Frozen canonical strings compare actualPostgreSQL output before any JSnumber parse. Independent stringcoefficient exponent comparison for returned source values; implementation codec not used as expected-value oracle."
+  },
+  "remaining": "P2 no runtimePASS yet; no P3 parser/presenter/dependency/controller edits, no P4 rawHTTP evidence, no N3 implementation. Prior P1/56-stage/PHPmeasurement/historical results untouched. Seven production phone issues remain open pending actual P2-P4 proof.",
+  "coordinatorMetadata": "None changed.",
+  "artifactRefs": [
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-033/resume-20261112-p2/contact-card.query.ts.before",
+      "sha256": "3c85da91806445837e22e6f533aa29e974f6cfbfe456629ab45d75a9a2c787fc",
+      "bytes": 3772
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-033/resume-20261112-p2/contact-card.query.ts.diff",
+      "sha256": "61132f08abc17e74ff23fdc56a1c4ce8b1c55b2c7e72f81429eff91bb024fcfb",
+      "bytes": 2888
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-033/resume-20261112-p2/contact-list.mapper.ts.before",
+      "sha256": "7a54282183b17451f3c6a50c62f096a00431b67782edc766cd5dc41d0571f9ca",
+      "bytes": 948
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-033/resume-20261112-p2/contact-list.mapper.ts.diff",
+      "sha256": "948621fb2446a50f828c48d6a84faa81224ad8e2e5389003d8bb1b77813ed601",
+      "bytes": 2024
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-033/resume-20261112-p2/contact-list.query.ts.before",
+      "sha256": "3869bf6f18b7a9435b91460025c4042ba41b03f01d5cd26a7de0f5bc5b178022",
+      "bytes": 3574
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-033/resume-20261112-p2/contact-list.query.ts.diff",
+      "sha256": "1e68b57cbee352f5b61b4ee19a1dcf5c757268f6e2a99403d7ea39fe42a37fbf",
+      "bytes": 718
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-033/resume-20261112-p2/drizzle-contact.repository.ts.before",
+      "sha256": "fd532446529de9e06f1cbf2b334fe5188e24794e04b3423aa14befdbce700c9b",
+      "bytes": 3220
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-033/resume-20261112-p2/drizzle-contact.repository.ts.diff",
+      "sha256": "96bb0aeae6c971c3b60eba6f3e55af1ee1a66c394d754030d63dd5da82b31c3a",
+      "bytes": 2950
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-033/resume-20261112-p2/list-contacts.operation.ts.before",
+      "sha256": "d1574c959859a928d2744f44c04d87ffd686f4777c0b6ecc3a951325cb9ae837",
+      "bytes": 2179
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-033/resume-20261112-p2/list-contacts.operation.ts.diff",
+      "sha256": "48f20f4a907492153011bf0fb5559b16e19fcefbf55ffe64b3747bf58d066aa1",
+      "bytes": 811
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-033/resume-20261112-p2/own-source-after.json",
+      "sha256": "7a41a1baeee212c9944544bdc422e4b5b53262e5834b3c28ab36645d5902ad16",
+      "bytes": 1174
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-033/resume-20261112-p2/own-source-before.json",
+      "sha256": "ac74ec4a138e0767a9ad57e8cf4b3b8480e54b31d88e538eb4a4650fe3a57e6b",
+      "bytes": 1046
+    }
+  ]
+}

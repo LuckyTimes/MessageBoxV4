@@ -1,0 +1,412 @@
+{
+  "task": "MB4-060",
+  "at": "2026-11-30T22:28:18.559384+00:00",
+  "status": "blocked",
+  "executorOutcome": "LOCAL_PRODUCT_PRIVATE_HOP_VERIFIED_RELEASE_AND_BROWSER_OPEN",
+  "host": "vladimir-CompName",
+  "root": "/home/vladimir/Documents/MessageBoxV4+",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+/prog",
+  "ssh": "taskstree-local",
+  "instructionFiles": {
+    "read": [
+      "/home/vladimir/AGENTS.md",
+      "prog/AGENTS.md"
+    ],
+    "absent": [
+      "AGENTS.md",
+      "the-playbook-v3.1.md",
+      "prog/the-playbook-v3.1.md"
+    ]
+  },
+  "profile": {
+    "codecImage": "sha256:24ada2c84965d447a1ab88617dbc04e0a182f060b7f3bdb3b0d0d93b3cfe2888",
+    "nodeInputImage": "sha256:5adad64f9a1fca2d51972caa65983634c8a774eb300d72b20f7f2a0f60368072",
+    "node": "v26.13.0",
+    "zod": "4.6.7",
+    "database": {
+      "database": "mb4_synthetic_verify",
+      "version": "18.6 (Debian 18.6-1.pgdg13+2)",
+      "jit": "on"
+    },
+    "databaseRole": {
+      "rolname": "mb4_runtime",
+      "rolsuper": false,
+      "rolbypassrls": false
+    },
+    "migrationCount": 74,
+    "syntheticBatch": "062_001",
+    "schemaDelta": false,
+    "publicSurfaceDelta": false,
+    "releaseAdmission": false,
+    "launcher": "Local harness. Runs actual compiled PID 1 product worker using the original D09 codec image and read-only admitted Node support files."
+  },
+  "verification": {
+    "publishedSourceCount": 7,
+    "publishedSources": [
+      "apps/api/src/modules/media/domain/voice-recording.ts",
+      "apps/api/src/modules/media/infrastructure/voice-private-transport.ts",
+      "apps/api/src/modules/media/infrastructure/voice-private-worker.ts",
+      "apps/api/src/modules/media/media.module.ts",
+      "apps/api/src/modules/media-entrypoints/application/voice-recording-durable.ts",
+      "apps/api/src/modules/media-entrypoints/application/voice-recording-stages.ts",
+      "apps/api/src/modules/media-entrypoints/presentation/voice-recording.controller.ts"
+    ],
+    "targetedUnit": 132,
+    "privateHttpPg": 1,
+    "semanticAssertions": {
+      "explicitActiveCancel": "HTTP 409 SCOPE_CHANGED; zero Media upload",
+      "httpDisconnect": "interrupted attempt 1; zero Media upload",
+      "supervisorCrash": "SIGKILL/-9; attempt 2 HTTP 503; cgroup and lock recovered",
+      "heldLateReply": "full 200 from worker; relay forwarded zero bytes after cancel",
+      "retry": "same preparation ID, canonical key and lock inode; attempt 3 uploaded once",
+      "replay": "same API response; one upload; zero command/message/outbox effects"
+    },
+    "output": {
+      "id": "d4cdf5cc-ea4c-4d8f-aefb-bf5a00752ae8",
+      "key": "318f84ec-b149-4211-a28f-af615543242c",
+      "upload_id": "4624e5ed-ea5e-422f-b497-f492b5aa7ab9",
+      "state": "prepared",
+      "input_sha256": "246ea7d6697d561fab422034b72e6a3456d714477b116f53b148a35ad9a3e1e3",
+      "normalized_sha256": "3a263a1643d8dd7df7e3afbc9cee825b1829f49f9e6be084cd09cf5c795528e6",
+      "bytes": 4991000,
+      "duration_ms": 590007,
+      "attempt": 3
+    },
+    "slot": {
+      "device": 2050,
+      "free": true,
+      "inode": 19147050
+    },
+    "commands": [
+      "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && hostname && pwd'",
+      "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+/prog && make -f .cache/messagebox-v4/MB4-060/private-worker-20261201/verify.mk build'",
+      "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+/prog && make -f .cache/messagebox-v4/MB4-060/private-worker-20261201/verify.mk check FILES=\"apps/api/src/modules/media/domain/voice-recording.ts apps/api/src/modules/media/infrastructure/voice-private-transport.ts apps/api/src/modules/media/infrastructure/voice-private-worker.ts apps/api/src/modules/media/media.module.ts apps/api/src/modules/media-entrypoints/application/voice-recording-durable.ts apps/api/src/modules/media-entrypoints/application/voice-recording-stages.ts apps/api/src/modules/media-entrypoints/presentation/voice-recording.controller.ts\"'",
+      "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+/prog && make -f .cache/messagebox-v4/MB4-060/private-worker-20261201/verify.mk preflight'",
+      "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+/prog && make -f .cache/messagebox-v4/MB4-060/private-worker-20261201/verify.mk direct RUN_ID=direct-02'",
+      "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+/prog && git apply --check --whitespace=error-all .cache/messagebox-v4/MB4-060/private-worker-20261201/reviewed.patch'",
+      "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+/prog && git apply --whitespace=error-all .cache/messagebox-v4/MB4-060/private-worker-20261201/reviewed.patch'",
+      "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+/prog && sha256sum -c .cache/messagebox-v4/MB4-060/private-worker-20261201/published.sha256'",
+      "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+/prog && git apply --reverse --check .cache/messagebox-v4/MB4-060/private-worker-20261201/reviewed.patch'",
+      "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+/prog && make -f .cache/messagebox-v4/MB4-060/private-worker-20261201/verify.mk verify RUN_ID=published-01'",
+      "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+/prog && make -f .cache/messagebox-v4/MB4-060/private-worker-20261201/verify.mk unit FILES=\"apps/api/src/modules/media/infrastructure/voice-native-binding.spec.ts apps/api/src/modules/media/infrastructure/voice-native-files.spec.ts apps/api/src/modules/media/infrastructure/voice-native-job.spec.ts apps/api/src/modules/media/infrastructure/voice-native-process.spec.ts apps/api/src/modules/media/infrastructure/voice-native-slot.spec.ts apps/api/src/modules/media/infrastructure/voice-recording-adapter.spec.ts apps/api/src/modules/media/infrastructure/voice-recording-adapter-r2.spec.ts apps/api/src/modules/media-entrypoints/application/voice-recording.spec.ts apps/api/src/modules/media-entrypoints/application/voice-recording-payload.spec.ts\"'",
+      "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+/prog && make -f .cache/messagebox-v4/MB4-060/private-worker-20261201/verify.mk test-types'",
+      "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+/prog && python3 -B .cache/messagebox-v4/MB4-060/private-worker-20261201/record.py .cache/messagebox-v4/MB4-060/private-worker-20261201'"
+    ]
+  },
+  "open": [
+    {
+      "criteria": [
+        "BE-026",
+        "V05",
+        "V10",
+        "V11"
+      ],
+      "owners": [
+        "MB4-009",
+        "MB4-102",
+        "MB4-021"
+      ],
+      "observed": "D09 admits only pinned synthetic media here. Release admission for user media, codec parity, permanent launcher and deployment supervision are open."
+    },
+    {
+      "criteria": [
+        "QA-012",
+        "UI-023",
+        "V01",
+        "V02",
+        "V03",
+        "V07",
+        "V08",
+        "V09"
+      ],
+      "owners": [
+        "MB4-075",
+        "MB4-066"
+      ],
+      "observed": "Prior Chromium evidence is synthetic; this published run exercised API and worker, and did not rerun browser/iframe acceptance."
+    }
+  ],
+  "realChecks": "deferred_to_owner",
+  "initialFailures": [
+    {
+      "stage": "SSH",
+      "exit": 255,
+      "observed": "Bad owner or permissions on /etc/ssh/ssh_config.d/20-systemd-ssh-proxy.conf",
+      "command": "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && hostname && pwd'"
+    },
+    {
+      "stage": "format",
+      "observed": "multiline FILES broke the shell argument",
+      "evidence": {
+        "path": ".cache/messagebox-v4/MB4-060/private-worker-20261201/format-01.log",
+        "sha256": "0f35ce67ca84fb51432933289e869a7f1163e9ab689b0dc0778b0ef72336a46d"
+      }
+    },
+    {
+      "stage": "first build",
+      "observed": "offline pnpm store lock warning in read-only root",
+      "evidence": {
+        "path": ".cache/messagebox-v4/MB4-060/private-worker-20261201/build-01.log",
+        "sha256": "3e8d09d9c2a5fe9b3253d3144f23556bc24152db9e998cf6ef8a7d7f30f5052e"
+      }
+    },
+    {
+      "stage": "lint",
+      "observed": "baseline formatting and focused source lint corrected",
+      "evidence": {
+        "path": ".cache/messagebox-v4/MB4-060/private-worker-20261201/check-01.log",
+        "sha256": "38b55125afcc6aa6ac8474b97c3bb10012d7901bc6f066672fdf62d94a68566e"
+      }
+    },
+    {
+      "stage": "hop-01",
+      "observed": "synthetic receipt pinned historic messages.table input",
+      "evidence": {
+        "path": ".cache/messagebox-v4/MB4-060/private-worker-20261201/runs/hop-01/migrate.log",
+        "sha256": "58b4d71f20d5de5f654844cfeb064eca094f58228c8b8bb1c1b36d99cb8e1d30"
+      }
+    },
+    {
+      "stage": "hop-02",
+      "observed": "historical image used a different codec and explicit cancel raced failure cleanup. Excluded from admissible evidence.",
+      "evidence": {
+        "path": ".cache/messagebox-v4/MB4-060/private-worker-20261201/runs/hop-02/vitest.log",
+        "sha256": "6d5859020f4b6985ddb79a262e1c2d5b213162b642e952312e5c5fb10d3c2194"
+      },
+      "profileFailure": {
+        "path": ".cache/messagebox-v4/MB4-060/private-worker-20261201/preflight-01.log",
+        "sha256": "b7f7574f2b5072ca71be3cbbc5fd488f47f43507a27e67b1e44d5ecf5fcc62d2"
+      }
+    },
+    {
+      "stage": "hop-03/direct-01",
+      "observed": "200 response truncated at 438322 of 4991000 bytes. Worker now waits for flush.",
+      "evidence": {
+        "path": ".cache/messagebox-v4/MB4-060/private-worker-20261201/direct-01.log",
+        "sha256": "96e76e06c238908076886a0edb44e9547afacc7d65ee418c9c73e3672b97ae63"
+      },
+      "apiFailure": {
+        "path": ".cache/messagebox-v4/MB4-060/private-worker-20261201/runs/hop-03/vitest.log",
+        "sha256": "885113aaf965e6674e4e870011e44c4699fa2e053d069a17f790c8478c57b377"
+      }
+    },
+    {
+      "stage": "unit-01",
+      "observed": "31 tests could not create an isolated state directory. Retried with a task-owned writable mount.",
+      "evidence": {
+        "path": ".cache/messagebox-v4/MB4-060/private-worker-20261201/unit-01.log",
+        "sha256": "d1924f993256c4f2358a0f054cced137a9259133eed4c097b194c0c42008dea2"
+      }
+    },
+    {
+      "stage": "hop-04",
+      "observed": "API assertions passed. Historic fixture cleanup attempted removing the read-only mount point. Updated fixture removes only its tenant paths.",
+      "evidence": {
+        "path": ".cache/messagebox-v4/MB4-060/private-worker-20261201/runs/hop-04/vitest.log",
+        "sha256": "22d7ce7c8459c8392f7cc298d168e585b455fe2115496ee96f6eff68cc1bd475"
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "path": ".cache/messagebox-v4/MB4-060/private-worker-20261201/published.sha256",
+      "sha256": "d0c2419773df0f941ebb300d2836bf8a3765b18766bec348bb2aeb0451dde0ae"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/private-worker-20261201/reviewed.patch",
+      "sha256": "843b951677fb355776a22f9e5c0a7915db57a9af62eff880381f284186521a1c"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/private-worker-20261201/preflight.json",
+      "sha256": "7408305483313b6eb99532acbd3d91dcf02e68ca0314b2952374dd44c3004c5c"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/private-worker-20261201/artifact/dist/modules/media/infrastructure/voice-private-worker.js",
+      "sha256": "51722d901500e2c8336b5f130b19185504bced4756e313bb17c685aa4f8fae89"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/private-worker-20261201/guard.sha256",
+      "sha256": "2aecd43eb7f888fd718743ec608ce62112358e2c91cc553db1cc78df65a71577"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/private-worker-20261201/supervisor.py",
+      "sha256": "72b5f0c120f32e1bd2b75da50a30482e0af99f2b6380d7c755de5d383acfafb5"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/private-worker-20261201/monitor.py",
+      "sha256": "fe07d6f0060f953f387aa21458b25726a531ce7a41fb4353f1cf66e09bda25a2"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/private-worker-20261201/verify.mk",
+      "sha256": "e73388a2fdfb276651d63e0ab2c9065f1eb4fad3afdf168518bca0df29643902"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/private-worker-20261201/verify.sh",
+      "sha256": "de0ce7f77f0e89679b4aa114872c2c2a94c97e89edb3361844f4e42d4a523e76"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/private-worker-20261201/scoped.py",
+      "sha256": "c3864586caa8ddbf80ded5313dd59968a9cff8e793ad72a87a506a26e7eb17a8"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/private-worker-20261201/self-review.md",
+      "sha256": "10d60f5dc30fd6d4f799e446f12e2929d554d6f3496f30efda050e7452833c8f"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/private-worker-20261201/release-proposal.md",
+      "sha256": "2f5bcc382ceef5c5c6950eaf868eaa863fe04b1e6f2a9c9df62ed27e2fa748e9"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/private-worker-20261201/fixtures/voice-cabinet-owner.spec.ts",
+      "sha256": "f3c8aeb21a7a112ee19d8eafbb6d42528d5ddd9f0518086b755ec2ae8ca2af4b"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/private-worker-20261201/build-05.log",
+      "sha256": "2669b5737ed6af5bd5f23f99084b4853aae2b0aaa31bac3870a78513fbce9a09"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/private-worker-20261201/check-04.log",
+      "sha256": "f1a17c92f19ee3f2e5381e73c4c86f9d7feac900b9f2828aab6a30db6e5be2e9"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/private-worker-20261201/test-types-01.log",
+      "sha256": "b69596d6131e772e1010e26ab151386e30c8e83d59bf4f4172a1f9261e1ddc14"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/private-worker-20261201/unit-02.log",
+      "sha256": "8e330dc8b8bf8379fb25ade39d523372159b681c1a6765f4161781b0f6ac8e85"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/private-worker-20261201/direct-02.log",
+      "sha256": "3a35490646db0bc115e090b2bfa6f38b5580ce7dbb00e7dfcab161cf7821ad66"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/private-worker-20261201/published-01.log",
+      "sha256": "e54cb409e02c6e5d867193b4bc8deb0cb10b533600272617b5a6d1d1fade13ce"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/private-worker-20261201/runs/published-01/private-hop-result.json",
+      "sha256": "cbb75a24561782e0395aa8e1fc006182e856d8292733e80aa132303e2ebec283"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/private-worker-20261201/runs/published-01/vitest.json",
+      "sha256": "aad046a82461b3336b001ff31ea2f48750250ccd88346c920475f7f7041f9c66"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/private-worker-20261201/runs/published-01/census-before.json",
+      "sha256": "11ecdf03539356e9dfa14f92da634771ddb6af59c6d85565911b995fb9dd0513"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/private-worker-20261201/runs/published-01/census-after.json",
+      "sha256": "11ecdf03539356e9dfa14f92da634771ddb6af59c6d85565911b995fb9dd0513"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/private-worker-20261201/runs/published-01/isolation.txt",
+      "sha256": "e32e437e20013c890aece6114533f9cb9e1174aef18a46f2b3b48c8afcb092eb"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/private-worker-20261201/runs/published-01/atomic/runtime-pins.json",
+      "sha256": "be26505f52e177c651947290d10ed2a5c4da933e8c505953beaf70addd3520cb"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/private-worker-20261201/runs/published-01/control/late-ready.json",
+      "sha256": "4f30ac8f18e93c6a45761a07fd2faa603204ffd30090fe461e62be6faf426f4e"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/private-worker-20261201/runs/published-01/control/late-dropped.json",
+      "sha256": "e8ef8368aee1de448f1206cdcd90141be021e1d49b09b8f8625235504571b016"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/private-worker-20261201/runs/published-01/control/crash-exit.json",
+      "sha256": "6fede4252488d7ef96dcbb9343e6ebe8f3494cbb129dfd4c7acf7c4d2ea8ddde"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/private-worker-20261201/runs/published-01/docker-remaining.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/private-worker-20261201/runs/published-01/docker-worker-left.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/private-worker-20261201/runs/published-01/control/cancel-active.json",
+      "sha256": "e590ec4a4b61d7eb9d84de456a5e208d4a25fb8c0df566984cb136911ad468f7"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/private-worker-20261201/runs/published-01/control/cancel-clean.json",
+      "sha256": "72ab86b3a1d146c4cd1cab1e925c05060290a2f8d5142a18357e2485148ac133"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/private-worker-20261201/runs/published-01/jobs/2531b6f15cc14f06b48ecba7ef73d6e1/reaped.json",
+      "sha256": "b8b74a0aa25daaf0af5df382af0eee75585390cb5083d2b3617e40f6e6902619"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/private-worker-20261201/runs/published-01/jobs/2531b6f15cc14f06b48ecba7ef73d6e1/shape.json",
+      "sha256": "da26b5980e0e511503a82d3ccbc7e6cca12fc45f2c8bee97ad8f4fb00b43a1b9"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/private-worker-20261201/runs/published-01/jobs/2531b6f15cc14f06b48ecba7ef73d6e1/start.json",
+      "sha256": "5d22242baec44475ca95618aa74e9be6b177f45fe6d8a16e53a354e646077e86"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/private-worker-20261201/runs/published-01/control/disconnect-active.json",
+      "sha256": "b8d14112dd1c063c9da2ab683a22ae67f1a25ca8ac96d9f6fb02ff3dbbdbc068"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/private-worker-20261201/runs/published-01/control/disconnect-clean.json",
+      "sha256": "72ab86b3a1d146c4cd1cab1e925c05060290a2f8d5142a18357e2485148ac133"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/private-worker-20261201/runs/published-01/jobs/04dd989bdb8046a1a69ca853f4d2df51/reaped.json",
+      "sha256": "1ea87cd88a3c8e0faa3cbb470e6d25e56a89e5e512f547bee1cbcec4f12bf575"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/private-worker-20261201/runs/published-01/jobs/04dd989bdb8046a1a69ca853f4d2df51/shape.json",
+      "sha256": "a1d19f216d23eef459f3f48ef121ae476b97b9d3250044d320b81117e513d644"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/private-worker-20261201/runs/published-01/jobs/04dd989bdb8046a1a69ca853f4d2df51/start.json",
+      "sha256": "9429deb732dde1afae372e0770dba9941af76d9637d3cfb11ab9f58cf428c7c3"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/private-worker-20261201/runs/published-01/control/crash-active.json",
+      "sha256": "d60254324fb0910aea847725d0b9aa4bbcea9b2c305dbca334a52df0dce97e6a"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/private-worker-20261201/runs/published-01/control/crash-clean.json",
+      "sha256": "72ab86b3a1d146c4cd1cab1e925c05060290a2f8d5142a18357e2485148ac133"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/private-worker-20261201/runs/published-01/jobs/d3acecd50d1f40728f65c5e6497f8d4f/reaped.json",
+      "sha256": "1d3a99e767c07f5810603545001ffbc02effd5656fae2de8c696058ab909e59c"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/private-worker-20261201/runs/published-01/jobs/d3acecd50d1f40728f65c5e6497f8d4f/shape.json",
+      "sha256": "ba742b11a48bb95e76d6cab965f1dba28cf82446a02fad5c8abb453faaffca31"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/private-worker-20261201/runs/published-01/jobs/d3acecd50d1f40728f65c5e6497f8d4f/start.json",
+      "sha256": "788a98fc1ac0ece64df1e42b4a2f8b33478fb9eb5e20a2a8949dca960fa55291"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/private-worker-20261201/runs/published-01/control/retry-active.json",
+      "sha256": "ad5c4ae8e125abc795d6611d121cb92ff10f2b7c7907e0af1fc27c347a3323b2"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/private-worker-20261201/runs/published-01/control/retry-clean.json",
+      "sha256": "72ab86b3a1d146c4cd1cab1e925c05060290a2f8d5142a18357e2485148ac133"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/private-worker-20261201/runs/published-01/jobs/74cce89fee0e430faad6f34238c0ccf9/reaped.json",
+      "sha256": "c65607fd68a66819a09427d582658325b1d16b321d131323c44ad1169ff3b7ea"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/private-worker-20261201/runs/published-01/jobs/74cce89fee0e430faad6f34238c0ccf9/shape.json",
+      "sha256": "db872f6417696f823023114759f5a23076fdde457cc63be75922e3e98489c9ff"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/private-worker-20261201/runs/published-01/jobs/74cce89fee0e430faad6f34238c0ccf9/start.json",
+      "sha256": "cb71e0c11e66ad575bec5cf9373b2acfcd1a2bf4e28ae96758375b8943f5e1f5"
+    }
+  ]
+}

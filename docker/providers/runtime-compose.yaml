@@ -1,0 +1,56 @@
+# MB4-102 local synthetic composition. Use runtime-controller.sh for WhatsApp lifecycle.
+x-restrictions: &restrictions
+  platform: linux/amd64
+  pull_policy: never
+  network_mode: none
+  user: '65532:65532'
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  pids_limit: 128
+  mem_limit: 512m
+  cpus: 1
+  restart: 'no'
+  stop_signal: SIGTERM
+  stop_grace_period: 5s
+  logging:
+    driver: local
+    options:
+      max-size: 64k
+      max-file: '1'
+      compress: 'false'
+  environment:
+    HTTP_PROXY: ''
+    HTTPS_PROXY: ''
+    ALL_PROXY: ''
+    NO_PROXY: ''
+    http_proxy: ''
+    https_proxy: ''
+    all_proxy: ''
+    no_proxy: ''
+
+services:
+  whatsapp:
+    <<: *restrictions
+    container_name: ${MB4_RUNTIME_PROJECT:?}-whatsapp
+    image: mb4-102-wa-runtime-stage-a@sha256:1dcec984b939abb9491cba6573eb1e64f5eded58bc8f94657b5e250158f3aced
+    volumes:
+      - state:/state
+      - api:/api
+      - type: bind
+        source: ${MB4_RUNTIME_DIRECTORY:?}/bindings.json
+        target: /run/secrets/whatsapp-bindings.json
+        read_only: true
+        bind:
+          create_host_path: false
+
+  # Exercise the admitted MAX binary's pre-exec refusal with no profile authority.
+  max:
+    <<: *restrictions
+    profiles: [max-deny]
+    container_name: ${MB4_RUNTIME_PROJECT:?}-max
+    image: mb4-102-max-launcher@sha256:0f00c14b09333e653c497b8f647a0fbedf25b353a393b01cedbfcbd2c4d72e75
+
+volumes:
+  state:
+  api:

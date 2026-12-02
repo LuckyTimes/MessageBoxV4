@@ -1,0 +1,88 @@
+# MB4-055 Milestone A. Deployment consumes this policy through MB4-102.
+owner: platform
+decisions: [D02-r4, D08-r2, D13-r2]
+sourceRevision: c5148946340d06c9549ea3a539daab723c88fad5
+profiles:
+  telegram:
+    kind: dedicated-tunnel
+    namespace:
+      holder: telegram-netns
+      members: [telegram-tunnel, telegram-inner-relay, telegram]
+      ipv6: disabled
+    roles:
+      initializer: { user: '0:0', network: none, capabilities: [CHOWN] }
+      holder: { user: '65534:65534', capabilities: [] }
+      gateway: { user: '0:0', capabilities: [NET_ADMIN] }
+      innerRelay: { user: '65534:65534', transport: private-datagram, capabilities: [] }
+      outerRelay: { user: '65534:65534', transport: fixed-peer-ciphertext, capabilities: [] }
+      worker: { user: '10001:10001', capabilities: [] }
+    firewall:
+      table: t107_telegram
+      interface: wg-tg
+      directEgress: deny
+      exceptions: [private-loopback-relay, established-api-replies-on-owned-bridge]
+      dockerDns: deny
+    readiness:
+      statusMount: /run/t107
+      statusFile: /run/t107/public/status.json
+      statusClock: monotonic
+      maxAgeSeconds: 8
+      maxHandshakeAgeSeconds: 180
+      namespaceField: netns
+      bootIdField: boot_id
+      gatewayGenerationField: generation
+      resolverMount: /etc/resolv.conf
+      resolverBinding: platform-approved-ipv4-via-wg-tg
+      gate: network-readiness.sh
+    launcher:
+      source: solutions/telegram/deploy/tunnel/start.py
+      gitBlob: 16bd5869af55ed3a918c4a5ddf856b8a5d76f4ec
+      sha256: 55b950d33a411ac7376d14e81b389d67bf43e7ac76e0510a8516a271a6bffa3f
+      mount: /tunnel/start.py
+    api: { transport: private-tcp, port: 8080 }
+    fallback: wait-for-current-profile
+  max:
+    kind: dedicated-tunnel
+    namespace:
+      holder: max-netns
+      members: [max-tunnel, max-inner-relay, connector-max]
+      ipv6: disabled
+    roles:
+      initializer: { user: '0:0', network: none, capabilities: [CHOWN] }
+      holder: { capabilities: [] }
+      gateway: { user: '0:0', capabilities: [NET_ADMIN] }
+      innerRelay: { user: '65534:65534', transport: private-datagram, capabilities: [] }
+      outerRelay: { user: '65534:65534', transport: fixed-peer-ciphertext, capabilities: [] }
+      sdk: { user: '65532:65532', capabilities: [] }
+      apiRelay: { user: '65532:65532', capabilities: [] }
+    firewall:
+      table: max_lock
+      interface: wgmax
+      directEgress: deny
+      exceptions: [marked-wireguard-to-inner-udp, uid-bound-inner-to-wireguard-udp]
+      dockerDns: deny
+    readiness:
+      statusMount: /run/max-tunnel
+      statusFile: /run/max-tunnel/status.json
+      isolationMarker: /run/max-tunnel/isolated
+      statusClock: unix
+      maxAgeSeconds: 15
+      namespaceField: network_namespace
+      resolverMount: /etc/resolv.conf
+      resolverBinding: platform-approved-ipv4-via-wgmax
+      gate: network-readiness.sh
+    launcher:
+      source: solutions/max/deploy/tunnel/start.py
+      gitBlob: 95a6113844271b07620b58108712c645e2fbcb6e
+      sha256: 0b009e5631845579200a59970da331c0a119b6a4d2deedac8691585ef9f58456
+      mount: /run/max-start.py
+    api: { transport: private-unix-socket, path: /api/provider.sock }
+    fallback: wait-for-current-profile
+  whatsapp:
+    kind: adapter-owned
+    roles:
+      sdk: { transport: private-unix-socket }
+      apiRelay: { user: '65532:65532', capabilities: [] }
+    api: { transport: private-unix-socket, path: /api/provider.sock }
+    readiness: approved-whatsapp-runtime
+    fallback: unavailable-until-bound

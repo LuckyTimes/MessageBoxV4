@@ -1,0 +1,114 @@
+{
+  "taskId": "MB4-039",
+  "status": "in_progress",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "scope": "Initial independent domain/contract/schema and shared unread expression, not full A/B acceptance",
+  "model": {
+    "requested": "gpt-6-astra",
+    "reasoning": "medium",
+    "independentAttestation": false
+  },
+  "files": {
+    "apps/api/src/modules/messaging/domain/message-reads.ts": "6cf64a6e51eaf67ebf9c335eb9a3c4386c00cd81557c3d8a262b818b2b0385c4",
+    "apps/api/src/modules/messaging/domain/message-reads.spec.ts": "a16e4deefc980fa511896a007e79a4c3baf64d24cf4374a9897749022387bd7e",
+    "apps/api/src/modules/messaging/infrastructure/message-reads-adapter.ts": "9388ea703d6e8c512ea5349827d0a2e5e277d0a2d9a80b8f585d69e038e14298",
+    "apps/api/src/modules/messaging/infrastructure/persistence/message-reads.table.ts": "bbf3eeb5135672760934833ef4d5bb69e192d5accce938a47fad9bc8276879f6",
+    "packages/contracts/src/messagebox/message-reads.ts": "ac99ca7804eae1d109c11beb6cd6b2cb96d1a4c64272ac38abb2c5dd8615d294",
+    "apps/api/test/integration/message-reads.spec.ts": "c2b64f705babe8bfa40f25f74f1859e06000d6b7b7047a3681539be9bbf24639",
+    "apps/api/src/modules/messaging/application/message-reads.ts": "50e76af202a4821f50a800d1254e21b347a34fd9c8741bba5adc54b225f71292",
+    "apps/api/src/modules/messaging/presentation/message-reads.controller.ts": "c3b75346dee4d37b2bb63a475120800e47138aa79572890f8cb0fa4752b6723f",
+    "apps/api/src/modules/audit/domain/audit-event.ts": "d4bde2e3dba7e86f7ffff0a13f0cdf0556f1436c0477765738825dfd12153ec6"
+  },
+  "sourceEvidence": {
+    "MessageReads.php": "37b939351c4c719a297ea17340a914ed9eea674404db2b772c426b41f37eedbd",
+    "ProviderReceipts.php": "a70d783905ef4ab681395e11b55dc334a893e2d62c1d5c4c1c18a6637abc1d22",
+    "tests/message-reads.php": "995b479920f0a02f0095588f5aa468c500a4d5fcc97dc0ce1cc58ca77490d6a1"
+  },
+  "decisions": [
+    {
+      "authority": "supervisor /root delegated technical clarification",
+      "rule": "All requested IDs first validated same tenant/subject/inbound/H; illegal batch atomic denial. Accessible outside-active IDs omitted from accepted subset in request order; empty subset no new receipt/audit/invalidation."
+    },
+    {
+      "authority": "supervisor /root delegated technical clarification",
+      "rule": "Actual hidden active responsibility blocks no-active fallback; previous cutoff uses actual responsibility/link graph, not visible-only session. H filters counted messages; no hidden responsibility metadata returned."
+    }
+  ],
+  "checks": [
+    {
+      "run": "mb4039-domain-01",
+      "status": "FAIL",
+      "reason": "Runner rejected unapproved SEED=39001 before test execution; no run directory created"
+    },
+    {
+      "run": "mb4039-domain-02",
+      "command": "make -C prog SHELL=/bin/sh test F=apps/api/src/modules/messaging/domain/message-reads.spec.ts TASK_ID=MB4-039 RUN_ID=mb4039-domain-02 SEED=MB4-D10-1",
+      "status": "PASS",
+      "executed": 30,
+      "skipped": 0,
+      "evidence": "prog/.cache/messagebox-v4/MB4-039/mb4039-domain-02"
+    },
+    {
+      "command": "make -C prog SHELL=/bin/sh mb4-file-lint F=apps/api/src/modules/messaging/domain/message-reads.ts",
+      "status": "FAIL",
+      "reason": "6 errors: object interface enforcement, complexity15, optional chain. Awaiting global source freeze release."
+    },
+    {
+      "command": "make -C prog SHELL=/bin/sh typecheck",
+      "status": "FAIL",
+      "reason": "Existing concurrent MB4-035 contracts/messagebox/dialog-sessions.ts(12,23) Cannot find name TextEncoder; no own types evaluated beyond contracts gate"
+    },
+    {
+      "run": "mb4039-domain-03",
+      "status": "PASS",
+      "executed": 30,
+      "skipped": 0,
+      "evidence": "prog/.cache/messagebox-v4/MB4-039/mb4039-domain-03",
+      "reason": "Domain lint fixes retested"
+    },
+    {
+      "command": "make -C prog SHELL=/bin/sh mb4-file-lint F=<each of six owned source/spec files>",
+      "status": "PASS"
+    },
+    {
+      "command": "make -C prog SHELL=/bin/sh mb4-api-check",
+      "status": "FAIL",
+      "productionTypes": "PASS",
+      "reason": "Test types blocked by unrelated membership-http.spec.ts(227,45) headers union with undefined; no own file errors"
+    },
+    {
+      "command": "targeted lint domain/application/adapter",
+      "status": "PASS",
+      "note": "adapter subsequently gained coalesce predicate; requires final check"
+    },
+    {
+      "command": "targeted lint message-reads.controller.ts",
+      "status": "FAIL",
+      "reason": "14 unresolved-type errors because root-owned contracts barrel exports remain pending"
+    },
+    {
+      "owner": "MB4-020",
+      "status": "REPORTED_APPLIED",
+      "migration": "0012/0013",
+      "evidence": "migration-verification-026_039_006.json",
+      "note": "Not independently tested by039 yet; root freeze2 holds DB tests"
+    }
+  ],
+  "remaining": [
+    "Root contracts exports/build and035 single registered repository DI;039 module composition slot pending",
+    "GLOBALFREEZE-2: source and DB tests held; root explicit GO required",
+    "Eight actualSQL tests authored/linted; execute after root GO",
+    "Actual local read usecase/controller/adapter authored with027 mark_read and035 opaque proof; realHTTP/DB/races pending",
+    "Monotonic provider watermark ingest requires actual account lifecycle/generation authority; no fake provider adapter",
+    "Native connector replay and073 browser evidence; no live provider access"
+  ],
+  "safety": {
+    "sourceReadOnly": true,
+    "localSSHOnly": true,
+    "commit": false,
+    "push": false,
+    "productionData": false,
+    "liveProviderTraffic": false
+  }
+}

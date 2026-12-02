@@ -1,0 +1,1860 @@
+{
+  "schemaVersion": "mb4-integration-acceptance-v1",
+  "task": "MB4-089",
+  "milestone": "A",
+  "status": "review",
+  "generatedAt": "2026-11-29T06:48:26Z",
+  "host": {
+    "sshAlias": "taskstree-local",
+    "hostname": "vladimir-CompName",
+    "root": "/home/vladimir/Documents/MessageBoxV4+"
+  },
+  "baseline": {
+    "gitHead": "5d2f32ef0ca42d7582840528a91cba08a749be0f",
+    "usesWorktreeBytes": true,
+    "sourceManifest": ".cache/messagebox-v4/MB4-089/owning-integration-acceptance-matrix-20261128/evidence/source.sha256",
+    "compiledManifest": ".cache/messagebox-v4/MB4-089/owning-integration-acceptance-matrix-20261128/evidence/compiled.sha256"
+  },
+  "runtimes": {
+    "api": {
+      "kind": "compiled_current_owning_appmodule",
+      "apiVersion": "0.1.0",
+      "contractsVersion": "0.1.0",
+      "nodeVersion": "26.13.0",
+      "postgresVersion": "postgres (PostgreSQL) 18.6 (Debian 18.6-1.pgdg13+2)",
+      "migrations": 74,
+      "batch": "062_001",
+      "networkNamespace": "isolated_loopback",
+      "publishedPorts": 0,
+      "runtimeRole": "mb4_runtime",
+      "fixture": "two independent tenants, shared external subject, isolated local users, roles tenant_admin and manager",
+      "fixtureManifest": ".cache/messagebox-v4/MB4-089/owning-integration-acceptance-matrix-20261128/evidence/fixture-inputs.sha256"
+    },
+    "sdk": {
+      "kind": "candidate_archive_with_synthetic_peer",
+      "package": "@messagebox/browser-sdk",
+      "version": "1.0.0",
+      "archiveSha256": "8388835e4df535e2ff4619fd89e49944c5cec68eb5701366c1bfb0cdfcb8325d",
+      "chromium": "156.0.8078.80",
+      "image": "sha256:208be842b5472d41448ac8d54391719046cfd3c3fa9e84a5bd9e3cf71fea89b3",
+      "executableSha256": "1bcad71ad1bff85955db13c6d8dd9f32374934d5a5cb079b526c46fb51f9bd97",
+      "sandboxed": true,
+      "network": "none",
+      "admission": ".cache/messagebox-v4/MB4-089/owning-integration-acceptance-matrix-20261128/evidence/browser-image-probe.json"
+    },
+    "mountedBrowser": {
+      "kind": "upstream_candidate_evidence",
+      "owning": [
+        "MB4-084",
+        "MB4-086"
+      ],
+      "replayedInThisCard": false
+    },
+    "activeProductFeatures": {
+      "canonical": [
+        "MB4-083",
+        "MB4-085 feature",
+        "MB4-088 feature"
+      ],
+      "availableMissing": ".cache/messagebox-v4/MB4-089/owning-integration-acceptance-matrix-20261128/evidence/availability.txt"
+    }
+  },
+  "harness": {
+    "exactNewSpec": {
+      "status": "blocked",
+      "spec": "apps/api/test/acceptance/integration-acceptance.spec.ts",
+      "specSha256": "1a57fdc2e003fe5833a87a2d452a44a9f2f7750c34ad89fa4dfe138ba9d6bdfc",
+      "executed": 0,
+      "makeExit": 2,
+      "reason": "Unregistered by the MB4-021 exact selection allowlist and API Vitest project",
+      "owner": "MB4-021 / coordinator",
+      "requiredArtifact": "Reviewed exact path registration and API Vitest include",
+      "evidence": ".cache/messagebox-v4/MB4-089/owning-integration-acceptance-matrix-20261128/evidence/exact-a2.log"
+    },
+    "supportedSelectors": [
+      {
+        "runId": "admin-view-a2",
+        "file": "apps/web/src/features/integration-ui/ui/View.spec.tsx",
+        "project": "web",
+        "status": "PASS",
+        "selectedCases": 6,
+        "executedCases": 6,
+        "passedCases": 6,
+        "failedCases": 0,
+        "skippedCases": 0,
+        "sourceDrift": []
+      },
+      {
+        "runId": "contracts-a2",
+        "file": "packages/contracts/src/messagebox/contracts.spec.ts",
+        "project": "contracts",
+        "status": "PASS",
+        "selectedCases": 70,
+        "executedCases": 70,
+        "passedCases": 70,
+        "failedCases": 0,
+        "skippedCases": 0,
+        "sourceDrift": []
+      },
+      {
+        "runId": "fixture-a2",
+        "file": "apps/api/test/fixtures/messagebox.spec.ts",
+        "project": "api",
+        "status": "PASS",
+        "selectedCases": 6,
+        "executedCases": 6,
+        "passedCases": 6,
+        "failedCases": 0,
+        "skippedCases": 0,
+        "sourceDrift": []
+      },
+      {
+        "runId": "full-view-a2",
+        "file": "apps/web/src/features/full-iframe-ui/ui/View.spec.tsx",
+        "project": "web",
+        "status": "PASS",
+        "selectedCases": 25,
+        "executedCases": 25,
+        "passedCases": 25,
+        "failedCases": 0,
+        "skippedCases": 0,
+        "sourceDrift": []
+      }
+    ],
+    "independentExact": {
+      "status": "PASS",
+      "spec": "apps/api/test/acceptance/integration-acceptance.spec.ts",
+      "specSha256": "1a57fdc2e003fe5833a87a2d452a44a9f2f7750c34ad89fa4dfe138ba9d6bdfc",
+      "executed": 5,
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0,
+      "command": "pnpm exec vitest run --config=/card/matrix.vitest.mjs --reporter=json --outputFile=/card/evidence/matrix-vitest.json apps/api/test/acceptance/integration-acceptance.spec.ts",
+      "dockerMakeEntrypoint": "verify.sh runtime, target primary",
+      "evidence": ".cache/messagebox-v4/MB4-089/owning-integration-acceptance-matrix-20261128/evidence/matrix-vitest.json"
+    },
+    "quality": {
+      "status": "PASS",
+      "command": "verify.sh quality",
+      "targets": [
+        "check",
+        "api-test-types",
+        "mb4-harness-selfcheck"
+      ],
+      "evidence": ".cache/messagebox-v4/MB4-089/owning-integration-acceptance-matrix-20261128/evidence/quality.log"
+    },
+    "teardown": {
+      "status": "PASS",
+      "remainingTenants": 0,
+      "remainingOwnDockerResources": 0,
+      "evidence": ".cache/messagebox-v4/MB4-089/owning-integration-acceptance-matrix-20261128/evidence/docker-cleanup.log"
+    }
+  },
+  "commands": {
+    "build": "/bin/sh verify.sh build",
+    "runtime": "/bin/sh verify.sh runtime",
+    "exact": "/bin/sh verify.sh exact",
+    "supported": "/bin/sh verify.sh supported",
+    "browser": "/bin/sh browser.sh",
+    "selfcheck": "/bin/sh selfcheck.sh",
+    "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+    "scriptDirectory": ".cache/messagebox-v4/MB4-089/owning-integration-acceptance-matrix-20261128"
+  },
+  "results": {
+    "freshApiObservations": [
+      {
+        "operation": "S01 cabinet principals",
+        "expected": [
+          true,
+          true
+        ],
+        "observed": [
+          true,
+          true
+        ]
+      },
+      {
+        "operation": "S01 tenant A integration launching tenant B dialog",
+        "expected": 404,
+        "observed": 404
+      },
+      {
+        "operation": "S02 dialog code at cabinet exchange",
+        "expected": 403,
+        "observed": 403
+      },
+      {
+        "operation": "S02 simultaneous dialog exchanges",
+        "expected": [
+          200,
+          410
+        ],
+        "observed": [
+          200,
+          410
+        ]
+      },
+      {
+        "operation": "S02 dialog exchange replay",
+        "expected": 410,
+        "observed": 410
+      },
+      {
+        "operation": "S03 owning snapshot",
+        "expected": 200,
+        "observed": 200
+      },
+      {
+        "operation": "S03 snapshot scope",
+        "expected": true,
+        "observed": true
+      },
+      {
+        "operation": "S03 dialog bearer plus admin cookie at integrations",
+        "expected": 403,
+        "observed": 403
+      },
+      {
+        "operation": "S03 dialog bearer at cabinet current",
+        "expected": 403,
+        "observed": 403
+      },
+      {
+        "operation": "S06 owning cabinet revoke",
+        "expected": 200,
+        "observed": 200
+      },
+      {
+        "operation": "S06 current after tenant A revoke",
+        "expected": [
+          410,
+          200
+        ],
+        "observed": [
+          410,
+          200
+        ]
+      },
+      {
+        "operation": "S10 foreign integration read",
+        "expected": 404,
+        "observed": 404
+      },
+      {
+        "operation": "S10 manager administration read",
+        "expected": 403,
+        "observed": 403
+      },
+      {
+        "operation": "S10 owning token rotation",
+        "expected": 201,
+        "observed": 201
+      },
+      {
+        "operation": "S10 owning reread",
+        "expected": 200,
+        "observed": 200
+      },
+      {
+        "operation": "S10 reread revision and secret-free shape",
+        "expected": true,
+        "observed": true
+      },
+      {
+        "operation": "S10 old dialog after rotation",
+        "expected": 403,
+        "observed": 403
+      },
+      {
+        "operation": "S10 old integration launch after rotation",
+        "expected": 403,
+        "observed": 403
+      }
+    ],
+    "cabinet": {
+      "kind": "independent_replay_of_previous_assertions",
+      "artifact": ".cache/messagebox-v4/MB4-089/owning-integration-acceptance-matrix-20261128/evidence/cabinet-results.json",
+      "status": "PASS",
+      "count": 86,
+      "cases": [
+        {
+          "id": "positive-server-launch-exchange-current",
+          "status": "PASS"
+        },
+        {
+          "id": "hard-ttl-no-cookie-and-no-store",
+          "status": "PASS"
+        },
+        {
+          "id": "hash-only-persistence",
+          "status": "PASS"
+        },
+        {
+          "id": "assertion-unknown-sub",
+          "status": "PASS"
+        },
+        {
+          "id": "assertion-case-sensitive-sub",
+          "status": "PASS"
+        },
+        {
+          "id": "assertion-issuer",
+          "status": "PASS"
+        },
+        {
+          "id": "assertion-audience",
+          "status": "PASS"
+        },
+        {
+          "id": "assertion-aud-array",
+          "status": "PASS"
+        },
+        {
+          "id": "assertion-purpose-dialog",
+          "status": "PASS"
+        },
+        {
+          "id": "assertion-future-generation",
+          "status": "PASS"
+        },
+        {
+          "id": "assertion-expired",
+          "status": "PASS"
+        },
+        {
+          "id": "assertion-too-long",
+          "status": "PASS"
+        },
+        {
+          "id": "assertion-future-iat",
+          "status": "PASS"
+        },
+        {
+          "id": "assertion-future-nbf",
+          "status": "PASS"
+        },
+        {
+          "id": "assertion-nbf-after-exp",
+          "status": "PASS"
+        },
+        {
+          "id": "assertion-noninteger-iat",
+          "status": "PASS"
+        },
+        {
+          "id": "assertion-role-claim",
+          "status": "PASS"
+        },
+        {
+          "id": "assertion-roles-claim",
+          "status": "PASS"
+        },
+        {
+          "id": "assertion-admin-claim",
+          "status": "PASS"
+        },
+        {
+          "id": "assertion-tenant-claim",
+          "status": "PASS"
+        },
+        {
+          "id": "assertion-user-claim",
+          "status": "PASS"
+        },
+        {
+          "id": "assertion-missing-jti",
+          "status": "PASS"
+        },
+        {
+          "id": "assertion-missing-external-session",
+          "status": "PASS"
+        },
+        {
+          "id": "header-none",
+          "status": "PASS"
+        },
+        {
+          "id": "header-HS256",
+          "status": "PASS"
+        },
+        {
+          "id": "header-key-url",
+          "status": "PASS"
+        },
+        {
+          "id": "header-x5u",
+          "status": "PASS"
+        },
+        {
+          "id": "header-embedded-jwk",
+          "status": "PASS"
+        },
+        {
+          "id": "header-crit",
+          "status": "PASS"
+        },
+        {
+          "id": "header-unknown-kid",
+          "status": "PASS"
+        },
+        {
+          "id": "signature-tamper",
+          "status": "PASS"
+        },
+        {
+          "id": "duplicate-json-keys",
+          "status": "PASS"
+        },
+        {
+          "id": "body-authority-fields-rejected",
+          "status": "PASS"
+        },
+        {
+          "id": "exact-parent-origin",
+          "status": "PASS"
+        },
+        {
+          "id": "empty-server-credential",
+          "status": "PASS"
+        },
+        {
+          "id": "foreign-server-credential-namespace",
+          "status": "PASS"
+        },
+        {
+          "id": "A-B-same-subject-separate-local-identities",
+          "status": "PASS"
+        },
+        {
+          "id": "bearer-plus-admin-cookie-denied",
+          "status": "PASS"
+        },
+        {
+          "id": "invalid-bearer-never-cookie-fallback",
+          "status": "PASS"
+        },
+        {
+          "id": "cookie-only-does-not-open-cabinet",
+          "status": "PASS"
+        },
+        {
+          "id": "dialog-prefix-denied-with-cookie",
+          "status": "PASS"
+        },
+        {
+          "id": "cabinet-code-is-not-bearer",
+          "status": "PASS"
+        },
+        {
+          "id": "cabinet-bearer-cannot-admin-cookie-endpoint",
+          "status": "PASS"
+        },
+        {
+          "id": "browser-origin-denied",
+          "status": "PASS"
+        },
+        {
+          "id": "exchange-reference-confusion",
+          "status": "PASS"
+        },
+        {
+          "id": "GET-HEAD-never-consume-code",
+          "status": "PASS"
+        },
+        {
+          "id": "one-code-two-independent-http-exchanges",
+          "status": "PASS"
+        },
+        {
+          "id": "assertion-replay-atomic-launch",
+          "status": "PASS"
+        },
+        {
+          "id": "used-code-never-reissues-bearer",
+          "status": "PASS"
+        },
+        {
+          "id": "code-hard-expiry-db-clock",
+          "status": "PASS"
+        },
+        {
+          "id": "bearer-hard-expiry",
+          "status": "PASS"
+        },
+        {
+          "id": "fresh-assertion-renewal-atomic-predecessor-retirement",
+          "status": "PASS"
+        },
+        {
+          "id": "renewal-does-not-cross-external-session",
+          "status": "PASS"
+        },
+        {
+          "id": "logout-revokes-successor-and-pending-not-independent-lineage",
+          "status": "PASS"
+        },
+        {
+          "id": "backchannel-revoke-idempotent-and-no-external-session-resurrection",
+          "status": "PASS"
+        },
+        {
+          "id": "foreign-integration-revoke-cannot-hit-A",
+          "status": "PASS"
+        },
+        {
+          "id": "lost-exchange-response-remains-consumed-recover-via-new-external-session",
+          "status": "PASS"
+        },
+        {
+          "id": "process-restart-durable-code-and-bearer",
+          "status": "PASS"
+        },
+        {
+          "id": "fault-after-consume-rolls-back-and-code-retry-works",
+          "status": "PASS"
+        },
+        {
+          "id": "fault-after-jti-insert-rolls-back-no-replay-tombstone",
+          "status": "PASS"
+        },
+        {
+          "id": "controlled-clock-RS256-exact-time-boundaries",
+          "status": "PASS"
+        },
+        {
+          "id": "controlled-clock-code-and-bearer-hard-expiry-boundaries",
+          "status": "PASS"
+        },
+        {
+          "id": "real-PG-update-fault-rolls-back-consume",
+          "status": "PASS"
+        },
+        {
+          "id": "reference-bootstrap-projection-and-GET-HEAD-do-not-consume",
+          "status": "PASS"
+        },
+        {
+          "id": "safe-failure-has-no-store-no-referrer",
+          "status": "PASS"
+        },
+        {
+          "id": "durable-privacy-intent-shares-logout-commit",
+          "status": "PASS"
+        },
+        {
+          "id": "successor-fault-rolls-back-both-activation-and-predecessor-retirement",
+          "status": "PASS"
+        },
+        {
+          "id": "two-staged-successors-cannot-both-activate",
+          "status": "PASS"
+        },
+        {
+          "id": "exchange-revoke-race-no-post-revoke-authority",
+          "status": "PASS"
+        },
+        {
+          "id": "renewal-logout-race-never-leaves-successor-live",
+          "status": "PASS"
+        },
+        {
+          "id": "029-http_read-genuine-checkpoint-rejects-revoked-original",
+          "status": "PASS"
+        },
+        {
+          "id": "029-http_mutation-genuine-checkpoint-rejects-revoked-original",
+          "status": "PASS"
+        },
+        {
+          "id": "029-job_dispatch-genuine-checkpoint-rejects-revoked-original",
+          "status": "PASS"
+        },
+        {
+          "id": "029-subscription-genuine-checkpoint-rejects-revoked-original",
+          "status": "PASS"
+        },
+        {
+          "id": "029-media-genuine-checkpoint-rejects-revoked-original",
+          "status": "PASS"
+        },
+        {
+          "id": "role-downgrade-revokes-previous-session-and-recalculates-fresh-role",
+          "status": "PASS"
+        },
+        {
+          "id": "user-disable-and-reenable-do-not-resurrect-credentials",
+          "status": "PASS"
+        },
+        {
+          "id": "membership-disable-and-reenable-do-not-resurrect-credentials",
+          "status": "PASS"
+        },
+        {
+          "id": "tenant-suspension-and-resume-fences-existing-bearer",
+          "status": "PASS"
+        },
+        {
+          "id": "integration-disable-reenable-does-not-resurrect-credentials",
+          "status": "PASS"
+        },
+        {
+          "id": "retired-RSA-key-cannot-sign-current-generation",
+          "status": "PASS"
+        },
+        {
+          "id": "foreign-mapped-user-corrupt-fixture-has-no-fallback",
+          "status": "PASS"
+        },
+        {
+          "id": "server-key-rotation-and-exchange-race-closes-old-generation",
+          "status": "PASS"
+        },
+        {
+          "id": "mapping-disable-reenable-never-revives-old-code-or-bearer",
+          "status": "PASS"
+        },
+        {
+          "id": "local-password-cookie-session-independent-and-CSRF-preserved",
+          "status": "PASS"
+        },
+        {
+          "id": "captured-real-structured-and-Nest-logs-contain-no-credentials",
+          "status": "PASS"
+        }
+      ]
+    },
+    "dialog": {
+      "kind": "independent_replay_of_previous_assertions",
+      "artifact": ".cache/messagebox-v4/MB4-089/owning-integration-acceptance-matrix-20261128/evidence/dialog-results.json",
+      "status": "PASS",
+      "count": 68,
+      "cases": [
+        {
+          "id": "A01-real-launch-exchange-snapshot",
+          "status": "PASS"
+        },
+        {
+          "id": "hash-only-owned-storage",
+          "status": "PASS"
+        },
+        {
+          "id": "A04-issuer",
+          "status": "PASS"
+        },
+        {
+          "id": "A04-audience",
+          "status": "PASS"
+        },
+        {
+          "id": "A04-sub",
+          "status": "PASS"
+        },
+        {
+          "id": "A04-expiry",
+          "status": "PASS"
+        },
+        {
+          "id": "A04-iat",
+          "status": "PASS"
+        },
+        {
+          "id": "A04-nbf",
+          "status": "PASS"
+        },
+        {
+          "id": "A04-lifetime",
+          "status": "PASS"
+        },
+        {
+          "id": "A04-roles",
+          "status": "PASS"
+        },
+        {
+          "id": "A04-purpose",
+          "status": "PASS"
+        },
+        {
+          "id": "A04-tenant",
+          "status": "PASS"
+        },
+        {
+          "id": "A04-none",
+          "status": "PASS"
+        },
+        {
+          "id": "A04-HS256",
+          "status": "PASS"
+        },
+        {
+          "id": "A04-jku",
+          "status": "PASS"
+        },
+        {
+          "id": "A04-crit",
+          "status": "PASS"
+        },
+        {
+          "id": "A04-kid",
+          "status": "PASS"
+        },
+        {
+          "id": "A04-wrong-signing-key",
+          "status": "PASS"
+        },
+        {
+          "id": "A04-exact-origin",
+          "status": "PASS"
+        },
+        {
+          "id": "A06-foreign-tenant-subject",
+          "status": "PASS"
+        },
+        {
+          "id": "A06-forged-subject",
+          "status": "PASS"
+        },
+        {
+          "id": "A01-independent-tenant",
+          "status": "PASS"
+        },
+        {
+          "id": "A02-code-max60-session-bounded-by-JWT",
+          "status": "PASS"
+        },
+        {
+          "id": "A02-GET-HEAD-no-consumption",
+          "status": "PASS"
+        },
+        {
+          "id": "A03-two-independent-exchanges-one-session",
+          "status": "PASS"
+        },
+        {
+          "id": "A03-legacy-assertion-reusable-code-not-reusable",
+          "status": "PASS"
+        },
+        {
+          "id": "A05-cookie-no-fallback",
+          "status": "PASS"
+        },
+        {
+          "id": "A05-cabinet-escalation-denied",
+          "status": "PASS"
+        },
+        {
+          "id": "A03-native-exchange-update-fault-rolls-back",
+          "status": "PASS"
+        },
+        {
+          "id": "A03-lost-exchange-response-no-second-bearer",
+          "status": "PASS"
+        },
+        {
+          "id": "A02-controlled-clock-60s-boundary",
+          "status": "PASS"
+        },
+        {
+          "id": "A02-bearer-JWT-boundary",
+          "status": "PASS"
+        },
+        {
+          "id": "A07-bind-needs-current-revision",
+          "status": "PASS"
+        },
+        {
+          "id": "A06-bind-subject-conversation-account-forgery",
+          "status": "PASS"
+        },
+        {
+          "id": "A09-domain-and-scope-native-fault-one-rollback",
+          "status": "PASS"
+        },
+        {
+          "id": "A07-bind-atomic-scope-history-authorship",
+          "status": "PASS"
+        },
+        {
+          "id": "A09-lost-bind-response-snapshot-no-replay",
+          "status": "PASS"
+        },
+        {
+          "id": "A07-two-stale-bind-requests-one-effect",
+          "status": "PASS"
+        },
+        {
+          "id": "A09-snapshot-transition-barrier-consistency",
+          "status": "PASS"
+        },
+        {
+          "id": "A10-transfer-loss-success-revokes-session",
+          "status": "PASS"
+        },
+        {
+          "id": "A05-strict-query-cannot-select-foreign-subject",
+          "status": "PASS"
+        },
+        {
+          "id": "A08-old-or-absent-history-revision-after-bind",
+          "status": "PASS"
+        },
+        {
+          "id": "A08-old-subject-cursor-cannot-restore-context",
+          "status": "PASS"
+        },
+        {
+          "id": "A03-two-exchanges-wait-on-two-native-connections",
+          "status": "PASS"
+        },
+        {
+          "id": "A09-actual-socket-drop-after-bind-commit-recovery",
+          "status": "PASS"
+        },
+        {
+          "id": "A10-actual-socket-drop-transfer-never-replays",
+          "status": "PASS"
+        },
+        {
+          "id": "A12-original-local-transfer-and-state-preserved",
+          "status": "PASS"
+        },
+        {
+          "id": "A07-new-contact-phones-preserve-int64-JSON",
+          "status": "PASS"
+        },
+        {
+          "id": "A01-canonical-uppercase-subject-ID",
+          "status": "PASS"
+        },
+        {
+          "id": "A07-bind-existing-contact-atomic-scope",
+          "status": "PASS"
+        },
+        {
+          "id": "A05-wrong-verbs-never-authorize-dialog-bearer",
+          "status": "PASS"
+        },
+        {
+          "id": "A11-integration-rotation-rejects-code-and-bearer",
+          "status": "PASS"
+        },
+        {
+          "id": "A11-mapping-disable-enable-never-revives",
+          "status": "PASS"
+        },
+        {
+          "id": "A11-native-T10-revoke-before-snapshot-fence",
+          "status": "PASS"
+        },
+        {
+          "id": "A11-user-auth-revision-revocation-and-reenable",
+          "status": "PASS"
+        },
+        {
+          "id": "A11-workspace-suspend-reenable-generation",
+          "status": "PASS"
+        },
+        {
+          "id": "A04-jwk",
+          "status": "PASS"
+        },
+        {
+          "id": "A04-x5u",
+          "status": "PASS"
+        },
+        {
+          "id": "A04-origin-null",
+          "status": "PASS"
+        },
+        {
+          "id": "A04-origin-*",
+          "status": "PASS"
+        },
+        {
+          "id": "A04-origin-https://parent083.invalid.evil.invalid",
+          "status": "PASS"
+        },
+        {
+          "id": "A04-small-RSA-signature-rejected",
+          "status": "PASS"
+        },
+        {
+          "id": "A04-denials-do-not-persist-new-codes",
+          "status": "PASS"
+        },
+        {
+          "id": "A12-runtime-role-RLS-forced-and-no-FK",
+          "status": "PASS"
+        },
+        {
+          "id": "A12-cabinet-purpose-still-separate-and-functional",
+          "status": "PASS"
+        },
+        {
+          "id": "A01-current-scope-is-authoritative",
+          "status": "PASS"
+        },
+        {
+          "id": "A05-actual-registered-route-verb-deny-matrix",
+          "status": "PASS"
+        },
+        {
+          "id": "A04-structured-logs-no-raw-credentials",
+          "status": "PASS"
+        }
+      ]
+    },
+    "sdkBrowser": {
+      "status": "PASS",
+      "evidence": ".cache/messagebox-v4/MB4-089/owning-integration-acceptance-matrix-20261128/evidence/sdk-browser.json",
+      "cases": [
+        {
+          "id": "SDK-CHR-1",
+          "name": "credentialless exact mount, ready and revoke",
+          "status": "PASS",
+          "thirdPartyCookieRestriction": false,
+          "expected": "All isolation and lifecycle assertions in the named scenario hold",
+          "observed": "All assertions passed"
+        },
+        {
+          "id": "SDK-CHR-2",
+          "name": "credentialless exact mount, ready and revoke",
+          "status": "PASS",
+          "thirdPartyCookieRestriction": true,
+          "expected": "All isolation and lifecycle assertions in the named scenario hold",
+          "observed": "All assertions passed"
+        },
+        {
+          "id": "SDK-CHR-3",
+          "name": "same origin wrong source and wrong correlation",
+          "status": "PASS",
+          "thirdPartyCookieRestriction": false,
+          "expected": "All isolation and lifecycle assertions in the named scenario hold",
+          "observed": "All assertions passed"
+        },
+        {
+          "id": "SDK-CHR-4",
+          "name": "wrong origin from the active browsing context and no retry",
+          "status": "PASS",
+          "thirdPartyCookieRestriction": false,
+          "expected": "All isolation and lifecycle assertions in the named scenario hold",
+          "observed": "All assertions passed"
+        },
+        {
+          "id": "SDK-CHR-5",
+          "name": "unsupported peer version ends handshake",
+          "status": "PASS",
+          "thirdPartyCookieRestriction": false,
+          "expected": "All isolation and lifecycle assertions in the named scenario hold",
+          "observed": "All assertions passed"
+        },
+        {
+          "id": "SDK-CHR-6",
+          "name": "replacement cancels delayed callback and older protected DOM",
+          "status": "PASS",
+          "thirdPartyCookieRestriction": false,
+          "expected": "All isolation and lifecycle assertions in the named scenario hold",
+          "observed": "All assertions passed"
+        },
+        {
+          "id": "SDK-CHR-7",
+          "name": "missing setup and denied cabinet make zero frame requests",
+          "status": "PASS",
+          "thirdPartyCookieRestriction": false,
+          "expected": "All isolation and lifecycle assertions in the named scenario hold",
+          "observed": "All assertions passed"
+        },
+        {
+          "id": "SDK-CHR-8",
+          "name": "two simultaneous instances and late disposal",
+          "status": "PASS",
+          "thirdPartyCookieRestriction": false,
+          "expected": "All isolation and lifecycle assertions in the named scenario hold",
+          "observed": "All assertions passed"
+        }
+      ],
+      "requests": {
+        "launches": 9,
+        "syntheticExchanges": 3,
+        "ambientCredentialsOnPrivateRequests": 0,
+        "privateReferrers": 0,
+        "unexpectedExternal": 0
+      }
+    }
+  },
+  "matrix": [
+    {
+      "id": "S01",
+      "audit": [
+        "INT-005",
+        "INT-010",
+        "QA-033",
+        "QA-041",
+        "QA-043"
+      ],
+      "fr": [
+        "FR-017",
+        "FR-018",
+        "FR-021",
+        "FR-026",
+        "FR-028"
+      ],
+      "expected": "Доверенная подпись и mapping создают только локальный principal своей организации.",
+      "status": "review",
+      "apiObservationIds": [
+        "S01 cabinet principals",
+        "S01 tenant A integration launching tenant B dialog"
+      ],
+      "freshApiObservations": [
+        {
+          "operation": "S01 cabinet principals",
+          "expected": [
+            true,
+            true
+          ],
+          "observed": [
+            true,
+            true
+          ]
+        },
+        {
+          "operation": "S01 tenant A integration launching tenant B dialog",
+          "expected": 404,
+          "observed": 404
+        }
+      ],
+      "replayAssertions": [
+        {
+          "suite": "cabinet",
+          "case": "A-B-same-subject-separate-local-identities",
+          "expected": "same external subject resolves to distinct local users",
+          "observed": "assertions passed"
+        },
+        {
+          "suite": "cabinet",
+          "case": "controlled-clock-RS256-exact-time-boundaries",
+          "expected": "accept and deny at the approved time boundaries",
+          "observed": "assertions passed"
+        },
+        {
+          "suite": "dialog",
+          "case": "A04-small-RSA-signature-rejected",
+          "expected": "reject smaller RSA key",
+          "observed": "assertions passed"
+        },
+        {
+          "suite": "dialog",
+          "case": "A04-denials-do-not-persist-new-codes",
+          "expected": "zero newly persisted codes for rejected launches",
+          "observed": "assertions passed"
+        }
+      ],
+      "priorTasks": [],
+      "sdkFixtureObservation": null,
+      "gaps": [
+        {
+          "status": "deferred_external",
+          "owner": "MB4-006 / MB4-087",
+          "requiredArtifact": "Утверждённый запускаемый server-reference с реальным адаптером внешнего IdP для отдельного допуска владельцем."
+        },
+        {
+          "status": "blocked",
+          "owner": "MB4-022 / MB4-031",
+          "requiredArtifact": "Повторяемый fixture одного лица с двумя memberships, ролями supervisor/owner/platform и совпадающими email/provider ID через все три режима."
+        }
+      ]
+    },
+    {
+      "id": "S02",
+      "audit": [
+        "INT-006",
+        "QA-033",
+        "QA-043"
+      ],
+      "fr": [
+        "FR-013",
+        "FR-017",
+        "FR-019",
+        "FR-026",
+        "FR-028"
+      ],
+      "expected": "Разные purpose, одна выдача на code, точный срок и явная обработка потери ответа.",
+      "status": "review",
+      "apiObservationIds": [
+        "S02 dialog code at cabinet exchange",
+        "S02 simultaneous dialog exchanges",
+        "S02 dialog exchange replay"
+      ],
+      "freshApiObservations": [
+        {
+          "operation": "S02 dialog code at cabinet exchange",
+          "expected": 403,
+          "observed": 403
+        },
+        {
+          "operation": "S02 simultaneous dialog exchanges",
+          "expected": [
+            200,
+            410
+          ],
+          "observed": [
+            200,
+            410
+          ]
+        },
+        {
+          "operation": "S02 dialog exchange replay",
+          "expected": 410,
+          "observed": 410
+        }
+      ],
+      "replayAssertions": [
+        {
+          "suite": "cabinet",
+          "case": "one-code-two-independent-http-exchanges",
+          "expected": "HTTP 200 and 410",
+          "observed": "assertions passed"
+        },
+        {
+          "suite": "cabinet",
+          "case": "GET-HEAD-never-consume-code",
+          "expected": "GET/HEAD preserve the code for one POST",
+          "observed": "assertions passed"
+        },
+        {
+          "suite": "dialog",
+          "case": "A02-controlled-clock-60s-boundary",
+          "expected": "expire at the configured 60 second boundary",
+          "observed": "assertions passed"
+        },
+        {
+          "suite": "dialog",
+          "case": "A03-two-exchanges-wait-on-two-native-connections",
+          "expected": "one committed exchange under independent DB connections",
+          "observed": "assertions passed"
+        }
+      ],
+      "priorTasks": [],
+      "sdkFixtureObservation": null,
+      "gaps": [
+        {
+          "status": "blocked",
+          "owner": "MB4-082 / MB4-084 / MB4-085",
+          "requiredArtifact": "Owning full-frame ingress и реальный browser runner для full launch, подтверждения current и trusted renewal без ручного Origin."
+        }
+      ]
+    },
+    {
+      "id": "S03",
+      "audit": [
+        "INT-007",
+        "QA-034",
+        "QA-041",
+        "QA-043"
+      ],
+      "fr": [
+        "FR-013",
+        "FR-021",
+        "FR-026",
+        "FR-028"
+      ],
+      "expected": "Выбранный scope даёт только допустимые действия; соседний режим, tenant и ресурсы закрыты без эффектов.",
+      "status": "review",
+      "apiObservationIds": [
+        "S03 owning snapshot",
+        "S03 snapshot scope",
+        "S03 dialog bearer plus admin cookie at integrations",
+        "S03 dialog bearer at cabinet current"
+      ],
+      "freshApiObservations": [
+        {
+          "operation": "S03 owning snapshot",
+          "expected": 200,
+          "observed": 200
+        },
+        {
+          "operation": "S03 snapshot scope",
+          "expected": true,
+          "observed": true
+        },
+        {
+          "operation": "S03 dialog bearer plus admin cookie at integrations",
+          "expected": 403,
+          "observed": 403
+        },
+        {
+          "operation": "S03 dialog bearer at cabinet current",
+          "expected": 403,
+          "observed": 403
+        }
+      ],
+      "replayAssertions": [
+        {
+          "suite": "dialog",
+          "case": "A05-actual-registered-route-verb-deny-matrix",
+          "expected": "enumerated non-scoped endpoints deny dialog bearer",
+          "observed": "assertions passed"
+        },
+        {
+          "suite": "dialog",
+          "case": "A06-bind-subject-conversation-account-forgery",
+          "expected": "reject synthetic foreign child IDs",
+          "observed": "assertions passed"
+        }
+      ],
+      "priorTasks": [],
+      "sdkFixtureObservation": null,
+      "gaps": [
+        {
+          "status": "blocked",
+          "owner": "MB4-021 / MB4-083 / MB4-089",
+          "requiredArtifact": "Утверждённый общий route×verb inventory и generated matrices для всех endpoints и ACL, включая nested media/call/story и эффекты provider/event."
+        }
+      ]
+    },
+    {
+      "id": "S04",
+      "audit": [
+        "INT-009",
+        "UI-042",
+        "QA-043"
+      ],
+      "fr": [
+        "FR-013",
+        "FR-019",
+        "FR-020",
+        "FR-021",
+        "FR-028"
+      ],
+      "expected": "Оба iframe сохраняют разрешённые действия кабинета, keyboard, narrow viewport и tenant при навигации.",
+      "status": "review",
+      "apiObservationIds": [],
+      "freshApiObservations": [],
+      "replayAssertions": [],
+      "priorTasks": [
+        "MB4-084",
+        "MB4-086"
+      ],
+      "sdkFixtureObservation": null,
+      "gaps": [
+        {
+          "status": "blocked",
+          "owner": "MB4-080 / MB4-084 / MB4-085 / MB4-086",
+          "requiredArtifact": "Принятые Page/router и protected gateway для обоих purpose плюс executable матрица действий, keyboard, mobile и navigation на owning маршрутах."
+        }
+      ]
+    },
+    {
+      "id": "S05",
+      "audit": [
+        "INT-009",
+        "QA-035",
+        "UI-042"
+      ],
+      "fr": [
+        "FR-013",
+        "FR-020",
+        "FR-021",
+        "FR-026",
+        "FR-028"
+      ],
+      "expected": "Scope revision меняется атомарно; потеря доставки ответа восстанавливается чтением без повторной команды.",
+      "status": "review",
+      "apiObservationIds": [],
+      "freshApiObservations": [],
+      "replayAssertions": [
+        {
+          "suite": "dialog",
+          "case": "A07-bind-atomic-scope-history-authorship",
+          "expected": "one committed bind, new scope and permitted history",
+          "observed": "assertions passed"
+        },
+        {
+          "suite": "dialog",
+          "case": "A08-old-or-absent-history-revision-after-bind",
+          "expected": "HTTP 409 for old or absent revision",
+          "observed": "assertions passed"
+        },
+        {
+          "suite": "dialog",
+          "case": "A09-actual-socket-drop-after-bind-commit-recovery",
+          "expected": "read authoritative snapshot without replay",
+          "observed": "assertions passed"
+        },
+        {
+          "suite": "dialog",
+          "case": "A10-transfer-loss-success-revokes-session",
+          "expected": "record successful transfer and deny the retired session",
+          "observed": "assertions passed"
+        }
+      ],
+      "priorTasks": [],
+      "sdkFixtureObservation": null,
+      "gaps": [
+        {
+          "status": "blocked",
+          "owner": "MB4-062 / MB4-064 / MB4-083 / MB4-086",
+          "requiredArtifact": "Опубликованные community transition и Page consumers с delayed history/blob/draft/media/call и установленными barriers для общей сессии."
+        }
+      ]
+    },
+    {
+      "id": "S06",
+      "audit": [
+        "INT-012",
+        "INT-013",
+        "QA-034",
+        "QA-035",
+        "QA-043"
+      ],
+      "fr": [
+        "FR-013",
+        "FR-017",
+        "FR-019",
+        "FR-021",
+        "FR-026",
+        "FR-028"
+      ],
+      "expected": "После отзыва или срока нельзя продолжить чтение и восстановить старый principal; второй tenant сохраняет доступ.",
+      "status": "review",
+      "apiObservationIds": [
+        "S06 owning cabinet revoke",
+        "S06 current after tenant A revoke"
+      ],
+      "freshApiObservations": [
+        {
+          "operation": "S06 owning cabinet revoke",
+          "expected": 200,
+          "observed": 200
+        },
+        {
+          "operation": "S06 current after tenant A revoke",
+          "expected": [
+            410,
+            200
+          ],
+          "observed": [
+            410,
+            200
+          ]
+        }
+      ],
+      "replayAssertions": [
+        {
+          "suite": "cabinet",
+          "case": "exchange-revoke-race-no-post-revoke-authority",
+          "expected": "no valid authority after revoke commits",
+          "observed": "assertions passed"
+        },
+        {
+          "suite": "cabinet",
+          "case": "role-downgrade-revokes-previous-session-and-recalculates-fresh-role",
+          "expected": "retire original session; fresh role calculated",
+          "observed": "assertions passed"
+        },
+        {
+          "suite": "dialog",
+          "case": "A11-native-T10-revoke-before-snapshot-fence",
+          "expected": "snapshot read denied after revoke fence",
+          "observed": "assertions passed"
+        }
+      ],
+      "priorTasks": [],
+      "sdkFixtureObservation": null,
+      "gaps": [
+        {
+          "status": "blocked",
+          "owner": "MB4-053 / MB4-066 / MB4-079 / MB4-082 / MB4-085 / MB4-086",
+          "requiredArtifact": "Owning WSS refresh и revocation fence для media/uploads/streams, role downgrade в полных маршрутах и trusted full iframe renewal."
+        }
+      ]
+    },
+    {
+      "id": "S07",
+      "audit": [
+        "INT-011",
+        "QA-036",
+        "QA-043"
+      ],
+      "fr": [
+        "FR-013",
+        "FR-019",
+        "FR-020",
+        "FR-026",
+        "FR-028"
+      ],
+      "expected": "Точный CSP и выбранный parent; браузер не посылает ambient credentials при credentialless bootstrap.",
+      "status": "review",
+      "apiObservationIds": [],
+      "freshApiObservations": [],
+      "replayAssertions": [],
+      "priorTasks": [
+        "MB4-084",
+        "MB4-086"
+      ],
+      "sdkFixtureObservation": {
+        "status": "PASS",
+        "artifact": ".cache/messagebox-v4/MB4-089/owning-integration-acceptance-matrix-20261128/evidence/sdk-browser.json"
+      },
+      "gaps": [
+        {
+          "status": "blocked",
+          "owner": "MB4-021 / MB4-084 / MB4-085 / MB4-086",
+          "requiredArtifact": "Owning gateway composition для обоих purpose, допущенные Firefox и Safari и точные runner/fixture manifests для cross-browser cookie policy."
+        }
+      ]
+    },
+    {
+      "id": "S08",
+      "audit": [
+        "INT-010",
+        "QA-043"
+      ],
+      "fr": [
+        "FR-017",
+        "FR-018",
+        "FR-026",
+        "FR-028"
+      ],
+      "expected": "Версионированные lifecycle-события привязаны к frame; stale события и лишние credentials отсутствуют.",
+      "status": "review",
+      "apiObservationIds": [],
+      "freshApiObservations": [],
+      "replayAssertions": [],
+      "priorTasks": [],
+      "sdkFixtureObservation": {
+        "status": "PASS",
+        "artifact": ".cache/messagebox-v4/MB4-089/owning-integration-acceptance-matrix-20261128/evidence/sdk-browser.json"
+      },
+      "gaps": [
+        {
+          "status": "blocked",
+          "owner": "MB4-006 / MB4-086 / MB4-087",
+          "requiredArtifact": "Канонический SDK package с lock/release candidate и оба запускаемых reference, использующие trusted renderer correlation с реальным AppModule."
+        }
+      ]
+    },
+    {
+      "id": "S09",
+      "audit": [
+        "INT-013",
+        "QA-031",
+        "QA-036"
+      ],
+      "fr": [
+        "FR-013",
+        "FR-020",
+        "FR-021",
+        "FR-026",
+        "FR-028"
+      ],
+      "expected": "Scoped одноразовый media ticket, изолированный WSS, заданный PCM и закрытие ресурсов после revoke.",
+      "status": "blocked",
+      "apiObservationIds": [],
+      "freshApiObservations": [],
+      "replayAssertions": [],
+      "priorTasks": [
+        "MB4-066"
+      ],
+      "sdkFixtureObservation": null,
+      "gaps": [
+        {
+          "status": "blocked",
+          "owner": "MB4-063 / MB4-066 / MB4-077 / MB4-084 / MB4-086",
+          "requiredArtifact": "Owning scoped ticket and PCM/WebSocket gateway, утверждённый профиль MB4-021 с привязкой к тому же iframe principal и измерением lease/cleanup."
+        },
+        {
+          "status": "deferred_external",
+          "owner": "Владелец / MB4-103",
+          "requiredArtifact": "Отдельный допуск на реальные аккаунты/мессенджеры и двусторонний звук."
+        }
+      ]
+    },
+    {
+      "id": "S10",
+      "audit": [
+        "INT-005",
+        "INT-010",
+        "QA-034",
+        "QA-043"
+      ],
+      "fr": [
+        "FR-017",
+        "FR-018",
+        "FR-021",
+        "FR-026",
+        "FR-028"
+      ],
+      "expected": "Setup за ролью tenant admin; rotation удаляет старый доступ, readback не возвращает секрет.",
+      "status": "review",
+      "apiObservationIds": [
+        "S10 foreign integration read",
+        "S10 manager administration read",
+        "S10 owning token rotation",
+        "S10 owning reread",
+        "S10 reread revision and secret-free shape",
+        "S10 old dialog after rotation",
+        "S10 old integration launch after rotation"
+      ],
+      "freshApiObservations": [
+        {
+          "operation": "S10 foreign integration read",
+          "expected": 404,
+          "observed": 404
+        },
+        {
+          "operation": "S10 manager administration read",
+          "expected": 403,
+          "observed": 403
+        },
+        {
+          "operation": "S10 owning token rotation",
+          "expected": 201,
+          "observed": 201
+        },
+        {
+          "operation": "S10 owning reread",
+          "expected": 200,
+          "observed": 200
+        },
+        {
+          "operation": "S10 reread revision and secret-free shape",
+          "expected": true,
+          "observed": true
+        },
+        {
+          "operation": "S10 old dialog after rotation",
+          "expected": 403,
+          "observed": 403
+        },
+        {
+          "operation": "S10 old integration launch after rotation",
+          "expected": 403,
+          "observed": 403
+        }
+      ],
+      "replayAssertions": [
+        {
+          "suite": "dialog",
+          "case": "A11-integration-rotation-rejects-code-and-bearer",
+          "expected": "old code and bearer return HTTP 403",
+          "observed": "assertions passed"
+        },
+        {
+          "suite": "cabinet",
+          "case": "mapping-disable-reenable-never-revives-old-code-or-bearer",
+          "expected": "both old credentials stay invalid",
+          "observed": "assertions passed"
+        }
+      ],
+      "priorTasks": [
+        "MB4-088"
+      ],
+      "sdkFixtureObservation": null,
+      "gaps": [
+        {
+          "status": "blocked",
+          "owner": "MB4-088 / MB4-087",
+          "requiredArtifact": "Owning Integration Page/route и current server/browser reference readiness с согласованными локальными ролями."
+        }
+      ]
+    },
+    {
+      "id": "S11",
+      "audit": [
+        "INT-006",
+        "INT-010",
+        "QA-041",
+        "QA-043"
+      ],
+      "fr": [
+        "FR-013",
+        "FR-018",
+        "FR-019",
+        "FR-020",
+        "FR-021",
+        "FR-026",
+        "FR-028"
+      ],
+      "expected": "Новая вкладка использует новый проверенный вход, смена tenant очищает старое состояние и не переносит bearer.",
+      "status": "blocked",
+      "apiObservationIds": [],
+      "freshApiObservations": [],
+      "replayAssertions": [],
+      "priorTasks": [
+        "MB4-084",
+        "MB4-086"
+      ],
+      "sdkFixtureObservation": null,
+      "gaps": [
+        {
+          "status": "blocked",
+          "owner": "MB4-022 / MB4-083 / MB4-085 / MB4-086 / MB4-087",
+          "requiredArtifact": "Owning standalone bootstrap/Page и browser runner для A/B membership transition, cache/draft/media cleanup и подтверждения отсутствия bearer в URL/storage."
+        }
+      ]
+    }
+  ],
+  "upstreamSha256": [
+    {
+      "sha256": "8c642c08b14e778cdf3351cee95e704406ae55670f700eabbeec96691a97da5a",
+      "path": "memory/plans/0067-messagebox-v4/execution-run/results/MB4-031-portable-tenant-fixtures-20261128.json"
+    },
+    {
+      "sha256": "26ce06e31b0cd6c48fd59c2126c01f282091dabec95aa7717b144eecd5eaaa1e",
+      "path": ".cache/messagebox-v4/MB4-031/portable-tenant-fixtures-20261128/report.md"
+    },
+    {
+      "sha256": "ece12ec79f3f7b103b4c09d3d62e927b3ac51307b94747e473fdef102496a291",
+      "path": "memory/plans/0067-messagebox-v4/execution-run/results/MB4-066-synthetic-acceptance-current-20261128.json"
+    },
+    {
+      "sha256": "99e48d7ea2c9dacaf6282afd47dbcddf7ce79bfc6540a2494b9f15c868920e83",
+      "path": ".cache/messagebox-v4/MB4-066/synthetic-acceptance-current-20261128/report.md"
+    },
+    {
+      "sha256": "ea6cffc5568226e30c2dab5316e466763dbfaae8589dcda7ace8b6817d95c247",
+      "path": "memory/plans/0067-messagebox-v4/execution-run/results/MB4-080-synthetic-acceptance-current-20261128.json"
+    },
+    {
+      "sha256": "94392ea6eedd06842d8ccbee80711651140d2cebefe34635e854e709f42f6ac0",
+      "path": ".cache/messagebox-v4/MB4-080/synthetic-acceptance-current-20261128/report.md"
+    },
+    {
+      "sha256": "04eb5bde5a2c95cfe13cd638b923ab3973e6dcdd3541350c21ddc208d59d9671",
+      "path": "memory/plans/0067-messagebox-v4/execution-run/results/MB4-082-non-consuming-cabinet-frame-validation-20261129.json"
+    },
+    {
+      "sha256": "e986cf5fa74d0a51713813141d1b5aa149431c6bb92ceb91e7b35b1e5252097a",
+      "path": ".cache/messagebox-v4/MB4-082/non-consuming-cabinet-frame-validation-20261128/report.md"
+    },
+    {
+      "sha256": "014e53ad141b871487373aaee26b45284d0e389647ce36dac30411ece6ab77d8",
+      "path": "memory/plans/0067-messagebox-v4/execution-run/results/MB4-083-owning-private-frame-validator-publication-20261129.json"
+    },
+    {
+      "sha256": "6bd9567c5dd5bf1e62b8c020863d0f57a10652adfbcd4daaff35122f6db8ee87",
+      "path": ".cache/messagebox-v4/MB4-083/private-dialog-frame-validation-entrypoint-20261128/lifecycle-correction/publication-report.md"
+    },
+    {
+      "sha256": "9203dd5529fd4c4ada44c2a9ab0db57afe26fe030e79800c41b3cdf9f404d14a",
+      "path": "memory/plans/0067-messagebox-v4/execution-run/results/MB4-084-dialog-ingress-on-admitted-nginx-pin-20261129.json"
+    },
+    {
+      "sha256": "baa862abefe7c8e1e6cf60554f19b12bd8e933d32da9dffb792485fbce19badd",
+      "path": ".cache/messagebox-v4/MB4-084/dialog-ingress-on-admitted-nginx-pin-20261128/report.md"
+    },
+    {
+      "sha256": "db258192fe00c5d0ace42d5d51df5a83a50fe932ed765c7ac8f53b808bcef3f5",
+      "path": "memory/plans/0067-messagebox-v4/execution-run/results/MB4-085-full-cabinet-bootstrap-lifecycle-20261129.json"
+    },
+    {
+      "sha256": "171775fb363674bf57a2ad68928fbf33d75df45b4550a5b7e9bee281331157fd",
+      "path": ".cache/messagebox-v4/MB4-085/full-cabinet-bootstrap-lifecycle-20261128/report.md"
+    },
+    {
+      "sha256": "ca76c4437fa7f459b446d970cd5c6bd217b6cc51317e85bf586149d9a64b1781",
+      "path": "memory/plans/0067-messagebox-v4/execution-run/results/MB4-086-mounted-dialog-entry-on-synthetic-ingress-20261129.json"
+    },
+    {
+      "sha256": "4259d13f5150876902f31a84853086f71b147a2ce6d92dcef6a134f97d317705",
+      "path": ".cache/messagebox-v4/MB4-086/mounted-dialog-entry-on-synthetic-ingress-20261128/report.md"
+    },
+    {
+      "sha256": "743c6076122e86d9d78038a198c3e9bf45f4ae2dba56e4ed9c0c3642b876fba5",
+      "path": "memory/plans/0067-messagebox-v4/execution-run/results/MB4-087-browser-sdk-lifecycle-candidate-20261129.json"
+    },
+    {
+      "sha256": "7b1c497c2f51d692140e063590f4430febbdf66a2b88a8bde34bb433f8ced452",
+      "path": ".cache/messagebox-v4/MB4-087/browser-sdk-lifecycle-candidate-20261128/report.md"
+    },
+    {
+      "sha256": "98ba88bf2e10d8f6624604de0a00bfcf5fa922dcc3407d31a93bbb1e5b63fc1d",
+      "path": "memory/plans/0067-messagebox-v4/execution-run/results/MB4-088-tenant-integration-admin-feature-20261129.json"
+    },
+    {
+      "sha256": "f2ca80f8040ab705679fb59704d6fdc64bc6a61e743fb8a468aae03ca49ff954",
+      "path": ".cache/messagebox-v4/MB4-088/tenant-integration-admin-feature-20261128/report.md"
+    }
+  ],
+  "artifactsSha256": [
+    {
+      "sha256": "7455821b266996dfee19f7f0bbaebe8dffa903f98bc3a75884db60afb82435d1",
+      "path": ".cache/messagebox-v4/MB4-089/owning-integration-acceptance-matrix-20261128/evidence/base-head.txt"
+    },
+    {
+      "sha256": "1f0121a09fd54126d5a64f2576e16de5a6fdc598ac842608d13e512fdc4df6ef",
+      "path": ".cache/messagebox-v4/MB4-089/owning-integration-acceptance-matrix-20261128/evidence/source.sha256"
+    },
+    {
+      "sha256": "318f5144027dd054cb697796ed526edfea9baecbe5089635991905e875fd3b49",
+      "path": ".cache/messagebox-v4/MB4-089/owning-integration-acceptance-matrix-20261128/evidence/compiled.sha256"
+    },
+    {
+      "sha256": "28994a049b743d53f539efd99880ac9bb08e0b6dc02c1af4dc5360efea7d923a",
+      "path": ".cache/messagebox-v4/MB4-089/owning-integration-acceptance-matrix-20261128/evidence/fixture-inputs.sha256"
+    },
+    {
+      "sha256": "3e37335e716b8849d71fbe56c7d5095088cc9e65b8731b3350a7a36292d7a39a",
+      "path": ".cache/messagebox-v4/MB4-089/owning-integration-acceptance-matrix-20261128/evidence/contract-inputs.sha256"
+    },
+    {
+      "sha256": "51f193eb69b745ef28c0b35b147db0adc1d41bd6311d60cfdab3139f58621baf",
+      "path": ".cache/messagebox-v4/MB4-089/owning-integration-acceptance-matrix-20261128/evidence/upstream-receipts.sha256"
+    },
+    {
+      "sha256": "cd180da761382416ca0a7e516ef131b378daf8e3530df9abad4d3d0326f536a0",
+      "path": ".cache/messagebox-v4/MB4-089/owning-integration-acceptance-matrix-20261128/evidence/publication-matches.txt"
+    },
+    {
+      "sha256": "3964a67e28e75282b97f86824bb45548ed398fdd6f630c1200319804b6122548",
+      "path": ".cache/messagebox-v4/MB4-089/owning-integration-acceptance-matrix-20261128/evidence/availability.txt"
+    },
+    {
+      "sha256": "9178a0eb04af7fefbe6247b337549a5c07bab2f9e3fdbb2b41640a5fe7e15e8d",
+      "path": ".cache/messagebox-v4/MB4-089/owning-integration-acceptance-matrix-20261128/evidence/route-source.txt"
+    },
+    {
+      "sha256": "fe1565e44018fffed32f0b2d253b31500531b23f0472bdea471172981035ab28",
+      "path": ".cache/messagebox-v4/MB4-089/owning-integration-acceptance-matrix-20261128/evidence/browser-inputs.sha256"
+    },
+    {
+      "sha256": "7736001110e41a5548bae5da25ce9dd3ecde20e837ad9731e2c3b3ab171d2785",
+      "path": ".cache/messagebox-v4/MB4-089/owning-integration-acceptance-matrix-20261128/evidence/matrix-observations.json"
+    },
+    {
+      "sha256": "e0d8253118a26bc6b8079bc66b9cf4a6ac9aeddea9a3b810804db011ffd71e87",
+      "path": ".cache/messagebox-v4/MB4-089/owning-integration-acceptance-matrix-20261128/evidence/matrix-vitest.json"
+    },
+    {
+      "sha256": "bccf8bec1e04859dd529fadb37bd54115216df3a905f62ad0da34248fd6ceff3",
+      "path": ".cache/messagebox-v4/MB4-089/owning-integration-acceptance-matrix-20261128/evidence/matrix-run.json"
+    },
+    {
+      "sha256": "ad2c11cc8db517cc7a86a374eb1e506c63b05842833287f9865cfa60523fd0ae",
+      "path": ".cache/messagebox-v4/MB4-089/owning-integration-acceptance-matrix-20261128/evidence/cabinet-results.json"
+    },
+    {
+      "sha256": "a1b501888edc507fefc02152455c60b2eea71cfdbb855e6bf5fddaa2166748ca",
+      "path": ".cache/messagebox-v4/MB4-089/owning-integration-acceptance-matrix-20261128/evidence/dialog-results.json"
+    },
+    {
+      "sha256": "61bf67232ed09cd3587d2e8ead06d6f1d129f04dd6656ece0ba6c0b42b690dec",
+      "path": ".cache/messagebox-v4/MB4-089/owning-integration-acceptance-matrix-20261128/evidence/sdk-browser.json"
+    },
+    {
+      "sha256": "3709b2a4b62806e09207cbea010665403c78634bed7fb3aa75909bc0654243c6",
+      "path": ".cache/messagebox-v4/MB4-089/owning-integration-acceptance-matrix-20261128/evidence/browser-image-probe.json"
+    },
+    {
+      "sha256": "19c541c8d146cb310702e66e046324c754304de2e67efdba1aa3205a5f6e399e",
+      "path": ".cache/messagebox-v4/MB4-089/owning-integration-acceptance-matrix-20261128/evidence/build.log"
+    },
+    {
+      "sha256": "a9e7edbc942c337bfed5169f9365401216320d5db7aa46dc3ad065dea708da47",
+      "path": ".cache/messagebox-v4/MB4-089/owning-integration-acceptance-matrix-20261128/evidence/postgres-version.txt"
+    },
+    {
+      "sha256": "a0407c2904cb14157e1ca488ab937a43751630ecd619a89f938f092b77b7a49d",
+      "path": ".cache/messagebox-v4/MB4-089/owning-integration-acceptance-matrix-20261128/evidence/postgres-isolation.txt"
+    },
+    {
+      "sha256": "93a73825c1b761d11bf2b3f4dff760d07888d3fde05dcf55f1da84aa6041a5a8",
+      "path": ".cache/messagebox-v4/MB4-089/owning-integration-acceptance-matrix-20261128/evidence/migration-count.txt"
+    },
+    {
+      "sha256": "1283b9c50bca88801cc2282a4356585f1a7278a0c7e350b5c4f606d8783a4426",
+      "path": ".cache/messagebox-v4/MB4-089/owning-integration-acceptance-matrix-20261128/evidence/quality.log"
+    },
+    {
+      "sha256": "dba8158c6cf4bc24a553ac503137c83912734611e271b39f306a38cce183eb29",
+      "path": ".cache/messagebox-v4/MB4-089/owning-integration-acceptance-matrix-20261128/evidence/exact-a2.log"
+    },
+    {
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "path": ".cache/messagebox-v4/MB4-089/owning-integration-acceptance-matrix-20261128/evidence/runtime.exit"
+    },
+    {
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "path": ".cache/messagebox-v4/MB4-089/owning-integration-acceptance-matrix-20261128/evidence/browser.exit"
+    },
+    {
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "path": ".cache/messagebox-v4/MB4-089/owning-integration-acceptance-matrix-20261128/evidence/quality.exit"
+    },
+    {
+      "sha256": "b7fb2e21daf99d0584e2b8c998bda608f5236edba2cc04e07fe282d14cbb3128",
+      "path": ".cache/messagebox-v4/MB4-089/owning-integration-acceptance-matrix-20261128/evidence/docker-cleanup.log"
+    },
+    {
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "path": ".cache/messagebox-v4/MB4-089/owning-integration-acceptance-matrix-20261128/evidence/remaining-tenants.txt"
+    },
+    {
+      "sha256": "0523258724ef36d46212a340d85cc2e8bd8976cc150a1548cc0468c2459c4d3c",
+      "path": ".cache/messagebox-v4/MB4-089/owning-integration-acceptance-matrix-20261128/evidence/selector-admin-view.json"
+    },
+    {
+      "sha256": "b56b20ad233785877b5ccc683bcb5dae16fe7818768890b0fa6a57bcfb2ceea8",
+      "path": ".cache/messagebox-v4/MB4-089/owning-integration-acceptance-matrix-20261128/evidence/selector-contracts.json"
+    },
+    {
+      "sha256": "f083776496fd2317b8e024013f6c6952915743f0eb7dc727ec5f745ca01649d9",
+      "path": ".cache/messagebox-v4/MB4-089/owning-integration-acceptance-matrix-20261128/evidence/selector-fixture.json"
+    },
+    {
+      "sha256": "7b3bb46900cc8a3524ff43685e811fd1bae311b44b012c32b66e9d7702c54dab",
+      "path": ".cache/messagebox-v4/MB4-089/owning-integration-acceptance-matrix-20261128/evidence/selector-full-view.json"
+    },
+    {
+      "sha256": "78d41bac799060cd6536f53c71a1fc25e41cf79a5e92af6c247751d38c344c42",
+      "path": ".cache/messagebox-v4/MB4-089/owning-integration-acceptance-matrix-20261128/coverage.json"
+    },
+    {
+      "sha256": "ab6447cde7203d4c399c32d0cea42e265eb4c665c616c1969bd4fa7a700f696b",
+      "path": ".cache/messagebox-v4/MB4-089/owning-integration-acceptance-matrix-20261128/assemble-evidence.sh"
+    },
+    {
+      "sha256": "c4cec8498e562c75d7389035c53306dcb289af66066d0e610377dd8bcd5c9e28",
+      "path": ".cache/messagebox-v4/MB4-089/owning-integration-acceptance-matrix-20261128/prepare.sh"
+    },
+    {
+      "sha256": "3749bf6dc7958a7d5401b602842b2335fee977eff8b38a77a2c2ede1b3b03847",
+      "path": ".cache/messagebox-v4/MB4-089/owning-integration-acceptance-matrix-20261128/verify.sh"
+    },
+    {
+      "sha256": "dcf4a37e22c325eb7b5eb9ad2b543f273ed68b8a4acd22f0a121e257d483836e",
+      "path": ".cache/messagebox-v4/MB4-089/owning-integration-acceptance-matrix-20261128/verify.mk"
+    },
+    {
+      "sha256": "53cd7bfb55a9da40177f48c5344f03e6101e3af19d5424ee1f70db583fa17e2a",
+      "path": ".cache/messagebox-v4/MB4-089/owning-integration-acceptance-matrix-20261128/tools.compose.yaml"
+    },
+    {
+      "sha256": "958b62d68fcbbe2237ab45e4396f3719e6a06e33b0c53485da3d706eaa71f0de",
+      "path": ".cache/messagebox-v4/MB4-089/owning-integration-acceptance-matrix-20261128/postgres.compose.yaml"
+    },
+    {
+      "sha256": "6ea4f77cab5109bafa555f36b3a9ff9617d0752a9ffb4d4fc6105d28af067669",
+      "path": ".cache/messagebox-v4/MB4-089/owning-integration-acceptance-matrix-20261128/run-matrix.mjs"
+    },
+    {
+      "sha256": "492f025dfeb76c7938fd57052f11a6fd461128922c9eb625df39b024d5c2bed9",
+      "path": ".cache/messagebox-v4/MB4-089/owning-integration-acceptance-matrix-20261128/matrix.vitest.mjs"
+    },
+    {
+      "sha256": "eb48522aa31a2ad9868a2ec42ed586f0fddb1561e0639a1d4ffe2f723a0d81ac",
+      "path": ".cache/messagebox-v4/MB4-089/owning-integration-acceptance-matrix-20261128/browser.sh"
+    }
+  ],
+  "productionIdp": {
+    "status": "deferred_external",
+    "owner": "Владелец",
+    "requiredArtifact": "Подтверждённая конфигурация IdP и допуск проверки на реальном аккаунте"
+  },
+  "downstream": [
+    "MB4-093",
+    "MB4-096",
+    "MB4-098",
+    "MB4-103"
+  ]
+}

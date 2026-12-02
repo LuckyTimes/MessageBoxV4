@@ -1,0 +1,10 @@
+{
+  "task": "MB4-069",
+  "status": "CAUSAL_PAGE_PROVIDER_RECOVERY_AUTHORIZED",
+  "actualFailure": "Browser002 executed1 and failed before native HTTP: standalone platform Page had no QueryClientProvider; feature unit fixture supplied one and masked route binding gap.",
+  "existingScope": ["prog/apps/web/src/pages/client-admin-ui/Page.tsx","prog/apps/web/src/app/router.tsx"],
+  "additionalExactRegressionPath": "prog/apps/web/src/pages/client-admin-ui/Page.spec.tsx",
+  "fix": "PlatformPage owns private QueryClientProvider and clears only its client on unmount. Router uses existing visual Providers with null cabinet context and Shell; no authority granted.",
+  "regression": "Mount actual public platform Page without external query provider; feature tests retain FSD boundaries. Native browser run remains real API evidence.",
+  "verification": "Targeted types/lint/new regression and causal Web build before next actual browser run. Retain001zero-executed/002failure and cleanup history."
+}

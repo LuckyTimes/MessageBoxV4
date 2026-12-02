@@ -1,0 +1,54 @@
+.console {
+  display: grid;
+  gap: 0.5rem;
+  min-inline-size: 0;
+  padding: 1rem;
+  border: 1px solid var(--mb-line);
+  border-radius: 0.5rem;
+  background: var(--mb-surface);
+  color: var(--mb-text);
+  overflow-wrap: anywhere;
+}
+
+.console h2,
+.console p {
+  margin: 0;
+}
+
+.console [role='status'] > p + p {
+  margin-block-start: 0.25rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.actions button {
+  min-block-size: 2.75rem;
+  max-inline-size: 100%;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--mb-line);
+  border-radius: 0.25rem;
+  background: var(--mb-surface);
+  color: var(--mb-text);
+  font: inherit;
+  white-space: normal;
+}
+
+.actions button:disabled {
+  color: var(--mb-muted);
+}
+
+.actions button:focus-visible {
+  outline: 2px solid var(--mb-focus);
+  outline-offset: 2px;
+}
+
+@media (max-width: 28rem) {
+  .actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

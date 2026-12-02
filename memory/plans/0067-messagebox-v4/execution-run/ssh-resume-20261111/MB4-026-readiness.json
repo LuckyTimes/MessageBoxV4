@@ -1,0 +1,280 @@
+{
+  "task": "MB4-026",
+  "stage": "finite owning terminal session facade for025 self membership changes",
+  "status": "READY_FOR_025_PORT_AGREEMENT_THEN_SERIALIZED_GO",
+  "taskComplete": false,
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "sshHost": "taskstree-local",
+  "agent": "/root/ssh_mb4_026",
+  "createdAt": "2026-11-11T17:26:15.621641+00:00",
+  "execution": {
+    "shell": "/bin/sh",
+    "login": false,
+    "sourceChanged": false,
+    "runtimeExecuted": false,
+    "testsExecuted": 0,
+    "onlyOwnReadinessWritten": true,
+    "currentRuntimeOwner": "MB4-020",
+    "noOrcaLifecycle": true,
+    "noVMProjectWork": true
+  },
+  "instructions": {
+    "homeAndProgAgentsRead": true,
+    "nestedAgents": "none found under identity/test",
+    "playbooks": "v3/v3.1 absent in root and prog",
+    "brief": "APPROVED; historical taskfile planning-only statuses superseded by owner execution brief and current coordinator assignment",
+    "readRules": [
+      "backend",
+      "security",
+      "contracts",
+      "testing",
+      "architecture",
+      "database",
+      "code-quality"
+    ]
+  },
+  "existingFacts": [
+    "CurrentLocalAuthentication has ordinary private proofs WeakMap only; no terminal-proof creation/retirement. Existing ordinary requireSession/member revisions remain unchanged.",
+    "DrizzleLocalAuthRepository.findCurrent selects csrf_hash internally but returns LocalSessionEvidence without it; new exact requireCurrentCsrf predicate is needed. Existing revokePredecessor void UPDATE must be followed by exact actual row postcheck, never assumed successful.",
+    "CurrentLocalCookieAuthentication.verifyMutation already validates exact configured Origin, rejects any Authorization and duplicate/invalid mb_session, and checks stored CSRF before producing ordinary proof.026 must snapshot scalar headers and use same rules, without importing presentation into infrastructure.",
+    "IdentityModule uses CurrentLocalAuthentication once via useExisting, so concrete owned scoped-proof methods can preserve generic LocalAuthenticationFacade without public abstraction bypass.",
+    "Workspace ActiveWorkspace canonical fields are tenantId:string, namespaceId:string, lifecycleRevision:number; membership/session revisions are bigint. No Number coercion or string revision weakening.",
+    "TransactionRunner.assertActive checks exact real scope registry/liveness/childActive and an exclusive lock satisfies shared demand;026 must demand exclusive rank10 explicitly for pinned terminal operations.",
+    "MembershipSelfChangeFacade and LocalMembershipTerminalSessionFacade do not exist yet in current source.020 terminal port is being implemented and not consumed as accepted until020 final report."
+  ],
+  "priorAbi": {
+    "path": "prog/memory/plans/0067-messagebox-v4/execution-run/completion-20261111/MB4-026-terminal-abi-proposal.json",
+    "revision": "terminal-r1",
+    "preserve": true,
+    "inputChecks": [
+      {
+        "path": "prog/apps/api/src/modules/identity/application/local-auth.facade.ts",
+        "expected": "228b97cb765397c556b0f557aa3dcc7ae5b73909ad4cdd774b12c3d1cd90cbda",
+        "sha256": "228b97cb765397c556b0f557aa3dcc7ae5b73909ad4cdd774b12c3d1cd90cbda",
+        "matchesPriorProposal": true
+      },
+      {
+        "path": "prog/apps/api/src/modules/identity/infrastructure/persistence/drizzle-local-auth.repository.ts",
+        "expected": "ad3f5d77826afd0e43e84f6d79911ab44d51cab85d1a0267dfeb918998519c41",
+        "sha256": "ad3f5d77826afd0e43e84f6d79911ab44d51cab85d1a0267dfeb918998519c41",
+        "matchesPriorProposal": true
+      },
+      {
+        "path": "prog/apps/api/src/modules/identity/identity.module.ts",
+        "expected": "e8692752056c493119e9b3342f0184d8ab3e1028f7b84929fb41687c10503b7a",
+        "sha256": "e8692752056c493119e9b3342f0184d8ab3e1028f7b84929fb41687c10503b7a",
+        "matchesPriorProposal": true
+      },
+      {
+        "path": "prog/apps/api/src/modules/identity/index.ts",
+        "expected": "59d079e9c47685dc350072f492ecf9cdcd4c0f0a1b7762b254fb8e28dd74cf4e",
+        "sha256": "59d079e9c47685dc350072f492ecf9cdcd4c0f0a1b7762b254fb8e28dd74cf4e",
+        "matchesPriorProposal": true
+      },
+      {
+        "path": "prog/memory/plans/0067-messagebox-v4/execution-run/completion-20261111/MB4-020-terminal-abi-proposal.json",
+        "expected": "ad13e3383c8e5bacbe7d6c94fad69d338f610fdd5aa93c8e873394cc6805e8ab",
+        "sha256": "ad13e3383c8e5bacbe7d6c94fad69d338f610fdd5aa93c8e873394cc6805e8ab",
+        "matchesPriorProposal": true
+      },
+      {
+        "path": "prog/memory/plans/0067-messagebox-v4/execution-run/completion-20261111/MB4-025-self-mutation-proposal.json",
+        "expected": "f179a05b1db849d595a015598f9a4e78738d5b05bf60dde6cf11435dc68e2eea",
+        "sha256": "f179a05b1db849d595a015598f9a4e78738d5b05bf60dde6cf11435dc68e2eea",
+        "matchesPriorProposal": true
+      }
+    ],
+    "mismatches": []
+  },
+  "025PortAgreement": {
+    "owner": "MB4-025;026 must not create this abstract facade or actual receipt implementation",
+    "path": "prog/apps/api/src/modules/identity/application/membership-self-change.facade.ts",
+    "minimalDeclaration": "export type MembershipSelfChangeTerminalContext = Readonly<{ tenantId:string; userId:string; membershipId:string; authorityChanged:boolean }>; export abstract class MembershipSelfChangeFacade { abstract apply(scope:TransactionScope,input:IdentityUpdate):Promise<Readonly<{member:MembershipState;receipt:object}>>; abstract requireTerminalContext(scope:TransactionScope,receipt:unknown):Promise<MembershipSelfChangeTerminalContext>; abstract finish(receipt:unknown):void; }",
+    "canonicalFields": "IDs are existing canonical UUID strings from actual membership, not browser claims.025 compares actual before/post MembershipState and owns all bigint config/credential/auth/membership revisions inside opaque receipt.026 receives no expected revision/role/enabled input.",
+    "requiredGuarantees": [
+      "apply requires same live exact scope/exclusive rank10 and actor=self input.userId; existing domain/last-owner protections and actual027 permission remain owning025 workflow prerequisites.",
+      "Receipt is nonserializable object privately WeakMap bound to same scope, tenant, actor, membership and exact actual own-produced poststate; no caller-supplied authorityChanged or terminal boolean.",
+      "requireTerminalContext rereads actual IdentityFacade state and checks every required pinned poststate field and live receipt/scope after every await; forged/foreign/finished/stale/replayed receipt denied. Return frozen four-field context only after successful validation.",
+      "authorityChanged comes from actual canonical before/post credential/auth/membership authority transition; name-only configVersion change must not force terminal revoke.025 owner finalizes exact domain comparison.",
+      "finish unknown/duplicate is synchronous no-throw/idempotent, marks state inactive before delete; pending continuations cannot restore receipt or publish result.",
+      "025 concrete receipt adapter must not depend on026; no DI cycle/forwardRef/generic verifier callback.026 adapter may depend on025 abstract receipt port within same Identity module."
+    ],
+    "sequence": [
+      "025 publishes exact finite declarations and agrees guarantee semantics (not full025 done)",
+      "026 implements session facade/scoped proof/CSRF/postchecks under granted lease",
+      "025 implements actual receipt and finite administration workflow, registers020 singleton and verifies compiled HTTP cookie result only after known COMMIT",
+      "026 real owning receipt boundary acceptance and025 end-to-end selfmutation evidence linked; fake owner fixture alone never full026 acceptance"
+    ],
+    "missingBeforeCompile": "Need025 abstract declaration; DI runtime also needs concrete025 receipt provider or explicit boundary-only fixture that cannot be claimed production. No fake production fallback accepted."
+  },
+  "026FacadeAbi": [
+    "prepare(headers: LocalMutationHeaders, signal?: AbortSignal): Promise<object>",
+    "resolve(intent: unknown): TrustedTenantBinding",
+    "sessionDigest(intent: unknown): string",
+    "revalidateBefore(scope: TransactionScope, intent: unknown): Promise<void>",
+    "originalProof(scope: TransactionScope, intent: unknown): object",
+    "applyPoststate(scope: TransactionScope, intent: unknown, receipt: unknown): Promise<void>",
+    "revalidateAfter(scope: TransactionScope, intent: unknown, receipt: unknown): Promise<void>",
+    "finish(intent: unknown): void"
+  ],
+  "ownedExistingSevenPathProposal": [
+    "prog/apps/api/src/modules/identity/application/local-membership-terminal-session.facade.ts",
+    "prog/apps/api/src/modules/identity/infrastructure/local-membership-terminal-session.adapter.ts",
+    "prog/apps/api/src/modules/identity/identity.module.ts",
+    "prog/apps/api/src/modules/identity/index.ts",
+    "prog/apps/api/test/integration/local-membership-terminal-session.spec.ts",
+    "prog/apps/api/src/modules/identity/application/local-auth.facade.ts",
+    "prog/apps/api/src/modules/identity/infrastructure/persistence/drizzle-local-auth.repository.ts"
+  ],
+  "requestedAdditionalPaths": [
+    {
+      "path": "prog/apps/api/src/modules/identity/infrastructure/local-membership-terminal-evidence.ts",
+      "reason": "Separate private scope/session evidence ledger from facade/receipt orchestration to honor <=300 lines, <=4 constructor dependencies and no application->infrastructure import. Proposed concrete internal service dependencies CurrentLocalAuthentication, TransactionRunner, DrizzleLocalAuthRepository, WorkspaceFacade (4); public adapter uses LocalCookieAuthenticationFacade, this service, MembershipSelfChangeFacade (3). Ledger never exported from public index and never grants arbitrary caller context/callback authority."
+    },
+    {
+      "path": "prog/apps/api/test/fixtures/local-membership-terminal-session.ts",
+      "reason": "Reusable generated DB/auth/receipt setup and controlled liveness barriers; real025 owner required for owning acceptance, finite fake receipt only labelled isolated boundary unit tests."
+    },
+    {
+      "path": "prog/apps/api/test/integration/local-membership-terminal-session-lifecycle.spec.ts",
+      "reason": "Separate forged/scope/finish/concurrent/late-await proof lifecycle cases from primary realDB session/CSRF/revoke invariants, preserving <=300 lines."
+    }
+  ],
+  "026ImplementationPlan": [
+    "CurrentLocalAuthentication separate terminal WeakMap scoped to exact live X scope; create only from existing ordinary proof after unchanged auth revalidation, recheck after await, retire sync. Ordinary public proof semantics retained.",
+    "Repository requireCurrentCsrf(scope,binding,reference,expectedHash): parameterized exact tenant/session/token/expiry/CSRF plus DB clock predicate, exactly1row. No grants/schema/migration change.",
+    "Prepare snapshots scalar headers; accepted transport verifies mutation, finite private strict mb_session parsing matches current transport, compute CSRF expected hash and capture original session evidence/binding, retain no raw cookie/header/password values.",
+    "Private evidence ledger stores intent/phase/pinned scope, original proof/evidence, immutable binding/workspace, expected CSRF, separate scoped terminal proof and exact receipt identity; no caller bool or revision. Same map/liveness/X fence checked immediately after every awaited operation.",
+    "Before validation pins exact scope/X fence, unchanged original auth and session+CSRF+workspace; terminal proof made only afterwards. Finish racing proof creation immediately retires late proof.",
+    "Apply enters transition synchronously, retires terminal proof before first awaited receipt validation;025 authorityChanged selects current-session revoke. Verify actual rowVersion exactly original+1 and exact captured nonnull revokedAt (or unchanged name-only state) with identities/revisions/expiry/CSRF unchanged.",
+    "After validation requires same scope/receipt/map/phase, exact025 poststate and exact workspace namespace/lifecycle; no original active-member condition bypass except the precisely owner-proven terminal poststate.",
+    "finish sync no-throw/idempotent; marks finished before delete and clears/retire all local capabilities. No DB/await/external callback, no late continuation state resurrection.020 owns final outcome classification;025 owns committed cookie expiry."
+  ],
+  "plannedChecks": [
+    "Real generated DB app-role session: prepared actualcookie/CSRF, active before025 mutation, exact current-session revoke, final025 actual receipt poststate, no return before020 known COMMIT.",
+    "Name-only025 receipt retains original session rowVersion/null revoke/expiry/CSRF, generic auth remains usable.",
+    "Header scalar/duplicate cookie/Authorization/Origin/CSRF confusion; changed stored CSRF afterprepare or beforefinal denied.",
+    "Exact sessionId/digest/actor/member/expiry/revisions/rowVersion/revoked timestamp invariants; no-match void revoke and token-swap/extra rowVersion fail and rollback.",
+    "SameScope/closed/copied/shared/child/aborted rejection; finish during each awaited boundary and late proof creation cannot restore proof or result.",
+    "Forged/stale/wrongmembership/crossscope/reused025receipt; authorityChanged cannot be supplied by caller; repeat/concurrent apply rejected before second mutation.",
+    "Actual SQL fault after revoke rolls back current session; expiration/workspace suspend/lifecycle/namespace drift denies; no broad duplicate020COMMIT fault suite.",
+    "Affected original generic proof/local activation/admission/logout regressions only for changed closures; existing codec255+11resource evidence reused."
+  ],
+  "otherRemaining026": {
+    "priorApprovedFivePaths": [
+      "prog/apps/api/test/integration/local-auth-limits.spec.ts",
+      "prog/apps/api/test/integration/local-auth-races.spec.ts",
+      "prog/apps/api/test/fixtures/local-auth-acceptance.ts",
+      "prog/apps/api/test/integration/local-auth-security-http.spec.ts",
+      "prog/apps/api/test/fixtures/local-auth-acceptance-http.ts"
+    ],
+    "limitsBudget": "<=36 prior proposed distinctmissingcases, not manufactured quota; actual limits/capacity/controlled races/currentHTTP securitymatrix remain separate.",
+    "deduplicate": "Do not blanket repeat prior26HTTP+21executor or255PHPcodec+11resources. Changes to local-auth.facade require only affected generic admission/logout regression and exact closure.",
+    "downstream": "029 transport revoke,068 browserUI,082/087SSO and090/092migration acceptance remain owning downstream; no fake reverse fulltask prerequisite."
+  },
+  "inputHashes": [
+    {
+      "path": "prog/apps/api/src/modules/identity/application/local-auth.facade.ts",
+      "expected": "228b97cb765397c556b0f557aa3dcc7ae5b73909ad4cdd774b12c3d1cd90cbda",
+      "sha256": "228b97cb765397c556b0f557aa3dcc7ae5b73909ad4cdd774b12c3d1cd90cbda",
+      "matchesPriorProposal": true
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/infrastructure/persistence/drizzle-local-auth.repository.ts",
+      "expected": "ad3f5d77826afd0e43e84f6d79911ab44d51cab85d1a0267dfeb918998519c41",
+      "sha256": "ad3f5d77826afd0e43e84f6d79911ab44d51cab85d1a0267dfeb918998519c41",
+      "matchesPriorProposal": true
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/identity.module.ts",
+      "expected": "e8692752056c493119e9b3342f0184d8ab3e1028f7b84929fb41687c10503b7a",
+      "sha256": "e8692752056c493119e9b3342f0184d8ab3e1028f7b84929fb41687c10503b7a",
+      "matchesPriorProposal": true
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/index.ts",
+      "expected": "59d079e9c47685dc350072f492ecf9cdcd4c0f0a1b7762b254fb8e28dd74cf4e",
+      "sha256": "59d079e9c47685dc350072f492ecf9cdcd4c0f0a1b7762b254fb8e28dd74cf4e",
+      "matchesPriorProposal": true
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/completion-20261111/MB4-020-terminal-abi-proposal.json",
+      "expected": "ad13e3383c8e5bacbe7d6c94fad69d338f610fdd5aa93c8e873394cc6805e8ab",
+      "sha256": "ad13e3383c8e5bacbe7d6c94fad69d338f610fdd5aa93c8e873394cc6805e8ab",
+      "matchesPriorProposal": true
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/completion-20261111/MB4-025-self-mutation-proposal.json",
+      "expected": "f179a05b1db849d595a015598f9a4e78738d5b05bf60dde6cf11435dc68e2eea",
+      "sha256": "f179a05b1db849d595a015598f9a4e78738d5b05bf60dde6cf11435dc68e2eea",
+      "matchesPriorProposal": true
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/application/local-auth.ts",
+      "sha256": "2a124a5fdb0480f6736db06044a2d7345e621451aebee5855e692410755ae30e"
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/domain/local-auth.ts",
+      "sha256": "26571588f8c16315b96c979168201d9d65e3bd14873d6f19d4401432080ddd33"
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/domain/memberships.ts",
+      "sha256": "7a07f54e4e8b913279fe5e6887b519381d91b2d94b7e513d05524320bd1fa860"
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/application/memberships.ts",
+      "sha256": "4b8bbacbb1072d9b26293fca63d51b24f3f4d27100c2e14fce14c46139b13992"
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/presentation/local-auth.transport.ts",
+      "sha256": "dc5fef9bf086f62b28b54aac6544fe85ea130777ae3b2534670f691c0dccade4"
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/infrastructure/local-auth-csrf.ts",
+      "sha256": "9ddae33bd9b6a9bbf691ad97fcaa12a450f28ee7ba976a85e5deb5fb1b68e815"
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/infrastructure/local-auth-termination.adapter.ts",
+      "sha256": "f004cbce1ae23144b253b92a1c5e35b5f250cb28b0baf5341911817beb27234d"
+    },
+    {
+      "path": "prog/apps/api/src/modules/workspaces/application/workspace.facade.ts",
+      "sha256": "0d0c703bd86483258fd9a51b41733914b5e9e978b565349f292b94ef47d7a454"
+    },
+    {
+      "path": "prog/apps/api/src/platform/database/transaction.ts",
+      "sha256": "d6a33ea56e0611e3786422c21034930be261e51701514b7bc788d9c5dc32eb6f"
+    },
+    {
+      "path": "prog/apps/api/src/platform/database/transaction-runner.adapter.ts",
+      "sha256": "665f5e761b3e39dda9b936c30de126c524fe081661ea422b4117b2a9e024d05b"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/completion-20261111/MB4-026-terminal-abi-proposal.json",
+      "sha256": "d82dbfc1edfd8887267cf328d835155b4001f565f4f046a83b4e7b866b4213c7"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/completion-20261111/MB4-026-decision.json",
+      "sha256": "796f518acd5f635195448cf871da8667b6cb11b38e11a766b3d99d7c10e90c7f"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/completion-20261111/MB4-026-readiness.json",
+      "sha256": "1d41ee71f863fa0725b0aec6beabeefe0e7cfd21173ce11c8874fe3f00bf0d1b"
+    }
+  ],
+  "attemptHistory": {
+    "priorPreserved": true,
+    "runtimeAttemptsThisTurn": 0,
+    "metadataIssues": [
+      "One targeted read used nonexistent local-cookie-auth.facade.ts name; stopped that read chain, corrected to existing application/local-auth.ts and presentation/local-auth.transport.ts. No mutation/runtime."
+    ]
+  },
+  "limitations": [
+    "Readiness only; no implementation or runtime acceptance for026/025terminal bridge.",
+    "020 current source is in progress; final executor artifact/schema closure must be consumed after020 release, not pinned mid-write.",
+    "Seven-path prior proposal still needs coordinator exactscope decision; additional private evidence/test split paths listed explicitly.",
+    "025 finite declarations and concrete receipt are missing; do not invent placeholder provider or arbitrary callback to make compile/DI pass.",
+    "Full026 not Done; all unresolved acceptance obligations and historical attempt counts preserved."
+  ]
+}

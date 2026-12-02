@@ -1,0 +1,235 @@
+{
+  "taskId": "MB4-024",
+  "agent": "/root/resume_mb4_024",
+  "host": "vladimir-CompName",
+  "sshHost": "taskstree-local",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "status": "independent_domain_and_fingerprint_stage_verified_integration_pending",
+  "acceptanceComplete": false,
+  "artifactReadyForDownstream": false,
+  "authority": "Parent /root approved exact two domain paths then exact two infrastructure fingerprint paths in this fresh024 session; no other task edits.",
+  "protocolDecision": {
+    "status": "accepted_delegated_technical_by_root",
+    "reservation": "Workspaces owns durable unique(deploymentId,platformPrincipalId,intentKey) intent, stable operation/tenant/owner IDs and versioned keyed request fingerprint. Reservation phase under rank0 intentX then rank5 principalS with live authorization persists no tenant business writes and is never authority.",
+    "apply": "Reacquire rank0X then rank5S, freshly revalidate actual platform session/grant before ledger lookup/replay. Resolve reserved tenant, acquire rank10 tenantX. Same physical connection and one apply transaction across sibling control and tenant scopes, workspace inactive creation, eligible owner, actual access initialization, activation and ledger completion. Any tenant-write failure rolls back the entire apply transaction; durable reservation retains IDs.",
+    "replay": "Compare original fingerprint using recorded keyId, never active-key-only recomputation. Same intent mismatch conflicts. Completed result only safe IDs/status after fresh authorization; no plaintext password output/replay. Unknown commit reconciles same intent, never blind recreation.",
+    "scopeProofs": "Actual private registry must bind sibling scopes to same live checkout/T/intent/actor; closed/cancelled/forged/foreign handles fail. A domain intent or digest is not authority.023 provisioning proof,025 eligible-owner proof,027 access-init proof must belong to same live apply scope; no caller booleans.",
+    "password": "025 prior accepted policy is caller-supplied new password.024 returns no bootstrap secret or password; initial login/recovery uses025/026 accepted credential behavior.",
+    "ownership": "D13 moves workflow/controller to administration, durable ledger remains workspaces. Existing workspaces lifecycle code owned023 untouched."
+  },
+  "keyringDecision": {
+    "status": "accepted_delegated_technical_by_root; runtime config not wired",
+    "keys": "Injected unknown config parsed strict;1..4 bounded unique IDs, canonical32-byte unpadded base64url material; active ID must exist. Dedicated deployment-owned provisioning keys, no cross-purpose reuse.",
+    "format": "HMAC-SHA256 over ordered fields, each prefixed four-byte unsigned big-endian UTF8 byte length: mb4:provision-workspace:v1, provision-workspace, deploymentId, platformPrincipalId,intentKey,workspaceName,ownerEmail,ownerName,password. Exact strings preserved; malformed Unicode rejected; bounded field length.",
+    "rotation": "New intents use activeKeyId. Retained intents always use their recorded keyId. Retain old keys while referenced intents exist; missing key fails DEPENDENCY_UNAVAILABLE, never silent rehash/recreate. Removal requires explicit operator retention/migration decision.",
+    "configPending": "017 has no keyring. Dedicated PROVISIONING_FINGERPRINT_KEYS and ACTIVE_KEY_ID env wiring deferred by root until baseline HTTP/DB checks; no AppConfig/env/Compose edits made.",
+    "email": "No normalization selected by024. Upstream025 must supply accepted canonical representation; parser/DB collation decision remains pending."
+  },
+  "checks": [
+    {
+      "command": "make -C prog SHELL=/bin/sh NPM_REGISTRY=https://registry.npmjs.org/ test F=apps/api/src/modules/workspaces/domain/platform-provisioning.spec.ts TASK_ID=MB4-024 RUN_ID=resume024-domain-1 SEED=MB4-D10-1",
+      "result": "PASS",
+      "selected": 10,
+      "executed": 10,
+      "passed": 10,
+      "skipped": 0
+    },
+    {
+      "command": "make ... test F=apps/api/src/modules/workspaces/infrastructure/provisioning-fingerprint.spec.ts TASK_ID=MB4-024 RUN_ID=resume024-fingerprint-1",
+      "result": "FAIL",
+      "passed": 13,
+      "failed": 1,
+      "reason": "Rotation fixture contained malformed noncanonical synthetic keyB. Parser correctly rejected it. Replaced fixture by exact32-byte synthetic buffer encoding; no assertion weakened."
+    },
+    {
+      "command": "make -C prog SHELL=/bin/sh NPM_REGISTRY=https://registry.npmjs.org/ test F=apps/api/src/modules/workspaces/infrastructure/provisioning-fingerprint.spec.ts TASK_ID=MB4-024 RUN_ID=resume024-fingerprint-2 SEED=MB4-D10-1",
+      "result": "PASS",
+      "selected": 14,
+      "executed": 14,
+      "passed": 14,
+      "skipped": 0
+    },
+    {
+      "command": "mb4-file-lint F=each domain024 source/spec through Make Docker",
+      "result": "PASS"
+    },
+    {
+      "command": "mb4-api-check through Make Docker",
+      "result": "types PASS; lint blocked other owner fixture database.ts missing boundary return type;021 notified",
+      "evidence": "prog/.cache/messagebox-v4/MB4-024/api-check.log"
+    },
+    {
+      "command": "make sh -> independent inline Node crypto HMAC golden-vector construction on local Docker",
+      "result": "PhP5qzeHdU7KbAikbfCxKL0ZPe1qYp6kppk20qvu0SY",
+      "note": "Synthetic all-zero32-byte key only; no runtime key or credentials used."
+    },
+    {
+      "command": "mb4-file-lint F=each infrastructure024 fingerprint source/spec through Make Docker",
+      "result": "PASS",
+      "evidence": [
+        "prog/.cache/messagebox-v4/MB4-024/fingerprint-lint.log",
+        "prog/.cache/messagebox-v4/MB4-024/fingerprint-spec-lint.log"
+      ]
+    },
+    {
+      "command": "make -C prog SHELL=/bin/sh NPM_REGISTRY=https://registry.npmjs.org/ sh -> pnpm --filter @app/api --fail-if-no-match run typecheck",
+      "result": "PASS final four-file revision",
+      "evidence": "prog/.cache/messagebox-v4/MB4-024/final-types.log"
+    }
+  ],
+  "limitations": [
+    "No runtime provisioning bridge, HTTP/controller/wiring, durable ledger/schema/migrations, actual identity/platform session authority or A/B fault/race DB evidence implemented here.",
+    "027 currently exposes pure tenant predicates only;025 platform identity and026 platform session live registry are pending.020 tenant runner cannot be cast/promoted into global authority.",
+    "Domain complete() enforces identity matching only, not authorization, same-TX eligibility or Access initialization; it must only be called by the future admitted apply adapter.",
+    "Fingerprint keyring parses an already-materialized injected object; raw JSON duplicate-member rejection belongs configuration boundary. IDs are unique object keys.",
+    "Full MB4-024 acceptance and QA-042 parity remain pending. No new Done claim, registry/dashboard/status untouched.",
+    "Playbook v3/v3.1 absent in ROOT/prog; no substitute."
+  ],
+  "changedPaths": [
+    "prog/apps/api/src/modules/workspaces/domain/platform-provisioning.ts",
+    "prog/apps/api/src/modules/workspaces/domain/platform-provisioning.spec.ts",
+    "prog/apps/api/src/modules/workspaces/infrastructure/provisioning-fingerprint.ts",
+    "prog/apps/api/src/modules/workspaces/infrastructure/provisioning-fingerprint.spec.ts"
+  ],
+  "attempts": {
+    "domainFailures": 0,
+    "fingerprintFailures": 1,
+    "apiCheckFailureOtherScope": 1
+  },
+  "nextAction": "Finish exact fixed platform authority/provisioning descriptors with020025026027; serialize017 key config, then owning ledger and administration workflow only after runtime input acceptance.",
+  "updatedAt": "2026-11-09T20:57:45.176436+00:00",
+  "hashes": {
+    "prog/apps/api/src/modules/workspaces/domain/platform-provisioning.ts": "fb0d6ea1fa82d9751002aa2399abde60e9602e04c9af1391a598a415d1d87b9e",
+    "prog/apps/api/src/modules/workspaces/domain/platform-provisioning.spec.ts": "e7bb68576a74e1818598d0cf56625e614841f67c2a70bd81a8b117fc707091db",
+    "prog/apps/api/src/modules/workspaces/infrastructure/provisioning-fingerprint.ts": "792cb2cf2846f29589a797e8f71965b2f63df3302cbd20b03125d8b6dbcf1def",
+    "prog/apps/api/src/modules/workspaces/infrastructure/provisioning-fingerprint.spec.ts": "de4950516d938e0de82e048fc0d960c832d728569b4b7733aaa6c1feed19dfd9"
+  },
+  "astraMediumContinuation": {
+    "agent": "/root/astra_medium_mb4_024",
+    "at": "2026-11-09T20:39:22.582490+00:00",
+    "host": "vladimir-CompName",
+    "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+    "status": "ledger_component_verified_actual_platform_bridge_pending",
+    "approval": "Root confirmed direct fixed SQL/RLS runtime-role synthetic component tests; no platform authority/full API claim",
+    "sourceState": "Four approved ledger WIP paths already existed on resume; added integration spec with 11 component cases",
+    "checks": [
+      {
+        "command": "make -C prog SHELL=/bin/sh NPM_REGISTRY=https://registry.npmjs.org/ mb4-file-lint F=each five ledger paths",
+        "result": "PASS after initial integration lint failed 3 unsafe pg rows returns; corrected explicit Record<string,unknown> generic"
+      },
+      {
+        "command": "make -C prog SHELL=/bin/sh NPM_REGISTRY=https://registry.npmjs.org/ sh -> pnpm exec tsc --noEmit -p apps/api/tsconfig.test.json",
+        "result": "BLOCKED_OTHER_WIP",
+        "errors": [
+          "028 current-access-initialization.facade.ts missing025 revalidateNewMembership",
+          "027 access-authority-race.spec.ts deferred resolver return type"
+        ],
+        "evidence": "prog/.cache/messagebox-v4/MB4-024/astra-medium-types-1.log"
+      },
+      {
+        "command": "make -C prog SHELL=/bin/sh NPM_REGISTRY=https://registry.npmjs.org/ test F=apps/api/test/integration/platform-provisioning-ledger.spec.ts TASK_ID=MB4-024 RUN_ID=astra-medium-ledger-1 SEED=MB4-D10-1",
+        "result": "PASS",
+        "selected": 11,
+        "executed": 11,
+        "passed": 11,
+        "skipped": 0,
+        "sourceDrift": [],
+        "evidence": "prog/.cache/messagebox-v4/MB4-024/astra-medium-ledger-1.log",
+        "scope": "Only fixed SQL/RLS component runtime role; direct fixture GUCs deliberately NOT platform authentication proof"
+      }
+    ],
+    "database": {
+      "table": "workspaces.provisioning_intents",
+      "schemaReadySent020": true,
+      "runtimePrivileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE(state,updated_at)"
+      ],
+      "noBroadUpdate": true,
+      "forceRlsRequired": true,
+      "migrationApplied": true,
+      "testsExecuted": 11,
+      "testsPassed": 11,
+      "testsSkipped": 0,
+      "migrationEvidence": "prog/.cache/messagebox-v4/MB4-020/migration-verification-022_024_026_033.json"
+    },
+    "pending": [
+      "020 finite reserve/apply same-checkout bridge with opaque private registry",
+      "026 actual p1 admission and025 principal/grant plus027 current provisioning permission",
+      "023 inactive create/activate and025eligibleowner/028init same-scope proofs",
+      "024Administration workflow/controller/contracts once upstream authority concrete",
+      "Dedicated keyring configuration deferred;026 holds config lease"
+    ],
+    "hashes": {
+      "prog/apps/api/src/modules/workspaces/application/platform-provisioning-ledger.ts": "16202c926f85276c46cf5140e8c9c6319112f977f4b6a0c6f584e87e4ea0a1df",
+      "prog/apps/api/src/modules/workspaces/infrastructure/platform-provisioning-adapter.ts": "acb31c573aa07b65ca95475412b02086a1f0d2565cb62ba3324def70adb948f9",
+      "prog/apps/api/src/modules/workspaces/infrastructure/persistence/platform-provisioning.table.ts": "95549f075fbf09bf31063c05ce10dffa895a5d09fb41d0d14d665dbec0ce3004",
+      "prog/apps/api/src/modules/workspaces/infrastructure/persistence/platform-provisioning.mapper.ts": "25160a0bea6c8e04d60b5a7c0a63312c1f8ea2f16484274fdde339d7184eb9c4",
+      "prog/apps/api/test/integration/platform-provisioning-ledger.spec.ts": "9eccd3d2be974a5e351541a6df92c064c6a96d8dc16554bebed586e37e5bec1d"
+    },
+    "bridgeDirection": "Root accepted direction only: startup-only finite020 workflow registration, samecheckout/T/operation/platformactor; owning025/028 issuers after actual persistence+recheck, private WeakMap receipts,023 finite pairedreceipt assertion.020 must first specify issuer inaccessibility to ordinarycaller/foreignscope and obtain root review. No independent proof maps."
+  },
+  "astraMediumHttpStage": {
+    "status": "global_build_freeze_workflow_written_wiring_and_integration_pending",
+    "approvedEndpoint": "POST /api/v1/platform/workspaces",
+    "checks": [
+      {
+        "test": "platform-provisioning.spec.ts",
+        "run": "astra-medium-contract-1",
+        "passed": 7,
+        "skipped": 0,
+        "note": "023 shared displayName later added malformedUnicode rejection; rerun needed on final snapshot"
+      },
+      {
+        "test": "env.schema.spec.ts",
+        "run": "astra-medium-config-1",
+        "passed": 36,
+        "skipped": 0
+      },
+      {
+        "check": "8 scoped files typed ESLint via Make",
+        "result": "PASS",
+        "evidence": "prog/.cache/messagebox-v4/MB4-024/astra-medium-own-lint-2.log"
+      },
+      {
+        "check": "tsc api/test current",
+        "result": "BLOCKED_OTHER_WIP",
+        "evidence": "prog/.cache/messagebox-v4/MB4-024/astra-medium-types-2.log",
+        "errors": [
+          "026 lifecycle stub/constructors",
+          "027 race pg row pid index signature"
+        ]
+      }
+    ],
+    "configuration": {
+      "keys": "PROVISIONING_DEPLOYMENT_ID, PROVISIONING_FINGERPRINT_ACTIVE_KEY_ID, PROVISIONING_FINGERPRINT_KEYS",
+      "shape": "Optional trio; malformed provided values fail startup with key names only; partial valid values health-only. Raw JSON key map restricted canonical unescaped ID/material,1..4 and duplicate rejection before object construction; canonical32bytebase64url; active present when both provided.",
+      "lease": "026 released3config files; root approved. Env/Compose020 notified."
+    },
+    "facade": "WorkspacesProvisioningFacade exported owning semantic reserve/prepare/complete via020fixedcontrol database; adapter implements originalkeyId fingerprint replay, never exportsSQL/keyring; actualmodulewiring includesConfigModule.",
+    "currentBlocker": "028 actual ProvisioningAccessFacade now written/exported/registered. Global root build freeze active;024workflow/controller formatted but not checked/wired.025modulewire afterrelease; root AppModule needsAdministration.",
+    "remaining": [
+      "Implement Administration fixedworkflow/usecase/controller",
+      "Actualsynthetic p1/provisionintegration tests",
+      "Rerun ledgercomponent afteradapter source delta",
+      "Final type/lint/HTTP checks"
+    ],
+    "changedHashes": {
+      "prog/packages/contracts/src/messagebox/platform-provisioning.ts": "d5d1f287205753966708540f0f6b9c58de7977f9040866d73751ee819b9c29ba",
+      "prog/packages/contracts/src/messagebox/platform-provisioning.spec.ts": "3a625bc28081b3b54a944ae58692f173094b2f690df70092d8690c5a339093eb",
+      "prog/packages/contracts/src/index.ts": "67b1b3a326c800ada092a5466b6e9a2fea30b1b72de5deba11a1c4b1060a8e17",
+      "prog/apps/api/src/platform/config/env.schema.ts": "2222229dff05ba8e3f37b9cfb1cb23a6e829344ded3caba0cc6144aeaefca2f4",
+      "prog/apps/api/src/platform/config/env.schema.spec.ts": "4ff8369650ef4eebf66df12b0fa12e1e25c513e7d7ce51d3a815fbf8e255aca2",
+      "prog/apps/api/src/platform/config/app-config.ts": "214b909b7350bb07809fbd1ea0ae8e59f0c43784720cfb220f7ecec6dbb63067",
+      "prog/apps/api/src/modules/workspaces/application/platform-provisioning-ledger.ts": "779660f08a265cec9f67d508e10ebd52a24fcf0192ff21b60b2ab9c2ca4640d1",
+      "prog/apps/api/src/modules/workspaces/infrastructure/platform-provisioning-adapter.ts": "97fd2ba7fbc1f1a38f22ae325cba798904842b866e559fdc898dc49f4e2450e7",
+      "prog/apps/api/src/modules/workspaces/workspaces.module.ts": "da348fc5fd43a9cd408ae2dbd0f857e5b6c57b1730f21d8b5002162a84ba42a3",
+      "prog/apps/api/src/modules/workspaces/index.ts": "2676b70d9f157e4881c90467d07f33cd8efd6167678d5a7c0b8ccd3f23287a37",
+      "prog/apps/api/src/modules/administration/application/provision-workspace.use-case.ts": "6d3e6ffee9765ab7b3c844aee5c2a23f2dc83c4acd50d3d3164bc664a1ae99f1",
+      "prog/apps/api/src/modules/administration/presentation/platform-provisioning.controller.ts": "578457121c1ca1aaece1ecf9260c24593a82577d92cd4bcca950892fb938f9f9"
+    },
+    "workflow": "Actual fixed PlatformProvisioningWorkflow with private request WeakMap.025prepare validates+hashes before reserve; reserve then apply through020; apply023inactive→025ownerreceipt→028accessreceipt→023pairactivation→024ledgercomplete; only returns active afterexecutorknownCOMMIT; finallydeletesrequest map.020actualDB captures persistedreservedT+owner+op, refuses mismatchedprepare/falsecompletion. No request callbacks.",
+    "globalFreezeAck": "2026-11-09T20:54:47Z after current formatter completed; no more source edits"
+  }
+}

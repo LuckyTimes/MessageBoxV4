@@ -1,0 +1,205 @@
+{
+  "task": "MB4-052",
+  "at": "2026-11-29T23:21:35.717161+00:00",
+  "status": "blocked",
+  "executorOutcome": "DONE_INTERNAL_STAGE_B_PLATFORM_STORAGE_TRANSPORT_AUDIT_PUBLISHED",
+  "migration": {
+    "predecessor": "061_003",
+    "batch": "052_001",
+    "journalCount": 82,
+    "forceRls": 64,
+    "positionTags": [
+      "0080_mb4_foundation_052_001",
+      "0081_mb4_security_052_001"
+    ],
+    "appliedLedger": {
+      "path": "prog/.cache/messagebox-v4/MB4-052/platform-storage-transport-audit-stage-b-20261129/runs/published01/migration-verification-052_001.json",
+      "sha256": "511257bd4b1d79f025d2540085a90a76a378a19254f40498b93cb5feeb4a74ed"
+    }
+  },
+  "checks": {
+    "postgresAppModule": [
+      {
+        "id": "B01",
+        "result": {
+          "route": 404,
+          "realPlatformProof": true,
+          "deniedTenantCookieCsrfOriginForgedAndWrongScope": true,
+          "providerCalls": 0
+        }
+      },
+      {
+        "id": "B02",
+        "result": {
+          "casRaces": [
+            "save/version_conflict",
+            "save/version_conflict"
+          ],
+          "auditRevisions": [
+            1,
+            2
+          ],
+          "adjacentConnectorVersion": 0,
+          "providerCalls": 0
+        }
+      },
+      {
+        "id": "B03",
+        "result": {
+          "commit": "rejected",
+          "currentVersion": 2,
+          "rolledBackAudit": true
+        }
+      },
+      {
+        "id": "B04",
+        "result": {
+          "revokedBeforeCommit": "SESSION_UNAVAILABLE",
+          "currentVersion": 2,
+          "rolledBackAudit": true
+        }
+      },
+      {
+        "id": "B05",
+        "result": {
+          "failedAuditBusinessCommitted": 3,
+          "nextVersion": 4,
+          "duplicateRows": 0,
+          "canaryLeaks": 0
+        }
+      },
+      {
+        "id": "B06",
+        "result": {
+          "directTenantOrUnscopedRows": 0,
+          "auditReadPermission": false
+        }
+      },
+      {
+        "id": "B07",
+        "result": {
+          "currentCapabilityRevision": 4,
+          "wrongBindingCalls": 0
+        }
+      },
+      {
+        "id": "B08",
+        "result": {
+          "delayedCapabilityVersion": 4,
+          "currentVersion": 5,
+          "delayedResult": "unavailable"
+        }
+      },
+      {
+        "id": "B09",
+        "result": {
+          "delayedReadyVersion": 5,
+          "currentVersion": 6,
+          "delayedResult": "unknown",
+          "freshResult": "ready",
+          "connected": false
+        }
+      },
+      {
+        "id": "B10",
+        "result": {
+          "oldPermitPosts": 0,
+          "currentPermit": "completed",
+          "currentCalls": [
+            "GET",
+            "POST"
+          ]
+        }
+      },
+      {
+        "id": "B12",
+        "result": {
+          "staleCatalogUnavailable": true,
+          "newCatalogRequiresCAS": 7,
+          "oldRuntimeAfterSwitch": "unavailable",
+          "providerCalls": 0
+        }
+      },
+      {
+        "id": "B11",
+        "result": {
+          "platformGrantDisabled": "SESSION_UNAVAILABLE",
+          "auditRevisions": [
+            1,
+            2,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      }
+    ],
+    "providerTransport": {
+      "passed": 38,
+      "skipped": 0,
+      "evidence": {
+        "path": "prog/.cache/messagebox-v4/MB4-052/platform-storage-transport-audit-stage-b-20261129/runs/transport02/transport.log",
+        "sha256": "9fc869839d4736a50c123af5863f3ea83b61e8ab77801661e33705a785748acd"
+      }
+    },
+    "quality": {
+      "path": "prog/.cache/messagebox-v4/MB4-052/platform-storage-transport-audit-stage-b-20261129/runs/check03/make-check.log",
+      "sha256": "3a2294c87555b8a8727e4af006b3f1350fce706b9f3c915a7bf0d68abae53a99"
+    },
+    "apiTestTypes": {
+      "path": "prog/.cache/messagebox-v4/MB4-052/platform-storage-transport-audit-stage-b-20261129/runs/check03/test-types.log",
+      "sha256": "061322ad7dbc6903ff34d5ab6f92ebb113222d2245679687720dec28f11d2273"
+    },
+    "harness": {
+      "path": "prog/.cache/messagebox-v4/MB4-052/platform-storage-transport-audit-stage-b-20261129/runs/check03/harness.log",
+      "sha256": "2ad9a2fba9852208327c6ee6aac19f00be6eda3aac0dd4378ee1f42d493333b4"
+    },
+    "legacyPolicyAdmission": {
+      "path": "prog/.cache/messagebox-v4/MB4-052/platform-storage-transport-audit-stage-b-20261129/runs/published01/policy-admission.log",
+      "sha256": "80e0484dc97f8aeff08011398a2197b2d4a3ee4127421a53ab18a40186725191"
+    }
+  },
+  "evidence": {
+    "path": "prog/.cache/messagebox-v4/MB4-052/platform-storage-transport-audit-stage-b-20261129/report.md",
+    "sha256": "ce0292787eec43b3e781e0d04e92db45de059c3fb677972d6f847beb66243279"
+  },
+  "publication": {
+    "paths": 36,
+    "preimagesAndPostimages": {
+      "path": "prog/.cache/messagebox-v4/MB4-052/platform-storage-transport-audit-stage-b-20261129/publication.tsv",
+      "sha256": "b0e339f7b0c55c28734abf21d9a0108c859c656ad9e455556a68ff9e90c604ab"
+    },
+    "canonicalVerification": {
+      "path": "prog/.cache/messagebox-v4/MB4-052/platform-storage-transport-audit-stage-b-20261129/published-postimages.log",
+      "sha256": "fe5a82eece074ff2e145fa6dbbc36adde88d79b1633d599f92ae8d4686480b00"
+    }
+  },
+  "remaining": [
+    {
+      "criteria": "UI-036 / P04",
+      "owner": "PROG and platform control",
+      "condition": "Approve external GET/PATCH and DTO; exercise the approved route on AppModule."
+    },
+    {
+      "criteria": "BE-033 / QA-025",
+      "owner": "Connections and Audit",
+      "condition": "Tenant account-log writer, throttling, auth-failure after rollback and idempotent safe legacy metadata conversion."
+    },
+    {
+      "criteria": "UI-035 / UI-036 / P5",
+      "owner": "MB4-078",
+      "condition": "Browser acceptance of account diagnostics and the platform configuration form."
+    },
+    {
+      "criteria": "Policy fixture admission",
+      "owner": "MB4-020/021",
+      "condition": "Admit the exact successor to the shared policy fixture reader."
+    }
+  ],
+  "realChecks": "deferred_to_owner",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "profileRequested": "GPT-6.2-Sol High, Standard",
+  "profileAttested": false
+}

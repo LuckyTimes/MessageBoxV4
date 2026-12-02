@@ -1,0 +1,165 @@
+{
+  "taskId": "MB4-019",
+  "authorAgent": "/root/describe_mb4_019",
+  "requestedModel": "gpt-6-astra",
+  "requestedEffort": "ultra",
+  "actualModelAttestation": "not_available",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "sshHost": "taskstree-local",
+  "shell": "/bin/sh",
+  "login": false,
+  "checkedAt": "2026-11-09T14:13:28.833445+00:00",
+  "descriptionStatus": "revised_documentation_only",
+  "implementationStatus": "planned",
+  "implementationExecuted": false,
+  "changedFiles": [
+    "prog/memory/plans/0067-messagebox-v4/tasks/MB4-019.md",
+    "prog/memory/plans/0067-messagebox-v4/description-run/results/MB4-019.json"
+  ],
+  "artifactPath": "prog/memory/plans/0067-messagebox-v4/tasks/MB4-019.md",
+  "artifactSha256": "38c3df72091bde345f259a6892e510b3cc08a5aa568696ccf7c4389c9f3bfb85",
+  "baselineArtifactSha256": "7feb51bf167c753fc2321297cd620ff9b4a3989364a757195ea22cc0d6583789",
+  "checks": [
+    {
+      "name": "host_cwd",
+      "status": "PASS",
+      "evidence": "Independent initial SSH hostname/pwd; rechecked by Python on local."
+    },
+    {
+      "name": "required_sections",
+      "status": "PASS",
+      "evidence": "Exactly four required H2 headings in prescribed order."
+    },
+    {
+      "name": "identity_status",
+      "status": "PASS",
+      "evidence": {
+        "taskId": "MB4-019",
+        "title": "Ввести MessageBox contracts и версионирование ошибок",
+        "status": "planned"
+      }
+    },
+    {
+      "name": "dependencies",
+      "status": "PASS",
+      "evidence": [
+        "MB4-002",
+        "MB4-005",
+        "MB4-007",
+        "MB4-013",
+        "MB4-016"
+      ]
+    },
+    {
+      "name": "requirements",
+      "status": "PASS",
+      "evidence": [
+        "FR-018",
+        "FR-025"
+      ]
+    },
+    {
+      "name": "capabilities",
+      "status": "PASS",
+      "evidence": [
+        "INT-010",
+        "TARGET-004"
+      ]
+    },
+    {
+      "name": "registry_audit_criteria",
+      "status": "PASS",
+      "evidence": [
+        "INT-010",
+        "TARGET-004"
+      ]
+    },
+    {
+      "name": "baseline_audit_verbatim",
+      "status": "PASS",
+      "evidence": "Entire baseline audit section retained; only heading levels changed to fit required four-H2 structure."
+    },
+    {
+      "name": "future_write_paths",
+      "status": "PASS",
+      "evidence": [
+        "packages/contracts/src/index.ts",
+        "packages/contracts/src/messagebox/ids.ts",
+        "packages/contracts/src/messagebox/errors.ts",
+        "packages/contracts/src/messagebox/capabilities.ts",
+        "packages/contracts/src/messagebox/events.ts",
+        "packages/contracts/src/messagebox/contracts.spec.ts"
+      ]
+    },
+    {
+      "name": "relative_links",
+      "status": "PASS",
+      "evidence": {
+        "checked": 14,
+        "missing": []
+      }
+    },
+    {
+      "name": "format",
+      "status": "PASS",
+      "evidence": "No trailing whitespace; balanced fenced code blocks."
+    },
+    {
+      "name": "existing_vs_proposed",
+      "status": "PASS",
+      "evidence": {
+        "packages/contracts/src/index.ts": true,
+        "packages/contracts/src/messagebox/ids.ts": false,
+        "packages/contracts/src/messagebox/errors.ts": false,
+        "packages/contracts/src/messagebox/capabilities.ts": false,
+        "packages/contracts/src/messagebox/events.ts": false,
+        "packages/contracts/src/messagebox/contracts.spec.ts": false
+      }
+    },
+    {
+      "name": "future_commands_labeled",
+      "status": "PASS",
+      "evidence": "Document distinguishes existing Make entrypoints from unverified harness; no product checks executed."
+    },
+    {
+      "name": "scoped_diff_check",
+      "status": "PASS",
+      "evidence": {
+        "argv": [
+          "git",
+          "-C",
+          "prog",
+          "diff",
+          "--check",
+          "--",
+          "memory/plans/0067-messagebox-v4/tasks/MB4-019.md",
+          "memory/plans/0067-messagebox-v4/description-run/results/MB4-019.json"
+        ],
+        "exitCode": 0,
+        "stdout": "",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "result_json_roundtrip",
+      "status": "PASS",
+      "evidence": "Result metadata serializes as JSON and references the final taskfile SHA-256."
+    }
+  ],
+  "limitations": [
+    "Product implementation remains planned and unauthorized. No runtime, tests, Docker, DB, dependencies, live traffic, commit/push or cleanup executed.",
+    "Actual model/effort cannot be independently attested; requested parameters only.",
+    "Root the-playbook-v3.md and the-playbook-v3.1.md absent. DRAFT project brief unchanged.",
+    "MB4-002/005/007/013 remain awaiting_decision, relevant ADR and decision-record files absent; MB4-016 planned. Exact error codes/details/version policy and SSO/transport choices remain open.",
+    "contracts.spec.ts and all four MessageBox schema files absent. Existing root Vitest passWithNoTests=true does not prove runnable contracts coverage.",
+    "MB4-021 and app skeleton MB4-017/018 depend on MB4-019. A reviewed foundation handoff and later behavioral verification need coordinator agreement; no reverse dependency or product PASS added.",
+    "INT-010 full integrator/browser/revoke acceptance remains unverified until downstream MB4-081/083/087 evidence. Contract parsing cannot prove tenant isolation or server authorization.",
+    "Source V3 not opened in this authoring session; source facts cited from existing audits. Legacy source SDK path expanded according to audit abbreviation map."
+  ],
+  "proposals": [
+    "Milestone A: four schema files plus targeted contract fixtures. Milestone B: serialized public index wiring after approval of TakeRoom separation and preservation of other changes.",
+    "Reviewed error compatibility matrix for legacy HTTP classes and safe per-code details; exact codes, wire fields and unknown-version behavior require contract approval.",
+    "Two-stage evidence handoff: provide reviewed foundation/fixtures to MB4-021 with blocked_harness, then run exact targeted checks after harness and apps exist; do not alter immutable DAG."
+  ]
+}

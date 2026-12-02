@@ -1,0 +1,663 @@
+{
+  "schemaVersion": "mb4-097-nfr-delta-v1",
+  "task": "MB4-097",
+  "status": "BLOCKED",
+  "executorOutcome": "DONE_LOCAL_NFR_DELTA_PUBLISHED_FULL_ACCEPTANCE_BLOCKED",
+  "head": "5d2f32ef0ca42d7582840528a91cba08a749be0f",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "requestedSession": {
+    "model": "gpt-6.2-sol",
+    "reasoning": "high",
+    "tier": "standard",
+    "attested": false
+  },
+  "fullCriteria": [
+    {
+      "id": "NFR-01",
+      "status": "BLOCKED",
+      "auditIds": [
+        "QA-045"
+      ],
+      "owners": [
+        "MB4-021",
+        "MB4-053",
+        "MB4-083"
+      ],
+      "unmet": "DEV-D10-1: launcher, approved resources, measured phases and READ/OPEN/PUSH/POLL/INGEST/error/backlog; 0 samples",
+      "evidence": [
+        "D10",
+        "PRIOR"
+      ]
+    },
+    {
+      "id": "NFR-02",
+      "status": "BLOCKED",
+      "auditIds": [],
+      "owners": [
+        "MB4-021",
+        "MB4-053",
+        "MB4-056"
+      ],
+      "unmet": "D10 L−1/L/L+1 across quotas and overloaded tenant A while measuring tenant B",
+      "evidence": [
+        "D10",
+        "PRIOR"
+      ]
+    },
+    {
+      "id": "NFR-03",
+      "status": "BLOCKED",
+      "auditIds": [
+        "QA-045"
+      ],
+      "owners": [
+        "MB4-056",
+        "MB4-021"
+      ],
+      "unmet": "Crash grid with concurrent restart and a 60 s burst/outage; age ≤5 s within 120 s, no lost or duplicated effects",
+      "evidence": [
+        "D10",
+        "PRIOR"
+      ]
+    },
+    {
+      "id": "NFR-04",
+      "status": "BLOCKED",
+      "auditIds": [
+        "QA-045",
+        "UI-043"
+      ],
+      "owners": [
+        "MB4-052",
+        "MB4-078",
+        "MB4-021",
+        "MB4-056",
+        "MB4-066"
+      ],
+      "unmet": "Integrated provider/queue/disk/DB fault matrix and verified authorized operations after each fault",
+      "evidence": [
+        "D10",
+        "READY",
+        "READY-RAW",
+        "PRIOR"
+      ]
+    },
+    {
+      "id": "NFR-05",
+      "status": "BLOCKED",
+      "auditIds": [
+        "INT-012",
+        "UI-043"
+      ],
+      "owners": [
+        "MB4-053",
+        "MB4-079",
+        "MB4-072"
+      ],
+      "unmet": "Owning WSS proxy/broker outage, durable messaging continuity, private reconnect/reauth/replay and scroll retention on manual resync",
+      "evidence": [
+        "D10",
+        "SESSION",
+        "FRESH",
+        "PRIOR"
+      ]
+    },
+    {
+      "id": "NFR-06",
+      "status": "BLOCKED",
+      "auditIds": [
+        "INT-012",
+        "UI-043"
+      ],
+      "owners": [
+        "MB4-083",
+        "MB4-084",
+        "MB4-079",
+        "MB4-080"
+      ],
+      "unmet": "Scoped 5 s iframe polling and watchdog/expiry/offline→reconnect with late protected History/Media under current authority",
+      "evidence": [
+        "D10",
+        "FRESH",
+        "WATCHDOG-02",
+        "PRIOR"
+      ]
+    },
+    {
+      "id": "NFR-07",
+      "status": "BLOCKED",
+      "auditIds": [
+        "INT-012",
+        "UI-043"
+      ],
+      "owners": [
+        "MB4-053",
+        "MB4-066",
+        "MB4-075",
+        "MB4-077",
+        "MB4-083"
+      ],
+      "unmet": "All four revoke types across cabinet/full/dialog, active History/Range/recording/Call, real WSS lease/subscription and cleanup",
+      "evidence": [
+        "D10",
+        "SESSION-LIVE",
+        "FRESH-LIVE",
+        "PRIOR"
+      ]
+    },
+    {
+      "id": "NFR-08",
+      "status": "BLOCKED",
+      "auditIds": [
+        "QA-045"
+      ],
+      "owners": [
+        "MB4-093",
+        "MB4-094",
+        "MB4-099",
+        "MB4-010/owner"
+      ],
+      "unmet": "Versioned V4 upgrade→readiness/smoke→backup/restore/rollback with ACL/ledger reconciliation, measured against D07 RPO/RTO pending_release",
+      "evidence": [
+        "D07",
+        "RESTORE",
+        "RESTORE-TIMING",
+        "ROLLBACK"
+      ]
+    },
+    {
+      "id": "NFR-09",
+      "status": "BLOCKED",
+      "auditIds": [
+        "QA-045",
+        "INT-012"
+      ],
+      "owners": [
+        "MB4-092",
+        "MB4-093",
+        "MB4-094"
+      ],
+      "unmet": "Post-write D07 recovery or containment with V4-only delta/tombstones/revoked ACL intact, durable ACK/cursor and no resend",
+      "evidence": [
+        "D07",
+        "SESSION-LIVE",
+        "ROLLBACK-RAW"
+      ]
+    },
+    {
+      "id": "NFR-10",
+      "status": "BLOCKED",
+      "auditIds": [
+        "QA-045"
+      ],
+      "owners": [
+        "MB4-022",
+        "MB4-093",
+        "MB4-094",
+        "MB4-099"
+      ],
+      "unmet": "Unified release candidate and redacted send/revoke/migration correlation across all cases, assets, runtimes and manifests",
+      "evidence": [
+        "CARD",
+        "READY-RAW",
+        "FRESH-BUNDLE",
+        "FRESH-API",
+        "PROVENANCE"
+      ]
+    }
+  ],
+  "deltaSubcases": [
+    {
+      "id": "NFR-04.readiness-revision",
+      "parent": "NFR-04",
+      "status": "PASS",
+      "profile": "052_001, published01 B07–B10/B12",
+      "observed": "Stale capability unavailable; stale readiness unknown; current account-scoped readiness ready while connected=false; stale stop permit sent zero POST",
+      "evidence": [
+        "READY",
+        "READY-RAW",
+        "READY-MIGRATION",
+        "READY-SOURCE"
+      ]
+    },
+    {
+      "id": "NFR-05.parallel-recovery",
+      "parent": "NFR-05",
+      "status": "PASS",
+      "profile": "052_001, parallel Chromium/AppModule/PG, MB4-072 S1/D1",
+      "observed": "Transfer state 409→200→200 after one start POST; archive 409 leaves ledger unchanged, reread sends no write and new confirmation gives one archive",
+      "evidence": [
+        "SESSION",
+        "SESSION-LIVE",
+        "SESSION-BASE",
+        "SESSION-LOCK"
+      ]
+    },
+    {
+      "id": "NFR-05.manual-resync",
+      "parent": "NFR-05",
+      "status": "PASS",
+      "profile": "MB4-079 F1/F9 and F8",
+      "observed": "Space/Enter coalesced; explicit new command only; same-revision draft survives and changed ACL clears it; AppModule proves current confirmation",
+      "evidence": [
+        "FRESH",
+        "FRESH-FIXTURE",
+        "FRESH-LIVE"
+      ]
+    },
+    {
+      "id": "NFR-06.watchdog",
+      "parent": "NFR-06",
+      "status": "PASS",
+      "profile": "Chromium 156, published MB4-079 Web assets, deterministic fake clock at current scope confirmation",
+      "observed": "19999 ms visible, 20000 and 20001 ms masked; no new Inbox polling or mutation",
+      "evidence": [
+        "WATCHDOG-02",
+        "WATCHDOG-ISOLATION-02",
+        "FRESH-BUNDLE"
+      ]
+    },
+    {
+      "id": "NFR-06.stale-guard",
+      "parent": "NFR-06",
+      "status": "PASS",
+      "profile": "MB4-079 F2/F3/F4/F5/F7 and 42 Vitest",
+      "observed": "Pending GET cancelled after watchdog/expiry; 503 blocks actions until current resync; 403 removes Page and late tenant A response cannot reopen it in B; stale writes blocked before fetch",
+      "evidence": [
+        "FRESH",
+        "FRESH-FIXTURE",
+        "FRESH-GUARD"
+      ]
+    },
+    {
+      "id": "NFR-07.cabinet-membership",
+      "parent": "NFR-07",
+      "status": "PASS",
+      "profile": "052_001, MB4-072 R1 and MB4-079 F8",
+      "observed": "401 SESSION_UNAVAILABLE after active membership revoke removed private UI and composer; no further accepted mutation",
+      "evidence": [
+        "SESSION",
+        "SESSION-LIVE",
+        "FRESH-LIVE"
+      ]
+    },
+    {
+      "id": "NFR-08.synthetic-fixture-restore",
+      "parent": "NFR-08",
+      "status": "PASS",
+      "profile": "MB4-093 mb4-093-synth-a-01 on PostgreSQL 18.6, MB4-091 runner",
+      "observed": "Equal 25 rows/18 groups in A/B with ACL checks; restore phase A 7.25 s and B 6.49 s; application import remains BLOCKED",
+      "evidence": [
+        "RESTORE",
+        "RESTORE-RAW",
+        "RESTORE-TIMING"
+      ]
+    },
+    {
+      "id": "NFR-09.no-blind-replay",
+      "parent": "NFR-09",
+      "status": "PASS",
+      "profile": "052_001, MB4-072 D2 and MB4-079 D2/F6",
+      "observed": "Lost archive 200 led to one forwarded POST and one durable ledger record through refresh/reconnect; HTTP fixture preserved unknown lock after 503",
+      "evidence": [
+        "SESSION",
+        "SESSION-LIVE",
+        "FRESH-FIXTURE"
+      ]
+    },
+    {
+      "id": "NFR-09.rollback-prerequisites",
+      "parent": "NFR-09",
+      "status": "PASS",
+      "profile": "MB4-094 gate on exact MB4-093 synthetic snapshot",
+      "observed": "Inconsistent ACK returned account_checkpoint and empty target receipt returned target_identity before writes; both denied import and activation",
+      "evidence": [
+        "ROLLBACK",
+        "ROLLBACK-RAW"
+      ]
+    },
+    {
+      "id": "NFR-10.platform-audit",
+      "parent": "NFR-10",
+      "status": "PASS",
+      "profile": "052_001, published01 B02–B06",
+      "observed": "Platform Audit rollback on failed COMMIT and revoked session, zero canary leaks in B05, minimum read privileges",
+      "evidence": [
+        "READY",
+        "READY-RAW"
+      ]
+    }
+  ],
+  "priorSubcaseTotals": {
+    "FAIL": 4,
+    "PASS": 13,
+    "SKIP": 1
+  },
+  "preservedProductFailures": [
+    {
+      "id": "NFR-01.read-conflict",
+      "parent": "NFR-01",
+      "status": "FAIL",
+      "trace": "D10 NFR-READ reliability",
+      "criterion": "Одновременные авторизованные GET не должны терять чтения",
+      "observation": "MB4-043, два tenant, семь пачек на режим JIT: по 17 HTTP 200 и 17 HTTP 409 из 34. 34 ошибки привязаны к T10/T30, ноль SQL DML.",
+      "boundary": "Нарушение ожидания успешного чтения в локальном профиле. Исторические байты, текущий list-dialogs.operation.ts изменился. Нагрузка и клиентский таймер не соответствуют DEV-D10-1.",
+      "evidence": "READS,OBS,CLOSURE"
+    },
+    {
+      "id": "NFR-01.embed-baseline",
+      "parent": "NFR-01",
+      "status": "FAIL",
+      "trace": "D10 reliability",
+      "criterion": "Авторизованные current/snapshot/history доступны",
+      "observation": "MB4-083 исходный кандидат трижды исчерпал 5 с в третьей DB-транзакции. HTTP 500/503/503 в профилировании.",
+      "boundary": "После разрешённого launch/exchange все три read должны завершиться HTTP 200. Результат исходного снимка сохранён.",
+      "evidence": "EMBED-OLD,EMBED-PROFILE,OBS"
+    },
+    {
+      "id": "NFR-04.diagnostics-baseline",
+      "parent": "NFR-04",
+      "status": "FAIL",
+      "trace": "FR-022 authorized operations",
+      "criterion": "Здоровая серия завершается ответами на все шесть health/log GET",
+      "observation": "MB4-052 baseline06 и первый candidate06: в каждом 2/6 HTTP 200 и 4/6 HTTP 503. До коррекции вторая транзакция, первый кандидат исчерпал бюджет в первой до provider GET.",
+      "boundary": "Ожидаемый здоровый GET не завершился. Не считать контролируемой деградацией отдельного компонента или пройденным штатным бюджетом.",
+      "evidence": "HEALTH,HEALTH-EARLY,HEALTH-BASE,HEALTH-FIRST,OBS"
+    },
+    {
+      "id": "NFR-05.cabinet-parallel",
+      "parent": "NFR-05",
+      "status": "FAIL",
+      "trace": "UI-043 truthful recovery",
+      "criterion": "Штатное перечитывание после команды восстанавливает актуальные controls",
+      "observation": "MB4-072 SPA/Nest/PG, parallel 3 PASS / 2 FAIL: transfer-state после start и archive confirm дали 409. Serial 6 PASS.",
+      "boundary": "Два функциональных сбоя параллельного сквозного профиля сохранены. Серийный профиль доказывает только своё расписание.",
+      "evidence": "CABINET,CABINET-PAR,CABINET-SERIAL"
+    }
+  ],
+  "preservedProductFailureArtifacts": {
+    "CABINET": {
+      "id": "CABINET",
+      "path_from_prog": ".cache/messagebox-v4/MB4-072/current-session-archive-acceptance-20261128/report.md",
+      "sha256": "207ae1a8aa9756b69fe992cb5f595fa153594d7bb0347de7f41c43420c34364e"
+    },
+    "CABINET-PAR": {
+      "id": "CABINET-PAR",
+      "path_from_prog": ".cache/messagebox-v4/MB4-072/current-session-archive-acceptance-20261128/browser-live-002/browser-results.json",
+      "sha256": "34b6826cf34315992b1b815c44c7d016c7459e8bd7b1c1c169b7122b511eb20d"
+    },
+    "CABINET-SERIAL": {
+      "id": "CABINET-SERIAL",
+      "path_from_prog": ".cache/messagebox-v4/MB4-072/current-session-archive-acceptance-20261128/browser-live-003/browser-results.json",
+      "sha256": "91bd778f18737d52af16912953bb1c296820f518bf380cbaf037c2d01ae90527"
+    },
+    "CLOSURE": {
+      "id": "CLOSURE",
+      "path_from_prog": ".cache/messagebox-v4/MB4-097/synthetic-reliability-acceptance-20261128/source-comparison.tsv",
+      "sha256": "03c8776b2ef19bb848b1ce7542818ff34e590ed79ff2bb3107af9666a11aea55"
+    },
+    "EMBED-OLD": {
+      "id": "EMBED-OLD",
+      "path_from_prog": ".cache/messagebox-v4/MB4-083/synthetic-acceptance-current-20261128/report.md",
+      "sha256": "766468166f41ec184b56564c6998769089a9f029be47f0b88837a28c57a21c1d"
+    },
+    "EMBED-PROFILE": {
+      "id": "EMBED-PROFILE",
+      "path_from_prog": ".cache/messagebox-v4/MB4-083/scoped-read-exchange-correction-20261128/evidence/profile-summary.json",
+      "sha256": "1dc082c59127a5b1ad17fef4385ebbf8ddbf262cd9e11ef3dd4d832a6abb1701"
+    },
+    "HEALTH": {
+      "id": "HEALTH",
+      "path_from_prog": ".cache/messagebox-v4/MB4-052/health-http-split-correction-20261128/report.md",
+      "sha256": "8fb4209e14fa7209e29280504f0635c0d9678d7197dc66f3155e824d10f812a4"
+    },
+    "HEALTH-BASE": {
+      "id": "HEALTH-BASE",
+      "path_from_prog": ".cache/messagebox-v4/MB4-052/health-http-split-correction-20261128/baseline06/client.json",
+      "sha256": "d3d740a227ecec5e6fb0ab59cacdf394acf1dd7ced429a165c40969ea8f62688"
+    },
+    "HEALTH-EARLY": {
+      "id": "HEALTH-EARLY",
+      "path_from_prog": ".cache/messagebox-v4/MB4-052/health-read-deadline-correction-20261128/report.md",
+      "sha256": "f0bbc63c30b0edb7dae13822be89e66d0011d525cf1f9a3a1ec9d569af7d372e"
+    },
+    "HEALTH-FIRST": {
+      "id": "HEALTH-FIRST",
+      "path_from_prog": ".cache/messagebox-v4/MB4-052/health-http-split-correction-20261128/candidate06/client.json",
+      "sha256": "04d04bcd4592471778a6be1d4bf19d439eb20587465fdf70ce7b94548f71419d"
+    },
+    "OBS": {
+      "id": "OBS",
+      "path_from_prog": ".cache/messagebox-v4/MB4-097/synthetic-reliability-acceptance-20261128/observations.json",
+      "sha256": "836304f160361a9f6f2f222fcbfdb92d45df05f3f7c695d28d1a64e18582b564"
+    },
+    "READS": {
+      "id": "READS",
+      "path_from_prog": "docs/acceptance/domain-regressions-evidence.json",
+      "sha256": "8e91e1095cdbfe306a398ad9f146797cd5d0e77ad9224c337844a38a22a17d1b",
+      "verified_archive_from_prog": ".cache/messagebox-v4/MB4-043/domain-reads-stage-a-20261128/snapshot/docs/acceptance/domain-regressions-evidence.json",
+      "current_canonical_sha256": "12453ff13ee1ef4f09b7572f74d93d8521384edd80b64473befb6c5df85f3248"
+    }
+  },
+  "newBrowserRuns": [
+    {
+      "runId": "mb4097-watchdog01",
+      "exit": 1,
+      "status": "FAIL",
+      "classification": "fixture_clock_wait",
+      "browser": {
+        "version": "156.0.8078.80",
+        "processId": 19,
+        "executablePath": "/ms-playwright/chromium-1248/chrome-linux64/chrome",
+        "binarySha256": "1bcad71ad1bff85955db13c6d8dd9f32374934d5a5cb079b526c46fb51f9bd97",
+        "uid": 1000,
+        "sandbox": true
+      },
+      "evidence": [
+        "WATCHDOG-01",
+        "WATCHDOG-LOG-01",
+        "WATCHDOG-ISOLATION-01",
+        "WATCHDOG-EXIT-01"
+      ]
+    },
+    {
+      "runId": "mb4097-watchdog02",
+      "exit": 0,
+      "status": "PASS",
+      "classification": "protected_page_watchdog",
+      "browser": {
+        "version": "156.0.8078.80",
+        "processId": 19,
+        "executablePath": "/ms-playwright/chromium-1248/chrome-linux64/chrome",
+        "binarySha256": "1bcad71ad1bff85955db13c6d8dd9f32374934d5a5cb079b526c46fb51f9bd97",
+        "uid": 1000,
+        "sandbox": true
+      },
+      "evidence": [
+        "WATCHDOG-02",
+        "WATCHDOG-LOG-02",
+        "WATCHDOG-ISOLATION-02",
+        "WATCHDOG-EXIT-02"
+      ]
+    }
+  ],
+  "watchdog": {
+    "unit": "ms",
+    "clock": "Playwright simulated browser time since a successful current-scope Page resync",
+    "childControlsReadyAtMs": 25,
+    "watchdog": [
+      {
+        "elapsed": 19999,
+        "stale": false,
+        "controls": 1,
+        "protectedRows": 1
+      },
+      {
+        "elapsed": 20000,
+        "stale": true,
+        "controls": 0,
+        "protectedRows": 0
+      },
+      {
+        "elapsed": 20001,
+        "stale": true,
+        "controls": 0,
+        "protectedRows": 0
+      }
+    ],
+    "postConfirmationListReads": 0
+  },
+  "devD10Workload": {
+    "status": "NOT_RUN",
+    "samples": 0
+  },
+  "d07ReleaseBudgets": {
+    "status": "PENDING_RELEASE",
+    "owner": "owner"
+  },
+  "realChecks": "DEFERRED_TO_OWNER",
+  "consumers": [
+    "MB4-098",
+    "MB4-099",
+    "MB4-103"
+  ],
+  "artifacts": {
+    "CARD": {
+      "pathFromProg": "memory/plans/0067-messagebox-v4/tasks/MB4-097.md",
+      "sha256": "a7d27cdda5a5c478281e2ba631efcdf945caa41c6a18b4aa06285572cf062052"
+    },
+    "D10": {
+      "pathFromProg": "memory/plans/0067-messagebox-v4/decision-records/nfr.md",
+      "sha256": "70cfc484429a0b6fbfe2f12e4eaae1ad0529a0b5d664938b1c2240858b9cbdbb"
+    },
+    "D07": {
+      "pathFromProg": "memory/plans/0067-messagebox-v4/decision-records/migration-policy.md",
+      "sha256": "bc90aa5027bba457c072520d9a9faefc810180f5b793f5030c20ab2005020dad"
+    },
+    "PROVENANCE": {
+      "pathFromProg": ".cache/messagebox-v4/MB4-097/current-readiness-freshness-nfr-delta-20261130/input-verification.log",
+      "sha256": "2bfa087e1602a0aab59df713422bd93ee5d1a9cb70efd43b237023a7cad9e583"
+    },
+    "PRIOR": {
+      "pathFromProg": ".cache/messagebox-v4/MB4-097/synthetic-reliability-acceptance-20261128/matrix.tsv",
+      "sha256": "f34a4f4a3af71b3afd768854dcf2aa111b60b4022c3166d19236f038103af246"
+    },
+    "PRIOR-INDEX": {
+      "pathFromProg": ".cache/messagebox-v4/MB4-097/synthetic-reliability-acceptance-20261128/evidence-index.tsv",
+      "sha256": "81fec747768d8d8f68924516f5e59c005f1201ddf42d04f7ac6a3f0668ae89d3"
+    },
+    "SESSION": {
+      "pathFromProg": ".cache/messagebox-v4/MB4-072/session-archive-browser-recovery-20261130/report.md",
+      "sha256": "58b9de3b465ade697d2a35fabc2762e58fb20dcf9d7e0c92b89e97b06af3daee"
+    },
+    "SESSION-LIVE": {
+      "pathFromProg": ".cache/messagebox-v4/MB4-072/session-archive-browser-recovery-20261130/browser-live-published/browser-results.json",
+      "sha256": "77454db360b22ec4addb6dc2749c36b72c2b84f42fa3d1dbe45d7e39f4da3071"
+    },
+    "SESSION-LOCK": {
+      "pathFromProg": ".cache/messagebox-v4/MB4-072/session-archive-browser-recovery-20261130/live-api-published.log",
+      "sha256": "324993ebcfe93f8f97870967a95b36e8a09942e65b01939457b76d3f96573523"
+    },
+    "SESSION-BASE": {
+      "pathFromProg": ".cache/messagebox-v4/MB4-072/session-archive-browser-recovery-20261130/browser-live-baseline-transfer-002/browser-results.json",
+      "sha256": "b678b754b77edf8d130d3b596894ebb88097b218083bc0d2e0df002e963b97ac"
+    },
+    "FRESH": {
+      "pathFromProg": ".cache/messagebox-v4/MB4-079/owning-freshness-protected-page-resync-20261130/report.md",
+      "sha256": "f5ba6651e42f2c753c7feb02c2987ebb345fbd00d2635abbfc43633c350aad8c"
+    },
+    "FRESH-FIXTURE": {
+      "pathFromProg": ".cache/messagebox-v4/MB4-079/owning-freshness-protected-page-resync-20261130/runs/published-browser/browser-results.json",
+      "sha256": "a8338f0018f9cd286e0831dfb19c2b32f686d335669d1dc20ecd374c68a14ff3"
+    },
+    "FRESH-LIVE": {
+      "pathFromProg": ".cache/messagebox-v4/MB4-079/owning-freshness-protected-page-resync-20261130/runs/published-live/browser-results.json",
+      "sha256": "ac1f96bc0160c2e3dc9de03573c258db5f080a3f379aa6be331a6689fcee2c40"
+    },
+    "FRESH-GUARD": {
+      "pathFromProg": ".cache/messagebox-v4/MB4-079/owning-freshness-protected-page-resync-20261130/published-guard.log",
+      "sha256": "be70cef52170f762e58fe64cfaa3c519709f8caf53dc617559721e9106775c1b"
+    },
+    "FRESH-BUNDLE": {
+      "pathFromProg": ".cache/messagebox-v4/MB4-079/owning-freshness-protected-page-resync-20261130/published-bundle.sha256",
+      "sha256": "7987474143f094beb3790c806ae7c0b512add8b654013088f539c6587496450f"
+    },
+    "FRESH-API": {
+      "pathFromProg": ".cache/messagebox-v4/MB4-079/owning-freshness-protected-page-resync-20261130/live-basis.sha256",
+      "sha256": "1daa51e153852be5e5f1a5737292df2ba82dd4f7e0f00783631854b1b7899b4e"
+    },
+    "READY": {
+      "pathFromProg": ".cache/messagebox-v4/MB4-052/platform-storage-transport-audit-stage-b-20261129/report.md",
+      "sha256": "ce0292787eec43b3e781e0d04e92db45de059c3fb677972d6f847beb66243279"
+    },
+    "READY-RAW": {
+      "pathFromProg": ".cache/messagebox-v4/MB4-052/platform-storage-transport-audit-stage-b-20261129/runs/published01/probe.log",
+      "sha256": "5edf5d5f7fe167501fe9ef07beb8e4776ae129d51ffb2806bf48d6ffbfeb823c"
+    },
+    "READY-MIGRATION": {
+      "pathFromProg": ".cache/messagebox-v4/MB4-052/platform-storage-transport-audit-stage-b-20261129/runs/published01/migration-verification-052_001.json",
+      "sha256": "511257bd4b1d79f025d2540085a90a76a378a19254f40498b93cb5feeb4a74ed"
+    },
+    "READY-TRANSPORT": {
+      "pathFromProg": ".cache/messagebox-v4/MB4-052/platform-storage-transport-audit-stage-b-20261129/runs/transport02/transport.log",
+      "sha256": "9fc869839d4736a50c123af5863f3ea83b61e8ab77801661e33705a785748acd"
+    },
+    "READY-SOURCE": {
+      "pathFromProg": ".cache/messagebox-v4/MB4-052/platform-storage-transport-audit-stage-b-20261129/publication.tsv",
+      "sha256": "b0e339f7b0c55c28734abf21d9a0108c859c656ad9e455556a68ff9e90c604ab"
+    },
+    "RESTORE": {
+      "pathFromProg": ".cache/messagebox-v4/MB4-093/synthetic-rehearsal-input-and-reconciliation-20261128/report.md",
+      "sha256": "6704684ed918f70b21935c6f96fd04cc8219da6e6873067369e5a6ddb190a6b5"
+    },
+    "RESTORE-RAW": {
+      "pathFromProg": ".cache/messagebox-v4/MB4-093/synthetic-rehearsal-input-and-reconciliation-20261128/offline/mb4-093-synth-a-01/admission-reconciliation.json",
+      "sha256": "7494840ca31a053b2358b13fb519990d6424485396d37d00c87de1c3d1f4deb7"
+    },
+    "RESTORE-TIMING": {
+      "pathFromProg": ".cache/messagebox-v4/MB4-091/restore-rehearsal/mb4-093-synth-a-01/timing.tsv",
+      "sha256": "46cba1e3d294ecd4cb5fcdb192948804e1f58dde4351b975940562277355f750"
+    },
+    "ROLLBACK": {
+      "pathFromProg": ".cache/messagebox-v4/MB4-094/local-rollback-prerequisite-rehearsal-20261128/report.md",
+      "sha256": "de887e1cb2b8aad229fd129075c2e4b8c8c3c76a15eaf5810e647cfd8817d65c"
+    },
+    "ROLLBACK-RAW": {
+      "pathFromProg": ".cache/messagebox-v4/MB4-094/local-rollback-prerequisite-rehearsal-20261128/checks/gate.json",
+      "sha256": "76454bd19c207b7c49ce4ba3edffd45e20c38aa134c2268c02f6aa0488fe550e"
+    },
+    "WATCHDOG-01": {
+      "pathFromProg": ".cache/messagebox-v4/MB4-097/current-readiness-freshness-nfr-delta-20261130/runs/mb4097-watchdog01/browser-results.json",
+      "sha256": "ca9521c5aae45ef96565f327987048add392666031ed35602d7956c789b4eea5"
+    },
+    "WATCHDOG-LOG-01": {
+      "pathFromProg": ".cache/messagebox-v4/MB4-097/current-readiness-freshness-nfr-delta-20261130/watchdog01.log",
+      "sha256": "67fe04015303da53defb8cc22427e0dd8938bc5040f1ed42ee1bf9c6cbd70563"
+    },
+    "WATCHDOG-ISOLATION-01": {
+      "pathFromProg": ".cache/messagebox-v4/MB4-097/current-readiness-freshness-nfr-delta-20261130/runs/mb4097-watchdog01/isolation.txt",
+      "sha256": "0c05577db3c1ab8db14439999449f670162636f5af2f39a14ac98f7c50608ac5"
+    },
+    "WATCHDOG-EXIT-01": {
+      "pathFromProg": ".cache/messagebox-v4/MB4-097/current-readiness-freshness-nfr-delta-20261130/runs/mb4097-watchdog01/run.exit",
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    "WATCHDOG-02": {
+      "pathFromProg": ".cache/messagebox-v4/MB4-097/current-readiness-freshness-nfr-delta-20261130/runs/mb4097-watchdog02/browser-results.json",
+      "sha256": "7c2c5670ff8eac600733e35004d3f1a0ae47811cbae0235164e646893032b25a"
+    },
+    "WATCHDOG-LOG-02": {
+      "pathFromProg": ".cache/messagebox-v4/MB4-097/current-readiness-freshness-nfr-delta-20261130/watchdog02.log",
+      "sha256": "cb9912695843588b2285dc3f9d68c0f50e43846e8f17aba71c5d34b4b11c66cf"
+    },
+    "WATCHDOG-ISOLATION-02": {
+      "pathFromProg": ".cache/messagebox-v4/MB4-097/current-readiness-freshness-nfr-delta-20261130/runs/mb4097-watchdog02/isolation.txt",
+      "sha256": "0c05577db3c1ab8db14439999449f670162636f5af2f39a14ac98f7c50608ac5"
+    },
+    "WATCHDOG-EXIT-02": {
+      "pathFromProg": ".cache/messagebox-v4/MB4-097/current-readiness-freshness-nfr-delta-20261130/runs/mb4097-watchdog02/run.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    }
+  }
+}

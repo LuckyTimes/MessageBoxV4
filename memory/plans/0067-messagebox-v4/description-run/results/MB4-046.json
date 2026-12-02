@@ -1,0 +1,94 @@
+{
+  "taskId": "MB4-046",
+  "authorAgent": "/root/describe_mb4_046",
+  "requestedModel": "gpt-6-astra",
+  "requestedEffort": "ultra",
+  "actualModelAttestation": "not_available",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "changedFiles": [
+    "prog/memory/plans/0067-messagebox-v4/tasks/MB4-046.md",
+    "prog/memory/plans/0067-messagebox-v4/description-run/results/MB4-046.json"
+  ],
+  "artifactSha256": {
+    "prog/memory/plans/0067-messagebox-v4/tasks/MB4-046.md": "4c1b05449538dd26c84bd22c0904fd3156000ffa16292a9c15eb18112c5b0fc5"
+  },
+  "checks": [
+    {
+      "name": "headings",
+      "status": "PASS",
+      "detail": "Ровно четыре раздела второго уровня; текст сохранён на русском."
+    },
+    {
+      "name": "identity",
+      "status": "PASS",
+      "detail": "ID, title и planned совпадают с tasks.json."
+    },
+    {
+      "name": "dependencies",
+      "status": "PASS",
+      "detail": "MB4-022, MB4-029, MB4-045 сохранены без изменения DAG."
+    },
+    {
+      "name": "requirements",
+      "status": "PASS",
+      "detail": "FR-004, FR-026 сохранены."
+    },
+    {
+      "name": "capabilities",
+      "status": "PASS",
+      "detail": "Все 12 capabilities сохранены в исходном порядке."
+    },
+    {
+      "name": "auditCriteria",
+      "status": "PASS",
+      "detail": "Каждый из 12 текстов auditCriteria дословно присутствует; audit ID и исходные ссылки сохранены."
+    },
+    {
+      "name": "auditBlock",
+      "status": "PASS",
+      "detail": "Исходный блок сохранён; изменён только уровень заголовков для четырёх H2."
+    },
+    {
+      "name": "futureWrite",
+      "status": "PASS",
+      "detail": "Все 14 будущих путей из реестра названы; A=10/B=4."
+    },
+    {
+      "name": "links",
+      "status": "PASS",
+      "detail": "Локальные ссылки существуют; result-ссылка указывает на второй разрешённый файл, создаваемый этим запуском."
+    },
+    {
+      "name": "protectedFiles",
+      "status": "PASS",
+      "detail": "tasks.json, status.md, specification.md и architecture.md не изменились во время авторской записи."
+    },
+    {
+      "name": "finalSavedArtifacts",
+      "status": "PASS",
+      "detail": "Повторно прочитаны оба сохранённых файла: обязательные JSON fields, SHA256 taskfile, неизменный tasks.json, 12 дословных audit criteria, четыре H2 и все 22 локальные ссылки, включая созданный result JSON."
+    }
+  ],
+  "verificationMethod": "Прямой ssh taskstree-local, cd в подтверждённый root, shell=/bin/sh login=false; Python3 stdin проверил записанный Markdown, tasks.json, существование относительных ссылок и SHA256. Только документная валидация.",
+  "registrySha256": "95f65fea9b8c47c44611cc5f4d17d28ec50dddabd6fe9d4de0a9d518c93e1068",
+  "baselineArtifactSha256": "990ec86567032925cf0a205337acfbcfe45598efca22f870783b83f7db1df73c",
+  "limitations": [
+    "Продуктовая реализация/Make/tests/Docker/DB/provider traffic не запускались; продуктовый PASS отсутствует.",
+    "the-playbook-v3.md и the-playbook-v3.1.md отсутствуют; brief разрешает текущую документацию при DRAFT.",
+    "Фактические model/effort не аттестованы; requested gpt-6-astra/ultra сохранены.",
+    "Все named будущие source paths, кроме packages/contracts/src/index.ts, отсутствуют; generated имена являются placeholders.",
+    "D02/D05/D07/D08/D09/D10/D13 и secret backend/key management/TTL/API details не утверждены этой задачей.",
+    "Makefile статически содержит SHELL := /bin/bash; будущие запуски ждут MB4-015 и harness MB4-021. Native restart/WAL/UI targets не выдуманы.",
+    "Scope не разрешает новый config/env/runner файл: нехватка approved storage/harness является будущим blocker/change request, DAG не менялся.",
+    "Native provider restore и UI evidence требуют MB4-049/050/051 и MB4-078; auth fake не доказывает full audit parity или сохранность live token.",
+    "Source код/runtime/секреты заново не читались; использованы статические audited path:line.",
+    "JSON не содержит собственный self-hash; artifactSha256 относится к итоговому taskfile."
+  ],
+  "proposals": [
+    "Точные state enum/routes/DTO/error mapping и алгоритм single-owner/CAS/lease требуют reviewed contract/ADR до реализации.",
+    "Согласовать persistent provider secret/session storage, ключи и явное исключение относительно env-only baseline без ослабления правил.",
+    "Отделить A=10 named files и B=4 composition/generated files; wiring и общий migration journal сериализовать.",
+    "Передавать native/UI audit evidence по существующим зависимостям без изменения scope или DAG."
+  ]
+}

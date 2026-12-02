@@ -1,0 +1,25 @@
+{
+  "task": "MB4-035",
+  "phase": "source-003",
+  "paths": [
+    {
+      "path": "apps/api/src/modules/messaging/application/dialog-sessions.operation.ts",
+      "preimage_sha256": "1eae6e5d1aebd9122d859d1aa0eb1ecf3a4ead5644015fc0d5fd4028656def5e"
+    },
+    {
+      "path": "apps/api/src/modules/messaging/application/pending-session-attachment.ts",
+      "preimage_sha256": null
+    },
+    {
+      "path": "apps/api/src/modules/messaging/infrastructure/persistence/pending-session-attachment.adapter.ts",
+      "preimage_sha256": null
+    },
+    {
+      "path": "apps/api/src/modules/messaging/infrastructure/persistence/drizzle-dialog-sessions.repository.ts",
+      "preimage_sha256": "1f251877e82ab767ffcdde518b8e24cbe33dc0dc72c9280160312779f2799ce7"
+    }
+  ],
+  "purpose": "Replace unavailable placeholder with actual owning Messaging pending adapter; same-TX insert/CAS/pending/remint/ledger; historical outcome separate from fresh readonly DTO.",
+  "pending": "tenant/subject/sessionless and matching history group OR initialNULLhistory; require actual conversation tenant/account/id/current subject binding. Actual messages have NO generation column: subjectgeneration/CAS+originalauthority provide current generation. Actual newly inserted responsibility and subject must match transition before attaching.",
+  "callGuard": "Valid exactly one catalog boolean knownabsence; physical messaging call%table presence/errors failclosed. Not a participant."
+}

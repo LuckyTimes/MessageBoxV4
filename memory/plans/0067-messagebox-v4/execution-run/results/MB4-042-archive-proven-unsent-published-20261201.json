@@ -1,0 +1,252 @@
+{
+  "task": "MB4-042",
+  "status": "blocked",
+  "executorOutcome": "BLOCKED",
+  "taskDone": false,
+  "at": "2026-12-01T16:04:10.067384+00:00",
+  "sshHost": "taskstree-local",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+/prog",
+  "report": {
+    "path": ".cache/messagebox-v4/MB4-042/archive-proven-unsent-078-001-20261201/report.md",
+    "sha256": "32d76e78c9a115c9be1db178443d5e6118c3e6049ffa694b2174b62af38aeac3"
+  },
+  "priorQueueEvidence": {
+    "phase": "in_progress",
+    "path": "memory/plans/0067-messagebox-v4/execution-run/results/MB4-042-owning-message-ingress-delivery-private-20261201.json",
+    "sha256": "9945c6e949ef0e815b237ffb752a775f3149dbecff05032e0478e54639ed012a"
+  },
+  "dependencyEvidence": {
+    "path": ".cache/messagebox-v4/MB4-042/archive-proven-unsent-078-001-20261201/queue-evidence.json",
+    "sha256": "ee73f0d84cb5e93eef3a81ac92c73564a81df51735507953f836197ab2585755"
+  },
+  "changes": [
+    {
+      "path": "apps/api/src/modules/messaging/infrastructure/dialog-delete-adapter.ts",
+      "preimage": {
+        "path": ".cache/messagebox-v4/MB4-042/archive-proven-unsent-078-001-20261201/preimage/apps/api/src/modules/messaging/infrastructure/dialog-delete-adapter.ts",
+        "sha256": "9557bff6905aaecabf18f278c8143908ce0d78346931ff3a108c2e5bd16a6f3f"
+      },
+      "postimage": {
+        "path": "apps/api/src/modules/messaging/infrastructure/dialog-delete-adapter.ts",
+        "sha256": "971c85bd88ddae730779b83b70d484aa076584a7ead9d4ab37e407dd02e31470"
+      },
+      "diff": {
+        "path": ".cache/messagebox-v4/MB4-042/archive-proven-unsent-078-001-20261201/product.diff",
+        "sha256": "e84e5da07907260a2fd72cf78d66ec7f5853930bcdcf4b91e1a240d25195282e"
+      },
+      "effect": "Archive atomically parks confirmed unsent outbox rows on the existing terminal schedule. Original attempt and message status remain queued. Sending/unknown and evidence stay available for same-key reconciliation."
+    }
+  ],
+  "comparison": {
+    "source": {
+      "path": ".cache/messagebox-v4/MB4-042/archive-proven-unsent-078-001-20261201/source.sha256",
+      "sha256": "0d39049a2a82e7b4b78e5dca1572832cf6db2caca4a78190d519dd3d1a7ce9ab"
+    },
+    "compiled": {
+      "path": ".cache/messagebox-v4/MB4-042/archive-proven-unsent-078-001-20261201/emitted.sha256",
+      "sha256": "f567bb0adf06d2729d9e7f1ca8acce064f8a78104cbb9e6f23ea22ccc1d9db5f"
+    },
+    "sharedInputs": {
+      "path": ".cache/messagebox-v4/MB4-042/archive-proven-unsent-078-001-20261201/shared.sha256",
+      "sha256": "224d9227efe99fca3824e528caafe809bae498ec439f7faba5f08706a84670dd"
+    },
+    "buildInputs": {
+      "path": ".cache/messagebox-v4/MB4-042/archive-proven-unsent-078-001-20261201/build-inputs.sha256",
+      "sha256": "7ef401db106c0b9abf36734e9270e84b2793dddbe0600c62b38e3af5fff35efa"
+    },
+    "candidateMatchesPublished": true,
+    "forwardAndReversePatchPreflight": "PASS",
+    "head": "5d2f32ef0ca42d7582840528a91cba08a749be0f",
+    "targetIndexPreserved": true
+  },
+  "schema": {
+    "batch": "078_001",
+    "migrations": 90,
+    "forceRls": 69,
+    "role": "mb4_runtime",
+    "purgeAndCallHistoryRelationsPresent": false,
+    "generated": {
+      "path": ".cache/messagebox-v4/MB4-020/generated-batch-078_001.json",
+      "sha256": "9fa907e987b474f6a7ed730c8311755f0c2a8abc0b16b5249ac3a9d0670335e8"
+    },
+    "applied": {
+      "path": ".cache/messagebox-v4/MB4-020/migration-verification-078_001.json",
+      "sha256": "db9d313e73bcefca264632f0fe6c173c4410734002c93a43ee21ba2666863bee"
+    }
+  },
+  "checks": [
+    {
+      "command": "make --no-print-directory SHELL=/bin/sh -f \".cache/messagebox-v4/MB4-042/archive-proven-unsent-078-001-20261201/verify.mk\" snapshot build",
+      "exit": 0,
+      "log": {
+        "path": ".cache/messagebox-v4/MB4-042/archive-proven-unsent-078-001-20261201/baseline-build.log",
+        "sha256": "752cbe73180fb7830f9733b69eeb9704c022fc1b0389d7bd16081524ca1c4cc0"
+      }
+    },
+    {
+      "command": "make --no-print-directory SHELL=/bin/sh -f \".cache/messagebox-v4/MB4-042/archive-proven-unsent-078-001-20261201/verify.mk\" archive",
+      "profile": "preimage",
+      "exit": 2,
+      "passed": 17,
+      "failed": 1,
+      "expectedFailure": "Proven-unsent row remained scheduled after archive.",
+      "log": {
+        "path": ".cache/messagebox-v4/MB4-042/archive-proven-unsent-078-001-20261201/baseline-archive.log",
+        "sha256": "f62a306607347dd27ff43824711649b813fd5271068005cc0059e303b1b2046b"
+      },
+      "fixture": {
+        "path": ".cache/messagebox-v4/MB4-042/archive-proven-unsent-078-001-20261201/baseline/fixtures/archive-http.mjs",
+        "sha256": "3f66b5adb740dbdf7efd695af30c35dca3aa8851ea4c748011064bbc30ad8a30"
+      }
+    },
+    {
+      "command": "ARCHIVE_INPUT=candidate make --no-print-directory SHELL=/bin/sh -f \".cache/messagebox-v4/MB4-042/archive-proven-unsent-078-001-20261201/verify.mk\" snapshot build",
+      "exit": 0,
+      "log": {
+        "path": ".cache/messagebox-v4/MB4-042/archive-proven-unsent-078-001-20261201/candidate-build.log",
+        "sha256": "3c6c636c2f8a0673e40e354099d62eee50c8513d86826d88aead1e1e85b0348c"
+      }
+    },
+    {
+      "command": "make --no-print-directory SHELL=/bin/sh -f \".cache/messagebox-v4/MB4-042/archive-proven-unsent-078-001-20261201/verify.mk\" archive",
+      "profile": "candidate",
+      "exit": 0,
+      "passed": 39,
+      "failed": 0,
+      "skipped": 0,
+      "log": {
+        "path": ".cache/messagebox-v4/MB4-042/archive-proven-unsent-078-001-20261201/candidate-archive.log",
+        "sha256": "f7eb7e8d897edfbdfa139fbc0089611fbbc7e44c1be65aa935d3d83aafe1297e"
+      },
+      "fixture": {
+        "path": ".cache/messagebox-v4/MB4-042/archive-proven-unsent-078-001-20261201/candidate/archive-http.mjs",
+        "sha256": "e14f3c0a7f9627697ebd93c5b3dee8571c88f412199ec436c23e05074dfb9ba2"
+      }
+    },
+    {
+      "command": "make --no-print-directory SHELL=/bin/sh -f \".cache/messagebox-v4/MB4-042/archive-proven-unsent-078-001-20261201/verify.mk\" check",
+      "profile": "exact candidate bytes",
+      "exit": 0,
+      "log": {
+        "path": ".cache/messagebox-v4/MB4-042/archive-proven-unsent-078-001-20261201/candidate-check.log",
+        "sha256": "5c1f51e3c1c86faf9078f14201f80ec25bc155647109874eb6d27eec2d1521e2"
+      }
+    },
+    {
+      "command": "make --no-print-directory SHELL=/bin/sh -f \".cache/messagebox-v4/MB4-042/archive-proven-unsent-078-001-20261201/verify.mk\" snapshot build",
+      "profile": "published",
+      "exit": 0,
+      "log": {
+        "path": ".cache/messagebox-v4/MB4-042/archive-proven-unsent-078-001-20261201/published-build.log",
+        "sha256": "9fdd7a8037b0311237a69f510f89dfef5c2943819690bdee35e1c1b0d2466927"
+      }
+    },
+    {
+      "command": "make --no-print-directory SHELL=/bin/sh -f \".cache/messagebox-v4/MB4-042/archive-proven-unsent-078-001-20261201/verify.mk\" archive",
+      "profile": "published",
+      "exit": 0,
+      "passed": 40,
+      "failed": 0,
+      "skipped": 0,
+      "log": {
+        "path": ".cache/messagebox-v4/MB4-042/archive-proven-unsent-078-001-20261201/published-archive.log",
+        "sha256": "827565281fa54c7301f14a5c848265126d702217afe8f0a5a6dac8ff8f48ac7f"
+      },
+      "fixture": {
+        "path": ".cache/messagebox-v4/MB4-042/archive-proven-unsent-078-001-20261201/fixtures/archive-http.mjs",
+        "sha256": "7d0d65ef9b613f1ae22116b281a35b074409c48d3a10bfd41407a18d7fcea5b4"
+      }
+    }
+  ],
+  "verifiedBehavior": [
+    "Proven-unsent unscheduled atomically. NOWAIT on the outbox row yields 409 and zero partial changes.",
+    "Archive-first race has zero sends/lookup, including after explicit resume. Dispatch-first retains unknown and reconciles the original key exactly once with zero additional sends.",
+    "Same-account neighboring subject, foreign tenant and a queued row with initiation evidence preserve their state.",
+    "Exact replay and rollback preserve ledger and scheduling invariants.",
+    "Stock history preserves the exact proven historical attachment and DTO through generations 7, 8 and 9."
+  ],
+  "openCriteria": [
+    {
+      "criteria": [
+        "BE-030",
+        "OPS-011",
+        "QA-027"
+      ],
+      "owners": [
+        "MB4-065",
+        "MB4-035",
+        "MB4-020",
+        "MB4-042",
+        "coordinator"
+      ],
+      "condition": "Call History owning purge/pending association, canonical successor and full D13 HTTP/PG composition. Pending-association probe on 065_006 had 503 and SQLSTATE 42501.",
+      "evidence": {
+        "phase": "blocked",
+        "path": "memory/plans/0067-messagebox-v4/execution-run/results/MB4-065-pending-call-association-owner-permissions-blocker-20261130.json",
+        "sha256": "1954963b4459f1966bea9cb0e3670f4e414539e7cc135f29af5caeac40468673"
+      }
+    },
+    {
+      "criteria": [
+        "BE-030",
+        "OPS-011",
+        "QA-027"
+      ],
+      "owners": [
+        "MB4-047",
+        "MB4-053",
+        "MB4-042"
+      ],
+      "condition": "Owning disposition, late delivery and outbox/inbox/cache scrub under scoped FK constraints."
+    },
+    {
+      "criteria": [
+        "BE-030",
+        "QA-027",
+        "UI-032"
+      ],
+      "owners": [
+        "MB4-048",
+        "Connections MB4-044/049/050/051",
+        "MB4-035",
+        "MB4-042"
+      ],
+      "condition": "Trusted same-stream/epoch fresh-create proof, atomic generation and inbox/checkpoint with post-commit ACK."
+    },
+    {
+      "criteria": [
+        "BE-030",
+        "OPS-011",
+        "QA-027"
+      ],
+      "owners": [
+        "MB4-058",
+        "MB4-101",
+        "MB4-090"
+      ],
+      "condition": "Owning media invalidation, durable post-commit cleanup and import/replay preservation."
+    },
+    {
+      "criteria": [
+        "UI-032",
+        "QA-027"
+      ],
+      "owners": [
+        "MB4-042",
+        "owner",
+        "MB4-072"
+      ],
+      "condition": "Exact public purge and authorized original-key outcome contracts, then full browser acceptance."
+    }
+  ],
+  "isolation": {
+    "network": "none; probe joins database namespace using loopback",
+    "publishedPorts": 0,
+    "resourcesAfter": {
+      "path": ".cache/messagebox-v4/MB4-042/archive-proven-unsent-078-001-20261201/resources-after.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "realChecks": "deferred_to_owner"
+}

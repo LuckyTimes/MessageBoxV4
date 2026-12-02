@@ -1,0 +1,161 @@
+{
+  "taskId": "MB4-078",
+  "authorAgent": "/root/describe_mb4_078",
+  "requestedModel": "gpt-6-astra",
+  "requestedEffort": "ultra",
+  "actualModelAttestation": "not_available",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "changedFiles": [
+    "prog/memory/plans/0067-messagebox-v4/tasks/MB4-078.md",
+    "prog/memory/plans/0067-messagebox-v4/description-run/results/MB4-078.json"
+  ],
+  "artifactSha256": {
+    "prog/memory/plans/0067-messagebox-v4/tasks/MB4-078.md": "426799e91bc7482f7a080b0b8b6a0556183ab6cc87bf6a79e9ff762616672c12"
+  },
+  "checks": [
+    {
+      "name": "host_cwd",
+      "status": "PASS",
+      "actual": "vladimir-CompName | /home/vladimir/Documents/MessageBoxV4+",
+      "method": "ssh hostname && pwd before project reads"
+    },
+    {
+      "name": "required_sections",
+      "status": "PASS",
+      "actual": [
+        "Goal",
+        "Scope",
+        "Constraints",
+        "Done when"
+      ],
+      "method": "Python re.findall exact H2 sequence"
+    },
+    {
+      "name": "registry_identity_and_traceability",
+      "status": "PASS",
+      "actual": {
+        "taskId": "MB4-078",
+        "title": "Создать account auth/config/diagnostics UI",
+        "implementationStatus": "planned",
+        "dependencies": [
+          "MB4-045",
+          "MB4-046",
+          "MB4-052",
+          "MB4-055",
+          "MB4-067",
+          "MB4-069"
+        ],
+        "requirements": [
+          "FR-004",
+          "FR-022"
+        ],
+        "capabilities": [
+          "CH-024",
+          "QA-024",
+          "UI-033",
+          "UI-034",
+          "UI-035",
+          "UI-036",
+          "UI-037"
+        ]
+      },
+      "method": "Python equality/assertions against immutable tasks.json"
+    },
+    {
+      "name": "audit_criteria_verbatim",
+      "status": "PASS",
+      "actual": [
+        "CH-024",
+        "QA-024",
+        "UI-033",
+        "UI-034",
+        "UI-035",
+        "UI-036",
+        "UI-037"
+      ],
+      "method": "All 7 registry criterion strings present verbatim in baseline and final description"
+    },
+    {
+      "name": "relative_links",
+      "status": "PASS",
+      "actual": {
+        "checked": 16,
+        "broken": []
+      },
+      "method": "Markdown relative link extraction and Path.exists within target"
+    },
+    {
+      "name": "future_write_scope",
+      "status": "PASS",
+      "actual": {
+        "namedPaths": 9,
+        "currentlyAbsent": [
+          "apps/web/src/features/accounts-ui/index.ts",
+          "apps/web/src/features/accounts-ui/ui/View.tsx",
+          "apps/web/src/features/accounts-ui/ui/View.module.css",
+          "apps/web/src/features/accounts-ui/model/use-state.ts",
+          "apps/web/src/features/accounts-ui/api/requests.ts",
+          "apps/web/src/features/accounts-ui/ui/View.spec.tsx",
+          "apps/web/src/pages/accounts-ui/index.ts",
+          "apps/web/src/pages/accounts-ui/Page.tsx",
+          "apps/web/src/app/router.tsx"
+        ],
+        "milestones": {
+          "A": 6,
+          "B": 3
+        }
+      },
+      "method": "All 9 unchanged registry writeScope paths named; Path.exists confirms absent; no product file created"
+    },
+    {
+      "name": "protected_inputs_unchanged",
+      "status": "PASS",
+      "actual": {
+        "prog/memory/plans/0067-messagebox-v4/tasks.json": "95f65fea9b8c47c44611cc5f4d17d28ec50dddabd6fe9d4de0a9d518c93e1068",
+        "prog/memory/plans/0067-messagebox-v4/specification.md": "c6abbab4e572c2e1642e6965223db062a0b96befbefaa16d9bec384904b203ef",
+        "prog/memory/plans/0067-messagebox-v4/architecture.md": "22e037f3f20653b41a06bef214df0ed25151abb5f4f1cf7f15b2a4b4711534c2",
+        "prog/memory/plans/0067-messagebox-v4/requirements-confirmed.md": "1415d15ae3acc9294b21fb7e3d78074096d126b9e3cd20d6e4f5a509e8f3e193",
+        "prog/AGENTS.md": "8238291d5d17f7565f19b4fc86ba0f4ded887d0c81bcf617641dab54ee27c1a6"
+      },
+      "method": "SHA256 before/after for tasks.json, specification, architecture, requirements-confirmed and prog/AGENTS.md"
+    },
+    {
+      "name": "written_content_and_sha256",
+      "status": "PASS",
+      "actual": "426799e91bc7482f7a080b0b8b6a0556183ab6cc87bf6a79e9ff762616672c12",
+      "method": "Read-back equality and hashlib.sha256 of written UTF-8 taskfile"
+    },
+    {
+      "name": "product_checks",
+      "status": "NOT_RUN",
+      "actual": "No product tests/build/services/Docker/DB/live traffic; future commands documented only"
+    },
+    {
+      "name": "final_document_roundtrip",
+      "status": "PASS",
+      "method": "Read persisted Markdown/JSON; extract exact dependency/FR/capability lists and compare with registry; check balanced inline/fenced code and SHA256 equality",
+      "actual": {
+        "exactMetadata": true,
+        "balancedCodeFormatting": true,
+        "jsonHashMatches": true
+      }
+    }
+  ],
+  "limitations": [
+    "Document-only work; implementation remains planned and unauthorized. No product or live PASS claimed.",
+    "Both the-playbook-v3.md and the-playbook-v3.1.md are absent in target ROOT; brief remains DRAFT.",
+    "Nine future write paths and verification-harness.md are absent; MB4-015/021 tooling gates remain required.",
+    "Exact browser target and scenario entry are not available. MB4-021 must supply approved runner and command before milestone B; any added browser file needs explicit scope agreement.",
+    "D02 role mapping for shared connector endpoint and Telegram app settings remains open; D06/provider/contract gates must be resolved upstream.",
+    "Source V3 was not reread; behavioral claims are based on referenced static audits, not runtime verification.",
+    "Requested model/effort do not attest actual model; runtime attestation unavailable.",
+    "Baseline historical HEADs were preserved as supplied evidence; no Git HEAD/runtime/source verification was run in this documentation task."
+  ],
+  "proposals": [
+    "Keep existing nine proposed paths; split future work into A (six feature files) and B (three page/router files) with serialized exports/router and separate milestone go-ahead.",
+    "Use tenant/account/auth-attempt-scoped query state and generation/cancellation to suppress late responses; exact keys/fields remain subject to approved upstream contracts.",
+    "Preserve audited /accounts[/account] navigation or explicitly approve compatibility redirects; directory accounts-ui does not set the route URL.",
+    "Consume Telegram write-only contract from MB4-050 transitively through MB4-052; do not add a direct dependency or implement backend config inside UI scope."
+  ]
+}

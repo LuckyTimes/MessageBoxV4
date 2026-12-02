@@ -1,0 +1,107 @@
+{
+  "taskId": "MB4-060",
+  "authorAgent": "/root/describe_mb4_060",
+  "requestedModel": "gpt-6-astra",
+  "requestedEffort": "ultra",
+  "actualModelAttestation": "not_available",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "changedFiles": [
+    "prog/memory/plans/0067-messagebox-v4/tasks/MB4-060.md",
+    "prog/memory/plans/0067-messagebox-v4/description-run/results/MB4-060.json"
+  ],
+  "artifactSha256": "b1cfca7b9dd8d9af510f39b30c4c2f57e5c96399761aa32fea23e2a8fe2b9819",
+  "checks": [
+    {
+      "name": "local_host_and_cwd",
+      "status": "PASS",
+      "evidence": "Самостоятельно выполнены hostname/pwd через direct SSH; все операции данного автора выполнялись с shell=/bin/sh, login=false."
+    },
+    {
+      "name": "four_required_h2_sections",
+      "status": "PASS",
+      "evidence": "Ровно четыре H2 в требуемом порядке; выполнена inline Python проверка сохранённого Markdown."
+    },
+    {
+      "name": "immutable_task_identity",
+      "status": "PASS",
+      "evidence": "ID/title/planned сверены с неизменяемой записью tasks.json."
+    },
+    {
+      "name": "immutable_dependencies",
+      "status": "PASS",
+      "evidence": [
+        "MB4-040",
+        "MB4-058",
+        "MB4-059"
+      ]
+    },
+    {
+      "name": "immutable_requirements",
+      "status": "PASS",
+      "evidence": [
+        "FR-006"
+      ]
+    },
+    {
+      "name": "immutable_capabilities",
+      "status": "PASS",
+      "evidence": [
+        "BE-026",
+        "QA-012",
+        "UI-023"
+      ]
+    },
+    {
+      "name": "audit_criteria_verbatim",
+      "status": "PASS",
+      "evidence": "BE-026, QA-012, UI-023 дословно присутствуют в описании, tasks.json и baseline taskfile."
+    },
+    {
+      "name": "future_write_and_milestones",
+      "status": "PASS",
+      "evidence": "Сохранены все 14 proposed paths; A=10/B=4; shared index/module/root/journal wiring сериализован; B не запускается автоматически."
+    },
+    {
+      "name": "relative_markdown_links",
+      "status": "PASS",
+      "evidence": {
+        "checked": 17,
+        "unresolved": []
+      }
+    },
+    {
+      "name": "markdown_integrity",
+      "status": "PASS",
+      "evidence": "Code fences сбалансированы, trailing whitespace отсутствует."
+    },
+    {
+      "name": "registry_hash_unchanged",
+      "status": "PASS",
+      "evidence": "95f65fea9b8c47c44611cc5f4d17d28ec50dddabd6fe9d4de0a9d518c93e1068"
+    },
+    {
+      "name": "implementation_gates_explicit",
+      "status": "PASS",
+      "evidence": "Все runtime commands обозначены будущими; UI scope gap и live/cutover authorization отделены от document acceptance."
+    }
+  ],
+  "limitations": [
+    "В реестре MB4-060 только API/contracts/schema WRITE, но QA-012/UI-023 требуют MediaRecorder/permissions/tracks/Blob URL browser evidence. MB4-075 и MB4-066 зависят от MB4-060; staged handoff и владелец browser evidence требуют согласования, DAG не менялся.",
+    "prog/apps и verification-harness.md отсутствуют. Makefile содержит SHELL := /bin/bash; будущие команды заблокированы до MB4-015 POSIX tooling и MB4-021 actual API/DB/browser/normalizer harness.",
+    "D02/D05/D09/D13 остаются открытыми: role matrix, binary voice contract, normalizer runtime/dependencies и ownership/transaction fences не утверждены; whitelist, slot scope и точный wire contract сверяются до реализации.",
+    "the-playbook-v3.md и the-playbook-v3.1.md отсутствуют в target ROOT; чужой Playbook не применялся. DRAFT brief сохранён.",
+    "Описание основано на имеющемся статическом аудите и immutable registry. Исходный V3 непосредственно не читался и не запускался; source/runtime/secret/live данные не использовались.",
+    "Продуктовые тесты, browser, normalizer, DB/Docker, миграции, сборки и messenger traffic не запускались. Live provider E2E и cutover требуют отдельных разрешений.",
+    "Фактическая модель/effort инструментально не аттестованы; requested параметры записаны без утверждения actual model.",
+    "Первая попытка поиска rg показала его отсутствие на local; далее использовалось точечное Python чтение. Две слишком большие ранние выборки были усечены инструментом; необходимые поля/разделы затем прочитаны адресно."
+  ],
+  "proposals": [
+    "Согласовать промежуточный API-ready handoff MB4-060 для MB4-075/066 и отдельный этап real browser evidence без обратной зависимости; не считать этот handoff полным done MB4-060.",
+    "До будущего A явно подтвердить необходимость новой persisted voice schema. При доказанном использовании существующих attachments/command ledger сохранить нулевую schema delta вместо пустой таблицы; если решение требует иных файлов, отдельно согласовать scope."
+  ],
+  "documentAcceptance": "PASS",
+  "productVerification": "NOT RUN",
+  "baselineTaskSha256": "5624faeaec41da8214c9d55a97c077f80923dce6e7a3c87096b4e6634273c6cc",
+  "registrySha256": "95f65fea9b8c47c44611cc5f4d17d28ec50dddabd6fe9d4de0a9d518c93e1068"
+}

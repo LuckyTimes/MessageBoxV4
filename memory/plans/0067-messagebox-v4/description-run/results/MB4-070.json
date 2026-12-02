@@ -1,0 +1,148 @@
+{
+  "taskId": "MB4-070",
+  "authorAgent": "/root/describe_mb4_070",
+  "requestedModel": "gpt-6-astra",
+  "requestedEffort": "ultra",
+  "actualModelAttestation": "not_available",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "changedFiles": [
+    "prog/memory/plans/0067-messagebox-v4/tasks/MB4-070.md",
+    "prog/memory/plans/0067-messagebox-v4/description-run/results/MB4-070.json"
+  ],
+  "artifactSha256": "ca20a1ef75cf945b898a58227b9b898831cc6558d9c71f66b7cf65add459b9ff",
+  "artifactPath": "prog/memory/plans/0067-messagebox-v4/tasks/MB4-070.md",
+  "checks": [
+    {
+      "name": "ssh_host_cwd",
+      "result": "PASS",
+      "evidence": "hostname/pwd independently verified through direct SSH; shell=/bin/sh, login=false"
+    },
+    {
+      "name": "required_sections",
+      "result": "PASS",
+      "evidence": [
+        "Goal",
+        "Scope",
+        "Constraints",
+        "Done when"
+      ]
+    },
+    {
+      "name": "identity_title_status",
+      "result": "PASS",
+      "evidence": {
+        "id": "MB4-070",
+        "title": "Создать inbox/queue/search/filter UI",
+        "status": "planned"
+      }
+    },
+    {
+      "name": "immutable_traceability",
+      "result": "PASS",
+      "evidence": {
+        "dependencies": [
+          "MB4-034",
+          "MB4-035",
+          "MB4-053",
+          "MB4-067",
+          "MB4-068"
+        ],
+        "requirements": [
+          "FR-005",
+          "FR-011"
+        ],
+        "capabilities": [
+          "QA-021",
+          "UI-003",
+          "UI-004",
+          "UI-005"
+        ]
+      }
+    },
+    {
+      "name": "audit_criteria_verbatim",
+      "result": "PASS",
+      "evidence": [
+        "QA-021",
+        "UI-003",
+        "UI-004",
+        "UI-005"
+      ]
+    },
+    {
+      "name": "baseline_audit_section_preserved",
+      "result": "PASS",
+      "evidence": "Entire original audit introduction, report links and all four criteria retained; nested heading level changed only."
+    },
+    {
+      "name": "future_write_scope",
+      "result": "PASS",
+      "evidence": {
+        "count": 9,
+        "milestones": {
+          "A": 6,
+          "B": 3
+        },
+        "all_currently_absent": true
+      }
+    },
+    {
+      "name": "markdown_links",
+      "result": "PASS",
+      "evidence": {
+        "checked": 14,
+        "broken": []
+      }
+    },
+    {
+      "name": "registry_unchanged",
+      "result": "PASS",
+      "evidence": "95f65fea9b8c47c44611cc5f4d17d28ec50dddabd6fe9d4de0a9d518c93e1068"
+    },
+    {
+      "name": "baseline_unchanged",
+      "result": "PASS",
+      "evidence": "3c74d71e5b83831064f636db7b5b3cafbae777257cfd8bbe4554985d7aa94b08"
+    },
+    {
+      "name": "future_commands_preserved",
+      "result": "PASS",
+      "evidence": "Both immutable registry Make commands preserved as NOT RUN; unknown browser target explicitly blocked."
+    },
+    {
+      "name": "authorization_and_decision_gates",
+      "result": "PASS",
+      "evidence": {
+        "implementation": "not_authorized",
+        "live_cutover": "separate_approval",
+        "D12": "pending",
+        "runtime": "NOT RUN"
+      }
+    },
+    {
+      "name": "write_boundary",
+      "result": "PASS",
+      "evidence": "This agent wrote only these two paths; no source/status/registry/product writes or temporary artifacts."
+    }
+  ],
+  "limitations": [
+    "Продуктовая реализация, Make/Docker/browser/tests не запускались; статус planned, implementationAuthorized=false, autoStart=false сохранены.",
+    "Все девять future WRITE путей сейчас отсутствуют; версии, runtime и реальные API/DTO не проверялись.",
+    "D12/MB4-002 ещё awaiting_decision: нельзя самовольно выбрать серверный поиск вместо локального имени. D02/D05/D06 также не утверждаются этим описанием.",
+    "Browser Make target и точный route fixture должны быть предоставлены MB4-021; текущие две future-команды не доказывают browser acceptance.",
+    "Исходный QA-021 включает composer/timeline: полная приёмка требует evidence MB4-073/074 и согласованного порядка интеграционного закрытия без обратной зависимости в DAG.",
+    "В реестре MB4-067 UI primitives размещены в feature; FSD запрещает feature-to-feature imports. До A нужны approved page composition/shared API и frontend realtime interface без расширения WRITE.",
+    "В корне нет the-playbook-v3.md и the-playbook-v3.1.md; brief прямо разрешает детализацию документации. Никакие чужие playbook правила не переносились.",
+    "Фактическая модель/effort не аттестованы; source V3 не открывался, использован статический аудит."
+  ],
+  "proposals": [
+    "В пределах неизменных девяти WRITE путей выполнять A: шесть inbox feature файлов; отдельно B: page/public index/router с сериализованным wiring.",
+    "Уточнить approved public input/reset/selection contract на Page boundary; точные props/DTO/route остаются proposal, реестр не менялся.",
+    "Согласовать координатором порядок финального QA-021 gate после evidence downstream composer/timeline, не удаляя критерии и не меняя DAG автоматически."
+  ],
+  "registrySha256": "95f65fea9b8c47c44611cc5f4d17d28ec50dddabd6fe9d4de0a9d518c93e1068",
+  "baselineSha256": "3c74d71e5b83831064f636db7b5b3cafbae777257cfd8bbe4554985d7aa94b08",
+  "productVerification": "NOT RUN",
+  "status": "complete"
+}

@@ -1,0 +1,38 @@
+{
+  "task": "MB4-058",
+  "at": "2026-11-14T14:02:39.946374+00:00",
+  "decision": "NOT_ACCEPTED_OWN_IMPLEMENTATION",
+  "taskDone": false,
+  "report": "prog/.cache/messagebox-v4/MB4-058/implementation-fourth-20261114/result.json",
+  "reportSha256": "38cf1d2d5d4855fe1f6a81d733377a62615261d6298d45a3713794d7b6370074",
+  "changedPathsVerified": 36,
+  "runtime": "3 runs each1PASS10FAIL;1unique negativePASS, no full productPASS",
+  "cause": {
+    "owner": "own MB4-058 orchestration",
+    "notAnUpstreamBlocker": true,
+    "finding": "AttachmentUseCase.upload holds TransactionRunner.withSessionLocks. Its callback calls scoped(), which calls LocalMutationSessionFacade.prepare and therefore the cookie/CSRF bounded SQL lookup. DatabasePool.checkout rejects nested AsyncLocalStorage pool context. The previous correction ensured fresh single-scope mutation proofs but moved their preparation inside the held checkout, causing the earlier 503.",
+    "evidence": [
+      "apps/api/src/modules/media-entrypoints/application/attachments.use-case.ts:134,142,176",
+      "apps/api/src/platform/database/transaction-runner.adapter.ts:93",
+      "apps/api/src/platform/database/transaction.ts:208",
+      "runner-fourth-20261114/diagnostics-003.jsonl"
+    ],
+    "observations": {
+      "poolVerifyTrue": 68,
+      "checkoutDependencyUnavailable": 11,
+      "sqlErrorCodes": 0
+    },
+    "proposedNextCorrection": "Prepare distinct initial/prepare/finalize single-scope mutation intents before entering the session-lock callback; use each once and revalidate current authority/CSRF inside its actual transaction, finishing every intent. Do not weaken pool/auth/Access guards. This proposal has NOT been implemented or verified."
+  },
+  "remainingOwn": [
+    "Fix nested checkout before any positive HTTP/storage acceptance.",
+    "Complete and verify unattached/attached authorized private read handoff; current public implementation covers upload/association only.",
+    "Complete integration in-scope workflow use of the association producer; registration alone is not end-to-end integration authorization.",
+    "Complete durable cleanup/recovery fault behavior; current pending state/file-write retry draft and unused fail transition are not an accepted recovery implementation.",
+    "Complete own inbound availability/protected/cutoff metadata boundary and import mapping handoff required by original task.",
+    "Execute original owner/role/revoke/generation, double-association race, write/rename/commit/cleanup fault and private locator matrices."
+  ],
+  "schema": "058_001 remains applied46tables39SQL",
+  "confirmedUnsuccessfulImplementationInvocations": 1,
+  "taskDefinitionChanged": false
+}

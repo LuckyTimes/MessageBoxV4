@@ -1,0 +1,17 @@
+# Coordinator notes for the next native stage
+
+These are planning questions, not a new runtime admission or a mandated implementation.
+
+After current021 browser evidence is reviewed, use a fresh009 task to assess a separate native interoperability profile for controlled development. Existing009 admission forbids copying native binaries into unreviewed tools; do not silently broaden it. Review a new exact profile before102 builds/executes its diagnostics. General user-media/runtime admission remains false until the owning review actually closes the gates.
+
+First inspect existing exact Node/tools image metadata for flock/setpriv/timeout and their package/source/license/security provenance through Make/Docker. Avoid assuming new packages are necessary. A coordinator read of the installed Node fs type file found no flock/tryLock/lockSync declarations; this is not an exhaustive runtime feature proof. Do not add an FFI dependency or a custom native helper without assessing the simpler existing tools and approved scope.
+
+A possible separate Node worker using an exact native closure and a private Unix socket may preserve network-none execution; this needs source/profile/admission review, not a decision already taken. Do not give the API a Docker daemon socket, broad privileges or an unrestricted executable/argv endpoint. No Bash wrappers. All images, files, sockets, builds and tests stay on local within this project.
+
+Any process transport must preserve two directory-owned flock slots across the entire logical preparation, one common30s deadline, bounded output/private paths, cancellation, confirmed kill/remove/reap and crash recovery across workers. The present two-instance counter and abstract VoiceNativeProcess.start are not that proof.060 owns its process adapter/workflow;102 owns packaging,021 verification. A new image/profile must pin the actual loader/glibc/library closure and Node/utility binaries rather than inheriting unknown dependencies.
+
+Full codec parity still needs the exact V3 snapshot package/buildconfig/decoder catalog and the allowed-container/audio intersection. Source recipe is cached by009 as native-readmission-20261116/v3-Dockerfile.txt; V3 uses the pinned php8.5.10 bookworm image and Debian snapshot20261001. Reference acquisition/build diagnostics must run inside this project, never execute or modify the foreign V3 project. Candidate23 decoders is not a finite whitelist approved by V3.
+
+009 unresolved general admission inputs include glibc no-dsa call paths/profile conditions, the30999 description/reference conflict, remaining exact source-recipe evidence and final distribution notices. Per-case proof or a reviewed remediated profile may close a gate; do not demand every112 case have a behavioral test or treat generic malformed rejection as a security fix. Existing source applicability accepted only the stated development boundary.
+
+Current060R3 real association is accepted:31HTTP/PG plus40unit; report91d2c8b8291a20ad04c42ebdd8376bb7c69e3911c23e3c06de0256157b910d19. Production registration exists, capabilities remain unknown/failclosed, voice controller/native execution disabled. Production075UI remains a separate consumer even if021 test harness browser evidence passes. Missing provider capability feed may be a deferred connection under the existing owner instruction; missing own native transport/admission and required browser behavior are not waived.

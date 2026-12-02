@@ -1,0 +1,31 @@
+{
+  "name": "app",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.16.1",
+  "engines": {
+    "node": "26.13.0 || 26.13.1"
+  },
+  "scripts": {
+    "check": "pnpm run typecheck && pnpm run lint",
+    "typecheck": "pnpm --filter @app/contracts --fail-if-no-match run typecheck && pnpm --filter @app/api --fail-if-no-match run typecheck && pnpm --filter @app/web --fail-if-no-match run typecheck",
+    "lint": "eslint . --cache --cache-location .cache/eslint/",
+    "lint:fix": "eslint . --fix --cache --cache-location .cache/eslint/",
+    "format": "prettier . --write --cache --log-level warn",
+    "format:check": "prettier . --check --cache --log-level warn",
+    "build": "pnpm --filter @app/contracts --fail-if-no-match run build && pnpm --filter @app/api --fail-if-no-match run build && pnpm --filter @app/web --fail-if-no-match run build",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@eslint/js": "catalog:",
+    "@types/node": "catalog:",
+    "eslint": "catalog:",
+    "eslint-config-prettier": "catalog:",
+    "eslint-plugin-react-hooks": "catalog:",
+    "globals": "catalog:",
+    "prettier": "catalog:",
+    "typescript": "catalog:",
+    "typescript-eslint": "catalog:",
+    "vitest": "catalog:"
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "taskId": "MB4-028",
+  "agent": "/root/complete_mb4_028",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "status": "CATALOG_HTTP_STAGE_PASS",
+  "acceptanceComplete": false,
+  "sourceRuntimeLease": "released_after_this_report",
+  "changedPaths": [
+    "apps/api/src/modules/administration/application/groups-http.use-case.ts",
+    "apps/api/src/modules/administration/presentation/groups.controller.ts",
+    "apps/api/src/modules/administration/administration.module.ts",
+    "apps/api/test/integration/groups-http.spec.ts"
+  ],
+  "hashes": {
+    "apps/api/src/modules/administration/application/groups-http.use-case.ts": "9a9d76f1354fccdbff104ca9bc41a42b573ed043402b4eac8df8b02896be301c",
+    "apps/api/src/modules/administration/presentation/groups.controller.ts": "6a214a0697be8bdd2839c2e1d63368c53458cf94123cd0c616e47e07e755a562",
+    "apps/api/src/modules/administration/administration.module.ts": "4d2c44a9165fefca8ec616fba00f50a18867a1a3761a2e06b664c1073f131781",
+    "apps/api/test/integration/groups-http.spec.ts": "f15d562fa489257474bd47ea87fd6b4f0a51c0c64b76ea233493a31b20aaf8f3"
+  },
+  "checks": [
+    {
+      "command": "make -C prog SHELL=/bin/sh mb4-api-check",
+      "status": "PASS",
+      "evidence": "check-2.log",
+      "covers": "API source/test types and whole API eslint"
+    },
+    {
+      "command": "make -C prog SHELL=/bin/sh mb4-api-build",
+      "status": "PASS",
+      "evidence": "build.log"
+    },
+    {
+      "command": "make -C prog SHELL=/bin/sh test F=apps/api/test/integration/groups-http.spec.ts TASK_ID=MB4-028 RUN_ID=complete028-http-1 SEED=MB4-D10-1",
+      "status": "PASS",
+      "selected": 12,
+      "executed": 12,
+      "passed": 12,
+      "failed": 0,
+      "skipped": 0,
+      "sourceDrift": [],
+      "aggregateGatePassed": true
+    }
+  ],
+  "evidence": {
+    ".cache/messagebox-v4/MB4-028/complete028-http-1/summary.json": "1cde0528110b63d2e914a3e00534622bd20c3ca30b6e3a3c272f98a6c65b205d",
+    ".cache/messagebox-v4/MB4-028/completion-20261111/compiled-after-http.json": "c3ef137996bc9dacdda4c62420d1560cd510dd6d9b83ebce49205f1fc20ba1da",
+    ".cache/messagebox-v4/MB4-028/completion-20261111/build.log": "3e86cd7e84ad6bb6c439a5f6b10ae7275f45622a29e84577a77eb68f4bc59eef",
+    ".cache/messagebox-v4/MB4-028/completion-20261111/format.log": "ec088254df98e2dc0df362502bdf5fc300edc5f454f06a7fb715e27bac76b90f",
+    ".cache/messagebox-v4/MB4-028/completion-20261111/check-1.log": "f61c275d7915fc13c70d35caab52a20b909e07bf5baa18c59a0f194c3f20bd21",
+    ".cache/messagebox-v4/MB4-028/completion-20261111/http-1.log": "bfaceb0b6d238ac6be74430a25ad3c61de9a313abc69927ce4711599225abf20",
+    ".cache/messagebox-v4/MB4-028/completion-20261111/check-2.log": "cf675a4c57196ea545b912b17a41b78bbcc1ae9d530567f0cc42716bfab56ed9",
+    ".cache/messagebox-v4/MB4-028/completion-20261111/format-test-2.log": "21278a2c1c7d3526ddd8eb035b489465a0130086814b9720e350f6d3a6724be9"
+  },
+  "behavior": [
+    "Real compiled main/AppModule with generated-schema synthetic DB and runtime role",
+    "GET/POST/PATCH groups validates current026 cookie/CSRF and027 context; only same-tenant tenant_admin",
+    "Successful catalog writes stage022 audit and catalog intent on same transaction; no-op produces neither",
+    "Concurrent same-version rename exactly one200 and one409; no extra audit/intent",
+    "Foreign/missing group indistinguishable404; manager/supervisor403; malformed/body authority claims400; credential invalid401/403",
+    "Session revocation denies subsequent read/write"
+  ],
+  "attemptHistory": {
+    "preserved": "prior MB4-028 reports unchanged",
+    "thisStage": {
+      "staticFailures": 1,
+      "staticCorrection": "Three test typing errors corrected; no production behavior changed",
+      "httpFailures": 0,
+      "shellWriteCorrection": "Initial shell quoting stripped new-file literals; repaired before checks, no runtime used malformed source"
+    }
+  },
+  "limitations": [
+    "Full MB4-028 remains incomplete: authorized user/account assignments and send-policy workflow, deletion and downstream compose acceptance outstanding",
+    "Connections owner lifecycle/account authority absent; no account facts bypass introduced",
+    "Messaging group reference proof/writer fences absent; deletion not exposed",
+    "HTTP fault injection after partial assignments belongs next workflow stage; catalog stage does not claim fault/worker/UI acceptance",
+    "Compiled snapshot captured post-run; static harness closure does not instrument child dist files",
+    "Playbook absent"
+  ],
+  "nextRequestedScope": {
+    "stage": "Authorized user group/send-policy changes for resolvable facts; maintain failclosed when nonempty account selections require absent Connections owner proof",
+    "paths": [
+      "apps/api/src/modules/access/application/user-group-policy.facade.ts",
+      "apps/api/src/modules/access/application/current-user-group-policy.facade.ts",
+      "apps/api/src/modules/access/access.module.ts",
+      "apps/api/src/modules/access/index.ts",
+      "apps/api/src/modules/administration/application/manage-user-group-policy.use-case.ts",
+      "apps/api/src/modules/administration/presentation/user-group-policy.controller.ts",
+      "apps/api/src/modules/administration/administration.module.ts",
+      "packages/contracts/src/messagebox/groups-policy.ts",
+      "packages/contracts/src/index.ts",
+      "apps/api/test/integration/user-group-policy.spec.ts"
+    ],
+    "acceptance": "Opaque027 permission revalidation, protected owner target, tenant/duplicate/group existence CAS, one atomic authority revision+intent, preserve selected-empty, current reads; real DB/HTTP positive/denial/CAS/fault. Nonempty selected authorization and account assignments cannot complete without real Connections public facts; no production mock."
+  }
+}

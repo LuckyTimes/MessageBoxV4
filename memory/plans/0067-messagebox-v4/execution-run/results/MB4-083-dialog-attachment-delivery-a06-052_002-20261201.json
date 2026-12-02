@@ -1,0 +1,536 @@
+{
+  "task": "MB4-083",
+  "stage": "A06 scoped attachment metadata and private content reads",
+  "status": "A06_SCOPED_ATTACHMENT_READ_SYNTHETIC_PASS_FULL_CARD_OPEN",
+  "stageDone": true,
+  "taskDone": false,
+  "at": "2026-12-01T10:24:29.274267+00:00",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+/prog",
+  "gitHead": "5d2f32ef0ca42d7582840528a91cba08a749be0f",
+  "inputs": [
+    {
+      "path": "memory/plans/0067-messagebox-v4/execution-run/dialog-attachment-delivery-local-contract-20261201.md",
+      "sha256": "38cfc5c56708ff72fd9179c6d089934b3fcdc37732b0ad19dcdd90e067a165d5",
+      "bytes": 3807
+    },
+    {
+      "path": "memory/plans/0067-messagebox-v4/tasks/MB4-083.md",
+      "sha256": "031f19fcb180bf4f2729e419133434508eafc66844299099259049b4b7696232",
+      "bytes": 44390
+    },
+    {
+      "path": "memory/plans/0067-messagebox-v4/execution-run/results/MB4-083-community-open-a08-a09-083_002-20261201.json",
+      "sha256": "8c27135bd709271640be892f6b1d5fbce7151b9f023466b99bcad71d5c4e7288",
+      "bytes": 50314
+    },
+    {
+      "path": "memory/plans/0067-messagebox-v4/execution-run/results/MB4-052-audit-legacy-fields-published-20261201.json",
+      "sha256": "1c3a8509a596ee172bb27d2f4dcf15e1813d7f5bfca039161183e956f714a09f",
+      "bytes": 82465
+    },
+    {
+      "path": "memory/plans/0067-messagebox-v4/execution-run/owner-executor-self-review-20261129.md",
+      "sha256": "4901b0f71db938a19c2bae3bb08a377488c858008750955809deb98ad60284d9",
+      "bytes": 2864
+    }
+  ],
+  "directDependencies": {
+    "MB4-019": "done",
+    "MB4-027": "done",
+    "MB4-029": "done",
+    "MB4-037": "done",
+    "MB4-038": "done",
+    "MB4-081": "done"
+  },
+  "contract": {
+    "routes": [
+      "GET /api/v1/dialog-embed/attachments/{attachmentId}",
+      "GET /api/v1/dialog-embed/attachments/{attachmentId}/content",
+      "HEAD /api/v1/dialog-embed/attachments/{attachmentId}/content"
+    ],
+    "metadata": "MediaDeliveryStateResponse",
+    "content": "Existing MediaDelivery response headers, Range and body writer",
+    "query": "MediaDeliveryQuery with required dialog_generation and optional message_id",
+    "credential": "Genuine current dialog bearer with no Cookie header",
+    "subject": "Resolved from current D03 session",
+    "scopeRevision": "Revision 1 is compatible with omitted header. A later revision requires exact x-messagebox-scope-revision. A changed subject/revision fails 409 before publication.",
+    "notAvailable": "Private 404 for wrong owning association or hidden resource",
+    "revocation": "Existing CabinetRevocationProducer and MediaDeliverySessions checkpoint. Each content write requires live D03 and Media authorization.",
+    "fences": "Exclusive T10 for dialogue admission, sorted shared T20, exclusive T30, and exclusive T40 when message_id is supplied",
+    "history": "The history grant retains its own allowlist and cursor authority projection."
+  },
+  "publication": {
+    "files": [
+      {
+        "path": "apps/api/src/modules/integration-entrypoints/application/dialog-scope.ts",
+        "sha256": "d5a77f2ae7c88e78e92e15f284c331ea65ccb5c6a663ed60caed31152e16c5c0",
+        "bytes": 3503,
+        "preimageSha256": "4f4ffba680a0c43f2e446b26bbe8829a7bc481a00fa58b54b17ed871dda216b9"
+      },
+      {
+        "path": "apps/api/src/modules/integration-entrypoints/integration-entrypoints.module.ts",
+        "sha256": "e9e5129a5de89a457177b8914b736c2437f9be2fccfd590107a1ca021abb200a",
+        "bytes": 2693,
+        "preimageSha256": "00c244b92cb86c2f6dc848c6bb1f663e81d55907c3c91154617667f5d964a4a2"
+      },
+      {
+        "path": "apps/api/src/modules/integration-entrypoints/presentation/dialog-credential-boundary.ts",
+        "sha256": "1be4d9a66c98665bb57f2e57ced533086595a51e9882ec755541f6a149a9707c",
+        "bytes": 2016,
+        "preimageSha256": "fe40050bd104d27d2688379f8aa1760eb080618c92cdb5511a735a49295fa0d8"
+      },
+      {
+        "path": "apps/api/src/modules/integration-entrypoints/application/dialog-attachment-delivery.ts",
+        "sha256": "7ebc9dbdfa8a06ce0bc4ab9c25e7b46ed12ad10134e9b83f265b0ea53073c2f7",
+        "bytes": 7391,
+        "preimageSha256": null
+      },
+      {
+        "path": "apps/api/src/modules/integration-entrypoints/presentation/dialog-attachment-delivery.controller.ts",
+        "sha256": "305f6041595d3e581782bc16024a9e96b0834888337efbac0e1e9ffe09b55ed2",
+        "bytes": 4430,
+        "preimageSha256": null
+      },
+      {
+        "path": "apps/api/src/modules/media-entrypoints/index.ts",
+        "sha256": "82524290d4fcd75b42c70e163c043e0f6d789f06ea6cf87bf7525d24c6d88b6f",
+        "bytes": 1102,
+        "preimageSha256": "4a8311cd867ed3f67d5e4ef179a71bb73e5c51e3ba5e7f08c1444092f3f05703"
+      },
+      {
+        "path": "apps/api/src/modules/media-entrypoints/presentation/media-delivery-response.ts",
+        "sha256": "559e2442b246563ffd8eef2034d37bf49876673378601fa8990208d7813075f1",
+        "bytes": 3046,
+        "preimageSha256": "de9a287b6dcddbb8f67cec462a5b253def07c70169034c998367d8d7d77becbe"
+      },
+      {
+        "path": "apps/api/test/integration/dialog-attachment-delivery.spec.ts",
+        "sha256": "9471be2b2cad9a23e2fcf2e476747a0b2eca63cdc5e4c79e370ec61c3bc81a39",
+        "bytes": 12379,
+        "preimageSha256": null
+      }
+    ],
+    "protected": {
+      "apps/api/src/app.module.ts": "a7af61015e0075a6c593128da0f24425d6431254c5ba392009cf09082270e548",
+      "apps/api/src/main.ts": "f3024232449a5395b2433bfdb7e1725910c3352784b27ca098a1df3dd99c0671",
+      "apps/api/drizzle/meta/_journal.json": "5426780733940010fe2fe3131afbaff5c211a4f08c07bba83db7c3edccf0f4a5",
+      "apps/api/drizzle/0086_mb4_foundation_052_002.sql": "377223541ae68211f927690fed916d9ebf347c0b8264ded044c16fe3ef356ba2",
+      "apps/api/drizzle/0087_mb4_security_052_002.sql": "d7aa086bd5299cf78d5c32d8e7639fdd5acf59e06598d9574d565e9e776f966a",
+      "scripts/database/security-inventory.json": "6fbb349331bc2b6d5bb97c5ebe06599e91757a333fd358662a8ea96c411888a4",
+      "pnpm-lock.yaml": "3df484c65a14aec2384e36fe1531d4b7cbac10245d3a27bfb13bbfeab74dc733",
+      "packages/contracts/src/index.ts": "118b50ab5bf87990060b510cff8a3334b49732d8ca17bee3536f35139bcee3dc",
+      "apps/api/src/modules/media-entrypoints/media-entrypoints.module.ts": "943ea4c91cb12bef6d5b1671f5ce8492856bd4997970554e734682cfdb177e49",
+      "apps/api/src/modules/media-entrypoints/application/attachment-reads.ts": "f379a4c7e1fb66e29ba78f725625221db230ea66b555c26dd3aa0ee45e872922",
+      "apps/api/src/modules/media-entrypoints/application/media-delivery-sessions.ts": "bd5f8345e6e5206787db0146c66eb21b1f4b816a5046b4b8cba93333e51490ce",
+      "apps/api/src/modules/media-entrypoints/application/media-delivery.ts": "d494216fdc54374ee2100a1add5254f6449b26330f197e0c22e99e36e1ed844f",
+      "apps/api/src/modules/media-entrypoints/presentation/media-delivery.controller.ts": "53aae63e0f2fb6b9bfc0a3a8e9e6823b84dac8cebd81193b55cbc46459440b56",
+      "apps/api/src/modules/messaging/infrastructure/history-context.ts": "fe1f0a5f261a2001d5691454adf971118f57e31913328adcf0e8e9b2d08740c6",
+      "apps/api/src/modules/integrations/infrastructure/dialog-embed-api-adapter.ts": "521c0ec24d757fa3b63f59eb94dc13249dc9397b961638c0d5030c7bbc2e23f4",
+      "apps/api/src/modules/integration-entrypoints/application/cabinet-revocation.ts": "13edd63840e00bc13be6837ab9a9b9716b8a128e7d869e2960da402062f7f1e7"
+    },
+    "preimageManifest": {
+      "path": ".cache/messagebox-v4/MB4-083/dialog-attachment-delivery-20261201/evidence/preimage.json",
+      "sha256": "4695a98c97ba221451a437caa4021401e7143140941abf144c7a3b56f1dc8f5c",
+      "bytes": 1015
+    },
+    "reviewedManifest": {
+      "path": ".cache/messagebox-v4/MB4-083/dialog-attachment-delivery-20261201/evidence/reviewed.sha256",
+      "sha256": "859a9f2adac34fb0c7a38355bd7cf7e9ff95d314d915d923995e4ac64cd39d29",
+      "bytes": 1142
+    },
+    "publishedManifest": {
+      "path": ".cache/messagebox-v4/MB4-083/dialog-attachment-delivery-20261201/evidence/published.sha256",
+      "sha256": "859a9f2adac34fb0c7a38355bd7cf7e9ff95d314d915d923995e4ac64cd39d29",
+      "bytes": 1142
+    },
+    "diff": {
+      "path": ".cache/messagebox-v4/MB4-083/dialog-attachment-delivery-20261201/reviewed.patch",
+      "sha256": "f9cfe87d99a4a48638e2e7b8e19d1a1dfbc5ed0f653b5b201feb1409fb8f521c",
+      "bytes": 35625
+    },
+    "selfReview": {
+      "path": ".cache/messagebox-v4/MB4-083/dialog-attachment-delivery-20261201/self-review.md",
+      "sha256": "4c74ff1c09d729eb6c16e2034b20676bf888f3a50fe04ce9435ea3adc42e0731",
+      "bytes": 2091
+    },
+    "guard": {
+      "path": ".cache/messagebox-v4/MB4-083/dialog-attachment-delivery-20261201/evidence/guarded-publication.log",
+      "sha256": "e5f809d9ad48b20a45bba3c05a91e9b7613bd908f4d7f20a0f37487b3d9e4e19",
+      "bytes": 148
+    },
+    "verification": {
+      "path": ".cache/messagebox-v4/MB4-083/dialog-attachment-delivery-20261201/evidence/canonical-after.log",
+      "sha256": "6a862c665ac7361134737c6bcb254298b9dc99c124320ad35a1cb11911ffea9d",
+      "bytes": 155
+    },
+    "overlap": "Active exact-path leases and MB4-078 WRITE table checked at review, publication, and canonical verification."
+  },
+  "fixture": {
+    "batch": "052_002",
+    "productionComposition": "Compiled stock AppModule via apps/api/dist/main.js. Stock Nest application context for owning attachment setup.",
+    "compiledBootstrap": [
+      {
+        "path": ".cache/messagebox-v4/MB4-083/dialog-attachment-delivery-20261201/canonical/apps/api/dist/main.js",
+        "sha256": "82b917bba6139e72df8ea871ab3ddcea2cebb2fb4a24c5aca882f1ed01047dc2",
+        "bytes": 2320
+      },
+      {
+        "path": ".cache/messagebox-v4/MB4-083/dialog-attachment-delivery-20261201/canonical/apps/api/dist/app.module.js",
+        "sha256": "bfa2c8dab99cfa5fccd37681b3c7c854d5d4f898ed71943825504f03865ef32e",
+        "bytes": 2407
+      }
+    ],
+    "association": "MessageAttachmentReferencesFacade.record plus Media AttachmentAvailabilityFacade initialize/prepareContent/complete with the immutable binding trigger active.",
+    "database": "Isolated synthetic PostgreSQL 18.6 in Compose network_mode none with zero published ports",
+    "runtime": {
+      "path": ".cache/messagebox-v4/MB4-083/dialog-attachment-delivery-20261201/evidence/canonical-versions.log",
+      "sha256": "1450357f601f034f0892a7e7dfa9ebe814a77d62e1bc63ac0951d87f8b383b10",
+      "bytes": 307
+    },
+    "postgresVersion": {
+      "path": ".cache/messagebox-v4/MB4-083/dialog-attachment-delivery-20261201/evidence/canonical-final/postgres-version.log",
+      "sha256": "a9e7edbc942c337bfed5169f9365401216320d5db7aa46dc3ad065dea708da47",
+      "bytes": 52
+    },
+    "topology": {
+      "path": ".cache/messagebox-v4/MB4-083/dialog-attachment-delivery-20261201/evidence/canonical-final/topology.txt",
+      "sha256": "26d2b890160694bf29149dfb9ad2fb80a1cbb18f744e85469cd3bddaa94bdabd",
+      "bytes": 99
+    },
+    "appliedMigrations": 88,
+    "forcedRlsTables": 68,
+    "migrationInput": {
+      "path": ".cache/messagebox-v4/MB4-020/generated-batch-052_002.json",
+      "sha256": "f42ff2ab6423a8b204f61c36781b8c0d8a9c776090a469615b4472ad35ebeba4",
+      "bytes": 30357
+    },
+    "migrationVerification": {
+      "path": ".cache/messagebox-v4/MB4-083/dialog-attachment-delivery-20261201/canonical/.cache/messagebox-v4/MB4-020/migration-verification-052_002.json",
+      "sha256": "1a7134dc5d774bddf91cb3112bed41bef23cf751758f1c252bcd34613cefb308",
+      "bytes": 68416
+    },
+    "appliedLedger": {
+      "path": ".cache/messagebox-v4/MB4-083/dialog-attachment-delivery-20261201/evidence/canonical-final/ledger.txt",
+      "sha256": "e13bee1167ce704e2df54b3ca9edd646742d051ef1a34d9b31bb62abdc4c47c7",
+      "bytes": 7207
+    },
+    "migrationVerificationComparison": "Byte equality to the accepted canonical 052_002 migration verification receipt.",
+    "cleanup": [
+      {
+        "path": ".cache/messagebox-v4/MB4-083/dialog-attachment-delivery-20261201/evidence/canonical-final/down.log",
+        "sha256": "ec429106b4eba3a35df50a5f890a03aabfcffa5ba7571f0820da205b5c95d9e6",
+        "bytes": 333
+      },
+      {
+        "path": ".cache/messagebox-v4/MB4-083/dialog-attachment-delivery-20261201/evidence/canonical-final/resources-after",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "path": ".cache/messagebox-v4/MB4-083/dialog-attachment-delivery-20261201/evidence/all-resources-after.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    ],
+    "synthetic": true,
+    "providerCalls": 0
+  },
+  "commands": {
+    "initialHostProbe": "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+/prog && hostname && pwd'",
+    "successfulHostProbe": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+/prog && hostname && pwd'",
+    "candidateFinalBuild": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+/prog && /bin/sh .cache/messagebox-v4/MB4-083/dialog-attachment-delivery-20261201/verify.sh candidate build'",
+    "candidateFinalReplay": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+/prog && /bin/sh .cache/messagebox-v4/MB4-083/dialog-attachment-delivery-20261201/verify.sh candidate replay candidate-final'",
+    "candidateOwnedQuality": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+/prog && /bin/sh .cache/messagebox-v4/MB4-083/dialog-attachment-delivery-20261201/verify.sh candidate owned-quality'",
+    "guardedPublicationAndCanonicalReplay": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+/prog && /bin/sh .cache/messagebox-v4/MB4-083/dialog-attachment-delivery-20261201/canonical-run.sh'",
+    "canonicalBuild": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+/prog && /bin/sh .cache/messagebox-v4/MB4-083/dialog-attachment-delivery-20261201/verify.sh canonical build'",
+    "canonicalReplay": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+/prog && env A06_DIAGNOSTIC=0 /bin/sh .cache/messagebox-v4/MB4-083/dialog-attachment-delivery-20261201/verify.sh canonical replay canonical-final'",
+    "canonicalQuality": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+/prog && /bin/sh .cache/messagebox-v4/MB4-083/dialog-attachment-delivery-20261201/verify.sh canonical quality'",
+    "innerQualityTargets": [
+      "make SHELL=/bin/sh check",
+      "make SHELL=/bin/sh mb4-api-check"
+    ],
+    "innerHttpTest": "pnpm --filter @app/api exec vitest run --no-file-parallelism --reporter=verbose test/integration/dialog-attachment-delivery.spec.ts",
+    "publishedHashCheck": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+/prog && python3 .cache/messagebox-v4/MB4-083/dialog-attachment-delivery-20261201/publication.py verify'"
+  },
+  "checks": {
+    "build": {
+      "path": ".cache/messagebox-v4/MB4-083/dialog-attachment-delivery-20261201/evidence/canonical-build.log",
+      "sha256": "16c9ae6354c859e5ce309a541f3f40ddb599c76d4ee502ee195f4164dd1a0770",
+      "bytes": 584
+    },
+    "quality": {
+      "path": ".cache/messagebox-v4/MB4-083/dialog-attachment-delivery-20261201/evidence/canonical-quality.log",
+      "sha256": "37a00866f7fd727ac873cb96176ec41c4a185ff3b53c13b73104fc3e7bc905d4",
+      "bytes": 2026
+    },
+    "qualityTargets": {
+      "check": 0,
+      "mb4-api-check": 0
+    },
+    "ownedQuality": {
+      "path": ".cache/messagebox-v4/MB4-083/dialog-attachment-delivery-20261201/evidence/candidate-owned-quality-final.log",
+      "sha256": "e0a8732175bd78f11ec129b95db4fd52d7f3edb5ddecbec79be95fb64747bb12",
+      "bytes": 2153
+    },
+    "http": {
+      "path": ".cache/messagebox-v4/MB4-083/dialog-attachment-delivery-20261201/evidence/canonical-final/acceptance.log",
+      "sha256": "99fce2b6caef12c0007bf433f63443e41fe4cbfb2c455d82cf3d806e70c9d0f0",
+      "bytes": 12458
+    },
+    "httpStatusCounts": {
+      "200": 16,
+      "201": 2,
+      "206": 2,
+      "400": 1,
+      "403": 6,
+      "404": 10,
+      "409": 3,
+      "416": 1
+    },
+    "cases": [
+      {
+        "name": "reads exact metadata, full bytes, Range, HEAD and invalid Range",
+        "status": "PASS"
+      },
+      {
+        "name": "hides foreign attachments, wrong message associations, tenant B and closed history",
+        "status": "PASS"
+      },
+      {
+        "name": "rejects mixed credentials, cabinet route elevation, HEAD metadata and unapproved selectors",
+        "status": "PASS"
+      },
+      {
+        "name": "checks the exact scope revision after a committed transfer",
+        "status": "PASS"
+      },
+      {
+        "name": "halts a backpressured stream after committed revocation and denies subsequent reads",
+        "status": "PASS"
+      }
+    ],
+    "result": {
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0
+    },
+    "exactCanonicalCommandsExit": {
+      "path": ".cache/messagebox-v4/MB4-083/dialog-attachment-delivery-20261201/evidence/canonical-commands.exit",
+      "sha256": "0c6f67fa019575e121a58f02a323e6b06dc01ff1c27dc9d2f0d47500152ac4cc",
+      "bytes": 179
+    },
+    "readback": [
+      "Metadata returns the exact attachment ID and available state.",
+      "GET returns exact content hash. HEAD returns headers and zero body. Range returns exact bytes. 416 only discloses size after owning authorization.",
+      "Same-tenant foreign attachment/message combinations, tenant B and a closed historical session outside the actor group return 404.",
+      "Mixed Cookie plus dialog bearer, cookie-only dialog entry and bearer cabinet use fail 403. Head metadata and duplicate query are rejected.",
+      "Cabinet cookie content GET/Range/HEAD and cabinet plus dialog history return valid existing responses.",
+      "Real dialog transfer commits scope revision 2. Old or missing revision returns 409. Revision 2 reads successfully.",
+      "A committed integration mapping revoke truncates an in-progress stock stream with ECONNRESET and denies subsequent reads with 403."
+    ]
+  },
+  "incidents": [
+    {
+      "finding": "Default SSH rejected the ownership of /etc/ssh/ssh_config.d/20-systemd-ssh-proxy.conf.",
+      "resolution": "Used the authorized strict direct host profile and verified the host/cwd.",
+      "evidence": {
+        "path": ".cache/messagebox-v4/MB4-083/dialog-attachment-delivery-20261201/evidence/host-cwd.log",
+        "sha256": "f0d0349ae49e6525ff6582380a17f8afcec5536b77368ade7950e6dcf7c9c863",
+        "bytes": 255
+      }
+    },
+    {
+      "run": "candidate01",
+      "finding": "Fixture generated-batch receipt missing from the replay copy.",
+      "resolution": "Copied the existing pinned 052_002 receipt.",
+      "log": {
+        "path": ".cache/messagebox-v4/MB4-083/dialog-attachment-delivery-20261201/evidence/candidate01/migrate.log",
+        "sha256": "28cf982dfdfa1437d7a157d5bf7c7542a9e866df08b4a1d2f28d88e98df6c4b6",
+        "bytes": 891
+      }
+    },
+    {
+      "run": "candidate02",
+      "finding": "Pinned migrator also requires a synthetic runtime-fixture manifest.",
+      "resolution": "Created the manifest for each isolated Compose replay.",
+      "log": {
+        "path": ".cache/messagebox-v4/MB4-083/dialog-attachment-delivery-20261201/evidence/candidate02/migrate.log",
+        "sha256": "779292cdb8bdcfaf02cfb755060f771b1286f3f3d1ea8763248748daf4ba099a",
+        "bytes": 875
+      }
+    },
+    {
+      "run": "candidate03",
+      "finding": "Synthetic account group was missing its account assignment state.",
+      "resolution": "Seeded the existing assignment state before linking groups.",
+      "log": {
+        "path": ".cache/messagebox-v4/MB4-083/dialog-attachment-delivery-20261201/evidence/candidate03/acceptance.log",
+        "sha256": "73bfa0c9d32299e60dbec6adef0026812b16eb3b8daa4b0f07d07a8c5ee26ab9",
+        "bytes": 3871
+      }
+    },
+    {
+      "run": "candidate04",
+      "finding": "Vitest forbids expect.poll outside a test.",
+      "resolution": "Moved stock startup and readiness polling into the isolated Make harness.",
+      "log": {
+        "path": ".cache/messagebox-v4/MB4-083/dialog-attachment-delivery-20261201/evidence/candidate04/acceptance.log",
+        "sha256": "69232f61d4e29ebb44917c1864ca9233823a957afd9882a7ab5e4bd64f5ee107",
+        "bytes": 2832
+      }
+    },
+    {
+      "run": "candidate05",
+      "finding": "Seed placeholder password hash was not an eligible local credential.",
+      "resolution": "Seeded a valid synthetic hash via PasswordCodecAdapter.",
+      "log": {
+        "path": ".cache/messagebox-v4/MB4-083/dialog-attachment-delivery-20261201/evidence/candidate05/acceptance.log",
+        "sha256": "25db0bd90f9711bb7a018f4c8201dae401a8eeb32449f245583848338acd9b31",
+        "bytes": 3779
+      }
+    },
+    {
+      "run": "candidate06",
+      "finding": "Reflect metadata was not resolvable at the monorepo root of the fixture run.",
+      "resolution": "Resolved it from the pinned API package already used by the stock entrypoint.",
+      "log": {
+        "path": ".cache/messagebox-v4/MB4-083/dialog-attachment-delivery-20261201/evidence/candidate06/acceptance.log",
+        "sha256": "5abfc0ef2f65da303df812d512709a90d3c55bb0b8338382ead685e74fc4e026",
+        "bytes": 1574
+      }
+    },
+    {
+      "run": "candidate07",
+      "finding": "A failed initialization had left a PID-derived fixture storage directory.",
+      "resolution": "Used a unique cache directory and registered cleanup before DB seeding.",
+      "log": {
+        "path": ".cache/messagebox-v4/MB4-083/dialog-attachment-delivery-20261201/evidence/candidate07/acceptance.log",
+        "sha256": "8c664256a58131555844670c0cc42ed18d87a3feca73e3d28f8b303846d2a434",
+        "bytes": 629
+      }
+    },
+    {
+      "run": "candidate08",
+      "finding": "The initial implementation returned a private 503 in the candidate and the history projection also failed.",
+      "resolution": "Diagnosed the D03 lock mode, the existing history operation schema, and the fixture attachment binding.",
+      "log": {
+        "path": ".cache/messagebox-v4/MB4-083/dialog-attachment-delivery-20261201/evidence/candidate08/acceptance.log",
+        "sha256": "97df223fb97e4d2046166ab9d926bb594256d579cc47ea8d02de428328bb7bb0",
+        "bytes": 12626
+      }
+    },
+    {
+      "run": "diagnostic02",
+      "finding": "DrizzleDialogEmbed requires T10 exclusive. The history authority rejects media_read in its digest shape, and a message with attachment IDs requires an owning binding proof.",
+      "resolution": "Upgraded only the dialog lane T10, preserved the existing history grant, used the successful 083 harness key-generation pattern and finalized the stock attachment reference.",
+      "log": {
+        "path": ".cache/messagebox-v4/MB4-083/dialog-attachment-delivery-20261201/evidence/diagnostic02/acceptance.log",
+        "sha256": "dd133ebcc75fb9ea5272dbd39ed7a5fc1d985a99e00f4e046f29332dd229beb9",
+        "bytes": 20241
+      }
+    },
+    {
+      "run": "candidate10",
+      "finding": "PostgreSQL 23514 rejects an INSERT with a non-null attachment binding proof.",
+      "resolution": "Seed inserts an unbound message and lets the stock Messaging/Media ports finalize it under existing constraints.",
+      "log": {
+        "path": ".cache/messagebox-v4/MB4-083/dialog-attachment-delivery-20261201/evidence/candidate10/acceptance.log",
+        "sha256": "38f8f98c25ca0bbddc25f15d2a0e5378a4fdd724dca85e1076566cd905fbc08c",
+        "bytes": 1546
+      }
+    },
+    {
+      "finding": "The first copied quality workspace lacked the Make verification include.",
+      "resolution": "Included the canonical docker verification recipes in the workspace snapshot.",
+      "log": {
+        "path": ".cache/messagebox-v4/MB4-083/dialog-attachment-delivery-20261201/evidence/candidate-quality-01.log",
+        "sha256": "cd90d66ad8f33597781897f9a5a3a8802f374f955d8186ea711db8292c14e70a",
+        "bytes": 166
+      }
+    },
+    {
+      "finding": "The diagnostic and candidate09 preflight saw the same-lane ephemeral quality container.",
+      "resolution": "Separated the diagnostic and quality Compose projects while keeping the clean-resource preflight.",
+      "logs": [
+        {
+          "path": ".cache/messagebox-v4/MB4-083/dialog-attachment-delivery-20261201/evidence/diagnostic01/resources-before",
+          "sha256": "08d064655c9cba744c93ebf7c9102844a931d6be182b39a643559fde91239f46",
+          "bytes": 13
+        },
+        {
+          "path": ".cache/messagebox-v4/MB4-083/dialog-attachment-delivery-20261201/evidence/candidate09/resources-before",
+          "sha256": "08d064655c9cba744c93ebf7c9102844a931d6be182b39a643559fde91239f46",
+          "bytes": 13
+        }
+      ]
+    },
+    {
+      "finding": "Intermediate full lint reported function complexity, test naming, unavailable global header type and file size.",
+      "resolution": "Split validation by concern, removed unnecessary void-return abstraction and passed strict scope checks.",
+      "log": {
+        "path": ".cache/messagebox-v4/MB4-083/dialog-attachment-delivery-20261201/evidence/candidate-quality-02.log",
+        "sha256": "d0cde024110bbfb6f33eb7266a60e5d74b1595d3530689a7704209c1089fe119",
+        "bytes": 3803
+      }
+    }
+  ],
+  "reproduction": [
+    {
+      "path": ".cache/messagebox-v4/MB4-083/dialog-attachment-delivery-20261201/canonical-run.sh",
+      "sha256": "06391d0d231fa728905904093af1a3d139475719d19f13b61f97b93daec5e12b",
+      "bytes": 1253
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-083/dialog-attachment-delivery-20261201/publication.py",
+      "sha256": "27b365a3b3e777e10448764ea97d9f0f81d3d7734f93259491bd27dafa07e415",
+      "bytes": 5513
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-083/dialog-attachment-delivery-20261201/freeze.sh",
+      "sha256": "1378966a16884f6af8a7e9b78772f06d10b5247e360213390ceab92ced2d573d",
+      "bytes": 1075
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-083/dialog-attachment-delivery-20261201/verify.sh",
+      "sha256": "df19bd7ae4e9118587ec76aad6e9771bbd283a37bb358c6a7297d6b4b71033b3",
+      "bytes": 4523
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-083/dialog-attachment-delivery-20261201/fixture.compose.yaml",
+      "sha256": "0b2ff01fcc298f38df768a3faddd13219c5d547b441c4f66fe90c57a116782b1",
+      "bytes": 1504
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-083/dialog-attachment-delivery-20261201/fixture.mk",
+      "sha256": "b70a2abb12daabbb5af1c3aeaf3873ceb029cbe9df6d48522e82a3b17a1fdd55",
+      "bytes": 902
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-083/dialog-attachment-delivery-20261201/run-stock.sh",
+      "sha256": "0ee46e0d9e2bb9ec8d5226668ce1ef330653712e21ab7b858bf82d9cbd92da90",
+      "bytes": 1683
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-083/dialog-attachment-delivery-20261201/seed-fixture.mjs",
+      "sha256": "45936fd854deec3f783a9af6038f821ae6e161ff778d27b42f8cd959a89fc91c",
+      "bytes": 10174
+    }
+  ],
+  "logs": ".cache/messagebox-v4/MB4-083/dialog-attachment-delivery-20261201",
+  "remainingScope": [
+    "Full MB4-083 and the remainder of A06 including other operations and nested resource types.",
+    "A13/A14 browser acceptance and existing downstream browser/native ownership.",
+    "Status, queue, registry and dashboard coordination."
+  ],
+  "externalOperations": {
+    "providerTraffic": false,
+    "productionOrRealAccountsData": false,
+    "deployOrCutover": false,
+    "gitCommitPushReset": false,
+    "newPackageMigrationOrLocaleChange": false,
+    "browserOrNativeExecution": false,
+    "delegation": false
+  },
+  "playbookV3_1": "Absent in parent project and prog"
+}

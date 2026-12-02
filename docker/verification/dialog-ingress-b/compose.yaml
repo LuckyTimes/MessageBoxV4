@@ -1,0 +1,108 @@
+# Test services only. The runner selects a closed subset of the resolved Compose model.
+x-tools: &tools
+  image: sha256:6d00ca9c1018b4f1cc45e11bb27439472e62c9fba9682a8a3b2f931b21c9fb53
+  platform: linux/amd64
+  pull_policy: never
+  user: '${HOST_UID}:${HOST_GID}'
+  working_dir: /workspace
+  environment:
+    HOME: /workspace/.cache/tools/home
+    XDG_CACHE_HOME: /workspace/.cache/tools/cache
+    TMPDIR: /workspace/.cache/tools/tmp
+
+services:
+  tools: !override
+    <<: *tools
+    network_mode: none
+    volumes: [.:/workspace]
+
+  assets:
+    <<: *tools
+    network_mode: none
+    volumes:
+      - .:/workspace:ro
+      - '${DIALOG_INGRESS_INPUT_DIR}:/tls'
+
+  migrate:
+    <<: *tools
+    network_mode: service:dialog-db
+    volumes: [.:/workspace]
+
+  verify:
+    <<: *tools
+    networks: [dialog-edge, dialog-test-browser, dialog-test-db]
+    volumes:
+      - .:/workspace:ro
+      - '${DIALOG_INGRESS_INPUT_DIR}/fixture.crt:/tls/fixture.crt:ro'
+      - '${DIALOG_RUN}/checks:/evidence'
+
+  fault:
+    <<: *tools
+    profiles: [dialog-fixture-fault]
+    read_only: true
+    command: [node, docker/verification/dialog-ingress-b/fault.mjs]
+    volumes:
+      - ./docker/verification/dialog-ingress-b/fault.mjs:/workspace/docker/verification/dialog-ingress-b/fault.mjs:ro
+    networks:
+      dialog-validation-hop:
+        aliases: [dialog-frame-validator]
+
+  dialog-db:
+    command:
+      [postgres, -c, 'port=15433', -c, 'log_parameter_max_length=0', -c, 'log_line_prefix=%a %u ']
+    networks:
+      dialog-test-db: {}
+
+  browser:
+    build: !reset null
+    profiles: !override [dialog-ingress-b]
+    entrypoint:
+      [
+        /opt/messagebox-node/bin/node,
+        /workspace/docker/verification/dialog-ingress-b/browser.mjs,
+        serve,
+      ]
+    command: []
+    environment: !override
+      HOME: /run/browser/home
+      XDG_CACHE_HOME: /run/browser/cache
+      XDG_CONFIG_HOME: /run/browser/config
+      XDG_RUNTIME_DIR: /run/browser/runtime
+      TMPDIR: /tmp
+      PLAYWRIGHT_BROWSERS_PATH: /ms-playwright
+    volumes: !override
+      - ./docker/verification/dialog-ingress-b/browser.mjs:/workspace/docker/verification/dialog-ingress-b/browser.mjs:ro
+      - ./apps/web/node_modules:/workspace/apps/web/node_modules:ro
+      - ./node_modules:/workspace/node_modules:ro
+      - '${DIALOG_INGRESS_INPUT_DIR}/fixture.crt:/tls/fixture.crt:ro'
+      - '${DIALOG_RUN}/browser:/run/browser'
+      - '${DIALOG_RUN}/browser/tmp:/tmp'
+    healthcheck:
+      test:
+        [
+          CMD,
+          /opt/messagebox-node/bin/node,
+          -e,
+          "const s=require('node:net').connect(9222,'127.0.0.1');s.once('connect',()=>s.end());s.once('error',()=>process.exitCode=1)",
+        ]
+      interval: 1s
+      timeout: 2s
+      retries: 25
+    networks: !override [dialog-edge, dialog-test-browser]
+
+  cert:
+    image: sha256:208be842b5472d41448ac8d54391719046cfd3c3fa9e84a5bd9e3cf71fea89b3
+    platform: linux/amd64
+    pull_policy: never
+    network_mode: none
+    entrypoint: []
+    user: '${HOST_UID}:${HOST_GID}'
+    working_dir: /tls
+    volumes:
+      - '${DIALOG_INGRESS_INPUT_DIR}:/tls'
+
+networks:
+  dialog-test-db:
+    internal: true
+  dialog-test-browser:
+    internal: true

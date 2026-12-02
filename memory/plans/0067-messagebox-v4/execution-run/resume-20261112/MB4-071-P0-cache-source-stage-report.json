@@ -1,0 +1,193 @@
+{
+  "task": "MB4-071",
+  "status": "P0_CACHE_SOURCE_STAGED_REQUIRES_ROOT_REVIEW_NO_RUNTIME_OR_PRIMARY_APPLY",
+  "at": "2026-11-12T15:38:36.302595+00:00",
+  "agent": "/root/mb4_071",
+  "sshHost": "taskstree-local",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "actualModelAttestation": "not_available",
+  "go": {
+    "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-071-P0-cache-source-stage-go.json",
+    "sha256": "f9f3c4093294332078a0678693c645b211e138be52f88e7e2c439dde7e77ff83",
+    "bytes": 4197
+  },
+  "preflight": {
+    "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-071-readonly-preflight.json",
+    "sha256": "46386c2045ef502dee8323dec0597941253162c28a21153379b43ebe5742905f",
+    "bytes": 31898
+  },
+  "instructions": {
+    "hostnamePwdIndependentlyRechecked": true,
+    "homeAgents": {
+      "path": "/home/vladimir/AGENTS.md",
+      "sha256": "f953a4ac70d23cbfffe2397e2d1d871192e6a35938d00ef96086722fd1ab8fa1",
+      "bytes": 20928
+    },
+    "progAgents": {
+      "path": "prog/AGENTS.md",
+      "sha256": "8238291d5d17f7565f19b4fc86ba0f4ded887d0c81bcf617641dab54ee27c1a6",
+      "bytes": 6404
+    },
+    "permanentRulesPreserved": true,
+    "shell": "/bin/sh",
+    "login": false,
+    "allProjectOperations": "Direct SSH with verified absolute root cd only. All staged files and this report stay in project on local. No VM project work/materials, Bash, auth transfer, extra sandbox or delegation.",
+    "playbook": "Absent root v3/v3.1 as independently verified in preflight; no substituted foreign rules."
+  },
+  "files": [
+    {
+      "primaryPath": "prog/apps/web/src/shared/api/http-client.ts",
+      "before": {
+        "path": "prog/apps/web/src/shared/api/http-client.ts",
+        "sha256": "aa965ec0dd94824540988bd983c38cc3d65a7f5174da53a6433ca13543596066",
+        "bytes": 6139
+      },
+      "staged": {
+        "path": "prog/.cache/messagebox-v4/MB4-071/resume-20261112/P0-stage/prog/apps/web/src/shared/api/http-client.ts",
+        "sha256": "59f97829e0270df55bec9e68098635e193e84f873879ac90f4066a4ac2a5ec8f",
+        "bytes": 7858
+      },
+      "physicalLines": 222,
+      "diff": "--- prog/apps/web/src/shared/api/http-client.ts\n+++ prog/.cache/messagebox-v4/MB4-071/resume-20261112/P0-stage/prog/apps/web/src/shared/api/http-client.ts\n@@ -1,3 +1,5 @@\n+import { decodeContactResponse } from './contact-json';\n+import type { ContactResponse, ContactResponseKind } from './contact-json';\n import { MessageBoxApiError } from '@app/contracts';\n import type { z } from 'zod';\n \n@@ -173,3 +175,48 @@\n   if (response.status !== 204 || text !== '') throw new HttpFailure('protocol', response.status);\n   ensureCurrent(options.scope, options.signal);\n }\n+\n+const contactMethods = { list: 'GET', created: 'POST', details: 'GET' } as const;\n+const contactPaths = {\n+  list: /^\\/v1\\/contacts(?:\\?[^#]*)?$/,\n+  created: /^\\/v1\\/contacts$/,\n+  details: /^\\/v1\\/contacts\\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i,\n+} as const;\n+\n+function assertContactRoute(options: RequestOptions & { responseKind: ContactResponseKind }): void {\n+  const method = options.method ?? 'GET';\n+  if (method !== contactMethods[options.responseKind]) throw new HttpFailure('configuration');\n+  if (!contactPaths[options.responseKind].test(options.endpoint)) {\n+    throw new HttpFailure('configuration');\n+  }\n+  if (options.responseKind !== 'created' && options.body !== undefined) {\n+    throw new HttpFailure('configuration');\n+  }\n+}\n+\n+function contactResponse(\n+  response: Response,\n+  text: string,\n+  kind: ContactResponseKind,\n+): ContactResponse {\n+  if (!response.headers.get('content-type')?.split(';')[0]?.trim().endsWith('/json')) {\n+    throw new HttpFailure('protocol', response.status);\n+  }\n+  try {\n+    return decodeContactResponse(text, kind);\n+  } catch {\n+    throw new HttpFailure('protocol', response.status);\n+  }\n+}\n+\n+export async function requestContactJson(\n+  options: RequestOptions & { responseKind: ContactResponseKind },\n+): Promise<ContactResponse> {\n+  assertContactRoute(options);\n+  const response = await receive(options);\n+  const text = await readText(response, options);\n+  rejectError(response, text);\n+  const result = contactResponse(response, text, options.responseKind);\n+  ensureCurrent(options.scope, options.signal);\n+  return result;\n+}\n"
+    },
+    {
+      "primaryPath": "prog/apps/web/src/shared/api/index.ts",
+      "before": {
+        "path": "prog/apps/web/src/shared/api/index.ts",
+        "sha256": "8f4e511f1c5448c01c42e26c108742148a0397dc56bd7ba4466db41ee5721b5c",
+        "bytes": 148
+      },
+      "staged": {
+        "path": "prog/.cache/messagebox-v4/MB4-071/resume-20261112/P0-stage/prog/apps/web/src/shared/api/index.ts",
+        "sha256": "db08aa40d7800ad726c426edd6aefdf1a871c2312b5444692ae90fdb6d2c6be0",
+        "bytes": 276
+      },
+      "physicalLines": 4,
+      "diff": "--- prog/apps/web/src/shared/api/index.ts\n+++ prog/.cache/messagebox-v4/MB4-071/resume-20261112/P0-stage/prog/apps/web/src/shared/api/index.ts\n@@ -1,2 +1,4 @@\n export { HttpFailure, requestJson, requestEmpty } from './http-client';\n export type { AccessScope, Credentials, FailureKind } from './http-client';\n+export { requestContactJson } from './http-client';\n+export type { ContactResponse, ContactResponseKind } from './contact-json';\n"
+    },
+    {
+      "primaryPath": "prog/apps/web/src/shared/api/contact-json.ts",
+      "before": {
+        "exists": false
+      },
+      "staged": {
+        "path": "prog/.cache/messagebox-v4/MB4-071/resume-20261112/P0-stage/prog/apps/web/src/shared/api/contact-json.ts",
+        "sha256": "32f2319f2ec967684b0af5fec13757facb2ae5b1f72a38d57f489d69ccc10ed3",
+        "bytes": 5622
+      },
+      "physicalLines": 151,
+      "diff": "--- prog/apps/web/src/shared/api/contact-json.ts\n+++ prog/.cache/messagebox-v4/MB4-071/resume-20261112/P0-stage/prog/apps/web/src/shared/api/contact-json.ts\n@@ -0,0 +1,151 @@\n+import {\n+  MessageBoxContactDetailsResponse,\n+  MessageBoxContactListResponse,\n+  MessageBoxContactResponse,\n+  MessageBoxCreatedContactResponse,\n+} from '@app/contracts';\n+import { z } from 'zod';\n+\n+export type ContactResponseKind = 'list' | 'created' | 'details';\n+type ContactView<T> = Readonly<{ metadata: T; phonesJson: string }>;\n+const listMetadata = MessageBoxContactListResponse.omit({ items: true });\n+const contactMetadata = MessageBoxContactResponse.omit({ phones: true }).strict();\n+const createdMetadata = MessageBoxCreatedContactResponse.omit({ phones: true });\n+const detailsMetadata = MessageBoxContactDetailsResponse.omit({ phones: true });\n+\n+export type ContactResponse =\n+  | Readonly<{\n+      kind: 'list';\n+      items: readonly ContactView<z.infer<typeof contactMetadata>>[];\n+      nextCursor: string | null;\n+    }>\n+  | Readonly<{ kind: 'created'; contact: ContactView<z.infer<typeof createdMetadata>> }>\n+  | Readonly<{ kind: 'details'; contact: ContactView<z.infer<typeof detailsMetadata>> }>;\n+\n+class NumericLexeme {\n+  readonly source: string;\n+\n+  constructor(source: string) {\n+    this.source = source;\n+  }\n+}\n+\n+type ExactJson =\n+  | null\n+  | boolean\n+  | string\n+  | NumericLexeme\n+  | ExactJson[]\n+  | { readonly [key: string]: ExactJson };\n+\n+const numberSource = z.object({\n+  source: z.string().regex(/^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$/),\n+});\n+\n+// The installed JSON.parse type declares two parameters; the native optional\n+// third argument is unknown until validated. Missing native support is an error.\n+function preserveNumber(_key: string, value: unknown, context?: unknown): unknown {\n+  if (typeof value !== 'number') return value;\n+  return new NumericLexeme(numberSource.parse(context).source);\n+}\n+\n+function isRecord(value: ExactJson): value is { readonly [key: string]: ExactJson } {\n+  return value !== null && typeof value === 'object' &&\n+    !Array.isArray(value) && !(value instanceof NumericLexeme);\n+}\n+\n+function jsonTree(value: unknown): ExactJson {\n+  if (value === null || typeof value === 'string' || typeof value === 'boolean') return value;\n+  if (value instanceof NumericLexeme) return value;\n+  if (Array.isArray(value)) return value.map((item: unknown) => jsonTree(item));\n+  if (typeof value === 'object') {\n+    const result: Record<string, ExactJson> = {};\n+    for (const [key, item] of Object.entries(value)) {\n+      Object.defineProperty(result, key, {\n+        value: jsonTree(item), enumerable: true, configurable: true, writable: true,\n+      });\n+    }\n+    return result;\n+  }\n+  throw new TypeError('Invalid contact JSON.');\n+}\n+\n+function stringifyExact(value: ExactJson): string {\n+  if (value instanceof NumericLexeme) return value.source;\n+  if (Array.isArray(value)) return '[' + value.map(stringifyExact).join(',') + ']';\n+  if (isRecord(value)) {\n+    const entries = Object.entries(value).map(([key, item]) =>\n+      JSON.stringify(key) + ':' + stringifyExact(item));\n+    return '{' + entries.join(',') + '}';\n+  }\n+  return JSON.stringify(value);\n+}\n+\n+function metadataInteger(source: string): number {\n+  const number = Number(source);\n+  if (!Number.isSafeInteger(number)) throw new TypeError('Invalid contact metadata.');\n+  const [significand, exponent] = source.split(/[eE]/);\n+  if (significand === undefined) throw new TypeError('Invalid contact metadata.');\n+  const coefficient = significand.replace(/[-.]/g, '').replace(/^0+/, '');\n+  const significant = coefficient.replace(/0+$/, '');\n+  if (significant === '') return number;\n+  const fractionLength = significand.split('.')[1]?.length ?? 0;\n+  const power = Number(exponent ?? '0') - fractionLength + coefficient.length - significant.length;\n+  const expected = String(Math.abs(number));\n+  if (power < 0 || power !== expected.length - significant.length) {\n+    throw new TypeError('Invalid contact metadata.');\n+  }\n+  if (significant + '0'.repeat(power) !== expected) {\n+    throw new TypeError('Invalid contact metadata.');\n+  }\n+  return number;\n+}\n+\n+function ordinaryMetadata(value: ExactJson): unknown {\n+  if (value instanceof NumericLexeme) {\n+    return metadataInteger(value.source);\n+  }\n+  if (Array.isArray(value)) return value.map(ordinaryMetadata);\n+  if (isRecord(value)) {\n+    return Object.fromEntries(Object.entries(value).map(([key, item]) =>\n+      [key, ordinaryMetadata(item)]));\n+  }\n+  return value;\n+}\n+\n+function readContact<T>(value: ExactJson, schema: z.ZodType<T>): ContactView<T> {\n+  if (!isRecord(value)) throw new TypeError('Invalid contact row.');\n+  const { phones, ...metadata } = value;\n+  if (phones === undefined || (!Array.isArray(phones) && !isRecord(phones))) {\n+    throw new TypeError('Invalid contact phones.');\n+  }\n+  return {\n+    metadata: schema.parse(ordinaryMetadata(metadata)),\n+    phonesJson: stringifyExact(phones),\n+  };\n+}\n+\n+function readList(value: ExactJson): ContactResponse {\n+  if (!isRecord(value)) throw new TypeError('Invalid contacts list.');\n+  const { items, ...metadata } = value;\n+  if (!Array.isArray(items)) throw new TypeError('Invalid contacts list.');\n+  const parsed = listMetadata.parse(ordinaryMetadata(metadata));\n+  return {\n+    kind: 'list',\n+    items: items.map((item) => readContact(item, contactMetadata)),\n+    nextCursor: parsed.next_cursor,\n+  };\n+}\n+\n+export function decodeContactResponse(text: string, kind: ContactResponseKind): ContactResponse {\n+  const parsed: unknown = JSON.parse(text, preserveNumber);\n+  const tree = jsonTree(parsed);\n+  switch (kind) {\n+    case 'list':\n+      return readList(tree);\n+    case 'created':\n+      return { kind, contact: readContact(tree, createdMetadata) };\n+    case 'details':\n+      return { kind, contact: readContact(tree, detailsMetadata) };\n+  }\n+}\n"
+    },
+    {
+      "primaryPath": "prog/apps/web/src/shared/api/contact-json.spec.ts",
+      "before": {
+        "exists": false
+      },
+      "staged": {
+        "path": "prog/.cache/messagebox-v4/MB4-071/resume-20261112/P0-stage/prog/apps/web/src/shared/api/contact-json.spec.ts",
+        "sha256": "f85c171e717bdc97a15b19d553d92aa938855fabe4c79dc0d879b973425edfcc",
+        "bytes": 10645
+      },
+      "physicalLines": 238,
+      "diff": "--- prog/apps/web/src/shared/api/contact-json.spec.ts\n+++ prog/.cache/messagebox-v4/MB4-071/resume-20261112/P0-stage/prog/apps/web/src/shared/api/contact-json.spec.ts\n@@ -0,0 +1,238 @@\n+import { MessageBoxLivenessResponse } from '@app/contracts';\n+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';\n+import { decodeContactResponse } from './contact-json';\n+import type { ContactResponseKind } from './contact-json';\n+import { requestContactJson, requestJson } from './http-client';\n+\n+const id = '00000000-0000-4000-8000-000000000001';\n+const fetchMock = vi.fn<typeof fetch>();\n+const nativeParse: (\n+  text: string,\n+  reviver?: (key: string, value: unknown) => unknown,\n+) => unknown = JSON.parse;\n+const row = '\"id\":\"' + id + '\",\"display_name\":\"Контакт\"';\n+\n+function created(phones: string): string {\n+  return '{' + row + ',\"phones\":' + phones + ',\"identities\":[]}';\n+}\n+\n+function details(phones: string, version = '1'): string {\n+  return '{' + row + ',\"phones\":' + phones +\n+    ',\"current_group_id\":null,\"subject_version\":' + version +\n+    ',\"assignment_version\":2,\"dialog_generation\":3,\"conversations\":[],' +\n+    '\"responsibility\":null,\"history_visibility\":{' +\n+    '\"policy\":\"current-and-historical-v1\",\"rule\":\"current-subject-and-historical-groups\"}}';\n+}\n+\n+function options(kind: ContactResponseKind = 'details') {\n+  const common = {\n+    endpoint: kind === 'details' ? '/v1/contacts/' + id : '/v1/contacts',\n+    responseKind: kind,\n+    scope: { identity: 'synthetic-A', signal: new AbortController().signal },\n+    credentials: { mode: 'local', csrf: 'synthetic-csrf' } as const,\n+  };\n+  return kind === 'created'\n+    ? { ...common, method: 'POST' as const, body: { display_name: 'Контакт', phones: ['+7900'] } }\n+    : common;\n+}\n+\n+function response(text: string, status = 200): Response {\n+  return new Response(text, { status, headers: { 'Content-Type': 'application/json' } });\n+}\n+\n+beforeEach(() => {\n+  vi.stubGlobal('window', { location: { origin: 'https://example.test' } });\n+  vi.stubGlobal('fetch', fetchMock);\n+});\n+afterEach(() => {\n+  vi.restoreAllMocks();\n+  vi.unstubAllGlobals();\n+  fetchMock.mockReset();\n+});\n+\n+describe('exact contact phone representation', () => {\n+  it('preserves signed int64, decimals, exponents and nested empty container types', () => {\n+    const phones = '[9223372036854775807,-9223372036854775808,1.0000000000000001,' +\n+      '1e400,1E-9,-0,[],{},{\"a\":[true,false,null,\"+7900\"]}]';\n+    const result = decodeContactResponse(details(phones), 'details');\n+    expect(result.kind).toBe('details');\n+    if (result.kind !== 'details') throw new Error('Expected details');\n+    expect(result.contact.phonesJson).toBe(phones);\n+    expect(result.contact.metadata.subject_version).toBe(1);\n+    expect(result.contact.metadata.responsibility).toBeNull();\n+    expect(result.contact.metadata).not.toHaveProperty('phones');\n+  });\n+\n+  it('keeps escaped keys and strings as plain JSON text without HTML interpretation', () => {\n+    const result = decodeContactResponse(created('{\"a\\\\\\\"b\":\"</script>\\\\n\\\\u0410\",\"n\":9007199254740993}'), 'created');\n+    if (result.kind !== 'created') throw new Error('Expected created');\n+    expect(result.contact.phonesJson).toBe('{\"a\\\\\"b\":\"</script>\\\\nА\",\"n\":9007199254740993}');\n+  });\n+\n+  it('uses native last-key semantics and preserves an own __proto__ data property', () => {\n+    const phones = '{\"n\":1,\"n\":9007199254740993,\"__proto__\":{\"p\":-9223372036854775808}}';\n+    const result = decodeContactResponse(created(phones), 'created');\n+    if (result.kind !== 'created') throw new Error('Expected created');\n+    expect(result.contact.phonesJson).toBe('{\"n\":9007199254740993,\"__proto__\":{\"p\":-9223372036854775808}}');\n+    expect(Object.prototype).not.toHaveProperty('p');\n+  });\n+\n+  it('validates the complete list envelope and preserves independent row representations', () => {\n+    const text = '{\"items\":[' + created('[9007199254740993]') + ',' +\n+      created('{\"n\":9007199254740995}') + '],\"next_cursor\":\"opaque\"}';\n+    const result = decodeContactResponse(text, 'list');\n+    if (result.kind !== 'list') throw new Error('Expected list');\n+    expect(result.nextCursor).toBe('opaque');\n+    expect(result.items.map((item) => item.phonesJson)).toEqual([\n+      '[9007199254740993]', '{\"n\":9007199254740995}',\n+    ]);\n+  });\n+});\n+\n+describe('nested historical phone data', () => {\n+  it('preserves deep phone data without charging metadata envelope depth to the phone value', () => {\n+    const phones = '['.repeat(512) + '9007199254740993' + ']'.repeat(512);\n+    const result = decodeContactResponse(created(phones), 'created');\n+    if (result.kind !== 'created') throw new Error('Expected created');\n+    expect(result.contact.phonesJson).toBe(phones);\n+  });\n+});\n+\n+describe('metadata and JSON admission', () => {\n+  it.each(['9007199254740993', '1.0000000000000001', '1e-400', '1.5'])(\n+    'rejects inexact or invalid metadata version %s instead of rounding it',\n+    (version) => {\n+      expect(() => decodeContactResponse(details('[]', version), 'details')).toThrow();\n+    },\n+  );\n+\n+  it('accepts an exactly integral alternate numeric spelling in metadata', () => {\n+    const result = decodeContactResponse(details('[]', '1.00e0'), 'details');\n+    if (result.kind !== 'details') throw new Error('Expected details');\n+    expect(result.contact.metadata.subject_version).toBe(1);\n+  });\n+\n+  it.each(['null', 'true', '\"phone\"', '123'])(\n+    'rejects a scalar phones root %s',\n+    (phones) => {\n+      expect(() => decodeContactResponse(created(phones), 'created')).toThrow();\n+    },\n+  );\n+\n+  it.each(['{', '{\"items\":[],\"next_cursor\":null,\"extra\":1}', '{\"items\":null,\"next_cursor\":null}'])(\n+    'rejects malformed or invalid list envelope %s',\n+    (text) => {\n+      expect(() => decodeContactResponse(text, 'list')).toThrow();\n+    },\n+  );\n+});\n+\n+describe('contact-only HTTP admission', () => {\n+  it('uses the actual transport fences and returns exact details phone text', async () => {\n+    fetchMock.mockResolvedValue(response(details('[9007199254740993]')));\n+    const result = await requestContactJson(options());\n+    if (result.kind !== 'details') throw new Error('Expected details');\n+    expect(result.contact.phonesJson).toBe('[9007199254740993]');\n+    expect(fetchMock).toHaveBeenCalledWith(\n+      new URL('https://example.test/api/v1/contacts/' + id),\n+      expect.objectContaining({ credentials: 'same-origin', redirect: 'error' }),\n+    );\n+  });\n+\n+  it('sends one genuine local create request with CSRF and preserves the returned id', async () => {\n+    fetchMock.mockResolvedValue(response(created('[\"+7900\"]'), 201));\n+    const result = await requestContactJson(options('created'));\n+    if (result.kind !== 'created') throw new Error('Expected created');\n+    expect(result.contact.metadata.id).toBe(id);\n+    expect(fetchMock).toHaveBeenCalledTimes(1);\n+    const init = fetchMock.mock.calls[0]?.[1];\n+    expect(init?.method).toBe('POST');\n+    expect(new Headers(init?.headers).get('X-CSRF-Token')).toBe('synthetic-csrf');\n+    expect(new Headers(init?.headers).has('Authorization')).toBe(false);\n+    expect(init?.body).toBe('{\"display_name\":\"Контакт\",\"phones\":[\"+7900\"]}');\n+  });\n+\n+  it.each(['/v1/probe', '/v1/contacts/../other', '/v1/contacts/' + id + '?extra=1'])(\n+    'rejects a mismatched contact route %s before dispatch',\n+    async (endpoint) => {\n+      await expect(requestContactJson({ ...options(), endpoint }))\n+        .rejects.toMatchObject({ kind: 'configuration' });\n+      expect(fetchMock).not.toHaveBeenCalled();\n+    },\n+  );\n+\n+  it('rejects a missing local write CSRF without dispatch', async () => {\n+    await expect(requestContactJson({ ...options('created'), credentials: { mode: 'local' } }))\n+      .rejects.toMatchObject({ kind: 'closed' });\n+    expect(fetchMock).not.toHaveBeenCalled();\n+  });\n+});\n+\n+describe('cancellation and safe failures', () => {\n+  it('rejects a late response even if fetch ignores scope cancellation', async () => {\n+    const controller = new AbortController();\n+    fetchMock.mockImplementation(() => {\n+      controller.abort();\n+      return Promise.resolve(response(details('[]')));\n+    });\n+    await expect(requestContactJson({\n+      ...options(), scope: { identity: 'A', signal: controller.signal },\n+    })).rejects.toMatchObject({ kind: 'cancelled' });\n+  });\n+\n+  it('rejects scope retirement while the response body is being consumed', async () => {\n+    const controller = new AbortController();\n+    const value = response(details('[]'));\n+    vi.spyOn(value, 'text').mockImplementation(() => {\n+      controller.abort();\n+      return Promise.resolve(details('[]'));\n+    });\n+    fetchMock.mockResolvedValue(value);\n+    await expect(requestContactJson({\n+      ...options(), scope: { identity: 'A', signal: controller.signal },\n+    })).rejects.toMatchObject({ kind: 'cancelled' });\n+  });\n+\n+  it('keeps only the safe standard error code and never the raw server message', async () => {\n+    fetchMock.mockResolvedValue(response('{\"error\":{\"code\":\"ACCESS_DENIED\",' +\n+      '\"message\":\"unsafe detail\",\"correlationId\":\"' + id + '\"}}', 403));\n+    await expect(requestContactJson(options())).rejects.toMatchObject({\n+      kind: 'http', status: 403, code: 'ACCESS_DENIED', message: 'Запрос не выполнен.',\n+    });\n+  });\n+\n+  it('does not replay a nonidempotent create after a network failure', async () => {\n+    fetchMock.mockRejectedValue(new TypeError('synthetic network failure'));\n+    await expect(requestContactJson(options('created'))).rejects.toMatchObject({ kind: 'network' });\n+    expect(fetchMock).toHaveBeenCalledTimes(1);\n+  });\n+});\n+\n+describe('native capability and unaffected generic requests', () => {\n+  it('fails closed if JSON.parse does not supply native numeric source context', async () => {\n+    vi.spyOn(JSON, 'parse').mockImplementation((text, reviver) => {\n+      const wrapped = (key: string, value: unknown): unknown => {\n+        const transformed: unknown = reviver?.(key, value);\n+        return transformed;\n+      };\n+      const parsed: unknown = nativeParse(text, reviver ? wrapped : undefined);\n+      return parsed;\n+    });\n+    fetchMock.mockResolvedValue(response(details('[9007199254740993]')));\n+    await expect(requestContactJson(options())).rejects.toMatchObject({ kind: 'protocol' });\n+  });\n+\n+  it('rejects non-JSON success content as a safe protocol failure', async () => {\n+    fetchMock.mockResolvedValue(new Response('<html/>', {\n+      headers: { 'Content-Type': 'text/html' },\n+    }));\n+    await expect(requestContactJson(options())).rejects.toMatchObject({ kind: 'protocol' });\n+  });\n+\n+  it('keeps the existing generic JSON contract path unchanged', async () => {\n+    fetchMock.mockResolvedValue(response('{\"status\":\"ok\"}'));\n+    await expect(requestJson({\n+      ...options(), endpoint: '/v1/probe', schema: MessageBoxLivenessResponse,\n+    })).resolves.toEqual({ status: 'ok' });\n+  });\n+});\n"
+    }
+  ],
+  "mechanicalMetadataChecks": {
+    "primaryHttpAndIndexBeforeHashesUnchanged": true,
+    "newPrimaryDecoderAndSpecStillAbsent": true,
+    "genericHttpImplementation": "Entire original http-client.ts byte sequence preserved verbatim after two new import lines, before appended contact-only constants/functions. Existing requestJson/requestEmpty/helpers not edited.",
+    "publicIndex": "Original two exports preserved verbatim, append requestContactJson and contact result/selector types.",
+    "physicalLineLimit": "All four staged source paths <=300 physical lines. Formatter/typecheck/lint not run; postformatter line limits still require checking.",
+    "extraHelperPathsWritten": [],
+    "actualStageFiles": [
+      "prog/.cache/messagebox-v4/MB4-071/resume-20261112/P0-stage/prog/apps/web/src/shared/api/contact-json.spec.ts",
+      "prog/.cache/messagebox-v4/MB4-071/resume-20261112/P0-stage/prog/apps/web/src/shared/api/contact-json.ts",
+      "prog/.cache/messagebox-v4/MB4-071/resume-20261112/P0-stage/prog/apps/web/src/shared/api/http-client.ts",
+      "prog/.cache/messagebox-v4/MB4-071/resume-20261112/P0-stage/prog/apps/web/src/shared/api/index.ts"
+    ]
+  },
+  "design": {
+    "publicTransport": "requestContactJson accepts only responseKind=list|created|details; returns discriminated contact result. Fixed route+method admissions reject arbitrary endpoint/detail query/body-on-read before credential dispatch. No arbitrary schema/decoder callback public extension.",
+    "wireAndAuthority": "Existing receive/readText/rejectError helpers preserve actual same-origin/credential/redirect/header/abort/error envelope guards. New decode runs only for successful application/json content and final scope recheck occurs after it. No caller-supplied tenant/actor/role or synthetic grant.",
+    "privateRepresentation": "Each contact has metadata parsed through real public response schema with phones omitted, and phonesJson plain JSON text. It does not pretend historical int64 is an exact JS number or original MessageBoxContactPhones value. No HTML rendering provided; future feature must render phonesJson as plain text.",
+    "losslessSource": "Native JSON.parse reviver is the grammar/parser. Every number becomes a private NumericLexeme carrying validated native source text BEFORE any rounded JS numeric value is reused. Private typed tree retains arrays versus objects and every nested JSON primitive; serializer writes stored numeric lexeme directly and JSON.stringify for keys/string/boolean/null. String escape normalization/property enumeration normalization allowed, numeric lexical text preserved exactly.",
+    "duplicateKeysAndPrototype": "Uses native last-key JSON.parse semantics; tree copying uses Object.defineProperty for every object key so __proto__ remains own data rather than a setter. Metadata reconstruction uses Object.fromEntries; nothing merges raw objects into prototypes.",
+    "metadataNumbers": "Only metadata numbers convert to Number, then require safe exact integer. Decimal coefficient/exponent normalization verifies mathematical integral equality against the resulting integer string, so an almost-integral large decimal cannot round into a valid version. Valid exactly-integral spellings such as1.00e0 remain accepted.",
+    "missingCapability": "A missing or invalid native numeric source context throws; request boundary maps it to safe protocol failure. No rounded-number fallback, global JSON override, API-private codec import, new dependency or changed contract.",
+    "nonContact": "Generic requestJson/requestEmpty paths and every original helper byte unchanged. New decoder is not exported as a public API function; public index exports result/selector types plus concrete transport only."
+  },
+  "nativeCapabilityEvidence": {
+    "installedTypes": {
+      "path": "prog/apps/web/node_modules/typescript/lib/lib.es5.d.ts",
+      "sha256": "bcd24271a113971ba9eb71ff8cb01bc6b0f872a85c23fdbe5d93065b375933cd",
+      "bytes": 218972
+    },
+    "actualObservedDeclaration": "JSON.parse(text:string, reviver?:(this:any,key:string,value:any)=>any):any; no JSONParseContext/source declaration found in installed lib.es*.d.ts.",
+    "typedBoundary": "preserveNumber has optional third parameter context?:unknown; structurally compatible with the installed two-parameter callback, narrowed using a concrete Zod object source field+JSON numeric regex. No any/casts/ambient declarations/tsconfig changes.",
+    "nodeRuntime": "NOT_RUN. The proposed exact-token test itself requires real native source context and will fail if unavailable; a separate synthetic no-context test proves fail-closed behavior.",
+    "chromiumRuntime": "NOT_RUN. Primary acceptance still requires a real approved local Make/Docker Chromium capability test of large numeric source/negative exponent/duplicate key behavior. Existing browser runner available, but a new exact browser spec/allowlist amendment requires root GO before writing. Native support is not inferred from model knowledge.",
+    "candidateBrowserAmendment": [
+      "prog/apps/web/test/browser/contacts-json.spec.ts",
+      "prog/apps/web/playwright.config.ts"
+    ],
+    "noRuntimeExecuted": true
+  },
+  "proposedTests": {
+    "declaredDirectBodies": 16,
+    "parameterizedRows": 14,
+    "totalDeclared": 30,
+    "selected": 0,
+    "executed": 0,
+    "passed": 0,
+    "failed": 0,
+    "status": "STAGED_ONLY_NOT_RUN",
+    "groups": [
+      "Exact signed int64/minus int64, fractional/exponent/-0 lexemes, boolean/null/string, nested empty arrays/objects.",
+      "Escaped keys/newline/Unicode/plain HTML-like text, native duplicate-key last wins and own __proto__ data.",
+      "Deep512 phone nesting with metadata envelope, complete list rows and cursor envelope.",
+      "Unsafe/inexact/fractional/underflow metadata rejection, exact alternate integral spelling acceptance; scalar phones roots and malformed/extra-field list envelope rejection.",
+      "Actual shared transport new contact branch, same-origin cookies/redirect guard and one local create POST with actual CSRF header/body.",
+      "Wrong routes and missing write CSRF denied before fetch; ignored cancellation and retirement during body consumption rejected.",
+      "Standard safe error code only, network create failure sends once, unsupported numeric source fails closed, non-JSON response denied, generic existing liveness path unchanged."
+    ],
+    "assertionScope": "These are staged test definitions with stubbed fetch. They will prove transport/decoder behavior after execution, never actual backend authorization, browser UI, server atomicity, authenticated production route, or full071 acceptance."
+  },
+  "manualReview": {
+    "functions": "Production functions are short; longest new metadataInteger is20 physical lines. No source function approaches50; no deliberate compressed statements or suppressions. Cyclomatic complexity reviewed by inspection only; actual ESLint NOT_RUN.",
+    "newHttpFunctionComplexity": "Route admissions split fixed method/path tables from three simple guards; avoids one large boolean authorization expression.",
+    "format": "Prettier NOT_RUN because current stage forbids Node/Make/Docker/checks. Formatter is required under later root code gate, then inspect physical line sizes before acceptance.",
+    "uncertainties": [
+      "Installed TypeScript compilation and actual lint are unexecuted.",
+      "Actual Node and Chromium numeric-source semantics, depth512, duplicate-key context remain proposed runtime assertions, not PASS.",
+      "Browser HTML rendering/integration is outside P0; phonesJson must not be reparsed through ordinary JSON.parse for display."
+    ]
+  },
+  "remaining": [
+    "Root review exact staged diff/typed native-boundary design before any primary apply.",
+    "Explicit current source lease plus targeted formatter/lint/types and new30 spec selection/execution; no successful old033/067 suites repeated.",
+    "Actual local approved Docker Chromium capability proof; exact browser path/allowlist requires separate GO.",
+    "068 real auth context absent; no hardcoded auth grant or upward feature imports.",
+    "071 A contacts feature, B real route/browser, 070 open-subject navigation and037/054 bind/resolve remain pending. No invented group catalog or producer capabilities.",
+    "Create remains nonidempotent, later UI must synchronous-gate submit and not auto-retry unknown result."
+  ],
+  "notExecuted": [
+    "Primary source/shared metadata write",
+    "Node/pnpm/Make/Docker/lint/types/build/test/browser/DB/provider runtime",
+    "Migration or045 lease change",
+    "Frontend feature/routes/contracts changes",
+    "Neighbor project read or auth transfer"
+  ],
+  "mutations": {
+    "onlyFourMirroredStagePathsAndThisReport": true,
+    "primarySource": false,
+    "sharedMetadata": false,
+    "runtime": false
+  },
+  "acceptance": {
+    "stageReadyForReview": true,
+    "artifactReadyForDownstream": false,
+    "fullTaskDone": false,
+    "testPassClaimed": false
+  }
+}

@@ -1,0 +1,181 @@
+{
+  "taskId": "MB4-005",
+  "authorAgent": "/root/describe_mb4_005",
+  "requestedModel": "gpt-6-astra",
+  "requestedEffort": "ultra",
+  "actualModelAttestation": "not_available",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "changedFiles": [
+    "prog/memory/plans/0067-messagebox-v4/tasks/MB4-005.md",
+    "prog/memory/plans/0067-messagebox-v4/description-run/results/MB4-005.json"
+  ],
+  "artifactSha256": "7369b6ee1b4ec1b4c355907b0ce70d6db43a6d0110ea68a97969af4b73d6990c",
+  "artifactPath": "prog/memory/plans/0067-messagebox-v4/tasks/MB4-005.md",
+  "originalArtifactSha256": "8fb1f943fc3edf2ee398e39cecd1c2e656504ba91cddbbde2188c5ad55d515b6",
+  "registrySha256": "95f65fea9b8c47c44611cc5f4d17d28ec50dddabd6fe9d4de0a9d518c93e1068",
+  "implementationStatus": "awaiting_decision",
+  "decisionId": "D03",
+  "decisionStatus": "open_not_approved",
+  "completedAt": "2026-11-09T14:06:26.150731+00:00",
+  "checks": [
+    {
+      "name": "execution_host_and_root",
+      "status": "PASS",
+      "evidence": "hostname/pwd independently confirmed by direct SSH; repeated with socket.gethostname()/Path.cwd()"
+    },
+    {
+      "name": "four_required_sections",
+      "status": "PASS",
+      "evidence": [
+        "Goal",
+        "Scope",
+        "Constraints",
+        "Done when"
+      ]
+    },
+    {
+      "name": "stable_identity_status_decision",
+      "status": "PASS",
+      "evidence": {
+        "taskId": "MB4-005",
+        "title": "Утвердить внешний IdP, SSO, membership и logout",
+        "implementationStatus": "awaiting_decision",
+        "decisionId": "D03"
+      }
+    },
+    {
+      "name": "preserved_dependencies",
+      "status": "PASS",
+      "evidence": [
+        "MB4-003",
+        "MB4-004"
+      ]
+    },
+    {
+      "name": "preserved_requirements",
+      "status": "PASS",
+      "evidence": [
+        "FR-002",
+        "FR-017",
+        "FR-018"
+      ]
+    },
+    {
+      "name": "preserved_capabilities",
+      "status": "PASS",
+      "evidence": [
+        "INT-003",
+        "INT-005",
+        "INT-010"
+      ]
+    },
+    {
+      "name": "future_write_scope",
+      "status": "PASS",
+      "evidence": [
+        "memory/decisions/0067-messagebox-sso-protocol.md",
+        "memory/plans/0067-messagebox-v4/decision-records/sso-protocol.md"
+      ]
+    },
+    {
+      "name": "audit_criteria_verbatim",
+      "status": "PASS",
+      "evidence": [
+        "INT-003",
+        "INT-005",
+        "INT-010"
+      ]
+    },
+    {
+      "name": "original_acceptance_verbatim",
+      "status": "PASS",
+      "evidence": [
+        "Есть issuer/audience/key/expiry/replay и tenant resolution для выбранного протокола.",
+        "Неизвестная система не объявлена OIDC/SAML; автоматический JIT не включён без решения.",
+        "Локальный password login и существующий RS256 dialog launch остаются описаны."
+      ]
+    },
+    {
+      "name": "relative_links",
+      "status": "PASS",
+      "evidence": {
+        "count": 11,
+        "missing": []
+      }
+    },
+    {
+      "name": "direct_consumers",
+      "status": "PASS",
+      "evidence": [
+        "MB4-006",
+        "MB4-019",
+        "MB4-026",
+        "MB4-081",
+        "MB4-082"
+      ]
+    },
+    {
+      "name": "no_trailing_whitespace",
+      "status": "PASS",
+      "evidence": {
+        "lines": 196,
+        "endsWithNewline": true
+      }
+    },
+    {
+      "name": "tasks_registry_unchanged",
+      "status": "PASS",
+      "evidence": "SHA256 unchanged from before authoring"
+    },
+    {
+      "name": "git_diff_check",
+      "status": "PASS",
+      "evidence": {
+        "command": "git -C prog diff --check -- memory/plans/0067-messagebox-v4/tasks/MB4-005.md memory/plans/0067-messagebox-v4/description-run/results/MB4-005.json",
+        "exitCode": 0,
+        "stdout": "",
+        "stderr": "",
+        "limit": "Git diff does not inspect untracked files; direct content assertions above cover this taskfile."
+      }
+    },
+    {
+      "name": "targeted_git_status",
+      "status": "OBSERVED",
+      "evidence": "?? memory/plans/0067-messagebox-v4/tasks/MB4-005.md"
+    },
+    {
+      "name": "future_decision_files_not_created",
+      "status": "PASS",
+      "evidence": [
+        "memory/decisions/0067-messagebox-sso-protocol.md",
+        "memory/plans/0067-messagebox-v4/decision-records/sso-protocol.md"
+      ]
+    },
+    {
+      "name": "runtime_product_tests",
+      "status": "NOT_RUN",
+      "evidence": "Document-only authorization; no services, Docker, databases, product tests, live IdP/provider traffic or cutover actions."
+    },
+    {
+      "name": "result_json_roundtrip",
+      "status": "PASS",
+      "evidence": "JSON decoded; required task/model/host/path fields present; taskfile SHA256 matched after write."
+    }
+  ],
+  "limitations": [
+    "IdP/соседняя система, её logout/renewal capabilities и production metadata владельцем ещё не названы; D03 не принят.",
+    "Будущие ADR/decision records MB4-003 и MB4-004 отсутствуют; membership/email/tenant resolution нельзя окончательно утвердить до согласованных D01/D02 входов.",
+    "the-playbook-v3.md и the-playbook-v3.1.md отсутствуют в target ROOT; чужие правила не переносились.",
+    "V3 source напрямую в этом задании не читался; legacy факты взяты из tasks.json, аудита и architecture/specification. Runtime baseline не аттестован.",
+    "В аудите § risks текст о 900с называет это временем кода; INT-006 и architecture §5 задают code max60с и session min(now+900,JWT exp). В описании сохранено точное разделение и оговорена будущая точечная проверка source при изменении контракта.",
+    "Git diff --check не охватывает untracked taskfile; выполнены прямые проверки содержимого Python.",
+    "Никакие продуктовые проверки, Docker/DB, live IdP/provider действия, commit/push/cleanup или принятие D03 не выполнялись.",
+    "SHA256 относится к taskfile; result JSON не содержит рекурсивного хеша самого себя. Фактическая модель/effort не аттестованы."
+  ],
+  "proposals": [
+    "Сравнить сохранение RS256 signed launch с отдельным cabinet purpose и OIDC Authorization Code + PKCE при подтверждённой поддержке реального IdP; ни один вариант не выбран.",
+    "Зафиксировать в будущих двух документах D03 identity/email/tenant/purpose/lifetime/replay/rotation/renewal/revoke matrix, точную версию решения и запись подтверждения владельца.",
+    "Точную модель таблиц, endpoints/DTO/errors, locks и refresh storage оставить соответствующим reviewed contract/architecture gates; состав DAG не менялся."
+  ]
+}

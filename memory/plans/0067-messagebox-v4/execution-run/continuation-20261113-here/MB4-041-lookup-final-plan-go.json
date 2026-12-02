@@ -1,0 +1,28 @@
+{
+  "task": "MB4-041",
+  "at": "2026-11-14T08:33:56.108270+00:00",
+  "executor": "/root/finish_mb4_041_here",
+  "status": "LOOKUP_FINAL_PLAN_AMENDMENT_SOURCE_CHECK_GO",
+  "authority": "Coordinator technical correction to reconcile genuine lookup evidence with full collision atomicity; same041executor",
+  "reason": "C cannot legally persist correlated lookup collision across multiple subjects while frozen AB apply requires exact single-subject3/4 locks. No rawfacts transfer/proof reuse workaround.",
+  "publicAPI": "Add DeliveryObservationFacade.planObservation(handle: unknown): DeliveryObservationPlan. Metadata derives ONLY private genuine observation handle: immutable snapshot,issuer/event identity,applyoperationId, minimum requiredlocks; no persistence authority.",
+  "prepare": "UNCHANGED EXACT T10S/T20S/T30snapshotSubjectX/[commoncommand50X]; postactualCOMMIT handle only. Externalobserve remainsoutsideDB2000ms.",
+  "apply": "T10S/T20X plus COMPLETE sorted candidate subject30X set including snapshot.subjectId, exact event50X derived tenant/account/issuer/event and optional commoncommand50X forretry. operationId delivery:apply:<snapshot.operationId>. Validate all required locks, forbid every unexpected namespace/mode/tenant/resource except permitted extra UUID messaging-subject30X. ActualassertActive for ALL locks plus binding tenant/actor, not visible fields alone. OwnerAuthorization and immutable snapshot/revision/nativeorigin freshly reloaded and rechecked in finalscope. No rankupgrade or scopeproof reuse.",
+  "Csequence": "Private-handle planning→read-only discovery→fresh final completeplan candidate-set recheck BEFORE consume→singleconsume SAME finalscope→factappend/projection/retry effects atomic. Candidate mismatch beforeconsume may replan unboundhandle; afterconsume/rollback needs newexternalobservation/owneradmission. Exact allcandidate set max128/bounded3/noACK onoverflow.",
+  "revision": "If finaltransaction qualifiedlookup append increments oldattempt revision, retryCAS must use explicitly resulting in-transaction revision from its own admitted writes; never stale prelookup revision or second consume of sameproof. Preserve external snapshotrev fence at initialconsume. D must review this exact ownwrite chain.",
+  "sourceLease": {
+    "paths": [
+      "prog/apps/api/src/modules/connections/application/delivery-observation.facade.ts",
+      "prog/apps/api/src/modules/connections/infrastructure/delivery-observation-authority.ts",
+      "prog/apps/api/src/modules/connections/infrastructure/delivery-observation-adapter.ts",
+      "prog/apps/api/src/modules/connections/index.ts",
+      "prog/apps/api/src/modules/connections/infrastructure/delivery-observation-planning.ts"
+    ],
+    "maxFiles": 5,
+    "newFilePurpose": "Pure typed lock-plan builders/comparisons/allowed-plan checks moved from authority by responsibility to keep formattedauthority<=300, not generic framework."
+  },
+  "allowedChecks": "Make/Docker targetedPrettier/scopedESLint ONLYchanged5 and APItypes causal APIchange. Preserve AB priorPASS/failures, no contracts/unmodified15rerun/generalcheck/APIbuild/nativefunctionaltest/DB/generator.",
+  "frozen": "OtherABsources/table definitions,domain/contracts,canonical040_001/privatefixture/inventory/generated outputs. C8 source paused only for this amendment; resumes under existingCgate after root review.",
+  "stop": "First own exact amendment design artifact then implement within5 (no extraapproval needed for described protocol), check and report final5hashes/diffs+typedDTO/validation/lifecycle. C resumes only after root accepts amendment.",
+  "rules": "Independenthostnamepwd/currentAGENTS on resume; full permanent rules binding directSSH taskstree-local cwd /home/vladimir/Documents/MessageBoxV4+ shell=/bin/sh login=false. Allprojectfiles/temp/reports/logs/checks localrootSSH/DockerMake only; no VMcopy/authtransfer/extrasandbox/secrets/subdelegation/commit/push/reset/cleanup/providertraffic."
+}

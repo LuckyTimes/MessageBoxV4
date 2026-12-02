@@ -1,0 +1,31 @@
+{
+  "at": "2026-11-26T18:42:18.497868+00:00",
+  "source": "owner reply in current conversation",
+  "verbatim": [
+    "1. а",
+    "2. а",
+    "3. а"
+  ],
+  "MB4-002": {
+    "decision": "Implement exact read-route parity on existing /api/v1 with consumers updated before producers.",
+    "design": "decision-records/parity-decisions.md#qa-044revoke-login",
+    "order": [
+      "MB4-019 additive contract",
+      "MB4-068 Web and actual consumer compatibility",
+      "Identity/API implementation and synthetic local verification",
+      "MB4-021 differential replay"
+    ],
+    "guard": "Scope csrf_invalid to read as documented; no weakening transport/CSRF/authority; preserve rejection and client context fence."
+  },
+  "MB4-047": {
+    "decision": "For confirmed account disconnect permanently fence a specific attempt that never obtained send admission; explicit later retry uses a new key.",
+    "report": ".cache/messagebox-v4/MB4-047/dispatch-no-initiation-20261126/report.md",
+    "guard": "Use exact authorized paths and trusted event admission. Separate schema stage and cross-owner scope gates remain."
+  },
+  "MB4-042": {
+    "decision": "Start archive/resume in Stage A. Keep purge blocked until Messaging owns the call-history participant; use existing tenant Media lock.",
+    "report": ".cache/messagebox-v4/MB4-042/20261126-stage-a-proposal/report.md",
+    "guard": "Stage B, destructive runtime paths and broader ownership changes retain separate gates."
+  },
+  "liveChecksDeferred": true
+}

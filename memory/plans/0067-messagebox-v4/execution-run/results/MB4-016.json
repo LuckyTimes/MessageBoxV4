@@ -1,0 +1,541 @@
+{
+  "task_id": "MB4-016",
+  "revision": "MB4-016-preparation-r1",
+  "status": "implementing",
+  "outcome": "read-only dependency inventory and exact implementation proposal; no product mutation or package-manager execution",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "prepared_at": "2026-11-09T16:23:47.005984+00:00",
+  "requested_model": "gpt-6-astra",
+  "requested_reasoning": "ultra",
+  "actual_model_attestation": "unavailable",
+  "authorization": "execution-run/brief.md owner authorization supersedes historical planning-only text; awaiting exact predecessor results and coordinator exclusive write lease",
+  "instructions_read": [
+    "/home/vladimir/AGENTS.md",
+    "prog/AGENTS.md",
+    "prog/rules/workflow.md",
+    "prog/rules/architecture.md",
+    "prog/rules/versions.md",
+    "prog/rules/docker.md",
+    "prog/rules/code-quality.md",
+    "prog/memory/plans/0067-messagebox-v4/execution-run/owner-rules.md",
+    "prog/memory/plans/0067-messagebox-v4/execution-run/brief.md"
+  ],
+  "playbooks": {
+    "the-playbook-v3.md": "absent",
+    "the-playbook-v3.1.md": "absent"
+  },
+  "baseline_hashes": {
+    "package.json": "1fe550ec241ccfdba22f84b88b72d6f6e43aac4ab864429abae5f185818e6441",
+    "pnpm-workspace.yaml": "a5f588dbf0517f9b292582dce3a42c06600b96a7a944c85e5e95f80093158e7f",
+    "pnpm-lock.yaml": "5f692786b321cdb43494e9f87e484ff5351b16b5d8f52ba17609257d8eb39b4c",
+    "packages/contracts/package.json": "e61be22d00d48a00cbe5a5ab6f0e2a42193d786153f42cf7c92507fa28c3453d",
+    "apps/api/package.json": null,
+    "apps/web/package.json": null,
+    "Makefile": "dcc3ca0a7112d44703d73fd6985d7b7a4bf5e25e9f7c3cc9fff45786cf12d6cc",
+    "docker/tools.Dockerfile": "a9a30120598a8658522f1ff403479342d5bb812bdd80c0f3a70be3f40bac50a6",
+    "compose.yaml": "d4e6070e93630ecf14db076daddd7332a8e85a479b60474353a2eec8cfe848f1",
+    "compose.demo.yaml": "a0ede172bea38b816c2b3351c2ec22e86c34c3a3d3e3ed76ff0baae60b6d223c"
+  },
+  "protected_contracts_manifest": "packages/contracts/package.json remains unchanged",
+  "product_write_scope": [
+    "package.json",
+    "pnpm-workspace.yaml",
+    "apps/api/package.json",
+    "apps/web/package.json",
+    "pnpm-lock.yaml",
+    "Makefile"
+  ],
+  "own_evidence_scope": [
+    "memory/plans/0067-messagebox-v4/execution-run/results/MB4-016.json",
+    ".cache/messagebox-v4/MB4-016/ (create only during approved execution)"
+  ],
+  "dependencies": {
+    "MB4-009": "preparing, exact accepted ADR/record not received",
+    "MB4-015": "prepared, products unchanged, exact approved tools inputs not received",
+    "MB4-014": "foundation handoff not received"
+  },
+  "proposed_inventory": [
+    {
+      "dependency": "eslint",
+      "catalog_version_proposed": "10.13.0",
+      "manifest_reference": "catalog:",
+      "importers": [
+        "."
+      ],
+      "named_consumer": "existing eslint.config.js imports and root lint script",
+      "approval": "pending finalized D09"
+    },
+    {
+      "dependency": "@eslint/js",
+      "catalog_version_proposed": "10.0.1",
+      "manifest_reference": "catalog:",
+      "importers": [
+        "."
+      ],
+      "named_consumer": "existing eslint.config.js imports and root lint script",
+      "approval": "pending finalized D09"
+    },
+    {
+      "dependency": "typescript-eslint",
+      "catalog_version_proposed": "8.72.1",
+      "manifest_reference": "catalog:",
+      "importers": [
+        "."
+      ],
+      "named_consumer": "existing eslint.config.js imports and root lint script",
+      "approval": "pending finalized D09"
+    },
+    {
+      "dependency": "eslint-plugin-react-hooks",
+      "catalog_version_proposed": "7.1.1",
+      "manifest_reference": "catalog:",
+      "importers": [
+        "."
+      ],
+      "named_consumer": "existing eslint.config.js imports and root lint script",
+      "approval": "pending finalized D09"
+    },
+    {
+      "dependency": "eslint-config-prettier",
+      "catalog_version_proposed": "10.1.8",
+      "manifest_reference": "catalog:",
+      "importers": [
+        "."
+      ],
+      "named_consumer": "existing eslint.config.js imports and root lint script",
+      "approval": "pending finalized D09"
+    },
+    {
+      "dependency": "globals",
+      "catalog_version_proposed": "17.13.0",
+      "manifest_reference": "catalog:",
+      "importers": [
+        "."
+      ],
+      "named_consumer": "existing eslint.config.js imports and root lint script",
+      "approval": "pending finalized D09"
+    },
+    {
+      "dependency": "prettier",
+      "catalog_version_proposed": "3.9.10",
+      "manifest_reference": "catalog:",
+      "importers": [
+        "."
+      ],
+      "named_consumer": "existing root format scripts",
+      "approval": "pending finalized D09"
+    },
+    {
+      "dependency": "typescript",
+      "catalog_version_proposed": "6.0.3",
+      "manifest_reference": "catalog:",
+      "importers": [
+        ".",
+        "apps/api",
+        "apps/web",
+        "packages/contracts"
+      ],
+      "named_consumer": "existing contracts build; MB4-017/018 compile/typecheck configs",
+      "approval": "pending finalized D09"
+    },
+    {
+      "dependency": "@types/node",
+      "catalog_version_proposed": "26.6.6",
+      "manifest_reference": "catalog:",
+      "importers": [
+        ".",
+        "apps/api",
+        "apps/web"
+      ],
+      "named_consumer": "Node APIs and build/config types",
+      "approval": "pending finalized D09"
+    },
+    {
+      "dependency": "vitest",
+      "catalog_version_proposed": "5.0.5",
+      "manifest_reference": "catalog:",
+      "importers": [
+        "."
+      ],
+      "named_consumer": "existing test command; named MB4-019 contracts.spec.ts and MB4-021 harness",
+      "approval": "pending finalized D09"
+    },
+    {
+      "dependency": "zod",
+      "catalog_version_proposed": "4.6.7",
+      "manifest_reference": "catalog:",
+      "importers": [
+        "apps/api",
+        "apps/web",
+        "packages/contracts"
+      ],
+      "named_consumer": "existing contracts; MB4-017 config validation; MB4-018 HTTP response schema parsing",
+      "approval": "pending finalized D09"
+    },
+    {
+      "dependency": "@nestjs/common",
+      "catalog_version_proposed": "12.3.2",
+      "manifest_reference": "catalog:",
+      "importers": [
+        "apps/api"
+      ],
+      "named_consumer": "MB4-017 main.ts/app.module.ts HTTP adapter, DI and framework peers",
+      "approval": "pending finalized D09"
+    },
+    {
+      "dependency": "@nestjs/core",
+      "catalog_version_proposed": "12.3.2",
+      "manifest_reference": "catalog:",
+      "importers": [
+        "apps/api"
+      ],
+      "named_consumer": "MB4-017 main.ts/app.module.ts HTTP adapter, DI and framework peers",
+      "approval": "pending finalized D09"
+    },
+    {
+      "dependency": "@nestjs/platform-express",
+      "catalog_version_proposed": "12.3.2",
+      "manifest_reference": "catalog:",
+      "importers": [
+        "apps/api"
+      ],
+      "named_consumer": "MB4-017 main.ts/app.module.ts HTTP adapter, DI and framework peers",
+      "approval": "pending finalized D09"
+    },
+    {
+      "dependency": "reflect-metadata",
+      "catalog_version_proposed": "0.2.2",
+      "manifest_reference": "catalog:",
+      "importers": [
+        "apps/api"
+      ],
+      "named_consumer": "MB4-017 main.ts/app.module.ts HTTP adapter, DI and framework peers",
+      "approval": "pending finalized D09"
+    },
+    {
+      "dependency": "rxjs",
+      "catalog_version_proposed": "7.8.2",
+      "manifest_reference": "catalog:",
+      "importers": [
+        "apps/api"
+      ],
+      "named_consumer": "MB4-017 main.ts/app.module.ts HTTP adapter, DI and framework peers",
+      "approval": "pending finalized D09"
+    },
+    {
+      "dependency": "@nestjs/cli",
+      "catalog_version_proposed": "12.0.11",
+      "manifest_reference": "catalog:",
+      "importers": [
+        "apps/api"
+      ],
+      "named_consumer": "MB4-017 nest-cli.json and manifest nest build/start scripts",
+      "approval": "pending finalized D09"
+    },
+    {
+      "dependency": "pg",
+      "catalog_version_proposed": "8.23.1",
+      "manifest_reference": "catalog:",
+      "importers": [
+        "apps/api"
+      ],
+      "named_consumer": "MB4-020 platform database and drizzle config; no DB service started by install",
+      "approval": "pending finalized D09"
+    },
+    {
+      "dependency": "@types/pg",
+      "catalog_version_proposed": "8.23.1",
+      "manifest_reference": "catalog:",
+      "importers": [
+        "apps/api"
+      ],
+      "named_consumer": "MB4-020 platform database and drizzle config; no DB service started by install",
+      "approval": "pending finalized D09"
+    },
+    {
+      "dependency": "drizzle-orm",
+      "catalog_version_proposed": "0.45.4",
+      "manifest_reference": "catalog:",
+      "importers": [
+        "apps/api"
+      ],
+      "named_consumer": "MB4-020 platform database and drizzle config; no DB service started by install",
+      "approval": "pending finalized D09"
+    },
+    {
+      "dependency": "drizzle-kit",
+      "catalog_version_proposed": "0.31.11",
+      "manifest_reference": "catalog:",
+      "importers": [
+        "apps/api"
+      ],
+      "named_consumer": "MB4-020 platform database and drizzle config; no DB service started by install",
+      "approval": "pending finalized D09"
+    },
+    {
+      "dependency": "react",
+      "catalog_version_proposed": "19.3.1",
+      "manifest_reference": "catalog:",
+      "importers": [
+        "apps/web"
+      ],
+      "named_consumer": "MB4-018 main.tsx and providers.tsx",
+      "approval": "pending finalized D09"
+    },
+    {
+      "dependency": "react-dom",
+      "catalog_version_proposed": "19.3.1",
+      "manifest_reference": "catalog:",
+      "importers": [
+        "apps/web"
+      ],
+      "named_consumer": "MB4-018 main.tsx and providers.tsx",
+      "approval": "pending finalized D09"
+    },
+    {
+      "dependency": "@types/react",
+      "catalog_version_proposed": "19.3.0",
+      "manifest_reference": "catalog:",
+      "importers": [
+        "apps/web"
+      ],
+      "named_consumer": "MB4-018 main.tsx and providers.tsx",
+      "approval": "pending finalized D09"
+    },
+    {
+      "dependency": "@types/react-dom",
+      "catalog_version_proposed": "19.3.0",
+      "manifest_reference": "catalog:",
+      "importers": [
+        "apps/web"
+      ],
+      "named_consumer": "MB4-018 main.tsx and providers.tsx",
+      "approval": "pending finalized D09"
+    },
+    {
+      "dependency": "react-router",
+      "catalog_version_proposed": "8.5.1",
+      "manifest_reference": "catalog:",
+      "importers": [
+        "apps/web"
+      ],
+      "named_consumer": "MB4-018 app/router.tsx",
+      "approval": "pending finalized D09"
+    },
+    {
+      "dependency": "@tanstack/react-query",
+      "catalog_version_proposed": "5.105.0",
+      "manifest_reference": "catalog:",
+      "importers": [
+        "apps/web"
+      ],
+      "named_consumer": "MB4-018 app/providers.tsx",
+      "approval": "pending finalized D09"
+    },
+    {
+      "dependency": "vite",
+      "catalog_version_proposed": "8.3.5",
+      "manifest_reference": "catalog:",
+      "importers": [
+        "apps/web"
+      ],
+      "named_consumer": "MB4-018 vite.config.ts and web dev/build scripts",
+      "approval": "pending finalized D09"
+    },
+    {
+      "dependency": "@vitejs/plugin-react",
+      "catalog_version_proposed": "6.1.2",
+      "manifest_reference": "catalog:",
+      "importers": [
+        "apps/web"
+      ],
+      "named_consumer": "MB4-018 vite.config.ts and web dev/build scripts",
+      "approval": "pending finalized D09"
+    }
+  ],
+  "workspace_links": [
+    {
+      "importer": "apps/api",
+      "dependency": "@app/contracts",
+      "specifier": "workspace:*"
+    },
+    {
+      "importer": "apps/web",
+      "dependency": "@app/contracts",
+      "specifier": "workspace:*"
+    }
+  ],
+  "proposed_manifest_delta": {
+    "package.json": {
+      "packageManager": "pnpm@12.16.1 (unchanged candidate, D09 final required)",
+      "engines": "align with D09 Node26 runtime",
+      "scripts": "replace recursive --if-present typecheck/build with explicit @app/contracts, @app/api and @app/web invocations so missing scripts fail; preserve lint/format/test contracts",
+      "devDependencies": "existing 10 catalog references retained; no maplibre/playwright/zod root additions"
+    },
+    "pnpm-workspace.yaml": {
+      "catalog": "exact versions selected by D09 from existing catalog minima only; retain apps/* and packages/*",
+      "security": "catalogMode strict; minimumReleaseAge 1440; allowBuilds {} unless final D09 names an exact necessary exception",
+      "overrides": "none unless final D09 explicitly accepts a specific compatibility/security override"
+    },
+    "apps/api/package.json": {
+      "name": "@app/api",
+      "private": true,
+      "type": "module",
+      "scripts": {
+        "dev": "nest start --watch",
+        "build": "nest build",
+        "typecheck": "tsc --noEmit -p tsconfig.json",
+        "start": "node dist/main.js"
+      },
+      "imports": "ESM #platform/#shared/#modules aliases consistent with MB4-017 configs; exact mapping to be finalized with coordinator before writes",
+      "dependencies": "see proposed_inventory plus @app/contracts workspace:*; no sharp"
+    },
+    "apps/web/package.json": {
+      "name": "@app/web",
+      "private": true,
+      "type": "module",
+      "scripts": {
+        "dev": "vite --host 0.0.0.0",
+        "build": "tsc --noEmit -p tsconfig.json && vite build",
+        "typecheck": "tsc --noEmit -p tsconfig.json",
+        "preview": "vite preview --host 0.0.0.0"
+      },
+      "dependencies": "see proposed_inventory plus @app/contracts workspace:*; no vendor/storybook/calendar/map packages"
+    },
+    "Makefile": {
+      "lease": "exclusive after MB4-015 handoff; preserve current predecessor delta",
+      "target": "mb4-lock-verify: $(RUN) pnpm install --frozen-lockfile, .PHONY/help registration; no --if-present or fallback and no app/db startup",
+      "possible_recovery": "additional bounded package-manager recovery invocation requires coordinator approval if existing lock cannot be parsed"
+    },
+    "pnpm-lock.yaml": "package-manager generated only; retain original bytes evidence before operation; no textual repair, YAML slicing or source hand edits"
+  },
+  "stale_disposition": {
+    "vendor/voice-ui-kit-3.0.0.tgz": "absent and not proposed; no fake archive",
+    "@taskstree/voice-ui-kit": "omit pending D06/D09; not accepted by existing presence in historical lock",
+    "storybook/@storybook/react-vite": "omit; no foundation consumer",
+    "sharp": "omit; native media processing decision/task owns future need",
+    "maplibre-gl": "omit; no MessageBox foundation consumer",
+    "playwright": "omit historical importer until D09/MB4-021 browser runner selection; not proof browser tests are unnecessary",
+    "luxon/react-big-calendar/@daypilot/daypilot-lite-react": "omit old TakeRoom-only importers",
+    "old overrides": "do not copy historical ADR0063 claims as MessageBox approval",
+    "centrifuge/ws/@types/ws": "D09 transport additions not yet final; defer install until named consumer requirement explicitly accepted"
+  },
+  "lock_observation": {
+    "sha256": "5f692786b321cdb43494e9f87e484ff5351b16b5d8f52ba17609257d8eb39b4c",
+    "yaml_document_delimiter_lines": [
+      1,
+      158
+    ],
+    "first_document": "pnpm 12.16.1 packageManagerDependencies and platform executable packages",
+    "second_document": "application graph with obsolete TakeRoom direct dependencies/overrides",
+    "syntax_verdict": "not made: multi-document format may be generated by pnpm12 itself; actual selected package manager determines support"
+  },
+  "execution_plan": [
+    "Receive finalized D09 and MB4-015/014 evidence hashes, coordinator Make/manifests/lock exclusive lease and Milestone A authorization.",
+    "Re-read changed AGENTS and exact six-file hashes. Stop on unexpected delta. Create own evidence directory and preserve original lock bytes/hash.",
+    "Apply four manifests/catalog edits only. Record exact dependency-to-consumer inventory and hashes. No runtime source changes.",
+    "Coordinator Milestone B authorization (may explicitly authorize A+B sequence in one message). Add mb4-lock-verify to MB4-015 Makefile under exclusive lease.",
+    "Use approved Make tools entrypoint with public npm registry and messageboxv4 owned image resources. Invoke pnpm install to reconcile current lock; log actual exit and stderr.",
+    "If approved pnpm rejects current lock, stop and request exact recovery authorization: preserved original bytes remain inside project evidence; package manager generates a new lock from actual approved manifests, never manually combines documents.",
+    "Verify packageManager/runtime versions, catalog/importers/dependency integrity inventory, no unapproved overrides/scripts and unchanged contracts manifest.",
+    "Run mb4-lock-verify twice sequentially, record exits and SHA256 for all manifests/catalog/lock before/after each. Any changed input invalidates preceding result.",
+    "Report consistency and source provenance only; API/web/contracts runtime build, tenant security/V3 parity/live acceptance remain NOT RUN for downstream tasks."
+  ],
+  "checks": [
+    {
+      "kind": "read-only filesystem/hash inventory",
+      "result": "pass",
+      "details": "Existing root/contracts manifests and catalog read; API/web manifests absent; historical owner dirty files retained."
+    },
+    {
+      "kind": "runtime/install/frozen/build/test",
+      "result": "not_run",
+      "details": "Awaiting exact accepted dependencies, Docker tooling and exclusive lease."
+    }
+  ],
+  "negative_scenarios": {
+    "frozen_mismatch": "not_run",
+    "race": "not_run",
+    "registry_auth_integrity_failure": "not_run",
+    "no_fallback_recipe": "planned static review only"
+  },
+  "changed_paths": [
+    "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-016.json"
+  ],
+  "attempts": {
+    "limit": 3,
+    "failed_product_checks": 1,
+    "history": [
+      {
+        "stage": "initial make install",
+        "time": "2026-11-09T17:25:55.301561+00:00",
+        "exitCode": 2,
+        "cause": "ERR_PNPM_IGNORED_BUILDS for esbuild0.18.20/0.25.12/0.28.2",
+        "classification": "expected fail-closed lifecycle policy; full install not accepted",
+        "action": "no rerun before actual audit/final graph and exact scripts review",
+        "log": ".cache/messagebox-v4/MB4-016/install-1.log"
+      }
+    ]
+  },
+  "noticed_not_fixed": [
+    "rg unavailable on local; used scoped grep/find/sed",
+    "both root Playbooks absent",
+    "owner-deleted apps remain untouched until authorized new MessageBox manifests",
+    "historical lock audit claims not reused as current installation evidence"
+  ],
+  "questions_for_coordinator": [
+    "Finalize exact D09 pins/allowBuilds/overrides and newly approved transport dependencies disposition.",
+    "Grant scoped six-file lease after MB4-015 finishes, authorize A then B sequence, and approve original-byte-preserving regeneration contingency only if selected pnpm cannot consume existing lock."
+  ],
+  "implementation_started_at": "2026-11-09T17:21:09.033459+00:00",
+  "accepted_inputs": {
+    "memory/plans/0067-messagebox-v4/execution-run/admissions/MB4-009-r3/admission.json": "394f6f2c37aeb3cbc53dfacb9f2ceb6f3aee868a33916a8a870eefa54edf0d09",
+    "memory/plans/0067-messagebox-v4/execution-run/admissions/MB4-009-r3/adr.md": "21d8d1df98f067296de2cd15797e206f6ecd0a3cc6d94d24c456b1a817151cb5",
+    "memory/plans/0067-messagebox-v4/execution-run/admissions/MB4-009-r3/record.md": "8a6c2efa1822833fd1b1adc2c1ca47cb5a92041aef992e4ef859156aa9cc8c87",
+    "memory/plans/0067-messagebox-v4/implementation-foundation.md": "edc097460b1b2fc3271529095981c728e651d66597cfa941c3278d831945c873",
+    "memory/plans/0067-messagebox-v4/execution-run/results/MB4-015.json": "8eeb752348e4c6882824733e94e563139c62e05063ff8530ec1a62936c0f4d1e",
+    "Makefile": "8fa27bafbd79658cd04f8e9512863b8b187251285d52699ae6349020cac3ce6a"
+  },
+  "lease": "Coordinator authorized six-file exclusive Milestones A+B; original lock preserving package-manager-only regeneration if real pnpm rejects old lock.",
+  "milestone_A": {
+    "result": "manifest/catalog changes complete; lock not reconciled",
+    "hashes": {
+      "package.json": "39868d384a3d813ca97ca7e384e7aac81cb59233b135a4aafe28cff0057ec347",
+      "pnpm-workspace.yaml": "9b91d1cd465d5929edfea4f9fb430422a1b86dd816e69a6140d2ec107ebf9728",
+      "apps/api/package.json": "f2d891b0ff928ead4a890fe65f355a47f114daff0385e39c0158ef32bc8f30a9",
+      "apps/web/package.json": "5e4b624d337088a7e169c15f48a01b1afc027e8e49cf284657d7fa13f88fb1de"
+    }
+  },
+  "milestone_B": {
+    "result": "frozen target added; initial reconciliation pending"
+  },
+  "first_package_manager_result": {
+    "parsed_multidocument_lock": true,
+    "lock_generated_by": "pnpm12.16.1 via make install",
+    "recovery_rename": "not needed",
+    "packages_downloaded": 387,
+    "installation_accepted": false
+  },
+  "audit_before": {
+    "report": ".cache/messagebox-v4/MB4-016/audit-1.json",
+    "vulnerabilities": {
+      "moderate": 2,
+      "high": 0,
+      "critical": 0
+    },
+    "disposition": "D09 conditional exact esbuild edge and exact minimatch version override; glob absent"
+  },
+  "script_policy_admission": {
+    "approvedBy": "/root",
+    "scope": {
+      "esbuild@0.25.0": false,
+      "esbuild@0.25.12": false,
+      "esbuild@0.28.2": false
+    },
+    "evidence": ".cache/messagebox-v4/MB4-016/final-script-review.json",
+    "reviewSha256": "36b334c36849358a41a44ba918d2475cc159e2108ba7800c2869fb5ff5a1e369",
+    "smokeSha256": "e3cbb82d311767123542577b9c1b415975a63a72dab6bcd08527ff6aa8724dea",
+    "interpretation": "explicit exact denials; no postinstall permission or download fallback"
+  }
+}

@@ -1,0 +1,216 @@
+{
+  "task": "MB4-030",
+  "status": "READONLY_CANONICAL_ZERO_BRIDGE_PREREQUISITE_PROPOSAL_NOT_RUN",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "at": "2026-11-12T13:39:17.175746+00:00",
+  "go": {
+    "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-030-canonical-zero-readonly-go.json",
+    "sha256": "c4feda7f6ca1f60b5c8f4bab420588743fd082ef42d57727711cd3b2e62ba113"
+  },
+  "sourcePins": [
+    {
+      "path": "prog/apps/api/src/modules/access/domain/tenant-infrastructure.ts",
+      "sha256": "ea11bd6e90e71a9b371c45e876f81b2d5cae35d0e2a9d92ecfb4c179be064f41"
+    },
+    {
+      "path": "prog/apps/api/src/modules/access/domain/tenant-infrastructure.spec.ts",
+      "sha256": "0a0887b508806d7301d657f4001d434939900b65721252b0dc660db5906a461e"
+    },
+    {
+      "path": "prog/apps/api/src/modules/access/application/tenant-infrastructure.ts",
+      "sha256": "dee429976829aa07fa92661133ba9e0d3699738821b5698df85be2b45fd725a6"
+    },
+    {
+      "path": "prog/apps/api/src/modules/access/infrastructure/tenant-infrastructure-proof.ts",
+      "sha256": "b536091105b0ed582f05fc7a25b1f76932794d1c13ccc7aa3eb010013bf0a979"
+    },
+    {
+      "path": "prog/apps/api/src/modules/access/infrastructure/tenant-infrastructure-adapter.ts",
+      "sha256": "c3d96f8066a6bfed5ef298b0a2467f6e4f786cd460e816f7f239a4039d0149ab"
+    },
+    {
+      "path": "prog/packages/contracts/src/messagebox/ids.ts",
+      "sha256": "d4da2f55ed09d9bede18235343e2dca8db514a97c3962078ab4df49d853de071"
+    },
+    {
+      "path": "prog/packages/contracts/src/messagebox/provider-contract.ts",
+      "sha256": "c466100e8e06e4df17dd5d04869309eb78f17161e827bc8f457da38fab0b40a7"
+    },
+    {
+      "path": "prog/apps/api/src/modules/connections/domain/provider-contract.ts",
+      "sha256": "3c1c1253d3ee6bf125fdfd56d4307a3e9f30b890c787e577c0467f28a9f8f200"
+    },
+    {
+      "path": "prog/apps/api/src/modules/connections/infrastructure/provider-contract-adapter.ts",
+      "sha256": "ccf27aa4c2b507b6dab4c1392e088a793b1e95c5dd7c270c76191c2af7c4cb91"
+    }
+  ],
+  "normativeRefs": [
+    {
+      "path": "prog/packages/contracts/src/messagebox/ids.ts",
+      "lines": [
+        21,
+        39
+      ],
+      "fact": "Canonical019 MessageBoxConfigVersion and MessageBoxAccountGeneration are z.int().nonnegative(), including literal0, with no coercion schema."
+    },
+    {
+      "path": "prog/packages/contracts/src/messagebox/provider-contract.ts",
+      "lines": [
+        38,
+        39
+      ],
+      "fact": "Provider response uses those exact canonical accountGeneration/configVersion schemas."
+    },
+    {
+      "path": "prog/apps/api/src/modules/connections/infrastructure/provider-contract-adapter.ts",
+      "lines": [
+        98,
+        104,
+        105,
+        112
+      ],
+      "fact": "Accepted044 bindingSchema imports and uses canonical counter schemas before ProviderPort normalization."
+    },
+    {
+      "path": "prog/apps/api/src/modules/connections/domain/provider-contract.ts",
+      "fact": "ServerBoundAccount has separate accountGeneration and configVersion numeric fields; no resourceRevision/030 permission supplied by this type."
+    },
+    {
+      "path": "prog/apps/api/src/modules/access/domain/tenant-infrastructure.ts",
+      "lines": [
+        47,
+        68,
+        92,
+        120,
+        132,
+        133
+      ],
+      "fact": "Current030 uses one positive requireRevision for all3 facts counters, including provider generation/config; generation enters base tuple, provider config/resourceRevision enter cache suffix, Access cache authority uses separate scope values."
+    }
+  ],
+  "accepted044": {
+    "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-044-A-artifact-coordinator-review.json",
+    "sha256": "0ee846af0caa59ff7b655dcc4bb7585733d751a916a647e944c6cb4038597878"
+  },
+  "current045Proposal": {
+    "pin": {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-045-readonly-preflight.json",
+      "sha256": "099d5d68e8e9541ce925879e0eca5d502f2ef396020ae5f3ee07a19ed6646a5a"
+    },
+    "section": "zeroReconciliation + registryDesignProposal.versions",
+    "meaning": "045 proposes initial0 and independent safe nonnegative configVersion/accountGeneration, no increments/resets/coercion. It is still a proposal, not registry evidence."
+  },
+  "reconciliationDecisionRequested": {
+    "change": "Add private dedicated requireAccountCounter(number): Number.isSafeInteger(value) and value>=0. Apply ONLY accountGeneration and configRevision in snapshotInfrastructureFacts; call existing positive requireRevision for resourceRevision separately.",
+    "unchanged": "Existing positive requireRevision remains for resourceRevision and scoped cache lifecycle/access/Access configVersion. Positive membership/credential/auth bigint checks unchanged. No generic minimum parameter or permissive fallback.",
+    "mapping": "Future real044 owning producer maps exact045 accountGeneration->030 accountGeneration and exact configVersion->030 configRevision, unchanged numeric values. No +1, Number conversion, string parsing, clamp, rounded decimal or remap on recreation.",
+    "resourceRevision": "Keep positive owning resourceRevision. Do not manufacture resourceRevision=configVersion+1 or generation+1 to satisfy it; accepted044 ServerBoundAccount alone does not supply actual resource ownership/permission/projection revision.",
+    "keyProtocol": "Keep mb4-infra-v1. Existing positive keys stay byte-identical; previously invalid canonical0 becomes valid literal decimal0. Generation0->1 changes all resource base namespaces. Config-only0->1 does not relocate immutable base storage/job/state identity, but changes protected cache suffix and invalidates old current-owner proof equality. Neither field substitutes for the other.",
+    "zeroNumberSemantics": "Dedicated check remains numeric/non-coercing; JavaScript numeric0 is canonical decimal0 under existing String tuple encoding. No new signed-zero namespace or input-string authority.",
+    "notChanging": "No contracts019 schema, 044 port, public registration/facade signature, registry/table/DDL, module/index/DI, dependencies/Make/harness or production effect gateway change."
+  },
+  "exactProposedPaths": [
+    {
+      "path": "prog/apps/api/src/modules/access/domain/tenant-infrastructure.ts",
+      "action": "Only add dedicated nonnegative account-counter validation and split facts guards; current137physical, projected~142, functions remain short."
+    },
+    {
+      "path": "prog/apps/api/src/modules/access/domain/tenant-infrastructure.spec.ts",
+      "action": "Remove only the old generation0 rejection assertion in final legacy16th case; retain its unsafe/fractional assertions and all preceding15 bodies. No rewrite of existing encoding/security cases."
+    },
+    {
+      "path": "prog/apps/api/src/modules/access/domain/tenant-infrastructure-counter.spec.ts",
+      "action": "New focused10 canonical-counter behaviors ZC01..10; <=300physical/50function/complexity10."
+    },
+    {
+      "path": "prog/apps/api/test/integration/tenant-infrastructure-zero.spec.ts",
+      "action": "New focused5 zero-specific genuine-scope/producer behaviors ZG01..05 using existing A fixture; no new helper, fixture rewrite, fake admission or business endpoint."
+    }
+  ],
+  "historicalTestAmendment": {
+    "original": "rejects invalid generations without rounding or clamping: expect key(accountGeneration0) throws.",
+    "superseded": "That ONE zero-negative assertion becomes invalid after explicit canonical owner decision. Keep original16PASS report immutable as historical beforeversion, annotate supersession rather than erase history.",
+    "retained": "Other15 old cases plus unsafe/fractional checks in16th stay in source. Their historical results remain owning old input/version evidence, not a claim that entire current16 has just passed.",
+    "noBlanketRerun": "Execute only new focused counter10 and zero5 after rootGO. No unchanged A16/DB19/fence1/B24 reassurance rerun merely to change counts; causal changes/specific failures require separate root scheduling."
+  },
+  "newDomainCases": [
+    {
+      "id": "ZC01",
+      "behavior": "Exact canonical accountGeneration0/configRevision0 accepted and retained as0; generation key segment literal0, no plus1/fallback; same immutable tenant/account/provider/resource identity."
+    },
+    {
+      "id": "ZC02",
+      "behavior": "Generation0 versus1 yields distinct logical namespace for the same tenant/provider/account/kind/local ID, including cache and storage; 0 never aliases1."
+    },
+    {
+      "id": "ZC03",
+      "behavior": "ConfigRevision0 versus1 changes protected cache projection key with same generation; immutable base resource key remains stable, config is not substituted for generation."
+    },
+    {
+      "id": "ZC04",
+      "behavior": "Both account counters independently accept Number.MAX_SAFE_INTEGER exactly, without rounding; actual generation decimal preserves9007199254740991."
+    },
+    {
+      "id": "ZC05",
+      "behavior": "Negative account generation and negative config revision reject, even when the other counter is valid0."
+    },
+    {
+      "id": "ZC06",
+      "behavior": "Fractional account generation and config revision reject; no rounding/clamping."
+    },
+    {
+      "id": "ZC07",
+      "behavior": "Unsafe positive counter aboveMAX_SAFE_INTEGER rejects in either field."
+    },
+    {
+      "id": "ZC08",
+      "behavior": "NaN and positive/negative Infinity reject in either account counter; no unavailable-to-zero fallback."
+    },
+    {
+      "id": "ZC09",
+      "behavior": "ResourceRevision remains strictly positive:0 rejects with accountGeneration/configRevision both0, resourceRevision1 permits the exact same account-zero input."
+    },
+    {
+      "id": "ZC10",
+      "behavior": "Protected cache lifecycleRevision/accessRevision/Access configVersion and membership/credential/auth bigint authority revisions retain positive checks. Provider configRevision0 is distinct and permitted; authority0 never becomes permission."
+    }
+  ],
+  "newGenuineScopeCases": [
+    {
+      "id": "ZG01",
+      "behavior": "Existing genuine local-cookie/PG T10S+T20S fixture producer issues original same-scope facts generation0/config0; resolve/revalidate returns exact0+real Workspace namespace. Positive actor/resource owner control, not mocked auth."
+    },
+    {
+      "id": "ZG02",
+      "behavior": "Original zero-generation proof/handle rejects after explicit synthetic current owner generation0->1 change BEFORE fresh proof supersession; new genuine owning proof resolves generation1 with a different logical key. Not a production registry writer/CAS claim."
+    },
+    {
+      "id": "ZG03",
+      "behavior": "Original zero-config proof rejects after synthetic current owner config0->1 change with generation0 unchanged; fresh owner proof returns config1 with different protected cache key, exact generation0 preserved."
+    },
+    {
+      "id": "ZG04",
+      "behavior": "Actual registered producer after-await hook changes zero generation/config state to1; facade checks current owner again and refuses stale original zero facts before usable identity publication."
+    },
+    {
+      "id": "ZG05",
+      "behavior": "A genuine original zero proof can resolve, but its visible serialized/copied facts/handle and the closed scope cannot be reused as authority in a new genuine scope. Missing/foreign/second registration behavior remains existing contract, not widened for0."
+    }
+  ],
+  "commandsNotRun": [
+    "make -C prog SHELL=/bin/sh test F=apps/api/src/modules/access/domain/tenant-infrastructure-counter.spec.ts TASK_ID=MB4-030 RUN_ID=resume030-zero-domain-1 SEED=MB4-D10-1",
+    "make -C prog SHELL=/bin/sh test F=apps/api/test/integration/tenant-infrastructure-zero.spec.ts TASK_ID=MB4-030 RUN_ID=resume030-zero-db-1 SEED=MB4-D10-1"
+  ],
+  "scheduling": "Root chooses AFTER current B24/source/quality/runtime queues. Domain production bytes would change, so refresh actual causal production types/emission/compiled pins under serial shared gate. No current B24 admission inferred or execution performed by this proposal.",
+  "authorityPreservation": "Same fixed original producer, current owning authorization, immutable exact facts, original opaque proof registry, same resolver/scope/actor, current owner after-await checks, realT10/T20, session handles and029 restriction checkpoints remain mandatory. Counter0 is data, never permission/DispatchPermit.",
+  "realBridgeAcceptanceStillPending": "Focused zero fixture proof can show030 protocol accepts canonical0 under actual auth/scope, but cannot prove real045 persisted registry/account writer/generation lifecycle, real044 owning producer/privateBearer/credentialrefs/egress/nativeDispatchPermit. Actual045->044producer->030 bridge needs fresh real owner rows and permission evidence; resourceRevision mapping must be substantive.",
+  "inspectionNotes": "Connections public index remains absent; accepted A port is exact domain/provider-contract.ts and adapter. One attempted ids.spec.ts read absent; no source/test/check run or invented file. Read current045 exact zero/version sections; accepted044 artifact record consumed.",
+  "sourceEdits": 0,
+  "testsRun": [],
+  "runtimeExecuted": 0,
+  "DockerNodeBuildCheckDB": 0,
+  "newSpecPathsCurrentlyAbsent": true,
+  "next": "Root review numeric-bound amendment and exact4source/new15case inventory; await named sourceGO and later targeted runtime. B24 still queued; full030 notComplete."
+}

@@ -1,0 +1,66 @@
+{
+  "task": "MB4-028",
+  "at": "2026-11-12T23:03:41.791478+00:00",
+  "status": "APPROVE_ACCOUNT_GROUP_ASSIGNMENT_OWN_MILESTONES",
+  "decisionMaker": "root/delegated technical acceptance",
+  "proposal": {
+    "path": "prog/.cache/messagebox-v4/MB4-028/sequential-20261112/preflight-and-account-proposal.json",
+    "sha256": "616c2f386a724a43b59d26f6a40784331f05202a75d92b7edc9f52e37311bf36"
+  },
+  "acceptedSimplification": "Access already dependsIdentity; facade readsallrealIdentitymembership facts in boundedinternal100batches, returns onlyactualprunedIDs+currentIdentityversions totrustedAdministration. Fourconstructordeps, no extra affecteduser discoveryAPI/roleinvention.",
+  "wire": {
+    "GET": "/api/v1/accounts/:accountId/group-policy",
+    "PUT": "/api/v1/accounts/:accountId/groups",
+    "request": {
+      "expectedAccessConfigVersion": "existingMessageBoxConfigVersion.min1",
+      "groupIds": "existingcanonicaluniqueUUIDarray"
+    },
+    "response": [
+      "accountId",
+      "accessConfigVersion",
+      "accessRevision",
+      "groupIds"
+    ]
+  },
+  "capability": "Explicitaccount_groups_read, targetUserIds empty, sharedmode whitelist; mutationexistingaccount_groups_replace. Existingpurpose/scope/tenant/sessionguard retained.",
+  "stages": {
+    "A_public_contract_6": [
+      "prog/packages/contracts/src/messagebox/groups-policy.ts",
+      "prog/packages/contracts/src/index.ts",
+      "prog/apps/api/src/modules/access/application/access-policy.ts",
+      "prog/apps/api/src/modules/access/infrastructure/access-policy-adapter.ts",
+      "prog/apps/api/src/modules/access/application/account-group-policy.facade.ts",
+      "prog/apps/api/src/modules/access/index.ts"
+    ],
+    "B_access_implementation_5": [
+      "prog/apps/api/src/modules/access/application/current-account-group-policy.facade.ts",
+      "prog/apps/api/src/modules/access/application/account-group-policy-state.ts",
+      "prog/apps/api/src/modules/access/application/account-group-policy-changes.ts",
+      "prog/apps/api/src/modules/access/infrastructure/persistence/account-group-policy.reader.ts",
+      "prog/apps/api/src/modules/access/access.module.ts"
+    ],
+    "C_HTTP_and_existing_fixture_7": [
+      "prog/apps/api/src/modules/administration/application/account-group-policy-changes.ts",
+      "prog/apps/api/src/modules/administration/application/account-group-policy.operation.ts",
+      "prog/apps/api/src/modules/administration/application/manage-account-groups.use-case.ts",
+      "prog/apps/api/src/modules/administration/presentation/account-group-policy.controller.ts",
+      "prog/apps/api/src/modules/administration/administration.module.ts",
+      "prog/apps/api/test/fixtures/user-group-policy-http.ts",
+      "prog/apps/api/test/fixtures/user-group-policy-http-hooks.mjs"
+    ]
+  },
+  "tests": "Existing HTTP/rootchild/Make fixture only; exactnewaccountmain/race/rollbackspecpaths inexecutorreport beforecreate, <=6paths perstage. Requiredownscenarios only, old43retained unlessconcreteaffectedchange.",
+  "invariants": [
+    "No new020closedoperation/schema/migration needed.",
+    "MissingAccessassignmentstate failclosed, never defaultversion1/zero/empty or readinitializer.",
+    "Versioncheck precedesnoop; noopchangesnothing, staleidenticalinputconflicts.",
+    "GET plannedT10S+T20S; PUT T10X+T20S atstart, sameopaqueconnection/TX throughallowners, actualownerfacts andfinalCSRF/finish.",
+    "AccessaccountCAS distinctfromConnectionsconfig/gen/native; onlyactualprunedselectedusers receiveAccesspolicyincrement andexactlyoneIdentityversionincrement; others unchanged, selectedmode/otherIDs retained.",
+    "WholeallselectorIDs validated, internal100batches notbusinesscap, bulkreaderavoidsperuserN+1.",
+    "Disabled/disconnected selections/assignments storagevalid, currenteligiblecandidatesexclude; archived/foreign/missingfacts failclosed.",
+    "Body/group arrays/connectionfacts captured beforeawait; genuinepermission boundtosamecurrenttenant/scope; no booleanbrowserauthority.",
+    "Sharedexports/module writes soleexecutor/preimagechecked. No Access->Messagingcycle/foreignschemaSQL/deepimports/forwardRef.",
+    "Separateconcretedeleteownport/schema decisionlater, notblockingaccountimplementation. Additionalattempts ownerallowed, historychecksstrengthpreserved."
+  ],
+  "authority": "execution-run/resume-20261112/owner-unlimited-attempts-sequential-20261112.json"
+}

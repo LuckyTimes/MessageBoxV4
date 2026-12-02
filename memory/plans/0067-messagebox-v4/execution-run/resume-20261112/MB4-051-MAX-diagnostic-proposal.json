@@ -1,0 +1,175 @@
+{
+  "task": "MB4-051",
+  "stage": "BOUNDED_MAX22_FAILURE_DIAGNOSIS_PROPOSAL",
+  "status": "READY_FOR_SUPERVISOR_GUARDED_DIAGNOSTIC_DECISION",
+  "at": "2026-11-12T07:44:27.398566+00:00",
+  "agent": "/root/mb4_051",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "sshHost": "taskstree-local",
+  "fullTaskComplete": false,
+  "instructions": {
+    "independentHostnamePwd": true,
+    "homeProgAgentsAndOwnerRulesRead": true,
+    "transport": "directSSH only, /bin/sh login=false",
+    "allArtifactsWithinProjectOnLocal": true,
+    "noVMWorkOrAuthTransfer": true,
+    "playbook": "v3/v3.1 absent at root and prog; no substitution",
+    "noSharedSourceOrImmutableContextWrites": true
+  },
+  "originalOutcome": {
+    "runtimeReport": {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/ssh-resume-20261111/MB4-021-MAX22-runtime-result.json",
+      "sha256": "81f9478d38862bf64789fbb9e8e72cef056930bd45451472f512752223407230"
+    },
+    "selected": 22,
+    "executed": 22,
+    "passed": 21,
+    "failed": 1,
+    "skipped": 0,
+    "failureID": "test_boundaries.Boundaries.test_unknown_avatar_never_looks_up_users",
+    "preserved": true,
+    "unchangedPassingCasesWillNotBeRepeated": true
+  },
+  "staticEvidence": [
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-102/ssh-resume-20261111/derived-fixtures/max/context/source/tests/test_boundaries.py",
+      "lines": "68-74",
+      "fact": "Test sets auth.state=connected and users.fetch_users AsyncMock, then expects service.Failure.code not_found and asserts no fetch_users await. It does not scope-patch network.ready; fixture setUp supplies connected CallbackSDK with empty chats."
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-102/ssh-resume-20261111/derived-fixtures/max/context/source/service.py",
+      "lines": "284-285;400-405;792-798",
+      "fact": "require_network raises network_unavailable409 when network.ready false; connected calls require_network before auth-state/client check; avatar validates chat string then connected(), then unknown conversation kind -> not_found404 before fetch_users."
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-102/ssh-resume-20261111/derived-fixtures/max/context/source/network.py",
+      "lines": "8-20",
+      "fact": "Explicit CONNECTOR_TUNNEL_STATUS_FILE with deny-status ready=false returns false. No missing-env fallback is used in approved fixture."
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-102/ssh-resume-20261111/derived-fixtures/max/fixture.py",
+      "lines": "guard;finite_result;execute",
+      "fact": "Guard mandates readonly ownmeta, networknone/cap0/noNewPrivs/nonroot/explicitdeny and fixedsource hashes before SDK imports. Existing FiniteResult marks failure but omits traceback output."
+    }
+  ],
+  "classification": {
+    "measuredCause": "NOT_YET_MEASURED",
+    "staticHypothesis": "The original unknown-avatar unit fixture reaches connection readiness first and receives network_unavailable instead of not_found under required explicitdeny. This may be a missing per-test readiness precondition; real traceback is required before classifying or remedy.",
+    "productDefectNotEstablished": true
+  },
+  "requestedScope": {
+    "ownDraftPaths": [
+      "prog/.cache/messagebox-v4/MB4-051/resume-20261112/diagnostic.py",
+      "prog/.cache/messagebox-v4/MB4-051/resume-20261112/controller.sh",
+      "prog/.cache/messagebox-v4/MB4-051/resume-20261112/fixture.mk",
+      "prog/.cache/messagebox-v4/MB4-051/resume-20261112/diagnostic-inputs.json"
+    ],
+    "runtimeOutput": "prog/.cache/messagebox-v4/MB4-051/resume-20261112/runs/max-unknown-avatar-original-1/**",
+    "frozenInputsReadOnly": "prog/.cache/messagebox-v4/MB4-102/ssh-resume-20261111/derived-fixtures/max",
+    "productSharedSourceEdits": false,
+    "sourceTestsExpectationsEdits": false,
+    "sharedMakeRunnersEdits": false,
+    "networkFetch": false
+  },
+  "diagnosticDesign": {
+    "image": "sha256:6fc9d0f53ea5c88f7b218598976d8b7c858ce05a68a9cda2182d61d9c0f000bd",
+    "platform": "linux/amd64",
+    "entrypoint": [
+      "python",
+      "-I",
+      "/run/fixture/diagnostic.py",
+      "run"
+    ],
+    "selectedID": "test_boundaries.Boundaries.test_unknown_avatar_never_looks_up_users",
+    "mode": "One existing original failing method only; no replacement assertion or per-test readiness patch in this measurement.",
+    "preImportGuard": "Load only sealed /fixture/fixture.py via standard-library importlib; verify sealed launcher hash, own diagnostic input hash descriptor, fixed argv and readonly metadata; call its original guard() and install_deadline() before importing test_boundaries/SDK. guard validates all22 inventory descriptors statically but does not collect/execute the other21cases. Controller must derive fresh proof from actual inspect-before; no copied historical proof.",
+    "collection": "Use unittest.TestLoader.loadTestsFromName on exact fixed ID; require loader.errors empty, tests count1 and actual case.id exact. Existing source test body unchanged.",
+    "traceback": "Run unittest.TestResult for the single case. Persist deterministic case ID/status plus failure/error formatted traceback with no locals, capped8192bytes per trace. Assert selected=executed=1, skip0. Preserve original nonzero test outcome; diagnostic collection success is separate from product success.",
+    "controller": "Owncache finite POSIX Make target creates fixed image with --pull=never, --network none, --read-only, --user10001:10001, capdropALL/no-newprivileges, pids128,memory1g,cpus2, loglimit8m. Only one ownmetadata readonly bind /run/fixture plus /scratch tmpfs256m uid10001; no project/V3/secrets/docker sockets/state mounts. Explicit deny CONNECTOR_TUNNEL_STATUS_FILE=/fixture/deny-status.json, ambientproxy ENV empty. Workdir /fixture. Inspect validates exact entrypoint/argv/image/platform/ENV/network/privileges/mounts/resourcebounds before writing fresh proof/image receipt. Run timeout90s, inner alarm60s override allowed only after sealedguard; retain started/finished/attach/wait/container exit/inspect/final logs. Stop/remove only exactCID and proveabsence; owninput before-after hashes compared.",
+    "command": "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -C prog -f .cache/messagebox-v4/MB4-051/resume-20261112/fixture.mk SHELL=/bin/sh max-unknown-avatar-diagnostic RUN_ID=max-unknown-avatar-original-1'",
+    "expectedOutcome": "Either reproduce exact assertion failure and obtain measured expected/actual error, or honestly record distinct/no reproduction. No inference from expected hypothesis."
+  },
+  "conditionalRemedyProposal": {
+    "notApprovedOrImplemented": true,
+    "ifTraceConfirmsReadinessPrecondition": "Do not reorder product guards merely to satisfy test. Add later explicitly approved derived subclass/wrapper for ONLY this method with scoped patch.object(service.network,ready,return_value=True) and await super original method, preserving not_found and assert_not_awaited. Network namespace stillnone, explicitdenyfile remains, no environment/global tunnel bypass, other21cases unchanged and not rerun. Existing neighboring boundary test already scopes readiness patch for its own unit precondition.",
+    "needsLaterDecision": "Classify after measuredtrace; approve exact derived fixture/body mapping/image or readonlyaddon path separately. Original22FAIL remains immutable. One corrected derived1 PASS, if obtained later, is not original22PASS or full051 acceptance."
+  },
+  "checks": [
+    {
+      "name": "Static source/bundle/handoff evidence and exactinputhashes",
+      "status": "PASS"
+    },
+    {
+      "name": "Actual singlecase diagnostic runtime",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "Remedy source/runtime",
+      "status": "NOT_RUN"
+    }
+  ],
+  "defects": [],
+  "attemptHistory": {
+    "originalFrozen22Attempt": 1,
+    "diagnosticRuntimeAttempts": 0,
+    "newTestsWritten": 0,
+    "priorPASSFAILPreserved": true
+  },
+  "limitations": [
+    "Static call-order strongly suggests readiness precondition mismatch but actual failing assertion/cause remains unmeasured until guardedrun.",
+    "No whole051 adapter/composition/HTTP/auth/send/ingest/capability acceptance.",
+    "No native runtime/build/collection/tests/network executed in this proposal.",
+    "FullMAX ABI/codec/license/privateRPC/liveruntime gates remain with owners."
+  ],
+  "artifactRefs": [
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-102/ssh-resume-20261111/derived-fixtures/max/context/source/service.py",
+      "sha256": "c4b4e0b889f9c759d0b3549acdb6348b100cd1d988028c1c0cf85eee4a658942"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-102/ssh-resume-20261111/derived-fixtures/max/context/source/tests/test_boundaries.py",
+      "sha256": "748c7cd770f85d73b0cbda7f9f4ea5367cd09b0e6f370cbabc0f99bb67783a3b"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-102/ssh-resume-20261111/derived-fixtures/max/context/source/network.py",
+      "sha256": "9e40dacea4d9c1f851a842ff24bea4bfffb3a61b7b5741e5aa0d69703fc59f04"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-102/ssh-resume-20261111/derived-fixtures/max/fixture.py",
+      "sha256": "33fc0558588d628b7eaa8a009919b2f9cdedf1a5e2b6836b32ba4e2d96556a8b"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-102/ssh-resume-20261111/derived-fixtures/max/bundle.json",
+      "sha256": "baa60c5ae200fdee5eaf5d4b036b29cdedeae84099bb5e3a589f0a9bc0663b9c"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-102/ssh-resume-20261111/derived-fixtures/max/image-inspect.json",
+      "sha256": "423054a83d4d653b9052c2cefb4da5025f82548ff4ed6ba08a1f642502d80980"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-102/ssh-resume-20261111/derived-fixtures/max/context/fixture-config.json",
+      "sha256": "b5892f8f00060430d81874d97e4c9399cf7a0b556809a22dec2312982dea512c"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-102/ssh-resume-20261111/derived-fixtures/max/expected-suite.json",
+      "sha256": "aa5537cc16140849a4ff2a16c84030be5340876f0c24030c38598a1435cbd53c"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-102/ssh-resume-20261111/derived-fixtures/max/deny-status.json",
+      "sha256": "8d676b3bd6f94947bb57cac38a00dc20dc60e060aaefc6b61e6def5de3c38030"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/ssh-resume-20261111/MB4-051-native-fixture-failure-handoff.json",
+      "sha256": "e25863e70ffaaf067582b2357796030db8ce7d3b070ccb275382529294879271"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/ssh-resume-20261111/MB4-021-MAX22-runtime-result.json",
+      "sha256": "81f9478d38862bf64789fbb9e8e72cef056930bd45451472f512752223407230"
+    }
+  ],
+  "changedPaths": [
+    "this report only"
+  ],
+  "memory": "Coordinator owns memory/status/dashboard."
+}

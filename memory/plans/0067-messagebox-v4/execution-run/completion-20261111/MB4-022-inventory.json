@@ -1,0 +1,130 @@
+{
+  "taskId": "MB4-022",
+  "status": "inventory_complete_awaiting_source_runtime_lease",
+  "acceptanceComplete": false,
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "requestedModel": "gpt-6-astra",
+  "requestedReasoning": "medium",
+  "actualAttestation": "unknown",
+  "sourceUnchanged": true,
+  "runtimeRun": false,
+  "playbooks": "v3/v3.1 absent in root and prog per current project brief; v3 root independently checked absent",
+  "inventory": [
+    "Structured logger metrics redaction, actual main/app wiring and server-generated correlation already implemented",
+    "Tenant audit facade uses withSavepoint and DB occurrence dedupe with FORCE RLS",
+    "Platform anonymous failure independent scoped INSERT and internal account log 30s throttle storage implemented"
+  ],
+  "priorEvidence": [
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-022/redaction-4/summary.json",
+      "sha256": "4d77078c4c4cfd9d4c0e10f810c159c9e11e6329bdcb48de428ba1434e027666",
+      "status": "PASS",
+      "selectedCases": 6,
+      "executedCases": 6,
+      "passedCases": 6,
+      "failedCases": 0,
+      "skippedCases": 0
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-022/contact-enum-1/summary.json",
+      "sha256": "f27b25e4dd73ca59a8410172ff6350364ff5b097fe50c800a9b8f2d40ba45c9b",
+      "status": "PASS",
+      "selectedCases": 5,
+      "executedCases": 5,
+      "passedCases": 5,
+      "failedCases": 0,
+      "skippedCases": 0
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-022/real-db-source-2/summary.json",
+      "sha256": "8731a4719322bc854d15df59e304758a7507e5083dd42c738291bcb136cb1524",
+      "status": "PASS",
+      "selectedCases": 10,
+      "executedCases": 10,
+      "passedCases": 10,
+      "failedCases": 0,
+      "skippedCases": 0
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-022/mb4022_admission_1/summary.json",
+      "sha256": "c4511a9f0fb33cfaff8f8c64faa529b3bd6d4e2574531748a855eb6577788296",
+      "status": "PASS",
+      "selectedCases": 10,
+      "executedCases": 10,
+      "passedCases": 10,
+      "failedCases": 0,
+      "skippedCases": 0
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-022/correlation-reader-2/summary.json",
+      "sha256": "389532824c7e8f6cdbc45a62d9615640911d4f0deb4c07d37a495d3a9db3f517",
+      "status": "PASS",
+      "selectedCases": 6,
+      "executedCases": 6,
+      "passedCases": 6,
+      "failedCases": 0,
+      "skippedCases": 0
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-022/security-astra-2/summary.json",
+      "sha256": "ae0eef77e1c034f9dc75e37fd121edf1a8717c1aec5b47df9426c6e2ffa250f6",
+      "status": "PASS",
+      "selectedCases": 8,
+      "executedCases": 8,
+      "passedCases": 8,
+      "failedCases": 0,
+      "skippedCases": 0
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-022/account-astra-1/summary.json",
+      "sha256": "a9bf08b6b93a6ae77f79fcb8fa5d16a9b51eafe798f5dea3e9ef0b6ffb607db8",
+      "status": "PASS",
+      "selectedCases": 11,
+      "executedCases": 11,
+      "passedCases": 11,
+      "failedCases": 0,
+      "skippedCases": 0
+    }
+  ],
+  "gaps": [
+    "AuditEvent validator reads getters/proxies and fails to check schemaVersion; no malformed-input fail-safe regression",
+    "No explicit synthetic send/revoke/migration async-to-DB and all INT-014 event families proof",
+    "No compiled AppModule production Nest sink HTTP-to-audit fixture evidence",
+    "Metrics cardinality/latency/backlog exact boundaries and all-sink malformed sentinel matrix incomplete"
+  ],
+  "requestedPaths": [
+    {
+      "path": "prog/apps/api/src/modules/audit/domain/audit-event.ts",
+      "sha256": "d4bde2e3dba7e86f7ffff0a13f0cdf0556f1436c0477765738825dfd12153ec6"
+    },
+    {
+      "path": "prog/apps/api/src/modules/audit/application/record-event.ts",
+      "sha256": "d8d3d76c54422adad51c55dfbd61148ac7abfa406de810676a23cc7ba7ae0c5e"
+    },
+    {
+      "path": "prog/apps/api/src/modules/audit/application/record-event.spec.ts",
+      "sha256": "4753be0f3c467c0c38137036803c65ff3bc0b6f1225b1a3ff091a05fe44b3f54"
+    },
+    {
+      "path": "prog/apps/api/src/platform/logging/redaction.spec.ts",
+      "sha256": "852fa5763fb17a598cf436badeb6c4eb3f9ad7a12d97c0645f1ee56a6394e1c5"
+    },
+    {
+      "path": "prog/apps/api/test/integration/audit.spec.ts",
+      "sha256": "093e8a5ac927549ae0480941221f76c874d025e4c92f1ca8d0c42d3e4ea2ba0c"
+    },
+    {
+      "path": "prog/apps/api/test/integration/audit-http.spec.ts",
+      "sha256": "b8c2c12873eb6fb816995671d9acc005ba012d9a86a296c166883248fe762514"
+    }
+  ],
+  "requestedAdditionalCache": "prog/.cache/messagebox-v4/MB4-022/completion-20261111/",
+  "runtimeRequest": "Serialized Make/Docker scoped types/lint and changed unit+DB+HTTP integration plus compiled production composition fixture; no schema/migration expected",
+  "downstream": [
+    "Actual Connections authority and producer own-budget orchestration owned Connections/MB4-046/052; no Connections module exists",
+    "Audit/read RBAC/cursor routes MB4-032/052; producer send/revoke/migration/SSO owned respective tasks"
+  ],
+  "decisionRequested": "Confirm own-port/storage acceptance boundary preserves downstream task ownership; synchronous Nest stdout has no finite blocking bound and remains recorded limitation pending D10 decision",
+  "attemptHistory": "Preserved existing results and failures; zero new runtime attempts"
+}

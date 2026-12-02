@@ -1,0 +1,104 @@
+{
+  "taskId": "MB4-025",
+  "authorAgent": "/root/describe_mb4_025",
+  "requestedModel": "gpt-6-astra",
+  "requestedEffort": "ultra",
+  "actualModelAttestation": "not_available",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "changedFiles": [
+    "prog/memory/plans/0067-messagebox-v4/tasks/MB4-025.md",
+    "prog/memory/plans/0067-messagebox-v4/description-run/results/MB4-025.json"
+  ],
+  "artifactPath": "prog/memory/plans/0067-messagebox-v4/tasks/MB4-025.md",
+  "artifactSha256": "f70f33618a1ac1006a54f9ea5461f09274b1521d13637f11f028be4811336ef4",
+  "baselineArtifactSha256": "8b816abd4ed5d3f0764b4e105623af5d1764f1da0b4e1f663257092d2ddb6e34",
+  "checks": [
+    {
+      "name": "host_and_cwd",
+      "status": "PASS",
+      "evidence": "Самостоятельно hostname/pwd по прямому SSH; повторная проверка socket.gethostname/Path.cwd в финальном документном валидаторе."
+    },
+    {
+      "name": "required_h2_sections",
+      "status": "PASS",
+      "evidence": "Ровно четыре H2: Goal / Scope / Constraints / Done when."
+    },
+    {
+      "name": "identity_title_status",
+      "status": "PASS",
+      "evidence": "MB4-025, исходное название и planned совпадают с tasks.json; implementation не запущен."
+    },
+    {
+      "name": "dependencies",
+      "status": "PASS",
+      "evidence": "MB4-004, MB4-020, MB4-023"
+    },
+    {
+      "name": "requirements",
+      "status": "PASS",
+      "evidence": "FR-003, FR-016"
+    },
+    {
+      "name": "capabilities",
+      "status": "PASS",
+      "evidence": "BE-002, INT-002, UI-038"
+    },
+    {
+      "name": "audit_criteria_verbatim",
+      "status": "PASS",
+      "evidence": "Все 3 исходных criterion из tasks.json сохранены дословно: BE-002, INT-002, UI-038."
+    },
+    {
+      "name": "future_scope_and_milestones",
+      "status": "PASS",
+      "evidence": "Все 14 registry paths названы с ролями; A=10, B=4; SQL/snapshot/journal только generated."
+    },
+    {
+      "name": "local_links",
+      "status": "PASS",
+      "evidence": "14 ссылок проверено через Path.exists; отсутствующих нет."
+    },
+    {
+      "name": "document_whitespace",
+      "status": "PASS",
+      "evidence": "Нет trailing whitespace, final newline присутствует."
+    },
+    {
+      "name": "registry_unchanged",
+      "status": "PASS",
+      "evidence": "SHA-256 tasks.json до и после совпал: 95f65fea9b8c47c44611cc5f4d17d28ec50dddabd6fe9d4de0a9d518c93e1068"
+    },
+    {
+      "name": "proposed_path_existence",
+      "status": "PASS",
+      "evidence": "Проверка Path.exists: общий contracts index есть, остальные 13 future paths отсутствуют/являются placeholders; это явно обозначено proposal."
+    },
+    {
+      "name": "playbook_absence_reported",
+      "status": "PASS",
+      "evidence": "Оба файла отсутствуют, ограничение сообщено; правила других проектов не переносились."
+    },
+    {
+      "name": "git_diff_check",
+      "status": "PASS",
+      "evidence": "git -C prog diff --check -- memory/plans/0067-messagebox-v4/tasks/MB4-025.md → exit 0."
+    }
+  ],
+  "limitations": [
+    "Это только документная детализация: продукт, тесты, сервисы, Docker, БД, миграции, dependencies, live traffic и commit/push не запускались.",
+    "Playbook v3/v3.1 в корне отсутствуют. Фактическая модель/effort не аттестованы.",
+    "D02/MB4-004 и D13/foundation остаются открытыми; решения owner/multi-membership/email namespace/last-owner/ownership/revisions/lock order нельзя принять этим описанием.",
+    "13 из 14 future paths отсутствуют или являются generated placeholders; implementation/harness и role-scope decision records ещё отсутствуют.",
+    "Makefile задаёт Bash; запуск будущих check/test/db targets обусловлен MB4-015 и MB4-021. Именованный integration spec не существует; generic Vitest не подтверждает HTTP/DB готовность.",
+    "MB4-026/027 — потребители MB4-025: server-principal fixture не означает production auth PASS; при отсутствии безопасного порта HTTP acceptance blocked, DAG автоматически не изменён.",
+    "UI-038 браузерная часть остаётся downstream MB4-069; сквозные revoke/media/jobs и фактический send/history требуют профильных задач. Audit критерии не объявлены продуктовым PASS.",
+    "Имена repository/mapper, owner grants и group/audit facades требуют согласования с D13 и scope до будущего кодирования; чужие модули не добавлены."
+  ],
+  "proposals": [
+    "Сохранённый реестровый split A=10 source/schema/contract/test files, B=4 composition/generated files с отдельным допуском B и сериализацией общих exports/module/journal.",
+    "Стратегия безопасного create retry: утверждённая identity uniqueness/reconciliation; command-key схема tenant+actor+key только если принята contract review, без объявления нового обязательного API.",
+    "Trusted server principal port для HTTP/DB fixtures до login/authz; production endpoint fail-closed, полная auth/revoke проверка отдельным downstream gate.",
+    "Точные DTO/method/path/errors, парольная session policy, group/owner ownership и audit failure policy остаются предложениями/входными решениями, а не утверждённым контрактом."
+  ]
+}

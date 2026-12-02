@@ -1,0 +1,1 @@
+CREATE INDEX "outgoing_outbox_worker_due_idx" ON "messaging"."outgoing_outbox" USING btree ("next_run_at","id") WHERE "messaging"."outgoing_outbox"."original_session_reference" is not null and "messaging"."outgoing_outbox"."original_command_key" is not null;

@@ -1,0 +1,684 @@
+{
+  "started": "2026-10-30T22:25:24.242588+00:00",
+  "prefix_sha256": "bcf6e3f5362daf894d8aee8be65d060795f8863d94cf22d0828cc63d71d2ac21",
+  "original_open_questions": "- What measurable signal validates the idea, over what time frame, and when is the first demo due?\n- What prepayment amount, payment hold and refund rules should apply when payments are introduced?\n- How should the agreed scope be divided into versions and tasks after product questions are discussed?\n",
+  "original_status": "# Status\n\nUpdated: 2026-10-30 by Codex\n\n## Now\n- Phase: project onboarding; brief DRAFT, product rules still under discussion.\n- Active plan: `memory/plans/0001-bootstrap.md` — M1 not started.\n- Next step: discuss remaining product questions, then versions as requested by owner; obtain brief confirmation before APPROVED and glossary update.\n\n## Done (latest first, keep ≤ 5 lines)\n- 2026-10-30: owner superseded 10/15/20/30/60 slots with multiples of 15 min; specified proportional pricing, RUB, two-decimal totals, minimum duration aligned to slots, weekly hours/date exceptions (exceptions fully replace that date's weekly hours for both rooms and practitioners) with multiple daily intervals using the room slot step and overnight operation split at midnight, location-local time, pre-start-only cancellation, preserved bookings, public catalogs with room/practitioner filters, FullCalendar shared room time-axis/individual-room views, one practitioner booking calendar, single-room manual blocks (bulk variant moved to B002), total-period search price (one-hour default), browse-only clients without favorites, single bookings across midnight, minimum-duration search filtering, one general practitioner schedule with date exceptions, unrelated to rooms/locations (supersedes per-location schedules), first-server-confirmation booking priority, self-publication without admin review, no recurring booking series, owner calendar limited to one selected location, room name without separate number, inclusive price limits, creation-date ordering (advanced sorting B004), and empty practitioner schedules excluded from time-filtered search.\n- 2026-10-30: recorded administrator-managed catalogs, multiple activities, global location-independent service lists/prices/durations, service-independent booking, owner-corrected rule: one active room booking per practitioner at any instant across all locations (supersedes the earlier allowance for overlapping room bookings), exclusive rooms, education text/certificate uploads, approved location links and informational schedules; revocation/departure hides location links but preserves the general informational schedule and bookings; any registered practitioner may book; the earlier approved-only setting is explicitly removed and approval controls public association only. Pending applications can be withdrawn and reapplication after revoked approval is immediate; existing bookings survive association changes; no temporary holds until payment (B003).\n- 2026-10-30: extended the draft after two interview rounds: one role/email with administrator-only account/equipment management and email/password login (no emails/recovery), detailed practitioner profiles, 2GIS location map points/contacts, shared filterable equipment, cancellation comments, consecutive slots, private manual blocks without practitioner selection, busy-only public booking visibility, room/location closure preserving bookings, per-room owner-defined booking lead time/horizon, no past bookings, new-slot-grid alignment, immediate release after cancellation, owner-editable/removable blocks overlapping existing bookings without altering them, rejection reasons/reapplication, room/location photos and descriptions, role-specific account blocking: owner locations/rooms hidden with future/in-progress bookings preserved; practitioner's future/in-progress bookings cancelled, reopening rooms/locations, catalog deactivation retaining links, public contact fields, Russian-only UI, public HTTPS catalogs/protected accounts and admin, unblocking restoring prior visibility but not cancelled bookings, owner/practitioner booking-history visibility, price fixed at server acceptance of confirmation, practitioner-profile time zone displayed with the general schedule, and optional servicing time in room-slot multiples: unpaid/outside rental duration, removed on cancellation and allowed past closing; existing servicing terms preserved, servicing does not occupy practitioner time, informational schedule unchanged by bookings, confirmation retries do not duplicate bookings, changed prices require renewed confirmation, all selected equipment required, booking calendar in profile time zone with location time in details, room rules revalidated at confirmation, practitioner-selected profile city searchable without location links, partial informational-time overlap with the matching interval displayed, AND matching for selected services, a separate public contact email from login email, 15-minute practitioner schedule steps, address/city-derived owner-editable location time zones and selected-city time zones for practitioner search without a location, approved-only location search, one pending application per pair, restored pages retaining URLs/data, catalog renaming propagated to linked records, catalog reactivation preserving links, and rooms without schedules saved as unbookable drafts.\n- 2026-10-30: copied template from `tsreq/prog` to `prog`; initialized Git on `main`.\n- YYYY-MM-DD: template copied (original template entry).\n\n## In progress / broken\n- Brief approval pending; implementation has not started.\n\n## Open questions\n- See `memory/project.md`: future payments, metrics, deadline and later version split.\n\n## Notes for the next session\n- Do not invent unanswered product decisions or mark the brief APPROVED without owner confirmation.\n- After approval, update the glossary and set next step to execute plan 0001 M1; stop onboarding there.\n- Deferred feature B001: practitioner/owner subdomains or custom-domain page mirrors; see `memory/backlog.md`.\n- Deferred feature B002: bulk manual blocking across rooms with different slot intervals; current scope is one room per action.\n- Deferred feature B003: temporary slot holds when payments are introduced; no holds in current scope.\n- Deferred feature B004: search sorting; current baseline is creation-date order.\n",
+  "rounds": [
+    {
+      "round": 1,
+      "title": "Baseline, scope and already answered questions",
+      "checked": "Full current brief, latest owner corrections, onboarding instructions, status and B001–B004; compared original three open questions with accepted rules.",
+      "findings": "Retained original unknown business and version decisions. Excluded answered topics (RUB, approval not required to book, global practitioner schedule, full/partial availability rules). Review does not re-open approved rules or authorize implementation.",
+      "added": [
+        "Q001",
+        "Q002",
+        "Q003",
+        "Q004"
+      ],
+      "revised": [],
+      "timestamp": "2026-10-30T22:25:24.242886+00:00",
+      "input_sha256": "ef28b460282a0a1d274c92c88542b441d6133167a0ebada4d3520efa5d6b4782",
+      "output_sha256": "4f0acdce8edb1d0e01588469fb41a11b5dcb76417640fbe8b8bc53da09375c3d",
+      "retained_questions": 4
+    },
+    {
+      "round": 2,
+      "title": "Accounts, administrator authority and login lifecycle",
+      "checked": "Re-read account/admin rules against publication, one-role-per-email and no-email/no-recovery constraints; reviewed Q001–Q004 for overlap.",
+      "findings": "Manual creation and one business role are settled, but administrator identity and initial credential lifecycle are not. No suggestion to introduce self-registration, email delivery or user password recovery.",
+      "added": [
+        "Q005",
+        "Q006",
+        "Q007",
+        "Q008",
+        "Q009"
+      ],
+      "revised": [],
+      "timestamp": "2026-10-30T22:25:43.288062+00:00",
+      "input_sha256": "4f0acdce8edb1d0e01588469fb41a11b5dcb76417640fbe8b8bc53da09375c3d",
+      "output_sha256": "32f7f8ecc8813a26234360347c189e60e5a6a25fd9d62002a27dcf32b148b500",
+      "retained_questions": 9
+    },
+    {
+      "round": 3,
+      "title": "Blocking, closure, visibility and preserved bookings",
+      "checked": "Re-read owner/practitioner blocking, ordinary closure, unblocking and historical booking access together with Q005–Q009.",
+      "findings": "The decisions to preserve owner bookings and cancel blocked-practitioner bookings are accepted. Missing consequences concern access and public association visibility, not whether to reverse those decisions.",
+      "added": [
+        "Q010",
+        "Q011",
+        "Q012",
+        "Q013",
+        "Q014"
+      ],
+      "revised": [],
+      "timestamp": "2026-10-30T22:26:02.618658+00:00",
+      "input_sha256": "32f7f8ecc8813a26234360347c189e60e5a6a25fd9d62002a27dcf32b148b500",
+      "output_sha256": "cfab7c3585d7e05a84d7a56cea1c7d537683e5622b47e92b4053c582c74a1132",
+      "retained_questions": 14
+    },
+    {
+      "round": 4,
+      "title": "Slot geometry and schedule editing",
+      "checked": "Re-read multiples-of-15 slot/base durations, minimum-duration multiples, midnight splitting and full replacement date exceptions; checked against Q013–Q014.",
+      "findings": "Exception replacement and cross-midnight bookings are settled. Grid origin for intervals that do not divide an hour and the consequences of editing incompatible schedule settings remain undefined.",
+      "added": [
+        "Q015",
+        "Q016",
+        "Q017",
+        "Q018"
+      ],
+      "revised": [],
+      "timestamp": "2026-10-30T22:26:18.482486+00:00",
+      "input_sha256": "cfab7c3585d7e05a84d7a56cea1c7d537683e5622b47e92b4053c582c74a1132",
+      "output_sha256": "7f6103824df36c949de66869697668945bf122194ba39fb9cc74041b50049982",
+      "retained_questions": 18
+    },
+    {
+      "round": 5,
+      "title": "Time zones, date boundaries and booking horizons",
+      "checked": "Re-read location/city/profile time zones, owner-editable defaults, per-room lead time/horizon and preserved bookings; cross-checked Q015–Q018.",
+      "findings": "Accepted display time zones are not reopened. Time-zone edits and horizon boundaries can change booking validity even when existing bookings are promised to remain intact.",
+      "added": [
+        "Q019",
+        "Q020",
+        "Q021",
+        "Q022"
+      ],
+      "revised": [],
+      "timestamp": "2026-10-30T22:26:34.030258+00:00",
+      "input_sha256": "7f6103824df36c949de66869697668945bf122194ba39fb9cc74041b50049982",
+      "output_sha256": "15bd1f85bc7b0e2fd66e581c9a22ade85bb9370edf68ce40d729170b14d3c1f6",
+      "retained_questions": 22
+    },
+    {
+      "round": 6,
+      "title": "Servicing intervals interacting with existing occupancy",
+      "checked": "Re-read unpaid servicing, setting snapshots, cancellation removal, closing-time exception and room exclusivity; compared against Q015–Q020.",
+      "findings": "No question repeats whether servicing is charged or blocks the practitioner. Examined insertions before already confirmed bookings and the visible/manual treatment of automatic servicing.",
+      "added": [
+        "Q023",
+        "Q024",
+        "Q025"
+      ],
+      "revised": [],
+      "timestamp": "2026-10-30T22:26:54.159632+00:00",
+      "input_sha256": "15bd1f85bc7b0e2fd66e581c9a22ade85bb9370edf68ce40d729170b14d3c1f6",
+      "output_sha256": "3831b9e6a67407be6470ad4f475854488d6dfde55089ae21f1b8f36afa01eba2",
+      "retained_questions": 25
+    },
+    {
+      "round": 7,
+      "title": "Booking transitions, retries and historical evidence",
+      "checked": "Re-read concurrent confirmation, request retry, immutable booking terms, manual cancellation comments and administrator exceptions; revisited Q010/Q025.",
+      "findings": "Idempotent retry and price reconfirmation are already agreed, so technical mechanisms are left to implementation. Remaining questions concern what users see after later state changes and which historical facts survive edits.",
+      "added": [
+        "Q026",
+        "Q027",
+        "Q028",
+        "Q029"
+      ],
+      "revised": [],
+      "timestamp": "2026-10-30T22:27:15.807825+00:00",
+      "input_sha256": "3831b9e6a67407be6470ad4f475854488d6dfde55089ae21f1b8f36afa01eba2",
+      "output_sha256": "1e1e2997e73409ce5f30a202efb308394eb4015d82e41b7c1591ddd149d83f58",
+      "retained_questions": 29
+    },
+    {
+      "round": 8,
+      "title": "Manual blocks, ordinary closure and reversibility",
+      "checked": "Re-read single-room manual blocking, overlap permission, owner-only comments, edit/remove rights and closure/reopening; compared Q010–Q014/Q024/Q029.",
+      "findings": "Editing/removing blocks and preserving bookings are settled. The unresolved distinctions are between rental constraints and manual constraints, overlapping block records, and nested location/room visibility.",
+      "added": [
+        "Q030",
+        "Q031",
+        "Q032"
+      ],
+      "revised": [],
+      "timestamp": "2026-10-30T22:27:32.922966+00:00",
+      "input_sha256": "1e1e2997e73409ce5f30a202efb308394eb4015d82e41b7c1591ddd149d83f58",
+      "output_sha256": "fb282f6e237683660ce02e2cf192cf3e49fc131fd3394ce9e3b59040e4d29bfa",
+      "retained_questions": 32
+    },
+    {
+      "round": 9,
+      "title": "Search entity boundaries and combined filters",
+      "checked": "Re-read separate location/practitioner catalogs, room search, profile-city matching, approved-location filters, one-hour default and partial informational overlap; compared Q021 and answered AND semantics.",
+      "findings": "All-equipment/all-services matching, minimum-duration exclusion and partial practitioner overlap remain fixed. New cases arise when city and location filters disagree or no concrete time is supplied.",
+      "added": [
+        "Q033",
+        "Q034",
+        "Q035"
+      ],
+      "revised": [],
+      "timestamp": "2026-10-30T22:27:52.848123+00:00",
+      "input_sha256": "fb282f6e237683660ce02e2cf192cf3e49fc131fd3394ce9e3b59040e4d29bfa",
+      "output_sha256": "a65ab721a64e5044b9bc0ba838a68b1e5c207112942526e5ce678594731b3bd1",
+      "retained_questions": 35
+    },
+    {
+      "round": 10,
+      "title": "Shared catalogs, service offerings and inactive entries",
+      "checked": "Re-read administrator-only catalogs, rename propagation, deactivation/reactivation, multiple activities, global services and informational service pricing; cross-checked Q007/Q013/Q018.",
+      "findings": "No need to revisit catalog ownership or whether services are chosen during room booking. Reviewed inactive entries in public search and service identity across several activities.",
+      "added": [
+        "Q036",
+        "Q037",
+        "Q038"
+      ],
+      "revised": [],
+      "timestamp": "2026-10-30T22:28:12.109874+00:00",
+      "input_sha256": "a65ab721a64e5044b9bc0ba838a68b1e5c207112942526e5ce678594731b3bd1",
+      "output_sha256": "51607a3b40c09b32740d734a30d9cf725b916f6cfe5c8b98ac396b315dd4c9d2",
+      "retained_questions": 38
+    },
+    {
+      "round": 11,
+      "title": "Independent practitioner schedule versus actual bookings",
+      "checked": "Re-read the entire practitioner schedule/profile flow and accumulated questions, especially Q021/Q022/Q033/Q038; checked superseded per-location schedule rules.",
+      "findings": "No new question justified in this pass. The general schedule is already independent of all rooms/locations and real bookings, uses 15-minute increments and date replacements, allows partial search overlap, and is unchanged when location links end. Rejected reintroducing per-location schedules, subtracting booked hours, and making service duration restrict room bookings.",
+      "added": [],
+      "revised": [
+        "Q022"
+      ],
+      "timestamp": "2026-10-30T22:28:48.115972+00:00",
+      "input_sha256": "51607a3b40c09b32740d734a30d9cf725b916f6cfe5c8b98ac396b315dd4c9d2",
+      "output_sha256": "99ef8aa95f56f24d73628854327c543e7a2cf533595b45919d22131b06fb6f83",
+      "retained_questions": 38
+    },
+    {
+      "round": 12,
+      "title": "Location-association state transitions",
+      "checked": "Re-read apply/approve/reject/withdraw/revoke/leave/reapply rules and compare them with blocking and closure questions Q011/Q012.",
+      "findings": "Immediate reapplication after revocation and no duplicate pending application are accepted. Remaining gaps are applications made while already approved or while either party's page/location is unavailable.",
+      "added": [
+        "Q039",
+        "Q040",
+        "Q041"
+      ],
+      "revised": [],
+      "timestamp": "2026-10-30T22:29:05.224141+00:00",
+      "input_sha256": "99ef8aa95f56f24d73628854327c543e7a2cf533595b45919d22131b06fb6f83",
+      "output_sha256": "a2e72701ff298deaeef4510da56e5ec2024dca8e4271b91b693cdd65d680efc0",
+      "retained_questions": 41
+    },
+    {
+      "round": 13,
+      "title": "Calendar presentation and publication content",
+      "checked": "Re-read FullCalendar choice, single-location owner view, combined practitioner calendar, public self-publication and photo/certificate fields; compared Q013/Q027.",
+      "findings": "Kept presentation decisions separate from settled booking semantics. Mobile app remains excluded; responsive web behavior is a distinct unanswered acceptance target. No library/plugin is installed or selected by this review.",
+      "added": [
+        "Q042",
+        "Q043",
+        "Q044",
+        "Q045"
+      ],
+      "revised": [],
+      "timestamp": "2026-10-30T22:29:27.961492+00:00",
+      "input_sha256": "a2e72701ff298deaeef4510da56e5ec2024dca8e4271b91b693cdd65d680efc0",
+      "output_sha256": "cbf2a9dad1b1b71ab915d439cd569cf47c80c24ff84f12a577b9dd8cd925378d",
+      "retained_questions": 45
+    },
+    {
+      "round": 14,
+      "title": "Geography, map data and external-service boundaries",
+      "checked": "Re-read selected city, location address/map point, automatic time-zone default, owner override and 2GIS selection; cross-checked Q019/Q021/Q033/Q035.",
+      "findings": "2GIS and address-derived defaults remain fixed. The unanswered part is who supplies launch geography and integration access, not a proposal to change map providers. External product capabilities and pricing are not assumed.",
+      "added": [
+        "Q046",
+        "Q047",
+        "Q048"
+      ],
+      "revised": [],
+      "timestamp": "2026-10-30T22:29:48.633627+00:00",
+      "input_sha256": "cbf2a9dad1b1b71ab915d439cd569cf47c80c24ff84f12a577b9dd8cd925378d",
+      "output_sha256": "580ae632b77371b2773ee7bf576ad0888d229433eff85a0a4f9dc3720c5c7d3c",
+      "retained_questions": 48
+    },
+    {
+      "round": 15,
+      "title": "Deferred backlog and first-demo boundaries",
+      "checked": "Re-read B001–B004 and all 48 accumulated questions against non-goals, public demo access and unknown version boundaries.",
+      "findings": "Future domains, bulk blocking, payment holds and advanced sorting remain deferred. No question in this group expands the present scope; preserved the original future-payment question Q004 rather than duplicating it.",
+      "added": [
+        "Q049",
+        "Q050",
+        "Q051",
+        "Q052"
+      ],
+      "revised": [
+        "Q009"
+      ],
+      "timestamp": "2026-10-30T22:30:22.865764+00:00",
+      "input_sha256": "580ae632b77371b2773ee7bf576ad0888d229433eff85a0a4f9dc3720c5c7d3c",
+      "output_sha256": "0c44ffe507da253f611eb275d45ce3b74a9f2ea2410eb93603c11114bfc0b414",
+      "retained_questions": 52
+    },
+    {
+      "round": 16,
+      "title": "Deduplication and answered-question audit",
+      "checked": "Re-read all 52 questions against latest accepted answers and earlier rounds, with special attention to Q011/Q012/Q013/Q014/Q040 and already answered publication behavior.",
+      "findings": "Separated approved associations from pending-application treatment to remove overlap between Q012 and Q040. Narrowed Q013 so it does not ask again whether a room without hours is an unbookable draft. Kept Q014 because clearing hours after publication is a different state transition. No newly invented requirement or default was promoted to an answer.",
+      "question_groups": [
+        "Accounts and administration",
+        "Publication, closure and blocking",
+        "Room schedules and time rules",
+        "Booking, servicing and cancellation"
+      ],
+      "read_next": [
+        "## Open questions"
+      ],
+      "added": [],
+      "revised": [
+        "Q012",
+        "Q013",
+        "Q040"
+      ],
+      "timestamp": "2026-10-30T22:30:59.879373+00:00",
+      "input_sha256": "0c44ffe507da253f611eb275d45ce3b74a9f2ea2410eb93603c11114bfc0b414",
+      "output_sha256": "40f093e18156c7b303527beb49e60a4211fcf5559461d243545924e09ac81421",
+      "retained_questions": 52
+    },
+    {
+      "round": 17,
+      "title": "Derive consequences before asking more questions",
+      "checked": "Re-read the 52-item list from round 16 against preserved settings, previous-visibility restoration, no-past bookings, servicing protection, exact retry behavior and date-exception rules.",
+      "findings": "Removed six questions whose core answer follows from agreed rules or is an implementation consequence: restored approvals (Q012), deleting exceptions (Q017), servicing collision rejection (Q023), stale retry presentation mechanics (Q026), elapsed-time release (Q025), and preserving separately closed rooms on reopening (Q032). Retained only unresolved history presentation from Q025 within Q028. These are recorded as review conclusions, not changes to the agreed brief.",
+      "remove": [
+        "Q012",
+        "Q017",
+        "Q023",
+        "Q025",
+        "Q026",
+        "Q032"
+      ],
+      "added": [],
+      "revised": [
+        "Q015",
+        "Q028",
+        "Q040"
+      ],
+      "timestamp": "2026-10-30T22:31:36.007382+00:00",
+      "input_sha256": "40f093e18156c7b303527beb49e60a4211fcf5559461d243545924e09ac81421",
+      "output_sha256": "930ccb62ea34ec6d3c120ee263efab7ba4799860bcc4ae4193be4175a49563c2",
+      "retained_questions": 46
+    },
+    {
+      "round": 18,
+      "title": "Cross-scenario replay and priority review",
+      "checked": "Replayed owner setup→publication→search→booking→cancellation→block/unblock and practitioner profile→association→search journeys; compared remaining questions with all B001–B004 exclusions.",
+      "findings": "No additional feature gap warranted a new question. Reclassified integration budget as a version/specification issue, kept advanced sorting/payment/domain decisions deferred, and separated numeric room constraints from pricing validity. Reconfirmed that core permissions and booking invariants are unchanged.",
+      "read_next": [
+        "## Open questions"
+      ],
+      "question_groups": [
+        "Search, geography and filters",
+        "Practitioner profiles and informational schedules",
+        "Catalogs, services and profile content",
+        "Practitioner-location applications",
+        "Interface, content and demo acceptance",
+        "Deferred backlog and payments",
+        "Product scope and later milestones"
+      ],
+      "added": [],
+      "revised": [
+        "Q018",
+        "Q029",
+        "Q048"
+      ],
+      "timestamp": "2026-10-30T22:32:19.356971+00:00",
+      "input_sha256": "930ccb62ea34ec6d3c120ee263efab7ba4799860bcc4ae4193be4175a49563c2",
+      "output_sha256": "7ea460c2f90fc842a9c87b40eac014860aad7b5f656ec65931172ca887bf9fc9",
+      "retained_questions": 46
+    },
+    {
+      "round": 19,
+      "title": "Final scope cleanup and question traceability",
+      "checked": "Re-read all retained groups from round 18, compared every question with original open questions and latest explicit owner answers, and checked overlaps across publication/application/demo topics.",
+      "findings": "Merged duplicate association-history content Q039 into Q041; no need to ask a separate implementation question about duplicate approved links. Reduced Q002 to the genuinely unknown deadline and kept demo data/acceptance in Q052. Narrowed Q040 so it does not ask whether a blocked account can bypass disabled login. All original unknowns and B001–B004 remain traceable.",
+      "remove": [
+        "Q039"
+      ],
+      "added": [],
+      "revised": [
+        "Q002",
+        "Q040",
+        "Q041",
+        "Q052"
+      ],
+      "timestamp": "2026-10-30T22:32:59.360610+00:00",
+      "input_sha256": "7ea460c2f90fc842a9c87b40eac014860aad7b5f656ec65931172ca887bf9fc9",
+      "output_sha256": "3a466f44d19aa18e0148f57465f55d7b8c898e60eafd1e250e5b36e58fc869ff",
+      "retained_questions": 45
+    },
+    {
+      "round": 20,
+      "title": "Final reread, consolidation and integrity verification",
+      "checked": "Re-read final 45-question register and the agreed brief; checked stable IDs, cross-references, original unknowns, deferral boundaries and consistency with all preceding round results.",
+      "findings": "Final set contains only unresolved questions, grouped and prioritized. Seven candidates were removed/merged during reanalysis. Agreed brief content remains byte-for-byte unchanged before Open questions; DRAFT is preserved. Discussion must wait for the owner's explicit request. Verified 20 sequential rounds and continuous input/output hashes; no code or dependencies changed.",
+      "added": [],
+      "revised": [],
+      "timestamp": "2026-10-30T22:33:43.206522+00:00",
+      "input_sha256": "3a466f44d19aa18e0148f57465f55d7b8c898e60eafd1e250e5b36e58fc869ff",
+      "output_sha256": "1e5f4d291a2d477b20414a59305a3666f9ae4705b629f0d59cd1c968ca87ed7f",
+      "retained_questions": 45
+    }
+  ],
+  "questions": [
+    {
+      "id": "Q001",
+      "group": "Product scope and later milestones",
+      "priority": "LATER",
+      "text": "Which measurable outcome and evaluation period will validate the product hypothesis? These were explicitly left unknown.",
+      "first_round": 1
+    },
+    {
+      "id": "Q002",
+      "group": "Product scope and later milestones",
+      "priority": "LATER",
+      "text": "When is the first demo due? The owner explicitly left the deadline unknown; this need not block recording or refining the brief.",
+      "first_round": 1
+    },
+    {
+      "id": "Q003",
+      "group": "Product scope and later milestones",
+      "priority": "P2",
+      "text": "After these questions are discussed, how should the agreed capabilities be divided into versions and tasks? The current 'MVP scope' is accumulated scope, not an approved first-version boundary.",
+      "first_round": 1
+    },
+    {
+      "id": "Q004",
+      "group": "Deferred backlog and payments",
+      "priority": "LATER",
+      "text": "When payment integration is scheduled, what prepayment amount, payment window, failure handling, cancellation/refund rules and temporary-hold expiry should apply? Current bookings remain immediate and unpaid; B003 is deferred.",
+      "first_round": 1
+    },
+    {
+      "id": "Q005",
+      "group": "Accounts and administration",
+      "priority": "P1",
+      "text": "How is administrator access represented while each account has exactly one business role: a separate administrative account/type or an additional permission on a business-role account? Who provisions the first administrator?",
+      "first_round": 2
+    },
+    {
+      "id": "Q006",
+      "group": "Accounts and administration",
+      "priority": "P1",
+      "text": "With manually created accounts and no outbound email, who sets the initial password, how is it handed to the user, and may an authenticated user change it? This does not request an automated password-recovery feature.",
+      "first_round": 2
+    },
+    {
+      "id": "Q007",
+      "group": "Accounts and administration",
+      "priority": "P2",
+      "text": "Can the administrator change a user's login email or business role after creation? If role changes are not allowed, should that prohibition be explicit rather than silently migrating owner/practitioner data?",
+      "first_round": 2
+    },
+    {
+      "id": "Q008",
+      "group": "Accounts and administration",
+      "priority": "P2",
+      "text": "Beyond account blocking and catalog management, may administrators read booking details or edit users' profiles, locations and schedules, or are those actions outside their current authority?",
+      "first_round": 2
+    },
+    {
+      "id": "Q009",
+      "group": "Accounts and administration",
+      "priority": "P2",
+      "text": "Does the initial scope include a distinct public owner profile page in addition to location pages, or do references to an owner's page mean their locations? Who edits its fields, and is the owner's public contact set shared across locations or location-specific?",
+      "first_round": 2
+    },
+    {
+      "id": "Q010",
+      "group": "Publication, closure and blocking",
+      "priority": "P1",
+      "text": "After an owner is blocked, how does a practitioner access details/contact information and cancel their preserved future booking while the owner cannot log in and the location is hidden? Are new bookings in that owner's rooms rejected even through a direct link?",
+      "first_round": 3
+    },
+    {
+      "id": "Q011",
+      "group": "Publication, closure and blocking",
+      "priority": "P1",
+      "text": "When a location is closed or its owner blocked, should its approved links disappear from practitioner pages and location-filtered search while the underlying approvals are retained for reopening?",
+      "first_round": 3
+    },
+    {
+      "id": "Q013",
+      "group": "Publication, closure and blocking",
+      "priority": "P1",
+      "text": "Beyond the agreed rule that a room without hours is an unbookable draft, which fields are mandatory before publishing each entity, and may a location with no published/bookable rooms or a practitioner with no services be published?",
+      "first_round": 3
+    },
+    {
+      "id": "Q014",
+      "group": "Publication, closure and blocking",
+      "priority": "P2",
+      "text": "If an owner clears every working interval of an already published room, does it become a hidden draft or remain visible but unbookable, while preserving existing bookings?",
+      "first_round": 3
+    },
+    {
+      "id": "Q015",
+      "group": "Room schedules and time rules",
+      "priority": "P1",
+      "text": "Where is the room's slot grid anchored: local midnight, each hour, or the start of each working interval? For a 45-minute step and opening at 09:00, are starts 09:00/09:45/10:30? Allowed interval ranges are covered by Q018.",
+      "first_round": 4
+    },
+    {
+      "id": "Q016",
+      "group": "Room schedules and time rules",
+      "priority": "P1",
+      "text": "When changing a room's slot step makes existing working-hour boundaries or minimum duration incompatible, should the edit be rejected until the owner adjusts them, or should values be rounded? Existing bookings remain unchanged in either case.",
+      "first_round": 4
+    },
+    {
+      "id": "Q018",
+      "group": "Room schedules and time rules",
+      "priority": "P2",
+      "text": "What numeric ranges should be permitted for room slot step, tariff base duration, minimum/maximum rental duration and multi-day bookings, within the agreed multiples-of-15/slot rules? Are zero-price room tariffs permitted or must the base price be strictly positive?",
+      "first_round": 4
+    },
+    {
+      "id": "Q019",
+      "group": "Room schedules and time rules",
+      "priority": "P1",
+      "text": "If a location's time zone is corrected after bookings exist, are booked real-world instants preserved or are local clock times preserved? How are weekly hours, dated exceptions, servicing intervals and manual blocks treated during that change?",
+      "first_round": 5
+    },
+    {
+      "id": "Q020",
+      "group": "Room schedules and time rules",
+      "priority": "P1",
+      "text": "What units, defaults and exact boundaries apply to each room's lead time and booking horizon? Does the horizon constrain the booking start or its entire end, and are boundary-equal requests allowed?",
+      "first_round": 5
+    },
+    {
+      "id": "Q021",
+      "group": "Search, geography and filters",
+      "priority": "P1",
+      "text": "Must a city be selected before time-based room or practitioner search when no location is selected? If not, what time zone defines the requested interval across different cities?",
+      "first_round": 5
+    },
+    {
+      "id": "Q022",
+      "group": "Practitioner profiles and informational schedules",
+      "priority": "P2",
+      "text": "When a practitioner edits the profile time zone used by the general informational schedule and combined booking calendar, should recurring hours and date exceptions keep local clock times or real-world instants? Actual room bookings must keep their booked instants; only their calendar display may change.",
+      "first_round": 5
+    },
+    {
+      "id": "Q024",
+      "group": "Booking, servicing and cancellation",
+      "priority": "P2",
+      "text": "How is automatic servicing shown in the owner's calendar, and may an owner shorten or remove a servicing interval for one booking without changing that booking? Current permission to edit manual blocks does not explicitly cover automatic servicing.",
+      "first_round": 6
+    },
+    {
+      "id": "Q027",
+      "group": "Booking, servicing and cancellation",
+      "priority": "P2",
+      "text": "Besides fixed price, times and servicing settings, which details must booking history preserve as they were booked: room/location name, address, owner/practitioner display name and contact details? Which should instead show current values?",
+      "first_round": 7
+    },
+    {
+      "id": "Q028",
+      "group": "Booking, servicing and cancellation",
+      "priority": "P2",
+      "text": "What cancellation reason/actor and historical presentation should be shown when administrator blocking cancels a practitioner booking, especially one already in progress? Is a standard system reason sufficient, and should history distinguish booked duration from time elapsed before cancellation?",
+      "first_round": 7
+    },
+    {
+      "id": "Q029",
+      "group": "Booking, servicing and cancellation",
+      "priority": "P2",
+      "text": "For specification of concurrent actions, what cutoff determines whether an in-flight booking survives a simultaneous closure, account block or manual block? A booking already confirmed follows the agreed preservation/cancellation rules; clarify treatment before confirmation consistently with the server-acceptance boundary.",
+      "first_round": 7
+    },
+    {
+      "id": "Q030",
+      "group": "Room schedules and time rules",
+      "priority": "P1",
+      "text": "Must a manual block use the room's slot grid, and is it exempt from minimum rental duration, lead time, horizon and opening hours? May owners edit historical blocks or create one spanning midnight in a single action?",
+      "first_round": 8
+    },
+    {
+      "id": "Q031",
+      "group": "Room schedules and time rules",
+      "priority": "P2",
+      "text": "Can manual blocks overlap one another as separate records with separate private comments, or should they be merged? When one is removed, any still-overlapping block must remain effective; define how owners see and edit these records.",
+      "first_round": 8
+    },
+    {
+      "id": "Q033",
+      "group": "Search, geography and filters",
+      "priority": "P1",
+      "text": "If a practitioner lists city A in their profile but has an approved location in city B, should searching city B plus that location include them or should the profile-city filter exclude them? Which geographical filter takes precedence?",
+      "first_round": 9
+    },
+    {
+      "id": "Q034",
+      "group": "Search, geography and filters",
+      "priority": "P1",
+      "text": "Does the public location catalog return location cards containing matching rooms, or individual room cards when availability/equipment/price filters are used? If locations are grouped, what price and availability summary should a multi-room card show?",
+      "first_round": 9
+    },
+    {
+      "id": "Q035",
+      "group": "Search, geography and filters",
+      "priority": "P1",
+      "text": "Can visitors browse rooms/locations without choosing a date and start time? If yes, how is the one-hour default price shown without implying a real available slot, and which availability filters wait until a concrete interval is supplied?",
+      "first_round": 9
+    },
+    {
+      "id": "Q036",
+      "group": "Catalogs, services and profile content",
+      "priority": "P2",
+      "text": "When an equipment/service entry is inactive but still linked to existing rooms/profiles, does it remain publicly displayed and available as a search filter, or only retained privately? What happens to services when their parent professional activity is deactivated?",
+      "first_round": 10
+    },
+    {
+      "id": "Q037",
+      "group": "Catalogs, services and profile content",
+      "priority": "P2",
+      "text": "Can one shared service belong to several professional activities, and if a practitioner selects it through multiple activities, is it a single offering with one price/duration or separate offerings?",
+      "first_round": 10
+    },
+    {
+      "id": "Q038",
+      "group": "Catalogs, services and profile content",
+      "priority": "P2",
+      "text": "Which fields are required for a practitioner's service offering, and may price or duration be unspecified or zero? Is service duration entered in arbitrary minutes or 15-minute increments, independently of room slot rules?",
+      "first_round": 10
+    },
+    {
+      "id": "Q040",
+      "group": "Practitioner-location applications",
+      "priority": "P1",
+      "text": "May an active practitioner submit an application to a closed/hidden location, and may an active owner process a pending application from a now-blocked practitioner? What happens to existing pending applications when a location closes or either account is blocked: retained/frozen, rejected, or cancelled? Blocked accounts themselves cannot log in.",
+      "first_round": 12
+    },
+    {
+      "id": "Q041",
+      "group": "Practitioner-location applications",
+      "priority": "P2",
+      "text": "Which application decisions and reasons are retained and visible to both parties, including reapplication after rejection/revocation? Does reapproval append a new decision history entry? Rejection requires a reason; are reasons also required for revocation, departure or withdrawal?",
+      "first_round": 12
+    },
+    {
+      "id": "Q042",
+      "group": "Interface, content and demo acceptance",
+      "priority": "P2",
+      "text": "Which calendar views are required initially (day/week/month), and should rooms be rows or columns in the owner's shared time axis? The brief currently permits both layouts without choosing the actual initial interaction.",
+      "first_round": 13
+    },
+    {
+      "id": "Q043",
+      "group": "Interface, content and demo acceptance",
+      "priority": "P2",
+      "text": "Must the initial web demo support the full booking and owner-calendar workflow on phones as well as desktop, or are some management screens initially desktop-only? A native mobile application remains out of scope.",
+      "first_round": 13
+    },
+    {
+      "id": "Q044",
+      "group": "Interface, content and demo acceptance",
+      "priority": "P2",
+      "text": "What upload limits apply to room/location photos, practitioner photos and certificate images/PDFs (count and file size), and how are the cover photo and display order chosen? Which uploads are mandatory for publication, consistent with Q013?",
+      "first_round": 13
+    },
+    {
+      "id": "Q045",
+      "group": "Publication, closure and blocking",
+      "priority": "P2",
+      "text": "May a practitioner temporarily unpublish their own profile without account blocking or cancelling room bookings? Public self-publication is agreed, but the reverse action has not been specified.",
+      "first_round": 13
+    },
+    {
+      "id": "Q046",
+      "group": "Search, geography and filters",
+      "priority": "P2",
+      "text": "Which cities/countries are in the initial test-data scope, and who maintains selectable cities and their time zones: an administrator-managed list or an agreed external source? How are same-named cities distinguished?",
+      "first_round": 14
+    },
+    {
+      "id": "Q047",
+      "group": "Interface, content and demo acceptance",
+      "priority": "P2",
+      "text": "For 2GIS, will the owner enter an address and adjust the map point, choose a point first, or use one of these only? When address and point disagree, which determines the city and automatic time-zone default?",
+      "first_round": 14
+    },
+    {
+      "id": "Q048",
+      "group": "Interface, content and demo acceptance",
+      "priority": "P2",
+      "text": "Before scheduling the map/calendar milestone, who supplies integration account/key access and any approved budget for 2GIS and required FullCalendar capabilities? If access is unavailable, which limited demo behavior is acceptable without calling an unfinished integration complete? Capabilities/licensing must be checked during technical work; no paid feature is assumed here.",
+      "first_round": 14
+    },
+    {
+      "id": "Q049",
+      "group": "Deferred backlog and payments",
+      "priority": "LATER",
+      "text": "For B001, which owner's page is mirrored when the owner has several locations, how is a service subdomain chosen, and what domain ownership/connection/disconnection rules apply? Do not implement custom domains in the initial scope.",
+      "first_round": 15
+    },
+    {
+      "id": "Q050",
+      "group": "Deferred backlog and payments",
+      "priority": "LATER",
+      "text": "For B002, how should bulk blocking across rooms with different slot steps handle time alignment and rooms that cannot accept the interval: reject the whole operation or show per-room results? Current scope remains one-room blocking.",
+      "first_round": 15
+    },
+    {
+      "id": "Q051",
+      "group": "Deferred backlog and payments",
+      "priority": "LATER",
+      "text": "For B004, which sorting options/default direction and tie behavior should eventually be offered for locations/rooms and practitioners? The current baseline remains creation-date ordering, without advanced ranking.",
+      "first_round": 15
+    },
+    {
+      "id": "Q052",
+      "group": "Interface, content and demo acceptance",
+      "priority": "P2",
+      "text": "For the first version once selected, which representative test-data scenario/accounts demonstrate its acceptance criteria, and must demo-session changes persist across restarts? Define when a demo-data reset is allowed; do not infer authorization to discard data.",
+      "first_round": 15
+    }
+  ]
+}

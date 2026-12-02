@@ -1,0 +1,54 @@
+# Verdaccio as a caching npm proxy. Docs: https://verdaccio.org/docs/configuration
+storage: /verdaccio/storage/data
+plugins: /verdaccio/plugins
+
+web:
+  enable: true
+  title: npm cache
+
+auth:
+  htpasswd:
+    file: /verdaccio/storage/htpasswd
+    max_users: -1 # registration disabled: this is a cache, not a public registry
+
+uplinks:
+  npmjs:
+    url: https://registry.npmjs.org/
+    cache: true # keep tarballs forever (they are immutable)
+    maxage: 30m # metadata freshness; lower = sees new versions sooner, higher = faster resolution
+    timeout: 60s
+    max_fails: 5
+    fail_timeout: 2m
+    agent_options:
+      keepAlive: true
+      maxSockets: 40
+      maxFreeSockets: 10
+
+packages:
+  # Internal workspace scope: never proxied to npmjs (protects against dependency confusion).
+  '@app/*':
+    access: $all
+    publish: $authenticated
+    unpublish: $authenticated
+
+  '@*/*':
+    access: $all
+    publish: $authenticated
+    unpublish: $authenticated
+    proxy: npmjs
+
+  '**':
+    access: $all
+    publish: $authenticated
+    unpublish: $authenticated
+    proxy: npmjs
+
+server:
+  keepAliveTimeout: 60
+
+max_body_size: 200mb
+
+log:
+  type: stdout
+  format: pretty
+  level: warn

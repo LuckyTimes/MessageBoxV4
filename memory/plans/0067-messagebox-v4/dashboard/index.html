@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MessageBox V4+ — карта зависимостей</title>
+  <link rel="stylesheet" href="./graph.css">
+  <script src="./tasks-data.js" defer></script>
+  <script src="./graph-layout.js" defer></script>
+  <script src="./task-status.js" defer></script>
+  <script src="./graph.js" defer></script>
+</head>
+<body>
+<header class="topbar">
+  <div>
+    <div class="brand">MESSAGEBOX V4+ / ПЛАН РАЗРАБОТКИ</div>
+    <h1>Вся разработка на одной карте</h1>
+    <p>От решений до выпуска. Стрелки ведут от необходимой работы к зависимой.</p>
+  </div>
+  <div class="header-side">
+    <div class="stats" id="stats"></div>
+    <div class="header-links"><span class="draft">Работа возобновлена</span><a href="../specification.md">ТЗ ↗</a><a href="../README.md">Материалы ↗</a></div>
+  </div>
+</header>
+<noscript>Включите JavaScript для карты. Исходный план доступен в <a href="../tasks.json">tasks.json</a>.</noscript>
+<section id="progress-overview" class="progress-overview" aria-label="Ход разработки" hidden>
+  <div class="progress-heading">
+    <div><strong id="progress-label"></strong><span class="progress-caption">Описания подготовлены · выполнение задач учитывается отдельно</span></div>
+    <div class="progress-refresh"><span id="status-updated"></span><button id="refresh-status" type="button">Обновить</button></div>
+  </div>
+  <progress id="progress-bar" value="0" max="103" aria-labelledby="progress-label"></progress>
+  <div id="status-summary" class="status-summary" aria-label="Статусы всех задач. Нажмите, чтобы подсветить"></div>
+</section>
+<div id="error" class="error" role="alert" hidden></div>
+<nav class="toolbar" id="toolbar" aria-label="Управление картой" hidden>
+  <form class="search" id="search-form" role="search">
+    <label class="sr-only" for="search">Найти задачу по ID или названию</label>
+    <input id="search" type="search" placeholder="Найти: MB4-023, кабинет…" autocomplete="off">
+    <button type="button" id="search-prev" aria-label="Предыдущий результат" title="Предыдущий результат · Shift+Enter" disabled>↑</button>
+    <button type="submit" id="search-next" aria-label="Следующий результат" title="Следующий результат · Enter" disabled>↓</button>
+  </form>
+  <div class="zoom"><button id="zoom-out" type="button" aria-label="Уменьшить граф">−</button><output id="zoom-value">100%</output><button id="zoom-in" type="button" aria-label="Увеличить граф">+</button></div>
+  <button id="fit" type="button" title="Вписать всю ширину карты">По ширине</button>
+  <button id="start" type="button">Начало ↑</button>
+  <button id="finish" type="button">Конец ↓</button>
+  <button id="center" type="button" disabled>К выбранной</button>
+  <button id="reset" type="button" title="Очистить поиск и выделение, вернуть исходный масштаб и начало">Сброс</button>
+  <label class="epic-select"><span class="sr-only">Подсветить эпик</span><select id="epic-filter" title="Подсветить эпик. Все задачи и связи остаются на карте."><option value="">Все эпики</option></select></label>
+  <label class="status-select"><span class="sr-only">Подсветить статус</span><select id="status-filter" title="Подсветить статус. Все задачи и связи остаются на карте."><option value="">Все статусы</option></select></label>
+  <label class="chain-control"><input id="chain" type="checkbox">Вся цепочка</label>
+  <span id="result-count" class="result-count" role="status" aria-live="polite"></span>
+</nav>
+<main class="workspace" id="dashboard" hidden>
+  <section class="canvas" aria-label="Карта зависимостей">
+    <div class="legend" id="epics" aria-label="Цвета и подсветка эпиков"></div>
+    <div class="viewport" id="viewport" tabindex="0" aria-label="Граф задач. Прокрутка или перетаскивание фона перемещают карту. Tab выбирает узел, Enter или пробел открывают задачу.">
+      <div class="extent" id="extent"></div>
+    </div>
+    <div class="canvas-footer"><span id="selection-info" role="status" aria-live="polite">Выберите задачу, чтобы увидеть её связи</span><span>Этапы — зависимости, не даты · Перетаскивайте фон</span></div>
+  </section>
+  <aside class="detail" id="detail" aria-label="Подробности задачи" tabindex="-1"></aside>
+</main>
+</body>
+</html>

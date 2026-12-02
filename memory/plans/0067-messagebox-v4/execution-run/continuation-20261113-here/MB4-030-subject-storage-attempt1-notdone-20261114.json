@@ -1,0 +1,22 @@
+{
+  "task": "MB4-030",
+  "at": "2026-11-14T13:12:34.903500+00:00",
+  "decision": "NOT_ACCEPTED",
+  "taskDone": false,
+  "report": "prog/.cache/messagebox-v4/MB4-030/correction-subject-storage-20261114/result.json",
+  "sha256": "33c5eef534ed178339fbb91ebd201732245a48d9b5d00a5c8ccc4400b183c6f1",
+  "attemptOutcome": "Unsuccessful implementation invocation for subject-storage correction; failure history retained, no model/effort raise.",
+  "currentSourcePinsVerified": 7,
+  "runtimePassed": 0,
+  "runtimeFailed": 1,
+  "cause": {
+    "type": "TEST_FIXTURE_COMPOSITION",
+    "observedFailure": "AccessContextResolver.entry rejects context at CurrentTenantInfrastructure.check during first positive resolve.",
+    "cause": "SubjectInfrastructureFixture constructs a new AccessContextResolver for CurrentTenantInfrastructure but run() obtains context from access.services.facade, which uses another resolver instance/private registry. CurrentAccessReadFacade also belongs to the original fixture services resolver.",
+    "minimumCorrection": "Compose one shared genuine resolver with matching CurrentAccessFacade/current facts and CurrentAccessReadFacade/current-read-facts for this test fixture, and create context through that exact shared instance. Keep opaque provenance enforcement unchanged. Then repeat only the exact causal regression under a fresh RUN_ID and immutable closure artifact.",
+    "productStatus": "Subject-only source implementation has not passed runtime acceptance. No provider-independent storage PASS or full030 acceptance is claimed.",
+    "noFurtherChanges": true
+  },
+  "additionalQualityFinding": "Reported existing test fixture physicalLines301 exceeds project300 cap; final correction must comply.",
+  "taskDefinitionChanged": false
+}

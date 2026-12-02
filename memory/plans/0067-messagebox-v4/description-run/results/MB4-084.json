@@ -1,0 +1,152 @@
+{
+  "taskId": "MB4-084",
+  "authorAgent": "/root/describe_mb4_084",
+  "requestedModel": "gpt-6-astra",
+  "requestedEffort": "ultra",
+  "actualModelAttestation": "not_available",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "changedFiles": [
+    "prog/memory/plans/0067-messagebox-v4/tasks/MB4-084.md",
+    "prog/memory/plans/0067-messagebox-v4/description-run/results/MB4-084.json"
+  ],
+  "artifactSha256": "1868c8f4e019d9c53caa5d946c80248baf08b818b22e0bde9d31e9ac74025d59",
+  "artifactSha256Scope": "prog/memory/plans/0067-messagebox-v4/tasks/MB4-084.md",
+  "checkedAt": "2026-11-09T14:58:55.607470+00:00",
+  "implementationStatus": "planned",
+  "implementationAuthorized": false,
+  "checks": [
+    {
+      "name": "required_sections",
+      "status": "PASS",
+      "detail": "Ровно четыре обязательных H2 в нужном порядке."
+    },
+    {
+      "name": "title_and_implementation_status",
+      "status": "PASS",
+      "detail": "Исходные ID/title и planned сохранены; реализация не разрешена."
+    },
+    {
+      "name": "dependencies_and_requirements",
+      "status": "PASS",
+      "detail": {
+        "dependencies": [
+          "MB4-007",
+          "MB4-081",
+          "MB4-082",
+          "MB4-083"
+        ],
+        "requirements": [
+          "FR-019",
+          "FR-020",
+          "FR-026"
+        ]
+      }
+    },
+    {
+      "name": "capabilities",
+      "status": "PASS",
+      "detail": [
+        "INT-011",
+        "INT-013",
+        "QA-036",
+        "TARGET-006"
+      ]
+    },
+    {
+      "name": "audit_criterion_INT-011",
+      "status": "PASS",
+      "detail": "Полный исходный criterion совпадает дословно с tasks.json."
+    },
+    {
+      "name": "audit_criterion_INT-013",
+      "status": "PASS",
+      "detail": "Полный исходный criterion совпадает дословно с tasks.json."
+    },
+    {
+      "name": "audit_criterion_QA-036",
+      "status": "PASS",
+      "detail": "Полный исходный criterion совпадает дословно с tasks.json."
+    },
+    {
+      "name": "audit_criterion_TARGET-006",
+      "status": "PASS",
+      "detail": "Полный исходный criterion совпадает дословно с tasks.json."
+    },
+    {
+      "name": "baseline_audit_block",
+      "status": "PASS",
+      "detail": "Весь блок исходного аудита сохранён дословно."
+    },
+    {
+      "name": "future_write_scope",
+      "status": "PASS",
+      "detail": [
+        "docker/gateway/messagebox.conf",
+        "docker/gateway/frame-validation.conf",
+        "compose.yaml",
+        "apps/api/test/integration/embed-gateway.spec.ts"
+      ]
+    },
+    {
+      "name": "markdown_links",
+      "status": "PASS",
+      "detail": {
+        "checked": 12,
+        "missing": []
+      }
+    },
+    {
+      "name": "unchanged_tasks.json",
+      "status": "PASS",
+      "detail": "95f65fea9b8c47c44611cc5f4d17d28ec50dddabd6fe9d4de0a9d518c93e1068"
+    },
+    {
+      "name": "unchanged_specification.md",
+      "status": "PASS",
+      "detail": "c6abbab4e572c2e1642e6965223db062a0b96befbefaa16d9bec384904b203ef"
+    },
+    {
+      "name": "unchanged_architecture.md",
+      "status": "PASS",
+      "detail": "22e037f3f20653b41a06bef214df0ed25151abb5f4f1cf7f15b2a4b4711534c2"
+    },
+    {
+      "name": "proposed_paths_status",
+      "status": "PASS",
+      "detail": {
+        "docker/gateway/messagebox.conf": false,
+        "docker/gateway/frame-validation.conf": false,
+        "compose.yaml": true,
+        "apps/api/test/integration/embed-gateway.spec.ts": false
+      }
+    },
+    {
+      "name": "future_harness_blocker",
+      "status": "PASS",
+      "detail": "Будущий gateway+Chromium/config-validation target явно отсутствует; фиктивных команд нет."
+    },
+    {
+      "name": "host_and_cwd",
+      "status": "PASS",
+      "detail": {
+        "host": "vladimir-CompName",
+        "cwd": "/home/vladimir/Documents/MessageBoxV4+"
+      }
+    }
+  ],
+  "verificationMethod": "Прямой SSH taskstree-local, cd в проверенный ROOT, shell=/bin/sh login=false; Python stdlib inline document assertions без временных файлов, runtime или продуктовых тестов.",
+  "limitations": [
+    "Продуктовая реализация и все будущие Make/browser/WS/media команды NOT RUN; подтверждена только документная целостность.",
+    "D03/D05/D09 и контракты exact full entry/internal frame validation/gateway topology остаются открытыми; отсутствующие ADR не созданы.",
+    "INT-013/QA-036 требуют фактические media-ticket/lease/microphone evidence владельцев MB4-064/077; этих задач нет среди непосредственных deps MB4-084. DAG сохранён без изменений; synthetic proxy proof не закрывает всю приёмку.",
+    "verification-harness.md и точный gateway+Chromium/config-validation target ещё отсутствуют; должны быть созданы MB4-021. make test использует generic Vitest, не гарантирует browser CSP.",
+    "Оба Playbook в корне отсутствуют. V3 повторно не читался; описание опирается на статический аудит указанного baseline, не на runtime evidence.",
+    "Model/effort запрошены gpt-6-astra/ultra; фактическая аттестация недоступна. Live provider/реальный звук и deployment/cutover требуют отдельных разрешений."
+  ],
+  "proposals": [
+    "Milestone A: два gateway config и integration spec; milestone B: сериализованный Compose wiring и тот же spec, с отдельным допуском перехода.",
+    "До реализации согласовать exact full entry и внутренний validation контракт с владельцами MB4-082/083; выбор gateway и новые сервисы только по утверждённому ADR.",
+    "Координатору согласовать sequencing joint evidence MB4-064/077 и browser runner MB4-021 без автоматического изменения DAG или расширения четырёх WRITE путей."
+  ]
+}

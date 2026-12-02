@@ -1,0 +1,55 @@
+{
+  "task": "MB4-009",
+  "purpose": "Concrete bounded native fixture admission input for021/102; not execution authorization",
+  "existingDecision": {
+    "path": "prog/memory/plans/0067-messagebox-v4/decision-records/dependency-versions.md",
+    "sha256": "fe6cde791c5bbdac6671f1bc2c7f59930d2793110e19e2244ecb8b5830bfa99b"
+  },
+  "sequencing": "009 static exact dependency selection ->102 source closure and immutable derived offline fixture image ->009 scoped artifact review ->021 finite native dispatch and collector checks. Provider049/050/051/055 implement business/tunnel fixtures afterwards.102 may complete only admission milestone before full task; do not add reverse prerequisite requiring full provider implementation first.",
+  "images": [
+    {
+      "family": "TG/MAX",
+      "base": "python:3.12.12-slim-bookworm@sha256:593bd06efe90efa80dc4eee3948be7c0fde4134606dd40d8dd8dbcade98e669c",
+      "platform": "linux/amd64",
+      "child": "sha256:2986c55feb36e6cae00fa1fefb454283e4b33f35e75ff8bdd123b134130be301",
+      "limits": "CPython3.12/glibc; not ARM/musl; base digest does not identify a provider runtime image"
+    },
+    {
+      "family": "WA",
+      "base": "golang:1.26.5-bookworm@sha256:53eeac89074db483fdf0ab3be1df32bf6e47562263d2d0d6baa7f26acb4957dd",
+      "platform": "linux/amd64",
+      "child": "sha256:0d327c83532d3cdeeeebab56ce85962bf09cb89545355b10207c7771b0c3713f",
+      "limits": "Build base only; exact final artifact digest not yet supplied"
+    }
+  ],
+  "families": [
+    {
+      "family": "Telegram",
+      "pins": "Telethon1.45.0, qrcode8.2, py-tgcalls3.0.0, ntgcalls3.0.5; aiohttp3.14.5 selected,3.13.2 rejected",
+      "sourceInputs": "Frozen c514894 solutions/telegram/requirements.lock, build-requirements.lock, Dockerfile and imports of selected tests/test_worker.py, test_recovery.py, test_calls*.py; full selected closure hashes still needed",
+      "checks": "Resolve complete hash-pinned cp312 wheel closure; ldd/ELF/CPU/native imports, private PyTgCalls seams, bounded PCM conversion, offline failure gating; all LGPL/native notices and source/relink obligations recorded"
+    },
+    {
+      "family": "WhatsApp",
+      "pins": "HyperMeow90f9e4ec2c88ddc8dda3de40bf1344cf027cbf9a; adapted meowcaller upstreamc48c3e2a243c672c942cbf0c941d14161720d540 with local replace preserved; Go1.26.5",
+      "sourceInputs": "Frozen solutions/whatsapp/go.mod/go.sum plus81 adapted runtime files, PROVENANCE/upstream-manifest and actual selected *_test.go closure",
+      "checks": "Full module/sumdb verification and offline build; actual reflection nodeHandlers/rawCallHookErr compatibility including deliberate failure, MLOW embeds, MPL/MIT/embedded notices; CGO_ENABLED=0 is declaration not complete codec proof"
+    },
+    {
+      "family": "MAX",
+      "pins": "maxapi-python2.4.1; maxion0.2.1/upstream36bbcc4469eeb8e0472bc0861fabbd091325bab8; aiortc1.15.0; av17.1.0; outgoing SDK2.8.13-beta.10 distinct",
+      "sourceInputs": "Frozen solutions/max requirements.in/lock/Dockerfile and selected test_boundaries.py/test_calls_outgoing.py/test_calls_service_outgoing.py imports plus native/source notices",
+      "checks": "Complete cp312 wheel/native closure; PyAV abi3/glibc codec imports, _app.invoke/opcodes/upload private hooks, offline startup fail-closed isolation tests; no real tunnel/provider access"
+    }
+  ],
+  "admissionBundleRequired": [
+    "Source acquisition/export authorized into current project from verified frozen source; no guessed local path or invented source snapshot. Existing audit references alone do not supply runnable closure.",
+    "102 exact Make/Docker target, immutable derived image ID+digest+platform, interpreter/compiler versions, build recipe/lock and all inputs hashed; finite POSIX/direct entrypoint without Bash.",
+    "Independent case inventory enumerates IDs/count before process; selected suites exclude network/account/session import side effects; network none, synthetic roots/seeds, no production mounts; fail closed absent fixtures.",
+    "021 adapter consumes only finite admitted family entrypoint/image, records actual exit,timeout,signal,zero test,skip and source-drift errors. Generic verifyProcess selfcheck does not count as Python/Go execution.",
+    "009 reviews exact version/integrity/license/advisory/ABI constraints from new bundle; no renewed blanket dependency admission and no duplicate full frozen npm install.",
+    "98 owns actual isolated V3/V4 replay outcome adapters; current PHP email/bcrypt evidence is bounded, not full V3 replay."
+  ],
+  "remainingOwn009": "Review concrete bundle when102 provides it; native product behavior stays downstream. No source/runtime change necessary for present documentary stage.",
+  "status": "EXACT_BASE_PINS_AVAILABLE_DERIVED_RUNTIME_AND_SOURCE_ENTRYPOINTS_MISSING"
+}

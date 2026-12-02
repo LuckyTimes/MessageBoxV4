@@ -1,0 +1,578 @@
+{
+  "task": "MB4-033",
+  "status": "RECOMMEND_ACCEPT_OWN_TASK_SERVER_IMPLEMENTATION",
+  "at": "2026-11-12T17:03:51.564646+00:00",
+  "agent": "/root/mb4_033",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "sshHost": "taskstree-local",
+  "shell": "/bin/sh",
+  "login": false,
+  "authority": {
+    "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-033-own-task-acceptance-matrix-r3-go.json",
+    "sha256": "022b020917821ded318a168e6b620e311fccbc2f1ed2b813aa1efaafbb9554a9"
+  },
+  "ownerSteering": {
+    "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/owner-task-acceptance-steering-20261112.json",
+    "sha256": "6e366dfcec966d4fa566da3c652ade4011027e096b95a4119cc1e1e6820f4b53"
+  },
+  "recommendation": {
+    "acceptOwnTask": true,
+    "missingConcreteOwnBehavior": [],
+    "meaning": "Completed MB4-033 server task can be accepted; supervisor makes final dashboard decision. This is not whole-product UI/bind/resolve/ingress acceptance.",
+    "wholeUIAuditCoverageComplete": false,
+    "browserPassClaimed": false,
+    "newRuntimeRequested": false
+  },
+  "criteriaInputs": {
+    "taskDescription": {
+      "path": "prog/memory/plans/0067-messagebox-v4/tasks/MB4-033.md",
+      "sha256": "80f92240dd37af3f69b48c8b02483d2685cc40ae1b1fcaff8b6550e7c09ce050"
+    },
+    "registry": {
+      "path": "prog/memory/plans/0067-messagebox-v4/tasks.json",
+      "sha256": "300508389d6e61903b51dacb26f9170c4c03f6e73dc754e987c50bffa949dbdd"
+    },
+    "originalAcceptance": [
+      "Контакт объединяет разрешённые messenger identities, поиск не смешивает запросы.",
+      "Дубликат/foreign identity не связывает tenants; contact не login principal.",
+      "Имя/телефоны/каналы и переход в единый subject сохраняются.",
+      "Функция подключена к contacts.module.ts и API composition root, resource Zod DTO экспортируется только через @app/contracts, owning table/indices/tenant keys определены и миграция сгенерирована инструментом. Реальный /api/v1 route покрыт integration spec: positive/negative/race outcome, не только unit stub. Если у задачи нет новых persisted данных, это явно доказать и table файл не создавать.",
+      "Generated-artifact scope этой schema-owning задачи: apps/api/drizzle/<tool-generated-SQL-for-MB4-033>, apps/api/drizzle/meta/<tool-generated-snapshot-for-MB4-033>, apps/api/drizzle/meta/_journal.json. SQL/snapshot/journal создаёт только approved db-generate в Docker; journal updates сериализуются. Milestone A≤10 named source files; B≤4 generated/composition files. Не выполнять B автоматически. После B targeted HTTP/DB integration должна использовать фактически применённую миграцию; без неё done невозможно."
+    ],
+    "originalAuditCriteria": [
+      {
+        "id": "BE-003",
+        "report": "audit/02-backend.md",
+        "criterion": "Контакты: создание display_name/phones/group, список по имени, identities из привязанных conversations; POST допускает только display_name/phones/group_id. `Api.php:116`; `Store.php:29`, `:30`. | Контакт без бесед допустим; несколько мессенджерных conversations агрегируются одним contact subject. Телефоны/username не служат автоматическим доказательством тождества. Сохранить группу по умолчанию из доступных групп и явный group override."
+      },
+      {
+        "id": "UI-006",
+        "report": "audit/01-ui.md",
+        "criterion": "Контакты: серверный поиск, список карточек, загрузка следующих страниц, создание; код | UI/App.tsx:35,232,257,263–264 | Поиск и пагинация не смешивают результаты разных запросов; карточка показывает имя, телефоны и messenger identities; можно открыть единый диалог контакта."
+      },
+      {
+        "id": "UI-012",
+        "report": "audit/01-ui.md",
+        "criterion": "Просмотр read-only данных клиента, каналов и ответственного; код | UI/ClientDetails.tsx:5–13 | Единый контакт сохраняет несколько каналов, адреса identities, тип group/channel, текущую ответственность и объяснение границ истории. Нельзя обещать редактирование отсутствующих полей."
+      }
+    ],
+    "goal": "Minimal evidenced V3 GET/POST contacts, server list/name search/pagination and authorized multi-identity/details projection with stable subject; no PATCH/DELETE or automatic merge.",
+    "authorization": "Historical planned/document-only prose superseded by existing execution brief and task GOs, not silently rewritten.",
+    "executionBrief": {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/brief.md",
+      "sha256": "6b45c2688024be65faf8727923f38d23adeab66acae89333d67809cd1beffcb4"
+    }
+  },
+  "classificationRevision": {
+    "supersedesClassificationOnly": {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-033-final-server-evidence-matrix-r2.json",
+      "sha256": "69a5c83f2e63877046aed8d5f9a50a4efd9eca3e1539feb17e6fb33e651d1486"
+    },
+    "priorServerReview": {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-033-server-artifact-coordinator-review.json",
+      "sha256": "db566bfbf2b2f050a32a5ca64ef459ffe44473692a66900f15a3ad72c33337ea"
+    },
+    "why": "Latest owner steering explicitly requires reviewing each task within its own scope, accepting result or returning exact own correction, then next task; no new integration phase. Task description itself labels UI-006/UI-012 rows downstream and assigns actual screen/text/browser to071. Registry071 depends on033; imposing071 completion before033 would reverse the dependency.",
+    "notWaived": "Every backend criterion in r2 retained and mapped here. Its three real own gaps closed by actualHTTP25; new finalCSRF defect closed by actualnew2 plusaccepted026protocol8. Visual audit obligations remain explicitly pending under071, not removed, called PASS or claimed as an invented approved exception.",
+    "history": "All previous matrices/reports/failures preserved unchanged. Earlier fullTaskDone=false reflected aggregate downstream UI readiness; current recommendation distinguishes finished own server task from incomplete aggregate UI workflows."
+  },
+  "scopeMapping": {
+    "actualOwnership": "Approved implementation uses modules/messaging, not a fictitious second ContactsModule. Initial task paths are explicitly proposed; retained root N2/primary13 GOs/reviews approve actual named ownership and files.",
+    "application": "Actual MessagingModule wires contact create/list/details and internal ContactFacade; AppModule imports actual MessagingModule; compiled routeHTTP evidence demonstrates composition.",
+    "contracts": "Actual contacts/contact-details Zod resources exported through @app/contracts only. Private signed64 phone codec stays owning Messaging boundary.",
+    "schema": "Actual generated0006 foundation defines tenant-keyed subjects/contacts, FK/phone JSONB container check/name+id/group indexes;0007 security forces RLS and scoped SELECT/INSERT. Applied canonical045_001 generated receipt consumed by actual frozen tests; no new schema generation needed for later source-only DTO/read/CSRF changes.",
+    "facadeBoundary": "ContactFacade actual contract/create/find/same-scope transaction implementation and compiled Nest DI are N2 accepted. It is Messaging-internal, not exported by current messaging/index or Nest module. Both037 bind and054 resolve registry WRITE scopes are same modules/messaging. This same-owner port fulfills their owning-schema boundary without cross-module deep import or new root integration. Do NOT claim nonexistent #modules/messaging ContactFacade export. If a future separate module needs it, that consumer-specific export decision remains its scoped work.",
+    "readOnly": "No edit/delete binding/send/history mutation exposed by033; bind/rebind037,resolve054,history038,screen071 andingress082/083 remain their owners."
+  },
+  "evidence": {
+    "priorMatrix": {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-033-final-server-evidence-matrix-r2.json",
+      "sha256": "69a5c83f2e63877046aed8d5f9a50a4efd9eca3e1539feb17e6fb33e651d1486"
+    },
+    "HTTP25": {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-033-HTTP25-runtime-result.json",
+      "sha256": "c6160301a6d4f6f415b98aeea5f4c1036cbaf053f4d95a57cfd32037cfd470e5"
+    },
+    "serverReview": {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-033-server-artifact-coordinator-review.json",
+      "sha256": "db566bfbf2b2f050a32a5ca64ef459ffe44473692a66900f15a3ad72c33337ea"
+    },
+    "newCSRF2": {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-033-final-CSRF-new2-runtime-result.json",
+      "sha256": "01f67ba67de4b1b4ab15c0245d1849e085b8a27be20b517ffdeeeac0596dbe77"
+    },
+    "currentQuality": {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/shared-034-026-033-current-build-coordinator-review.json",
+      "sha256": "4978f9fda0713285bbdd74f5f5f5186d6a1c514a0c54e599dc2529fd92bab763"
+    },
+    "Identity8Review": {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-026-ordinary-mutation-artifact-coordinator-review.json",
+      "sha256": "621a8a6692f9056d52d5fdae9da2899603941612af90f7cdf601a7013d5774dc"
+    },
+    "N2": {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-033-N2-review.json",
+      "sha256": "e8697c2cb2905366d7b88cb216a783bc1fecb30c964b79d4b71f6884977ff84a"
+    },
+    "N3A": {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-033-N3-A-coordinator-review.json",
+      "sha256": "59fd351143d575e540e8e9ace52a8102d1cdfd07db83e022ca51bd6ce0d0c6e8"
+    },
+    "phones": {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-033-phone-parity-coordinator-review.json",
+      "sha256": "6da3427166cfebdb35ca14bcb61e28502583af179eb687478049a381f9f537ca"
+    },
+    "foundation": {
+      "foundation": {
+        "path": "prog/memory/plans/0067-messagebox-v4/execution-run/ssh-resume-20261111/MB4-033-list-http-acceptance.json",
+        "sha256": "e2ace1c27389265056c66d3533f0b39cc1b508dde5c63860e302429f3b6c4de1",
+        "bytes": 5797
+      },
+      "foundationReview": {
+        "path": "prog/memory/plans/0067-messagebox-v4/execution-run/ssh-resume-20261111/MB4-033-list-http-review.json",
+        "sha256": "c168b0fc752d94c63107c954b626b2eb46f100589797b54f1b7f6e1f33ea8225",
+        "bytes": 258
+      },
+      "race": {
+        "path": "prog/memory/plans/0067-messagebox-v4/execution-run/ssh-resume-20261111/MB4-033-result.json",
+        "sha256": "791e5db2322a7d7b2386b84182b8d6868c551c340e6c1d08b97d402bbef43616",
+        "bytes": 14130
+      },
+      "raceReview": {
+        "path": "prog/memory/plans/0067-messagebox-v4/execution-run/ssh-resume-20261111/MB4-033-review.json",
+        "sha256": "74dbd793b0759eea135f8b3fa753862ab4f5eb5322fe4d67c6459b4470ea353f",
+        "bytes": 984
+      },
+      "N1": {
+        "path": "prog/memory/plans/0067-messagebox-v4/execution-run/ssh-resume-20261111/MB4-033-N1-result.json",
+        "sha256": "d19dc8a961b497e418ad05a09f2373e95c1879678da9ac81198cf62dfcf82efc",
+        "bytes": 6129
+      },
+      "N2": {
+        "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-033-N2-review.json",
+        "sha256": "e8697c2cb2905366d7b88cb216a783bc1fecb30c964b79d4b71f6884977ff84a",
+        "bytes": 3546
+      },
+      "phone": {
+        "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-033-phone-parity-coordinator-review.json",
+        "sha256": "6da3427166cfebdb35ca14bcb61e28502583af179eb687478049a381f9f537ca",
+        "bytes": 2423
+      },
+      "N3A": {
+        "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-033-N3-A-coordinator-review.json",
+        "sha256": "59fd351143d575e540e8e9ace52a8102d1cdfd07db83e022ca51bd6ce0d0c6e8",
+        "bytes": 1501
+      }
+    },
+    "primary13": {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-033-final-CSRF-primary-source-ready.json",
+      "sha256": "553317f8602041435f55beb4ff77f16e75c70fdc43b8e9fefa05afe953843bd2"
+    },
+    "interfaceCorrection": {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-033-common-quality2-interface-correction.json",
+      "sha256": "e9fb19707299d0c9cbbc279bcb09635dd79728b14056ab2ea7be7b016951abb7"
+    }
+  },
+  "currentNarrowSourcePins": [
+    {
+      "path": "prog/apps/api/src/modules/messaging/domain/contact.entity.ts",
+      "sha256": "71e45d866e2cb5511d5d7497d06e8e00e3fbaf4d69292d0a04e87e7d890093b0",
+      "physicalLines": 94
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/create-contact.use-case.ts",
+      "sha256": "48b2102a753f0de1c8c81904f442ffaf9faa051e4cc277da96f5a9da1fa599c5",
+      "physicalLines": 100
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/create-contact.operation.ts",
+      "sha256": "ad74550b312770926826242bb87062afd9c36a44d0be988626add77452b5db51",
+      "physicalLines": 58
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/contact.facade.ts",
+      "sha256": "995ff0c485a7576a0a895fecddc701cadde0f66b9ab1015da547af5bd04ddc3b",
+      "physicalLines": 42
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/current-contact.facade.ts",
+      "sha256": "82fa68910c9e8f2b770d1fbdd427f86ab25c90b5d7d0ca278900642ea4778e03",
+      "physicalLines": 56
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/get-contact-details.use-case.ts",
+      "sha256": "28d887bf7fd5c014766a76c32745cb63e54f0068eda23d642ebbf743e2e3bd38",
+      "physicalLines": 44
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/read-contact-details.operation.ts",
+      "sha256": "96f1973d992fd13c30e8196dd533b982f10d87b67fc334cd8fc33a482eb668ba",
+      "physicalLines": 27
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/infrastructure/persistence/contact-details.query.ts",
+      "sha256": "d252d4f724e640d0c3b1f70f00dcc876abbab31f413e1157d74d148dbd67fe14",
+      "physicalLines": 90
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/infrastructure/persistence/contact-card.query.ts",
+      "sha256": "a2e46adb37eae4d3c513814c053d1de283146d3d5eec782b9c6691101ffac34a",
+      "physicalLines": 124
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/infrastructure/persistence/contact-list.query.ts",
+      "sha256": "f2878b4e427e1396acddf35909bac1b8e1bf2e43d34e020c92cbaf3ab32de48a",
+      "physicalLines": 81
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/infrastructure/persistence/drizzle-contact.repository.ts",
+      "sha256": "202795b3d72507fe335be0fbe41a2580dd3ff7dfa27107d48db64366ed17f76f",
+      "physicalLines": 114
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/presentation/contacts.controller.ts",
+      "sha256": "208b845c66309d172be6a702e1c835300499271e913699978646fc20e62387b1",
+      "physicalLines": 110
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/index.ts",
+      "sha256": "1ecc036c901bbc6bea54c3d23f1500331309cff2f8f7b3f8c0ffe75f3f2506a5",
+      "physicalLines": 2
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/messaging.module.ts",
+      "sha256": "9234ceecbb7fbd49c1d841c291a5aef268f5e2fc653658ae462bcc5990460c3f",
+      "physicalLines": 52
+    },
+    {
+      "path": "prog/apps/api/src/app.module.ts",
+      "sha256": "dc4b48efa6a44afadfaecc45da61501e0eb6d94439315daa2a27404373aef19a",
+      "physicalLines": 27
+    },
+    {
+      "path": "prog/packages/contracts/src/messagebox/contacts.ts",
+      "sha256": "323c290a6111efee4959e1ae5afcd4a94759cb8d07b71e5ae402f336d37e45d2",
+      "physicalLines": 53
+    },
+    {
+      "path": "prog/packages/contracts/src/messagebox/contact-details.ts",
+      "sha256": "af37a897eced9734fa5bfa1d07e40d17e3f87dc704635bb4ff02f98c1a8f6023",
+      "physicalLines": 51
+    },
+    {
+      "path": "prog/packages/contracts/src/index.ts",
+      "sha256": "824d6c93e3e1f9efc5176215c5fec502300efdfc0116b6ee45bd15d0336114bf",
+      "physicalLines": 147
+    },
+    {
+      "path": "prog/apps/api/drizzle/0006_mb4_foundation_022_024_026_033.sql",
+      "sha256": "76e877b76f2fa2d5a99acfee1e49f7f93a351dd7ae55ddfe779b8c416e881a77",
+      "physicalLines": 113
+    },
+    {
+      "path": "prog/apps/api/drizzle/0007_mb4_security_022_024_026_033.sql",
+      "sha256": "659efae1dd9db9bd14757e090ea2cba8955007643a569ed7d9b977a4663b0bac",
+      "physicalLines": 222
+    }
+  ],
+  "matrix": [
+    {
+      "id": "CREATE_ATOMIC_WHITELIST",
+      "criterion": "Minimal create name/phones/group, stable contactsubject/no conversations, same transactionaudit",
+      "ownTaskStatus": "OWN_ACCEPT",
+      "currentImplementationAndEvidence": "Actual POST whitelist DTO/private phones capture and real tenant-bound subject/contact + audit in one runner transaction. No conversations created; dedicated original-header mutation intent and final verifier now accepted by actualHTTP new1.",
+      "evidenceKeys": [
+        "foundation",
+        "N2",
+        "HTTP25",
+        "newCSRF2"
+      ],
+      "missingOwnBehavior": [],
+      "downstream": []
+    },
+    {
+      "id": "CREATE_DEFAULT_OVERRIDE_GROUP",
+      "criterion": "Defaultavailablegroup and expliciteligibleoverride, deniedforeigngroup",
+      "ownTaskStatus": "OWN_ACCEPT",
+      "currentImplementationAndEvidence": "Previously identified direct SQL default/explicit group evidence gap closed by r033create2-1: two identical default POSTs plus explicit other eligible group control, actual persisted group IDs/default rows unchanged.",
+      "evidenceKeys": [
+        "HTTP25",
+        "N2"
+      ],
+      "missingOwnBehavior": [],
+      "downstream": []
+    },
+    {
+      "id": "CREATE_NO_SIDE_IDENTITIES_OR_SEND",
+      "criterion": "Read/create doesnotcreate loginprincipal/membership/responsibility/conversation/messages/outbound",
+      "ownTaskStatus": "OWN_ACCEPT",
+      "currentImplementationAndEvidence": "r033create2-1 actual before/after Identity users/memberships/credentials/sessions and Messaging conversations/responsibilities/messages unchanged; exact contact/subject/audit deltas. Optional future relation absence is null, never asserted zero for uninstalled tables. No send/provider call path.",
+      "evidenceKeys": [
+        "HTTP25"
+      ],
+      "missingOwnBehavior": [],
+      "downstream": []
+    },
+    {
+      "id": "IDENTITY_NAMESPACE_AND_SHAPE",
+      "criterion": "Multipleprovider/account namespaces, exactopaqueaddresses/kinds/safeidentity/noinference",
+      "ownTaskStatus": "OWN_ACCEPT",
+      "currentImplementationAndEvidence": "Exact account/provider namespaced conversation identities, opaque address/case and kind, safe DTO fields and actual contact display name preserved. Foreign/hidden subjects not exposed, same raw peer on another account never merges.",
+      "evidenceKeys": [
+        "foundation",
+        "N3A",
+        "HTTP25"
+      ],
+      "missingOwnBehavior": [],
+      "downstream": []
+    },
+    {
+      "id": "SEARCH_PAGINATION",
+      "criterion": "Name-onlyrawsearch/wildcards/stableequalnameordering/page50/terminal/noduplicates",
+      "ownTaskStatus": "OWN_ACCEPT",
+      "currentImplementationAndEvidence": "Accepted actual compiled list/name-only server search, raw-query binding/wildcards, stable equal-name ordering,50+6 unique rows and terminal null cursor. Empty snapshot safe clock. No invented extra terminal third-page request.",
+      "evidenceKeys": [
+        "foundation"
+      ],
+      "missingOwnBehavior": [],
+      "downstream": []
+    },
+    {
+      "id": "CURSOR_CONTEXT_AND_REVOKE",
+      "criterion": "Opaque continuation bound rawquery/actor/tenant/permissions/resultfingerprint; tamper/revoke/currentdenials",
+      "ownTaskStatus": "OWN_ACCEPT",
+      "currentImplementationAndEvidence": "Retained context/fingerprint/tamper/revoke coverage plus r033actor1-1 actual same-tenant distinct public password-cookie actors, own50+1 controls and cross-actor409. No synthetic labels counted as authentication.",
+      "evidenceKeys": [
+        "foundation",
+        "HTTP25"
+      ],
+      "missingOwnBehavior": [],
+      "downstream": []
+    },
+    {
+      "id": "NEGATIVE_AUTHORITY_INPUT",
+      "criterion": "No payloadtenant/role/identity elevation; cookie+CSRF/currentrole/tenant/group restrictions, safeerrors",
+      "ownTaskStatus": "OWN_ACCEPT",
+      "currentImplementationAndEvidence": "Current cookie/Origin/CSRF/roles/groups/tenants enforced, body authority hints ignored/strict details query rejected. Foreign/missing/hidden/noncontact uniform safe404; owning projection corruption safely distinct503. Bearer presence fails closed; actual integration purpose issuers not accepted by cookie route.",
+      "evidenceKeys": [
+        "foundation",
+        "N2",
+        "N3A",
+        "HTTP25",
+        "newCSRF2"
+      ],
+      "missingOwnBehavior": [],
+      "downstream": []
+    },
+    {
+      "id": "REVOKE_AND_ROLLBACK_RACES",
+      "criterion": "Currentauthority checked atfence/afterawait, old/new linearization and no partialcreate",
+      "ownTaskStatus": "OWN_ACCEPT",
+      "currentImplementationAndEvidence": "Retained genuine advisory-fence races and actual second-insert rollback; finalCSRF late original session read barrier now actualHTTP403/durable0 then genuine fresh201; preawait immutable input new1 actualPG PASS. No network-ACK/exactly-once claim.",
+      "evidenceKeys": [
+        "foundation",
+        "N2",
+        "newCSRF2",
+        "Identity8Review"
+      ],
+      "missingOwnBehavior": [],
+      "downstream": []
+    },
+    {
+      "id": "COHERENT_DETAILS_AND_HISTORICAL_PRIVACY",
+      "criterion": "OneSQLsnapshot + activeimmutablehistoricalgroup redaction/null-vs-none/read-onlyhistoryexplanation",
+      "ownTaskStatus": "OWN_ACCEPT",
+      "currentImplementationAndEvidence": "Same current contact/identities/responsibility snapshot, current and immutable historical group filtering, active summary versus true none/redactednull and explicit history policy.24 unique retained A cases plus22 compiled details cases; controlled coherence writer was fixture-admin, not a production035 writer.",
+      "evidenceKeys": [
+        "N3A",
+        "HTTP25"
+      ],
+      "missingOwnBehavior": [],
+      "downstream": []
+    },
+    {
+      "id": "PHONE_PARITY",
+      "criterion": "PHPphones semanticshape/keys/bareint64/depth/rawHTTP/store/list/cursor andnativecontrols",
+      "ownTaskStatus": "OWN_ACCEPT_FINITE_SOURCE_PARITY",
+      "currentImplementationAndEvidence": "Accepted finite PHP component controls, exact JSON container/key/order/depth and signed64 raw transport/JSONB/read/cursor preservation; new GET and finalCSRF POST preserve bare9223372036854775807. Not full PHP HTTP auth-phase compatibility claim.",
+      "evidenceKeys": [
+        "phones",
+        "HTTP25",
+        "newCSRF2"
+      ],
+      "missingOwnBehavior": [],
+      "downstream": []
+    },
+    {
+      "id": "CONCURRENT_EQUAL_DATA_NO_MERGE",
+      "criterion": "Actualconcurrent POST samephone/name producesdistinctcontactsubjects, no automaticidentitymerge",
+      "ownTaskStatus": "OWN_ACCEPT",
+      "currentImplementationAndEvidence": "Actual Promise.all identical POST bodies produce different stable contact/subject UUIDs; no phone/username/name merge or identity inference. Former r2 genuine gap closed by real r033create2-1, not N1 seeded projections.",
+      "evidenceKeys": [
+        "HTTP25"
+      ],
+      "missingOwnBehavior": [],
+      "downstream": []
+    },
+    {
+      "id": "CREATE_REPEAT_CONTRACT",
+      "criterion": "Create retry/replay follows source-supported semantics, no invented exactlyonce/idempotencyledger",
+      "ownTaskStatus": "OWN_ACCEPT_NONIDEMPOTENT_SOURCE_CONTRACT",
+      "currentImplementationAndEvidence": "Frozen V3 create always new UUID and no idempotency key/ledger. Actual authorized identical repeat after first known201 body drain/discard produces second distinct resource/audit. No actual unknown-COMMIT/lost-network/exactly-once claim; revoked replay denial retained.",
+      "evidenceKeys": [
+        "HTTP25"
+      ],
+      "missingOwnBehavior": [],
+      "downstream": []
+    },
+    {
+      "id": "UI_AUDIT_AND_HANDOFF",
+      "criterion": "BE003server/UI006searchcreate/open/UI012read-onlydetails realbrowser/consumerhandoff",
+      "ownTaskStatus": "OWN_SERVER_ACCEPT_DOWNSTREAM_BROWSER_PENDING",
+      "currentImplementationAndEvidence": "Own safe resource DTO/create/search/page/details data and stable subject identifier delivered; actual browser/card rendering/latest-q UI/open/bind/resolve flows belong explicitly to071 and its dependencies037/054/070. Their visual criteria remain pending in downstream audit coverage, not fabricated PASS or reverse033 prerequisite.",
+      "evidenceKeys": [
+        "HTTP25",
+        "N3A",
+        "newCSRF2"
+      ],
+      "missingOwnBehavior": [],
+      "downstream": [
+        "MB4-071 UI/browser and its037/054/070 dependencies"
+      ]
+    }
+  ],
+  "registryAcceptanceMapping": [
+    {
+      "item": 1,
+      "status": "OWN_ACCEPT",
+      "evidenceKeys": [
+        "foundation",
+        "N3A",
+        "HTTP25"
+      ],
+      "meaning": "Authorized identities and query-bound pagination; no cross-request server mixing."
+    },
+    {
+      "item": 2,
+      "status": "OWN_ACCEPT",
+      "evidenceKeys": [
+        "N2",
+        "N3A",
+        "HTTP25"
+      ],
+      "meaning": "Account/tenant namespace maintained and create no new login principal/membership; no phone/name identity merge."
+    },
+    {
+      "item": 3,
+      "status": "OWN_ACCEPT_SERVER_SUBJECT_REFERENCE",
+      "evidenceKeys": [
+        "phones",
+        "HTTP25"
+      ],
+      "meaning": "Name/phones/channels and actual stable subject ID preserved. Browser navigation/open is explicitly071/070 downstream."
+    },
+    {
+      "item": 4,
+      "status": "OWN_ACCEPT_ACTUAL_MESSAGING_OWNER",
+      "evidenceKeys": [
+        "foundation",
+        "currentQuality",
+        "HTTP25",
+        "newCSRF2"
+      ],
+      "meaning": "Real module/root/contracts/generated tenant schema and actual /api/v1 positive/negative/race tests; no stub persistence."
+    },
+    {
+      "item": 5,
+      "status": "OWN_ACCEPT_RETAINED_GENERATED_AND_APPLIED",
+      "evidenceKeys": [
+        "foundation",
+        "HTTP25",
+        "newCSRF2"
+      ],
+      "meaning": "Approved generated foundation/schema history retained; current applied canonical generated fixture and receipt guard consumed by actual tests. Later source-only changes do not regenerate unchanged schema."
+    }
+  ],
+  "auditMapping": [
+    {
+      "id": "BE-003",
+      "ownStatus": "ACCEPT",
+      "evidenceKeys": [
+        "foundation",
+        "N2",
+        "phones",
+        "HTTP25",
+        "newCSRF2"
+      ],
+      "remainingOwn": []
+    },
+    {
+      "id": "UI-006",
+      "ownStatus": "SERVER_DTO_SEARCH_CREATE_PAGE_SUBJECT_HANDOFF_ACCEPT",
+      "downstreamStatus": "MB4-071 browser/card rendering/latest-q response suppression and navigation pending",
+      "visualPASS": false,
+      "evidenceKeys": [
+        "foundation",
+        "HTTP25"
+      ]
+    },
+    {
+      "id": "UI-012",
+      "ownStatus": "SAFE_READONLY_DETAILS_MULTIIDENTITY_KIND_RESPONSIBILITY_HISTORY_POLICY_ACCEPT",
+      "downstreamStatus": "MB4-071 actual screen/text/absence of editor/browser evidence pending",
+      "visualPASS": false,
+      "evidenceKeys": [
+        "N3A",
+        "HTTP25"
+      ]
+    }
+  ],
+  "progQuality": {
+    "review": {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/shared-034-026-033-current-build-coordinator-review.json",
+      "sha256": "4978f9fda0713285bbdd74f5f5f5186d6a1c514a0c54e599dc2529fd92bab763"
+    },
+    "actualCurrent": "Root q3 fullAPI ESLint,2 MJS grammar and API buildPASS on681source/499compiled. New2 accepted runs bind unchanged681/499/aux1/migration33, Node26.13.0/Vitest5.0.5.",
+    "retained": "ContractscheckPASS q1; production/testtypesPASS q2, later exact equivalent mutable type->interface correction reviewed; no invented fresh q3 types pass.026 fixture correction separately type/lint verified inaccepted026review.",
+    "caps": "Actual own13 formatted sources <=299 lines, functions <=50 and fullAPI lintPASS, no any/cast/suppression/compression waiver.",
+    "process": "One033task/executor, staged source and primary edits under exact approved leases; all work/artifacts directSSHlocal/DockerMake. No VM project work, commit/push/live or shared dashboard edits byworker."
+  },
+  "counting": "No fresh mega-suite or summed arbitrarycoverage. Foundation52=16contracts+9customHTTP+8DBlist+19compiledHTTPlist; separate6race/4N1/23N2; N3A24unique retained14+1+8+1; phone63domain/11DB/62HTTP+capture2 distinct; HTTP25=22details+2create+1actor; new2=1finalCSRFHTTP+1immutability. Actual currentstageonly read-only audit, zero tests rerun.",
+  "downstreamResponsibilities": [
+    {
+      "task": "MB4-037",
+      "duty": "Bind/rebind/move-history conflict transaction consuming same-owner contact port; not implemented/claimed by033."
+    },
+    {
+      "task": "MB4-054",
+      "duty": "Provider resolve/new talk capability ownership; identifier/card supplied by033 does not resolve/send."
+    },
+    {
+      "task": "MB4-071",
+      "duty": "Contacts/details/search/create/load-next UI, late q1/q2 response suppression, mobile/open/bind/resolve actual browser andvisual/text criteria; depends on033."
+    },
+    {
+      "task": "MB4-070",
+      "duty": "Inbox route/navigation owner; not033server change."
+    },
+    {
+      "task": "MB4-038",
+      "duty": "History content access;033 only safe summary/history-policy explanation, not all content access."
+    },
+    {
+      "task": "MB4-082/083",
+      "duty": "Genuine full/dialog ingress purpose issuers; unsupported local cookie route inputs failclosed; no synthesized bearer proof."
+    },
+    {
+      "task": "MB4-090",
+      "duty": "Data inventory/migration consumes actual schema/ID mappings; no real migration by033."
+    }
+  ],
+  "stageActions": {
+    "sourceWrites": false,
+    "runtimeQualityDBBuild": false,
+    "onlyOwnMatrixReport": true,
+    "otherMetadataWrites": false
+  },
+  "decisionOwner": "/root supervisor; this is yes own-task recommendation, not direct registry/status change."
+}

@@ -1,0 +1,185 @@
+{
+  "task": "MB4-034",
+  "status": "EXACT_FAILED_CASE_SOURCE_CORRECTED_TESTTYPES_PASS_SCOPED_LINT6_FAIL_RUNTIME1_NOT_RUN_STOPPED",
+  "at": "2026-11-12T17:11:39.451013+00:00",
+  "agent": "/root/recover_mb4_034",
+  "host": "vladimir-CompName",
+  "sshHost": "taskstree-local",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "actualModelAttestation": "not_available",
+  "authority": {
+    "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-034-snapshot-coherence1-fix-go.json",
+    "sha256": "a9fa80462f1df091b2da7230dd756de85a333585e6c6b29324731957cf74f189",
+    "bytes": 3540
+  },
+  "rules": {
+    "hostPwdRechecked": true,
+    "homeAgents": {
+      "path": "/home/vladimir/AGENTS.md",
+      "sha256": "f953a4ac70d23cbfffe2397e2d1d871192e6a35938d00ef96086722fd1ab8fa1",
+      "bytes": 20928
+    },
+    "progAgents": {
+      "path": "prog/AGENTS.md",
+      "sha256": "8238291d5d17f7565f19b4fc86ba0f4ded887d0c81bcf617641dab54ee27c1a6",
+      "bytes": 6404
+    },
+    "currentRuleStatus": "Actualhashidenticalfullyreadrules. AllprojectcommandsSSHrootcd /bin/sh loginfalse, toolsNode/pnpm onlyexistingMakeDocker. NoBash/VMmaterials/authtransfer/extrasandbox/delegation."
+  },
+  "originalFailurePreserved": {
+    "path": "prog/.cache/messagebox-v4/MB4-034/r034coherence5-1/summary.json",
+    "sha256": "9fe967d4e99ed93cab77ecdd7a116af9ef021da4509ec0024b2acf7b5ed98d16",
+    "status": "SQL21PASS/HTTP23PASS/coherence4PASS1FAIL; raworiginalpreserved"
+  },
+  "sourceChanges": [
+    {
+      "path": "prog/apps/api/test/integration/dialog-list-coherence.spec.ts",
+      "beforeSha256": "4a0523e940f0519a4278dd8a7a5f1e694f8255850a74feabe8d9114feb70a77b",
+      "afterSha256": "eeeacc0b65978249367f95f37aa6ad42aae6ae24efde5a0c0e774c0b52a234b0",
+      "physicalLines": 81,
+      "diff": "--- prog/apps/api/test/integration/dialog-list-coherence.spec.ts\n+++ prog/apps/api/test/integration/dialog-list-coherence.spec.ts\n@@ -1,5 +1,4 @@\n import { afterAll, beforeAll, expect, it } from 'vitest';\n-import { AfterCardQueryRead } from '../fixtures/contact-facade.js';\n import { openDialogListFixture, type DialogListFixture } from '../fixtures/dialog-list.js';\n \n let fixture: DialogListFixture;\n@@ -48,43 +47,6 @@\n   await fixture.revokeHistorical(s);\n   expect((await fixture.list(s)).items[0]?.responsibility).toBeNull();\n });\n-it('keeps one complete pre-write SQL snapshot when an actual atomic subject writer commits at post-query boundary', async () => {\n-  const s = await fixture.seed();\n-  const id = await fixture.cards.contact(s);\n-  await fixture.conversation(s, id);\n-  await fixture.responsibility(s, id);\n-  let commits = 0;\n-  const reads = new AfterCardQueryRead(fixture.cards.access.services.read, async () => {\n-    await fixture.cards.run(\n-      s,\n-      id,\n-      async (scope) => {\n-        await fixture.writeSnapshot(scope, s, id);\n-        commits += 1;\n-      },\n-      { subject: 'exclusive' },\n-    );\n-  });\n-  const old = await fixture.cards.run(\n-    s,\n-    id,\n-    async (scope, proof) =>\n-      fixture.dialogReader(reads).snapshot(scope, await fixture.cards.plan(scope, proof), query),\n-    { subject: 'none' },\n-  );\n-  expect(commits).toBe(1);\n-  expect(old.items[0]).toMatchObject({\n-    display_name: 'Card ' + id,\n-    responsibility: { owner_user_id: s.targetId },\n-  });\n-  expect(old.items[0]?.conversations[0]?.kind).toBe('direct');\n-  const current = await fixture.list(s);\n-  expect(current.items[0]).toMatchObject({\n-    display_name: 'New snapshot',\n-    responsibility: { owner_user_id: s.actorId },\n-  });\n-  expect(current.items[0]?.conversations[0]?.kind).toBe('channel');\n-});\n it('rejects copied plan facts before the actual SQL projection', async () => {\n   const s = await fixture.seed();\n   await fixture.cards.run(\n"
+    },
+    {
+      "path": "prog/apps/api/test/integration/dialog-list-snapshot-coherence.spec.ts",
+      "beforeSha256": null,
+      "afterSha256": "f5a337590fd57b408be7c2ba9fd709ed498d1f2815ec19512d5af27ecde0dda9",
+      "physicalLines": 95,
+      "diff": "--- /dev/null\n+++ prog/apps/api/test/integration/dialog-list-snapshot-coherence.spec.ts\n@@ -0,0 +1,95 @@\n+import { afterAll, beforeAll, expect, it } from 'vitest';\n+import { AfterCardQueryRead, type CardScenario } from '../fixtures/contact-facade.js';\n+import { openDialogListFixture, type DialogListFixture } from '../fixtures/dialog-list.js';\n+import type { DialogListSnapshot } from '../../src/modules/messaging/application/dialog-list.js';\n+\n+interface Barrier {\n+  readonly wait: Promise<void>;\n+  readonly release: () => void;\n+  readonly fail: (error: unknown) => void;\n+}\n+function boundedBarrier(label: string): Barrier {\n+  const events = Promise.withResolvers<void>();\n+  const timer = setTimeout(() => events.reject(new Error(label + ' timed out')), 10000);\n+  return {\n+    wait: events.promise.finally(() => clearTimeout(timer)),\n+    release: () => events.resolve(),\n+    fail: (error) => events.reject(error),\n+  };\n+}\n+interface WriterLifecycle {\n+  readonly ready: Promise<void>;\n+  readonly writing: Promise<void>;\n+  readonly release: () => void;\n+  readonly commits: () => number;\n+}\n+function startWriter(\n+  fixture: DialogListFixture,\n+  scenario: CardScenario,\n+  id: string,\n+): WriterLifecycle {\n+  const ready = boundedBarrier('Writer scope admission');\n+  const gate = boundedBarrier('Post-query writer release');\n+  let commits = 0;\n+  // This original runner promise starts outside the reader's AsyncLocalStorage context.\n+  const writing = fixture.cards.run(\n+    scenario,\n+    id,\n+    async (scope) => {\n+      ready.release();\n+      await gate.wait;\n+      await fixture.writeSnapshot(scope, scenario, id);\n+      commits += 1;\n+    },\n+    { subject: 'exclusive' },\n+  );\n+  // Forward early admission failure to readiness; finally still awaits this exact original promise.\n+  void writing.catch((error: unknown) => ready.fail(error));\n+  return { ready: ready.wait, writing, release: gate.release, commits: () => commits };\n+}\n+let fixture: DialogListFixture;\n+const query = { mode: 'all', groupIds: [], accountId: null, q: '' } as const;\n+beforeAll(async () => {\n+  fixture = await openDialogListFixture();\n+});\n+afterAll(async () => {\n+  await fixture.close();\n+});\n+\n+it('keeps one complete pre-write SQL snapshot when an actual atomic subject writer commits at post-query boundary', async () => {\n+  const s = await fixture.seed();\n+  const id = await fixture.cards.contact(s);\n+  await fixture.conversation(s, id);\n+  await fixture.responsibility(s, id);\n+  const writer = startWriter(fixture, s, id);\n+  let old: DialogListSnapshot;\n+  try {\n+    await writer.ready;\n+    const reads = new AfterCardQueryRead(fixture.cards.access.services.read, async () => {\n+      writer.release();\n+      await writer.writing;\n+    });\n+    old = await fixture.cards.run(\n+      s,\n+      id,\n+      async (scope, proof) =>\n+        fixture.dialogReader(reads).snapshot(scope, await fixture.cards.plan(scope, proof), query),\n+      { subject: 'none' },\n+    );\n+  } finally {\n+    writer.release();\n+    await writer.writing;\n+  }\n+  expect(writer.commits()).toBe(1);\n+  expect(old.items[0]).toMatchObject({\n+    display_name: 'Card ' + id,\n+    responsibility: { owner_user_id: s.targetId },\n+  });\n+  expect(old.items[0]?.conversations[0]?.kind).toBe('direct');\n+  const current = await fixture.list(s);\n+  expect(current.items[0]).toMatchObject({\n+    display_name: 'New snapshot',\n+    responsibility: { owner_user_id: s.actorId },\n+  });\n+  expect(current.items[0]?.conversations[0]?.kind).toBe('channel');\n+});\n"
+    }
+  ],
+  "other4CasesByteExact": true,
+  "lifecycleCandidate": "Genuinewriter originalrunnerpromise started beforeactualreader inindependentouterAsyncLocalStoragecontext; readiness signaledonlyinsidegenuineT10S+T30X scope, timedbarriers10s; postSQLhook releases andawaitsoriginalwriter; finallyrelease+awaitoriginalwriter onallreadoutcomes. Earlywriterrejection forwardedtoreadiness, originalpromisefailure stillawaitedinfinally. Existingseparatefixtureadminatomictransaction +old/newdisplay/channel/owner andcommit1assertions retained. No production035writerclaim. CandidateNOTRUNbecausequalityblocked.",
+  "quality": [
+    {
+      "name": "format",
+      "command": "pnpm exec prettier --write apps/api/test/integration/dialog-list-coherence.spec.ts apps/api/test/integration/dialog-list-snapshot-coherence.spec.ts via existing make -C prog SHELL=/bin/sh sh",
+      "exitCode": 0,
+      "artifacts": [
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-034/resume-20261112/snapshot-coherence1-correction/format-stdout.log",
+          "sha256": "c52a8508d1ad0940ff49854ef1fc43f16de2fda8de8904688bd2ddae941f6289",
+          "bytes": 398
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-034/resume-20261112/snapshot-coherence1-correction/format-stderr.log",
+          "sha256": "3ce575d3a1d9d0ad997f14672e4e6f502edb3e3c1392319dfca5e54e9257baed",
+          "bytes": 317
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-034/resume-20261112/snapshot-coherence1-correction/format-exit-code.txt",
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+          "bytes": 2
+        }
+      ]
+    },
+    {
+      "name": "testtypes",
+      "command": "pnpm exec tsc --noEmit -p apps/api/tsconfig.test.json via existing make -C prog SHELL=/bin/sh sh",
+      "exitCode": 0,
+      "artifacts": [
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-034/resume-20261112/snapshot-coherence1-correction/testtypes-stdout.log",
+          "sha256": "f008a2e0407819da9f061e1c84653327d9fe003c310457e95cb58b68661d6a57",
+          "bytes": 254
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-034/resume-20261112/snapshot-coherence1-correction/testtypes-stderr.log",
+          "sha256": "74567f31d98a31f6e03c02ce3751af9be6ccde981f74daa31420279ca0930bfe",
+          "bytes": 317
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-034/resume-20261112/snapshot-coherence1-correction/testtypes-exit-code.txt",
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+          "bytes": 2
+        }
+      ]
+    },
+    {
+      "name": "eslint",
+      "command": "pnpm exec eslint apps/api/test/integration/dialog-list-coherence.spec.ts apps/api/test/integration/dialog-list-snapshot-coherence.spec.ts via existing make -C prog SHELL=/bin/sh sh",
+      "exitCode": 2,
+      "artifacts": [
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-034/resume-20261112/snapshot-coherence1-correction/eslint-stdout.log",
+          "sha256": "7daca706555ca04103bc5860341b69069d6ad259d60fae8caf9127fef5fb48e9",
+          "bytes": 1514
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-034/resume-20261112/snapshot-coherence1-correction/eslint-stderr.log",
+          "sha256": "8d241346ca5ae3204c4cfb6299cba3bcd3fde0aa132b4a4cd295f62387788023",
+          "bytes": 354
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-034/resume-20261112/snapshot-coherence1-correction/eslint-exit-code.txt",
+          "sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3",
+          "bytes": 2
+        }
+      ]
+    }
+  ],
+  "failure": {
+    "kind": "SCOPED_ESLINT_STYLE",
+    "count": 6,
+    "file": "prog/apps/api/test/integration/dialog-list-snapshot-coherence.spec.ts",
+    "findings": [
+      {
+        "line": 12,
+        "rule": "@typescript-eslint/no-invalid-void-type",
+        "cause": "Promise.withResolvers<void>() function generic void prohibited."
+      },
+      {
+        "lines": [
+          13,
+          15,
+          16,
+          17,
+          47
+        ],
+        "rule": "@typescript-eslint/no-confusing-void-expression",
+        "cause": "Five shorthand callbacks return void-expression."
+      }
+    ],
+    "minimalExactCorrectionProposal": "Onlynewfocusedfile: withResolvers<undefined>(), events.resolve(undefined), block-bodiedtimeout/finally/release/fail/forward-errorcallbacks. Lifecycle/timeout/assertions/runnerunchanged. No corrections appliedafterfirstfailedlint.",
+    "proposedNewPaths": []
+  },
+  "before": {
+    "path": "prog/.cache/messagebox-v4/MB4-034/resume-20261112/snapshot-coherence1-correction/before.json",
+    "sha256": "af5848a8b7f331699b62d3588b310bd7250b4bf028934197cca6c774e5ea709f",
+    "bytes": 251760
+  },
+  "after": {
+    "path": "prog/.cache/messagebox-v4/MB4-034/resume-20261112/snapshot-coherence1-correction/after.json",
+    "sha256": "3470eeaadf478c4f652ed1441f39a934dca4cd71bc9215edcf25c4ed99d34371",
+    "bytes": 252492
+  },
+  "provenance": {
+    "sourceBefore": 681,
+    "sourceAfter": 682,
+    "compiled": 499,
+    "auxiliary": 1,
+    "migrationOutputs": 33,
+    "productionCompiledAuxMigrationFixture": "All unchanged; exactoldtestchange+onenewfocusedtestonly. No newruntimefixtures opened."
+  },
+  "caps": {
+    "maxPhysicalLines": 95,
+    "fileLimit300": true,
+    "functions": "Shortsamefilehelpers andtestwithin50physical lines; scopedlintreportedonly6stylefindings, nomaxfunction/complexity violations. No compression/casts/any/suppression."
+  },
+  "runtime": {
+    "status": "NOT_RUN_QUALITY_BLOCKED",
+    "runId": "r034snapshot1-1",
+    "selected": null,
+    "executed": null,
+    "passed": null,
+    "failed": null,
+    "originalRuntimeAttempt": 1,
+    "plannedFocusedSameCaseAttempt": 2,
+    "counterReset": false,
+    "oldSQL21HTTP23Other4Successes": "Notrerun; first49rawresults preserved.",
+    "soleDBLeaseReleased": true,
+    "activeExecSessions": 0
+  },
+  "acceptanceComplete": false,
+  "primarySourceFrozen": true,
+  "next": "Returnroot exactnewfile-onlystyleproposal; noautofix/retry/runtime. AfternewGO rootdecidesprecisequality+samefailedcaseone regression, noother4successreruns."
+}

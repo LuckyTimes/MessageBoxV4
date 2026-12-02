@@ -1,0 +1,32 @@
+{
+  "task": "MB4-039",
+  "at": "2026-11-14T01:10:56.788377+00:00",
+  "status": "PROVIDER_P5_SOURCE8_TARGETED_QUALITY_GO",
+  "P4review": {
+    "sha256": "447b647791ec52d9e05f7c2eef425410bb7975a5cc19a5b7b9ff3b3d6cd7425c",
+    "refsVerified": 21,
+    "quality": "002PASS;0013lintfailures retained",
+    "scope": "source review only, actual rawHTTP/HMAC/commit negatives pending"
+  },
+  "paths": [
+    "apps/api/src/modules/connections/application/history-accounts.facade.ts",
+    "apps/api/src/modules/connections/infrastructure/history-accounts.adapter.ts",
+    "apps/api/src/modules/messaging/application/history.ts",
+    "apps/api/src/modules/messaging/application/history-repository.ts",
+    "apps/api/src/modules/messaging/application/history-serialization.ts",
+    "apps/api/src/modules/messaging/infrastructure/persistence/history-messages.query.ts",
+    "apps/api/src/modules/messaging/infrastructure/persistence/history-projection.ts",
+    "packages/contracts/src/messagebox/history.ts"
+  ],
+  "design": "8source paths: HistoryAccounts owner returns nullable logical fingerprint only, SHA256 canonical provider/connector/company/nativeAccount/profile matching P1, excludescredentialRef/generation/toggle; absent/unknown binding ->null. No enabled/archived filter on historical facts. Required field on HistoryAccount and HistoryAccountFacts; no optional/fake default. Own history singleSQL selects actual nativepeer and WM+boundary provenance coherently; carry internalreceipt facts then serialization checks currentowningaccount fingerprint and activeepoch before native receipt. Existing providerread domain helper can receive actual peer instead of opaque externalId after provenance guards. @contracts HistoryMessage gains required nullable provider_read field, send status/localunread unchanged.",
+  "locking": "Existing T10/T20 read fences freeze actual account identity and boundarypublisherT10X; watermark/boundary read in same owningSQL statement. No crossschemaSQL or extra peerread lock/perpage semanticchange.",
+  "fixtures": "Current named consumers use realPostgresHistoryAccounts; grep found no fake HistoryAccountsFacade subclass. History-datasets/history-seed only pick HistoryMessage.status. No fixture edits proposed blindly; any actual typed consumer needing adaptation will be requested exactly before write.",
+  "guards": [
+    "Providerprojection only actual Telegram direct nativepeer identity, identity.messenger consistent with owningaccount provider, canonicalpositivepeer/messageIDs; no opaqueconversationexternalId assumption.",
+    "Currentactiveboundaryepoch AND currentConnectionslogicalfingerprint exactmatch, pairedunknownprovenance=>null. Distinctlocalunread/sendstatus unchanged.",
+    "Unknown/inapplicable nativeidentity yields nullableunknown without erasing permittedhistory; no enabled/archived filter automatically discards oldfact. Exclude secrets/nativebinding frompublicwire.",
+    "SingleowningSQL statement carries WM/boundary facts, retains H/cutoff/currentACL/cursor/window/limit51 semantics; no crossschemaSQL or unapproved peerlocks.",
+    "Requirednullable provider_read wire addition is accepted coordinatedAPI/web contracts evolution; old missingfact remainsnull, never false. Exact typedconsumer fixture amendments separately proposed ifneeded.",
+    "Source/types/lint only; no build/runtime/DDL/inventory; max8paths unless exact amendment approved. Preserve failures."
+  ]
+}

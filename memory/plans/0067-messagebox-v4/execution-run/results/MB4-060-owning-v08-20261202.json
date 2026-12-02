@@ -1,0 +1,501 @@
+{
+  "task": "MB4-060",
+  "status": "blocked",
+  "executorOutcome": "PASS_LOCAL",
+  "fullTaskDone": false,
+  "at": "2026-12-02T12:32:01.115765+00:00",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+/prog",
+  "ssh": {
+    "alias": "taskstree-local",
+    "fallbackAfterSystemIncludePermissionError": true,
+    "strictHostKeyChecking": true,
+    "batchMode": true,
+    "shell": "/bin/sh",
+    "login": false
+  },
+  "playbookV31Present": false,
+  "localStage": {
+    "status": "PASS_LOCAL",
+    "criteria": [
+      "V07",
+      "V08",
+      "V09",
+      "QA-012",
+      "UI-023"
+    ],
+    "scope": "Published cabinet Voice Send recovery after watchdog, with original-key COMMIT and rollback outcomes",
+    "acceptedCommittedSend": {
+      "recipient": "MB4-060",
+      "priorReceipt": {
+        "path": "memory/plans/0067-messagebox-v4/execution-run/results/MB4-060-cabinet-watchdog-original-send-20261202.json",
+        "sha256": "4dca42eb500d8490f64d24f2fcbcffad4673a76f9c4d81f74fafcaaa965a4903"
+      },
+      "acceptedScope": "Independent synthetic Chromium evidence for the committed Send after watchdog. Use this evidence to resolve the missing original-key browser readback for the committed case in the prior MB4-060 receipt.",
+      "primaryBrowserTrace": {
+        "path": ".cache/messagebox-v4/MB4-075/voice-watchdog-published-20261202/runs/watchdog/browser-results.json",
+        "sha256": "7a0218173db257de1652909d46fff430ccd602156b4aaae1ed9e31d00ee7a226"
+      },
+      "httpPostgresLedger": {
+        "path": ".cache/messagebox-v4/MB4-075/voice-watchdog-published-20261202/runs/watchdog/browser-ledger.json",
+        "sha256": "2b1aa8c073dac32ce1d97ab982c3622ccd638180c6c5ff809468ac03624d9ef5"
+      },
+      "browserProofSummary": {
+        "path": ".cache/messagebox-v4/MB4-075/voice-watchdog-published-20261202/verified-evidence.json",
+        "sha256": "6e005d1aeb8067bf71762de42e4010742635814068cfa6c23ef79f9233ac40c9"
+      },
+      "publishedFix": {
+        "path": "memory/plans/0067-messagebox-v4/execution-run/results/MB4-079-voice-watchdog-readback-20261202.json",
+        "sha256": "161766096ef92234da95c92df2d56f3ddbb1c2fb8bde8283a854fe67215f5c56"
+      },
+      "remainingInMB4-060": [
+        {
+          "criteria": [
+            "V07",
+            "V08"
+          ],
+          "owners": [
+            "MB4-040",
+            "MB4-060",
+            "MB4-074"
+          ],
+          "remaining": "Carried from the MB4-060 owning receipt. Automatic original-key recovery for the earlier rolled-back Send after the transaction budget was exhausted is still open. The browser pass covers a committed Send.",
+          "evidence": {
+            "path": "memory/plans/0067-messagebox-v4/execution-run/results/MB4-060-cabinet-watchdog-original-send-20261202.json",
+            "sha256": "4dca42eb500d8490f64d24f2fcbcffad4673a76f9c4d81f74fafcaaa965a4903"
+          }
+        },
+        {
+          "criteria": [
+            "G02",
+            "UI-023",
+            "BE-026",
+            "V05",
+            "V10",
+            "V11"
+          ],
+          "owners": [
+            "MB4-060",
+            "MB4-009",
+            "MB4-102",
+            "MB4-021"
+          ],
+          "remaining": "MB4-060 remains a blocked direct dependency. D09 native Voice release admission and persistent runtime with the complete admitted lifecycle profile remain open.",
+          "evidence": {
+            "path": "memory/plans/0067-messagebox-v4/execution-run/results/MB4-060-cabinet-watchdog-original-send-20261202.json",
+            "sha256": "4dca42eb500d8490f64d24f2fcbcffad4673a76f9c4d81f74fafcaaa965a4903"
+          }
+        }
+      ]
+    },
+    "independentlyObservedRolledBackSend": {
+      "run": "rollback1",
+      "chromium": 3,
+      "httpPostgres": 1,
+      "apiTransactionMs": 5001.216748999999,
+      "pgTimeoutOnOutboxInsert": true,
+      "posts": 1,
+      "originalKeyGets": 1,
+      "originalKeySha256": "f0d89a8e6c4e0ff3921d1f4a391cea92cd8dec50744c5f6af29c464c80c35098",
+      "matchingSelectors": [
+        "subject_id",
+        "account_id",
+        "conversation_id",
+        "session_id",
+        "expected_version",
+        "expected_assignment_version",
+        "dialog_generation"
+      ],
+      "upstreamHttp": 503,
+      "readbackHttp": 404,
+      "cacheControl": "no-store",
+      "committedSendEffectDelta": {
+        "messages": 0,
+        "outgoing_outbox": 0,
+        "dialog_commands": 0,
+        "change_intents": 0,
+        "send_attempts": 0,
+        "voice_descriptors": 0,
+        "voice_associations": 0
+      },
+      "uploadStillUnbound": true,
+      "browserUncertain": true,
+      "workerJobsReaped": 2,
+      "dockerResourcesRemaining": 0
+    },
+    "relatedHistoricalChecks": {
+      "R304": "one accepted effect and same-key replay",
+      "R305": "changed payload with same key returns 409 and retains the original association",
+      "R310/R311/R312": "pre-COMMIT zero effects and same-key recovery after actual COMMIT",
+      "HTTP-004": "shared ledger rejects changed payload and different Close operation with original Send key",
+      "Voice Prepare": "same preparation key after cancellation and crash; one upload, zero Send effects"
+    },
+    "applicationBehavior": "The original GET 404 leaves Send uncertain in UI. No automatic replay, replacement key or success feedback."
+  },
+  "fullCardBlockers": [
+    {
+      "criteria": [
+        "BE-026",
+        "V03",
+        "V04",
+        "V05",
+        "V10",
+        "V11"
+      ],
+      "owners": [
+        "MB4-009",
+        "MB4-102",
+        "MB4-021",
+        "MB4-060"
+      ],
+      "remaining": "D09 release approval for user-media with exact image, advisories, codec parity and notices, plus a durable private worker launcher and supervised lifecycle profile."
+    },
+    {
+      "criteria": [
+        "QA-012",
+        "UI-023",
+        "V01",
+        "V02",
+        "V03",
+        "V06",
+        "V07",
+        "V09",
+        "V11"
+      ],
+      "owners": [
+        "MB4-060",
+        "MB4-075",
+        "MB4-066",
+        "MB4-059",
+        "MB4-082",
+        "MB4-083",
+        "MB4-084",
+        "MB4-086"
+      ],
+      "remaining": "Complete admitted Voice lifecycle in secure cabinet and authorized iframe, permission/codec and late-grant boundaries, time and size boundaries, scoped ACL/revoke/Range regressions, and private worker release profile."
+    }
+  ],
+  "dispatchProvenance": {
+    "artifact": {
+      "path": ".cache/messagebox-v4/MB4-060/owning-v08-20261202/provenance.json",
+      "sha256": "02426c222f9a97cfe6223bea28f5abf3d58d6fec75157581d3001c080d2bdaa8"
+    },
+    "assignment": {
+      "at": "2026-12-02T12:23:05.837328+00:00",
+      "task": "MB4-060",
+      "from": "blocked",
+      "to": "in_progress",
+      "note": "Свежий Codex High Standard, только ссылка на карточку. Owning Voice после PASS локального опубликованного браузерного входа MB4-075, действующий пользовательский допуск. Все прямые зависимости DONE.",
+      "evidence": {
+        "path": "execution-run/results/MB4-060-cabinet-watchdog-original-send-20261202.json",
+        "sha256": "4dca42eb500d8490f64d24f2fcbcffad4673a76f9c4d81f74fafcaaa965a4903"
+      },
+      "agent": "term_fe21006c-e685-4c55-9e2d-420f6c16b153"
+    },
+    "acceptedMB4075Event": {
+      "at": "2026-12-02T12:22:38.139510+00:00",
+      "task": "MB4-075",
+      "from": "in_progress",
+      "to": "blocked",
+      "note": "PASS_LOCAL: опубликованная сборка MB4-079, после watchdog/update единственный GET исходного ключа 200 queued, один POST/одна PG команда. Смена/выход/отзыв: 0 старых requests. Chromium 15/15, HTTP/PG 5/5, Vitest 38/38, check. Передано MB4-060. Открыты rollback readback, D09 runtime, G01/scoped M01–M03.",
+      "evidence": {
+        "path": "execution-run/results/MB4-075-voice-watchdog-published-20261202.json",
+        "sha256": "f95336ffd843d33842ceb68b12582e25749cc1e1113b7e9b7fc9248eeaebf717"
+      },
+      "agent": "term_902e932c-f315-468f-8160-35d195c8cf74"
+    },
+    "directDependencies": {
+      "MB4-040": {
+        "id": "MB4-040",
+        "agent": "term_b0893646-3d26-47e1-9d8e-2572b5b5aa33",
+        "phase": "done",
+        "dependencies": [
+          "MB4-019",
+          "MB4-035",
+          "MB4-036",
+          "MB4-038"
+        ],
+        "updatedAt": "2026-11-28T17:56:28.202132+00:00",
+        "requestedModel": "gpt-6.1-sol",
+        "requestedReasoning": "medium",
+        "evidence": {
+          "path": "execution-run/results/MB4-040-consent-observation-regression-20261128.json",
+          "sha256": "4abba5978a10ee479bc047146e93ff24bb758797a6eb9f9fe37183d8f9c24ee9"
+        },
+        "terminalClosed": true,
+        "artifactReadyForDownstream": true
+      },
+      "MB4-058": {
+        "id": "MB4-058",
+        "agent": "term_bc62a3de-fe79-4205-aa04-d519138b1f1d",
+        "phase": "done",
+        "dependencies": [
+          "MB4-007",
+          "MB4-020",
+          "MB4-027",
+          "MB4-030",
+          "MB4-038"
+        ],
+        "updatedAt": "2026-11-29T20:19:14.833649+00:00",
+        "evidence": {
+          "path": "execution-run/results/MB4-058-own-attachment-executor-done-current-gateway-20261129.json",
+          "sha256": "eab1ec0fa3fac6480ee02021edddb7ab3dddf5147546c4fc342607bb34d45468"
+        },
+        "terminalClosed": true,
+        "artifactReadyForDownstream": true,
+        "artifactQualification": "Document producer component only; production capability adoption blocked"
+      },
+      "MB4-059": {
+        "id": "MB4-059",
+        "agent": "term_d26bc93f-c4d1-455e-99e4-e0e443317f00",
+        "phase": "done",
+        "dependencies": [
+          "MB4-029",
+          "MB4-038",
+          "MB4-058"
+        ],
+        "updatedAt": "2026-11-29T02:24:41.602828+00:00",
+        "evidence": {
+          "path": "execution-run/results/MB4-059-media-no-store-before-guard-correction-20261129.json",
+          "sha256": "b90b1ca8bf5d05246fa7573aa7ffd700f69d182706e8a832311e5b828cc168e4"
+        }
+      }
+    },
+    "grants": [
+      {
+        "path": "memory/plans/0067-messagebox-v4/execution-run/owner-executor-self-review-20261129.md",
+        "sha256": "4901b0f71db938a19c2bae3bb08a377488c858008750955809deb98ad60284d9"
+      },
+      {
+        "path": "memory/plans/0067-messagebox-v4/execution-run/owner-voice-watchdog-outbox-writer-20261202.md",
+        "sha256": "f7d214fbfbe23d8452a2e604b9299e5c8b4b7632c7e0b6502090975e9d2c7f0c"
+      },
+      {
+        "path": "memory/plans/0067-messagebox-v4/execution-run/owner-local-integration-stages-20261202.md",
+        "sha256": "355848f2523fd1737e171a8b5c62fcfd7b40fcdd7507be9a611b5b340170f702"
+      }
+    ]
+  },
+  "inputReceipts": {
+    "originalB10": {
+      "path": "memory/plans/0067-messagebox-v4/execution-run/results/MB4-060-browser-private-hop-078_001-20261201.json",
+      "sha256": "2a523e297795ef355624632809bcfc0d041c1ee8cd7f1f81a340c92073cd810e"
+    },
+    "priorOwning": {
+      "path": "memory/plans/0067-messagebox-v4/execution-run/results/MB4-060-cabinet-watchdog-original-send-20261202.json",
+      "sha256": "4dca42eb500d8490f64d24f2fcbcffad4673a76f9c4d81f74fafcaaa965a4903"
+    },
+    "privateWorkerRecovery": {
+      "path": "memory/plans/0067-messagebox-v4/execution-run/results/MB4-060-private-worker-cancel-crash-recovery-20261201.json",
+      "sha256": "a78d43f987f63d57109dce532d2e333d3a980f8b201bd81457fb4cc5ae6d78a8"
+    },
+    "voiceHttpMatrix": {
+      "path": "memory/plans/0067-messagebox-v4/execution-run/results/MB4-060-voice-http-matrix-20261128.json",
+      "sha256": "6a2d4ba0b8bfa42bc8cac1022b524e8eb01a455db39ecf23a2801c9f56d19413"
+    },
+    "sharedLedgerConflict": {
+      "path": "memory/plans/0067-messagebox-v4/execution-run/results/MB4-047-outbox-idempotency-078-20261202.json",
+      "sha256": "57b6134f52904095a3048583e75369b78a95d30a3d72bc38854ccc853fbe6127"
+    },
+    "independentPublishedBrowser": {
+      "path": "memory/plans/0067-messagebox-v4/execution-run/results/MB4-075-voice-watchdog-published-20261202.json",
+      "sha256": "f95336ffd843d33842ceb68b12582e25749cc1e1113b7e9b7fc9248eeaebf717"
+    },
+    "publishedComposerFreshness": {
+      "path": "memory/plans/0067-messagebox-v4/execution-run/results/MB4-079-voice-watchdog-readback-20261202.json",
+      "sha256": "161766096ef92234da95c92df2d56f3ddbb1c2fb8bde8283a854fe67215f5c56"
+    },
+    "localCodecD09": {
+      "path": "memory/plans/0067-messagebox-v4/execution-run/results/MB4-009-bounded-voice-codec-verified-release-pending-20261130.json",
+      "sha256": "4497495c4543167eec5e34a5be062adad9fa0e32606dafad9da198bbe143a663"
+    }
+  },
+  "publishedProductPaths": [],
+  "coordinatorTrackingPathsEdited": [],
+  "verification": {
+    "newChromium": "3/3",
+    "newHttpPostgres": "1/1",
+    "postRunExactProofVerification": "PASS",
+    "acceptedMB4075": {
+      "Chromium": "15/15",
+      "httpPostgres": "5/5",
+      "Vitest": "38/38",
+      "makeCheck": "PASS",
+      "quality": {
+        "path": ".cache/messagebox-v4/MB4-075/voice-watchdog-published-20261202/quality-final.log",
+        "sha256": "7bddfef9a4d147d5642e9b899e439952d8df6a9d63584c9a82995ec647ba601b"
+      }
+    },
+    "makeCheckRerunInThisStage": false,
+    "database": {
+      "batch": "078_001",
+      "applied": 90,
+      "forceRls": 69,
+      "censusRestored": true,
+      "jit": "off"
+    },
+    "publishedInputs": {
+      "preimageHashes": 45,
+      "isolatedHarnessFilesChanged": [
+        "verify.mk",
+        "runtime.sh",
+        "browser.mjs",
+        "runner/web-server.mjs",
+        "runner/db.compose.yaml",
+        "fixtures/route-http.spec.ts"
+      ],
+      "acceptedWebSourceHashes": 331,
+      "identicalWebDistFiles": 11,
+      "identicalRuntimeInputs": 2535,
+      "voiceSourceHashes": 7,
+      "compiledVoiceHashes": 7,
+      "databaseMigrations": 90,
+      "databaseTablesRestored": 69
+    },
+    "commands": [
+      "make -f .cache/messagebox-v4/MB4-060/owning-v08-20261202/verify.mk rollback RUN_ID=rollback1",
+      "python3 -B .cache/messagebox-v4/MB4-060/owning-v08-20261202/verify-evidence.py .cache/messagebox-v4/MB4-060/owning-v08-20261202 rollback1",
+      "sha256sum -c .cache/messagebox-v4/MB4-075/voice-watchdog-published-20261202/web-build-inputs.sha256"
+    ]
+  },
+  "limitations": [
+    "Loopback containers without external interfaces or published ports; a synthetic outbox ShareLock induced the native transaction timeout.",
+    "Positive Prepare used an admitted synthetic WebM at the multipart boundary. The fresh browser capture ran for preview and the controlled negative admission case.",
+    "Live providers, real accounts, customer data, production and cutover are deferred to the owner."
+  ],
+  "verificationRoot": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-060/owning-v08-20261202",
+  "report": {
+    "path": "memory/plans/0067-messagebox-v4/execution-run/results/MB4-060-owning-v08-20261202.md",
+    "sha256": "3fcdb674b066766ceb332a4d426c4e2ffb28a6b27e59292ff7325f65afbae7e9"
+  },
+  "evidence": [
+    {
+      "path": ".cache/messagebox-v4/MB4-060/owning-v08-20261202/provenance.json",
+      "sha256": "02426c222f9a97cfe6223bea28f5abf3d58d6fec75157581d3001c080d2bdaa8"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/owning-v08-20261202/verify-evidence.py",
+      "sha256": "4e685c6f416010a03cb8ebfcc602e5ae0b7784ad606e6ba73177d5eedd175ccc"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/owning-v08-20261202/verified-evidence.json",
+      "sha256": "f8746e46cb8ee3679e523fc0f3f906c4ac8bff8c2d988f88ffd6e213e2e4dccb"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/owning-v08-20261202/write-receipt.py",
+      "sha256": "e6210fa67a57d533ed92ae404307b094261e30c1c049a2b4d4fa3a6e9746641d"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/owning-v08-20261202/rollback1.log",
+      "sha256": "4d423e13c735d04ea90f54e9f38dbb340b6b8fcce8e327d043b1d0dfe01e6d00"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/owning-v08-20261202/verify.mk",
+      "sha256": "0a5be7bfebea0829b24d209bfd1d0c290bd89f22b1c4f051bf134b76c6cf84c9"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/owning-v08-20261202/runtime.sh",
+      "sha256": "440f55d781e384f2621cd526b8525bad8bc9a0e3b28b084a5e54b760b8a1d8d5"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/owning-v08-20261202/browser.mjs",
+      "sha256": "aaf7adb85bd5e1216d6ce16db05025a5a31544ad8c54ec67ec5dd27afb35cd8d"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/owning-v08-20261202/runner/web-server.mjs",
+      "sha256": "279355139e6d957b029fedb7d9edf474d167a7d05bae6bdf73c3a17019bfb93b"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/owning-v08-20261202/runner/db.compose.yaml",
+      "sha256": "c8baf60c0934d0024b4bf1fd25a1b43f5ffc37853d45ccd7e3ccced9711c95e0"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/owning-v08-20261202/fixtures/route-http.spec.ts",
+      "sha256": "34ccb6b074ee8a0323605766e48452a1ff645cd06723468977a820e63112db4b"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/owning-v08-20261202/preimages/verify.mk",
+      "sha256": "37b769dd3d80973b6122da3e43ab6b38364bd64650246f43c2f83cfe01191098"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/owning-v08-20261202/preimages/runtime.sh",
+      "sha256": "5c03052629b7e1217cc883a580adadda47e7387c3861eaaabbdb22d142f68e5e"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/owning-v08-20261202/preimages/browser.mjs",
+      "sha256": "cc0f671d9028409d7d4043d28858da6380525448ae507f34363a12252db496c1"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/owning-v08-20261202/preimages/runner/web-server.mjs",
+      "sha256": "fa347eb1a0a43d62f8573281599f726a023b74b74a09ec8c798390dfe7121bdd"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/owning-v08-20261202/preimages/runner/db.compose.yaml",
+      "sha256": "933a532171129d72214d499d612ebc28f3aec4bd562995c724c1c6824d5fd742"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/owning-v08-20261202/preimages/fixtures/route-http.spec.ts",
+      "sha256": "f9315005e4d5ac6ff23202f9654db0f005717fc09611dc630ff355571f75ac1b"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/owning-v08-20261202/runs/rollback1/browser-results.json",
+      "sha256": "8cccd0a4535e8aaf476efb101349469e782010e548aa626138a9304f51b64ac2"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/owning-v08-20261202/runs/rollback1/browser-ledger.json",
+      "sha256": "cc50eb74f2d9a2ddbb94a01733fb3da6b5059b633a15fd40f0b0eb9e8b90aabd"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/owning-v08-20261202/runs/rollback1/browser.log",
+      "sha256": "90b4f5764c336d49ecdafb4ae255a2a56cd8fa3dda7d72c67daaac57dfffbc9a"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/owning-v08-20261202/runs/rollback1/postgres.log",
+      "sha256": "ad8b21be7979a1717712f58a65e3f85d10023fd99feb24635ced8ddc251989d6"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/owning-v08-20261202/runs/rollback1/vitest.json",
+      "sha256": "ecd933c79bec278745e2541397de622ca09e4bcbd4c3c2287891c8fdbe6ab9f1"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/owning-v08-20261202/runs/rollback1/vitest.log",
+      "sha256": "3251a749c48e115c3f9833235736ba01114da5ede33318b18a9e3e1555a1649f"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/owning-v08-20261202/runs/rollback1/census-before.json",
+      "sha256": "e1c8d6737755cfe93a45787d98293de593c51014e4f4f114b299c753eeb44310"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/owning-v08-20261202/runs/rollback1/census-after.json",
+      "sha256": "e1c8d6737755cfe93a45787d98293de593c51014e4f4f114b299c753eeb44310"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/owning-v08-20261202/runs/rollback1/input-pins.json",
+      "sha256": "0bf00287b85a7a57ba5386dbd3df4b17640eda79d39501c17340f89dbbf3ed54"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/owning-v08-20261202/runs/rollback1/atomic/runtime-pins.json",
+      "sha256": "836276b038215251266d1c67ef71e2f3f63edd7c230c285243ced7de58010c66"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/owning-v08-20261202/runs/rollback1/verified.json",
+      "sha256": "12663ebfc8482c36514b82ffd92558f4c5fabdc4378ee1a85e9a71327fe46745"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/owning-v08-20261202/runs/rollback1/isolation.txt",
+      "sha256": "ecb1ef6ab682c2c6095db6949d0beec56216a558befe2024e541bb4f3782f238"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/owning-v08-20261202/runs/rollback1/run.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/owning-v08-20261202/runs/rollback1/docker-remaining.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-060/owning-v08-20261202/runs/rollback1/worker-remaining.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

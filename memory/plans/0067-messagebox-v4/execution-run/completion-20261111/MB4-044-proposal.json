@@ -1,0 +1,108 @@
+{
+  "task": "MB4-044",
+  "status": "READONLY_RECOVERY_PROPOSAL",
+  "acceptanceComplete": false,
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "sshHost": "taskstree-local",
+  "requestedModel": "gpt-6-astra",
+  "requestedReasoning": "medium",
+  "actualAttestation": "unknown",
+  "sourceLease": false,
+  "runtimeLease": false,
+  "testsRun": [],
+  "rules": "Current home and prog AGENTS read; no nested AGENTS under inspected apps/api/src, packages/contracts or memory. Root contains prog only; playbooks v3/v3.1 absent root and prog. rg unavailable; bounded grep/find/Python reads used. No external V3 read, runtime, source change or delegation.",
+  "inputHashes": {
+    "prog/packages/contracts/src/messagebox/ids.ts": "d4da2f55ed09d9bede18235343e2dca8db514a97c3962078ab4df49d853de071",
+    "prog/packages/contracts/src/messagebox/capabilities.ts": "e5009bdd94445a58e06065627f5a66a8c9b378bf1acbfd43ee8c6569a37c2b17",
+    "prog/apps/api/src/platform/database/transaction-runner.ts": "0e75c7beb84e36b9c383d9182584f050940badbd8528ee6e3dfafc514ec91371",
+    "prog/apps/api/src/platform/database/transaction-scope.ts": "1998f152c0517ee4dc8c1fb7f6bd2cd383a4ecf75c7586c9b98782c55e2698af",
+    "prog/memory/plans/0067-messagebox-v4/tasks/MB4-044.md": "4ab052dd9c83c0c8dbc41ea8e0d44b8d279eae2c882f19b9c90030c300450eae",
+    "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-044.json": "442fa0eeb8927e202b46a14606f3c3ce0355a1f7351db9bf6f4b7318b3f02b0e",
+    "prog/memory/plans/0067-messagebox-v4/execution-run/completion-20261111/MB4-030-proposal.json": "9f5d28015ade96bee60b1d9efe8e13ea484f7986516dc3bd0df708f12b05d8b5",
+    "prog/memory/plans/0067-messagebox-v4/execution-run/completion-20261111/MB4-030-decision.json": "b567a1f721361d875309bad47b009cac7b0addbea3c86b81455c06bc07774e04",
+    "prog/memory/plans/0067-messagebox-v4/execution-run/completion-20261111/MB4-102-discovery.json": "ec9b45c789bfd303ce2fc67c19a25ef4faca5184ab101b7e4d80afef335b4b18",
+    "prog/memory/plans/0067-messagebox-v4/decision-records/provider-support.md": "bf26ab5ff4f4e8089a25288078176fba055e65bc507935cd2e72614a8856e8e9",
+    "prog/memory/plans/0067-messagebox-v4/decision-records/transport.md": "68fe2f79b07c4e008b08495bfe7827f53d6ab05293d65e7c0c00e9bbdd7d80c4",
+    "prog/memory/plans/0067-messagebox-v4/decision-records/module-boundaries.md": "5af9f16c3105aaa911a12391ad17c81ef48a7084985f4b69837c6bedda434bea",
+    "prog/memory/plans/0067-messagebox-v4/decision-records/parity-decisions.md": "504c8548134572f5359bfa251125f19ddd29296c48b8d01f12b1f8596909a91a",
+    "prog/memory/plans/0067-messagebox-v4/decision-records/dependency-versions.md": "fe6cde791c5bbdac6671f1bc2c7f59930d2793110e19e2244ecb8b5830bfa99b"
+  },
+  "recovery": {
+    "prior": "Prior044 prepared_waiting_dependencies is proposal only, not source implementation.",
+    "actual": "Connections directory absent. Canonical019 ids/capabilities now exist. Access public facades and020 transaction/session-lock implementation now exist.030 tenant-infrastructure Stage A approved but not implemented at inspection.",
+    "dispatch": "020 exposes withSessionLocks, runWithSessionLocks, assertSessionActive. No DispatchPermit declaration/mint/consume found in bounded platform/messaging source search; must not claim020 already implements that business permit.",
+    "native": "102 discovery confirms missing acquired source/fixture closure; historical raw observations are not executable native fixtures."
+  },
+  "canonical": {
+    "generation": {
+      "path": "prog/packages/contracts/src/messagebox/ids.ts",
+      "symbol": "MessageBoxAccountGeneration",
+      "schema": "z.int().nonnegative()",
+      "representation": "number; nonnegative safe integer including zero; no Number coercion",
+      "amendment": "Remove030 positive-only generation restriction; validate/re-encode decimal including0. Owning recreation increments/fences existing generation but cannot narrow shared accepted input without evidence."
+    },
+    "revisions": "Use distinct MessageBoxConfigVersion, AccountGeneration, AccessRevision, DialogGeneration etc; do not collapse into timestamp or bindingRevision. Config is not generation. Internal opaque IDs/cursors remain exact strings with no trim/numeric conversion.030 proposed256byte cap cannot silently narrow external IDs.",
+    "commands": "No canonical generic commandId schema recovered. Command identity perD05/D13 is tenant+actor+clientKey; operation+canonical payload is fingerprint. Provider command key and attempt remain separate Messaging-owned identities.044 does not mint keys/attempts or infer new-key replay from404/timeouts."
+  },
+  "closedInterfaces": {
+    "providerPort": "abstract ProviderPort.readCapabilities(binding: ServerBoundAccount, signal: AbortSignal): Promise<ObservedCapabilities | ProviderUnavailable | InvalidObservation>; no method/path/URL/callback dispatcher.",
+    "serverBinding": "Immutable tenantId, accountId(UUID), provider(telegram|whatsapp|max), companyId/native account ID as opaque strings, accountGeneration(number>=0), configVersion(number>=0), enabled, connected, exact nativeProfileRef and private credential reference. Construct only from owning Connections registry under current fences; HTTP values do not prove existence. Public DTO excludes private IDs/profile routing/secrets.",
+    "ownerPortFor045": "ConnectionAccountFactsFacade.readCurrent(scope, {accountId}): Promise<CurrentConnectionAccountFacts>; assertCurrent(scope, snapshot): Promise<CurrentConnectionAccountFacts>. Scope supplies tenant; UUID is lookup data. Actual045 registry adapter is sole authoritative producer. Missing adapter fails closed; do not substitute Access account-group IDs or an in-memory production registry.",
+    "producerFor030": "Single Connections producer receives030 issuer once at bootstrap; it issues same-scope evidence only after readCurrent owning registry and current Access authority.030 resolve(scope,context,proof,{kind,resourceId}) and revalidate(scope,handle) preserve server tuple. Revalidation invokes fixed owning producer contract, never arbitrary per-request callback or foreign SQL.",
+    "capabilityFacade": "ProviderCapabilitiesFacade.describeAccount(admission,{accountId,chatKind,direction}): authorize and bind under rank10 then20; close transaction; fixed private capability read; reacquire current authority and binding with fresh scope; reject changed generation/config/provider/revoked membership before publication.",
+    "normalization": "41 finite provider operations and separate application manifest from previous proposal retained. Strict boolean|null support; explicit absence versus null preserved. Present direction map never falls back to legacy. Exact reviewed profile fallback only; no unknown-profile defaults. Support/readiness/static preservation remain separate.",
+    "dispatch": "Later finite gateway mints opaque one-use permit bound to live020 handle, tenant/account/generation/config/attempt/providerKey and exact operation after current authorization; consume immediately before initiation, released/lost/cancelled/reconnected denies. Post-initiation loss unknown, no automatic POST. New owning transaction persists result. No reverse Connections-to-Messaging callback."
+  },
+  "minimalImplementationStage": {
+    "name": "A executable normalization and DTO handoff; artifact-ready for045/030, not full044",
+    "paths": [
+      "prog/packages/contracts/src/messagebox/capabilities.ts",
+      "prog/packages/contracts/src/messagebox/provider-contract.ts",
+      "prog/packages/contracts/src/index.ts",
+      "prog/apps/api/src/modules/connections/domain/provider-contract.ts",
+      "prog/apps/api/src/modules/connections/infrastructure/provider-contract-adapter.ts",
+      "prog/apps/api/src/modules/connections/infrastructure/provider-capabilities.matrix.ts",
+      "prog/apps/api/test/fixtures/provider-capabilities.fixture.ts",
+      "prog/apps/api/test/integration/provider-contract.spec.ts"
+    ],
+    "implementation": "Implement actual strict schemas, pure domain capability parser/normalizer and fixed read transport adapter with independent fixture corpus. Typed owning account read interface is narrow seam for045; test transport is explicitly synthetic. No public live route or production fake account registration in this stage.",
+    "entry": "Coordinator explicit serialized capabilities/barrel/source/runtime lease; accepted profile-mapping review. Does not wait for full030. No native package execution necessary for synthetic normalization.",
+    "tests": [
+      "All187 D08 obligations mapped; provider163/application24 kept separate; independently authored expected cells for true,false,null,absent per direction/kind",
+      "Present directional map with missing/null/false blocks legacy; unknown profile remains unknown; TG image/document and MAX unknowns preserved",
+      "Timeout/disconnect/malformed response do not persist false; other provider healthy; recovery accepted; zero mutating transport calls",
+      "Large signed external IDs remain exact strings; zero generation accepted; negative/fraction/unsafe generations rejected; strict public DTO rejects routing/credential extras",
+      "Safe allowlisted diagnostics provenance, partial history and receipt distinction; no raw secret payload in errors"
+    ],
+    "verification": "Approved Make targeted provider-contract spec with nonzero case manifest; scoped API/contracts lint/types via existing harness. Exact source/log hashes. No test executed yet."
+  },
+  "nextIntegrationStages": {
+    "B": "After030 StageA interface and045 real registry artifact, implement Connections registered producer + facade/controller/module/index and serialized AppModule. Actual compiled HTTP A/B own/unknown/foreign, role/purpose refusal, invalid private auth, rebind/revoke race, post-await fresh scope. No full030 or full045 completion prerequisite; fixture-only producer cannot complete CH-001.",
+    "C": "Implement D13 finite gateway with existing020 live handle + exact downstream command shapes. Test release/loss/cancel/reconnect/duplicate/forged permit and new result transaction. Does not claim send/call/native business implementation."
+  },
+  "fullAcceptanceRemaining": [
+    "QA-029 executable matrix/legacy/regression/fault and current-source evidence",
+    "CH-001 real Connections registry/private credential boundary, A/B404/redaction and current authority/races",
+    "UI-035 contract fields and explicit052/078 real logs/UI evidence separation",
+    "Actual Nest root DI/HTTP and no-storage rationale (no capability cache/table; registry belongs045)",
+    "D13 finite permit egress/race proof, exact current030 producer integration",
+    "Native profile/runtime compatibility049-051/102 and full057 matrix/live103 remain separate evidence, never synthetic PASS"
+  ],
+  "decisionsRequested": [
+    "Approve minimal8-path executable stage when source/runtime lease is free",
+    "Approve canonical zero generation correction to030",
+    "Approve interface handoff sequencing044 StageA ->045 registry artifact ->044 registered producer/HTTP ->030 concrete egress evidence; no fulltask cycle",
+    "Keep no capability persistence and no production fallback account registry"
+  ],
+  "preservation": {
+    "sourceWrites": [],
+    "runtimeExecuted": false,
+    "externalSourceRead": false,
+    "sharedMetadataWrites": false,
+    "commits": false
+  },
+  "changedPaths": [
+    "prog/memory/plans/0067-messagebox-v4/execution-run/completion-20261111/MB4-044-proposal.json"
+  ]
+}

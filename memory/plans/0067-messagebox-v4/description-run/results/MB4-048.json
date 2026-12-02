@@ -1,0 +1,193 @@
+{
+  "taskId": "MB4-048",
+  "authorAgent": "/root/describe_mb4_048",
+  "requestedModel": "gpt-6-astra",
+  "requestedEffort": "ultra",
+  "actualModelAttestation": "not_available",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "changedFiles": [
+    "prog/memory/plans/0067-messagebox-v4/tasks/MB4-048.md",
+    "prog/memory/plans/0067-messagebox-v4/description-run/results/MB4-048.json"
+  ],
+  "artifactSha256": "8fbee9b1c1cd3fee10e3d52c837ccc90a8ff8324be7a81ea3292072fd23848c0",
+  "artifactPath": "prog/memory/plans/0067-messagebox-v4/tasks/MB4-048.md",
+  "baselineSha256": "f9e80ef05a4d5b3f28958eef1f31638fbedc472ba57e20b5ba1233acbd7bb64f",
+  "registrySha256": "95f65fea9b8c47c44611cc5f4d17d28ec50dddabd6fe9d4de0a9d518c93e1068",
+  "checks": [
+    {
+      "name": "host_and_cwd",
+      "status": "PASS",
+      "evidence": {
+        "host": "vladimir-CompName",
+        "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+        "transport": "direct ssh taskstree-local; shell=/bin/sh; login=false"
+      }
+    },
+    {
+      "name": "four_exact_sections",
+      "status": "PASS",
+      "evidence": [
+        "Goal",
+        "Scope",
+        "Constraints",
+        "Done when"
+      ]
+    },
+    {
+      "name": "identity_title_status",
+      "status": "PASS",
+      "evidence": {
+        "id": "MB4-048",
+        "title": "Реализовать inbound persist-before-ACK/dedup/cursor",
+        "status": "planned",
+        "implementationAuthorized": false,
+        "autoStart": false
+      }
+    },
+    {
+      "name": "immutable_traceability",
+      "status": "PASS",
+      "evidence": {
+        "dependencies": [
+          "MB4-020",
+          "MB4-030",
+          "MB4-038",
+          "MB4-044"
+        ],
+        "requirements": [
+          "FR-006",
+          "FR-007",
+          "FR-027"
+        ],
+        "capabilities": [
+          "BE-007",
+          "BE-019",
+          "BE-020",
+          "CH-008",
+          "CH-011",
+          "CH-012",
+          "OPS-006",
+          "OPS-019",
+          "QA-007",
+          "QA-009",
+          "QA-010",
+          "QA-037",
+          "UI-013",
+          "UI-015"
+        ]
+      }
+    },
+    {
+      "name": "all_audit_criteria_exact",
+      "status": "PASS",
+      "evidence": {
+        "count": 14,
+        "ids": [
+          "BE-007",
+          "BE-019",
+          "BE-020",
+          "CH-008",
+          "CH-011",
+          "CH-012",
+          "OPS-006",
+          "OPS-019",
+          "QA-007",
+          "QA-009",
+          "QA-010",
+          "QA-037",
+          "UI-013",
+          "UI-015"
+        ],
+        "comparison": "every original registry criterion preserved verbatim"
+      }
+    },
+    {
+      "name": "baseline_audit_section_preserved",
+      "status": "PASS",
+      "evidence": {
+        "onlyChanges": "heading levels and section label",
+        "baselineSha256": "f9e80ef05a4d5b3f28958eef1f31638fbedc472ba57e20b5ba1233acbd7bb64f"
+      }
+    },
+    {
+      "name": "future_write_and_milestones",
+      "status": "PASS",
+      "evidence": {
+        "milestoneA": 10,
+        "milestoneB": 4,
+        "paths": [
+          "apps/api/src/modules/messaging/domain/inbound-ingest.ts",
+          "apps/api/src/modules/messaging/application/inbound-ingest.ts",
+          "apps/api/src/modules/messaging/infrastructure/inbound-ingest-adapter.ts",
+          "apps/api/src/modules/messaging/presentation/inbound-ingest.controller.ts",
+          "apps/api/test/integration/inbound-ingest.spec.ts",
+          "apps/api/src/modules/messaging/index.ts",
+          "apps/api/src/modules/messaging/messaging.module.ts",
+          "apps/api/src/modules/messaging/infrastructure/persistence/inbound-ingest.table.ts",
+          "packages/contracts/src/messagebox/inbound-ingest.ts",
+          "packages/contracts/src/index.ts",
+          "apps/api/src/app.module.ts",
+          "apps/api/drizzle/<tool-generated-SQL-for-MB4-048>",
+          "apps/api/drizzle/meta/<tool-generated-snapshot-for-MB4-048>",
+          "apps/api/drizzle/meta/_journal.json"
+        ]
+      }
+    },
+    {
+      "name": "relative_markdown_links",
+      "status": "PASS",
+      "evidence": {
+        "count": 19,
+        "broken": []
+      }
+    },
+    {
+      "name": "registry_not_modified",
+      "status": "PASS",
+      "evidence": {
+        "sha256": "95f65fea9b8c47c44611cc5f4d17d28ec50dddabd6fe9d4de0a9d518c93e1068",
+        "method": "read before authoring and after; immutable tasks.json unchanged"
+      }
+    },
+    {
+      "name": "future_checks_not_claimed_run",
+      "status": "PASS",
+      "evidence": {
+        "productTests": "NOT RUN",
+        "databaseDockerServices": "NOT RUN",
+        "makeTargetsReadOnly": [
+          "check",
+          "test",
+          "db-generate",
+          "db-migrate"
+        ]
+      }
+    },
+    {
+      "name": "preserved_live_cutover_gates",
+      "status": "PASS",
+      "evidence": "No implementation, live provider or cutover authorization inferred from document acceptance"
+    }
+  ],
+  "documentAcceptance": "PASS",
+  "productVerification": "NOT RUN",
+  "validationExecution": "Read-only Python assertions via direct SSH taskstree-local, cd /home/vladimir/Documents/MessageBoxV4+, shell=/bin/sh login=false; only assigned task and this result written.",
+  "limitations": [
+    "Playbook v3/v3.1 absent in target; brief remains DRAFT. Explicit description authoring authorization used; onboarding and implementation not started.",
+    "Model/effort actual execution is not independently attested.",
+    "D13 ownership unresolved: immutable registry paths use messaging, architecture proposes conversations. No DAG/path/decision changes made.",
+    "Dependency outputs MB4-020/030/038/044 remain future; exact route/auth/DTO, transaction/fence and mixed-batch ACK policy require reviewed contracts.",
+    "MB4-015 POSIX tooling and MB4-021 synthetic HTTP/DB/fault/browser harness are prerequisites; Makefile currently declares /bin/bash, targets only read, never executed.",
+    "UI-013 scroll/media/browser evidence and operational/live recovery require downstream harness and separate authorized work; not claimed covered by API fixtures.",
+    "V3 sources were not reread; evidence is existing static audits at c5148946340d06c9549ea3a539daab723c88fad5. Product-memory P references retained as provenance, not accessed.",
+    "All future source/generated paths absent except shared packages/contracts/src/index.ts; generated filenames are placeholders. Owner dirty changes preserved.",
+    "No code, tests, Docker, services, DB, installs, live traffic, commits, cleanup or shared memory writes."
+  ],
+  "proposals": [
+    "Logical ingest progression validated -> durable committed -> ACK pending -> ACK confirmed describes behavior only; persisted schema/enums require dependency decisions.",
+    "Resolve messaging/conversations schema ownership in D13 without duplicating message storage or changing this task DAG implicitly.",
+    "Choose whole-batch rollback versus safe committed-prefix policy in MB4-044/D13; never ACK past unknown schema or uncommitted progress.",
+    "Confirm transaction participants, locks/generation fences and service-only /api/v1 contract before Milestone A; no implementation mechanism adopted by this document."
+  ]
+}

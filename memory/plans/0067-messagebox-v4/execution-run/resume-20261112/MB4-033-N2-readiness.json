@@ -1,0 +1,282 @@
+{
+  "task": "MB4-033",
+  "stage": "N2_CURRENT_CONTACT_FACADE_READINESS",
+  "status": "READY_FOR_EXACT_N2_SOURCE_AND_RUNTIME_DECISION",
+  "at": "2026-11-12T07:59:18.862082+00:00",
+  "agent": "/root/mb4_033",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "sshHost": "taskstree-local",
+  "fullTaskComplete": false,
+  "instructions": {
+    "independentHostnamePwdVerified": true,
+    "homeProgAgentsAndOwnerRulesRead": true,
+    "scopedNestedAgentsFound": [],
+    "playbooks": "v3/v3.1 absent at ROOT and prog; no substitution",
+    "transport": "Every project command direct SSH taskstree-local with quoted remote command starting cd ROOT, shell /bin/sh login=false",
+    "allProjectArtifactsLocal": true,
+    "noVMProjectWorkOrAuthTransfer": true,
+    "noBashOrExtraSandbox": true
+  },
+  "currentLease": "Read-only project plus own report only. No source edits/runtime/tests/DB performed.027 API/DB remains exclusive; shared metadata owned coordinator.",
+  "authority": {
+    "dispatch": {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-033-dispatch.json",
+      "sha256": "905afa2109aa2f7b19decd60612412ff2992e586e983ff0258cacc1a576436bc"
+    },
+    "priorProposal": {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/ssh-resume-20261111/MB4-033-next-stage-proposal.json",
+      "sha256": "dedcc68c713f5a3ff893faa13627e38a46b73dc3560ff1482d9354abd7c94afc"
+    }
+  },
+  "observed": {
+    "ownership": "D13-r2: contacts/subjects/bind/resolve all remain Messaging; current037 and054 are internal Messaging consumers, so no actual crossmodule ContactFacade export is needed now.",
+    "persistence": "Existing DrizzleContactRepository.find is owning persistence only and does not apply subject ACL/version; it cannot be exposed as authorized card lookup.",
+    "currentRead": "Existing currentSubjectAccess implements admin OR currentgroup membership OR NULLcurrentgroup with actual same-subject permitted-account conversation; reuse exactly in card query.",
+    "currentCreate": "Existing CreateContactOperation already resolves original local proof, obtains genuine group grant, writes same-scope subject/contact/audit, then revalidates grant. Existing repository requires subject30X before first write.",
+    "version": "subjects.version is canonical safe-number column default0; return actually read version, not fabricate an aggregate revision or borrow assignment/dialogGeneration.",
+    "di": "MessagingModule currently wires contact create/list only; public index exports MessagingModule only. No facade exists.",
+    "sourceHashDeltasSincePriorProposal": []
+  },
+  "proposedPaths": [
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/contact.facade.ts",
+      "reason": "Finite internal ContactFacade/ContactCard/CreateInput and narrow abstract ContactCardReader DI port; no ORM or HTTP types."
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/current-contact.facade.ts",
+      "reason": "Same-scope create wrapper captures input, derives genuine local binding, delegates existing CreateContactOperation and requests exact current card."
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/infrastructure/persistence/contact-card.query.ts",
+      "reason": "Actual own-table one-statement card read with original opaque AccessRead plan/current subject ACL/version and final authority+scope checks."
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/infrastructure/persistence/contact-list.query.ts",
+      "reason": "Export existing currentSubjectAccess SQL predicate for same-owner reuse; no copy/simplification or change to list semantics."
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/messaging.module.ts",
+      "reason": "Serialized internal facade/reader provider wiring; no module exports or new controller."
+    },
+    {
+      "path": "prog/apps/api/test/fixtures/contact-facade.ts",
+      "reason": "Genuine existing Access/DB fixture composition, planned subject scopes and bounded own synthetic cleanup; keeps spec below300."
+    },
+    {
+      "path": "prog/apps/api/test/integration/contact-facade.spec.ts",
+      "reason": "New finite same-transaction card/authority/rollback tests only, not rerun accepted list suites."
+    }
+  ],
+  "scopeRevision": "Replace prior proposed index.ts edit with named test/fixtures/contact-facade.ts; total remains7 named files. Leave messaging/index.ts and Nest exports unchanged because both concrete consumers037/054 are in same module. A later real external consumer must receive a separate public-boundary amendment.",
+  "finiteContract": {
+    "card": "Readonly ContactCard {id:string, displayName:string, phones:ContactPhones, subjectVersion:number}. Exactly these fields; no tenant/group/owner/session/account/history/capability grant or identities included.",
+    "find": "ContactFacade.find(scope:TransactionScope, plan:unknown, contactId:string):Promise<ContactCard|null>. Plan must be original opaque same-scope AccessReadFacade token; raw/copied CheckedAccessReadPlan data is never authority.",
+    "create": "ContactFacade.create(scope:TransactionScope, proof:unknown, input:{contactId:string,displayName:string,phones:unknown,groupId?:string|null,correlationId:string}):Promise<ContactCard>. Workflow creates UUID before planning transaction. No tenant/actor/role parameter. Copy Contact.create snapshot and optional group/correlation before first await; authenticate original proof via LocalAuthenticationFacade and existing CreateContactOperation; create audit UUID/time before stage await. No nested TransactionRunner.run/commit or independent transaction.",
+    "readerPort": "Internal ContactCardReader.find(scope,plan,contactId) plus findCurrent(scope,proof,contactId). The latter resolves genuine AccessFacade context and AccessReadFacade plan then calls same query for the just-created row; this avoids returning hardcoded version0 and keeps facade constructor <=4dependencies. Query implementation constructor: TransactionRunner,TenantDatabase,AccessFacade,AccessReadFacade (4); current facade: LocalAuthenticationFacade,CreateContactOperation,ContactCardReader (3). No application->infrastructure import.",
+    "null": "Only actual missing, foreign, non-contact or currently-hidden valid UUID returns null uniformly. Forged/copied/cross-scope/closed authority throws existing AccessDenied/authoritative-owner error; dependency/invalid projection throws DatabaseUnavailableError. Invalid UUID is InvalidContactError before SQL, no resource metadata.",
+    "createResultNull": "After successful staged create, findCurrent must return same exact created ID; unexpected absence is dependency failure and aborts outer transaction, never null/success. Group grant guarantees eligible manager group; admin NULLgroup remains visible. No claim/start/bind/send.",
+    "locks": "find requires genuine T10 shared-or-exclusive tenant-authority plus caller-preplanned same-subject30shared-or-exclusive fence. create requires T10S/X and subject30X; caller preplans complete sorted bind source/target locks. No upgrades, late earlier-ranked locks, automatic restart, tenant change or lock acquisition by facade.",
+    "query": "One SQL statement over messaging.subjects+contacts, filtered by requestedid,tenant,kindcontact and reused currentSubjectAccess. Select actual subjects.version and safe card fields only. Parse UUID/phones/version using existing resource schemas within infrastructure; freeze/deepcopy phone graph. AccessReadFacade revalidate before query and after final await; reassert same scope/fences before returning. No raw SQL/public facts callback or foreign-schema join.",
+    "di": "Bind ContactCardReader->PostgresContactCardReader and ContactFacade->CurrentContactFacade inside MessagingModule only. Existing controllers/composition/exports unchanged; same-owner consumers import application facade internally.",
+    "scopeNoChanges": [
+      "HTTP/public contract/resource DTOs",
+      "packages/contracts/index",
+      "messaging/index.ts",
+      "Access source/facades",
+      "Identity source",
+      "repository/schema/migrations",
+      "existing list/create endpoints",
+      "bind/session/history/provider semantics",
+      "shared Make/runners",
+      "global queue/dashboard/status"
+    ]
+  },
+  "meaningfulNewCases": [
+    "Current permitted group and admin card reads return only finite fields and actual canonical subjectVersion; same-tenant hidden, foreign and missing contact UUID all return null.",
+    "NULL currentgroup requires actual same-subject permitted-account conversation; no raw account list/subject ID bypass. Noncontact subject is not contact card.",
+    "Forged/copied/other-scope read plan and closed scope deny without query projection; subject30 fence absence denies before sensitive lookup.",
+    "Successful create inside caller-owned T10S+subject30X returns same ID and current card, then outer commit persists exactly one subject/contact/audit; no conversation/responsibility/message.",
+    "Outer mandatory-stage failure after successful contact create rolls back all new subject/contact/audit rows; no orphan card.",
+    "Missing subject30X and foreign/copied original proof deny before business writes; original group grant denial leaves no rows.",
+    "Nested phones/group input mutation after first await cannot change captured staged card/target; no new merge/idempotency policy.",
+    "Current authority failure/revision change at post-query await rejects response; actual same-scope/lock/DB evidence, not permission-data stub."
+  ],
+  "futureCommands": [
+    "make -C prog SHELL=/bin/sh mb4-api-check",
+    "make -C prog SHELL=/bin/sh test F=apps/api/test/integration/contact-facade.spec.ts TASK_ID=MB4-033 RUN_ID=<new-unique-N2-run> SEED=MB4-D10-1"
+  ],
+  "verificationBoundary": "Commands NOT_RUN; future source/quality/runtime only after exactN2GO and027window release. Use existing applied generated schema; no new persistence so no db-generate/migrate. Preserve prior52+6+4 acceptedcases without blanket rerun; if predicate sourceexport changes import closure only, target card cases exercise same predicate and document it.",
+  "N3SeparatelyPending": {
+    "035": "Exact prior responsibility summary: outer null for hidden/missing subject; readable subject with hidden active historicalgroup => responsibility:null, not fabricated none/claimability. Actual noactive => state none; readableactive => state active with allowedowner/group/session. One sameownerSQL snapshot under T10+subject30 and same predicate. Requires scoped owner agreement/implementation, not full035Done.",
+    "037": "Channel references need actualtenant+subject conversation/account namespace/messenger/kind; rebind version/generation invalidation. Minimum card grant is not bind/history authority. No DTO invention now.",
+    "038": "Fixed explanatory history current-and-historical policy; no fake counts/timestamps/all-history permission. Requires actual finite owning contract, not cursor decoder as proof.",
+    "071": "Browser read-only details/channelkind/responsibility/historycopy remain downstream browser evidence; N2 does not close UI012.",
+    "legacyCompatibility": "Prior report mentions PHP number/key-order parity unresolved; N2 does not claim it closed."
+  },
+  "checks": [
+    {
+      "name": "Current explicit source/document hash inventory",
+      "status": "PASS",
+      "pins": 33,
+      "priorProposalDeltas": []
+    },
+    {
+      "name": "New product/runtime/quality tests",
+      "status": "NOT_RUN",
+      "reason": "Read-only lease; existing PASS retained"
+    }
+  ],
+  "defects": [],
+  "attemptHistory": {
+    "priorTaskAndStageAttemptsPreserved": true,
+    "newSourceAttempts": 0,
+    "newQualityAttempts": 0,
+    "newRuntimeAttempts": 0,
+    "previousAcceptedCasesRerun": 0
+  },
+  "limitations": [
+    "Readiness/design proposal only; exact7sourcepaths still require supervisorGO.",
+    "No full033Done or new behavior/HTTP/browser/DB PASS asserted.",
+    "No neighboringV3 read needed; existing approved source context retained.",
+    "No source/sharedmetadata/memory/registry/commit/push/live/cutover changes."
+  ],
+  "artifactRefs": [
+    {
+      "path": "prog/apps/api/src/modules/messaging/index.ts",
+      "sha256": "e48f8082aa59ee8a40acb1dc12bd0a5c9b5772c29214964b8fe9e47be8ef03c7"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/messaging.module.ts",
+      "sha256": "8b072848320fff38d3b9dd4e3ea95532c7d6c77c1583211352f4bc22f9c37584"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/contact.repository.ts",
+      "sha256": "f929f0140a3c4476163cea12f85d9fca8ef33df3a1d51f1cd350b510e5947dc3"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/create-contact.operation.ts",
+      "sha256": "ad74550b312770926826242bb87062afd9c36a44d0be988626add77452b5db51"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/list-contacts.operation.ts",
+      "sha256": "d1574c959859a928d2744f44c04d87ffd686f4777c0b6ecc3a951325cb9ae837"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/infrastructure/persistence/contact-list.query.ts",
+      "sha256": "68e485627cabc2313daab326e33b08ad8f77aa4d5facf79d2b44ca44fea82b8a"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/infrastructure/persistence/conversations.table.ts",
+      "sha256": "8c29cd533d2274ba8b6dd5263110070833e1f14fe8a1f6a0aae30d342ce0966d"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/dialog-session.repository.ts",
+      "sha256": "53ae8bfb5f7eff1cd285871256f795ec5ed6c7bf6e0e773a90e5b198ca585aa2"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/history.ts",
+      "sha256": "68217c3ed4cd80164497510efc6679c8e248ab9b7fa22aff1953191f91d7bee7"
+    },
+    {
+      "path": "prog/apps/api/src/modules/access/application/access-read-plan.ts",
+      "sha256": "537b7612fee6e87abd84f3280b5e66afbfafe2690aad1ffeea66a8f4418a1330"
+    },
+    {
+      "path": "prog/apps/api/src/modules/access/application/session-resource-authority.ts",
+      "sha256": "7cc8cc353809a7935780fa80a2a70d697d7c4179f90b34d24af1de47bd9f487f"
+    },
+    {
+      "path": "prog/packages/contracts/src/messagebox/contacts.ts",
+      "sha256": "323c290a6111efee4959e1ae5afcd4a94759cb8d07b71e5ae402f336d37e45d2"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/create-contact.use-case.ts",
+      "sha256": "4d465c73f45854fe7e3c17060a8e22b66baea8c367d090d7703b1f698d39be7d"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/infrastructure/persistence/drizzle-contact.repository.ts",
+      "sha256": "fd532446529de9e06f1cbf2b334fe5188e24794e04b3423aa14befdbce700c9b"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/infrastructure/persistence/subjects.table.ts",
+      "sha256": "1dc434418a2c996b602016f39a9572ae5f1663388ac33ed8d590671487ee0a33"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/infrastructure/persistence/contacts.table.ts",
+      "sha256": "7322ffe7c10b06237d57a5598b4679b764cdfc3953959be397dec3567856a93f"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/domain/contact.entity.ts",
+      "sha256": "0a5e4d7ae0ebbabe1d344c6760b81d89f7708906399e149d1f5134e3d076b38d"
+    },
+    {
+      "path": "prog/apps/api/src/modules/access/application/contact-group-grant.ts",
+      "sha256": "1dfcb692805bd46a79fe4201587a8dff8c3162bf2f1505e63de47ee4e2f42fb7"
+    },
+    {
+      "path": "prog/apps/api/src/modules/access/infrastructure/contact-group-grant.adapter.ts",
+      "sha256": "e721f474ac29f83477c50526552481cb3521a77980bf2c45d2fab7e2ba46d61e"
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/application/local-auth.ts",
+      "sha256": "2a124a5fdb0480f6736db06044a2d7345e621451aebee5855e692410755ae30e"
+    },
+    {
+      "path": "prog/apps/api/src/platform/database/transaction-runner.ts",
+      "sha256": "0e75c7beb84e36b9c383d9182584f050940badbd8528ee6e3dfafc514ec91371"
+    },
+    {
+      "path": "prog/apps/api/src/platform/database/tenant-admission.ts",
+      "sha256": "ae7819184a08608eb1839dc64bb272efde5a8dd02661ea601f032da4594a43d3"
+    },
+    {
+      "path": "prog/apps/api/test/fixtures/access.ts",
+      "sha256": "77cc1860992bfe01eef3ee0cd02c17b0e90b99fdd9a5baa35de719b0a65a2aff"
+    },
+    {
+      "path": "prog/packages/contracts/src/messagebox/ids.ts",
+      "sha256": "d4da2f55ed09d9bede18235343e2dca8db514a97c3962078ab4df49d853de071"
+    },
+    {
+      "path": "prog/memory/decisions/0067-messagebox-module-boundaries.md",
+      "sha256": "5799abbf2c9a9233d7ab7eef037694f01143ff9557e5e57b8071576cb2cd4a06"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/decision-records/module-boundaries.md",
+      "sha256": "5af9f16c3105aaa911a12391ad17c81ef48a7084985f4b69837c6bedda434bea"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/tasks/MB4-033.md",
+      "sha256": "80f92240dd37af3f69b48c8b02483d2685cc40ae1b1fcaff8b6550e7c09ce050"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/tasks/MB4-037.md",
+      "sha256": "db5378450cdbd8f500b14f73230127bcb293c96af100d521b34fc850f7ce9b60"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/tasks/MB4-054.md",
+      "sha256": "d10453160f8db4fd4d7143cb7fbb2dae62b6d7736e7c60c508d7eda8bb946e66"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/ssh-resume-20261111/MB4-033-review.json",
+      "sha256": "74dbd793b0759eea135f8b3fa753862ab4f5eb5322fe4d67c6459b4470ea353f"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/ssh-resume-20261111/MB4-035-readiness.json",
+      "sha256": "d70a10eb12257bcc868bb77122b1ec948f0093d7a7e0fa28f51877fe3494bc77"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-027-policy-resource-review.json",
+      "sha256": "a4e7d863edddec05f40553981c14bf7b25f78afc5bbc5e03488fb734cf2859f7"
+    },
+    {
+      "path": "prog/AGENTS.md",
+      "sha256": "8238291d5d17f7565f19b4fc86ba0f4ded887d0c81bcf617641dab54ee27c1a6"
+    }
+  ],
+  "changedPaths": [
+    "this own readiness report only"
+  ],
+  "memory": "Coordinator owns memory/status/dashboard."
+}

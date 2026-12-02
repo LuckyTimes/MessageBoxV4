@@ -1,0 +1,2 @@
+ALTER TABLE "connections"."accounts" ADD COLUMN "accept_messages_after" timestamp(6) with time zone;--> statement-breakpoint
+ALTER TABLE "connections"."accounts" ADD CONSTRAINT "accounts_cutoff_finite" CHECK ("connections"."accounts"."accept_messages_after" is null or isfinite("connections"."accounts"."accept_messages_after"));

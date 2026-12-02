@@ -1,0 +1,1136 @@
+{
+  "task": "MB4-068",
+  "executor": "/root/finish_mb4_068",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "modelAttestation": "inherited_unattested",
+  "status": "OWN_MB4_068_DONE_READY_FOR_COORDINATOR_ACCEPTANCE",
+  "sourceReady": {
+    "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-068-C-source-ready-result.json",
+    "sha256": "4900b7a5b22961e70ca660cbfecd60240779e3649d8ec43f6cb0a34c44051322"
+  },
+  "initialSourceManifest": [
+    {
+      "path": "prog/apps/web/playwright.config.ts",
+      "sha256": "98949420f20fe4f5b889bf599271bc4bb7314cdff4926fe670f909b8a7d9a0bb",
+      "physicalLines": 31,
+      "bytes": 923,
+      "preimage": {
+        "path": "prog/.cache/messagebox-v4/MB4-068/resume-20261112/C-source-quality/primary-preimages/prog/apps/web/playwright.config.ts",
+        "sha256": "e2aa1a25009de88c4df3a9e296c673a7fd653220cc2f78976c9c344db54ec749"
+      },
+      "status": "MODIFIED"
+    },
+    {
+      "path": "prog/docker/verification/messagebox-browser-specs.mjs",
+      "sha256": "912d9e986c68a73c29cc3ea2437793c8c91ae1d46682051b9fd674d06648c506",
+      "physicalLines": 6,
+      "bytes": 265,
+      "preimage": {
+        "path": "prog/.cache/messagebox-v4/MB4-068/resume-20261112/C-source-quality/primary-preimages/prog/docker/verification/messagebox-browser-specs.mjs",
+        "sha256": "37499c4dbc22a589337dc05558354b07e5bc96c8480434cad8fb1307f2102df9"
+      },
+      "status": "MODIFIED"
+    },
+    {
+      "path": "prog/apps/web/test/browser/local-auth-navigation.spec.ts",
+      "sha256": "d896eeca2d7480b564d4f7bd87c5340a004853668bc5c3068122377303563f12",
+      "physicalLines": 173,
+      "bytes": 7115,
+      "preimage": null,
+      "status": "ADDED"
+    },
+    {
+      "path": "prog/apps/web/test/browser/local-auth-browser-fixture.ts",
+      "sha256": "6e34aa1d44950038a46bff480167f8b03af22a518dd44d3278d79223302be1a2",
+      "physicalLines": 197,
+      "bytes": 8023,
+      "preimage": null,
+      "status": "ADDED"
+    },
+    {
+      "path": "prog/docker/verification/compose.local-auth-browser.yaml",
+      "sha256": "273275ed5d4940a1266717254c99ab4f891cc1f55eea11d3877cd415caa602f5",
+      "physicalLines": 98,
+      "bytes": 3266,
+      "preimage": null,
+      "status": "ADDED"
+    },
+    {
+      "path": "prog/docker/verification/messagebox-local-auth-browser.mk",
+      "sha256": "bf60c35a096735a82a3733f80b685b42c51b1513c9303f909da506c54ab86c93",
+      "physicalLines": 77,
+      "bytes": 6540,
+      "preimage": null,
+      "status": "ADDED"
+    },
+    {
+      "path": "prog/docker/verification/messagebox-local-auth-fixture.mjs",
+      "sha256": "2a860abf0fb848267ae5e69eea433adacec6a14a1bbaaabc4fa5b20d93f0f15d",
+      "physicalLines": 276,
+      "bytes": 9819,
+      "preimage": null,
+      "status": "ADDED"
+    },
+    {
+      "path": "prog/docker/verification/messagebox-local-auth-db-relay.mjs",
+      "sha256": "c02c32862c3ae14286a50bb3562b59a86678796eedf67a79a288161e7e7bb1ea",
+      "physicalLines": 82,
+      "bytes": 2247,
+      "preimage": null,
+      "status": "ADDED"
+    },
+    {
+      "path": "prog/docker/verification/messagebox-browser.mjs",
+      "sha256": "54c980c4334e9185afa4904d29af4fc18ad241b9c684f13c5eec6c65adafff9b",
+      "physicalLines": 269,
+      "bytes": 9908,
+      "preimage": {
+        "path": "prog/.cache/messagebox-v4/MB4-068/resume-20261112/C-source-quality/primary-preimages/prog/docker/verification/messagebox-browser.mjs",
+        "sha256": "4bfd9b9c98e059cfb5365cc443981ac0c5569a40f263f888447efa061146f3d1"
+      },
+      "status": "MODIFIED"
+    },
+    {
+      "path": "prog/docker/verification/messagebox-browser-execution.mjs",
+      "sha256": "2576c1c45312d4486b69ebf5779daea16fefacab6dac5a1f0b7fca2b1653119a",
+      "physicalLines": 234,
+      "bytes": 8879,
+      "preimage": null,
+      "status": "ADDED"
+    },
+    {
+      "path": "prog/docker/verification/messagebox-local-auth-database.mjs",
+      "sha256": "819762f5f3b9b8e01956d72d6e1e61df1431b1c71048f850efaf78d5cd98218d",
+      "physicalLines": 282,
+      "bytes": 9988,
+      "preimage": null,
+      "status": "ADDED"
+    }
+  ],
+  "attemptAuthority": "owner-unlimited-attempts-sequential-20261112.json",
+  "priorRecovery": "Previous recovery cache remains historical; never applied over current C11",
+  "commands": [],
+  "runtime": [],
+  "startedAt": "2026-11-12T21:40:48.034728+00:00",
+  "scopeCorrections": [
+    {
+      "path": "prog/docker/verification/messagebox-local-auth-browser.mk",
+      "reason": "Add own sentinel-only Make target so host Docker control remains through Make and does not invoke Docker inside tools. Reuses exact current browser service/owner labels/projection without DB/API/Web."
+    },
+    {
+      "reason": "Actual production API startup exited1 with intentionally generic main log. Add bounded fixture-only NestFactory error-type/code/token diagnostic without changing providers/guards or suppressing exception; capture only whitelisted diagnostic JSON before own cleanup.",
+      "paths": [
+        "prog/docker/verification/messagebox-local-auth-startup.mjs",
+        "prog/docker/verification/messagebox-local-auth-diagnostic.py",
+        "prog/docker/verification/messagebox-local-auth-database.mjs",
+        "prog/docker/verification/messagebox-local-auth-browser.mk"
+      ]
+    },
+    {
+      "reason": "Proven API-to-host TCP path unreachable while bound hostrelay works; approved six-path correction reverses TCP initiation within same admitted internal network, no firewall/privilege/egress changes",
+      "authority": "MB4-068-reverse-fixture-transport-coordinator-admission.json",
+      "newPath": "prog/docker/verification/messagebox-local-auth-db-proxy.mjs",
+      "milestonePaths": 6
+    },
+    {
+      "reason": "Original controller282 lines leaves18-line margin; exactproxy/relay/source readiness and positiveDBpreflight checks require multiple named<=50-line functions. Split existing networking/admission responsibility before extending, keeping controller and new helper<=300 and milestone7paths.",
+      "newPath": "prog/docker/verification/messagebox-local-auth-network-admission.mjs"
+    },
+    {
+      "reason": "Execution helper247 lines plus strict passed-only PNG validation/projection would exceed300; separate the required auth-only layout artifact responsibility. No generic attachments/errors exported.",
+      "newPath": "prog/docker/verification/messagebox-local-auth-layouts.mjs",
+      "authority": "root approved finite passed-only PNG allowlist and A-to-B1 fivewidth captures"
+    }
+  ],
+  "setupCorrections": [
+    {
+      "cause": "Web tmpfs YAML flowlist split noexec/nosuid/size into separate invalid mounts",
+      "fix": "One quoted /tmp:rw,noexec,nosuid,size=32m string"
+    },
+    {
+      "cause": "Production pool idle timeout30000ms exceeds original tunnel15000ms; paired DB sockets must outlive genuine pool idle cleanup",
+      "fix": "Unmatched proxy channels retain15000ms idle; paired proxy/host sockets60000ms, overall360s and finitepool16/attemptcap256 unchanged; production query/checkout timeouts unchanged"
+    }
+  ],
+  "fixtureCorrections": [
+    {
+      "originalRun": "c068_reverse3",
+      "retainedPasses": 12,
+      "failures": 2,
+      "corrections": [
+        "Busy assertion follows actual existing aria-busy/aria-live semantics instead of nonexistent status role",
+        "Wait bounded observed original POST route barrier before duplicateEnter/close; release in finally. This tests actual pending-login compensation rather than cancellation while bootstrap was still pending."
+      ],
+      "expectationsPreserved": "One actual login POST; server-confirmed compensating logout; protected state absent/reload closed. No production UI/source change.",
+      "selection": "Static controlled-two only; maxfailures1; no rerun retained12/A31/B19."
+    }
+  ],
+  "ownScopeAcceptanceComplete": true,
+  "coordinatorAcceptance": "PENDING_ROOT_FINAL_REVIEW",
+  "verifiedHost": "vladimir-CompName",
+  "verifiedCwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "transport": "Every project operation direct SSH taskstree-local quoted rootcd /bin/sh login=false. All Node/package/build/test/browser work existing Make/Docker on local; all materials inside project. No VM copies/authtransfer/Bash/extra sandbox.",
+  "finishedAt": "2026-11-12T22:43:02.563124+00:00",
+  "sourceManifest": [
+    {
+      "path": "prog/apps/web/playwright.config.ts",
+      "sha256": "98949420f20fe4f5b889bf599271bc4bb7314cdff4926fe670f909b8a7d9a0bb",
+      "bytes": 923,
+      "physicalLines": 31,
+      "initialC11Sha256": "98949420f20fe4f5b889bf599271bc4bb7314cdff4926fe670f909b8a7d9a0bb",
+      "changedDuringRecovery": false
+    },
+    {
+      "path": "prog/docker/verification/messagebox-browser-specs.mjs",
+      "sha256": "912d9e986c68a73c29cc3ea2437793c8c91ae1d46682051b9fd674d06648c506",
+      "bytes": 265,
+      "physicalLines": 6,
+      "initialC11Sha256": "912d9e986c68a73c29cc3ea2437793c8c91ae1d46682051b9fd674d06648c506",
+      "changedDuringRecovery": false
+    },
+    {
+      "path": "prog/apps/web/test/browser/local-auth-navigation.spec.ts",
+      "sha256": "b566d544859e6f01fd840f164aa967a25b02531275a7a749415627fdfbed4a6c",
+      "bytes": 8340,
+      "physicalLines": 204,
+      "initialC11Sha256": "d896eeca2d7480b564d4f7bd87c5340a004853668bc5c3068122377303563f12",
+      "changedDuringRecovery": true
+    },
+    {
+      "path": "prog/apps/web/test/browser/local-auth-browser-fixture.ts",
+      "sha256": "d7bc55dec669cf2fa5396116171ed2cdc06b6f0485c98ca13081a964e747f6d8",
+      "bytes": 8722,
+      "physicalLines": 216,
+      "initialC11Sha256": "6e34aa1d44950038a46bff480167f8b03af22a518dd44d3278d79223302be1a2",
+      "changedDuringRecovery": true
+    },
+    {
+      "path": "prog/docker/verification/compose.local-auth-browser.yaml",
+      "sha256": "152dbffb973d9d97f12c71daae51500c8f428d8ba9a4cdfa1b15a3542e4bc8cc",
+      "bytes": 4045,
+      "physicalLines": 121,
+      "initialC11Sha256": "273275ed5d4940a1266717254c99ab4f891cc1f55eea11d3877cd415caa602f5",
+      "changedDuringRecovery": true
+    },
+    {
+      "path": "prog/docker/verification/messagebox-local-auth-browser.mk",
+      "sha256": "8c4ba1404c4a1e4af8b9aa5ae9f72269807b6214605b7e762d8fbb0c5d160924",
+      "bytes": 7751,
+      "physicalLines": 94,
+      "initialC11Sha256": "bf60c35a096735a82a3733f80b685b42c51b1513c9303f909da506c54ab86c93",
+      "changedDuringRecovery": true
+    },
+    {
+      "path": "prog/docker/verification/messagebox-local-auth-fixture.mjs",
+      "sha256": "d5f2124702ff0d319a2648b664e2cf5438714db35517fbfd78328d456035f671",
+      "bytes": 6607,
+      "physicalLines": 193,
+      "initialC11Sha256": "2a860abf0fb848267ae5e69eea433adacec6a14a1bbaaabc4fa5b20d93f0f15d",
+      "changedDuringRecovery": true
+    },
+    {
+      "path": "prog/docker/verification/messagebox-local-auth-db-relay.mjs",
+      "sha256": "06d25446761aa96f3a4cfe1a55119d776ad38025d662d53b91c279c761416c41",
+      "bytes": 3850,
+      "physicalLines": 146,
+      "initialC11Sha256": "c02c32862c3ae14286a50bb3562b59a86678796eedf67a79a288161e7e7bb1ea",
+      "changedDuringRecovery": true
+    },
+    {
+      "path": "prog/docker/verification/messagebox-browser.mjs",
+      "sha256": "54c980c4334e9185afa4904d29af4fc18ad241b9c684f13c5eec6c65adafff9b",
+      "bytes": 9908,
+      "physicalLines": 269,
+      "initialC11Sha256": "54c980c4334e9185afa4904d29af4fc18ad241b9c684f13c5eec6c65adafff9b",
+      "changedDuringRecovery": false
+    },
+    {
+      "path": "prog/docker/verification/messagebox-browser-execution.mjs",
+      "sha256": "d692095364b49384351c847b3f341fea56f4e6f137457cbd2f1f4921b424c615",
+      "bytes": 9759,
+      "physicalLines": 253,
+      "initialC11Sha256": "2576c1c45312d4486b69ebf5779daea16fefacab6dac5a1f0b7fca2b1653119a",
+      "changedDuringRecovery": true
+    },
+    {
+      "path": "prog/docker/verification/messagebox-local-auth-database.mjs",
+      "sha256": "8210371d706024e1e1f1259e0e8372207ea66f85b8047bd8b02126750d4520f4",
+      "bytes": 10164,
+      "physicalLines": 287,
+      "initialC11Sha256": "819762f5f3b9b8e01956d72d6e1e61df1431b1c71048f850efaf78d5cd98218d",
+      "changedDuringRecovery": true
+    },
+    {
+      "path": "prog/docker/verification/messagebox-local-auth-db-proxy.mjs",
+      "sha256": "5c56a85e189212531253459864ee689097239c022fb03831c24bea2f54ef99b2",
+      "bytes": 6186,
+      "physicalLines": 204,
+      "initialC11Sha256": null,
+      "changedDuringRecovery": true
+    },
+    {
+      "path": "prog/docker/verification/messagebox-local-auth-network-admission.mjs",
+      "sha256": "f90d47d7f98f707eeea25afa4733310d4fccccb076a2f460421966faf062ba93",
+      "bytes": 5814,
+      "physicalLines": 154,
+      "initialC11Sha256": null,
+      "changedDuringRecovery": true
+    },
+    {
+      "path": "prog/docker/verification/messagebox-local-auth-layouts.mjs",
+      "sha256": "9e9494c23aadafb08e99f15b1d06c43bf0a3d19e7438b5617584ec49d6c75363",
+      "bytes": 2437,
+      "physicalLines": 60,
+      "initialC11Sha256": null,
+      "changedDuringRecovery": true
+    }
+  ],
+  "productImageInputProof": {
+    "pins": {
+      "path": "prog/.cache/messagebox-v4/MB4-068/recovery-runtime-20261112/final-product-image-source-pins.json",
+      "sha256": "dc0563ec4f59de9c6c25ed903933fd2cf94f47161459a79e64718de2da1e4a01",
+      "bytes": 131199
+    },
+    "checkedFiles": 498,
+    "mismatches": [],
+    "scope": "Production src and admitted manifests/build inputs. Later fixture/test-only changes were not falsely described as unchanged whole Docker context."
+  },
+  "retainedAuthority": [
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-068-A-own31-coordinator-acceptance.json",
+      "sha256": "e83a4d3aaa00a7867aa9220c89f4d5270be97b88c7fc7a4d675d7c35b38757cc",
+      "bytes": 6317
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-068-B-own-route19-coordinator-acceptance.json",
+      "sha256": "0cee6ebf596177739090587df8ace8641a4d8180a12f77f37593731af939f208",
+      "bytes": 2940
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-068-C-source-ready-result.json",
+      "sha256": "4900b7a5b22961e70ca660cbfecd60240779e3649d8ec43f6cb0a34c44051322",
+      "bytes": 115397
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/owner-unlimited-attempts-sequential-20261112.json",
+      "sha256": "c1ed9f61e1eb3d53f698ce7568539ee32cc52106cf7cf4a6669b5444c770ed1e",
+      "bytes": 1268
+    }
+  ],
+  "browserEvidence": {
+    "retained12": {
+      "runId": "c068_reverse3",
+      "summary": {
+        "status": "FAIL",
+        "selected": 14,
+        "executed": 14,
+        "passed": 12,
+        "childExit": 1,
+        "signal": null,
+        "drift": []
+      },
+      "passedTitles": [
+        "local-auth: real cookie restore login logout",
+        "local-auth: invalid password remains closed",
+        "local-auth: wrong origin is rejected",
+        "local-auth: controlled logout uncertainty hides before reload",
+        "local-auth: native history canonicalization stays closed after logout",
+        "local-auth: real guarded revoke rejects restore",
+        "local-auth: real guarded suspend rejects restore",
+        "local-auth: keyboard navigation at 320",
+        "local-auth: keyboard navigation at 375",
+        "local-auth: keyboard navigation at 768",
+        "local-auth: keyboard navigation at 1024",
+        "local-auth: keyboard navigation at 1440"
+      ],
+      "refs": [
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-068/c068_reverse3/browser-summary.json",
+          "sha256": "b2f003e771c30ca0c2eae513e9644df87aa02213bc37446c852f9d6bba4a693d",
+          "bytes": 15435
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-068/c068_reverse3/browser-results.json",
+          "sha256": "b6d12ae3a5304e04c34b7aeb48d1bb4d639ba0e04612afd75bf604cdcec0d9c4",
+          "bytes": 3403
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-068/c068_reverse3/browser-selection.json",
+          "sha256": "7638cee5f847ca76cb1518cdb7eb56ec843281447c8acfcf9c769a3f0f169813",
+          "bytes": 2540
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-068/c068_reverse3/fixture-cleanup.json",
+          "sha256": "9303f0c9891f9ce8f7b6ace7b7c3dbe6d08eaea1364721e209d70c3147f4ba6e",
+          "bytes": 330
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-068/c068_reverse3/cleanup-exits.json",
+          "sha256": "ad3a775f3f1b01d05f8fccdb46de5d6960aa6d63c872fb5fd31d334b97154b74",
+          "bytes": 39
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-068/c068_reverse3/cleanup-resources.ndjson",
+          "sha256": "14192340afa0f15a69410aba39c0411c4bf3f6ff0764ce813f28d396ae7f6199",
+          "bytes": 1470
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-068/c068_reverse3/transport-admitted.json",
+          "sha256": "9369b1aaa7dca5bf999afabd1b37156b5050ac4d3b87f40f57a40844c393fef7",
+          "bytes": 292
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-068/c068_reverse3/db-preflight.json",
+          "sha256": "44ae18c617accbf0763fa3862e417ceb646d0c9edbbb284c7e8b4d935af23bab",
+          "bytes": 119
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-068/c068_reverse3/relay-summary.json",
+          "sha256": "1c3859d51718d5cc5a56fb4b965671404bc886b9b6f639353fee35392afcebce",
+          "bytes": 135
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-068/c068_reverse3/api-control/proxy-summary.json",
+          "sha256": "9ec0b1e855a5ed5a2a3fdfe47c2a7af96c2279bceac579d582c1262dcc48c786",
+          "bytes": 115
+        }
+      ],
+      "cleanupOperations": 12
+    },
+    "corrected2": {
+      "runId": "c068_focus1",
+      "summary": {
+        "status": "PASS",
+        "selected": 2,
+        "executed": 2,
+        "passed": 2,
+        "childExit": 0,
+        "signal": null,
+        "drift": []
+      },
+      "passedTitles": [
+        "local-auth: repeated submit sends one real login",
+        "local-auth: controlled pending close compensates native login"
+      ],
+      "refs": [
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-068/c068_focus1/browser-summary.json",
+          "sha256": "29a110d1789de8097c25463ff9470a2d69fe7f48e781e873e7016f79aa583022",
+          "bytes": 14796
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-068/c068_focus1/browser-results.json",
+          "sha256": "3e8012b1351d7d1eb518daa61b2d3b28d717f5d87595be1b99672150a438eee1",
+          "bytes": 559
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-068/c068_focus1/browser-selection.json",
+          "sha256": "8a570ed9e72d5ca86d597c6534a35867e813f939438842575721d735ebbcf090",
+          "bytes": 380
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-068/c068_focus1/fixture-cleanup.json",
+          "sha256": "9303f0c9891f9ce8f7b6ace7b7c3dbe6d08eaea1364721e209d70c3147f4ba6e",
+          "bytes": 330
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-068/c068_focus1/cleanup-exits.json",
+          "sha256": "ad3a775f3f1b01d05f8fccdb46de5d6960aa6d63c872fb5fd31d334b97154b74",
+          "bytes": 39
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-068/c068_focus1/cleanup-resources.ndjson",
+          "sha256": "2c81e28fb94342a70eadca9d8ec2741c823fe39098b3541e2ca87903d778a2fe",
+          "bytes": 1470
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-068/c068_focus1/transport-admitted.json",
+          "sha256": "9ce8353258b23963f5e28ed62b3ca4dcc18d9f75b2bd8bfa9f4a5b05e62a2c9b",
+          "bytes": 290
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-068/c068_focus1/db-preflight.json",
+          "sha256": "6cd9f7406b4d9145897330f14b39521761e9d9576d928cd31d3e1af27a102e5b",
+          "bytes": 117
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-068/c068_focus1/relay-summary.json",
+          "sha256": "20032938d245d19328ac31eab893669e632c66160b8ce9ba6d5138a35aa023ea",
+          "bytes": 133
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-068/c068_focus1/api-control/proxy-summary.json",
+          "sha256": "397d05b0129fa512e052518ab2adf40ae4213a00b1856b8ce8b11bb1de541a08",
+          "bytes": 113
+        }
+      ],
+      "cleanupOperations": 12
+    },
+    "workspace1": {
+      "runId": "c068_switch1",
+      "summary": {
+        "status": "PASS",
+        "selected": 1,
+        "executed": 1,
+        "passed": 1,
+        "childExit": 0,
+        "signal": null,
+        "drift": []
+      },
+      "passedTitles": [
+        "local-auth: fresh workspace login keeps only the new organization"
+      ],
+      "refs": [
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-068/c068_switch1/browser-summary.json",
+          "sha256": "ff40915df1dd2302bf8d9a8b9efb580e97eebea1ad9d14dccf208ec3229e399e",
+          "bytes": 14873
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-068/c068_switch1/browser-results.json",
+          "sha256": "d3d3896a59cece894df81dd3d58123d3ff9eb3aebf05950c74d066f763042e26",
+          "bytes": 323
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-068/c068_switch1/browser-selection.json",
+          "sha256": "03d6c98dee03745358ce540b3113acfde498bf9be69de0062e9848f1211ab649",
+          "bytes": 201
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-068/c068_switch1/fixture-cleanup.json",
+          "sha256": "9303f0c9891f9ce8f7b6ace7b7c3dbe6d08eaea1364721e209d70c3147f4ba6e",
+          "bytes": 330
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-068/c068_switch1/cleanup-exits.json",
+          "sha256": "ad3a775f3f1b01d05f8fccdb46de5d6960aa6d63c872fb5fd31d334b97154b74",
+          "bytes": 39
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-068/c068_switch1/cleanup-resources.ndjson",
+          "sha256": "aa32ef86e9e627d46f2fc50bfa3e522e0da2bcfe9929bc78168b44c6ba548cea",
+          "bytes": 1470
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-068/c068_switch1/transport-admitted.json",
+          "sha256": "1e8ca4632a961bf35de4af93cfe16b5d99a6ea273f9e913864cda90c729ac924",
+          "bytes": 291
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-068/c068_switch1/db-preflight.json",
+          "sha256": "c44aa0d73be84bce0f4e125e1ae45f7ccf8469206778dd797e12d2f96c158e85",
+          "bytes": 118
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-068/c068_switch1/relay-summary.json",
+          "sha256": "63f79f1bc52a90c9e38964ecc774bc865e39d8b0a474429f358a8e2f6b2ba81c",
+          "bytes": 134
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-068/c068_switch1/api-control/proxy-summary.json",
+          "sha256": "043f009c74828b5803897041837ed94230cbe98554a748653959c44494ea9fe3",
+          "bytes": 114
+        }
+      ],
+      "cleanupOperations": 12
+    }
+  },
+  "uniqueBrowserGoals": {
+    "supported": 15,
+    "formula": "12 retained first-run successes + focused corrected2 + new nativeA-to-B1",
+    "freshCombined15SuitePass": false,
+    "actualAuthCallbacks": 17,
+    "originalFailedCallbacksRetained": 2,
+    "oldA31B19Rerun": false,
+    "perTitle": {
+      "local-auth: real cookie restore login logout": {
+        "runId": "c068_reverse3",
+        "result": "prog/.cache/messagebox-v4/MB4-068/c068_reverse3/browser-results.json"
+      },
+      "local-auth: invalid password remains closed": {
+        "runId": "c068_reverse3",
+        "result": "prog/.cache/messagebox-v4/MB4-068/c068_reverse3/browser-results.json"
+      },
+      "local-auth: wrong origin is rejected": {
+        "runId": "c068_reverse3",
+        "result": "prog/.cache/messagebox-v4/MB4-068/c068_reverse3/browser-results.json"
+      },
+      "local-auth: controlled logout uncertainty hides before reload": {
+        "runId": "c068_reverse3",
+        "result": "prog/.cache/messagebox-v4/MB4-068/c068_reverse3/browser-results.json"
+      },
+      "local-auth: native history canonicalization stays closed after logout": {
+        "runId": "c068_reverse3",
+        "result": "prog/.cache/messagebox-v4/MB4-068/c068_reverse3/browser-results.json"
+      },
+      "local-auth: real guarded revoke rejects restore": {
+        "runId": "c068_reverse3",
+        "result": "prog/.cache/messagebox-v4/MB4-068/c068_reverse3/browser-results.json"
+      },
+      "local-auth: real guarded suspend rejects restore": {
+        "runId": "c068_reverse3",
+        "result": "prog/.cache/messagebox-v4/MB4-068/c068_reverse3/browser-results.json"
+      },
+      "local-auth: keyboard navigation at 320": {
+        "runId": "c068_reverse3",
+        "result": "prog/.cache/messagebox-v4/MB4-068/c068_reverse3/browser-results.json"
+      },
+      "local-auth: keyboard navigation at 375": {
+        "runId": "c068_reverse3",
+        "result": "prog/.cache/messagebox-v4/MB4-068/c068_reverse3/browser-results.json"
+      },
+      "local-auth: keyboard navigation at 768": {
+        "runId": "c068_reverse3",
+        "result": "prog/.cache/messagebox-v4/MB4-068/c068_reverse3/browser-results.json"
+      },
+      "local-auth: keyboard navigation at 1024": {
+        "runId": "c068_reverse3",
+        "result": "prog/.cache/messagebox-v4/MB4-068/c068_reverse3/browser-results.json"
+      },
+      "local-auth: keyboard navigation at 1440": {
+        "runId": "c068_reverse3",
+        "result": "prog/.cache/messagebox-v4/MB4-068/c068_reverse3/browser-results.json"
+      },
+      "local-auth: repeated submit sends one real login": {
+        "runId": "c068_focus1",
+        "result": "prog/.cache/messagebox-v4/MB4-068/c068_focus1/browser-results.json"
+      },
+      "local-auth: controlled pending close compensates native login": {
+        "runId": "c068_focus1",
+        "result": "prog/.cache/messagebox-v4/MB4-068/c068_focus1/browser-results.json"
+      },
+      "local-auth: fresh workspace login keeps only the new organization": {
+        "runId": "c068_switch1",
+        "result": "prog/.cache/messagebox-v4/MB4-068/c068_switch1/browser-results.json"
+      }
+    }
+  },
+  "privacy": [
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-068/recovery-runtime-20261112/privacy-admission1.json",
+      "sha256": "834e8d5d58adf3672f0218ab27f13502ad55f64d1c26198446ef060a0751ef1c",
+      "bytes": 19472
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-068/recovery-runtime-20261112/privacy-admission2.json",
+      "sha256": "18e5222f652fbe6360fc9653956e9fbb7faf85311719feaca8d60a98c7407396",
+      "bytes": 23719
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-068/recovery-runtime-20261112/privacy-cleanup1.json",
+      "sha256": "70d847f6c466bea59a796c377d6ba440123fdd6d025f7cf298844046ef067252",
+      "bytes": 322
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-068/recovery-runtime-20261112/privacy-cleanup2.json",
+      "sha256": "04377dc68f40fec940378076d1c83ad3c5ec49399abe5087a1006c9e829a9d59",
+      "bytes": 322
+    }
+  ],
+  "images": {
+    "path": "prog/.cache/messagebox-v4/MB4-068/recovery-runtime-20261112/image-builds.json",
+    "sha256": "db2f69893bd27a9dd0013a668cf5573829084e61af595ce7bd647c12c873fe6f",
+    "bytes": 908
+  },
+  "currentFinalPreflight": {
+    "path": "prog/.cache/messagebox-v4/MB4-068/recovery-runtime-20261112/preflight-final-result.json",
+    "sha256": "2fef88b844432e52dd75e62c96bd83f07a0867b84ebd19b4492698bc01da55a1",
+    "bytes": 2167
+  },
+  "quality": {
+    "configuredTypesLintFormatSyntax": [
+      {
+        "path": "prog/.cache/messagebox-v4/MB4-068/recovery-runtime-20261112/reverse-quality1.json",
+        "sha256": "e4506abc09db6b0a7f75d93c1fdd5ec30c4733747ad18c430239f6321309d51e",
+        "bytes": 1063
+      },
+      {
+        "path": "prog/.cache/messagebox-v4/MB4-068/recovery-runtime-20261112/switch-quality1.json",
+        "sha256": "dcc24b745dc97ff751a50ad9d1c6ad250d2bfc4c15691b9f0749e5055c3c6cd0",
+        "bytes": 706
+      },
+      {
+        "path": "prog/.cache/messagebox-v4/MB4-068/recovery-runtime-20261112/diagnostic-quality1.json",
+        "sha256": "aaaf517ca767d2a7e17399fa0f7d1657b53245a74a68816b7e78b013fa5f1f06",
+        "bytes": 470
+      },
+      {
+        "path": "prog/.cache/messagebox-v4/MB4-068/recovery-runtime-20261112/focused-quality1.json",
+        "sha256": "ee7e29f31e0cfeda952b405d936b5f648ab4febf9a63e1baa99f774aaff74fa6",
+        "bytes": 582
+      },
+      {
+        "path": "prog/.cache/messagebox-v4/MB4-068/recovery-runtime-20261112/final-strict-caps1.json",
+        "sha256": "af57783bb62ddc5b5e19e4f45e51f3a2b390dd6977a32d48862182876f4dfc22",
+        "bytes": 977
+      },
+      {
+        "path": "prog/.cache/messagebox-v4/MB4-068/recovery-runtime-20261112/final-strict-caps2.json",
+        "sha256": "6fabda35f1efb31c6a3dcb0e1e736cf2a5eb306207994c3a58958677d0f31703",
+        "bytes": 1132
+      },
+      {
+        "path": "prog/.cache/messagebox-v4/MB4-068/recovery-runtime-20261112/reverse-caps-mk1.json",
+        "sha256": "126dd2ed6995c5cb0fcd987211c5a83617129fe23ae7f10f46493c2dd8dd0c9b",
+        "bytes": 1212
+      }
+    ],
+    "strictFinal": "PASS actual CLI complexity10/depth3/physicalfile300/function50/params4 on scoped9MJS+2TS; original strictcaps failure preflight16 retained, mechanical helper factoring passed strictcaps2 and final finitePGprobe.",
+    "maxManifestPhysicalLines": 287,
+    "noRuleWeakening": true,
+    "fullProjectCheck": "Not repeated; explicit scoped task gates used, unrelated071 historical lint failures not modified."
+  },
+  "criterionMatrix": [
+    {
+      "criterion": "UI-001 real standalone login/restore/logout",
+      "status": "SATISFIED_OWN_SCOPE",
+      "evidence": [
+        "retained12: real cookie restore login logout"
+      ],
+      "source": [
+        "prog/apps/web/src/features/login-workspace-ui/model/auth-transition.ts",
+        "prog/apps/web/src/shared/api/http-client.ts",
+        "prog/apps/web/src/app/cabinet-session.tsx"
+      ],
+      "meaning": "Actual Page and production API, genuine password codec/cookie/CSRF/session; HttpOnly/path/SameSite attributes and document.cookie invisibility, reload and confirmed logout. Synthetic HTTP secure=false is explicit, no productionTLS claim."
+    },
+    {
+      "criterion": "UI-001 negative auth/error/rate/network states",
+      "status": "SATISFIED_OWN_SCOPE",
+      "evidence": [
+        "retained12: invalid password remains closed",
+        "retained12: wrong origin is rejected",
+        "retained A31 auth-outcome.spec.ts and local-auth-request.spec.ts"
+      ],
+      "meaning": "Native wrong-password401/Origin403 and retained safe rate-limit/network/protocol/401 handling. Closed form/explicit retries; raw server text never rendered. No claim every backend disabled/membership/workspace combination was repeated in Chromium."
+    },
+    {
+      "criterion": "Pending repeated Enter creates one current login",
+      "status": "SATISFIED_OWN_SCOPE",
+      "evidence": [
+        "corrected2: repeated submit sends one real login",
+        "retained A31 View.spec.tsx and auth-transition.spec.ts"
+      ],
+      "meaning": "Observed original POST barrier before secondEnter, genuine native POST count exactly1; loading asserted via actual aria-busy semantics. Original failing fixture and incorrect nonexistent-status selector retained."
+    },
+    {
+      "criterion": "Immediate local close and late pending-login completion",
+      "status": "SATISFIED_OWN_SCOPE",
+      "evidence": [
+        "corrected2: controlled pending close compensates native login",
+        "retained A31 stale restore/login/unmount and bootstrap-close tests"
+      ],
+      "meaning": "Controlled request is held PRE-WIRE; close hides protected context, releasing sends genuine login then compensating confirmed logout, reload remains anonymous. This is not a native post-commit held-response/on-wire race claim."
+    },
+    {
+      "criterion": "Logout timeout/error remains closed without hidden restore",
+      "status": "SATISFIED_OWN_SCOPE",
+      "evidence": [
+        "retained12: controlled logout uncertainty hides before reload",
+        "retained A31 auth-transition.spec.ts",
+        "retained B19 cabinet-session.spec.tsx"
+      ],
+      "meaning": "Explicit503 interception is labelled controlled uncertainty, not actual server revocation. Query/mutation caches retire synchronously in retained real QueryClient/component tests; explicit session-check action only."
+    },
+    {
+      "criterion": "Revoke/suspend consumption and current-context retirement",
+      "status": "SATISFIED_OWN_SCOPE",
+      "evidence": [
+        "retained12: real guarded revoke rejects restore",
+        "retained12: real guarded suspend rejects restore",
+        "retained B19 actual original query/mutation401 retirement and stale401 isolation"
+      ],
+      "meaning": "Actual finite own-session/workspace admin mutations then browser reload denies restore. Request-triggered401 retirement modelled through actual Page/provider layer. No invented realtime idle-tab push/polling guarantee or transport-handshake completion."
+    },
+    {
+      "criterion": "A to confirmed logout to B fresh workspace login",
+      "status": "SATISFIED_OWN_SCOPE",
+      "evidence": [
+        "workspace1: fresh workspace login keeps only the new organization",
+        "retained A31/B19 late-response/session replacement/cache clearing"
+      ],
+      "meaning": "Two distinct genuine server tenants/users/cookies in one browser context; native back/reload shows onlyB/noADOM. LateA responses remain separately modelled evidence. No unsupported multi-membership selector or fake session/cookie."
+    },
+    {
+      "criterion": "UI-002 deep links/reload/back-forward/filters/channel/account intent",
+      "status": "SATISFIED_OWN_SCOPE",
+      "evidence": [
+        "retained12: real cookie restore login logout",
+        "retained12: native history canonicalization stays closed after logout",
+        "workspace1",
+        "retained B19 router.spec.tsx"
+      ],
+      "source": [
+        "prog/apps/web/src/app/router.tsx"
+      ],
+      "meaning": "Actual URL/history canonicalization and retained parser account/filter/channel cases. External return target discarded; invalid-route notice rendered by own router. Selectors stay untrusted intent, no invented resource admission/metadata/business screens."
+    },
+    {
+      "criterion": "Actual Page/router public composition and lifecycle ownership",
+      "status": "SATISFIED_OWN_SCOPE",
+      "evidence": [
+        "retained B19 and existing Webbuild11",
+        "native browser15 unique goals"
+      ],
+      "source": [
+        "prog/apps/web/src/pages/login-workspace-ui/Page.tsx",
+        "prog/apps/web/src/app/cabinet-session.tsx",
+        "prog/apps/web/src/app/cabinet-lifetime.ts",
+        "prog/apps/web/src/app/router.tsx"
+      ],
+      "meaning": "Feature is used on real routes; authenticated scope is server-derived. Original API/Web production source remained unchanged during this recovery."
+    },
+    {
+      "criterion": "320/375/768/1024/1440 keyboard/layout and reachable logout",
+      "status": "SATISFIED_OWN_SCOPE",
+      "evidence": [
+        "retained12: five native keyboard widths",
+        "workspace1: five authenticatedB PNGs and absent-password/no-overflow assertions",
+        "root visual review320/1440"
+      ],
+      "meaning": "Five PNG files are now retained through fixed passed-only PNG projection. Initial run3 screenshot bodies were discarded in memory by old projection; no nonexistent old PNG is claimed."
+    },
+    {
+      "criterion": "Auth artifact secrecy and truthful finite runner accounting",
+      "status": "SATISFIED_OWN_SCOPE",
+      "evidence": [
+        "privacy-admission1.json",
+        "privacy-admission2.json",
+        "closed exact15 title allowlist and controlled-two/workspace-one selectors"
+      ],
+      "meaning": "Negative sentinels intentionally fail, never counted as real auth cases/PASS. Current projection omitted unknown error/stdout/stderr/text/failed-PNG secret fields before persistence;0leaks/0PNGs in current negative sentinel. New PNGs only passed known titles/names/MIME/signature/dimensions/bounded-size."
+    },
+    {
+      "criterion": "QA-021 consumer composer/private drafts/timeline/compact/iframe portions",
+      "status": "PENDING_DOWNSTREAM_OUTSIDE_068_OWN_SCOPE_NOT_PASS",
+      "evidence": [
+        "own auth/navigation subset above",
+        "task explicit split and current owner steering"
+      ],
+      "meaning": "Composer Enter/ShiftEnter/IME, pagination anchors/latest bottom, full compact/iframe parity remain respective MB4-070/073/074/080/085 work. Not implemented or claimed here; they do not add reverse completion gates to own068."
+    }
+  ],
+  "layouts": [
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-068/c068_switch1/layout-switch-320.png",
+      "sha256": "ef18531a7e36327ba21fdaae0a90cc626320f6ad75cb98ca68d8218c9521791b",
+      "width": 320,
+      "height": 801
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-068/c068_switch1/layout-switch-375.png",
+      "sha256": "66808eed6ad8a438e352a4493218ae6cc6df0f5d3a06b89d5e1adb4810380790",
+      "width": 375,
+      "height": 800
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-068/c068_switch1/layout-switch-768.png",
+      "sha256": "ea65ed046e7a1e74fc393b3c016d21b542136359837c63a14de7207aa96c18da",
+      "width": 768,
+      "height": 800
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-068/c068_switch1/layout-switch-1024.png",
+      "sha256": "b77bf6355181f4967709543a57a374eb73f153843d1768b1fb9991d530742e62",
+      "width": 1024,
+      "height": 800
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-068/c068_switch1/layout-switch-1440.png",
+      "sha256": "79a6e986c09b7423be1614846d8c29196a488a0cb7263da83620862146093cbd",
+      "width": 1440,
+      "height": 800
+    }
+  ],
+  "layoutManifest": {
+    "path": "prog/.cache/messagebox-v4/MB4-068/c068_switch1/browser-layouts.json",
+    "sha256": "06630bc1c54c51cbaa10be663cbe8c6acc0472c0b607d36e2be99030b430fad1",
+    "bytes": 675
+  },
+  "rootReviews": [
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-068-native-layout-coordinator-visual-review.json",
+      "sha256": "fa7d128f3c1a7360f8ae4a44509e6395860390b0ddc0dd7f492408c5155562f1",
+      "bytes": 1695
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-068-own-A-to-B-browser-criterion-admission.json",
+      "sha256": "763dd13a8de2548e109faccef387b0b17f4b1cfecfb756bf653dd3098289a492",
+      "bytes": 2580
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-068-reverse-fixture-transport-coordinator-admission.json",
+      "sha256": "72663dfe4a098c7f34b8b212f6ceef4463f505f81c7f45c5086e093722ec9e2b",
+      "bytes": 3263
+    }
+  ],
+  "cleanup": {
+    "finalObservation": {
+      "path": "prog/.cache/messagebox-v4/MB4-068/recovery-runtime-20261112/final-resource-observation.json",
+      "sha256": "448240ef631d2daa0cac617866f960523a87a13149606b07ace60648897733af",
+      "bytes": 415
+    },
+    "positiveBrowserRuns": "All own stop/remove operation exits0; all explicit own tenant/workspace/bootstrap/rate residuals0.",
+    "preflightOnly": "Current factor probe PASS, main gate unpublished/auth0; own resources removed, own residuals0, bootstrapnull honestly indicates Web not admitted.",
+    "proxyCounters": "openSocketsAtClose is sampled at signal before asynchronous close events, explicitly not a final remaining-sockets0 claim. Captured Docker stop/remove and absent own containers prove lifecycle termination; hostrelay remainingPairs0 measured.",
+    "scopeLimit": "No global34-table-zero/foreign-tenant cleanup claim; only named own tables/digests and exact captured new resourceIDs/labels."
+  },
+  "preservation": {
+    "originalFailuresLogsPreimages": "All retained in own caches; old stopped recovery report untouched",
+    "unrelatedOwnerFiles": "Not reset/restored/cleaned",
+    "sharedRegistryDashboardStatusQueue": "Coordinator only, not written by worker",
+    "primaryProductUIAPIContracts": "Unchanged by recovery",
+    "migrations": "No DDL/generation/application; canonical16 migrations/34 known table guard retained",
+    "network": "Same admitted existing internalnetwork; no firewall change/privileged bypass/expanded egress/second DB/old container recreate or removal",
+    "modelAccount": "Remains on VM; independent model runtime attestation unavailable"
+  },
+  "limitations": [
+    "Synthetic HTTP cookie Securefalse is not productionHTTPS validation.",
+    "Controlled prewire races and fulfilled503 uncertainty are explicitly separate from genuine no-intercept cookie/guard proofs.",
+    "LateA response ordering remains retained modelled tests, not invented native on-wire post-commit proof.",
+    "Full QA021 consumer/business screens/iframe/calls/media remain their own tasks, not false PASS or reverse068 gates."
+  ],
+  "notPerformed": [
+    "Previously successful A31/B19/retained12/corrected2 were not rerun after acceptance; original failed2 were corrected once in focused2",
+    "Production/provider/customer traffic or migration/cutover",
+    "Commit/push/reset/clean/restore/branch operations",
+    "Privileged firewall mutation/sudo authentication bypass",
+    "Any project runtime/material on VM"
+  ],
+  "setupRunEvidence": [
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-068/recovery-runtime-20261112/runtime1-result.json",
+      "sha256": "6b2390914dd1c83ae6ca7c7a3d91aaa8cae862b641a92896bee3ac82b2ecbada",
+      "bytes": 1111
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-068/recovery-runtime-20261112/runtime2-result.json",
+      "sha256": "07801d009e7478ee315a248b5b084d76cb83dee67c69de4f9e72d8efff14c111",
+      "bytes": 991
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-068/recovery-runtime-20261112/runtime3-result.json",
+      "sha256": "77bc95013c5b25eeba395128d134f7b58655e3ce240775742e4689a9cf0cbb64",
+      "bytes": 1156
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-068/recovery-runtime-20261112/runtime4-result.json",
+      "sha256": "d75ad41b515ee9d7c6837c20af85dfe0ea7503cb9e09b3493d70f580dac6b6c2",
+      "bytes": 1659
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-068/recovery-runtime-20261112/runtime5-result.json",
+      "sha256": "cfc8c948ec4a0314611a3afd9d6ee8adbc1b947863aa2e6f1612f1535bafe2d6",
+      "bytes": 1933
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-068/recovery-runtime-20261112/reverse1-result.json",
+      "sha256": "b44b578a0041a1a89ed227713d797b594d47ade6d53338b131158c2b3d1c2f00",
+      "bytes": 1859
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-068/recovery-runtime-20261112/reverse2-result.json",
+      "sha256": "0eb0af73e898f7d179ac97ca1d2cfd31816a6bf09739eecf417da0afd6a25a2e",
+      "bytes": 1787
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-068/recovery-runtime-20261112/reverse3-result.json",
+      "sha256": "4bf66cb91927f06de4128e96fa5a819938061069e935fa2572cadbfe743105d0",
+      "bytes": 17553
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-068/recovery-runtime-20261112/focus1-result.json",
+      "sha256": "a57bab08192068e1928bdbae4045850df23fefe12f011ef3f33d8cae78f070ae",
+      "bytes": 16909
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-068/recovery-runtime-20261112/switch1-result.json",
+      "sha256": "f1823748b8cdd6e2a41e78652ad6e688d2fc1f8d7fc6ac16900f646a0b5103b2",
+      "bytes": 17906
+    }
+  ],
+  "evidenceArtifacts": [
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-068/recovery-runtime-20261112/diagnostic-quality1.log",
+      "sha256": "591795e5f5fd76ca536113178415b570b868d57cdd936e5c91900db1c11d70e4",
+      "bytes": 702
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-068/recovery-runtime-20261112/diagnostic-quality2.log",
+      "sha256": "d890691365a720765c512963a3bfb0748db7e61222d47190b05c5e14f3757f27",
+      "bytes": 630
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-068/recovery-runtime-20261112/diagnostic-quality3.log",
+      "sha256": "7e15a8baf71c33105ebb066a87f2930d983a7d5a2a631e494a399d94a3e83753",
+      "bytes": 630
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-068/recovery-runtime-20261112/diagnostic-quality4.log",
+      "sha256": "e0ee51ab1cde849837a19668ab66bb1424afa9786246ff74183e5a09687b41f0",
+      "bytes": 690
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-068/recovery-runtime-20261112/final-strict-caps1.log",
+      "sha256": "ca61c2fb20022b93d2ae842cc14c05362a4d432f61bec88debd6aecf48c3d7bf",
+      "bytes": 812
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-068/recovery-runtime-20261112/final-strict-caps2.log",
+      "sha256": "2d2fdbcd9f71cad9d8a0a7c9889e2c07a8a2e192d50258d3995effcf4200ef2f",
+      "bytes": 631
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-068/recovery-runtime-20261112/focus1.log",
+      "sha256": "f74ac8a861585079f5c48ad51f797348cb9f5e109537c8570564f4664cfdb38d",
+      "bytes": 2469
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-068/recovery-runtime-20261112/focused-quality1.log",
+      "sha256": "1f38f244ab719db806cf2bb419a25b4ff93594d2539c3863271cc40fccb469d3",
+      "bytes": 857
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-068/recovery-runtime-20261112/mb4-api-image.log",
+      "sha256": "eec9e5276c8e75cee922f5bd24d651a7765091067710a6270f30f9c235372f7a",
+      "bytes": 7260
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-068/recovery-runtime-20261112/mb4-web-image.log",
+      "sha256": "769f1de5430838ecc8212ba1cea8814136a021e57f9e8f133a8cc02142bd0b12",
+      "bytes": 6981
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-068/recovery-runtime-20261112/preflight-final.log",
+      "sha256": "0b705fa188c84e5163909696f8427059604b30525389cedb6389a05b2a11297f",
+      "bytes": 1259
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-068/recovery-runtime-20261112/privacy-child1.log",
+      "sha256": "f6cd4c6dc55a3b16aefa0aaf3b6b0cb0d2a322593de195998f2dfa9aa43a7b77",
+      "bytes": 560
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-068/recovery-runtime-20261112/privacy-prepare1.log",
+      "sha256": "78f477f798a43860d733fcc8aafadf302f61f95b07c450cb18a4f4d498a00bc6",
+      "bytes": 141
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-068/recovery-runtime-20261112/privacy-public1.log",
+      "sha256": "e141e8128df91474972aee31965c7d8851ea7e333c6d81af845f691c0c85cc3b",
+      "bytes": 1199
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-068/recovery-runtime-20261112/privacy-public2.log",
+      "sha256": "010acafbcce6c0df291325665db74fe169f94e791b36d9c983583901aae94d37",
+      "bytes": 571
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-068/recovery-runtime-20261112/privacy2-child.log",
+      "sha256": "f3b578dab215f30b8fa3e0be93470025647956094949ef4db9d38350fd3aa1a1",
+      "bytes": 560
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-068/recovery-runtime-20261112/privacy2-prepare.log",
+      "sha256": "78f477f798a43860d733fcc8aafadf302f61f95b07c450cb18a4f4d498a00bc6",
+      "bytes": 141
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-068/recovery-runtime-20261112/privacy2-public.log",
+      "sha256": "fb452982e591949d68ba5604ec919d967be4e8dc10c7dc1e6b003f84f19a523b",
+      "bytes": 571
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-068/recovery-runtime-20261112/relay-proof-launch.log",
+      "sha256": "8fbbf629614c78462285f9ffcf479e5486160839a1cbe5dd96f19489a2eea8fd",
+      "bytes": 426
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-068/recovery-runtime-20261112/relay-proof-prepare.log",
+      "sha256": "78f477f798a43860d733fcc8aafadf302f61f95b07c450cb18a4f4d498a00bc6",
+      "bytes": 141
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-068/recovery-runtime-20261112/reverse-caps-mk1.log",
+      "sha256": "9adc30c934aeb85a2f507a59a87041818ba8b44b7ab3952b37f51b8c7364ca88",
+      "bytes": 1149
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-068/recovery-runtime-20261112/reverse-quality1.log",
+      "sha256": "d14f829b1c83072ddbde2a709faa84712c2e3ad9a8c4ba28d04a16661674a042",
+      "bytes": 960
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-068/recovery-runtime-20261112/reverse-quality2.log",
+      "sha256": "a40c16dbf1a5257b02c5a4dce3ca8ec8811a17116b2f255645ee7f6fe284f92a",
+      "bytes": 784
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-068/recovery-runtime-20261112/reverse1.log",
+      "sha256": "b22c9b1046fd33a66f096f0f46a8675b46ab5553098278b24a2cdb9d53c93814",
+      "bytes": 2016
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-068/recovery-runtime-20261112/reverse2.log",
+      "sha256": "1f0409cfc8549cde1b71635ba1e56b09ab07889ff473e3d55c7b6bd1f037e1cf",
+      "bytes": 2033
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-068/recovery-runtime-20261112/reverse3.log",
+      "sha256": "2a2b18965a0c9ed8782609c46563773b8b2685a9c15d7b3f80a6fe9291983fd2",
+      "bytes": 2631
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-068/recovery-runtime-20261112/runtime1.log",
+      "sha256": "70186ebcc65b13ea52638d5092808e121a2c63542873921d6ac175bb3c42388e",
+      "bytes": 1234
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-068/recovery-runtime-20261112/runtime2.log",
+      "sha256": "cc8cb2a85b5cbf357a7b29c63945179a0ab619b7e6ab1975c262798dffb0a9cd",
+      "bytes": 1234
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-068/recovery-runtime-20261112/runtime3.log",
+      "sha256": "17846d3755b203947f6a301f07edd9f64967cc6d32ebd4a36b0e948424eef91a",
+      "bytes": 1234
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-068/recovery-runtime-20261112/runtime4.log",
+      "sha256": "34930f7243ef50c8853e5547d2e2361ee44020debb1b0f4985c1093681cee021",
+      "bytes": 1234
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-068/recovery-runtime-20261112/runtime5.log",
+      "sha256": "e67ef2a29c674e32c4e0153e8f783d0c1a7ea645847f3de8ab40f9c2e6e91c23",
+      "bytes": 1234
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-068/recovery-runtime-20261112/switch-quality1.log",
+      "sha256": "dcba0189356dd1b64c37dec23e143ed75376978993b5f4d95197383ce812f35f",
+      "bytes": 834
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-068/recovery-runtime-20261112/switch1.log",
+      "sha256": "57e03aef6056fc1630ba76699c7526ec20968a704d1b0f8b870d871cf11b52bd",
+      "bytes": 2498
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-068/recovery-runtime-20261112/relay-bind-proof.json",
+      "sha256": "cb4d3419adf29ce5162c2b159ead60ad09d1daaaf996a797860422bc4162d50c",
+      "bytes": 1548
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-068/recovery-runtime-20261112/owner-network-step.json",
+      "sha256": "0dc3b2457e2dfec604a43a433c72923a4188df9e1a829f15df6b3c51b8c815a0",
+      "bytes": 1966
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-068/recovery-runtime-20261112/preflight-final.mk",
+      "sha256": "31187400d6ad4ee6795455792a99a774f1527fe5388f6ab658198a53487d0748",
+      "bytes": 3942
+    }
+  ],
+  "unmetOwnCriteria": []
+}

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>TakeRoom — лаборатория модернизации</title
+  ><link rel="stylesheet" href="style.css" />
+  <body>
+    <a class="skip" href="#main">К содержимому</a>
+    <header>
+      <a class="brand" href="#stage-1"><b>tr.</b> TakeRoom <span>Лаборатория интерфейса</span></a
+      ><a href="/report">Читать аудит ↗</a><a href="#evidence">Скриншоты</a>
+    </header>
+    <div class="notice">
+      <strong>Кликабельный прототип · 03 ноября 2026</strong
+      ><span
+        >Демонстрационные данные. Действия не меняют приложение и не создают реальные брони.</span
+      >
+    </div>
+    <div class="layout">
+      <aside>
+        <p class="eyebrow">ПЛАН МОДЕРНИЗАЦИИ</p>
+        <nav aria-label="Этапы модернизации" id="stages"></nav>
+        <div class="aside-note">
+          Сначала исправляем непрерывность сценариев. Затем упрощаем поиск и управление.<br /><br />Визуальное
+          направление сохраняет синий акцент и спокойную типографику действующего UI kit. Реализация
+          компонентов — отдельный этап.
+        </div>
+      </aside>
+      <main id="main" tabindex="-1">
+        <div class="pagehead">
+          <div>
+            <p class="eyebrow" id="step"></p>
+            <h1 id="title"></h1>
+            <p id="subtitle"></p>
+          </div>
+          <label class="role"
+            >Смотреть как<select id="role">
+              <option value="practitioner">Мастер</option>
+              <option value="owner">Хозяин</option>
+              <option value="admin">Администратор</option>
+              <option value="guest">Гость</option>
+            </select></label
+          >
+        </div>
+        <div id="view"></div>
+        <section class="acceptance">
+          <h2>Что проверяем на этом этапе</h2>
+          <p id="acceptance"></p>
+          <p class="muted">
+            Шаблон показывает предлагаемое поведение. При внедрении эти сценарии проверяются
+            повторно на настоящем API.
+          </p>
+        </section>
+        <section id="evidence">
+          <h2>Текущий интерфейс — исходные скриншоты</h2>
+          <p class="muted">
+            Свежий захват действующего приложения; изображения открываются в полном размере.
+          </p>
+          <div id="gallery" class="gallery"></div>
+        </section>
+      </main>
+    </div>
+    <dialog id="dialog">
+      <form method="dialog"><button class="close secondary" aria-label="Закрыть">×</button></form>
+      <div id="dialog-content"></div>
+    </dialog>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

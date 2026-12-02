@@ -1,0 +1,215 @@
+{
+  "task": "MB4-026",
+  "status": "RUNTIME1_FAIL_BEFORE_ALL_INVALID_FIXTURE_CONFIGURATION_8_SELECTED_0_EXECUTED",
+  "at": "2026-11-12T16:50:19.734524+00:00",
+  "agent": "/root/recover_mb4_026_mutation",
+  "host": "vladimir-CompName",
+  "sshHost": "taskstree-local",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "shell": "/bin/sh",
+  "login": false,
+  "authority": {
+    "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-026-ordinary-mutation8-runtime-go.json",
+    "sha256": "de936eda1188c574e08940d2fde9faba003e232d3228f775bb563f534e8bbe54"
+  },
+  "command": "make -C prog SHELL=/bin/sh test F=apps/api/test/integration/local-mutation-session.spec.ts TASK_ID=MB4-026 RUN_ID=r026mutation8-1 SEED=MB4-D10-1",
+  "execution": {
+    "attempts": 1,
+    "makeExit": 2,
+    "node": "v26.13.0",
+    "vitest": "5.0.5",
+    "selectedCases": 8,
+    "executedCases": 0,
+    "passedCases": 0,
+    "failedCaseBodies": 0,
+    "skippedCases": 8,
+    "rawVitestExit": 1,
+    "signal": null,
+    "aggregateGatePassed": false,
+    "actualStatus": "FAIL",
+    "noFiltersOnlyOrPassWithNoTests": true
+  },
+  "failure": {
+    "stage": "beforeAll openLocalMutationFixture configuration setup",
+    "message": "Invalid configuration keys: DATABASE_URL",
+    "classification": "Own new fixture configuration defect before any M01-M08 body executed. Not product protocol failure or successful security denial.",
+    "facts": [
+      "EnvSchema requires DATABASE_URL as a validated postgres URL. New openLocalMutationFixture AppConfig supplies NODE_ENV/PORT/CORS_ORIGINS/LOCAL_AUTH_PUBLIC_ORIGIN but omits DATABASE_URL.",
+      "The same omission exists in LocalMutationFixture.foreign AppConfig and would be reached later by M05 if only beforeAll were corrected.",
+      "Nested openMembershipTerminalFixture completed enough to return base before the new wrapper AppConfig creation. Scenario seed() is called only by test bodies; all8 bodies skipped, so new scenario/business audit/CSRF/revoke/expiry barriers were not reached. No runtime behavior/assertion proof for M01..M08.",
+      "No source/config/schema/grant edit or automatic rerun was performed after failure."
+    ],
+    "sourceRefs": [
+      {
+        "path": "prog/apps/api/src/platform/config/app-config.ts",
+        "sha256": "06b52115966bc7973ce9824b9b5e920edc4b1fa28c06ed25656cfa08da5533f2"
+      },
+      {
+        "path": "prog/apps/api/src/platform/config/env.schema.ts",
+        "sha256": "b71426dd7a35bac13423318fde96354a636b6c20f445f76dcba654f9fa5f339c"
+      },
+      {
+        "path": "prog/apps/api/test/fixtures/local-mutation-session.ts",
+        "sha256": "bcbe5a8d74d139ad23df2c37a151e3a5d0c178a9fc4457faab2ac8ccbbceb229"
+      }
+    ],
+    "proposedExactFix": "Root may authorize ONLY two fixture AppConfig DATABASE_URL entries using already guarded actual base.seed.database.runtimeUrl in openLocalMutationFixture and this.base.seed.database.runtimeUrl in foreign. No env literal/credentials printed, no production config change, assertion/query/grant weakening. Requires exact new source/format/quality admission and fresh runID; not performed now."
+  },
+  "cases": [
+    {
+      "name": "M01 commits an ordinary mutation with its original session and scoped CSRF intact",
+      "status": "skipped",
+      "failureMessages": []
+    },
+    {
+      "name": "M02 rolls back when CSRF changes during runner final admission after the consumer check",
+      "status": "skipped",
+      "failureMessages": []
+    },
+    {
+      "name": "M03 denies a prepared mutation after another actual administrator revokes its sessions",
+      "status": "skipped",
+      "failureMessages": []
+    },
+    {
+      "name": "M04 rolls back when the unchanged original expiry crosses the actual database clock",
+      "status": "skipped",
+      "failureMessages": []
+    },
+    {
+      "name": "M05 rejects copied, serialized, ordinary, foreign-instance and wrong-tenant evidence",
+      "status": "skipped",
+      "failureMessages": []
+    },
+    {
+      "name": "M06 rejects its exact proof after scope closure even before explicit finish",
+      "status": "skipped",
+      "failureMessages": []
+    },
+    {
+      "name": "M07 denies reuse in a second genuinely active transaction while the first scope is live",
+      "status": "skipped",
+      "failureMessages": []
+    },
+    {
+      "name": "M08 rejects late revalidation completion after the owning intent was finished",
+      "status": "skipped",
+      "failureMessages": []
+    }
+  ],
+  "provenance": {
+    "beforeCurrentSourceInputs": 681,
+    "compiledOutputs": 499,
+    "auxiliary": 1,
+    "overlappingMigrationOutputs": 33,
+    "allBeforeAfterPinsUnchanged": true,
+    "runtimeFixtureHashUnchanged": true,
+    "staticCausalSourceHashes": 152,
+    "runnerConfigHashes": 9,
+    "causalAndConfigHashesStillCurrent": true,
+    "harnessSourceDrift": [],
+    "closureScope": "declared static import closure; package runtime and computed imports not instrumented",
+    "compiledUseBoundary": "This owner protocol spec statically imports real TypeScript Identity/PG fixture;499 current compiled outputs bound and retained, not all executed. Later033 actualcompiledHTTP tests remain separate.",
+    "appliedSchemaEvidence": {
+      "path": "prog/.cache/messagebox-v4/MB4-020/migration-verification-045_001.json",
+      "sha256": "e1d18c818c1c45728563980efb80d94811737b1fb4d8e1dcf0748c1d9040ecf4",
+      "migrations": 16,
+      "tables": 34,
+      "claim": "Existing exact apply verification; no fresh catalog query by this preflight."
+    },
+    "actualDbObservation": "Existing fixed fixture opens literal synthetic database/roles and generated migration relation. No fresh16/34 complete catalog observation in this failed attempt; exact045_001 receipt/hash/all33files+21schema sources verified before command."
+  },
+  "cleanup": {
+    "commandAwaitedToCompletion": true,
+    "vitestChildAwaitedAndExited": true,
+    "vitestExitCode": 1,
+    "fixtureWrapperClose": "NOT_CONFIRMED: beforeAll rejects before fixture variable assignment; explicit wrapper fixture.close was not observed. Do not claim awaited pool shutdown.",
+    "scenarioAndBusinessSideEffects": "NOT_REACHED by new8 bodies based on actual skipped inventory and setup control flow; no postcleanup SQL count claimed.",
+    "postCleanupSql": "NOT_RUN",
+    "processPidAndWorkerSignal": "NOT_RECORDED; no invented numericPID/worker exit receipt.",
+    "dbLease": "RELEASED_AFTER_ORIGINAL_COMMAND_COMPLETED; setup defect awaitsroot source correction, no independent pending runtime process."
+  },
+  "refs": [
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-026/resume-20261112/ordinary-mutation8/before.json",
+      "sha256": "d92e86827eb169b9dcf37865ed34f818e37e6b4d858dbfdf251a86d69a6af483",
+      "bytes": 239846
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-026/resume-20261112/ordinary-mutation8/runtime-start.json",
+      "sha256": "ab451b45e6f2d3fd55f434bfd77642a40fbccccc74471a1dde5b8a064a6a645f",
+      "bytes": 356
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-026/resume-20261112/ordinary-mutation8/command.stdout.log",
+      "sha256": "9dfb275b8710997f98bce6286a41f1554f3267b57f9da08b061a98d0a4334b65",
+      "bytes": 40819
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-026/resume-20261112/ordinary-mutation8/command.stderr.log",
+      "sha256": "23031a82a65643c6adf491881498f60f2b4df7d5da1b3725b64079fcab1e78d0",
+      "bytes": 356
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-026/resume-20261112/ordinary-mutation8/command.exit",
+      "sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3",
+      "bytes": 2
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-026/resume-20261112/ordinary-mutation8/after.json",
+      "sha256": "c1b925de68c3a29b68509d02cf66fc27c1595072b18c9fecd78dc3dc290afa04",
+      "bytes": 239530
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-026/r026mutation8-1/run-manifest.json",
+      "sha256": "3ea8fea0abe336a943c2f31acf534d3cf3f23a94430b897933b3808d54d36e31",
+      "bytes": 42565
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-026/r026mutation8-1/selection.json",
+      "sha256": "5127572e034147172a75fa4e8e834ea42531873bbf1114c601c87dd78a7e75bf",
+      "bytes": 1870
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-026/r026mutation8-1/selection.stdout.log",
+      "sha256": "60c6ee582a01ce909f70151847ce6e87ddf6ba4c5792a3406149737976711bbd",
+      "bytes": 1727
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-026/r026mutation8-1/selection.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-026/r026mutation8-1/results.json",
+      "sha256": "78c6d98d8254de2562087b853655bc67ba62946a1a6ef865217f7019672f9a42",
+      "bytes": 3007
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-026/r026mutation8-1/stdout.log",
+      "sha256": "b59337555a93e9732295661641806cf88c3146a710ac7b1d071d9e412b129699",
+      "bytes": 92
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-026/r026mutation8-1/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-026/r026mutation8-1/summary.json",
+      "sha256": "5c2dc1441d4a09e0e24838195ed23d8cc157784975fbf4e1b4e5be232ac36122",
+      "bytes": 42994
+    }
+  ],
+  "notRun": [
+    "No test body",
+    "No assertion/regression barrier",
+    "No product source correction",
+    "No format/types/lint/build rerun",
+    "No database schema/grant/migration operation",
+    "No browser/SDK/provider",
+    "No manual SQL/cleanup/retry after first failure"
+  ],
+  "actualModelAttestation": "not_available",
+  "next": "Root exact fixture correction GO and fresh targeted runtime admission; retain all failed raw logs and run r026mutation8-1. Do not count8skips asPASS or rerun oldsuccessful suites."
+}

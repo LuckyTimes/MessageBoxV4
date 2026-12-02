@@ -1,0 +1,737 @@
+{
+  "taskId": "MB4-020",
+  "revision": "MB4-020-r1-preparation",
+  "status": "prepared_waiting_dependencies_and_exact_scope_lease",
+  "stage": "read_only_research_and_implementation_proposal",
+  "artifactReadyForDownstream": false,
+  "acceptanceComplete": false,
+  "productWritesPerformed": false,
+  "requestedModel": {
+    "model": "gpt-6-astra",
+    "reasoning": "ultra",
+    "actualModelAttestation": "not independently available; requested parameters are not attestation"
+  },
+  "authority": {
+    "owner": "Autonomous backlog development authorized in execution brief; fresh agent for this task only.",
+    "currentAssignment": "Supervisor /root explicitly limited this invocation to read-only research and this execution report; no product writes, DB, Docker, runtime, installation, registry/status/plan/rules edits or descendants.",
+    "historicalPlanningOnly": "Superseded by execution brief; incomplete prerequisite artifacts and this preparation restriction still bind.",
+    "technicalDecisions": "D01-r2 and final D13-r2 accepted by delegated supervisor. Proposed class/file/config/provisioning changes below are not silently approved by this report."
+  },
+  "environment": {
+    "sshHost": "taskstree-local",
+    "verifiedHost": "vladimir-CompName",
+    "verifiedCwd": "/home/vladimir/Documents/MessageBoxV4+",
+    "shell": "/bin/sh",
+    "login": false,
+    "firstProjectOperation": "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && hostname && pwd && for file in /AGENTS.md /home/AGENTS.md /home/vladimir/AGENTS.md /home/vladimir/Documents/AGENTS.md /home/vladimir/Documents/MessageBoxV4+/AGENTS.md /home/vladimir/Documents/MessageBoxV4+/prog/AGENTS.md; do if test -f \"$file\"; then printf \"\\nFILE %s\\n\" \"$file\"; cat \"$file\"; fi; done'",
+    "actualApplicableAgentsRead": [
+      "/home/vladimir/AGENTS.md",
+      "/home/vladimir/Documents/MessageBoxV4+/prog/AGENTS.md"
+    ],
+    "playbooks": {
+      "the-playbook-v3.md": "MISSING",
+      "the-playbook-v3.1.md": "MISSING",
+      "otherProjectSubstitute": false
+    },
+    "sourceV3": "Not read; accepted D01/D13 and task audit excerpts suffice for this preparation.",
+    "nodeDockerDbRuntimeInstall": "NOT_RUN",
+    "projectArtifactsLocation": "Only this report on local under the verified project root.",
+    "secretsEnvRuntimeRead": false,
+    "childrenSpawned": false,
+    "head": "5d2f32ef0ca42d7582840528a91cba08a749be0f"
+  },
+  "dependencyGate": {
+    "MB4-003": {
+      "acceptedRevision": "D01-r2",
+      "status": "consumed accepted ADR/evidence with pinned hashes"
+    },
+    "MB4-013": {
+      "acceptedRevision": "D13-r2",
+      "status": "consumed current finalized ADR/evidence; initial assignment mentioned r1 but r2 already existed on read"
+    },
+    "MB4-017": {
+      "status": "preparation report only; actual config/readiness/error/composition artifacts absent",
+      "artifactGateRequired": "accepted exact AppConfig/ConfigModule/ReadinessPort/error symbols and source/check evidence; B2 composition remains017"
+    },
+    "MB4-019": {
+      "status": "preparation report only; actual IDs/errors/events/contracts absent",
+      "gateRequired": "final contracts and acceptance under existing dependency edge; no private transaction handles in contracts"
+    },
+    "MB4-016": {
+      "status": "preparation report only; installed frozen dependencies and actual pg/Drizzle types not available",
+      "gateRequired": "final pinned manifest/lock/install evidence before API use"
+    },
+    "MB4-015": {
+      "status": "POSIX Docker Make runner prerequisite; not executed or assumed ready"
+    },
+    "MB4-021": {
+      "status": "Preparation report consumed, exact proposed target known; NOT_CREATED/NOT_RUN",
+      "reportSha256": "ef187f6aa129101e13b539827a64a46de42a2ccdc7f7fb94002f61bf5f075163",
+      "owner020": "Source/spec/test DDL, real nonowner/NOBYPASSRLS/FORCE setup and assertions",
+      "owner021": "Docker dispatcher, isolated synthetic manifest/runner infrastructure"
+    },
+    "D10": {
+      "status": "read current nfr.md support input; exact accepted execution pin must be reconciled before code",
+      "observed": "DEV-D10-1 worker limits 1/account,4/tenant,8/global; these are not database-pool size or dispatch-request timeout. No DB timeout invented from NFR latency thresholds."
+    }
+  },
+  "implementationProposal": {
+    "status": "requires supervisor confirmation of exact new names/split before product code",
+    "milestones": [
+      {
+        "id": "A",
+        "files": [
+          {
+            "path": "apps/api/src/platform/database/transaction-runner.ts",
+            "purpose": "Framework-free abstract TransactionRunner application port; bounded transaction and session-lock lifecycle contracts, safe technical failures."
+          },
+          {
+            "path": "apps/api/src/platform/database/transaction-scope.ts",
+            "purpose": "Opaque TransactionScope and distinct SessionLockHandle; immutable tenant/operation/complete lock-plan metadata; no SQL, ORM, Nest or contracts import."
+          },
+          {
+            "path": "apps/api/src/platform/database/transaction.ts",
+            "purpose": "Infrastructure-only DI-owned scope/checkout registry and TenantDatabase resolver behind DATABASE token; one pg client per issued active scope; no exported raw pool."
+          },
+          {
+            "path": "apps/api/src/platform/database/tenant-repository.ts",
+            "purpose": "Minimal TenantRepositoryContext binding/assertion; mandatory explicit trusted tenant plus active scope, not CRUD/BaseRepository or ACL."
+          },
+          {
+            "path": "apps/api/src/platform/database/transaction-runner.adapter.ts",
+            "purpose": "PostgresTransactionRunner implements begin/READ COMMITTED/local context/commit/rollback/unknown outcome/closed-scope cleanup on the one checkout."
+          },
+          {
+            "path": "apps/api/src/platform/database/advisory-lock.adapter.ts",
+            "purpose": "PostgresAdvisoryLocks implements deterministic transaction/session lock acquisition, bounded cancellation, exact unlock and handle invalidation."
+          },
+          {
+            "path": "apps/api/src/platform/database/transaction.spec.ts",
+            "purpose": "Meaningful commit/rollback/closed-context, same-connection, writer/revoke/dispatch race and unknown-commit cases."
+          },
+          {
+            "path": "apps/api/src/platform/database/tenant-repository.spec.ts",
+            "purpose": "Meaningful missing/mismatched scope, A/B tenant, real runtime RLS omitted predicate/write cases and scalar round trips."
+          },
+          {
+            "path": "apps/api/src/platform/database/database.module.spec.ts",
+            "purpose": "Meaningful one-pool lifecycle, reuse/prepared statements/cleanup, connection loss, readiness deadline and shutdown cases."
+          }
+        ],
+        "fileCount": 9,
+        "gate": "D01/D13 final pins,017/019/016 inputs and exact write lease; specs may be authored but are NOT PASS before real021 execution"
+      },
+      {
+        "id": "B",
+        "files": [
+          {
+            "path": "apps/api/src/platform/database/database.module.ts",
+            "purpose": "Explicit DatabaseModule imports ConfigModule and binds the single pool/resolver/TransactionRunner/ReadinessPort; lifecycle ownership remains here."
+          },
+          {
+            "path": "apps/api/drizzle.config.ts",
+            "purpose": "Named module schema glob, snake_case, migration output and migration-only credential configuration; no inline password or runtime URL fallback."
+          }
+        ],
+        "fileCount": 2,
+        "gate": "A review plus exact config/lifecycle interfaces; only named database/config files, no app.module.ts edits"
+      },
+      {
+        "id": "C",
+        "files": "Only actual emitted apps/api/drizzle/<sequence>_<approved-name>.sql, apps/api/drizzle/meta/<sequence>_snapshot.json and meta/_journal.json when a real owning-table delta exists",
+        "gate": "Separate owner table change and migration journal lease; predicted names/sequence before generation, actual tool outputs/hashes after",
+        "currentOutcome": "NOT_APPLICABLE_NO_SCHEMA_DELTA"
+      }
+    ],
+    "scopeAmendments": {
+      "acceptedFoundation": "S020 three meaningful specs; S020G conditional actual generated metadata. No empty migration/demo table.",
+      "pendingD13Names": [
+        "apps/api/src/platform/database/transaction-runner.ts",
+        "apps/api/src/platform/database/transaction-scope.ts",
+        "apps/api/src/platform/database/transaction-runner.adapter.ts",
+        "apps/api/src/platform/database/advisory-lock.adapter.ts"
+      ],
+      "classSplit": "Pure ports/scope versus infrastructure resolver/transaction runner/lock adapter. The existing proposed transaction.ts becomes the private DI registry/resolver, not a second public transaction API.",
+      "forbiddenAdditions": "No owning *.table.ts, module facades, global CRUD repository, application SQL, module-to-module table access, domain ORM/contracts imports, source restoration, rules or shared registry writes.",
+      "compositionOwner": "MB4-017 serial B2 imports DatabaseModule; MB4-020 does not edit app.module.ts or health controller."
+    }
+  },
+  "transactionProtocol": {
+    "publicExportsProposal": {
+      "transaction-runner.ts": [
+        "TransactionRunner",
+        "TransactionRequest",
+        "LockPlan",
+        "LockKey",
+        "LockMode",
+        "SavepointResult (pending022 consumer API review)"
+      ],
+      "transaction-scope.ts": [
+        "TransactionScope",
+        "SessionLockHandle",
+        "TrustedTenantBinding"
+      ],
+      "transaction.ts": [
+        "DATABASE token with TenantDatabase resolver (infrastructure only)"
+      ],
+      "tenant-repository.ts": [
+        "TenantRepositoryContext"
+      ]
+    },
+    "portSemantics": [
+      "run(request, work) owns one DB-only transaction/client and hands one opaque scope through all owners. Owning infrastructure resolves registered active scope plus explicit matching binding via DATABASE; no raw pool/query on public port, no unscoped overload.",
+      "withSessionLocks(request, work) and runWithSessionLocks(handle,request,work) provide a distinct bounded session handle and fresh short transactions on its same client. Concrete signatures are proposal, not an accepted API.",
+      "TrustedTenantBinding is supplied by trusted application boundaries. Platform validates shape/immutability/registration/tenant equality, not membership/ACL/generation business policy. Pure scope types import no ORM/Nest/contracts; DI registry has no static/global state.",
+      "BEGIN READ COMMITTED -> transaction-local tenant -> complete ordered advisory plan -> fresh owning authority/resource reads -> owner writes/CAS -> COMMIT. No nested independent transaction or facade commit/context change. Optional audit savepoint only after scope/fences and never rescues mandatory failure.",
+      "Commit/rollback/cancel permanently closes scope and transaction proofs. Uncertain COMMIT yields unknown, no false rollback or automatic replay. Returned result/wakeup occurs only after known commit; durable intent/outbox belongs owners."
+    ],
+    "retry": "No hidden retry around provider I/O. Recommend one attempt by default, with an explicitly authorized DB-only retry policy bounded to at most3 total attempts for SQLSTATE40001/40P01. Changed discovery returns to the owning planner within the same total budget; fresh complete plan/scope/authority each time. Unique/CAS/denial/unknown COMMIT do not trigger blind replay. Final exact retry API requires supervisor review before code.",
+    "errorMappingProposal": {
+      "unknownCommit": "COMMAND_OUTCOME_UNKNOWN/409, no current resource/version or raw DB exception.",
+      "lockBusy": "Private TransactionBusyError needs exact019/017 safe409 mapping; propose TRANSACTION_BUSY closed code without automatic mutation replay permission. This code is not added/accepted here.",
+      "connectionTimeoutOrDbUnavailable": "DEPENDENCY_UNAVAILABLE/503.",
+      "misusedScopeOrUnsafeRole": "Reject before tenant SQL; safe internal/dependency failure to caller, bounded technical diagnostics only."
+    },
+    "savepointConsumerProposal": {
+      "consumer": "MB4-022 optional diagnostic writes; actual request received during preparation, not a generic future helper",
+      "api": "TransactionRunner.withSavepoint<T>(parentScope, work): Promise<SavepointResult<T>>; proposed, not yet code/API acceptance",
+      "connection": "Internal SAVEPOINT name; same registered pg client, tenant, outer transaction and complete locks. Callback receives ephemeral child scope; close it on release or rollback-to, rejecting escaped child handle/proofs.",
+      "result": "completed/value means recorded in transaction only; rolled-back means ROLLBACK TO plus RELEASE was verified. Neither asserts outer commit.",
+      "failures": "Recoverable optional diagnostic error may return rolled-back; connection loss, serialization/deadlock, cancellation/deadline or failed rollback poisons outer scope and propagates. Owner022 decides business optionality/recoverability; platform has no audit policy.",
+      "deadline": "Inherit finite outer monotonic deadline and cancellation; no separate invented1000ms audit timeout, no Promise.race returning an active-query connection.",
+      "commitTruth": "Outer run resolving proves known commit. Denial audit append starts a separate authorized scoped run only after prior rollback is known. Unknown COMMIT stays unknown.",
+      "scope": "Same proposed transaction-runner.ts/scope.ts/adapter/spec paths; no new file or owner022 write."
+    }
+  },
+  "lockProtocol": {
+    "ranks": [
+      0,
+      10,
+      20,
+      30,
+      40,
+      50,
+      60
+    ],
+    "meaning": "Exactly D13: provisioning intent; tenant authority; account; subject; other resource; command/job; publication lane. Ordinary requests require tenant authority S, edits X from start.",
+    "keyEncodingProposal": "Version1 canonical length-prefixed UTF-8 namespace/tenant/resource atoms, SHA-256. Use two signed int32 PostgreSQL advisory keys; encode version/rank in fixed high bits of key1 and48 hash bits across the pair. Distinct ranks cannot collide; sort actual signed pairs within rank. Coalesce same actual pair at strongest mode. Hash collision only adds serialization, never authorizes equality.",
+    "planRules": "Validate complete immutable plan before any owning SQL, bounded count, tenant consistency, strongest mode initially, no S->X upgrade/late earlier-ranked key. Discover changed route/resources -> rollback/replan. Row locks follow all advisory locks in owner/key order. Rank0 is only explicit new-tenant provisioning planning, never a globally applied business lock.",
+    "acquisition": "Parameterized pg_try_advisory_xact_lock[_shared] or pg_try_advisory_lock[_shared] in canonical order, with one finite monotonic caller budget and cancellation. Partial session acquisition releases only acquired keys in reverse order or destroys client. No unbounded blocking call/retry queue.",
+    "numericBudgets": "Readiness1000ms is already accepted. Other pool size, max session dispatch checkout, lock-plan count, lock wait, transaction/dispatch duration and shutdown drain are required finite technical inputs; no source/default of10 or NFR latency target is silently adopted. Coordinator/017/D10 reconciliation must pin actual values before runtime.",
+    "poolReservation": "Bound dispatch checkout concurrency below the total pool so ordinary/readiness traffic retains capacity; enforce admission before checkout. Exact setting consumes D10 worker ceilings but does not turn those ceilings into a second business quota."
+  },
+  "dispatchBridge": {
+    "ownerSplit": "Platform owns session-lock lifetime/connection validity; Connections gateway owns provider-specific DispatchPermit and non-bypassable egress; Messaging owns attempts/lease/outbox state. No Connections->Messaging callback or module-table imports.",
+    "steps": [
+      "Acquire bounded session locks in D13 order on one checkout; fresh short scoped transaction revalidates owner authority/lease/CAS/generations, commits sending/intent, then permanently closes TransactionScope.",
+      "Connections creates/consumes a separate one-attempt nonserializable DispatchPermit bound to the live SessionLockHandle and admitted tenant/account/attempt/provider key/generations. Platform supplies lifetime validation, no provider/business state or callback to Messaging.",
+      "No open transaction during bounded network I/O. Connection loss/release/cancel/reconnect/lease takeover invalidates permit; uncertain initiated outcome is unknown, never another POST. Result uses a NEW scope on live checkout or separately authorized reconciliation.",
+      "Exact session unlock and verified cleanup or destroy on every exit; hard deadline closes handle even if external Promise ignores cancellation, late callbacks cannot reopen it. Audio/PCM/WS lifetime holds no transaction, DB connection, advisory lock or permit."
+    ],
+    "linearization": "Revoke X winning first prevents admission; dispatch S winning first admits a bounded request and revoke waits. Previously admitted remote work can complete after timeout/revoke; no guarantee to recall physical external processing. D09 native single-writer fencing remains separate."
+  },
+  "rlsAndPool": {
+    "policyProposal": {
+      "guc": "messagebox.tenant_id",
+      "installation": "Parameterized set_config(name, canonical server UUID, true) after BEGIN and before tenant SQL; never session SET.",
+      "predicate": "Compare immutable tenant_id canonical text to NULLIF(current_setting(messagebox.tenant_id,true),empty). Missing/empty/malformed noncanonical context matches no tenant without unsafe uuid cast or all-rows fallback.",
+      "coverage": "Every owner tenant table declares ENABLE+FORCE, restrictive tenant USING/WITH CHECK and controlled permissive operation policy. Cover SELECT/INSERT/UPDATE/DELETE/upsert/bulk; keep owning tenant WHERE and same-schema constraints.",
+      "immutability": "Old row tenant and new row tenant must equal the same immutable transaction binding. No in-transaction authority context replacement. Composite owner constraints remain same-schema only.",
+      "exceptions": "Explicit owner-reviewed global control-plane/identity exceptions only; no blanket public schema or platform-admin bypass. Views/partitions/functions require inventory before grant; no runtime direct child partition, owner-executed bypass view, SECURITY DEFINER escape or DDL/TRUNCATE.",
+      "limit": "RLS catches omitted predicates; a compromised runtime able to forge its own DB GUC is outside this extra-barrier guarantee. ACL/security errors stay application-owner responsibility."
+    },
+    "checkout": [
+      "Before exposing scope check session_user=current_user=expected nonprivileged role, no privileged memberships, rolsuper/rolbypassrls/rolcreaterole/rolcreatedb false, and no business-table ownership. Fail closed on unsafe config.",
+      "Verify empty tenant GUC and no advisory locks on own backend. Unexpected contamination destroys checkout rather than accepting stale session state.",
+      "Use one dedicated checked-out client for all transaction and owning-facade SQL; do not call pool.query inside an atomic operation."
+    ],
+    "release": [
+      "Close scope, finish known transaction or destroy; unknown COMMIT remains unknown. Exact dispatch keys unlock once in reverse order; verify own pg_backend_pid holds no advisory locks.",
+      "Bounded RESET ROLE/settings/notifications followed by current/session user, empty tenant and no-lock verification. RESET ALL restores role/database defaults; contaminated default still fails.",
+      "No DISCARD ALL/DEALLOCATE ALL on a reused named-statement-caching pg client without coherent driver support. Preserve prepared statements and prove A->B reuse; full destructive reset means destroy, never private pg cache mutation.",
+      "Timeout/cancel/connection error/unverifiable cleanup destroys exactly once and invalidates handles; drain late query/checkout completions. Never Promise.race then release an active-query connection.",
+      "Shutdown first rejects new scopes/dispatch and makes readiness503, then separately bounded drain/invalidate before pool.end.1000ms bounds each readiness probe, not total pool drain or an audio call."
+    ],
+    "readiness": {
+      "portProposal": "ReadinessPort.check(): Promise<void> in017-owned platform/health/readiness.port.ts.",
+      "provider": "DatabaseModule exports the actual bound readiness provider;017 B2 imports module and removes unavailable fallback under its own lease.",
+      "semantics": "One total1000ms budget includes checkout, runtime-role/sanitation health and a bounded read-only SELECT1, with safe unavailable DomainError. Missing provider, DB outage, unsafe role, timeout or shutdown ->503; liveness remains separate.",
+      "leakPrevention": "A probe timing out while queued must release/destroy a late acquired client without querying; a running probe timeout destroys rather than returning an active-query connection to pool. Timeout/recovery/repeated parallel probes require real021 evidence.",
+      "communication": "Proposal sent to assigned017 and supervisor; exact method remains proposed until confirmed."
+    }
+  },
+  "provisioningAmendmentProposal": {
+    "necessity": "Current compose constructs API/tools DATABASE_URL from POSTGRES_USER; official image creates that role as superuser. That is incompatible with accepted D01 even in local runtime. Startup must reject it rather than claim RLS coverage.",
+    "status": "ROLE_DESIGN_ACCEPTED; exact config/tool paths and serialized writer leases still pending",
+    "roles": [
+      {
+        "name": "messagebox_owner",
+        "attributes": "NOLOGIN NOSUPERUSER NOBYPASSRLS NOCREATEDB NOCREATEROLE",
+        "purpose": "Own only this project's schemas/tables/policies; never API credentials."
+      },
+      {
+        "name": "messagebox_migrator",
+        "attributes": "LOGIN NOSUPERUSER NOBYPASSRLS NOCREATEDB NOCREATEROLE NOINHERIT",
+        "purpose": "Only controlled maintenance tool; explicitly SET ROLE messagebox_owner on its own dedicated connection; runtime has no membership."
+      },
+      {
+        "name": "messagebox_runtime",
+        "attributes": "LOGIN NOSUPERUSER NOBYPASSRLS NOCREATEDB NOCREATEROLE NOINHERIT",
+        "purpose": "Only API/worker application pool; no owner/migrator membership, no CREATE/TEMP/TRUNCATE/policy/role or bypass-function grants."
+      },
+      {
+        "name": "POSTGRES_USER bootstrap admin",
+        "attributes": "Existing official-image cluster initialization identity; superuser acknowledged",
+        "purpose": "Used only by explicit database bootstrap on designated synthetic/project DB; never put in API runtime URL or AppConfig."
+      }
+    ],
+    "configOwnership": [
+      {
+        "paths": [
+          "prog/apps/api/src/platform/config/app-config.ts",
+          "prog/apps/api/src/platform/config/env.schema.ts"
+        ],
+        "owner": "MB4-017",
+        "delta": "Runtime DATABASE_URL only; validate required technical pool limits once accepted. No bootstrap/migration credential in AppConfig."
+      },
+      {
+        "paths": [
+          "prog/.env.example",
+          "prog/compose.yaml"
+        ],
+        "owner": "supervisor-serialized existing015/017 owners",
+        "delta": "Document DATABASE_URL as runtime URL; DATABASE_MIGRATION_URL and DATABASE_BOOTSTRAP_URL only for explicit ephemeral tool invocation. Runtime/migrator passwords via placeholders/env, never printed. POSTGRES_USER credentials stay db/bootstrap; no API fallback."
+      },
+      {
+        "paths": [
+          "prog/Makefile"
+        ],
+        "owner": "MB4-015 under serialized lease",
+        "delta": "Explicit POSIX Docker-only db-bootstrap, db-generate, db-migrate/verify recipes invoking approved tools; no Bash/new service implicit."
+      }
+    ],
+    "exactProposedNewTools": [
+      {
+        "path": "prog/scripts/database/bootstrap-roles.mjs",
+        "need": "Idempotently provision/verify three fixed roles and memberships/DB-level grants on explicitly designated isolated project DB. Read credentials from tool env, use safe parameterized/value-quoted SQL, never dump statements/passwords. Existing mismatched roles/database identity fail closed, no broad ALTER of unrelated roles. Initial bootstrap authority is necessarily privileged and is not advertised as safe runtime."
+      },
+      {
+        "path": "prog/scripts/database/migrate.mjs",
+        "need": "Use DATABASE_MIGRATION_URL in an ephemeral tool connection, SET ROLE owner, then pinned Drizzle migrator on that same connection; never app pool/runtime URL fallback. Exact installed API verified after016."
+      },
+      {
+        "path": "prog/scripts/database/generate-migration.mjs",
+        "need": "Only upon that trigger, deterministic reviewed tool emits required FORCE/minimum grants into the new unapplied migration before review/hash/application. No hand-edited SQL/meta, no mutation of applied files, no empty/demo migration, no wrapper file created now.",
+        "status": "CONDITIONAL_ONLY_NOT_AUTHORIZED_NOW",
+        "trigger": "A real owning *.table.ts delta exists AND inspected frozen016 ORM/kit API plus actual generated SQL prove FORCE RLS/minimum grants cannot be emitted natively.",
+        "evidenceRequired": [
+          "Exact installed ORM/kit versions and source/type locations",
+          "Actual real-delta generated SQL/meta hashes showing missing required DDL",
+          "Coordinator approval of source generator and exact unapplied output paths before extension"
+        ]
+      }
+    ],
+    "sqlPolicy": "No role/table SQL is written now. Proposed bootstrap emits reviewed role/DB-privilege SQL only on exact isolated project DB. Owner table definitions own business policies/DDL. Any needed structural FORCE/grant generator has the explicit real-delta/pinned-evidence trigger above.",
+    "privilegeDetails": "Revoke PUBLIC CREATE on public, TEMP/CREATE on the designated DB and unintended function EXECUTE; grant runtime only CONNECT, explicit own module schema USAGE and needed table DML/sequence usage. No broad default blanket table DML; each generated real table change carries minimal reviewed grants. Restricted role cannot own DB/schema/table or SET ROLE to privileged role.",
+    "generationCaveat": "Current official RLS docs use pgTable.withRLS and do not document FORCE; they are not proof of pinned0.45 APIs. Verify installed ORM/kit source and actual generated SQL after016. If native generation fully supports required DDL, omit the wrapper; otherwise supervisor accepts the deterministic extension or generation remains blocked. No unsupported API guessed.",
+    "noDeltaCurrent": "Product table/generated SQL/meta paths remain absent. NOT_APPLICABLE_NO_SCHEMA_DELTA is an evidence classification, not runtime RLS PASS.",
+    "safetyBoundary": "Provision only exact project synthetic database/resources under future lease; do not discover/read real .env, bind live DB, reset volumes, mutate foreign roles, or perform production maintenance."
+  },
+  "verificationPlan": {
+    "now": "Document/file/path/hash checks only. No product check/build/test/SQL/provider/runtime executed.",
+    "futureStatic": "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -C prog SHELL=/bin/sh check' after015/016/017/019 implementation and exact scope lease.",
+    "futureRunner": "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -C prog SHELL=/bin/sh mb4-http-db-verify F=apps/api/src/platform/database/transaction.spec.ts CASESET=database-real-v1 RUN_ID=mb4-020-db-001 FIXTURE_MANIFEST=.cache/messagebox-v4/MB4-020/mb4-020-db-001/fixture-manifest.json'",
+    "cases": [
+      {
+        "spec": "transaction.spec.ts",
+        "cases": [
+          "Both owner adapters share backend PID/transaction and atomically commit; deterministic second write failure rolls both back.",
+          "Closed/copied/mismatched scope and independently nested transaction denied before owning SQL.",
+          "Two same-version writers give one committed CAS; stale generation leaves no partial owner state.",
+          "Barrier-controlled tenant revoke X versus normal S in both orderings; inverse bind resource orders normalize to identical acquisition.",
+          "Session dispatch S versus transaction revoke X in both orderings; commit before network; fresh result scope; timeout/drop invalidates permit and creates no replay.",
+          "Known precommit failure differs from connection loss during COMMIT; no postcommit signal on rollback/unknown; at most3 approved DB-only attempts."
+        ]
+      },
+      {
+        "spec": "tenant-repository.spec.ts",
+        "cases": [
+          "Own A/B positive access; same external ID independently owned; missing/wrong tenant/actor scope fails closed.",
+          "Actual runtime role SELECT/count/INSERT/UPDATE/DELETE/upsert/bulk omitting app predicate cannot read/write other tenant under ENABLE+FORCE RLS.",
+          "Runtime role cannot TRUNCATE/ALTER policies/SET ROLE owner/migrator/CREATE or reach unapproved view/partition/function; global exceptions explicit.",
+          "UUID, bigint beyond JS safe integer, exact microsecond timestamp ordering, JSONB and NULL retain value; no Number/Date rounding."
+        ]
+      },
+      {
+        "spec": "database.module.spec.ts",
+        "cases": [
+          "Exactly one pool; same physical connection size1 A->B after success/error/savepoint/rollback preserves no tenant/role/locks.",
+          "Named prepared query A then B succeeds correctly after hygiene; contaminated connection destroyed, not recycled.",
+          "Partial session lock acquisition, query cancel/drop, late checkout, exhaustion/reconnect and cleanup failure neither leak locks nor reuse invalid handle.",
+          "1000ms readiness includes queue+query; unavailable DB/unsafe role/shutdown produce503 via017; recovery is observable.",
+          "Shutdown flips readiness first, prevents new checkout/dispatch, closes pool once, bounds existing control requests; audio lifetime holds none."
+        ]
+      }
+    ],
+    "fixtures": "020 owns the three named specs and test-only fixture DDL/assertions.021 owns exact isolated PostgreSQL Docker dispatcher/manifest mechanism. Manifest binds synthetic marker, run-owned database identity, runtime role, table inventory and exact inputs. No ambient DSN/.env, product demo tables or empty migrations. Test DDL lives in reviewed named specs; emitted fixture artifacts only inside approved run directory.",
+    "migrationChecks": "Only with real owner delta: inspect tool SQL/meta hash/schema ownership/ENABLE+FORCE/grants/no cross-schema FK, apply only to synthetic DB, verify repeated migrate has no duplicate effects. No V3 migration parity claim from generator success.",
+    "evidenceDirectoryFuture": "prog/.cache/messagebox-v4/MB4-020/ on local, not created in this preparation",
+    "auditCoverage": {
+      "INT-001": "Foundation A/B DB tests only; full provisioning/admin/cabinet/subaccess parity remains023/025+feature owners.",
+      "OPS-001": "Scalar preservation and actual migration inventory if applicable; V3 001-016 functions/triggers/whole migration mapping remain090+owners.",
+      "TARGET-007": "Opaque current-authority transaction fence, role/RLS/pool and module boundary evidence; subscriptions/media/search/export/iframe fences remain consuming owners."
+    },
+    "futureRunnerStatus": "PROPOSED_NOT_CREATED/NOT_RUN in pinned021 report, not an existing successful command. F selections for the other two named specs use the same accepted dispatcher only after021 finalizes it."
+  },
+  "references": [
+    {
+      "url": "https://www.postgresql.org/docs/18/ddl-rowsecurity.html",
+      "sha256": "683872f580beb11eac64510173eff06237c1e8d44e01571c66fb10b6a5e7b2da",
+      "use": "Owner/superuser bypass, FORCE, whole-table privileges; retrieved through SSH on local."
+    },
+    {
+      "url": "https://www.postgresql.org/docs/18/explicit-locking.html",
+      "sha256": "2c7ed0375df946ee8ec85f82ce6a1b045ad6001ad595ccf52845f709dbead4b5",
+      "use": "Session/transaction locks conflict; session locks survive transaction rollback and are counted; retrieved through SSH."
+    },
+    {
+      "url": "https://www.postgresql.org/docs/18/sql-discard.html",
+      "sha256": "cda8f0bceed3a5477c279fd2ed0285dfa1f17661b73bda33467da21cbee5effa",
+      "use": "DISCARD ALL deallocates server statements and resets lock/session state; outside transaction."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/docker-library/docs/master/postgres/README.md",
+      "sha256": "19960f05c61880ccae3279fecaac650ec0a1d3c3c4953765e263e8411b27d551",
+      "use": "POSTGRES_USER creates superuser; explains current Compose role failure."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/drizzle-team/drizzle-orm-docs/main/src/content/docs/pg/rls.mdx",
+      "sha256": "d0d1233904f1e3c3811adc0277ebce16a1c6ddbd47f3bb03fb355cefb7594db9",
+      "use": "Current unpinned official docs expose RLS/policies/existing roles but no FORCE mention; actual pinned API remains pending."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/brianc/node-postgres/master/packages/pg-pool/index.js",
+      "sha256": "6f304776edaabde2954cbf8c4366fa6d9512bfba0e408e78cc56b3c46c69d058",
+      "use": "Current unpinned official implementation checkout timeout/release-once; verify installed8.x before using APIs."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/brianc/node-postgres/master/packages/pg/lib/client.js",
+      "sha256": "ad6aa93c26b0bf26db1f2ebe74216212790a04c41af5585c63760f9fa8322a32",
+      "use": "Current unpinned driver caches named parsed statements; concrete8.x cleanup APIs pending016."
+    }
+  ],
+  "attempts": {
+    "productChecks": 0,
+    "failedProductChecks": 0,
+    "readOnlyToolNotes": [
+      "rg unavailable on local once; fallback to scoped grep/find.",
+      "Scoped find included absent prog/apps once; absence confirmed; no product runtime attempt.",
+      "orm.drizzle.team/docs/rls HTTP403; guessed official raw path404; GitHub tree discovery succeeded and actual official src/content/docs/pg/rls.mdx fetched.",
+      "node-postgres.com/apis/pool HTTP403; official GitHub source fallback succeeded.",
+      "No same failing check reached three failed executions; counters not reset and no blocked network route bypass attempted."
+    ]
+  },
+  "limitations": [
+    "This report is an implementation proposal, not artifact-ready foundation, DB security PASS, code review acceptance or final task completion.",
+    "Exact four D13-added filenames/class split and role/tooling/config amendment require supervisor confirmation before code.",
+    "Installed frozen016 pg/Drizzle APIs and actual generated FORCE/grants support are unverified; current website APIs cannot substitute.",
+    "Business table/authorization owners, full A/B cabinet parity, outbox durability and non-DB media/native/provider fencing are not implemented here.",
+    "No exact current pool/dispatch/transaction budgets pinned except accepted1000ms readiness; cannot silently adopt scaffold max10.",
+    "All runtime, SQL, build, test, install, provider and live verification NOT_RUN."
+  ],
+  "noticedNotFixed": [
+    "Missing root Playbooks; no unrelated Playbook substituted.",
+    "Owner-deleted legacy apps/drizzle SQL/meta/database files preserved; no restoration/cleanup.",
+    "Current Compose bootstrap superuser URL shared with API/tools requires named serialized amendment before runtime.",
+    "Current Make/config and historical dirty files are untouched."
+  ],
+  "questionsForUser": [],
+  "questionsForCoordinator": [
+    "Confirm exact9-file A/2-file B class split and later source lease after017/019/016.",
+    "Assign accepted-role provisioning/config/migration tool writers/leases and pin concrete pool/time limits/busy error mapping with017/019.",
+    "Generator wrapper only on real owner delta + demonstrated pinned Drizzle gap; no current wrapper/SQL lease requested."
+  ],
+  "nextAction": "Await same-task followup with reviewed exact inputs/scopes/leases. Do not implement, run DB/Docker or advance to another task from this preparation.",
+  "changedPaths": [
+    "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-020.json"
+  ],
+  "memoryUpdated": "Only own execution report; no shared memory/status/plan/registry/dashboard/rules edits.",
+  "inputSnapshot": [
+    {
+      "path": "prog/AGENTS.md",
+      "exists": true,
+      "sha256": "8238291d5d17f7565f19b4fc86ba0f4ded887d0c81bcf617641dab54ee27c1a6"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/tasks/MB4-020.md",
+      "exists": true,
+      "sha256": "5cccd35b214a5d02ddd0db1c3840a97cccf9db6e9993ce2dda7f82454d7492e4"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/brief.md",
+      "exists": true,
+      "sha256": "28fd8b698473afb05667b2667b5a8e3e1e8f142f7652c5ab8bef1d6da6f78324"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/owner-rules.md",
+      "exists": true,
+      "sha256": "f953a4ac70d23cbfffe2397e2d1d871192e6a35938d00ef96086722fd1ab8fa1"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/implementation-foundation.md",
+      "exists": true,
+      "sha256": "edc097460b1b2fc3271529095981c728e651d66597cfa941c3278d831945c873"
+    },
+    {
+      "path": "prog/memory/decisions/0067-messagebox-tenant-isolation-design.md",
+      "exists": true,
+      "sha256": "49072160d7b98619e37627b81dba8a28a9617501f7d4fcb2e2bdfce7dee1a110"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/decision-records/tenant-isolation-design.md",
+      "exists": true,
+      "sha256": "4ee9405e985d3f2d27a4fb291763f06aa26296f924cf5d3332831a6bfe644753"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-003.json",
+      "exists": true,
+      "sha256": "398a02cc5ea3abde3fbe3f29b5984e9c3cf217faee214f3a048ca6300a226d2d"
+    },
+    {
+      "path": "prog/memory/decisions/0067-messagebox-module-boundaries.md",
+      "exists": true,
+      "sha256": "5799abbf2c9a9233d7ab7eef037694f01143ff9557e5e57b8071576cb2cd4a06"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/decision-records/module-boundaries.md",
+      "exists": true,
+      "sha256": "5af9f16c3105aaa911a12391ad17c81ef48a7084985f4b69837c6bedda434bea"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-013.json",
+      "exists": true,
+      "sha256": "d5d8e968fc2e7acab61771d538c5d645926f39e970a60abbae6f14e9040d12ac"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-016.json",
+      "exists": true,
+      "sha256": "4a17f612ca0964278f7b8cf89bb2f368cd8e89aa9adc7199b1f0746c95b89471"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-017.json",
+      "exists": true,
+      "sha256": "e6f6052e47dd4642f6ef3076f50d148dafdd73a90af2280b933e20817d539b01"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-019.json",
+      "exists": true,
+      "sha256": "a4a3c3851d1265f3a45463f92b7af484ed41790103dfa3dd0c917fff120f20b2"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/decision-records/nfr.md",
+      "exists": true,
+      "sha256": "70cfc484429a0b6fbfe2f12e4eaae1ad0529a0b5d664938b1c2240858b9cbdbb"
+    },
+    {
+      "path": "prog/compose.yaml",
+      "exists": true,
+      "sha256": "d4e6070e93630ecf14db076daddd7332a8e85a479b60474353a2eec8cfe848f1"
+    },
+    {
+      "path": "prog/Makefile",
+      "exists": true,
+      "sha256": "dcc3ca0a7112d44703d73fd6985d7b7a4bf5e25e9f7c3cc9fff45786cf12d6cc"
+    },
+    {
+      "path": "prog/.env.example",
+      "exists": true,
+      "sha256": "dd3de54345befe306232b42531d90e14de3dc4ffdaca82d8fc45ab2833c1243f"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-021.json",
+      "exists": true,
+      "sha256": "ef187f6aa129101e13b539827a64a46de42a2ccdc7f7fb94002f61bf5f075163"
+    }
+  ],
+  "targetSnapshot": [
+    {
+      "path": "prog/apps/api/src/platform/database/transaction-runner.ts",
+      "exists": false,
+      "sha256": null
+    },
+    {
+      "path": "prog/apps/api/src/platform/database/transaction-scope.ts",
+      "exists": false,
+      "sha256": null
+    },
+    {
+      "path": "prog/apps/api/src/platform/database/transaction.ts",
+      "exists": false,
+      "sha256": null
+    },
+    {
+      "path": "prog/apps/api/src/platform/database/tenant-repository.ts",
+      "exists": false,
+      "sha256": null
+    },
+    {
+      "path": "prog/apps/api/src/platform/database/transaction-runner.adapter.ts",
+      "exists": false,
+      "sha256": null
+    },
+    {
+      "path": "prog/apps/api/src/platform/database/advisory-lock.adapter.ts",
+      "exists": false,
+      "sha256": null
+    },
+    {
+      "path": "prog/apps/api/src/platform/database/transaction.spec.ts",
+      "exists": false,
+      "sha256": null
+    },
+    {
+      "path": "prog/apps/api/src/platform/database/tenant-repository.spec.ts",
+      "exists": false,
+      "sha256": null
+    },
+    {
+      "path": "prog/apps/api/src/platform/database/database.module.spec.ts",
+      "exists": false,
+      "sha256": null
+    },
+    {
+      "path": "prog/apps/api/src/platform/database/database.module.ts",
+      "exists": false,
+      "sha256": null
+    },
+    {
+      "path": "prog/apps/api/drizzle.config.ts",
+      "exists": false,
+      "sha256": null
+    }
+  ],
+  "preparationChecks": {
+    "pinnedD01D13": "PASS",
+    "allNamedProductPathsAbsent": true,
+    "milestoneFileCounts": [
+      9,
+      2
+    ],
+    "reportJsonAndWhitespace": "PASS; actual independent post-write structural/snapshot checks recorded below"
+  },
+  "recordedAt": "2026-11-09T17:00:13.416027+00:00",
+  "delegatedAcceptance": {
+    "decisionMaker": "supervisor /root",
+    "source": "Same-task message /root -> /root/implement_mb4_020,2026-11-09; no transport message ID supplied",
+    "accepted": [
+      "Runtime/migration/admin DB role separation",
+      "Bounded database readiness"
+    ],
+    "conditions": [
+      "Verify actually installed pinned Drizzle after016 before FORCE RLS API/DDL choice.",
+      "Do not create speculative generator wrapper or empty migration; conditional amendment only after real owner table delta and evidenced generator gap."
+    ],
+    "notAcceptedByInference": [
+      "Exact extra source filenames/class split",
+      "New bootstrap/migration/generator tool file leases",
+      "Product implementation/runtime/DB operations in this preparation"
+    ]
+  },
+  "codeLeasePlan": {
+    "A": "9 named files: four D13 port/adapter additions + original transaction.ts/tenant-repository.ts + three requested specs; exact names below await confirmation.",
+    "B": "2 named files: database.module.ts and drizzle.config.ts;017 owns app.module.ts readiness integration.",
+    "R": "Separate serialized role/config/tooling amendment; accepted role design does not grant these file leases.",
+    "C": "No product table delta now: NOT_APPLICABLE_NO_SCHEMA_DELTA. Real owner delta -> pinned generator verification -> conditional FORCE/grant extension -> serialized actual SQL/meta only."
+  },
+  "checks": {
+    "documentary": [
+      {
+        "name": "verified local root",
+        "result": "PASS"
+      },
+      {
+        "name": "report only write scope",
+        "result": "PASS"
+      },
+      {
+        "name": "preparation not product acceptance",
+        "result": "PASS"
+      },
+      {
+        "name": "milestone counts9/2",
+        "result": "PASS"
+      },
+      {
+        "name": "11 unique exact product paths",
+        "result": "PASS"
+      },
+      {
+        "name": "product paths remain absent",
+        "result": "PASS"
+      },
+      {
+        "name": "three meaningful specs only",
+        "result": "PASS"
+      },
+      {
+        "name": "generator conditional and not authorized now",
+        "result": "PASS"
+      },
+      {
+        "name": "no schema delta migration correctly NA",
+        "result": "PASS"
+      },
+      {
+        "name": "runtime not run",
+        "result": "PASS"
+      },
+      {
+        "name": "no extra children",
+        "result": "PASS"
+      },
+      {
+        "name": "prepared021 runner not presented as done",
+        "result": "PASS"
+      },
+      {
+        "name": "input pin prog/memory/decisions/0067-messagebox-tenant-isolation-design.md",
+        "result": "PASS"
+      },
+      {
+        "name": "input pin prog/memory/plans/0067-messagebox-v4/decision-records/tenant-isolation-design.md",
+        "result": "PASS"
+      },
+      {
+        "name": "input pin prog/memory/decisions/0067-messagebox-module-boundaries.md",
+        "result": "PASS"
+      },
+      {
+        "name": "input pin prog/memory/plans/0067-messagebox-v4/decision-records/module-boundaries.md",
+        "result": "PASS"
+      },
+      {
+        "name": "input pin prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-013.json",
+        "result": "PASS"
+      },
+      {
+        "name": "input pin prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-021.json",
+        "result": "PASS"
+      },
+      {
+        "name": "UTF8/newline/no trailing whitespace",
+        "result": "PASS"
+      },
+      {
+        "name": "scoped git diff --check",
+        "result": "PASS"
+      },
+      {
+        "name": "022 savepoint seam uses same client, child scope and inherited deadline with no commit claim",
+        "result": "PASS"
+      }
+    ],
+    "checkedAt": "2026-11-09T17:02:09.710167+00:00",
+    "scopedGitCommand": "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && git -C prog diff --check -- memory/plans/0067-messagebox-v4/execution-run/results/MB4-020.json'",
+    "note": "Untracked report additionally validated directly; no product/runtime checks."
+  }
+}

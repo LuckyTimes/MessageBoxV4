@@ -1,0 +1,121 @@
+{
+  "task": "MB4-025",
+  "stage": "M2_HTTP_FAULT_COMPONENT_ACCEPTED_ORDERED_RACES_PENDING",
+  "reportSha256": "45d4f39533b903ce967c40c1dfb4487bd0f31cfe3ac4939ac036a260ceda81f7",
+  "references": 69,
+  "mismatches": [],
+  "currentCases": 32,
+  "quality": {
+    "command": "ssh taskstree-local quoted cd root && make -C prog SHELL=/bin/sh mb4-api-check",
+    "exitCode": 0,
+    "productionTypes": "PASS",
+    "testTypesAtInitialSnapshot": "PASS",
+    "wholeApiLintAtInitialSnapshot": "PASS",
+    "before": {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/ssh-resume-20261111/MB4-025-m2-quality-before.json",
+      "sha256": "a8fe9205497fe0fb54c7c08a8f39bebd2618c6801089bd5e818f710edc11eb4b",
+      "files": 398
+    },
+    "laterSourceDelta": [
+      "prog/apps/api/test/fixtures/membership-self-mutation.ts",
+      "prog/apps/api/test/integration/membership-self-mutation.spec.ts"
+    ],
+    "laterDeltaScope": "Only two test files corrected status/setup and added actual-created account test, then scopedformatter/lintPASS for both; no production source delta.",
+    "finalTestTypes": {
+      "command": "make -C prog -f Makefile -f .cache/messagebox-v4/MB4-025/ssh-resume-20261111/m2-verification.mk SHELL=/bin/sh mb4025-m2-test-types",
+      "exitCode": 0,
+      "status": "PASS",
+      "scope": "One supplemental existingRUN test-tsc only, no new wholeprod/lint/build run claimed"
+    }
+  },
+  "build": {
+    "command": "ssh taskstree-local quoted cd root && make -C prog SHELL=/bin/sh mb4-api-build",
+    "exitCode": 0,
+    "status": "PASS",
+    "repeats": 0,
+    "scope": "Compiled once after production freeze; subsequent edits only test code/data."
+  },
+  "acceptanceMatrix": [
+    {
+      "criterion": "Own password end-to-end",
+      "status": "PASS",
+      "evidence": "HTTP real login->self password commit; oldsession/oldpassword401, newpasswordlogin200; exact safe response/cookie and persisted credential/auth/session/audit/intent."
+    },
+    {
+      "criterion": "Own name-only session preservation",
+      "status": "PASS",
+      "evidence": "HTTP config2 namechanged; no cookieheader, sessionVersion1 and credential/auth/memberrev1; restore200."
+    },
+    {
+      "criterion": "Self disable and owner safety",
+      "status": "PASS",
+      "evidence": "With secondowner disable200+sessionrevoked; soleowner409 no effects; two independently logged-in actualowners200/409 and one persistedeligibleowner."
+    },
+    {
+      "criterion": "Self role authority change",
+      "status": "PASS",
+      "evidence": "Actual nonowneradmin→manager selfrole, membershiprev2, credential/authrev1, exactcurrent session revoked/cookiecleared."
+    },
+    {
+      "criterion": "Current version race and stale replay",
+      "status": "PASS",
+      "evidence": "Two same originalcredential/version requests one200 onefailure, onecredential/intent/audit effect; name-only stale replay409 no added writes."
+    },
+    {
+      "criterion": "Auth/transport/role negatives",
+      "status": "PASS",
+      "evidence": "Wrong Origin/CSRF/Bearer/duplicatecookie/manager denied with no selfwrite/cookieclear."
+    },
+    {
+      "criterion": "Actual production additional-access bootstrap",
+      "status": "PASS",
+      "evidence": "HTTP actual POST tenant_admin create with selected[] -> returnedid/noownergrant -> login by exact createdemail/password -> actualprincipal -> own nameedit200 and restore200; no manualpolicyrow for createdaccount."
+    },
+    {
+      "criterion": "Actual SQL/audit/session failure atomicity",
+      "status": "PASS",
+      "evidence": "Faultspec4 actualtable triggers scoped to unique tenant at credential/intent/audit/revoke. Audit raises recoverable22012 and strictworkflowrollsback; allbeforestate/oldcredential/currentauthenticatedmember preserved."
+    },
+    {
+      "criterion": "Known versus unknown COMMIT publication",
+      "status": "PASS",
+      "evidence": "Actualdeferred23505 rejects and state rollback; actual COMMIT thenECONNRESET givesCommitUnknownError with persistedoneeffect and takeResultnevercalled; noautomatic replay."
+    },
+    {
+      "criterion": "Changed nonself/create regression",
+      "status": "PASS",
+      "evidence": "Existing11sourcecomponentHTTPcases with actualrouting/selfservice/config and unchanged assertions."
+    },
+    {
+      "criterion": "Ordered revoke/suspend races",
+      "status": "PENDING_NEXT_025_STAGE",
+      "evidence": "Current revoked-before-request case passes, but two explicit T10 orderings and platform suspend pipeline not yet in this bundle."
+    },
+    {
+      "criterion": "Own source/runtime provenance",
+      "status": "PASS",
+      "evidence": "Three final run static closures unchanged; rootcompiledsrc/dist/contracts/migrations/fixturesbefore/after snapshots identical. Final test-tscPASS."
+    },
+    {
+      "criterion": "Existing initialowner evidence linkage",
+      "status": "RETAINED_FOR_COORDINATOR_LINKAGE",
+      "evidence": "025 mutation source does not modify initialowner port/schema; exact024/023 owning foundation proof remains to link in final025matrix without declaring full024done."
+    },
+    {
+      "criterion": "Downstream paired editor/revoke consumers/browser",
+      "status": "OWNED_DOWNSTREAM",
+      "evidence": "032combinedIdentity+Access,029stream/media,069browser not a blanketreversefulltask gate on025; no browser/live claims."
+    }
+  ],
+  "review": "Reviewed finite workflow: actual original-proof027 permission before same-scope identity receipt, mandatory staged audit, exact026poststate/session; one-shot staged output exposed only by UseCase after awaited acknowledged020commit. Unknown/definite errors delete staged output, no success/cookie speculation.",
+  "fullTaskDone": false,
+  "remainingOwn": [
+    "Ordered actualHTTP logout/selfmutation before/after T10 and real tenant suspend route/port barrier cases, planned next exact2testpaths perroot.",
+    "Final initialowner owning evidence adoption and full025acceptance matrix review, not full024 prerequisite."
+  ],
+  "nonClaims": [
+    "No full025done yet.",
+    "No rootcompiledunknownCOMMIT networkfault HTTPstatus claim: actualsourceUseCase unknownCOMMITno-publication proved, ordinaryerrorfilterpolicy reused.",
+    "No actualgateway/browser/realtime/media/provider/cutover evidence."
+  ]
+}

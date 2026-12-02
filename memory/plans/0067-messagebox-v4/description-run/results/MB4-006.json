@@ -1,0 +1,159 @@
+{
+  "taskId": "MB4-006",
+  "authorAgent": "/root/describe_mb4_006",
+  "requestedModel": "gpt-6-astra",
+  "requestedEffort": "ultra",
+  "actualModelAttestation": "not_available",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "changedFiles": [
+    "prog/memory/plans/0067-messagebox-v4/tasks/MB4-006.md",
+    "prog/memory/plans/0067-messagebox-v4/description-run/results/MB4-006.json"
+  ],
+  "artifactSha256": {
+    "prog/memory/plans/0067-messagebox-v4/tasks/MB4-006.md": "8db804c4820a825667d470bb940f8b8828d805561254b0dcabbd10f1e1126b1c"
+  },
+  "checks": [
+    {
+      "name": "host_and_cwd",
+      "status": "PASS",
+      "details": {
+        "host": "vladimir-CompName",
+        "cwd": "/home/vladimir/Documents/MessageBoxV4+"
+      }
+    },
+    {
+      "name": "required_sections",
+      "status": "PASS",
+      "details": [
+        "Goal",
+        "Scope",
+        "Constraints",
+        "Done when"
+      ]
+    },
+    {
+      "name": "id_title_implementation_status",
+      "status": "PASS",
+      "details": {
+        "id": "MB4-006",
+        "title": "Утвердить границу и дистрибуцию SDK",
+        "status": "awaiting_decision"
+      }
+    },
+    {
+      "name": "immutable_traceability",
+      "status": "PASS",
+      "details": {
+        "dependencies": [
+          "MB4-005"
+        ],
+        "requirements": [
+          "FR-018",
+          "FR-025"
+        ],
+        "capabilities": [
+          "INT-010",
+          "TARGET-005"
+        ],
+        "decisionId": "D04"
+      }
+    },
+    {
+      "name": "audit_criterion_INT-010",
+      "status": "PASS",
+      "details": {
+        "preserved_verbatim": true,
+        "report": "audit/04-integration-security.md"
+      }
+    },
+    {
+      "name": "audit_criterion_TARGET-005",
+      "status": "PASS",
+      "details": {
+        "preserved_verbatim": true,
+        "report": "audit/06-target-prog.md"
+      }
+    },
+    {
+      "name": "local_markdown_links",
+      "status": "PASS",
+      "details": {
+        "count": 10,
+        "missing": []
+      }
+    },
+    {
+      "name": "future_write_paths",
+      "status": "PASS",
+      "details": {
+        "paths": [
+          "memory/decisions/0067-messagebox-sdk-distribution.md",
+          "memory/plans/0067-messagebox-v4/decision-records/sdk-distribution.md"
+        ],
+        "marked_future_and_absent": true
+      }
+    },
+    {
+      "name": "document_whitespace",
+      "status": "PASS",
+      "details": {
+        "trailing_whitespace": false,
+        "final_newline": true
+      }
+    },
+    {
+      "name": "authorization_and_future_evidence",
+      "status": "PASS",
+      "details": {
+        "implementation_authorized": false,
+        "D04_accepted": false,
+        "product_tests_run": false
+      }
+    },
+    {
+      "name": "registry_unchanged",
+      "status": "PASS",
+      "details": {
+        "sha256": "95f65fea9b8c47c44611cc5f4d17d28ec50dddabd6fe9d4de0a9d518c93e1068"
+      }
+    },
+    {
+      "name": "scoped_git_diff_check",
+      "status": "PASS",
+      "details": {
+        "command": "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && git -C prog diff --check -- memory/plans/0067-messagebox-v4/tasks/MB4-006.md'",
+        "exitCode": 0,
+        "stdout": "",
+        "stderr": "",
+        "limitation": "Git whitespace gate does not cover untracked files; separate document_whitespace check covers the current file."
+      }
+    },
+    {
+      "name": "result_json_and_artifact_integrity",
+      "status": "PASS",
+      "details": {
+        "json_parsed": true,
+        "changedFiles_match_authorized_scope": true,
+        "artifact_sha256_verified": true,
+        "self_hash_excluded": true
+      }
+    }
+  ],
+  "limitations": [
+    "This is description authoring only. Implementation remains awaiting_decision; D04 and D03 were not accepted.",
+    "The external system, IdP and SDK target runtimes are not yet selected; the text specifies inputs and approval gates without choosing them.",
+    "Both future D04 WRITE paths are proposed and absent. No ADR or decision record was created.",
+    "the-playbook-v3.md and the-playbook-v3.1.md are absent in the target root; no foreign playbook was used.",
+    "V3 evidence was taken from the assigned static audits; source files and runtime were not re-inspected, and no product or Docker/DB/test commands ran.",
+    "Product browser/package harness targets are not established here; future verification depends on MB4-015/MB4-021 and the separately authorized implementation.",
+    "Requested model and effort are recorded; actual model attestation is not available.",
+    "The result JSON does not hash itself; artifactSha256 covers the authored task document."
+  ],
+  "proposals": [
+    "Compare browser SDK workspace package plus server API/reference against separate artifact distribution; add a dedicated server package only for a confirmed integrator requirement.",
+    "Use the two existing proposed D04 paths as one decision and its evidence appendix, with exact owner-approved revision and D03 reference.",
+    "Define runtime requirements, public lifecycle/error/security tables and version compatibility before MB4-009 and MB4-087; concrete signatures and package imports require the recorded decision.",
+    "If D04 selects distribution inconsistent with the existing MB4-087 package path, coordinate the future scope separately without changing tasks.json in this run."
+  ]
+}

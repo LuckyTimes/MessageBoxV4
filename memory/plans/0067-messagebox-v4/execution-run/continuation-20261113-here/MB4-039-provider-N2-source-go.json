@@ -1,0 +1,101 @@
+{
+  "task": "MB4-039",
+  "at": "2026-11-14T02:15:26.346612+00:00",
+  "status": "N2A_SOURCE4_THEN_N2B_SOURCE9_TARGETED_QUALITY_GO_NO_RUNTIME",
+  "N1accepted": {
+    "path": "prog/memory/plans/0067-messagebox-v4/execution-run/continuation-20261113-here/MB4-039-provider-N1-acceptance.json",
+    "logicalActualPASS": 44,
+    "focusedRuntimeSha256": "6b95330637134c977c0dc76c25ddf3606fb67af6ba2ed53f355abdb65d500536",
+    "rootFocusedRefsVerified": 9,
+    "rootFocusedActualAssertionMatched": true,
+    "rootCurrentClosurePinsVerified": 1234,
+    "failures": "Originalraw18FAIL preserved; no43greenreruns; timingbarrier qualification explicit."
+  },
+  "N2A": {
+    "paths": [
+      "apps/api/test/fixtures/provider-receipt-native-child.mjs",
+      "apps/api/test/fixtures/provider-receipt-native-client.ts",
+      "apps/api/test/fixtures/provider-receipt-native-hooks.mjs",
+      "apps/api/test/fixtures/provider-receipt-closure.ts"
+    ],
+    "mechanisms": [
+      "CAS: wrap realownerinstance.storeWatermark pause AFTERrealpriorread BEFOREoriginalSQL; originalargs/result unchanged; actualownrow fixture-admin competingwrite explicitlyunfenced storagefault, notnormalappconcurrency. Pause/release<=1500ms/finallyclose.",
+      "Atomicrollback: invoke realoriginalstoreWatermark then realSELECT1/0 in sameactualscope connection BEFOREhint. SQLSTATE22012=>HTTP500INTERNAL_ERROR, persistentWM/hint state unchanged/freshsignedretry; accuratelyreport faultbetweenwrites, no claimhintwasinsertedbeforefault.",
+      "Heldproof: actualauthenticate proof keptprivate childmemory beforetransaction; afteractualblock/reopen, plan→runner→observe uses SAMEproof andactualcurrentownerchecks. No reauthentication/DTOauthority/forgedscope.",
+      "Closedonce controls exactknownconfiguredown tenant/account/canonicalpeer; no arbitrarySQL/eval/providerkeys sentback, no extra futureN3lock/drop hooks. Unarmed wrappers transparent; originalmethodrestored/releasedallpaths."
+    ]
+  },
+  "N2B": {
+    "paths": [
+      "apps/api/test/fixtures/provider-receipt-fixture.ts",
+      "apps/api/test/fixtures/provider-receipt-effects.ts",
+      "apps/api/test/fixtures/provider-receipt-seed.ts",
+      "apps/api/test/fixtures/provider-receipt-boundary.ts",
+      "apps/api/test/fixtures/provider-receipt-storage-support.ts",
+      "apps/api/test/fixtures/provider-receipt-closure.ts",
+      "apps/api/test/integration/provider-receipt-state.spec.ts",
+      "apps/api/test/integration/provider-receipt-boundary.spec.ts",
+      "apps/api/test/integration/provider-receipt-projection.spec.ts"
+    ],
+    "cases": [
+      "duplicate equal max no observedAt/hint change",
+      "lower max no observedAt/hint change",
+      "higher max advances once with server observedAt",
+      "cross tenant/account/peer namespace isolated",
+      "legacy pairedNULL equal/lower remains unknown",
+      "legacy pairedNULL strictlyhigher adopts provenance",
+      "new active epoch permits own lower max reset",
+      "stored higher epoch fails safely",
+      "same epoch different nonnull native fingerprint fails safely",
+      "CAS previous-null conflict cannot overwrite inserted winner",
+      "CAS existing previous provenance/max mismatch rolls back without hint",
+      "watermark and hint transaction failure rollback together",
+      "actual local admin block archived owning route increments epoch and stages audit once",
+      "actual local admin reopen nonarchived route increments epoch",
+      "block nonarchived route denied",
+      "reopen archived or disabledaccount denied",
+      "stale subject version denied",
+      "stale generation/account generation/epoch denied",
+      "same command replay returns historical applied and current state separately",
+      "old command replay after intervening block/reopen preserves original outcome",
+      "same command key different digest denied after intervening commands",
+      "fresh ACL/admin revoke denies replay",
+      "foreign subject/account route denied",
+      "opaque conversation externalId cannot substitute actual Telegram identity peer",
+      "signed preblock body denied after block/reopen even ifaccount generation unchanged",
+      "issued preblock proof cannot escape current epoch revalidation",
+      "epoch overflow denied no effects",
+      "admin boundary actions visible via actual audit schema",
+      "outbound direct peer-prefixed native message ID below/equalmax produces read",
+      "nativepeer differs opaqueconversationexternalId and still projects",
+      "native message ID abovemax remainsnull",
+      "inbound/group/channel/otherprovider remainsnull",
+      "numeric JSON peer or wrong messenger/null identity remainsnull without losing history",
+      "malformed/negative/leadingzero/outofrange native message ID remainsnull",
+      "legacyNULL provenance remainsnull",
+      "blocked epoch hides old fact",
+      "reopened epoch hides prior fact",
+      "native logical identity rotation hides old fact",
+      "credential rotation alone preserves historicalfact",
+      "disabled/archived account retains allowed history receipt",
+      "provider fact leaves sendstatus/localreceipt/unread unchanged",
+      "H/cutoff/ACL still controls receipt-bearing message visibility",
+      "history pagination/order/cursor remains coherent with provider_read nullable field"
+    ],
+    "expected": {
+      "state": 12,
+      "boundary": 16,
+      "projection": 15
+    },
+    "constraints": [
+      "OnlyafterN2Asource/types/lintPASS+itsimmutable report; preapproved sourcephaseB maycontinuewithoutanotherrootroundtrip. Returnstage reports and finalcurrent-sourcehashes together.",
+      "Preserve N1fixture/helper key ordering andexistingsemantics; newactualsecondtenant/extra routes in explicitneeded setup BEFOREchildstart, not silently moving existingfirst5keyindices or resetting oldtests' authorities.",
+      "Actual local admin cookie/CSRF/currentresource publisher, routearchive fromfiniteowningfixture facts (no claimgeneralarchiveworkflow implemented), current nativepeer≠opaqueconversationID.",
+      "Realearlyreceipt/monotonic/legacyunknown/currentepoch+identity/history/status/unread/cursor semantics, actualSQL/CAS/faults, no fakeproofs/ORMreturns.",
+      "AllownfinitecandidateIDs tracked beforeanyriskyawait, actualcleanup42accounting/global4/ownbootstrap+ratekeys; newsecondtenant principals neednotlogin if onlyprovider service auth, no hidden budgetgrowth."
+    ]
+  },
+  "quality": "Eachstage<=10exactsourcepaths andtargetedMakeDocker testtypes+strictlint; no production/API/DBschema/canonicalchanges/build/runtime/seedingyet. If newexactpathneeded proposeboundedamendment first. StageN2A report sourcehashes intentionallylatermodifiedbyN2B mustbequalified historical, finalcurrent allsources explicit.",
+  "authBudget": "N1actual6bootstrap/login. N2threechildren2each planned6 =>12, futureN3twochildren3each6=>18<=30/15min; countfailedallocations too, neverresetcap/increasebound. Keep5stestbounds/DB5000/lock1000/capture1000.",
+  "next": "Rootreview final N2source then separatelyauthorize actualstate12→boundary16→projection15 sequentialruns. No44provider/B59/list21greenreruns."
+}

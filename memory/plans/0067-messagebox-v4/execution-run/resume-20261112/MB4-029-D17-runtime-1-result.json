@@ -1,0 +1,309 @@
+{
+  "task": "MB4-029",
+  "status": "D17_FIRST_RUNTIME_FAIL_15_PASS_2_FAIL_STOPPED_NO_CORRECTION_RETRY",
+  "at": "2026-11-12T12:25:24.860299+00:00",
+  "agent": "/root/mb4_029",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "sshHost": "taskstree-local",
+  "shell": "/bin/sh",
+  "login": false,
+  "go": {
+    "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-029-D17-runtime-go.json",
+    "sha256": "3b0fdafd9ec176c6b67c705187ea97be00a83b55fea5afad679c27ea5ee67a3e",
+    "bytes": 3397
+  },
+  "command": "make -C prog SHELL=/bin/sh test F=apps/api/test/integration/revocation-http.spec.ts TASK_ID=MB4-029 RUN_ID=resume-d-http-20261112-1 SEED=MB4-D10-1",
+  "result": {
+    "selectedCases": 17,
+    "executedCases": 17,
+    "passedCases": 15,
+    "failedCases": 2,
+    "skippedCases": 0,
+    "rawChildExitCode": 1,
+    "classification": {
+      "status": "FAIL",
+      "reason": "invalid/incomplete execution"
+    },
+    "status": "FAIL",
+    "reason": "Nonzero, incomplete, skipped or inconsistent execution",
+    "sourceDrift": [],
+    "startedAt": "2026-11-12T12:23:51.819Z",
+    "finishedAt": "2026-11-12T12:24:14.807Z"
+  },
+  "makeExit": 2,
+  "cases": [
+    {
+      "name": "exposes only current manager own Identity version without directory authority",
+      "status": "passed",
+      "durationMs": 446.4913080000001,
+      "failureMessages": []
+    },
+    {
+      "name": "exposes only current supervisor own Identity version without directory authority",
+      "status": "passed",
+      "durationMs": 587.8425729999999,
+      "failureMessages": []
+    },
+    {
+      "name": "revokes uppercase own tenant_admin ID and all old sessions while preserving password and owner fields",
+      "status": "passed",
+      "durationMs": 1047.2844250000003,
+      "failureMessages": []
+    },
+    {
+      "name": "revokes uppercase own manager ID and all old sessions while preserving password and owner fields",
+      "status": "passed",
+      "durationMs": 923.6698669999996,
+      "failureMessages": []
+    },
+    {
+      "name": "revokes only an authorized same-tenant target while actor and B remain valid",
+      "status": "passed",
+      "durationMs": 959.901629,
+      "failureMessages": []
+    },
+    {
+      "name": "keeps owner and foreign or missing targets indistinct to an ineligible administrator",
+      "status": "passed",
+      "durationMs": 644.2633329999999,
+      "failureMessages": []
+    },
+    {
+      "name": "rejects bearer shadowing, missing cookie and browser-selected authority fields",
+      "status": "passed",
+      "durationMs": 268.85547399999996,
+      "failureMessages": []
+    },
+    {
+      "name": "rejects missing or another session CSRF without committing revocation",
+      "status": "passed",
+      "durationMs": 538.3031339999998,
+      "failureMessages": []
+    },
+    {
+      "name": "rejects a wrong Origin without clearing the current session cookie",
+      "status": "passed",
+      "durationMs": 273.88407000000007,
+      "failureMessages": []
+    },
+    {
+      "name": "uses Identity CAS so stale and duplicate parallel requests cannot revoke later versions",
+      "status": "passed",
+      "durationMs": 533.8775989999995,
+      "failureMessages": []
+    },
+    {
+      "name": "commits activation before an actually blocked revoke and then denies the old session",
+      "status": "passed",
+      "durationMs": 615.327781,
+      "failureMessages": []
+    },
+    {
+      "name": "rejects an old prepared password proof when revoke commits first but permits a fresh login",
+      "status": "passed",
+      "durationMs": 867.7966319999996,
+      "failureMessages": []
+    },
+    {
+      "name": "rolls back real poststate-sql failure and permits an unarmed stable-version retry",
+      "status": "failed",
+      "durationMs": 329.3401190000004,
+      "failureMessages": [
+        "AssertionError: expected 500 to be 503 // Object.is equality\n    at denied (/workspace/apps/api/test/fixtures/revocation-http-auth.ts:209:27)\n    at /workspace/apps/api/test/integration/revocation-http.spec.ts:215:11\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file:///workspace/node_modules/.pnpm/vitest@5.0.5_@types+node@26.6.6_jsdom@27.0.1_vite@8.3.5_@types+node@26.6.6_esbuild@0.28.2_tsx@4.23.15_/node_modules/vitest/dist/chunks/run.BPv-BBRv.js:2801:20"
+      ]
+    },
+    {
+      "name": "rolls back real audit-sql failure and permits an unarmed stable-version retry",
+      "status": "passed",
+      "durationMs": 363.15895400000045,
+      "failureMessages": []
+    },
+    {
+      "name": "requires the original stored CSRF after the fifth genuine poststate receipt check",
+      "status": "failed",
+      "durationMs": 5001.333229,
+      "failureMessages": [
+        "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".\n    at task (file:///workspace/node_modules/.pnpm/vitest@5.0.5_@types+node@26.6.6_jsdom@27.0.1_vite@8.3.5_@types+node@26.6.6_esbuild@0.28.2_tsx@4.23.15_/node_modules/vitest/dist/chunks/run.BPv-BBRv.js:2700:43)\n    at Object.<anonymous> (file:///workspace/node_modules/.pnpm/vitest@5.0.5_@types+node@26.6.6_jsdom@27.0.1_vite@8.3.5_@types+node@26.6.6_esbuild@0.28.2_tsx@4.23.15_/node_modules/vitest/dist/chunks/run.BPv-BBRv.js:2717:16)\n    at Object.<anonymous> (file:///workspace/node_modules/.pnpm/vitest@5.0.5_@types+node@26.6.6_jsdom@27.0.1_vite@8.3.5_@types+node@26.6.6_esbuild@0.28.2_tsx@4.23.15_/node_modules/vitest/dist/chunks/run.BPv-BBRv.js:2486:28)\n    at chain (file:///workspace/node_modules/.pnpm/vitest@5.0.5_@types+node@26.6.6_jsdom@27.0.1_vite@8.3.5_@types+node@26.6.6_esbuild@0.28.2_tsx@4.23.15_/node_modules/vitest/dist/chunks/run.BPv-BBRv.js:1870:14)\n    at /workspace/apps/api/test/integration/revocation-http.spec.ts:221:1\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async VitestModuleEvaluator._runInlinedModule (file:///workspace/node_modules/.pnpm/vitest@5.0.5_@types+node@26.6.6_jsdom@27.0.1_vite@8.3.5_@types+node@26.6.6_esbuild@0.28.2_tsx@4.23.15_/node_modules/vitest/dist/module-evaluator.js:261:4)\n    at async VitestModuleRunner.directRequest (file:///workspace/node_modules/.pnpm/vite@8.3.5_@types+node@26.6.6_esbuild@0.28.2_tsx@4.23.15/node_modules/vite/dist/node/module-runner.js:1281:59)\n    at async VitestModuleRunner.cachedRequest (file:///workspace/node_modules/.pnpm/vite@8.3.5_@types+node@26.6.6_esbuild@0.28.2_tsx@4.23.15/node_modules/vite/dist/node/module-runner.js:1188:73)\n    at async VitestModuleRunner.import (file:///workspace/node_modules/.pnpm/vite@8.3.5_@types+node@26.6.6_esbuild@0.28.2_tsx@4.23.15/node_modules/vite/dist/node/module-runner.js:1143:10)"
+      ]
+    },
+    {
+      "name": "requires actual database-clock session expiry at the final awaited receipt boundary",
+      "status": "passed",
+      "durationMs": 3350.6495000000014,
+      "failureMessages": []
+    },
+    {
+      "name": "keeps committed revocation after same-database child restart and rejects stale replay after fresh login",
+      "status": "passed",
+      "durationMs": 2115.087180999999,
+      "failureMessages": []
+    }
+  ],
+  "failures": [
+    {
+      "case": "poststate-sql",
+      "observed": "Real poststate-written marker fired. HTTP status500, expected503. Assertionfailed before reading error JSON and before state/session rollback and stable-version retry assertions.",
+      "meaning": "No rollback/retry success claimed for this case. Need separate source-backed classification/correction; do not weaken response expectation blindly."
+    },
+    {
+      "case": "final-csrf",
+      "observed": "Test timed out at5000ms. final-csrf-written marker absent. Intended SQL tamper observation/403/rollback/retry assertions not completed. Exact response status not captured.",
+      "meaning": "Not proof of final-CSRF behavior. Root must assign narrow diagnosis/correction. Marker wait itself can outlive Vitest5s; later child stop ended remaining listeners."
+    }
+  ],
+  "actualObservations": {
+    "supportingNameControl": "Contained in passed own tenant_admin primary scenario: actual PATCH ownname known200 config1->2, originalcookie remainsvalid, noexpire; then actual ownrevoke expected2 config3/auth2. All exact field/counter assertions passed.",
+    "raceActivationFirst": "Actual login-issued marker; actual revoke-lock-blocked acquired=false. Actual loginHTTP outcome restore-denied-after-revoke. Real session rowauth1 vs membershipauth2 and oldcookie401 assertions passed.",
+    "raceRevocationFirst": "Actual login-prepared marker; revokecommits200; oldpreparedpassword lateactivation403 ACCESS_DENIED/no new row; freshlogin auth2 assertionspassed.",
+    "auditSQL": "Actual audit-savepoint-entered marker; expected503 plus complete account rollback/currentcookie200/unarmed expected1retry200 assertionspassed.",
+    "expiry": "Actual fifthreceipt final-receipt-ready marker; realDBclock waited beyondprecapturedexpiry; originalfinalSession401 and accountrollback/sessionexpiredtrue assertionspassed.",
+    "restart": "Actual sameDB PID99 stopped then112 started; oldcookie401/freshlogin200/stale replay409 and unchangedfresh usable session assertionspassed.",
+    "faultLimit": "No child stdout/stderr captured; parent drops both byfixture design. No extra diagnostic SQL/runtime was performed afterfailure."
+  },
+  "preservation": {
+    "fullQualityPins": 1000,
+    "production398AndDist451Included": true,
+    "before": {
+      "path": "prog/.cache/messagebox-v4/MB4-029/resume-20261112/D17-runtime-1-before.json",
+      "sha256": "b29c78c6b6044386f4db9b88691f5bbf5941a62c76e2553206404d7b7c0b9ba3",
+      "bytes": 136537
+    },
+    "after": {
+      "path": "prog/.cache/messagebox-v4/MB4-029/resume-20261112/D17-runtime-1-after.json",
+      "sha256": "b29c78c6b6044386f4db9b88691f5bbf5941a62c76e2553206404d7b7c0b9ba3",
+      "bytes": 136537
+    },
+    "drift": [],
+    "explicitD5": [
+      {
+        "path": "prog/apps/api/test/fixtures/revocation-http.ts",
+        "sha256": "7cb8b99e47588b2e1e3105ef45484f4d671261548e44e1d07803ceea3e8b9ae7",
+        "bytes": 8794,
+        "unchanged": true
+      },
+      {
+        "path": "prog/apps/api/test/fixtures/revocation-http-child.mjs",
+        "sha256": "ac25335580ad83d3ebfca32e5ac6c75587a16621cfc2da743fda43a2a58ec954",
+        "bytes": 2293,
+        "unchanged": true
+      },
+      {
+        "path": "prog/apps/api/test/integration/revocation-http.spec.ts",
+        "sha256": "ab880e0d806fbd7d5a7ec5eb491f1f87454928f48629900d90650f4f32fbe136",
+        "bytes": 10906,
+        "unchanged": true
+      },
+      {
+        "path": "prog/apps/api/test/fixtures/revocation-http-auth.ts",
+        "sha256": "c782607ee27c18ddc9f695f18b6c70392d74ac0d6e9b4fbbf27d0e0f302b8395",
+        "bytes": 10193,
+        "unchanged": true
+      },
+      {
+        "path": "prog/apps/api/test/fixtures/revocation-http-hooks.mjs",
+        "sha256": "7392306877d8b4515d07cd812bd4803178d3c6fbf305be547cf2223142e6083c",
+        "bytes": 7213,
+        "unchanged": true
+      }
+    ]
+  },
+  "cleanup": {
+    "childEvents": [
+      {
+        "type": "child-start",
+        "pid": 99
+      },
+      {
+        "type": "child-stop",
+        "pid": 99,
+        "stopped": true
+      },
+      {
+        "type": "child-start",
+        "pid": 112
+      },
+      {
+        "type": "child-stop",
+        "pid": 112,
+        "stopped": true
+      }
+    ],
+    "actualStoppedBoth": true,
+    "signals": "SIGTERM/SIGKILL fallback implementation exists; actual terminating signal/fallback-use not recorded, do not infergraceful termination.",
+    "fixture": "afterAll close returned and wroteevents; no separate setup/teardown failure inresults. Owntenant/pool close is awaitedinthatmethod; no separate DBpostcleanup query performed.",
+    "racePromises": "Both passedrace drivers completed their finally settlement/release. Failedfinal-CSRF pendingmarker differs; no successful marker claimed."
+  },
+  "runtimeAttempts": 1,
+  "correctionsAfterFailure": 0,
+  "successfulOldSuitesRepeated": 0,
+  "lease": "Runtimeended. Allsource frozen; stopcorrection/retry, awaitroot assignment.",
+  "fullTaskDone": false,
+  "refs": [
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-029/resume-20261112/D17-runtime-1.log",
+      "sha256": "316bdaa9ead5f1dc430873d3f9479db6a5b0f81b87143addafa24823f84d1936",
+      "bytes": 50528
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-029/resume-20261112/D17-runtime-1.exit",
+      "sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3",
+      "bytes": 2
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-029/resume-20261112/D-events-66b8d000-94f0-49a2-9107-eaed99ba5ba5.json",
+      "sha256": "5063e4edc3787726315abc89e987a326f39b79a5c1815b8c17aabbd244b68b94",
+      "bytes": 1425
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-029-D-source-ready.json",
+      "sha256": "5b62451c73da01da65b82943155d8f2ea26b50b2082d1bf5c9051e3060f92e0f",
+      "bytes": 9241
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/shared-final-quality-coordinator-review.json",
+      "sha256": "c95abec31f20c223ea2a547fa9a40415b9f41f4cc967f9bdab51974d82fe68c8",
+      "bytes": 1050
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-029/resume-d-http-20261112-1/results.json",
+      "sha256": "e247f24ddb4beb93595b08ccfe5673a6a75a599c0bd343216d6530f7155b88ca",
+      "bytes": 8571
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-029/resume-d-http-20261112-1/run-manifest.json",
+      "sha256": "d346f43e9fdfc3007896598b5fc9f4e1fea5971eec74b7cd99ccd0563bd59b55",
+      "bytes": 52398
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-029/resume-d-http-20261112-1/selection.json",
+      "sha256": "5962392f6cd932d147cfb5e8216563d79da8f99c7cc89af37cd960169ced3d81",
+      "bytes": 3791
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-029/resume-d-http-20261112-1/selection.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-029/resume-d-http-20261112-1/selection.stdout.log",
+      "sha256": "e7badef4bff0e2d033d44e67eb7f1bc483aa2e672e5938c23258fc4d19db522e",
+      "bytes": 3558
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-029/resume-d-http-20261112-1/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-029/resume-d-http-20261112-1/stdout.log",
+      "sha256": "fe4b4ce136b1be28a75dc4cd38c93f459f74a9d3292debb159797e3f0ef3aed7",
+      "bytes": 101
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-029/resume-d-http-20261112-1/summary.json",
+      "sha256": "6306302a7214431934a112c4a47e84c61dc7c597bce2ea5c7cb79f803ec73481",
+      "bytes": 52830
+    }
+  ]
+}

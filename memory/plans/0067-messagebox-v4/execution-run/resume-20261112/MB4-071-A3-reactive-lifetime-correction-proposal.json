@@ -1,0 +1,47 @@
+{
+  "task": "MB4-071",
+  "status": "BOUNDED_SUBSTANTIVE_HOOK_CORRECTION_PROPOSAL_BEFORE_ALGORITHM_CHANGE",
+  "at": "2026-11-12T17:09:41.115352+00:00",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "go": {
+    "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-071-A3-prog-boundary-corrections-go.json",
+    "sha256": "a3ba3bf4ef60720b5003bed1ca5780ec39c231fdf320772a98938a09a10cc5f8"
+  },
+  "reviewEvidence": {
+    "eslint": {
+      "path": "prog/eslint.config.js",
+      "sha256": "9bced32e568050bd5e394f8875287a3cf70caf6f806d5be016089c7bc0b09139"
+    },
+    "reactHooksPackage": {
+      "path": "prog/node_modules/eslint-plugin-react-hooks/package.json",
+      "sha256": "c745f6ec0ce838f395eb5da17e3f907094fcd14c87c30b94810f217fe5e7b476"
+    },
+    "reactHooksImplementation": {
+      "path": "prog/node_modules/eslint-plugin-react-hooks/cjs/eslint-plugin-react-hooks.development.js",
+      "sha256": "d401e94560ab2660e40fe59a3408828b96d78e9929a22358386aa51acbe32e2b"
+    },
+    "facts": "Actual eslint-plugin-react-hooks7.1.1 recommended-latest active for all web TS/TSX. Installed rule text forbids ref.current access during render and synchronous derived setState-in-effect. No ESLint/Node/check executed; these are code/design findings, not fabricated runtime errors. Frontend/testing/codequality reread in full."
+  },
+  "findings": [
+    "useContactList/useContactDetails read input.lane.current generations during hook render and enabled:isLive(input) reads refs transitively. Rendering must use reactive state/snapshots; event/async guards may keep refs.",
+    "useContactLifetime currently setLifetime synchronously in layout-effect setup solely to publish a local controller generation. This needs a real external request-lifetime snapshot instead of derived render state in effect.",
+    "Search generation is currently only a mutable lane field; matching A/B/A must use a reactive revision in query key as well as async lane guards, without reading lane during render."
+  ],
+  "exactExistingPaths": [
+    "prog/apps/web/src/features/contacts-ui/model/contact-request-state.ts",
+    "prog/apps/web/src/features/contacts-ui/model/use-state.ts",
+    "prog/apps/web/src/features/contacts-ui/model/use-contact-creation.ts"
+  ],
+  "proposedCorrection": {
+    "lifetime": "Concrete per-view ContactRequestLifetime object in existing contact-request-state.ts, created pure with no controller/resource during render. It owns only LOCAL controller/generation/listeners and a cached immutable active+generation snapshot. useSyncExternalStore reads that snapshot; committed layout setup open() creates a fresh controller, cleanup close() retires/aborts it and removes only own queries. No direct React setState in effect, no app-scope abort, no permanent disposed controller revival, no global/shared store or authority token.",
+    "strictMode": "StrictMode cleanup closes old generation, second setup allocates a distinct fresh controller and snapshot. Original attempt retains old signal/generation and cannot be revived. An already aborted actual app scope never activates. Stable getSnapshot/getServerSnapshot objects avoid subscription loops; real useSyncExternalStore catches commit-time snapshot change.",
+    "reactiveRender": "Input includes reactive active/lifetime plus React list revision and selected revision. Query enabled/key/generation capture use those values, never ref.current or isLive during render. Search/restart/create advance list revision with corresponding synchronous lane generation; select advances selected revision. Async/event guards still check lane and actual scope before/after awaits, so A/B/A/late page/details/create remain fenced.",
+    "creation": "Existing same-file concrete explicit creation-state return type; attempt lifetime comparison uses owned request-lifetime snapshot in async handlers. Latest committed owner ref remains effect/callback-only. Actual observer.reset+owned cache removal preserved, input capture and pending/completed/uncertain synchronous latches preserved.",
+    "boundaries": "Do already-admitted fixture relocation, explicit concrete module returns and public own-slice imports in same A3 candidate. No new helper files beyond exact13 final paths; no config/dependency/API changes, aliases or suppressions.",
+    "tests": "All13 existing authored component cases and assertions unchanged (including genuine StrictMode fixture, local unmount without app-scope disposal, actor retirement, page/detail races and nonidempotent outcomes). No previous successful P0 tests repeated, no new coverage-only cases."
+  },
+  "implementationScope": "Only NEW A3 cache candidate from A2, model3 existing files plus previously explicitly permitted View.spec fixture relocations/return types. No primary/typecheck/lint/test/browser/DB. Scoped formatter only after root algorithm amendment; caps remain300/50/10/4 with exact proposals before extra paths.",
+  "constraints": "This is correction of own071 task to prog/React boundaries, not an added integration/composition stage or gate. Original A/A2 artifacts remain immutable. No source algorithm changed or A3 candidate created yet.",
+  "next": "Root may approve concrete model3 reactive-lifetime correction together with already-admitted exact return annotations/relocation. Otherwise return bounded alternative; no blind rewrite or rule waiver."
+}

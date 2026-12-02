@@ -1,0 +1,15 @@
+{
+  "task": "MB4-045",
+  "status": "APPROVED_CAUSAL_SCOPE10_AMENDMENT",
+  "at": "2026-11-13T19:22:51.704813+00:00",
+  "parent": "MB4-045-access-initialization-scope.json",
+  "additionalPaths": [
+    "apps/api/test/integration/member-access-initialization.spec.ts",
+    "apps/api/test/integration/membership-administration.spec.ts",
+    "apps/api/test/fixtures/membership-self-mutation-fault.ts"
+  ],
+  "reason": "Actual testtype failure from three constructor consumers of new required fourth real writer dependency; no optional/fake injection. Exactly10 total paths.",
+  "allowedDelta": "Add real InitialAccountAccessWriter construction using existing AccessFacade,repo,recordIDs,runner; existing case bodies/semantics unchanged.",
+  "decisionMaker": "root routine delegated correctionapproval",
+  "verification": "Affected types/lint; preserve quality001 failure. Runtimeproposal remains pending."
+}

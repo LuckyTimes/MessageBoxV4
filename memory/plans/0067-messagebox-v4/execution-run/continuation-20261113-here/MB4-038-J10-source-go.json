@@ -1,0 +1,80 @@
+{
+  "task": "MB4-038",
+  "status": "J10_SOURCE_AND_TARGETED_QUALITY_GO",
+  "at": "2026-11-13T22:07:28.706868+00:00",
+  "proposal": {
+    "path": "prog/.cache/messagebox-v4/MB4-038/continuation-20261113-here/J10-source-proposal.json",
+    "sha256": "fbffa1c0e6dee44bea33696399623ef38dbc3ec47fe4c599e19bc56270c3b031"
+  },
+  "paths": [
+    {
+      "path": "prog/apps/api/test/fixtures/history-native-child.mjs",
+      "purpose": "Genuine compiled RootApp child and exact main HTTP setup; finite IPC dispatch; sanitized stage/PID diagnostics."
+    },
+    {
+      "path": "prog/apps/api/test/fixtures/history-native-hooks.mjs",
+      "purpose": "Finite paused history checkpoints and actual PG fault within current transaction; delegate original methods except named native faults."
+    },
+    {
+      "path": "prog/apps/api/test/fixtures/history-native-scope.mjs",
+      "purpose": "Actual HistoryFacade.executeInScope negative probes using genuine local contexts and live/closed scopes. Forged objects only as negative inputs."
+    },
+    {
+      "path": "prog/apps/api/test/fixtures/history-native-client.ts",
+      "purpose": "Bounded child spawn/IPC/HTTP controller; safe schema and actual exit receipts."
+    },
+    {
+      "path": "prog/apps/api/test/fixtures/history-native-auth.ts",
+      "purpose": "Actual bootstrap/login using existing protocol and tracked bootstrap hashes."
+    },
+    {
+      "path": "prog/apps/api/test/fixtures/history-native-fixture.ts",
+      "purpose": "Reuse AccessFixture, HistorySeed, HistoryState and UserPolicyState; own finite IDs, cleanup and closure."
+    },
+    {
+      "path": "prog/apps/api/test/fixtures/history-native-barriers.ts",
+      "purpose": "Independent genuine runner scopes and native pg_blocking_pids witnesses constrained to recorded own PIDs; finite own-row writes."
+    },
+    {
+      "path": "prog/apps/api/test/integration/history-native-race.spec.ts",
+      "purpose": "Five deterministic native PostgreSQL race cases."
+    },
+    {
+      "path": "prog/apps/api/test/integration/history-native-fault-scope.spec.ts",
+      "purpose": "Two actual SQL faults and four genuine scope negative probes."
+    },
+    {
+      "path": "prog/apps/api/test/fixtures/history-closure.ts",
+      "purpose": "Pin new harness/specs while preserving all existing closure evidence."
+    }
+  ],
+  "cases": {
+    "races": [
+      "R1 read holds T10S; genuine revoke T10X writer visibly blocked; pre-fence response has old context; after commit request401",
+      "R2 revoke writer holds T10X first; actual HTTP reader visibly blocked; commit then reader401, no history",
+      "R3 current group/assignment change wins T30X before queued read; new current group denies old history, no resurrection",
+      "R4 generation change wins T30X before queued cursor read; cursor409, no resurrection",
+      "R5 independent message insert/session finish after old snapshot; next refresh independent native oracle union preserves old IDs/order and adds new facts once"
+    ],
+    "faults": [
+      "F1 actual PG22012 inside message query transaction produces safe500 INTERNAL_ERROR per global filter, never empty200; no business writes",
+      "F2 actual PG22012 inside context/account read transaction produces safe error, no raw SQL/closed IDs and own DB fingerprint unchanged"
+    ],
+    "scope": [
+      "S1 live genuine admitted scope with forged context rejected",
+      "S2 live genuine local context but unissued integration proof rejected; no fake bearer positive",
+      "S3 genuine context from earlier transaction rejected in different live scope",
+      "S4 closed genuine scope/context cannot be reused"
+    ]
+  },
+  "sourceConstraints": "Real compiled RootApp/auth/PG; pause hooks only coordinate, never synthesize authorization/outcomes. Native blocking witnesses constrained to recorded own PIDs and original deadlines. No global table locks or unrelated termination. Fixture external admin commits under genuine locks are explicitly not business atomicity proof. Native faults use actual SQL inside current owning scope. Source then targeted quality then separate runtime gate. No product/build/schema changes.",
+  "additionalGuards": "Only finite ownIDs/PIDs; don't read unrelated sessions/querytext/secrets or global tables. Native hooks must call realowner methods except named actualSQLfailure; never replace auth. Blocking witness must prove actual intended rank, not merely pending request. R3/R4 fixture writer must respect actual lockorder; if blocked earlier record actualrank. Requestsourceamendment before any furtherpath. No arbitraryIPC SQL/authority.",
+  "I35": {
+    "report": "prog/.cache/messagebox-v4/MB4-038/continuation-20261113-here/I35-runtime-complete-report.json",
+    "sha256": "ae39d36f7e22c8109f780bc2de85931129553dbd640cad729600ddf74fc1f3e1",
+    "nestedRefsVerified": 8,
+    "logicalPass": 35,
+    "accounting": "12privacy+15retainedcursor+8focused; no combined35fresh-run claim, allfailures retained."
+  },
+  "next": "Root review concrete source/quality/closure then exact11native runtimegate; no productbuild/schema/integrationphase."
+}

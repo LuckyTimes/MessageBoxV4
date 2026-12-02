@@ -1,0 +1,1438 @@
+{
+  "task": "MB4-030",
+  "status": "A_CORRECTED_FENCE1_PASS_RETAIN_OLD19_FIRST20FAIL",
+  "acceptanceComplete": false,
+  "at": "2026-11-12T12:05:50.740210+00:00",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "go": {
+    "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-030-A-fence-correction-go.json",
+    "sha256": "05223c0ef71d78d13cfa1f546657139ba295bc48b40d5daf17f58957d4ce4c76"
+  },
+  "sourceReady": {
+    "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-030-A-fence-source-ready.json",
+    "sha256": "fd683cbfbac19a545ca4d9795a135870a34eea2b9a53e446d63de083c2318b34"
+  },
+  "firstFailurePreserved": {
+    "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-030-A-db20-attempt1-result.json",
+    "sha256": "5d70065f430fabf47ee800ed9ecf5454c8ab6e782227a723b7471371ab7589e1"
+  },
+  "domain16Retained": {
+    "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-030-A-domain16-result.json",
+    "sha256": "8a078c1a0052ae04951d9cdc5286ccf260e233a160c442b53973c391c3b5376b"
+  },
+  "command": "make -C prog SHELL=/bin/sh test F=apps/api/test/integration/tenant-infrastructure-fence.spec.ts TASK_ID=MB4-030 RUN_ID=resume030-A-fence-1 SEED=MB4-D10-1",
+  "commandExit": 0,
+  "counts": {
+    "selected": 1,
+    "executed": 1,
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0
+  },
+  "correctedScenario": "One existing operational missingT10 scenario, not a21st unique DB scenario. Original20 defaultspec and narrow1 entry share the SAME assertMissingTenantAuthority casefunction. Actual runner lock plan refusal parsed from caught genuine error, exact TRANSACTION_BUSY; resource callback not entered.",
+  "actualObservation": {
+    "stage": "missing_T10_plan_rejected_before_resource_callback",
+    "code": "TRANSACTION_BUSY",
+    "callbackEntered": false
+  },
+  "sourceBeforeAfter3": [
+    {
+      "path": "prog/apps/api/test/fixtures/tenant-infrastructure.ts",
+      "before": "607deaf27abbaba1192c859ee806d0e583308b58c91e36ec8cdc7edd02680fe0",
+      "after": "607deaf27abbaba1192c859ee806d0e583308b58c91e36ec8cdc7edd02680fe0"
+    },
+    {
+      "path": "prog/apps/api/test/integration/tenant-infrastructure.spec.ts",
+      "before": "3bba35f119907aca86aecc8751793047d5bdaec452e720cc08d335fb71e2435f",
+      "after": "3bba35f119907aca86aecc8751793047d5bdaec452e720cc08d335fb71e2435f"
+    },
+    {
+      "path": "prog/apps/api/test/integration/tenant-infrastructure-fence.spec.ts",
+      "before": "3367adae10e9c18a198f759226f8d1b149cb2ff28313434c044f358f8af6a5b7",
+      "after": "3367adae10e9c18a198f759226f8d1b149cb2ff28313434c044f358f8af6a5b7"
+    }
+  ],
+  "causalAndConfigPins": [
+    {
+      "path": "prog/apps/api/test/integration/tenant-infrastructure-fence.spec.ts",
+      "sha256": "3367adae10e9c18a198f759226f8d1b149cb2ff28313434c044f358f8af6a5b7",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/test/fixtures/tenant-infrastructure.ts",
+      "sha256": "607deaf27abbaba1192c859ee806d0e583308b58c91e36ec8cdc7edd02680fe0",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/platform/database/transaction-scope.ts",
+      "sha256": "1998f152c0517ee4dc8c1fb7f6bd2cd383a4ecf75c7586c9b98782c55e2698af",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/modules/access/application/access-context.ts",
+      "sha256": "c0989d10e09f18af438abbf3b033d5d326bc83be117930c56527793e1ed5873a",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/platform/database/transaction-runner.ts",
+      "sha256": "0e75c7beb84e36b9c383d9182584f050940badbd8528ee6e3dfafc514ec91371",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/shared/domain/domain-error.ts",
+      "sha256": "b5370245f922a0996e7c6f0ae7658865a269c8b1bf4da9a2553ad305f839614c",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/index.ts",
+      "sha256": "ee488cd7dd97d70b8ad0c046f36e623b4d69c78db11bfbfe42c1ecb4b7ced9f2",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/identity.module.ts",
+      "sha256": "4f3b0e6999994cdbe4a018f29d56939528a2f5159284ca7e35bec69fa9e67605",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/application/local-membership-terminal-session.facade.ts",
+      "sha256": "9bdd786465fe5c25418e2413a138dd9ef908ec20c7758b02196802cf7ebc2609",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/application/local-auth.ts",
+      "sha256": "2a124a5fdb0480f6736db06044a2d7345e621451aebee5855e692410755ae30e",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/packages/contracts/src/index.ts",
+      "sha256": "5f23369e279a20724470f05d7322ab18518b3ba203dfcf04e5e69d3e83a879fe",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/packages/contracts/src/booking-servicing.ts",
+      "sha256": "a7b407d2bb03258ff85cf7cbb339d5136ff4cb3457ead6ff92a24ec3ce993759",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/packages/contracts/src/booking-confirmation.ts",
+      "sha256": "16bd1d850114da08d2e444ec229de525f4af8ff72f301b925e146710c9dd8e9d",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/packages/contracts/src/rental-terms.ts",
+      "sha256": "b01810bb11dd9b8bd5a53b0b00cb829b1dedb5824f42f9cc218e81f194062a3f",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/packages/contracts/src/errors.ts",
+      "sha256": "381d53f137599e540ac6c6047676f580a48dba2292bf63b1cc6ef7d01490eda8",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/packages/contracts/src/health.ts",
+      "sha256": "7cf7b18c697a0c74af0da4b07afd93d84cca1f1c5505c1699f37ff5ba25304ef",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/packages/contracts/src/accounts.ts",
+      "sha256": "cc1e6c5f6cccfcf5e830391ff55ebeaed2b5b14feaf8c95e749393bdb13430d8",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/packages/contracts/src/auth.ts",
+      "sha256": "28eff54168a656c39ed98f8904bff34b6451a71d7a2fca7eedbc0c1e0e816c83",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/packages/contracts/src/geography.ts",
+      "sha256": "092725747c9f281fd03074b8c7e635ec29f1e9358e08a7ee44f428b986e55ffa",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/packages/contracts/src/equipment.ts",
+      "sha256": "ebd6b34d6ff686e0748217c6707cd126ced196faaf84b1eab2afd8f73fcd3c6f",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/packages/contracts/src/activities.ts",
+      "sha256": "3b401fa3c826f2c93937d601dc68ae89e6e1fa5fc6ba7ddf39766e9ac0ad3b0b",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/packages/contracts/src/services.ts",
+      "sha256": "bc4ef13634d738790861ec712da95a7f04982865b192a1fbce9d9ad1a6b3887e",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/packages/contracts/src/holdings.ts",
+      "sha256": "41c145dd8e6d1f85e363c424dfab7770eeef3c65c47c12f6426f2949824fd907",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/packages/contracts/src/locations.ts",
+      "sha256": "8b60334b4164c9a6d640322f64dc3ba867bfb88d5e6bb6a58a67a20ed2290cee",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/packages/contracts/src/practitioners.ts",
+      "sha256": "10ab7cefea1d3f4f420e3702c7f7d783abd42be43206f2e076041f8d17863036",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/packages/contracts/src/rooms.ts",
+      "sha256": "2583447ede574b3a58692e62e013c13fe66c873df64161b30a4e17487f1e030e",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/packages/contracts/src/room-schedules.ts",
+      "sha256": "20c0965ae673c747f2664ddf53445f3d6c4a4f93139e5a8b0c7f3ff468519a9f",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/packages/contracts/src/location-geography.ts",
+      "sha256": "a0b8d24db207308081718b7514ade8ca127405225251894d844c8c82700eb91b",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/packages/contracts/src/location-editor.ts",
+      "sha256": "3669e5c23cea9b7fe5429aa5e04dcb62ff45e197fe568f1039c66d627f63dd15",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/packages/contracts/src/practitioner-schedules.ts",
+      "sha256": "bd6ace7ce6c1dabf87b9dca1f97e63987dd084f1975c92ddfe71f78bc5fd17b5",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/packages/contracts/src/publication.ts",
+      "sha256": "1866248d8ac39b43a38880ac913e5ae3c5fbea81a576321db4ce14d5187f5fea",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/packages/contracts/src/public-pages.ts",
+      "sha256": "eef311afe7f162bd08127e1ed71b81b775233e4f34bc37c293b497eaba6cc63f",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/packages/contracts/src/practitioner-search.ts",
+      "sha256": "0ca61d6eaf65e60b37abfa17e22b05b3b447ff04e1fb9d6f58f863a073122cd4",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/packages/contracts/src/associations.ts",
+      "sha256": "39dd705e846ab779b586461662c5482854e6d0c284ebc8ca302fec32512453b2",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/packages/contracts/src/manual-blocks.ts",
+      "sha256": "bb7a5cbcc60869c85139d37a65fad24892542dd59184349d607bb2f0577bc95e",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/packages/contracts/src/booking-details.ts",
+      "sha256": "2aa99b596a00e99492918978ace115a955bad94c9b8062fa3c835049759727ef",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/packages/contracts/src/booking-cancellation.ts",
+      "sha256": "e408b0cf30e60eaa390a83380b0e15a77fb831ed4a20ea9af235bd6f9e7a7ebb",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/packages/contracts/src/account-lifecycle.ts",
+      "sha256": "20e46844dd71958e4c40c4c56a279f0eddcc86c9efa7bfc7dec100246ed67b1b",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/packages/contracts/src/page-lifecycle.ts",
+      "sha256": "58afe319ae45d1086350120faaa1d2f392537aa57b4de37df07a49c15953aae1",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/packages/contracts/src/owner-calendar.ts",
+      "sha256": "ac8d77fe18098767d7200a50c5deef6febacf2de46931ea76bd23669bc393202",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/packages/contracts/src/practitioner-calendar.ts",
+      "sha256": "7eeb5a3871d8d764ae7dd337e51abb2167b7d299a9cce83839c19bec1de267e6",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/packages/contracts/src/location-search.ts",
+      "sha256": "777edc848d7e8d98e837f0a1e17e54d0dce0b3d626cec4018bfade1e243afc10",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/packages/contracts/src/public-availability.ts",
+      "sha256": "d48398c32178f0861b7a578229fa654a46d4f0d55929bcc265434925ba32e83f",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/packages/contracts/src/messagebox/ids.ts",
+      "sha256": "d4da2f55ed09d9bede18235343e2dca8db514a97c3962078ab4df49d853de071",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/packages/contracts/src/messagebox/capabilities.ts",
+      "sha256": "e5009bdd94445a58e06065627f5a66a8c9b378bf1acbfd43ee8c6569a37c2b17",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/packages/contracts/src/messagebox/errors.ts",
+      "sha256": "39b853c85541cda8c90771262e64d16789ba9eed47a01461746498be2ef12451",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/packages/contracts/src/messagebox/health.ts",
+      "sha256": "5133eaae44329112a9f5f1c63a4c20e540e8415985b2d7d65b862337d554fda4",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/packages/contracts/src/messagebox/events.ts",
+      "sha256": "dc31be4cbb97c8fa7a889f3bfabab5e0b9ba525bd6ceb73b95ee7b79dbfeeda5",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/packages/contracts/src/messagebox/groups-policy.ts",
+      "sha256": "01240e6d96a24d58d64ba71f3c660eba5fcef49c6b734d68ec8112011e480545",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/packages/contracts/src/messagebox/contacts.ts",
+      "sha256": "323c290a6111efee4959e1ae5afcd4a94759cb8d07b71e5ae402f336d37e45d2",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/packages/contracts/src/messagebox/memberships.ts",
+      "sha256": "3a0e65788dae2eef5c4109a9b525eefdf155fb3b97c11d24babb44469b8fc48f",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/packages/contracts/src/messagebox/access-policy.ts",
+      "sha256": "5638d6da87fe01dd35cf55cdb68e5a4745fb95867224b6d884ec46e372826b44",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/packages/contracts/src/messagebox/workspace-lifecycle.ts",
+      "sha256": "0d503f13d349b1470b781055423270a9bb4aa14936e51e2d1b442ceb30ed5e71",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/packages/contracts/src/messagebox/platform-provisioning.ts",
+      "sha256": "d5d1f287205753966708540f0f6b9c58de7977f9040866d73751ee819b9c29ba",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/packages/contracts/src/messagebox/local-auth.ts",
+      "sha256": "0401a5ce5975facb13b2f5d149a358b34df50c5e637ae25b693b78197c9c8b22",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/packages/contracts/src/messagebox/message-reads.ts",
+      "sha256": "ac99ca7804eae1d109c11beb6cd6b2cb96d1a4c64272ac38abb2c5dd8615d294",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/packages/contracts/src/messagebox/revocation.ts",
+      "sha256": "2cb5633911ea7ca031eabf54a0cfad4ff3128b0ff236f13c41197f69ba789202",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/application/memberships.ts",
+      "sha256": "dee4f5ebcc07e861b7698962683e37756951e6d5ab69f6c11320c0f8c33e74a8",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/domain/memberships.ts",
+      "sha256": "5376743a66d4a9fc3992bacb970a0aec97b5fc6f8318c9179bf586f1ae6f18db",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/domain/memberships.repository.ts",
+      "sha256": "7906fe299f52efb939d86d32ac910e69e6ed603e54a544fa0156f974426a0e17",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/application/password-codec.ts",
+      "sha256": "6e7e8872c606507349500da28cd72eb86e1aa08a4ae44cab646dea5166c2316d",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/domain/local-auth.ts",
+      "sha256": "26571588f8c16315b96c979168201d9d65e3bd14873d6f19d4401432080ddd33",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/platform/database/tenant-admission.ts",
+      "sha256": "ae7819184a08608eb1839dc64bb272efde5a8dd02661ea601f032da4594a43d3",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/platform/database/advisory-lock.adapter.ts",
+      "sha256": "70ef0eaaac191f58155db2c7b3b3f116f4b6da9fc175e7fc19b2c981430b17eb",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/infrastructure/local-membership-terminal-session.adapter.ts",
+      "sha256": "ad113389c4ce32f98e57c393970a8a4137c4109ceab653a167a88136d5a54333",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/application/membership-self-change.facade.ts",
+      "sha256": "8ba858413181b2f1de7443bb2464724a03ff57b50922ea563b8fa4f2cd870a2d",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/infrastructure/local-membership-terminal-evidence.ts",
+      "sha256": "0bbfa3823313cbe4eedde2acabb7d61511b1110a4a801da7b452a98819711cd1",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/modules/workspaces/index.ts",
+      "sha256": "2676b70d9f157e4881c90467d07f33cd8efd6167678d5a7c0b8ccd3f23287a37",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/modules/workspaces/workspaces.module.ts",
+      "sha256": "f9f6188d51fc36565154cada6ed215bab579665aea2501386a29b892cb975204",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/modules/workspaces/application/workspace-authority.facade.ts",
+      "sha256": "e53229430a1684266eee19a96285311fa64b0183a8dd63275f7595d2e83b644a",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/platform/database/platform-provisioning.ts",
+      "sha256": "a130d16d354e6324211ef0c547c28b5ef01ee5e6cde1798e2899bd8dcaa23d4b",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/platform/database/platform-control.ts",
+      "sha256": "6c9accfea96f387c5b5781ce318b8cb70e94ab0e76cac3e0b2f121fe3e351da1",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/platform/database/platform-workspace-lifecycle.ts",
+      "sha256": "17b07a20d1c6dc40b6439c2b1a1b9bc2370a86a304413dc33b796a8bf54b05e8",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/modules/workspaces/domain/workspace-lifecycle.errors.ts",
+      "sha256": "a31e3f1d64c79965e1385dd39bc236e398ffdccfb4c6eb7f46e7f65b109ceb2d",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/platform/config/config.module.ts",
+      "sha256": "5b7f19fae3dbac59f86d1f079b71c21eeb06acde1b3c1327ab30f481ddb02a55",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/platform/config/app-config.ts",
+      "sha256": "06b52115966bc7973ce9824b9b5e920edc4b1fa28c06ed25656cfa08da5533f2",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/platform/config/env.schema.ts",
+      "sha256": "b71426dd7a35bac13423318fde96354a636b6c20f445f76dcba654f9fa5f339c",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/platform/database/database.module.ts",
+      "sha256": "e85bb81720a80c7d38403ce77c1dba74770404e25312e0c6c116389bb292bf7f",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/platform/database/identity-terminal-mutation.ts",
+      "sha256": "198231745f5c9bedd0f08c0bdf14ca8c6468924139fe73d330c10d09c5059051",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/platform/database/identity-terminal-mutation.adapter.ts",
+      "sha256": "516c1855ec6937b96fc0a2552890d33317280925fec608b0146ab804ad859b84",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/platform/database/transaction-runner.adapter.ts",
+      "sha256": "665f5e761b3e39dda9b936c30de126c524fe081661ea422b4117b2a9e024d05b",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/platform/database/transaction.ts",
+      "sha256": "d6a33ea56e0611e3786422c21034930be261e51701514b7bc788d9c5dc32eb6f",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/platform/database/platform-control.providers.ts",
+      "sha256": "a8456bad6e399007eb51fa71dfca269584c4fd941892e1d92c4fdb3f55399131",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/platform/database/platform-session-write.ts",
+      "sha256": "3c770773b2f3b53e0dd6ba2cd6ab42569103ead9312dde88691fca40dcb54d7a",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/platform/database/platform-session-write.adapter.ts",
+      "sha256": "cb8ff2a7841540ea9856c2baf89a13945304414e5892315de8a7ef37d5104d77",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/platform/database/platform-control.adapter.ts",
+      "sha256": "09f0bce07070bc784835210c4fa7ec913fc8a52f760d7b3d97c67744fe29b5d0",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/platform/database/platform-session-write.validation.ts",
+      "sha256": "6d38a79feff99c5a5967f773529bdeae302d3f4937ca8cfd2a03062f86e2458d",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/platform/database/control-operation.ts",
+      "sha256": "b25d06f59988d678235a712d5e4b84ec3c487a12a487f985d8051b36a5aacfa5",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/platform/database/control-write.transaction.ts",
+      "sha256": "76ed05543e51e0519b4be2c337e79c650f59fe901501ab595686ddc9aaa52ea6",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/platform/database/platform-workspace-lifecycle.adapter.ts",
+      "sha256": "dfde8897f81fd12a27a9aebe2694a8ad34a756b6337c4154460bcdaeca0902be",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/platform/database/platform-provisioning.adapter.ts",
+      "sha256": "552799d88d4b3717f0be6e1bf173608bed38962cf459580d552efe77bec4d203",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/platform/database/platform-completion.adapter.ts",
+      "sha256": "635ce716229cc719f3870694a4519c2c5e163a79d047c0d4f8e53f402cbcf240",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/platform/database/platform-lookup.adapter.ts",
+      "sha256": "1c4623cb500c862b777d2e3a12fdfc7961bed990a46ddd1c1fc54433abdce942",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/platform/database/control-operation.adapter.ts",
+      "sha256": "00b3ef2ac70a511ac3cb2aeac59f0a29748ac263a7fa0b8362d79fcb74342aaf",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/platform/database/local-session-termination.ts",
+      "sha256": "7194035195ce191a9f1c510d0a5121563af93dbe77cba4b41168fd92c07d297e",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/platform/database/local-session-termination.adapter.ts",
+      "sha256": "70395d8c30f609e28a1fcc5487ee6e5688e93dedbd0aa015447d79e6115d5a42",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/platform/database/bootstrap-control.ts",
+      "sha256": "f6713f88c343d0a21ddbbdb4cfda824b0bf507e06280daf1a147f951bb0b22c4",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/platform/database/bootstrap-control.adapter.ts",
+      "sha256": "10f32382248cec88f36279ab85a7102583f6116f6a9c698601fd5e70fa12e856",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/platform/database/local-session-activation.ts",
+      "sha256": "2f6e0619a9485e76f7695f032c1a5313fdbfb39d7eba24139adfed4e2865b24d",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/platform/database/local-session-activation.adapter.ts",
+      "sha256": "88e51fc1fce55e91bd433a1384a39a3d4312671e7e39464ffdfb42660d555489",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/platform/database/control-write.ts",
+      "sha256": "c0d9b119e3462566bcf9ed67a0be2989e9407ad3eda95e93e89e50f0056393ca",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/platform/database/control-write.adapter.ts",
+      "sha256": "ec4b006eac695eda7eecdfca18616eec569184c39b698133d2f37b81673b44b6",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/platform/health/readiness.port.ts",
+      "sha256": "058a5529dc100c43e0861c3bc2875cb7d34e3c397d62f2250bf70a0258ff7318",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/modules/audit/index.ts",
+      "sha256": "e2b6670cd9d60c459cac6c5ad1b26061c9d6d46f462ef4f12cc2c1bc7e1de974",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/modules/audit/audit.module.ts",
+      "sha256": "639eba77a475eaba71a94132ff81a10de1621909f869147d4b1d090625e132da",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/modules/audit/application/platform-security-audit.port.ts",
+      "sha256": "879afea32b28d968f6fd6315e6e5a042f3a84733597d24f2b5bcb5e5f9d273d6",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/modules/audit/infrastructure/persistence/drizzle-platform-security.repository.ts",
+      "sha256": "fb490bfbbdb02abb45cd1bfc0449757055927ac63d35b75705de1d440b70269c",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/modules/audit/infrastructure/persistence/platform-security-failure.mapper.ts",
+      "sha256": "1b2676205114c5ae95f592cdd5b4fca6f00010bad61b14e16495d34f933e529a",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/modules/audit/application/audit.facade.ts",
+      "sha256": "047df955bcf174e0ff2564ac1d3079c04c826053b6863fb1f58ecfe747f70400",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/modules/audit/domain/audit-event.ts",
+      "sha256": "5c178dab753efeb3be4e6eae9df8eb214a062c44a74e45fa6872f04a22e642f8",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/modules/audit/application/record-event.ts",
+      "sha256": "b76c4c1375d7bc5fac8cd477d24562534054bc127d8787eec002aff7a860509a",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/modules/audit/infrastructure/persistence/drizzle-audit.repository.ts",
+      "sha256": "18d703d78355f0cc92766c2d415d5a7c42e120ed6b8e7977a08fcca22b2ef58b",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/modules/audit/infrastructure/persistence/audit-event.table.ts",
+      "sha256": "701d7f654a02414913a3518e58d5b0697a5f7071ae25a2ab6c3cd948b60b0e1b",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/modules/audit/infrastructure/persistence/audit-event.mapper.ts",
+      "sha256": "6a41b7d36a2dd3640d4894a8ba18a837c5d217b0d6fb5fc47835e9acc88e47ed",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/modules/workspaces/application/workspace.facade.ts",
+      "sha256": "0d0c703bd86483258fd9a51b41733914b5e9e978b565349f292b94ef47d7a454",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/modules/workspaces/domain/workspace-lifecycle.entity.ts",
+      "sha256": "3571c9dea523fef69d7619ca473cb0a99c129508b98e837f78c1c24fcb8250e8",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/modules/workspaces/application/workspace-lifecycle.facade.ts",
+      "sha256": "7d91cf7ef5aade297669e491533adda07549dd3fd27d018dd9f7bc41fc57cb19",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/modules/workspaces/application/workspace-lifecycle.repository.ts",
+      "sha256": "4366fce3cdf8dce8818d84928a2f152f2df21a662459956754e58aabda8861db",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/modules/workspaces/infrastructure/persistence/drizzle-workspace-lifecycle.repository.ts",
+      "sha256": "203b1ff04c1f46ebe2cc2c76475318a3b54f1b1f6736a01cb9ec1ac79460aed6",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/modules/workspaces/infrastructure/persistence/workspace-lifecycle.table.ts",
+      "sha256": "7e7ff246889d34073bc60cb43453e2c6e0578cda9c13e115a6e93cffeb228a54",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/modules/workspaces/infrastructure/persistence/workspace-lifecycle.mapper.ts",
+      "sha256": "2a3e65e0d4c08ae8a062eabf22f71b1053b87bba14881ea0c83b3430f67c66dc",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/modules/workspaces/application/platform-provisioning-ledger.ts",
+      "sha256": "779660f08a265cec9f67d508e10ebd52a24fcf0192ff21b60b2ab9c2ca4640d1",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/modules/workspaces/infrastructure/platform-provisioning-adapter.ts",
+      "sha256": "97fd2ba7fbc1f1a38f22ae325cba798904842b866e559fdc898dc49f4e2450e7",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/modules/workspaces/domain/platform-provisioning.ts",
+      "sha256": "fb0d6ea1fa82d9751002aa2399abde60e9602e04c9af1391a598a415d1d87b9e",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/modules/workspaces/infrastructure/persistence/platform-provisioning.mapper.ts",
+      "sha256": "25160a0bea6c8e04d60b5a7c0a63312c1f8ea2f16484274fdde339d7184eb9c4",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/modules/workspaces/infrastructure/provisioning-fingerprint.ts",
+      "sha256": "792cb2cf2846f29589a797e8f71965b2f63df3302cbd20b03125d8b6dbcf1def",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/application/local-auth.facade.ts",
+      "sha256": "47f4b93685cf43e4a5298509661433e85ce12c42f0d5dc2657ff0ccdf1c8b092",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/application/local-auth-bootstrap.ts",
+      "sha256": "d0eb2e5a5e4a45dda56485b2cfab0a7923183b804fefc1f056ee037fb014130e",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/application/local-password-login.ts",
+      "sha256": "82c287d2ae8c14c1059a8f82b991928e1311c25aa2c6e0eaf271b37cb3a8c6e1",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/application/local-login-attempt.port.ts",
+      "sha256": "e46279fd207fd08becb48a71e7e3e7835031f923980e84f6396fcf4ac312db98",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/application/local-password-logout.ts",
+      "sha256": "37f26ca95e635904ab1ae8397a0cf792578c6bf8594f2c7d546f0fd7ee0c8b1c",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/infrastructure/local-auth-csrf.ts",
+      "sha256": "9ddae33bd9b6a9bbf691ad97fcaa12a450f28ee7ba976a85e5deb5fb1b68e815",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/infrastructure/local-auth-adapter.ts",
+      "sha256": "6c2655d6d82569f46cbd499f747b59acca9cae94e57cd98569189d92dfa9b5ae",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/infrastructure/persistence/drizzle-local-auth.repository.ts",
+      "sha256": "00756530582626686a2fbb63fe5fee04c96fef26135ab99b9dbc8340b84569e9",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/infrastructure/persistence/local-session-lookup.ts",
+      "sha256": "452b223897dccef31977dfdde4a8f8d690e75f58a245414631978045110d5867",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/application/current-membership-self-change.facade.ts",
+      "sha256": "f9efb98c3dc0f3bb7ffee09629f12a175325e159c2b77f5c89e4531576552cab",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/application/membership-directory.facade.ts",
+      "sha256": "6da3e578dd748a815c10b4194db237518d5a21c853278485341ab4661e1df126",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/infrastructure/persistence/membership-directory.adapter.ts",
+      "sha256": "64d80d2ddb27509e54fde4ec01fb27ded893a5d617aabc3fb631907eac863df8",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/infrastructure/persistence/memberships.table.ts",
+      "sha256": "9ff2a262226f1a3a83e567fd8f8cf353bf2871db49293bb0d81b17af07d3f4c4",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/presentation/platform-auth.controller.ts",
+      "sha256": "d9a6fcfce1530a01b1054b60e75e8e72cae9ac067f7adcced1600d7dd6e0316a",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/application/platform-auth.facade.ts",
+      "sha256": "bd4fe4aba50fc9b91be7790a1cb5611d010677a9cb348f351da5c61f16bcf871",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/application/platform-auth.ts",
+      "sha256": "95b874ce6f98e2b384eaba7a849ab7f0e190c574fc6f85556218842e555fed3e",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/application/platform-authority.ts",
+      "sha256": "aa36ab30f0c928df0756fe23e6c7e789a4598e584214bd3c68e285b892e60be2",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/domain/platform-principals.ts",
+      "sha256": "4670b6fe609642585db85b3632e2a8e3fe29db6c16a5e9e8dc4422ecb7463fa1",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/presentation/local-auth.transport.ts",
+      "sha256": "dc5fef9bf086f62b28b54aac6544fe85ea130777ae3b2534670f691c0dccade4",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/infrastructure/platform-auth-bootstrap.adapter.ts",
+      "sha256": "dab852bbf98a580f88989b7a14c692acf596163883b8a768e727a3a619c12e3e",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/infrastructure/local-login-attempt.adapter.ts",
+      "sha256": "5222fb66efb98903fa811f17b0aa8ba5f60320736b8c1e8ee4d4b301606c5932",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/infrastructure/persistence/local-login-attempts.statements.ts",
+      "sha256": "d69b5a8314a918f9375e2b661a1598298915c7042efae57d5e2a1a42c360c204",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/infrastructure/persistence/local-auth-bootstrap.statements.ts",
+      "sha256": "e2269efc2eeb47dc946253eb9f811ced613c713c1a34e5f631ee25cf34260850",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/infrastructure/platform-auth-activation.adapter.ts",
+      "sha256": "18aeb3d149cd9a7ccc05bd7e0e24ea2ea3ebdbe62d05f5c70f535b2a8d8878df",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/infrastructure/persistence/drizzle-platform-authority.repository.ts",
+      "sha256": "192a87f9cf3ab584c829980154e27aa1f022778789e994d8e64cd23d42898043",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/infrastructure/persistence/credential-lookup.ts",
+      "sha256": "3f9c1edb824466d207a59ee480b15622540501c7f351a915e29456714c684b4b",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/infrastructure/platform-auth-adapter.ts",
+      "sha256": "a2642e63acc19a146badcd211bcc0f95ef182e02e21c88ddb726bff38c9fadac",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/infrastructure/persistence/platform-session-lookup.ts",
+      "sha256": "ae9b58a3660d8e7df414c413f5d455dc400ca2fab984832aefc5256e5da3b30b",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/infrastructure/platform-auth-termination.adapter.ts",
+      "sha256": "3d4288ef03802cbeb7bebfae0f10f3b3c194e2eb328400996fdb726bf1acb2e0",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/presentation/local-auth.controller.ts",
+      "sha256": "656e12e9a24f152a45077a10bcb08b47fd650aa6029a82ff5f43a1f92ff310c8",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/infrastructure/local-auth-termination.adapter.ts",
+      "sha256": "f004cbce1ae23144b253b92a1c5e35b5f250cb28b0baf5341911817beb27234d",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/application/initial-owner.ts",
+      "sha256": "2378ae7deeeb118ded28e852ce65a82d94c964757ce592ab4985fc1e06e48552",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/application/membership-creation.ts",
+      "sha256": "dd6850be56e20e67f7de974bb8bc391fbe78c48524f95ddc07410bed499567a3",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/domain/membership-email.ts",
+      "sha256": "ae557c88880dc47a04209e921f17f901ae6197dfe33b6f6a65f702cd715f24f9",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/infrastructure/persistence/initial-owner.repository.ts",
+      "sha256": "2d8ac2af977fa80d8e57453890b6a5aed8fc885b2015eb2ff38e7df43593d673",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/infrastructure/initial-owner.registration.ts",
+      "sha256": "d98130835a07516babdd42e971ac3f8312f0efaca863151d3674788c8f570ed0",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/infrastructure/local-auth-bootstrap-credential.ts",
+      "sha256": "347e1b60a72418080cbd2fc9e5c6164ba5c404d838b60e48b0cdbadc19daee7e",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/infrastructure/local-auth-activation.adapter.ts",
+      "sha256": "d778c44f018471a8027a312400b1a9dd2dcd18ca2c71e91a0be5101ed2653fc9",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/infrastructure/persistence/membership-creation.writer.ts",
+      "sha256": "2554c3895b0914322da1433842db19b368e99b1008646a77cd4c32173bb3c228",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/infrastructure/persistence/change-intents.table.ts",
+      "sha256": "1519dfacea0851c44599e9b7eb315f197dd0426c1cbad30f72cda4834f48070a",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/infrastructure/local-auth-admission.registration.ts",
+      "sha256": "96c322f9e7e1c8640d1c63d8f35c177f03cf8a03d64466b47e1295c6ad07cc93",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/application/change-intents.facade.ts",
+      "sha256": "65c282b2ce67530112e4248d6552e2ef05859a40f1023aa79580ff06ce29f84f",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/infrastructure/password-codec.adapter.ts",
+      "sha256": "ed52ac93aed3e8751233d82eff048514713d86e61af17508cb22675a740e9d5c",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/infrastructure/persistence/drizzle-memberships.repository.ts",
+      "sha256": "b745b7937fb63cfd8d6770ea5ab19a4557db050b9c8d8823db8f02528aac5110",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/infrastructure/persistence/memberships.mapper.ts",
+      "sha256": "2c1696c22176c007e25c8ec42d7a3b6c312b90a6b01c5943bc9f7097a5bf2058",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/modules/access/application/access-policy.ts",
+      "sha256": "7dd2ec4ba022842607761ef5aefd70557a9d72f40fdb014bb4acf5481952f0d9",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/modules/access/domain/groups-policy.ts",
+      "sha256": "fc9103afa202ea62ae99e9e5c13d4e7c1eac9547ddea7c7498e7b5dfd5c13dfd",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/modules/access/application/tenant-infrastructure.ts",
+      "sha256": "dee429976829aa07fa92661133ba9e0d3699738821b5698df85be2b45fd725a6",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/modules/access/domain/tenant-infrastructure.ts",
+      "sha256": "ea11bd6e90e71a9b371c45e876f81b2d5cae35d0e2a9d92ecfb4c179be064f41",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/modules/access/infrastructure/access-read-plan.adapter.ts",
+      "sha256": "0976b3601040336d619d9dc71c586366628ee33644358a16c58fbcf89593f5b3",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/modules/access/application/access-read-plan.ts",
+      "sha256": "537b7612fee6e87abd84f3280b5e66afbfafe2690aad1ffeea66a8f4418a1330",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/modules/access/infrastructure/current-read-access-facts.ts",
+      "sha256": "7f0f1554b975b89ec8eacadcc8cb40aed4180e9c53e9fd0fa695c70a558d529d",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/modules/access/infrastructure/persistence/groups-policy.table.ts",
+      "sha256": "14909315737a09749319af5035dbcff1c187d0e3b1acb5161a9bbf8fe758447f",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/modules/access/infrastructure/tenant-infrastructure-adapter.ts",
+      "sha256": "c3d96f8066a6bfed5ef298b0a2467f6e4f786cd460e816f7f239a4039d0149ab",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/modules/access/infrastructure/tenant-infrastructure-proof.ts",
+      "sha256": "b536091105b0ed582f05fc7a25b1f76932794d1c13ccc7aa3eb010013bf0a979",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/test/fixtures/access.ts",
+      "sha256": "77cc1860992bfe01eef3ee0cd02c17b0e90b99fdd9a5baa35de719b0a65a2aff",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/modules/access/infrastructure/access-policy-adapter.ts",
+      "sha256": "9690f896d324a743ddac1ae386c91d4378be51a716499b3c01f29d6169343056",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/src/modules/access/infrastructure/groups-policy-adapter.ts",
+      "sha256": "dc1e346ad0742e4e54724401811397f570424ee9ab31a1cdc8b6900b1f251272",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/apps/api/test/fixtures/database.ts",
+      "sha256": "8ce678ec8ed1e1ef8b79b53d21dcbc34c2135a66c22b1163c019c9ec4bf1bebd",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/docker/verification/messagebox-result.mjs",
+      "sha256": "7a29941e67f1a30ec7f2b420377f4c44b1aad0c0e379f559b9caa79d198dd1d0",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/docker/verification/messagebox-provenance.mjs",
+      "sha256": "a8bbf7ac528e51fb7b520346471a3ef36072c924896efe52073998e9949738a9",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/docker/verification/messagebox-canonical.mjs",
+      "sha256": "dc81c73f3c27bac33e6da8c92916f991c6d06749452c4e4e3941fa66abe31dbc",
+      "matches": true,
+      "group": "sourceHashes"
+    },
+    {
+      "path": "prog/vitest.config.ts",
+      "sha256": "08e5cc6302860b00888afba7250170f44ee6a5ad58bb8228baa20f88533f5119",
+      "matches": true,
+      "group": "configHashes"
+    },
+    {
+      "path": "prog/pnpm-lock.yaml",
+      "sha256": "0514ee296ef34c897750e4dd950916c5ee8afd5eaa27c2b3f749cacd4ce0f7cf",
+      "matches": true,
+      "group": "configHashes"
+    },
+    {
+      "path": "prog/package.json",
+      "sha256": "39868d384a3d813ca97ca7e384e7aac81cb59233b135a4aafe28cff0057ec347",
+      "matches": true,
+      "group": "configHashes"
+    },
+    {
+      "path": "prog/apps/api/vitest.config.ts",
+      "sha256": "606f2b7202e08022ddb5b3896a1b83a6a6400987dfbd495068cea3a0ee6c5789",
+      "matches": true,
+      "group": "configHashes"
+    },
+    {
+      "path": "prog/pnpm-workspace.yaml",
+      "sha256": "ef697a27d58111f1ea3158ab920dfa1bca03de75fe924ba07fe872bd93c2dcda",
+      "matches": true,
+      "group": "configHashes"
+    },
+    {
+      "path": "prog/Makefile",
+      "sha256": "5789ed6a42711ea181e2420374c2d794b2c2657d07516d90b9758ffa930f43e6",
+      "matches": true,
+      "group": "configHashes"
+    },
+    {
+      "path": "prog/apps/api/package.json",
+      "sha256": "3d2482a3118210c73e716b86094d7d53d22b121755a442dfa71d14e8b947d4d4",
+      "matches": true,
+      "group": "configHashes"
+    },
+    {
+      "path": "prog/apps/api/tsconfig.json",
+      "sha256": "5cd30d9d83ebebd1d01b907bc913c15fa56718389bab87eee3d32a2f00dae950",
+      "matches": true,
+      "group": "configHashes"
+    },
+    {
+      "path": "prog/apps/api/tsconfig.test.json",
+      "sha256": "08d1ccf7d822d0de361fb72e74cfc0f5ab559cedd78d1ede6d6f4250ed769cd3",
+      "matches": true,
+      "group": "configHashes"
+    }
+  ],
+  "causalPinCount": 197,
+  "sourceDrift": [],
+  "retainedNonTestConfigSourceDist": {
+    "snapshot": {
+      "path": "prog/.cache/messagebox-v4/MB4-033/resume-20261112-p3/shared-test-quality-before.json",
+      "sha256": "2a6336169976ceff805770a7f127c3ee8f3cc7b5a725012ccb82d8ae41e50eca"
+    },
+    "pins": 844,
+    "mismatches": []
+  },
+  "supporting": {
+    "observationsArtifact": {
+      "path": "prog/.cache/messagebox-v4/MB4-030/resume-20261112/A-db-observations-1614fe22-59c8-455c-a194-2cc8f7446bbb.json",
+      "sha256": "8b324d830ba4b72f78f330f95a104abcdfab9634607cd38888d90ccebc502963"
+    },
+    "migrationAdmission": {
+      "marker": "messagebox-synthetic-database-v1",
+      "database": "mb4_synthetic_verify",
+      "generatedReceiptSha256": "988b01e025353275d15d48055864ec2e08c39d757b395fc6fd0d6b5a86f544d8",
+      "generatedBatch": "026_039_006"
+    },
+    "migrationRows": [
+      {
+        "hash": "e2228e8894f0979eaf450774b674c058cc50bf76168b02d106d9c18d904fa8d5",
+        "createdAt": "1794253122866"
+      },
+      {
+        "hash": "631ec2c87bf50835de8b9f9d9f7d0028f0cdefec295f610c231959e0f11ac665",
+        "createdAt": "1794253216914"
+      },
+      {
+        "hash": "2054b5aa247981b015e553fda90d306776fc505d13212761b840925141460233",
+        "createdAt": "1794253921674"
+      },
+      {
+        "hash": "d4264472522d40738c7dc4ca798e8b140543d7309aaa8b0955627bd0ac17f4ef",
+        "createdAt": "1794253922870"
+      },
+      {
+        "hash": "5473fc24d716342ddd74ea5259c9d11fdff430e0897caa11d90f740bf66006cc",
+        "createdAt": "1794254547046"
+      },
+      {
+        "hash": "4d818dda1d13c4b764321306d3441c1399da946c86e4098e8c1fa7e580692622",
+        "createdAt": "1794254547866"
+      },
+      {
+        "hash": "76e877b76f2fa2d5a99acfee1e49f7f93a351dd7ae55ddfe779b8c416e881a77",
+        "createdAt": "1794256673379"
+      },
+      {
+        "hash": "659efae1dd9db9bd14757e090ea2cba8955007643a569ed7d9b977a4663b0bac",
+        "createdAt": "1794256675400"
+      },
+      {
+        "hash": "16a56214151cfe0e47f9ca7f574e0f06a34b8bb69bb548836f19af1ac94046be",
+        "createdAt": "1794257019669"
+      },
+      {
+        "hash": "4fe12e235c19ad7e283968b2eb327285e4c4d8363712ee272ba6a47e34e6755f",
+        "createdAt": "1794257020803"
+      },
+      {
+        "hash": "12fea2acd275d3dfe2d33d77892a6bce57683e2893b1d58d80e342b47d90b4c6",
+        "createdAt": "1794258147056"
+      },
+      {
+        "hash": "6f491b6548f90ce5ea92edabf8665f6cc8f9bfaf2ad6c362b354a12a92c3fecc",
+        "createdAt": "1794258148704"
+      },
+      {
+        "hash": "75642425345b1d88f6c107f3aa11e7572465dc7a00bcd060652e6586aa6d85c4",
+        "createdAt": "1794258677152"
+      },
+      {
+        "hash": "553c916c8c228f677260b9112e00a7d9b7465d08715737257f8dcc7de2a763ca",
+        "createdAt": "1794258678862"
+      }
+    ],
+    "cleanup": {
+      "stage": "after_owned_deletes_before_admin_end",
+      "ownedTenants": 1,
+      "tables": 14,
+      "counts": [
+        {
+          "table": "identity.local_auth_sessions",
+          "rows": 0
+        },
+        {
+          "table": "identity.change_intent_receipts",
+          "rows": 0
+        },
+        {
+          "table": "identity.change_intents",
+          "rows": 0
+        },
+        {
+          "table": "identity.password_credentials",
+          "rows": 0
+        },
+        {
+          "table": "identity.memberships",
+          "rows": 0
+        },
+        {
+          "table": "identity.users",
+          "rows": 0
+        },
+        {
+          "table": "access.account_groups",
+          "rows": 0
+        },
+        {
+          "table": "access.account_assignment_states",
+          "rows": 0
+        },
+        {
+          "table": "access.user_groups",
+          "rows": 0
+        },
+        {
+          "table": "access.groups",
+          "rows": 0
+        },
+        {
+          "table": "access.user_send_policies",
+          "rows": 0
+        },
+        {
+          "table": "access.authority_revisions",
+          "rows": 0
+        },
+        {
+          "table": "audit.events",
+          "rows": 0
+        },
+        {
+          "table": "workspaces.workspaces",
+          "rows": 0
+        }
+      ],
+      "allZero": true,
+      "originalClose": "Existing close/delete/poolshutdown/admin.end methods called and awaited; observer restored; artifact written only after original close succeeded"
+    }
+  },
+  "artifacts": [
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-030/resume030-A-fence-1/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-030/resume030-A-fence-1/selection.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-030/resume030-A-fence-1/run-manifest.json",
+      "sha256": "cb9c2f702343c5b9144e91fabd09965b895130e02f7a5c65fa278c41ea139ced"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-030/resume030-A-fence-1/summary.json",
+      "sha256": "7485d86ed9ad940dc780b2d1e4eba48858fdb4ba6d68ffa7a0dc05d95bc99c81"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-030/resume030-A-fence-1/selection.stdout.log",
+      "sha256": "11e301bafa0f75a528705c284e6c8df70c0ee9d20267d7331302c93a746ebafb"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-030/resume030-A-fence-1/selection.json",
+      "sha256": "b60319cf1c82a20651cf0325f6b507b4f919ae3c3fe6b9171e5e7811881009c2"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-030/resume030-A-fence-1/stdout.log",
+      "sha256": "ddaab96d9557bd67293dce898df3f7469e4620959a7e48d149dd8a070f149b46"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-030/resume030-A-fence-1/results.json",
+      "sha256": "f5b3b0cda20ffd3db3f3f64268c26d4703801a5af3af6c38d0d131a8778455eb"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-030/resume-20261112/A-fence-1.log",
+      "sha256": "7d8103139ae742d067311af2f76a1883270b679f9072b58c4d8fdb015c7f9d7b"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-030/resume-20261112/A-db-observations-1614fe22-59c8-455c-a194-2cc8f7446bbb.json",
+      "sha256": "8b324d830ba4b72f78f330f95a104abcdfab9634607cd38888d90ccebc502963"
+    }
+  ],
+  "quality": "Exact3 files formatted/linted exit0 after4 actual lint fixes and narrow case correction; logs pinned in sourceReady. No wholeAPItypecheck/lint repeated here; finalcommon root quality still required.",
+  "evidenceSemantics": {
+    "historicalFirst20": "20 selected/executed,19PASS1FAIL preserved unchanged in first report",
+    "newFocused1": "1 selected/executed/PASS; missingT10 corrected to actual earlier requestplan boundary",
+    "currentDefault20": "Source corrected and shares samehelper, but current20 not freshly executed; NEVER claim a combined latest20PASS",
+    "domain": "Prior16 PASS retained without rerun; production/domain source stable",
+    "unchangedSuccessfulBodies": "No original19 body rerun, no domain16/build/contracts/APIwidequality/SDK rerun"
+  },
+  "sourceFrozen": true,
+  "dbLease": "RELEASED; own process finished, original fixture shutdown/cleanup complete, no retained command/container/client",
+  "next": "Root verifies receipts and finalcommon current testtypes/ESLint. A evidence only; B4 and real Connections/privateBearer/egress/credentialrefs/accountrecreate/DispatchPermit/durableconsumer bridges remain pending."
+}

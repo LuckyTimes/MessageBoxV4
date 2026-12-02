@@ -1,0 +1,22 @@
+{
+  "task": "MB4-058",
+  "at": "2026-11-14T19:14:16.460021+00:00",
+  "decisionMaker": "coordinator/root within owner instruction «доделывай»",
+  "decision": "REPLACE_COORDINATOR_INVENTED_5S_NATIVE_TEST_REQUIREMENT_WITH_EXISTING_BOUNDED_30S_PATTERN",
+  "basis": [
+    "rules/testing.md has no5s product/native SLA",
+    "tasks/MB4-021.md:94 Performance budgets not invented",
+    "decision-records/transport.md D05T4 distinguishes upload/authority deadlines, no5s upload actionSLA",
+    "apps/api/test/integration/tenant-infrastructure.spec.ts:10 existing accepted explicit30000"
+  ],
+  "scope": "Explicit30000 wall-clock for affected native/composite058fixture action/hooks, existing aggregate120000 unchanged. Production/API/DB/auth/lock/stream deadlines not changed. Default other tests untouched. All assertions/error expectations retained.",
+  "safety": "Await action completion; simple activephase fail-closed guard prevents later faultarm/action overlap after timeout. No new general framework/warmup/suppression.",
+  "history": "All018failures and7observedphaseoverlaps remain; no acceptance of contaminatedrun, nocounterreset.",
+  "paths": [
+    "prog/apps/api/test/fixtures/attachment-bounded-core.ts",
+    "prog/apps/api/test/integration/attachments.spec.ts",
+    "prog/apps/api/test/fixtures/attachments.ts"
+  ],
+  "verification": "Necessary fixturetypes/lint then oneaffectedcore group, only afterPASS affectedmatrix on same frozen production/compiled. NoAPIrebuild if no productionchange.",
+  "taskDefinitionChanged": false
+}

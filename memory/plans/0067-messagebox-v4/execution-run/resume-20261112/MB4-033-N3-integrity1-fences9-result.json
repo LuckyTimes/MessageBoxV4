@@ -1,0 +1,208 @@
+{
+  "task": "MB4-033",
+  "status": "N3_INTEGRITY1PASS_FENCES9_EXECUTED8PASS1CONTROLLED_WRITER_FAILURE_STOPPED",
+  "at": "2026-11-12T13:40:14.685615+00:00",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "go": {
+    "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-033-N3-integrity1-fences9-runtime-go.json",
+    "sha256": "8d48131cb14318262b1586398700d9bb709e3fc81a9046855403049770a6a7ef",
+    "bytes": 1957
+  },
+  "source": {
+    "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-033-N3-integrity-correction-result.json",
+    "sha256": "afd10a500338ebba617847ab5273f47880b7abc60b17ee9496c3efede9032b5a",
+    "bytes": 10580
+  },
+  "retainedMain14": {
+    "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-033-N3-runtime-main1-result.json",
+    "sha256": "f7e67cff2c6518452f3aa173dc6cd72349f8c2abf755dea022ef1a891527bb6a",
+    "bytes": 5838
+  },
+  "runs": [
+    {
+      "run": "resume033-N3-integrity-1",
+      "command": "make -C prog SHELL=/bin/sh test F=apps/api/test/integration/contact-details-integrity.spec.ts TASK_ID=MB4-033 RUN_ID=resume033-N3-integrity-1 SEED=MB4-D10-1",
+      "makeExit": 0,
+      "counts": {
+        "selectedCases": 1,
+        "executedCases": 1,
+        "passedCases": 1,
+        "failedCases": 0,
+        "skippedCases": 0,
+        "sourceDrift": [],
+        "status": "PASS"
+      },
+      "failed": [],
+      "causalPins": 242,
+      "configPins": 9,
+      "suiteMessages": [
+        ""
+      ],
+      "artifacts": [
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-033/resume-20261112-n3-source/runtime-integrity-1.log",
+          "sha256": "fcb3720e24803117f6ddbc39e3e74283730e5b33d59bec351116608b0923e7fd",
+          "bytes": 66188
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-033/resume-20261112-n3-source/runtime-integrity-1.exit",
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+          "bytes": 2
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-033/resume033-N3-integrity-1/results.json",
+          "sha256": "01434fbd1fba3702cb904d165eb9af77f37f1b0fd044e0faabae4b2d40afdfdf",
+          "bytes": 964
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-033/resume033-N3-integrity-1/run-manifest.json",
+          "sha256": "3f060f642c59f4837c8084cec54e8bc413ef03f5648f9618c7e03189406bc18e",
+          "bytes": 69097
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-033/resume033-N3-integrity-1/selection.json",
+          "sha256": "889df729540673ac2c19b29a2345d63f38ef7618cd103d7158a7c90e5565a91a",
+          "bytes": 287
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-033/resume033-N3-integrity-1/selection.stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-033/resume033-N3-integrity-1/selection.stdout.log",
+          "sha256": "a00871ce2e245958cdf72bb323bc2b3ecbb8e0627847f2967f68c6f46c9fa515",
+          "bytes": 214
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-033/resume033-N3-integrity-1/stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-033/resume033-N3-integrity-1/stdout.log",
+          "sha256": "1db4abfdd91e925884bb95e88848b9f7504fc4bcbc242b91d5176206e21b7eab",
+          "bytes": 101
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-033/resume033-N3-integrity-1/summary.json",
+          "sha256": "585ab2c4bae2ed922e859c2eae74e1382d5342acdf4fcb51eb7357c6715adf89",
+          "bytes": 69443
+        }
+      ]
+    },
+    {
+      "run": "resume033-N3-fences-1",
+      "command": "make -C prog SHELL=/bin/sh test F=apps/api/test/integration/contact-details-fences.spec.ts TASK_ID=MB4-033 RUN_ID=resume033-N3-fences-1 SEED=MB4-D10-1",
+      "makeExit": 2,
+      "counts": {
+        "selectedCases": 9,
+        "executedCases": 9,
+        "passedCases": 8,
+        "failedCases": 1,
+        "skippedCases": 0,
+        "sourceDrift": [],
+        "status": "FAIL"
+      },
+      "failed": [
+        {
+          "name": "holds a coherent old snapshot until a real same-subject X writer can publish the new snapshot",
+          "failureMessages": [
+            "Error: Failed query: UPDATE messaging.subjects SET display_name='New snapshot' WHERE tenant_id=$1::uuid AND id=$2::uuid\nparams: 8e73a8a7-75c4-4641-a372-364ae4789c30,ed230fac-65f2-4577-9547-40449da98abb\n    at NodePgPreparedQuery.queryWithCache (file:///workspace/node_modules/.pnpm/drizzle-orm@0.45.4_@types+pg@8.23.1_pg@8.23.1/node_modules/drizzle-orm/pg-core/session.js:41:15)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at ContactDetailsFixture.writeSnapshot (/workspace/apps/api/test/fixtures/contact-details.ts:177:5)\n    at fixture.cards.run.subject (/workspace/apps/api/test/integration/contact-details-fences.spec.ts:130:7)\n    at bounded (/workspace/apps/api/src/platform/database/transaction.ts:31:12)\n    at PostgresTransactionRunner.transaction (/workspace/apps/api/src/platform/database/transaction-runner.adapter.ts:160:21)\n    at PostgresTransactionRunner.checkoutWork (/workspace/apps/api/src/platform/database/transaction-runner.adapter.ts:93:14)\n    at PostgresTransactionRunner.run (/workspace/apps/api/src/platform/database/transaction-runner.adapter.ts:58:16)\n    at /workspace/apps/api/test/integration/contact-details-fences.spec.ts:141:3\n    at async file:///workspace/node_modules/.pnpm/vitest@5.0.5_@types+node@26.6.6_jsdom@27.0.1_vite@8.3.5_@types+node@26.6.6_esbuild@0.28.2_tsx@4.23.15_/node_modules/vitest/dist/chunks/run.BPv-BBRv.js:2801:20"
+          ]
+        }
+      ],
+      "causalPins": 242,
+      "configPins": 9,
+      "suiteMessages": [
+        ""
+      ],
+      "artifacts": [
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-033/resume-20261112-n3-source/runtime-fences-1.log",
+          "sha256": "59d62e16afad96e8e9c85234c5f5a5b3c8f4dd3c149e14a5c283d8ff2966ac9c",
+          "bytes": 66227
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-033/resume-20261112-n3-source/runtime-fences-1.exit",
+          "sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3",
+          "bytes": 2
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-033/resume033-N3-fences-1/results.json",
+          "sha256": "224e497f34ebf67234d373d7aa2f9328648fb528a24a23dad02c0e0abe933246",
+          "bytes": 4664
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-033/resume033-N3-fences-1/run-manifest.json",
+          "sha256": "b28ec65523c367bba609cc22b593c2f0c23cca84d2632497c6154a3809b422b4",
+          "bytes": 69082
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-033/resume033-N3-fences-1/selection.json",
+          "sha256": "1b78362e4c3fbb2bbc3c030096b296567bcce2c4327084b31c364b6362ba3e4e",
+          "bytes": 1960
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-033/resume033-N3-fences-1/selection.stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-033/resume033-N3-fences-1/selection.stdout.log",
+          "sha256": "1ab88a1a3cd8f7e077e5e27ca16f3d951f5219e863a2a42f6c333faf540658e6",
+          "bytes": 1807
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-033/resume033-N3-fences-1/stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-033/resume033-N3-fences-1/stdout.log",
+          "sha256": "00e808f8e5dabe6144036e5dd930f0ddfb1447a0f6a734c375c6c2440b0161be",
+          "bytes": 98
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-033/resume033-N3-fences-1/summary.json",
+          "sha256": "58a23a3649730e2f84e80dba83cbd9f90e0700fa61c1a84b788f2b01011d86d5",
+          "bytes": 69511
+        }
+      ]
+    }
+  ],
+  "uniqueScenarioCoverage": {
+    "retainedMainPassed": 14,
+    "currentIntegrityPassed": 1,
+    "currentFencesPassed": 8,
+    "coherenceFailed": 1,
+    "totalUnique": 24,
+    "uniquePassedSoFar": 23,
+    "meaning": "No fresh24suitePASS; no14 rerun. Coherence remains unverified, not omitted."
+  },
+  "failurePhase": "Coherence case actual oldread completed and actualXattempt barrier checked whileheldread; controlled runtime writer then fails firstUPDATE display_name. Drizzle wraps queryfailure; captured Vitest failure lacks underlying cause SQLSTATE. Do not inventpermission/outagephase. Await bounded source/catalogprivilege diagnostic before correction. No productionreaderdefect claim from fixturewrite failure.",
+  "proposedNext": "Root authorize read-only exact currentlygenerated security inventory/columnprivileges for subjects display_name/version/current_group_id, conversation kind/subject_id and responsibility owner/close columns. Likely controlledfixturewriter requires permitted owning transitions rather than fieldrewrites, but notasserted actualcause withoutSQLSTATE/catalog. Preserve actual8PASS and new1PASS; any correctedcoherence should run onlynewtargeted1, not reexecute8/14. No DDL/privilege widening or fakeauthority.",
+  "pins": {
+    "before": {
+      "path": "prog/.cache/messagebox-v4/MB4-033/resume-20261112-n3-source/integrity1-fences9-before.json",
+      "sha256": "3657a006900431c3e4fff336ff2b1d2484ba8a97359323ee37dab5c191bbce5c",
+      "bytes": 209481
+    },
+    "after": {
+      "path": "prog/.cache/messagebox-v4/MB4-033/resume-20261112-n3-source/integrity1-fences9-after.json",
+      "sha256": "a130119c932011c35198b024948000561d6bf8178e7ed4cc655c4fb5f5bb0041",
+      "bytes": 69433
+    },
+    "shared583InputsAnd473GeneratedStable": true,
+    "actualCausalConfigDrift": []
+  },
+  "cleanup": "Both originalbeforeAll/afterAll genuinefixturelifecycles awaited, no suite-levelsetup/teardown failures reported; onlycoherencetestbodyfailure. RealTransactionRunner rollback handles firstfailedwriterquery. No independentpostcleanup SQL assertions performed orinvented. Tests finished; DBlease released for rootdiagnostic reassignment.",
+  "notExecuted": [
+    "Any further test/retry",
+    "Sourcefix/formatter",
+    "Productiontypes/build/contracts",
+    "DDL/grants/migrations/extraDBdiagnostic"
+  ],
+  "remaining": "N3Acoherence1 pending and N3BactualHTTP stillseparate. Full033OPEN; all initialfailure/diagnostic histories retained."
+}

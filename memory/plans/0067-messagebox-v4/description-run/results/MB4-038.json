@@ -1,0 +1,164 @@
+{
+  "taskId": "MB4-038",
+  "authorAgent": "/root/describe_mb4_038",
+  "requestedModel": "gpt-6-astra",
+  "requestedEffort": "ultra",
+  "actualModelAttestation": "not_available",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "changedFiles": [
+    "prog/memory/plans/0067-messagebox-v4/tasks/MB4-038.md",
+    "prog/memory/plans/0067-messagebox-v4/description-run/results/MB4-038.json"
+  ],
+  "artifactSha256": {
+    "prog/memory/plans/0067-messagebox-v4/tasks/MB4-038.md": "11c3229c09547899f8b1e822e3e46df59924272ba31e0adb6a2ccb33636a4fc3"
+  },
+  "checks": [
+    {
+      "name": "host_and_cwd",
+      "status": "PASS",
+      "command": "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && hostname && pwd'",
+      "observed": {
+        "host": "vladimir-CompName",
+        "cwd": "/home/vladimir/Documents/MessageBoxV4+"
+      }
+    },
+    {
+      "name": "four_required_sections",
+      "status": "PASS",
+      "method": "Python re assertions over the authored Markdown via direct SSH",
+      "observed": [
+        "Goal",
+        "Scope",
+        "Constraints",
+        "Done when"
+      ]
+    },
+    {
+      "name": "immutable_task_metadata",
+      "status": "PASS",
+      "method": "Python comparison against tasks.json",
+      "observed": {
+        "id": "MB4-038",
+        "title": "Перенести history timeline и access-aware pagination",
+        "status": "planned",
+        "dependencies": [
+          "MB4-027",
+          "MB4-033",
+          "MB4-034",
+          "MB4-035"
+        ],
+        "requirements": [
+          "FR-005",
+          "FR-006"
+        ],
+        "capabilities": [
+          "BE-021",
+          "UI-013",
+          "UI-014",
+          "UI-015"
+        ]
+      }
+    },
+    {
+      "name": "audit_criteria_verbatim",
+      "status": "PASS",
+      "method": "Each registry criterion is an exact substring; each audit heading occurs once",
+      "observed": [
+        "BE-021",
+        "UI-013",
+        "UI-014",
+        "UI-015"
+      ]
+    },
+    {
+      "name": "relative_markdown_links",
+      "status": "PASS",
+      "method": "Resolved every Markdown link relative to tasks/MB4-038.md on local",
+      "observed": {
+        "checked": 17,
+        "missing": 0
+      }
+    },
+    {
+      "name": "future_scope_and_milestones",
+      "status": "PASS",
+      "method": "Registry paths present in taskfile; A/B lists partition the original 14 paths",
+      "observed": {
+        "paths": 14,
+        "milestoneA": 10,
+        "milestoneB": 4
+      }
+    },
+    {
+      "name": "future_path_existence",
+      "status": "PASS",
+      "method": "Path.exists on each named future WRITE path; no product execution",
+      "observed": {
+        "exists": [
+          "packages/contracts/src/index.ts"
+        ],
+        "absent": 13
+      }
+    },
+    {
+      "name": "registry_and_baseline_unchanged",
+      "status": "PASS",
+      "method": "SHA-256 before/after comparisons",
+      "observed": {
+        "tasks.json": "95f65fea9b8c47c44611cc5f4d17d28ec50dddabd6fe9d4de0a9d518c93e1068",
+        "baseline/tasks/MB4-038.md": "df53449152695dc4651409ea1f327f2ecbe618930ea2430fc6cc0e32d5f84c5c"
+      }
+    },
+    {
+      "name": "document_whitespace",
+      "status": "PASS",
+      "method": "Python trailing-whitespace and final-newline assertions"
+    },
+    {
+      "name": "scoped_git_diff_check",
+      "status": "PASS",
+      "command": "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && git -C prog diff --check -- memory/plans/0067-messagebox-v4/tasks/MB4-038.md'",
+      "exitCode": 0,
+      "note": "Direct Markdown whitespace assertions also ran; Git diff alone is insufficient for untracked content."
+    },
+    {
+      "name": "future_commands_local_ssh",
+      "status": "PASS",
+      "method": "Python assertion that every documented SSH command starts with cd to the verified target ROOT"
+    },
+    {
+      "name": "product_verification",
+      "status": "NOT_RUN",
+      "observed": "No product code, tests, services, DB, Docker, dependency installs, migrations, provider traffic or commits were performed."
+    }
+  ],
+  "limitations": [
+    "The-playbook-v3.md and the-playbook-v3.1.md are absent at the verified target ROOT; brief explicitly permits this documentation task.",
+    "Source behavior is based on supplied audit/specification evidence; V3 source and runtime were not re-read or executed.",
+    "Implementation remains planned and unauthorized. All product commands are future_only_not_run.",
+    "Thirteen future WRITE paths are absent; packages/contracts/src/index.ts exists and must preserve owner changes.",
+    "Makefile currently declares Bash. MB4-015 POSIX readiness and MB4-021 HTTP/DB/browser harness readiness must precede future commands; no working target is claimed.",
+    "D02/D12/D13 and exact history route/DTO/error mapping, cursor protection and authorization fence are not approved by this description.",
+    "UI-013/UI-014/UI-015 browser evidence depends on downstream MB4-073; optional Telegram call-history end-to-end evidence depends on MB4-065. API-only evidence does not close these criteria; no DAG changes were made.",
+    "No actual model attestation is available; requested gpt-6-astra / ultra is recorded as requested."
+  ],
+  "proposals": [
+    {
+      "topic": "persistence",
+      "status": "proposal",
+      "description": "At milestone A establish whether history needs new persisted structures or indices; if not, preserve existing ownership and record no-DDL rationale instead of manufacturing history.table.ts or an empty migration."
+    },
+    {
+      "topic": "cursor_and_fence",
+      "status": "proposal_requires_D13",
+      "description": "Bind opaque cursors to the audited principal/resource/revision/filter/mode fields and applicable integration scope; choose exact encoding, protection and concurrent-read fence in the approved contract, without deep imports or independent ACL copies."
+    },
+    {
+      "topic": "downstream_evidence",
+      "status": "handoff_without_DAG_change",
+      "description": "Keep UI/browser and real Telegram call-history parity pending until MB4-073/MB4-065 supply evidence; accept API milestones only with their explicit limits."
+    }
+  ],
+  "checkedAtUtc": "2026-11-09T14:27:30.675582+00:00"
+}

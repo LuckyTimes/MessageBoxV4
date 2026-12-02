@@ -1,0 +1,171 @@
+{
+  "task": "MB4-068",
+  "milestone": "B",
+  "status": "REVISED_OWN_ROUTE_PLAN_READY_NO_BACKEND_PREREQUISITE",
+  "execution": {
+    "host": "vladimir-CompName",
+    "sshHost": "taskstree-local",
+    "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+    "shell": "/bin/sh",
+    "login": false,
+    "scope": "Direct quoted SSH only; source readonly; only this report written. No code/candidate/config edits, runtime, checks, Make, browser, DB or Git."
+  },
+  "instruction": {
+    "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-068-B-own-route-scope-correction.json",
+    "sha256": "0dbda2bdfc56b23a0d28507004273ff16cb34582b2bfff6d9909284cb1170f52"
+  },
+  "previousPreflight": {
+    "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-068-B-own-route-readonly-preflight.json",
+    "sha256": "6dd7d17e5b8e95acfe1cc3e9319472d1441541e777c1e79cf49032df3aa57a52"
+  },
+  "acceptedAFormattedSource": {
+    "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-068-R4-cache-format-report.json",
+    "sha256": "23d85376fbf5c37ae45a05d1c01d197b4233af18e34e4c34024040d970d215f5"
+  },
+  "correction": {
+    "previousOverreach": "Previous report incorrectly made correlated current-access response a prerequisite to client cancellation context creation. Withdraw that prerequisite and proposed backend/public DTO delta.",
+    "actualBasis": "Already validated authenticated LocalSession response is one actual correlated tenant/user/membership/session/auth-revision snapshot. AccessContext identity is local cancellation/cache isolation metadata, never sent as server authority. Actual session principal suffices to own that lifetime and display actual organization UUID.",
+    "noCurrentAccess": "B needs no groups/sendPolicy/canEdit or resource grant. Omit current-access entirely; no new backend field/action/DTO/endpoint is requested. Every eventual resource request still authenticates real HttpOnly cookie and enforces ACL on backend.",
+    "remainingPrecision": "Browser cookie changes may invalidate subsequent resource requests; client generation is not proof against server changes. Handle actual401/revoke through retirement, and fence old generations. Do not claim that local scope mints a grant."
+  },
+  "exactProposedPaths": [
+    {
+      "path": "prog/apps/web/src/main.tsx",
+      "purpose": "Replace hardcoded null-only entry wiring with actual cabinet boundary; retain BrowserRouter and current Theme setup."
+    },
+    {
+      "path": "prog/apps/web/src/app/router.tsx",
+      "purpose": "Preserve existing parse/serialize/four pages; compose Page public entry and auth boundary, safe local return location/history. Treat URL selectors as untrusted inputs, not access grants."
+    },
+    {
+      "path": "prog/apps/web/src/app/cabinet-session.tsx",
+      "purpose": "App-owned composition bridge with separate auth query provider and protected Providers; actual local-session principal starts cancellation/cache lifetime only. No current-access call/admission gate. Inject bound callbacks into Page."
+    },
+    {
+      "path": "prog/apps/web/src/app/cabinet-lifetime.ts",
+      "purpose": "Concrete per-app effect-owned auth-client/context lifetime. Resource-free constructor; fresh commit-owned query client; actual validated session event creates fresh protected context outside render. Bind callbacks to exact active setup generation. Retire/abort/clear before close/replacement/unmount; no global grants/current-access read."
+    },
+    {
+      "path": "prog/apps/web/src/pages/login-workspace-ui/index.ts",
+      "purpose": "Public Page export only."
+    },
+    {
+      "path": "prog/apps/web/src/pages/login-workspace-ui/Page.tsx",
+      "purpose": "Compose public login UI/useLoginWorkspace, injected actual callbacks and authorized children; no feature-to-feature/app imports."
+    },
+    {
+      "path": "prog/apps/web/src/app/router.spec.tsx",
+      "purpose": "Extend meaningful existing route/history suite with actual Page boundary; preserve normal canonical behavior and validate safe local return paths."
+    },
+    {
+      "path": "prog/apps/web/src/app/cabinet-session.spec.tsx",
+      "purpose": "Meaningful actual app/provider/cache composition: session restore/close, StrictMode replay, late auth callbacks, replacement identity, query cancellation and no context revival. No backend current-access mocks or fake business-screen parity."
+    },
+    {
+      "path": "prog/apps/web/src/app/providers.tsx",
+      "purpose": "Conditional minimal prerequisite amendment: explicit caller-owned lifecycle mode, default existing provider retirement unchanged; caller mode only when cabinet-lifetime truly owns dispose. No aborted-context revival."
+    },
+    {
+      "path": "prog/apps/web/src/app/providers.spec.tsx",
+      "purpose": "Only if provider amendment approved: preserve existing default lifecycle tests and add actual caller-owned StrictMode teardown/owner disposal check."
+    }
+  ],
+  "pathCount": 10,
+  "sourceAuthorization": "PROPOSAL_ONLY_NO_B_CODE_GO_YET",
+  "implementationPlan": [
+    {
+      "part": "Composition",
+      "detail": "main/router use app-owned CabinetSession and public Page. Page uses public useLoginWorkspace/LoginWorkspaceView. App->Page->feature->shared boundaries preserved; no feature imports app or another feature. Existing four syntactic route pages/parse/serialize stay compatible."
+    },
+    {
+      "part": "Auth query provider",
+      "detail": "CabinetLifetime constructor creates only immutable stopped snapshot/listener bookkeeping. Actual start layout effect creates fresh auth QueryClient outside render and publishes stable snapshot; auth Page mounts only under that real QueryClientProvider. Protected data has a separate QueryClient so clearing protected context cannot reassign original auth mutation."
+    },
+    {
+      "part": "Session event",
+      "detail": "Page receives onAuthenticated/onClose callbacks bound to current app setup generation. Authenticated callback consumes actual validated LocalSession principal only, immediately retires previous protected context, and creates NEW AccessContext identity from actual principal/revisions plus local generation. Do not use URL/storage/guessed principal/canEdit. Do not fetch current-access."
+    },
+    {
+      "part": "Ownership and StrictMode",
+      "detail": "Providers gains optional caller-owned disposal mode with default current behavior preserved. Only CabinetSession opts into caller ownership. Actual CabinetLifetime owns effect setup/cleanup, retires exact captured protected context and auth client before replacement/unmount, then fresh setup creates new resources. Already aborted contexts never revived; stale cleanup/auth callbacks cannot affect new setup. Caller-owned Providers StrictMode replay does not retire app-owned context."
+    },
+    {
+      "part": "Immediate close",
+      "detail": "Actual onClose first invalidates protected generation, retires AccessContext (abort/cancel/clear queries and mutations), removes protected subtree and session display snapshot, then existing auth hook continues already-reviewed logout semantics. No invented draft-owner callback; actual protected feature components unmount and must dispose own private state. AuthTransition bytes remain unchanged."
+    },
+    {
+      "part": "Safe URL and history",
+      "detail": "Canonical known page/selection/filter/channel remains untrusted intent while signed out. Login/restore retains canonical internal location; use normal Link push and replace only canonical corrections. Back/forward/reload cannot restore retired context. Ignore/reject external return URLs/protocol-relative targets and credential-bearing arbitrary params; no custom localStorage/sessionStorage return state."
+    },
+    {
+      "part": "Protected shell",
+      "detail": "Only actual current authenticated state enables shell navigation/organization UUID and actual AccessContext provider. Existing unavailable business-screen message stays honest; no invented selected resource metadata/permission or consumer-screen implementation. Logout always reachable. Pending/uncertain/denied states render no protected tree."
+    }
+  ],
+  "criteriaMatrix": [
+    {
+      "criterion": "Login/Page reachable with auth Query provider",
+      "status": "DIRECTLY_IMPLEMENTABLE_B",
+      "evidencePlan": "Actual Page under separate real auth QueryClient; no context-null missing-provider crash; real A hook API."
+    },
+    {
+      "criterion": "Organization/workspace display and cancellation identity",
+      "status": "DIRECTLY_IMPLEMENTABLE_B",
+      "evidencePlan": "Actual authenticated local principal tenant UUID; fresh effect/event-owned AccessContext local identity. No display name/list/current-access assumptions."
+    },
+    {
+      "criterion": "Restore/close/new user/StrictMode cleanup",
+      "status": "DIRECTLY_IMPLEMENTABLE_B",
+      "evidencePlan": "Real abort/retire/empty protected caches, no old snapshot or late callback publication, fresh controller per setup. Preserve A original-owner mutation behavior."
+    },
+    {
+      "criterion": "Direct internal URL/reload/back-forward/canonical filter state",
+      "status": "DIRECTLY_IMPLEMENTABLE_B",
+      "evidencePlan": "Preserve syntactically valid page/selection/filter/channel intent, canonical corrections replace, navigation push. Current closed auth always stays closed while history changes."
+    },
+    {
+      "criterion": "External return target/malformed selector",
+      "status": "DIRECTLY_IMPLEMENTABLE_B",
+      "evidencePlan": "Known internal route allowlist only, safe message for invalid syntax; never open redirect or scope minted from URL."
+    },
+    {
+      "criterion": "Server-authorized arbitrary selected subject/account/channel",
+      "status": "PRECISE_OWN_ACCEPTANCE_LIMIT_NOT_IMPLEMENTATION_GATE",
+      "evidencePlan": "Current subjects API is paginated list, not arbitrary selection/detail/account catalog. Preserve input only as intent. No existence/grant from regex, role or list absence; no POST read mutation probe. Route/login/cleanup proceed independently."
+    },
+    {
+      "criterion": "Business-screen metadata/draft/composer/timeline parity",
+      "status": "OUTSIDE_OWN_B_IMPLEMENTATION_NO_REVERSE_GATE",
+      "evidencePlan": "Do not implement consumer screens or require consumer task completion before accepting own route behavior. Do not claim full parity from shell fixtures."
+    },
+    {
+      "criterion": "Actual browser cookie ordering/navigation/viewports",
+      "status": "OWN_C_NOT_RUN",
+      "evidencePlan": "Future exact browser spec + harness allowlist scope; real cookie API proof distinguished from controlled intercepted race tests. No fabricated PASS."
+    }
+  ],
+  "testPlan": {
+    "B": "Extend actual router suite for mounted Page/closed navigation; add CabinetSession suite for actual QueryClient/Providers ownership + replacement/StrictMode/late callbacks; provider tests preserve default ownership and cover explicit caller ownership. Tests target real ownership invariants, not implementation mirroring.",
+    "C": "Real login and reload/deep-link, push/replace/back-forward after logout, immediate hide on timeout, known401/revoke, controlled late login order, external return/malformed selector, 320/375/768/1024/1440 keyboard reachability. No unrelated current-access admission fixture.",
+    "browserScope": "Own future local-auth-navigation.spec.ts and exact actual allowlist owners as previous report; proposal only, no harness write or runtime. Separate C phase stays <=10 paths."
+  },
+  "limits": {
+    "filePhysical": 300,
+    "functionPhysical": 50,
+    "complexity": 10,
+    "constructorParameters": 4,
+    "newLifetimeTargetLines": 250,
+    "compositionTargetLines": 150,
+    "noExtraPaths": "Return exact cohesive amendment before any additional helper. No globals/suppressions/casts/any/compression."
+  },
+  "quality": {
+    "format": "NOT_RUN",
+    "types": "NOT_RUN",
+    "lint": "NOT_RUN",
+    "tests": "NOT_RUN",
+    "build": "NOT_RUN",
+    "browser": "NOT_RUN",
+    "DB": "NOT_RUN"
+  },
+  "acceptance": "Revised own B plan only. No new backend or global integration prerequisite, no code authorization inferred, no task Done/PASS. A17 still awaits current primary/build lease quality; 032 lease untouched."
+}

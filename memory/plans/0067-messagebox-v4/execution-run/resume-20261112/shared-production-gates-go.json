@@ -1,0 +1,47 @@
+{
+  "status": "GO_SHARED_PRODUCTION_GATES_ONLY_PARALLEL_D_TEST_SOURCE",
+  "at": "2026-11-12T11:42:38.303038+00:00",
+  "owner": "/root/mb4_033",
+  "rules": {
+    "path": "prog/memory/plans/0067-messagebox-v4/execution-run/owner-rules.md",
+    "sha256": "f953a4ac70d23cbfffe2397e2d1d871192e6a35938d00ef96086722fd1ab8fa1"
+  },
+  "host": "vladimir-CompName",
+  "sshHost": "taskstree-local",
+  "root": "/home/vladimir/Documents/MessageBoxV4+",
+  "sourceReports": [
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-033-P3-P4-source-ready.json",
+      "sha256": "753bb7313d4858e62a4cb7421ca559656f886c5cda26d53c8ddcb44b51b209f6"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-029-C-source-ready.json",
+      "sha256": "831aa292ef91c7727796ece686ee3c486daad51ac3e9c4da4b9f59892ad2650e"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-030-A-format-ready.json",
+      "sha256": "9ea3ef8645eb989dff95fca56a0eef61317b493b2f73e7a97d8728dd44c42ca9"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-021-MAX-metadata-verification-result.json",
+      "sha256": "119c3092f2991a90af748da0abe348462f74c520e69d4103a04238b5a3cecc30"
+    }
+  ],
+  "sourceReview": "Root verified03336refs,02917refs,030source14refs plus formatted9paths,02145refs+130currentcausal pins. All production/contracts/config/Make/dependency inputs now frozen. Only029 exact D5 test-only paths are being written; no production exports/config changes permitted.",
+  "causalBasis": "Actual apps/api/tsconfig.json includes src/**/*.ts and drizzle.config.ts only; no D5 testpaths. Contracts src frozen, contracts-check includes no D5. Build/production types may proceed safely while D testsource is written. Do not claim APItesttype/lint complete until D freezes.",
+  "commandsInOrder": [
+    "make -C prog SHELL=/bin/sh mb4-contracts-check",
+    "printf '%s\\n' 'set -eu' 'pnpm --filter @app/api --fail-if-no-match run typecheck' | make -C prog SHELL=/bin/sh sh",
+    "make -C prog SHELL=/bin/sh mb4-api-build"
+  ],
+  "commandRules": "All strings executed INSIDE quoted SSH remote cdROOT. Use actual printf newline format, not literal backslash-backslash-n passed as text. Existing Make sh confirmed /bin/sh; no host Node/pnpm. contracts typecheck already tsc-b emits currentdist; DO NOT separate unchanged contracts build. APIproductiontypecheck exact existing mb4-api-check firstrecipe only, remaining two stages later separately.",
+  "inventory": "Before/after pin actual current production src, contracts src, app/root manifests/lock/workspace, tsconfigs, Nest build config, Make/compose/tools/harness relevant files and installed directdependency identity. Record generated contract/API dist changes separately expected. Exact D5 testpaths are not productioncompile inputs; no broad arbitrary ignore. Preserve baseline62 historicalchild evidence and do not compare it as newcompiledcandidate.",
+  "onFailure": "Stop dependentcommands. Preserve actualfirstfailure/log/hash/sourceidentity, report owningpath androotassigns correction. No owner source fix by033 outside own11; no suppressions. No failed suite reenactment. New source corrections justify narrow repeated gate only.",
+  "notAuthorized": [
+    "APItesttypes/eslint whileDsourceunfrozen",
+    "Any actualtest/HTTP/DB runtime untilrootseparateGO",
+    "P4baseline62 rerun orfullHTTP/PHPparity claim",
+    "Source edits/commonformat/extra dependencies/newfiles/oldsuitedirectexecution"
+  ],
+  "afterPass": "Return productiongates/build receipt exacthashes/currentdistidentity; candidate frozen. Root will then coordinate testtypes+ESLint and actualP4two/after62,029D17,030domain16DB20. No repeat successfulproduction/contract gates unless causal sourcechanges."
+}

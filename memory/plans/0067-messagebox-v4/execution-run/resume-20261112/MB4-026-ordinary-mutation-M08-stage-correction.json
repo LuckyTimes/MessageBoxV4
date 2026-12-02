@@ -1,0 +1,49 @@
+{
+  "task": "MB4-026",
+  "status": "M08_ONLY_CACHE_ASSERTION_STRENGTHENED_PRIMARY_AND_RUNTIME_NOT_RUN",
+  "at": "2026-11-12T16:00:13.014042+00:00",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "agent": "/root/recover_mb4_026_mutation",
+  "authority": {
+    "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-026-M08-cache-assertion-fix-go.json",
+    "sha256": "0ef426d54aa5c615e62299529a8cc01fe484e4de897dfb78c797e91eaa002a3c"
+  },
+  "change": "OnlyM08 cache body now requires exact SESSION_UNAVAILABLE plus original-read-completed and exact post-business/original-query/finish-during-await/release trace outside rejects. An early unrelated rejection or missing actual barrier cannot satisfy the case.",
+  "before": {
+    "path": "prog/.cache/messagebox-v4/MB4-026/resume-20261112/ordinary-mutation-stage/local-mutation-session-before-M08.spec.ts",
+    "sha256": "881777a39c37e6fa1f26f0074334576c6ac653e46cb266e5282282f5194df7f2"
+  },
+  "after": {
+    "path": "prog/.cache/messagebox-v4/MB4-026/resume-20261112/ordinary-mutation-stage/prog/apps/api/test/integration/local-mutation-session.spec.ts",
+    "sha256": "f399fcf0f5e6c3cf89699e1698ef95f0492aea0dea7071d5f4c75d82f6a4186a",
+    "physicalLines": 217,
+    "M08PhysicalSpan": 42
+  },
+  "manifest": {
+    "path": "prog/.cache/messagebox-v4/MB4-026/resume-20261112/ordinary-mutation-stage/source-manifest.json",
+    "sha256": "0a215e65ef38a603adc38112eaaf69e00232cc134035fc061e5b25466e722f8b"
+  },
+  "preserved": [
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-026/resume-20261112/ordinary-mutation-stage/source-manifest-before-M08.json",
+      "sha256": "e68e5f6c0c5593c5a28fb13d4ab9e8416e3be33bc3f9c895da791af6af1901c3"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-026/resume-20261112/ordinary-mutation-stage/local-mutation-session-before-M08.spec.ts.diff",
+      "sha256": "750681adef2897a3db7513ad3257d068f1372827c1de63e3fe4dfc299409595c"
+    }
+  ],
+  "checks": {
+    "allOther8StagedPathsHashUnchanged": true,
+    "M01ThroughM07BytesUnchanged": true,
+    "primaryPathsUnchanged": true,
+    "testCasesStill8": true,
+    "functionM08Under50PhysicalLines": true,
+    "specUnder300PhysicalLines": true,
+    "metadataOnlyNoTestAttempt": true
+  },
+  "primarySource": false,
+  "formatLintBuildTestsDb": "NOT_RUN",
+  "limitations": "Unformatted staged source; compiler/ESLint and real runtime proof remain separate required gates. Previous reports retained with explicit preimages, not rewritten."
+}

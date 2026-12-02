@@ -1,0 +1,1 @@
+CREATE POLICY "cabinet_bootstrap" ON "integrations"."cabinet_launches" AS PERMISSIVE FOR SELECT TO public USING (current_setting('messagebox.control_purpose',true) = 'integrations.bootstrap.lookup' AND id = nullif(current_setting('messagebox.lookup_reference',true),'')::uuid AND NOT consumed AND NOT revoked AND expires_at > clock_timestamp());

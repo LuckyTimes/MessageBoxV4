@@ -1,0 +1,24 @@
+{
+  "at": "2026-11-14T04:43:23.737091+00:00",
+  "task": "MB4-040",
+  "executor": "/root/finish_mb4_040_here",
+  "phase": "P4_route_parser",
+  "authorization": "SOURCE_GO",
+  "acceptedC": {
+    "report": "prog/.cache/messagebox-v4/MB4-040/continuation-20261114-here/C-source-report-001.json",
+    "sha256": "ae3e70a6b55839b77442f922a6babf3213384077695875ffaa62ea72777324c4",
+    "verifiedRefs": 22,
+    "review": "Root Csource read; 3corrections verified, types/scopedlint PASS; two earlierlintFAIL preserved. No runtime claim."
+  },
+  "exactSourcePaths": [
+    "prog/apps/api/src/modules/messaging/presentation/outgoing-command-body-parser.ts",
+    "prog/apps/api/src/modules/messaging/index.ts",
+    "prog/apps/api/src/main.ts",
+    "prog/apps/api/src/platform/http/errors.ts"
+  ],
+  "scope": "Route-only exactPOST/api/v1/messages JSON1MiB parser before contact/globalJSON and afterexistingproviderreceiptparser. Current case/trailingSlash/query route semantics consistent. Existing otherroute limits unchanged. Installed body-parser API only; explicit callback maps known entity.too.large to PayloadTooLargeException and malformedJSON to BadRequestException; unknownerror safe503/500 no rawpayload logging.",
+  "errorAmendment": "Append errors.ts safe descriptor {code:VALIDATION_FAILED,status:413,message:Invalid request.}. Existing contract code already allowed. This enables existing mapHttpError preserving typedHttpException413; no global recognition of arbitrary rawstatus, no globaldefaultlimit relaxation, no newerrorcode/dependency.",
+  "quality": "Exact4 format/lint and affectedMakeDocker types. Own P-source-report JSON. NoAPIbuild/runtime/generation/apply/DBwrites.",
+  "nativeForward": "Future nativechild must use same exportedparser; actual65536escapedastrals202/65537refusal/>1MiB413/malformed400/defaultordinaryroute100kb/providerreceipt16KiB unaffected.",
+  "canonical": "039_007 unchanged"
+}

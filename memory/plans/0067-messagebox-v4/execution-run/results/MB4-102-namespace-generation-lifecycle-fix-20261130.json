@@ -1,0 +1,50 @@
+{
+  "task": "MB4-102",
+  "at": "2026-11-30T02:05:14Z",
+  "status": "blocked",
+  "executorOutcome": "DONE_LOCAL_NAMESPACE_GENERATION_FENCE_PRODUCT_BINDING_PENDING",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "requestedWorker": { "model": "gpt-6.2-sol", "reasoning": "high", "tier": "standard" },
+  "workerSettingsAttested": false,
+  "published": {
+    "path": "prog/docker/providers/runtime-controller.sh",
+    "sha256": "24470fd69aba2b2358fd7e645b0426ae07ce4cc1fc8a3c5912ddc35f8084af7a"
+  },
+  "evidence": {
+    "path": "prog/.cache/messagebox-v4/MB4-102/namespace-generation-lifecycle-fix-20261130/report.md",
+    "sha256": "f51deb71587ebdfba165a60118a8e9a844cedd2bf7ef3871b215ee67bc01e876",
+    "matrix": "prog/.cache/messagebox-v4/MB4-102/namespace-generation-lifecycle-fix-20261130/verify-003/results.log",
+    "namespaceReuse": "prog/.cache/messagebox-v4/MB4-102/namespace-generation-lifecycle-fix-20261130/verify-003/namespaces.log",
+    "initialFailure": "prog/.cache/messagebox-v4/MB4-102/namespace-generation-lifecycle-fix-20261130/verify-001.log",
+    "artifacts": "prog/.cache/messagebox-v4/MB4-102/namespace-generation-lifecycle-fix-20261130/artifacts.sha256"
+  },
+  "verified": {
+    "docker002": { "exit": 0, "passed": 17 },
+    "docker003": { "exit": 0, "passed": 19 },
+    "naturalInodeReuse": ["telegram", "max"],
+    "makeCheckExit": 0,
+    "cleanup": "0 labeled containers, networks and volumes",
+    "hostAndDaemonIdentityUnchanged": true
+  },
+  "remaining": [
+    {
+      "criteria": ["CH-023", "QA-039", "TARGET-009"],
+      "owners": ["MB4-102", "MB4-055"],
+      "condition": "The product scheduler pins the holder ID and generation status volume under the profile lifecycle lock from fence through launch, applies gateway policy before publication, and mounts only current readiness read-only for SDK; verify on release OCI."
+    },
+    {
+      "criteria": ["OPS-017", "PF-08"],
+      "owners": ["MB4-102", "MB4-044", "MB4-049", "MB4-050", "MB4-051"],
+      "condition": "Product tenant/account/native identity and account generation/runtime epoch admission; stop/drain/revoke and original-operation reconciliation."
+    },
+    {
+      "criteria": ["FR-010", "FR-025", "D09"],
+      "owners": ["MB4-009", "MB4-102"],
+      "condition": "Telegram release OCI, final notices, MLOW provenance and advisory applicability."
+    }
+  ],
+  "realChecks": "deferred_to_owner",
+  "priorEvidence": "execution-run/results/MB4-102-local-runtime-recreate-verified-namespace-reuse-pending-20261130.json",
+  "workflow": "execution-run/owner-executor-self-review-20261129.md"
+}

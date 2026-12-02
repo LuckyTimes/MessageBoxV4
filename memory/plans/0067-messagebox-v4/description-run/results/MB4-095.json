@@ -1,0 +1,161 @@
+{
+  "taskId": "MB4-095",
+  "authorAgent": "/root/describe_mb4_095",
+  "requestedModel": "gpt-6-astra",
+  "requestedEffort": "ultra",
+  "actualModelAttestation": "not_available",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "changedFiles": [
+    "prog/memory/plans/0067-messagebox-v4/tasks/MB4-095.md",
+    "prog/memory/plans/0067-messagebox-v4/description-run/results/MB4-095.json"
+  ],
+  "artifactSha256": "db75314d98953ea0ec54d0805abd9ec6e452895b6359fd90e365469c3f81d813",
+  "originalArtifactSha256": "213c15fd6b8fcb117978e9e088551eeb193d0fda81075810cd606489d2f12535",
+  "checks": [
+    {
+      "name": "host_and_cwd",
+      "status": "PASS",
+      "evidence": {
+        "host": "vladimir-CompName",
+        "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+        "transport": "direct ssh taskstree-local; shell=/bin/sh; login=false"
+      }
+    },
+    {
+      "name": "instructions_and_brief_read",
+      "status": "PASS",
+      "evidence": [
+        "/home/vladimir/AGENTS.md",
+        "prog/AGENTS.md",
+        "prog/memory/status.md",
+        "prog/memory/project.md",
+        "prog/rules/workflow.md",
+        "prog/templates/prompts/task.md",
+        "prog/memory/plans/0067-messagebox-v4/description-run/brief.md"
+      ]
+    },
+    {
+      "name": "four_exact_h2_sections",
+      "status": "PASS",
+      "actual": [
+        "Goal",
+        "Scope",
+        "Constraints",
+        "Done when"
+      ]
+    },
+    {
+      "name": "registry_identity_traceability",
+      "status": "PASS",
+      "evidence": {
+        "id": "MB4-095",
+        "title": "Подготовить cutover runbook и явный authorization gate",
+        "status": "planned",
+        "dependencies": [
+          "MB4-012",
+          "MB4-093",
+          "MB4-094",
+          "MB4-101",
+          "MB4-102"
+        ],
+        "requirements": [
+          "FR-024"
+        ],
+        "capabilities": [
+          "OPS-006",
+          "OPS-015",
+          "OPS-017",
+          "OPS-018",
+          "OPS-021"
+        ],
+        "futureWriteScope": [
+          "migration/messagebox-v3/cutover-runbook.md",
+          "migration/messagebox-v3/authorization.md",
+          "migration/messagebox-v3/abort-checklist.md"
+        ],
+        "explicitLaterAuthorization": true
+      }
+    },
+    {
+      "name": "audit_criteria_verbatim",
+      "status": "PASS",
+      "evidence": [
+        "OPS-006",
+        "OPS-015",
+        "OPS-017",
+        "OPS-018",
+        "OPS-021"
+      ]
+    },
+    {
+      "name": "markdown_local_links",
+      "status": "PASS",
+      "checked": 28,
+      "missing": []
+    },
+    {
+      "name": "whitespace_and_final_newline",
+      "status": "PASS",
+      "trailingWhitespaceLines": [],
+      "endsWithNewline": true
+    },
+    {
+      "name": "future_write_paths",
+      "status": "PASS",
+      "evidence": [
+        {
+          "path": "migration/messagebox-v3/cutover-runbook.md",
+          "exists": false,
+          "designation": "proposed_absent"
+        },
+        {
+          "path": "migration/messagebox-v3/authorization.md",
+          "exists": false,
+          "designation": "proposed_absent"
+        },
+        {
+          "path": "migration/messagebox-v3/abort-checklist.md",
+          "exists": false,
+          "designation": "proposed_absent"
+        }
+      ]
+    },
+    {
+      "name": "tasks_json_unchanged",
+      "status": "PASS",
+      "sha256": "95f65fea9b8c47c44611cc5f4d17d28ec50dddabd6fe9d4de0a9d518c93e1068"
+    },
+    {
+      "name": "product_runtime_checks",
+      "status": "NOT_RUN",
+      "reason": "Documentation-only authorization; no tests, services, DB, Docker, provider traffic or cutover."
+    },
+    {
+      "name": "git_diff_check_scoped",
+      "status": "PASS",
+      "command": "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && git -C prog diff --check -- memory/plans/0067-messagebox-v4/tasks/MB4-095.md memory/plans/0067-messagebox-v4/description-run/results/MB4-095.json'",
+      "limitation": "Scoped files are untracked; substantive content and whitespace were also checked by explicit Python readback."
+    },
+    {
+      "name": "final_readback_json_hash_links_traceability",
+      "status": "PASS",
+      "evidence": "Python readback validated JSON, exact H2 list, title/status/dependencies/FR/capabilities, all 5 verbatim audit criteria, 28 links, task hash, registry hash, changedFiles and whitespace."
+    }
+  ],
+  "limitations": [
+    "Current result is documentation acceptance only; MB4-095 implementation status remains planned and cutover unauthorized.",
+    "D07/D10 and other applicable D02-D13 decisions remain open; no numeric RPO/RTO or SLA invented.",
+    "Dependency evidence and all three future migration documents are future inputs; this author did not run or assert product acceptance.",
+    "Deployed source/controller, live state, runtime bindings, real data and secrets were not inspected; source baseline is static audit evidence.",
+    "Target the-playbook-v3.md and the-playbook-v3.1.md are absent; no foreign playbook or onboarding substituted.",
+    "Requested model/effort are recorded without actual model attestation.",
+    "Product/restore/native/browser harness targets must be supplied by MB4-021 and owning tasks after MB4-015 portability; none are asserted ready."
+  ],
+  "proposals": [
+    "Three-document operator packet with per-step prerequisites, responsible owner, evidence, timeout, stop/go and resume conditions; no new product state machine or storage is implemented.",
+    "Authorization record binds exact build/runbook/evidence revisions, tenants/accounts, window, RPO/RTO and abort ownership; final owner decision belongs to later release/cutover gate.",
+    "Unknown new-write/effect boundary takes the post-write rollback branch; V4-only data requires approved containment/forward recovery if reverse mapping is unavailable.",
+    "No DAG, task status, business capabilities or named future WRITE changes proposed."
+  ]
+}

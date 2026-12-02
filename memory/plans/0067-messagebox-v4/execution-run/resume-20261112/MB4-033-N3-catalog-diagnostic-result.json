@@ -1,0 +1,115 @@
+{
+  "task": "MB4-033",
+  "status": "N3_READONLY_CATALOG_CONFIRMS_INTENTIONALLY_UNGENERATED_LEDGER_INTENTS_NO_DRIFT_PROPOSAL_ONLY",
+  "at": "2026-11-12T13:34:06.446269+00:00",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "go": {
+    "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-033-N3-fixture-catalog-diagnostic-go.json",
+    "sha256": "5b5bdde05323304d6e0df1e893f92a2b0cac0c0316b9d311b416d0facd2858c4",
+    "bytes": 2026
+  },
+  "observed": {
+    "path": "prog/.cache/messagebox-v4/MB4-033/resume-20261112-n3-source/catalog-observed.json",
+    "sha256": "b07cc9d3813087013cb010becc025b756fd86c131194a8a0eb0459bc0af60f4c",
+    "bytes": 3090
+  },
+  "relations": {
+    "messaging.dialog_commands": null,
+    "messaging.contacts": "messaging.contacts",
+    "messaging.subjects": "messaging.subjects",
+    "messaging.conversations": "messaging.conversations",
+    "messaging.responsibilities": "messaging.responsibilities",
+    "messaging.change_intents": null
+  },
+  "appliedGeneratedMigrations": {
+    "rows": 14,
+    "all14ActualHashesAndTimestampsMatchCurrentJournalSQL": true,
+    "matchArtifact": {
+      "path": "prog/.cache/messagebox-v4/MB4-033/resume-20261112-n3-source/catalog-migration-match.json",
+      "sha256": "686a7c884a7ab812d451694f29eb57b166e2e4a60eee35c0e60791495122307b",
+      "bytes": 5369
+    },
+    "journal": {
+      "path": "prog/apps/api/drizzle/meta/_journal.json",
+      "sha256": "c9845c0e4ddc67352137f4572c6da85c8aec62103dc521c7bca66ad5a72dcc0c",
+      "bytes": 2236
+    },
+    "receipt": {
+      "path": "prog/.cache/messagebox-v4/MB4-020/generated-batch-026_039_006.json",
+      "sha256": "988b01e025353275d15d48055864ec2e08c39d757b395fc6fd0d6b5a86f544d8",
+      "bytes": 5819
+    },
+    "manifestHashOnly": {
+      "path": "prog/.cache/messagebox-v4/MB4-020/runtime-fixture.json",
+      "sha256": "c0617500f7fef92c3e6a853d573581e2820ace1849e55e5d0c6f626524aa5650",
+      "bytes": 465
+    },
+    "batch": "026_039_006",
+    "marker": "messagebox-synthetic-database-v1",
+    "database": "mb4_synthetic_verify",
+    "config": {
+      "path": "prog/.cache/messagebox-v4/MB4-020/generation.config.ts",
+      "sha256": "272307e25415c8dacf9b0f8d316cbf4fef7cd534bedfa793e1c5a508ff59a41a",
+      "bytes": 1976
+    }
+  },
+  "finding": "No unexpected migration/catalog drift observed. Current explicit020generation config admits messaging subjects/contacts/conversations/responsibilities/messages/message_reads; commandledger and Messagingchangeintents source are absent from generated schema inputs and all14applied SQL. Broad productionDrizzle config glob describes future generation set; it doesnotprove appliedmigration. N3read itself doesnotdepend on absenttables. Originalfixture counts incorrectly queried ungenerated035tables before actual finalread.",
+  "proposedSourceScope": [
+    "prog/apps/api/test/fixtures/contact-details.ts",
+    "prog/apps/api/test/integration/contact-details.spec.ts",
+    "prog/apps/api/test/integration/contact-details-integrity.spec.ts"
+  ],
+  "proposedFix": "Onlyfixture counts: retain actual tenant-scoped counts for mandatory present subjects/contacts/conversations/responsibilities. For finiteoptional dialog_commands/change_intents explicitly observe to_regclass relation. Return {relation:null,count:null} when absent, never invented0. If present validate exact finite ownedqualifiedname and require actual ownedtenantcount; queryfailure propagates, no catchzero/default. Compare complete beforeafter observation including presence; tests explicitly assert knowncurrentabsent relation/nullcount separately from present counts. No DDL/installschema or weakenednoeffectsclaim.",
+  "narrowInventory": "Move only failed finalphone/version/noeffects case unchanged except faithful fixture-count shape assertions into new contact-details-integrity.spec.ts with same genuinefixture and awaitclose. Retain original14PASS assertions/sourcefunctionbodies in main14, do notrerun. Integrity1 freshRUN_ID then remaining fences9 only afterseparateGO; total24unique acrossretained14+new1+new9, not25/39. Existing source8 expands exact ninthtestfile only ifrootapproves.",
+  "gatesProposedNotRun": "Exact fixture/main/newintegrityformat+lint then updated testtypes ifrootGO; no production/build since allprod8 unchanged. Freshintegrity1 actualDB before fences9 perrootlease. FullAPIqualityrepeat unnecessary if exactdeclaredscope/currentlint remainder stable, rootdecides.",
+  "pins": {
+    "source582AndGenerated473Unchanged": true,
+    "diagnosticSharedSnapshotBasis": {
+      "path": "prog/.cache/messagebox-v4/MB4-033/resume-20261112-n3-source/shared-N3-quality2-after.json",
+      "sha256": "0df22cfb17fe0ef28cbe40c3577d8e459382f8d1b295b4fe6028be631af5d780",
+      "bytes": 209212
+    }
+  },
+  "commands": [
+    {
+      "command": "printf '%s\\n' 'set -eu' 'node .cache/messagebox-v4/MB4-033/resume-20261112-n3-source/diagnose-catalog.mjs' | make -C prog SHELL=/bin/sh sh",
+      "exit": 0,
+      "scope": "Guard marker/database/host/port/roles/receiptSHA, actual BEGINREADONLY/currentdatabase, to_regclass6 andappliedmigrationrows, ROLLBACK, client.end; noauthoutput"
+    }
+  ],
+  "history": "Initial diagnostic helper had JS quoting syntax error before module evaluation/DB connection. Initial helper/log/exit preserved; ownmetadata script string quoting corrected, successful read-only diagnostic made no projectsource/DB mutations. Originalfailedmain15/14PASS/1FAIL retained.",
+  "artifacts": [
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-033/resume-20261112-n3-source/diagnose-catalog.mjs",
+      "sha256": "a7631f7ec5c531db3b7ae15e28907122bbe099d7626e7b16f03dc5979ee37d33",
+      "bytes": 2265
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-033/resume-20261112-n3-source/diagnose-catalog.mjs.initial-syntax-failure",
+      "sha256": "0a9fa3c8478bebf5ae8266b9ea0de85d6e744ecbbd2e0fbc7a91a94fa108e0c6",
+      "bytes": 2265
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-033/resume-20261112-n3-source/catalog-diagnostic.log",
+      "sha256": "ba01945eaa1d112edc5e9a0492697ddb2c1fea3c9bb39a10cedf51c6d3b26f46",
+      "bytes": 1745
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-033/resume-20261112-n3-source/catalog-diagnostic.exit",
+      "sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3",
+      "bytes": 2
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-033/resume-20261112-n3-source/catalog-diagnostic-2.log",
+      "sha256": "9a08c6b1433d8010870e0835a113d26b219e54eff97433e3e316df6bd8f7a5e1",
+      "bytes": 2928
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-033/resume-20261112-n3-source/catalog-diagnostic-2.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2
+    }
+  ],
+  "notDone": "No sourcefix/newintegrityspec/test rerun/fences/build/check/DDL/seed executed. No missingledger productacceptance, owning035 migration/runtime remains pending; full033OPEN. DiagnosticDBlease canrelease."
+}

@@ -1,0 +1,91 @@
+{
+  "task": "MB4-020",
+  "status": "PROPOSAL_ONLY_WAIT_SOURCE_RUNTIME_GO",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "execution": "Verified hostname/pwd and reread /home/vladimir/AGENTS.md plus prog/AGENTS.md via SSH; only this report written. No Node/Make/Docker/DB or source edits. No delegation.",
+  "predecessor": {
+    "path": "prog/memory/plans/0067-messagebox-v4/execution-run/continuation-20261111/MB4-020-schema-acceptance.json",
+    "sha256": "12f00bbb9688adebc2fa9390bad766793874877feb3a9612e99c439057478d93"
+  },
+  "requestedArtifactScope": [
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-020/schema-proof-20261111/catalog-driver.mjs",
+      "purpose": "Single task-local driver, two explicit modes catalog/replay; SELECT-only first phase, optional actual installed Drizzle no-op invocation only after separate gate."
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-020/schema-proof-20261111/catalog.mk",
+      "purpose": "Supplemental Make targets use existing TOOLS_COMPOSE/tools image. Root Makefile unchanged."
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-020/schema-proof-20261111/input-pins.json",
+      "purpose": "Immutable SHA inventory of all14 SQL, journal, snapshot, receipt,20 schema sources, security inventory, lockfile and installed Drizzle migration implementation; includes historical receipt hashes."
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-020/schema-proof-20261111/catalog-1/",
+      "purpose": "Create-exclusive output directory; manifest, raw sanitized catalog metadata, comparison.json, summary.json, run.log; no business rows/credentials."
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-020/schema-proof-20261111/replay-1/",
+      "purpose": "Create-exclusive only after explicit replay GO: before.json, after.json, journal-before/after.json, comparison.json, summary.json, run.log. Preserve historical report bytes."
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/continuation-20261111/MB4-020-schema-runtime-result.json",
+      "purpose": "Final evidence reference/hash and classification; original static report retained unchanged."
+    }
+  ],
+  "noChanges": [
+    "prog/Makefile",
+    "scripts/database/migrate.mjs",
+    "apps/api/drizzle/**",
+    "schema sources",
+    "security-inventory.json",
+    "runtime-fixture.json",
+    "all earlier receipts/results"
+  ],
+  "inputAdmission": {
+    "mode": "Only catalog or replay literal; no caller SQL/path/role parameters.",
+    "fixture": "Read existing .cache/messagebox-v4/MB4-020/runtime-fixture.json in-container; require marker messagebox-synthetic-database-v1, database mb4_synthetic_verify, URL host127.0.0.1 port15433, exact synthetic role. Never print URL/password.",
+    "pins": "Before connection compare input-pins.json to approved schema report: exactly14 journal entries ordered idx0..13, unique strictly increasing when; SQL SHA equals receipt and historical applied rows; all20 source hashes and receipt files unchanged. Fail on mismatch; do not regenerate pins to accept drift.",
+    "outputs": "mkdir exclusive; write each final artifact with wx, no overwrite. Attempt retry uses new numbered directory after diagnosed changed input. All files under approved task cache.",
+    "resources": "Reuse installed pinned tools image and existing synthetic database only; no image/package/cache services startup, no migrations generated or applied pending."
+  },
+  "catalogDriver": {
+    "connection": "Use fixture admin role only for catalog visibility; set read-only transaction REPEATABLE READ, statement_timeout5000ms, lock_timeout1000ms, idle_in_transaction_session_timeout10000ms, connectionTimeoutMillis1000ms. Global45s watchdog closes connection; fail/rollback on error.",
+    "queries": [
+      "CAT1: current_database/current_user/server_version_num, safe exact synthetic role identity; SELECT id,hash,created_at FROM drizzle.__drizzle_migrations ORDER BY id. Compare all14 rows with exact journal timestamps and SQL SHA.",
+      "CAT2: pg_class/pg_namespace owner,RLS,FORCE for exactly32 inventory tables; has_table_privilege/has_column_privilege for mb4_runtime as existing verified inventory. No user data SELECT.",
+      "CAT3: pg_constraint + pg_get_constraintdef and constrained/referenced columns, pg_index/pg_indexes, pg_policy/pg_policies for approved inventory table OIDs. Preserve definitions; compare names, columns, FK actions, check/unique/PK semantics to latest snapshot+generated SQL, not just counts.",
+      "CAT4: business schemas from32-table inventory only; pg_class relkind S, pg_proc identity arguments, pg_trigger NOT tgisinternal. Expected no business sequences/functions/user triggers. Separately inventory drizzle migration serial sequence+PK; do not conflate FK internal triggers or system/extension functions."
+    ],
+    "comparison": "Fail unexpected relation/definition/privilege/policy discrepancies. PostgreSQL display normalization may require explicitly documented semantic equivalence review; never normalize away tenant/principal/selector clauses or treat count equality as PASS.",
+    "catalogOutcome": "Writes metadata and comparison with PASS/PARTIAL/FAIL; no runtime replay automatically. Close connection, output only artifact paths and status."
+  },
+  "replayAdmission": {
+    "separateGo": true,
+    "preconditions": [
+      "Supervisor reviewed catalog-1 PASS and exact input manifest hash.",
+      "Exclusive schema/source/runtime freeze across catalog and replay; no other migration writer.",
+      "Recheck all pinned files and all14 DB journal rows immediately before installed migrator call; any extra/missing/different row or newer unapplied entry stops.",
+      "Expected installed Drizzle pg dialect hash unchanged; its last-created_at predicate makes every journal body ineligible."
+    ],
+    "role": "Use separate exact mb4_migrator synthetic credential already established by bootstrap; verify NOT rolsuper/rolbypassrls/rolcreatedb/rolcreaterole. Credentials remain in-container, no command/output URL. Runtime URLs not copied to another machine.",
+    "execution": "One call installed drizzle-orm/node-postgres/migrator migrate(drizzle(client), {migrationsFolder: exact root/apps/api/drizzle}). No wrapper scripts/database/migrate.mjs because it overwrites historical receipt and runtime-fixture. Existing migrator may issue CREATE SCHEMA/TABLE IF NOT EXISTS plus empty transaction; no migration body eligible. No schema change intention and no pending migrations tolerated.",
+    "beforeAfter": "Capture journal ids/hash/timestamps, relation OIDs/definitions/counts, constraints/indexes/policies/privileges, business sequences/functions/user triggers and drizzle bookkeeping sequence metadata before and after. Require canonical equality including no new journal rows. Rehash all pinned source/receipt files after.",
+    "failure": "Any uncertainty/error => FAIL, no retry/reapply/repair. No fallback to privileged role. Unknown outcomes not reported as no-op PASS.",
+    "preservation": "Record hashes of all historical generated-batch/migration-verification receipts and runtime-fixture before/after; assert unchanged. New unique artifacts only."
+  },
+  "boundedCommandsNotRun": [
+    "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -C prog SHELL=/bin/sh -f Makefile -f .cache/messagebox-v4/MB4-020/schema-proof-20261111/catalog.mk mb4020-catalog-syntax'",
+    "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -C prog SHELL=/bin/sh -f Makefile -f .cache/messagebox-v4/MB4-020/schema-proof-20261111/catalog.mk mb4020-catalog'",
+    "ONLY AFTER SEPARATE REPLAY GO: ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -C prog SHELL=/bin/sh -f Makefile -f .cache/messagebox-v4/MB4-020/schema-proof-20261111/catalog.mk mb4020-replay'"
+  ],
+  "makeRecipesProposal": {
+    "mb4020-catalog-syntax": "$(RUN) node --check .cache/messagebox-v4/MB4-020/schema-proof-20261111/catalog-driver.mjs",
+    "mb4020-catalog": "$(RUN) node .cache/messagebox-v4/MB4-020/schema-proof-20261111/catalog-driver.mjs catalog",
+    "mb4020-replay": "$(RUN) node .cache/messagebox-v4/MB4-020/schema-proof-20261111/catalog-driver.mjs replay"
+  },
+  "budgets": "One syntax gate then one SELECT-only catalog attempt; no unchanged reruns. First catalog completion releases DB until separate replay decision. Each runtime command max45s driver budget, tool async yields before long wait. No tests in this catalog preparation.",
+  "decisionRequested": "Approve exact task-cache driver/Make/pin/output paths and SELECT-only runtime after067 releases. Keep actual no-op replay separately gated on catalog results. Approved persistence-acceptance.spec.ts six missing cases remain separate final-proof work; no repeat tests here.",
+  "limitations": "This report is a concrete proposal, not created executable artifacts or runtime evidence. Original static/historical distinctions remain."
+}

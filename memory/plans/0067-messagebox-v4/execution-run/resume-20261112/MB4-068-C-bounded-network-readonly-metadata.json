@@ -1,0 +1,391 @@
+{
+  "commands": [
+    {
+      "name": "browser-compose-metadata",
+      "command": [
+        "docker",
+        "compose",
+        "--project-name",
+        "messageboxv4",
+        "-f",
+        "compose.yaml",
+        "--env-file",
+        "/dev/null",
+        "-f",
+        "docker/verification/compose.browser.yaml",
+        "--profile",
+        "verification",
+        "ps",
+        "--all",
+        "--format",
+        "json",
+        "fixture-api",
+        "fixture-web",
+        "fixture-web-dev",
+        "browser"
+      ],
+      "cwd": "prog",
+      "exit": 1,
+      "error": "Command failed; raw diagnostics not persisted to avoid accidental config disclosure."
+    },
+    {
+      "name": "database-compose-metadata",
+      "command": [
+        "docker",
+        "compose",
+        "--env-file",
+        "/dev/null",
+        "-f",
+        "docker/verification/compose.database.yaml",
+        "ps",
+        "--all",
+        "--format",
+        "json",
+        "database"
+      ],
+      "cwd": "prog",
+      "exit": 0
+    },
+    {
+      "name": "verification-network",
+      "command": [
+        "docker",
+        "network",
+        "inspect",
+        "messageboxv4-verification-browser"
+      ],
+      "cwd": "prog",
+      "exit": 0
+    },
+    {
+      "name": "container-messageboxv4-db-verification-database-1",
+      "command": [
+        "docker",
+        "inspect",
+        "--type",
+        "container",
+        "c040fe112a45"
+      ],
+      "cwd": "prog",
+      "exit": 0
+    },
+    {
+      "name": "exact-listen-ports",
+      "command": [
+        "ss",
+        "-H",
+        "-ltn",
+        "( sport = :15433 or sport = :15434 )"
+      ],
+      "cwd": "prog",
+      "exit": 0
+    },
+    {
+      "name": "browser-compose-metadata-explicit-nonsecret-interpolation",
+      "command": [
+        "docker",
+        "compose",
+        "--project-name",
+        "messageboxv4",
+        "-f",
+        "compose.yaml",
+        "--env-file",
+        "/dev/null",
+        "-f",
+        "docker/verification/compose.browser.yaml",
+        "--profile",
+        "verification",
+        "ps",
+        "--all",
+        "--format",
+        "json",
+        "fixture-api",
+        "fixture-web",
+        "fixture-web-dev",
+        "browser"
+      ],
+      "exit": 0,
+      "nonsecretInterpolation": {
+        "MB4_RUN_DIR": ".cache/messagebox-v4/MB4-068/network-readonly",
+        "HOST_UID": "1000",
+        "HOST_GID": "1000"
+      }
+    },
+    {
+      "name": "selected-container-messageboxv4-fixture-api-1",
+      "command": [
+        "docker",
+        "inspect",
+        "--type",
+        "container",
+        "--format",
+        "{\"Id\":{{json .Id}},\"Name\":{{json .Name}},\"Image\":{{json .Image}},\"State\":{\"Status\":{{json .State.Status}},\"Running\":{{json .State.Running}},\"ExitCode\":{{json .State.ExitCode}}},\"Project\":{{json (index .Config.Labels \"com.docker.compose.project\")}},\"Service\":{{json (index .Config.Labels \"com.docker.compose.service\")}},\"NetworkMode\":{{json .HostConfig.NetworkMode}},\"Networks\":{{json .NetworkSettings.Networks}}}",
+        "62e6a2fe8a62"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "selected-container-messageboxv4-fixture-web-1",
+      "command": [
+        "docker",
+        "inspect",
+        "--type",
+        "container",
+        "--format",
+        "{\"Id\":{{json .Id}},\"Name\":{{json .Name}},\"Image\":{{json .Image}},\"State\":{\"Status\":{{json .State.Status}},\"Running\":{{json .State.Running}},\"ExitCode\":{{json .State.ExitCode}}},\"Project\":{{json (index .Config.Labels \"com.docker.compose.project\")}},\"Service\":{{json (index .Config.Labels \"com.docker.compose.service\")}},\"NetworkMode\":{{json .HostConfig.NetworkMode}},\"Networks\":{{json .NetworkSettings.Networks}}}",
+        "7c7783e142fc"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "selected-container-messageboxv4-fixture-web-dev-1",
+      "command": [
+        "docker",
+        "inspect",
+        "--type",
+        "container",
+        "--format",
+        "{\"Id\":{{json .Id}},\"Name\":{{json .Name}},\"Image\":{{json .Image}},\"State\":{\"Status\":{{json .State.Status}},\"Running\":{{json .State.Running}},\"ExitCode\":{{json .State.ExitCode}}},\"Project\":{{json (index .Config.Labels \"com.docker.compose.project\")}},\"Service\":{{json (index .Config.Labels \"com.docker.compose.service\")}},\"NetworkMode\":{{json .HostConfig.NetworkMode}},\"Networks\":{{json .NetworkSettings.Networks}}}",
+        "2f606168caaf"
+      ],
+      "exit": 0
+    }
+  ],
+  "composeContainers": [
+    {
+      "ID": "c040fe112a45",
+      "Name": "messageboxv4-db-verification-database-1",
+      "Image": "postgres:18-trixie@sha256:e3d24f6906d0760bf4da0dae872415391ededefad23fd471c47dc53b0ddf3c42",
+      "State": "running",
+      "Service": "database",
+      "Project": "messageboxv4-db-verification",
+      "Networks": "host",
+      "Publishers": []
+    },
+    {
+      "ID": "62e6a2fe8a62",
+      "Name": "messageboxv4-fixture-api-1",
+      "Image": "sha256:757207d430b8ed6f3b74b5cfcd7c06c51b671686af43b6f674b06950d6c0bcee",
+      "State": "exited",
+      "Service": "fixture-api",
+      "Project": "messageboxv4",
+      "Networks": "messageboxv4-verification-browser",
+      "Publishers": []
+    },
+    {
+      "ID": "7c7783e142fc",
+      "Name": "messageboxv4-fixture-web-1",
+      "Image": "sha256:7047bbec6146644b3d2331ee6fab648772b606753972d60f85e8966c711d1b8d",
+      "State": "exited",
+      "Service": "fixture-web",
+      "Project": "messageboxv4",
+      "Networks": "messageboxv4-verification-browser",
+      "Publishers": []
+    },
+    {
+      "ID": "2f606168caaf",
+      "Name": "messageboxv4-fixture-web-dev-1",
+      "Image": "sha256:6d00ca9c1018b4f1cc45e11bb27439472e62c9fba9682a8a3b2f931b21c9fb53",
+      "State": "running",
+      "Service": "fixture-web-dev",
+      "Project": "messageboxv4",
+      "Networks": "messageboxv4-verification-browser",
+      "Publishers": []
+    }
+  ],
+  "network": {
+    "Id": "f20af7158c34ecce8fcf12b20ef42aaa0f5e8b8d465848b3d83535afcb20403c",
+    "Name": "messageboxv4-verification-browser",
+    "Driver": "bridge",
+    "Internal": true,
+    "IPAM": {
+      "Driver": "default",
+      "Options": null,
+      "Config": [
+        {
+          "Subnet": "10.213.95.0/28",
+          "IPRange": "",
+          "Gateway": "10.213.95.1"
+        }
+      ]
+    },
+    "EnableIPv6": false,
+    "Containers": {
+      "2f606168caafdcc6a4048998b56ea4c1f6a6b7f14d9ffd0d407a06e259d62dd6": {
+        "Name": "messageboxv4-fixture-web-dev-1",
+        "EndpointID": "81655d81cada81454a769aa2d362fefd835ade4a3b25de430149e6759911cc89",
+        "MacAddress": "06:5c:58:b6:97:6c",
+        "IPv4Address": "10.213.95.2/28",
+        "IPv6Address": ""
+      }
+    }
+  },
+  "containerMetadata": [
+    {
+      "Id": "c040fe112a45452ceea11d444f7c66802f4b21dfff1139fb9cef42a5ad863b31",
+      "Name": "/messageboxv4-db-verification-database-1",
+      "Image": "sha256:e3d24f6906d0760bf4da0dae872415391ededefad23fd471c47dc53b0ddf3c42",
+      "State": {
+        "Status": "running",
+        "Running": true,
+        "ExitCode": 0
+      },
+      "Project": "messageboxv4-db-verification",
+      "Service": "database",
+      "NetworkMode": "host",
+      "Networks": {
+        "host": {
+          "NetworkID": "9aa78859f4c17321246203b2522938fc47edf16cfad8bd83c7142792167e5b52",
+          "EndpointID": "3d5b2b9c87fb668d5a412a0c8230cd62900fe94d325c53d309df6da26a2e9647",
+          "Gateway": "",
+          "IPAddress": "",
+          "IPPrefixLen": 0,
+          "Aliases": null
+        }
+      }
+    },
+    {
+      "Id": "62e6a2fe8a62197e4d939df7cfbdfe696980852e6d1e960ae54f80c5d775f926",
+      "Name": "/messageboxv4-fixture-api-1",
+      "Image": "sha256:757207d430b8ed6f3b74b5cfcd7c06c51b671686af43b6f674b06950d6c0bcee",
+      "State": {
+        "Status": "exited",
+        "Running": false,
+        "ExitCode": 0
+      },
+      "Project": "messageboxv4",
+      "Service": "fixture-api",
+      "NetworkMode": "messageboxv4-verification-browser",
+      "Networks": {
+        "messageboxv4-verification-browser": {
+          "Aliases": [
+            "messageboxv4-fixture-api-1",
+            "fixture-api",
+            "api"
+          ],
+          "DNSNames": [
+            "messageboxv4-fixture-api-1",
+            "fixture-api",
+            "api",
+            "62e6a2fe8a62"
+          ],
+          "DriverOpts": null,
+          "EndpointID": "",
+          "Gateway": "",
+          "GlobalIPv6Address": "",
+          "GlobalIPv6PrefixLen": 0,
+          "GwPriority": 0,
+          "IPAMConfig": {
+            "IPv4Address": "",
+            "IPv6Address": ""
+          },
+          "IPAddress": "",
+          "IPPrefixLen": 0,
+          "IPv6Gateway": "",
+          "Links": null,
+          "MacAddress": "",
+          "NetworkID": "f20af7158c34ecce8fcf12b20ef42aaa0f5e8b8d465848b3d83535afcb20403c"
+        }
+      }
+    },
+    {
+      "Id": "7c7783e142fc5c09b1d53aac35d6565cbc25902312e9891ad576842785086e91",
+      "Name": "/messageboxv4-fixture-web-1",
+      "Image": "sha256:7047bbec6146644b3d2331ee6fab648772b606753972d60f85e8966c711d1b8d",
+      "State": {
+        "Status": "exited",
+        "Running": false,
+        "ExitCode": 0
+      },
+      "Project": "messageboxv4",
+      "Service": "fixture-web",
+      "NetworkMode": "messageboxv4-verification-browser",
+      "Networks": {
+        "messageboxv4-verification-browser": {
+          "Aliases": [
+            "messageboxv4-fixture-web-1",
+            "fixture-web",
+            "web"
+          ],
+          "DNSNames": [
+            "messageboxv4-fixture-web-1",
+            "fixture-web",
+            "web",
+            "7c7783e142fc"
+          ],
+          "DriverOpts": null,
+          "EndpointID": "",
+          "Gateway": "",
+          "GlobalIPv6Address": "",
+          "GlobalIPv6PrefixLen": 0,
+          "GwPriority": 0,
+          "IPAMConfig": {
+            "IPv4Address": "",
+            "IPv6Address": ""
+          },
+          "IPAddress": "",
+          "IPPrefixLen": 0,
+          "IPv6Gateway": "",
+          "Links": null,
+          "MacAddress": "",
+          "NetworkID": "f20af7158c34ecce8fcf12b20ef42aaa0f5e8b8d465848b3d83535afcb20403c"
+        }
+      }
+    },
+    {
+      "Id": "2f606168caafdcc6a4048998b56ea4c1f6a6b7f14d9ffd0d407a06e259d62dd6",
+      "Name": "/messageboxv4-fixture-web-dev-1",
+      "Image": "sha256:6d00ca9c1018b4f1cc45e11bb27439472e62c9fba9682a8a3b2f931b21c9fb53",
+      "State": {
+        "Status": "running",
+        "Running": true,
+        "ExitCode": 0
+      },
+      "Project": "messageboxv4",
+      "Service": "fixture-web-dev",
+      "NetworkMode": "messageboxv4-verification-browser",
+      "Networks": {
+        "messageboxv4-verification-browser": {
+          "Aliases": [
+            "messageboxv4-fixture-web-dev-1",
+            "fixture-web-dev",
+            "web-dev"
+          ],
+          "DNSNames": [
+            "messageboxv4-fixture-web-dev-1",
+            "fixture-web-dev",
+            "web-dev",
+            "2f606168caaf"
+          ],
+          "DriverOpts": null,
+          "EndpointID": "81655d81cada81454a769aa2d362fefd835ade4a3b25de430149e6759911cc89",
+          "Gateway": "",
+          "GlobalIPv6Address": "",
+          "GlobalIPv6PrefixLen": 0,
+          "GwPriority": 0,
+          "IPAMConfig": {
+            "IPv4Address": "",
+            "IPv6Address": ""
+          },
+          "IPAddress": "10.213.95.2",
+          "IPPrefixLen": 28,
+          "IPv6Gateway": "",
+          "Links": null,
+          "MacAddress": "06:5c:58:b6:97:6c",
+          "NetworkID": "f20af7158c34ecce8fcf12b20ef42aaa0f5e8b8d465848b3d83535afcb20403c"
+        }
+      }
+    }
+  ],
+  "exactListenPorts": [
+    "LISTEN 0      200    127.0.0.1:15433 0.0.0.0:*"
+  ],
+  "canonicalFixtureMetadata": {
+    "path": "prog/.cache/messagebox-v4/MB4-020/runtime-fixture.json",
+    "sha256": "2cc16ed45d4fbb4295dafc16c4aa4bdebf0f157b6fb0838fb6daa3140fe51b02",
+    "marker": "messagebox-synthetic-database-v1",
+    "runId": "mb4020_20261109_2225",
+    "database": "mb4_synthetic_verify",
+    "generatedReceiptSha256": "e58eb8958dc7468967246ac362215d052b575ad768737db48e025f29f513cad6"
+  }
+}

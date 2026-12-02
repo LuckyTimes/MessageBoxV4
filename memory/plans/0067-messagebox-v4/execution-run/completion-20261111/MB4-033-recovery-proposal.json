@@ -1,0 +1,184 @@
+{
+  "taskId": "MB4-033",
+  "agent": "/root/complete_mb4_033",
+  "recordedAt": "2026-11-11T16:33:56.966950+00:00",
+  "host": "vladimir-CompName",
+  "sshHost": "taskstree-local",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "phase": "read_only_recovery",
+  "acceptanceComplete": false,
+  "assignmentSha256": "f15ed3888bd977642344fb21642f39b6414b95329b71c5ed5a88124655c4b809",
+  "rules": {
+    "read": [
+      "/home/vladimir/AGENTS.md",
+      "prog/AGENTS.md"
+    ],
+    "rootAGENTS": "absent",
+    "rootPlaybooks": "v3 and v3.1 absent",
+    "projectExecution": "direct SSH only, /bin/sh login=false; no Bash wrapper, no externalV3 read, no source/runtime changes, no children"
+  },
+  "acceptanceMap": [
+    {
+      "id": "AC1",
+      "criterion": "Create/default/explicit group; no conversations/auth entities",
+      "current": "Implemented POST with historical10 DB/9 HTTP PASS; current dependency closure not verified",
+      "remaining": "Current exact-source DB/HTTP replay and no-auth/no-conversation assertions"
+    },
+    {
+      "id": "AC2",
+      "criterion": "Multiple authorized identities; namespace separation; no merge",
+      "current": "Snapshot SQL aggregates same-tenant/same-subject identities;8 DB cases authored NOT_RUN",
+      "remaining": "Run existing cases plus TG/WA/MAX independent-account fixtures; retain accepted current-group semantics; typed channel/kind details remain separate"
+    },
+    {
+      "id": "AC3",
+      "criterion": "Search/page >50, stable ordering, cursor query/actor/tenant/revoke binding",
+      "current": "List SQL/operation/contracts exist; controller/module do not expose list",
+      "remaining": "Wire GET and actual cursor; 50+remainder/empty/equal-name/name-only/wildcard, tampered/expired/foreign/changed-result checks; empty cursor normalized to first page"
+    },
+    {
+      "id": "AC4",
+      "criterion": "Negative authorization/input and restricted dialog scope",
+      "current": "POST has whitelist/CSRF/cookie/bearer tests; list unexposed",
+      "remaining": "GET invalid/repeated query, foreign principal/cursor, bearer+cookie, revoked/expired principal, safe errors"
+    },
+    {
+      "id": "AC5",
+      "criterion": "Controlled revoke/create/list and coherent projection races",
+      "current": "Rank10 authority fence and single-SQL list snapshot authored; controlled races absent",
+      "remaining": "Barrier proof both authority writer/read orderings, independent tenant concurrency, list snapshot coherency without private metadata leak"
+    },
+    {
+      "id": "AC6",
+      "criterion": "Concurrent equal data/replay without merge",
+      "current": "Existing DB test concurrent identical inputs; no idempotency contract",
+      "remaining": "Exact current rerun plus explicit repeated POST distinct IDs; revoke on replay denial"
+    },
+    {
+      "id": "AC7",
+      "criterion": "Fault between subject/contact writes; projection failure safe",
+      "current": "Existing test rollback after staged write; malformed persisted identity test authored",
+      "remaining": "Inject failure at second insert using synthetic DB fixture, assert neither row; actual HTTP dependency503; preserve unknown commit semantics"
+    },
+    {
+      "id": "AC8",
+      "criterion": "Composition/contracts/generated schema/runtime",
+      "current": "Create wired, list unwired, contacts exports present; migrations0006/0007 and conversations0010/0011 historical evidence",
+      "remaining": "Real compiled module DI/HTTP with applied owning schema; no new migration expected for wiring-only milestone"
+    },
+    {
+      "id": "AC9",
+      "criterion": "UI006 backend fixtures and downstream browser",
+      "current": "No current list HTTP/handoff fixtures",
+      "remaining": "Deliver exact create/search/page and delayed-query handoff to071; browser remains explicitly pending071"
+    },
+    {
+      "id": "AC10",
+      "criterion": "UI012 read-only channels/kinds/responsibility/history explanation",
+      "current": "List DTO identities contains only four fields; no public ContactFacade exists",
+      "remaining": "Define reviewed same-scope minimal-card/channel projection with037/038/035 owners; no guessed responsibility/history or new editable fields;071 browser pending"
+    }
+  ],
+  "auditMap": {
+    "BE-003": [
+      "AC1",
+      "AC2",
+      "AC4",
+      "AC6",
+      "AC7",
+      "AC8"
+    ],
+    "UI-006": [
+      "AC3",
+      "AC9"
+    ],
+    "UI-012": [
+      "AC2",
+      "AC10"
+    ]
+  },
+  "nextMilestone": {
+    "goal": "Expose and verify actual authenticated contact list/search/page HTTP using existing owning SQL and cursor",
+    "leaseRequired": true,
+    "files": [
+      "apps/api/src/modules/messaging/presentation/contacts.controller.ts",
+      "apps/api/src/modules/messaging/messaging.module.ts",
+      "apps/api/test/integration/contacts-http.spec.ts",
+      "apps/api/test/integration/contacts-list.spec.ts"
+    ],
+    "optionalExactFileIfNeeded": "apps/api/src/modules/messaging/application/list-contacts.operation.ts for empty-cursor normalization if kept outside controller",
+    "interfaces": [
+      "LocalCookieAuthenticationFacade.verify({cookie,authorization})",
+      "ListContactsUseCase.execute(proof,{q,queue,groupIds,cursor})",
+      "PostgresContactListRepository",
+      "ListCursor -> EncryptedListCursor",
+      "MessageBoxContactListQuery/Response"
+    ],
+    "checks": [
+      "targeted existing contacts-list.spec.ts eight DB cases",
+      "extended contacts-http.spec.ts GET/POST positive-negative-pagination with actual auth/access/database",
+      "existing contracts contact spec",
+      "scoped lint, API/test types and compiled Nest DI/HTTP evidence"
+    ],
+    "noNewDependencies": true,
+    "noSchemaDelta": true,
+    "noRootAppChangeExpected": true
+  },
+  "gates": [
+    "025 holds shared source/runtime; report only until coordinator grants lease",
+    "Resolved cursor prerequisite: adopted coordinator-accepted exact038 list cursor correction and25 passing list cases after verifying all three current source hashes and all seven report artifact hashes. Contacts HTTP/SQL composition still requires own tests.",
+    "Raw PHP associative numeric/key order/large number wire parity unresolved historically. Existing approved source observations only; external V3 access not allowed. Need exact source decoder/encoder evidence before asserting parity.",
+    "037 minimal-card public facade and channel/kind responsibility/history composition not present; coordinate exact owner interfaces without inventing provider or auth relationships."
+  ],
+  "historicalAttempts": {
+    "createHTTP": 4,
+    "auditDB": 3,
+    "note": "Retained historical peer drift/fixture failure history; no current runtime attempts."
+  },
+  "currentChecks": "Read-only source inspection and SHA256 inventory only; no product tests run",
+  "inputHashes": {
+    "prog/memory/plans/0067-messagebox-v4/tasks/MB4-033.md": "80f92240dd37af3f69b48c8b02483d2685cc40ae1b1fcaff8b6550e7c09ce050",
+    "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-033-resume.json": "9c17b95da9bbdb24703bd3d8229b5fba54ba0012a7cc14dbbb0075c9be8f21fc",
+    "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-034-resume.json": "6080e04c110b3ef124f7b616eb0546881b68b9dcdc948ad305bb1689b7cfa57f",
+    "prog/packages/contracts/src/messagebox/contacts.ts": "323c290a6111efee4959e1ae5afcd4a94759cb8d07b71e5ae402f336d37e45d2",
+    "prog/packages/contracts/src/index.ts": "6dd29cef7ebeb5a13005870ae9fffdca42294e137bdba877fc0d0e1db825d27d",
+    "prog/apps/api/src/modules/messaging/presentation/contacts.controller.ts": "fc77a4767bbd46378b10964b408b92c263b489d2a3488974f4dca98de0de6387",
+    "prog/apps/api/src/modules/messaging/messaging.module.ts": "8b7ed5e41f355fded448a725898d6daf56749e3c1594522ed90ab4a0565ccb69",
+    "prog/apps/api/src/modules/messaging/index.ts": "e48f8082aa59ee8a40acb1dc12bd0a5c9b5772c29214964b8fe9e47be8ef03c7",
+    "prog/apps/api/src/modules/messaging/application/list-contacts.operation.ts": "b080954050d7a0647b97a6f5a43077245e8984714846ec2585e8a3826e859fb4",
+    "prog/apps/api/src/modules/messaging/application/list-contacts.use-case.ts": "9d13b44af78dfe69fc485597a108630f3a0ed147fe8084ec89bbda07b3e01d6a",
+    "prog/apps/api/src/modules/messaging/application/contact-list.repository.ts": "5da924ea250c37569d2f099a59496a86ee1ee12b2fc78c900ec6646de8c683ef",
+    "prog/apps/api/src/modules/messaging/application/create-contact.operation.ts": "ad74550b312770926826242bb87062afd9c36a44d0be988626add77452b5db51",
+    "prog/apps/api/src/modules/messaging/infrastructure/persistence/contact-list.mapper.ts": "7a54282183b17451f3c6a50c62f096a00431b67782edc766cd5dc41d0571f9ca",
+    "prog/apps/api/src/modules/messaging/infrastructure/persistence/contact-list.query.ts": "68e485627cabc2313daab326e33b08ad8f77aa4d5facf79d2b44ca44fea82b8a",
+    "prog/apps/api/src/modules/messaging/infrastructure/persistence/drizzle-contact.repository.ts": "fd532446529de9e06f1cbf2b334fe5188e24794e04b3423aa14befdbce700c9b",
+    "prog/apps/api/src/modules/messaging/infrastructure/list-cursor.adapter.ts": "3c76427ee5dca76074a235e8ef460531abab34ac4ef3be0f817f4f955124830c",
+    "prog/apps/api/src/modules/identity/application/local-auth.ts": "2a124a5fdb0480f6736db06044a2d7345e621451aebee5855e692410755ae30e",
+    "prog/apps/api/test/integration/contacts.spec.ts": "20d1b128c5acda6050d97c7d0fc625f25dd3e268f6d3c8aeebda73db64dd4d39",
+    "prog/apps/api/test/integration/contacts-list.spec.ts": "b1cfd044bf40e24c2beb0b7e8afae57e55f88bcf4dbf9aa9aa937d54b03daeaf",
+    "prog/apps/api/test/integration/contacts-http.spec.ts": "f38b2b6028de9337d42ebe8adf008f036d8c01e20f630059aff0843a5708e482",
+    "prog/apps/api/src/modules/messaging/infrastructure/cursor-cipher.ts": "9b642693b23c32aaf09dfc85e2c1ec7b3781f90c8dbe30ae1ab2242dd71293ac"
+  },
+  "changedPaths": [
+    "prog/memory/plans/0067-messagebox-v4/execution-run/completion-20261111/MB4-033-recovery-proposal.json"
+  ],
+  "adoptedCursorEvidence": {
+    "report": "prog/memory/plans/0067-messagebox-v4/execution-run/continuation-20261111/MB4-038-lint-result.json",
+    "reportSha256": "b139502be12a8896dc3338216486c318625a9b804271484b87c4e6abf317a23d",
+    "currentSourceAndEvidenceHashes": {
+      "prog/apps/api/src/modules/messaging/infrastructure/cursor-cipher.ts": "9b642693b23c32aaf09dfc85e2c1ec7b3781f90c8dbe30ae1ab2242dd71293ac",
+      "prog/apps/api/src/modules/messaging/infrastructure/list-cursor.adapter.ts": "3c76427ee5dca76074a235e8ef460531abab34ac4ef3be0f817f4f955124830c",
+      "prog/apps/api/test/integration/list-cursor.spec.ts": "823e3ebf2616db6f3466b87978cacaf2d7c8c4ac303a4f03b9f482a5c5827d8f",
+      "prog/.cache/messagebox-v4/MB4-038/continuation-list-cursor-1/summary.json": "62cd66b7f5f91089062b5c0846a2d2f4f5b523a2295688b9bcd5af50b0745d19",
+      "prog/.cache/messagebox-v4/MB4-038/continuation-history-cursor-1/summary.json": "5477820add4d38a8073eb49eb74f4850d8d43d626fe527f10d3b22a9851f0afe",
+      "prog/.cache/messagebox-v4/MB4-038/continuation-list-cursor-2/summary.json": "d56e8bd3f10a50a8d90fac64c250c9f1a81d01f7a3860b9d75682e6a0d23c43f",
+      "prog/.cache/messagebox-v4/MB4-038/continuation-cipher-lint.log": "dbaca35e9d74ef41c3b099396bda1070b48bc2d13095e8742a65899238f500f9",
+      "prog/.cache/messagebox-v4/MB4-038/continuation-list-lint.log": "134f37b0e982c6ab18c6a79398518cbdf3118776190e0759153a2db20778fc13",
+      "prog/.cache/messagebox-v4/MB4-038/continuation-list-spec-lint.log": "42f191c8532d441c8f852b0de1a89b35d790a8ac60b5d8ce4f03cb5d7f2674e2",
+      "prog/.cache/messagebox-v4/MB4-038/continuation-api-check.log": "791022ce13c85807fec5cd44e93684a99a0a85174c5181840da3bb2b63d5ba86"
+    },
+    "applicableCases": 25,
+    "historicalFailedAggregatePreserved": true,
+    "boundary": "Cursor primitive exact-source evidence only; historical whole API lint not claimed current after peers changed unrelated code."
+  }
+}

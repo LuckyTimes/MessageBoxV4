@@ -1,0 +1,45 @@
+{
+  "task": "MB4-045",
+  "status": "NARROW_PG18_NOT_NULL_VALIDATOR_CORRECTION_AND_RECOMPARE_CLEANUP_AUTHORIZED",
+  "at": "2026-11-13T14:21:15.056378+00:00",
+  "preservedFailure": "APPLY001Make2 afteractualmigration/backfillsuccess; originalcompareDIFF andalloriginalcaptures immutable",
+  "refs": [
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-045/finish-20261113/APPLY/before.json",
+      "sha256": "a2f333b05a976c98c6c815b77a69ef6d79bd53a58792144ce3b4e9aeb8d2cb2e"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-045/finish-20261113/APPLY/after.json",
+      "sha256": "173cff4d727815a4113516c2afa9ff3d961fc59a3f47834bed1fdbe0f2641326"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-045/finish-20261113/APPLY/compare.json",
+      "sha256": "c229a012a292dc3270e01563213bcb6377a88018f521ba3012b17efdd977a416"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-045/finish-20261113/APPLY/backfill.json",
+      "sha256": "990f281830621daef8b54e9132ccd86ca5234a86b9b1b806fc3a0f35400b364b"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-045/finish-20261113/APPLY/result-001.json",
+      "sha256": "214b25515c3624292f7a1a1fe2fcef442df3bef215c02a2f3fcaf47979f0a90f"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-045/finish-20261113/APPLY/001.stdin",
+      "sha256": "0910c3b65306ae104871b92741dea0c25625201c5791254148f4d4e5b949034a"
+    }
+  ],
+  "rootIndependentReview": "All39olddata/fullmetadata exact after removing exactly newresource_revisioncolumn+positiveCHECK+nativeNOTNULL constraint;38otherexact andold28completeledgerprefixexact. NativePG18constraint isadmittedSQLNOTNULL metadata, not otherdatarepair.",
+  "sourcePaths": [
+    "prog/.cache/messagebox-v4/MB4-045/finish-20261113/APPLY/audit-compare.mjs",
+    "prog/.cache/messagebox-v4/MB4-045/finish-20261113/APPLY/backfill-row.mjs"
+  ],
+  "allowedChanges": [
+    "Validate ONLY exact accounts_resource_revision_not_null: contype=n, definition NOT NULL resource_revision, validatedtrue/localtrue/nondeferrable/nondeferred/inheritance0/noinheritfalse; remove thatoneexpecteddelta in normalizedcomparison, preserve alloldconstraints.",
+    "Compare writes newcompare-002.json, originalcompare.jsonDIFF immutable. Cleanup reads ONLY compare-002.jsonPASS and revalidates exactknownseed fields before exactUUID+markerdeletion; keeporiginalsourcepreimages/diffs."
+  ],
+  "quality": "Affectedgrammar+strict2 underapprovedMakeDocker; preserveallfailures. No weakenedrules or bounds.",
+  "conditionalExecution": "After exacttwofile qualityPASS, runonlynewcomparehelper fromexistingpinnedbefore/after captures then exactknownIDcleanup ifPASS, unique002private0600stdin/log. Do not rerun migrator/reseed/auditcapture/build or functional9. Root already independentlyverifiedcaptures/predicates so this conditional narrowrecovery execution isauthorized.",
+  "stop": "Return qualityreceipt/current2pins/rawcompare002/seedcleanup pins and actualexit. NO functional9 untilacceptance.",
+  "scope": "SSHlocalROOT only; existingknownsyntheticseed1; noreset/secretoutput."
+}

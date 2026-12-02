@@ -1,0 +1,193 @@
+{
+  "taskId": "MB4-040",
+  "authorAgent": "/root/describe_mb4_040",
+  "requestedModel": "gpt-6-astra",
+  "requestedEffort": "ultra",
+  "actualModelAttestation": "not_available",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "changedFiles": [
+    "/home/vladimir/Documents/MessageBoxV4+/prog/memory/plans/0067-messagebox-v4/tasks/MB4-040.md",
+    "/home/vladimir/Documents/MessageBoxV4+/prog/memory/plans/0067-messagebox-v4/description-run/results/MB4-040.json"
+  ],
+  "artifactPath": "/home/vladimir/Documents/MessageBoxV4+/prog/memory/plans/0067-messagebox-v4/tasks/MB4-040.md",
+  "artifactSha256": "5846be6f37becb0f5380a36d9addf0390304dd426572695c7d3b2517dfdc58f9",
+  "checks": [
+    {
+      "name": "host_and_cwd",
+      "status": "PASS",
+      "details": {
+        "host": "vladimir-CompName",
+        "cwd": "/home/vladimir/Documents/MessageBoxV4+"
+      }
+    },
+    {
+      "name": "required_sections",
+      "status": "PASS",
+      "details": [
+        "Goal",
+        "Scope",
+        "Constraints",
+        "Done when"
+      ]
+    },
+    {
+      "name": "identity_title_status",
+      "status": "PASS",
+      "details": {
+        "taskId": "MB4-040",
+        "title": "Перенести исходящую command и idempotency ledger",
+        "status": "planned"
+      }
+    },
+    {
+      "name": "registry_traceability",
+      "status": "PASS",
+      "details": {
+        "dependencies": [
+          "MB4-019",
+          "MB4-035",
+          "MB4-036",
+          "MB4-038"
+        ],
+        "requirements": [
+          "FR-006",
+          "FR-027"
+        ],
+        "capabilities": [
+          "BE-014",
+          "BE-015",
+          "CH-006",
+          "CH-007",
+          "QA-006",
+          "UI-017",
+          "UI-019"
+        ]
+      }
+    },
+    {
+      "name": "audit_BE-014",
+      "status": "PASS",
+      "details": {
+        "criterionPreservedVerbatim": true,
+        "report": "audit/02-backend.md"
+      }
+    },
+    {
+      "name": "audit_BE-015",
+      "status": "PASS",
+      "details": {
+        "criterionPreservedVerbatim": true,
+        "report": "audit/02-backend.md"
+      }
+    },
+    {
+      "name": "audit_CH-006",
+      "status": "PASS",
+      "details": {
+        "criterionPreservedVerbatim": true,
+        "report": "audit/03-connectors.md"
+      }
+    },
+    {
+      "name": "audit_CH-007",
+      "status": "PASS",
+      "details": {
+        "criterionPreservedVerbatim": true,
+        "report": "audit/03-connectors.md"
+      }
+    },
+    {
+      "name": "audit_QA-006",
+      "status": "PASS",
+      "details": {
+        "criterionPreservedVerbatim": true,
+        "report": "audit/07-acceptance.md"
+      }
+    },
+    {
+      "name": "audit_UI-017",
+      "status": "PASS",
+      "details": {
+        "criterionPreservedVerbatim": true,
+        "report": "audit/01-ui.md"
+      }
+    },
+    {
+      "name": "audit_UI-019",
+      "status": "PASS",
+      "details": {
+        "criterionPreservedVerbatim": true,
+        "report": "audit/01-ui.md"
+      }
+    },
+    {
+      "name": "relative_links",
+      "status": "PASS",
+      "details": {
+        "count": 22,
+        "invalid": []
+      }
+    },
+    {
+      "name": "future_write_scope",
+      "status": "PASS",
+      "details": {
+        "namedPaths": 14,
+        "missing": []
+      }
+    },
+    {
+      "name": "milestones_A_B",
+      "status": "PASS",
+      "details": {
+        "A": 10,
+        "B": 4,
+        "sharedWiringSerialized": true
+      }
+    },
+    {
+      "name": "future_commands_preserved",
+      "status": "PASS",
+      "details": {
+        "registryCommands": 3,
+        "status": "NOT RUN"
+      }
+    },
+    {
+      "name": "immutable_registry",
+      "status": "PASS",
+      "details": {
+        "sha256": "95f65fea9b8c47c44611cc5f4d17d28ec50dddabd6fe9d4de0a9d518c93e1068"
+      }
+    },
+    {
+      "name": "implementation_and_live_gates",
+      "status": "PASS",
+      "details": {
+        "implementation": "not_authorized",
+        "live": "separate_approval",
+        "cutover": "separate_approval",
+        "productChecks": "NOT RUN"
+      }
+    }
+  ],
+  "limitations": [
+    "Результаты PASS относятся только к inline Python-проверкам документов через SSH; продуктовые тесты, Docker/DB/сервисы, provider/browser проверки не запускались.",
+    "D02–D13 не приняты этим описанием; D13 должен согласовать mapping conversations/messaging, общую operation-independent ledger uniqueness и ownership/transaction boundary message/outbox/attempt/command.",
+    "MB4-047 является downstream задачей: разделение owning enqueue-record MB4-040 и outbox/schema/worker MB4-047 требуется согласовать без дублирования таблиц; DAG не изменён.",
+    "MB4-058 не является непосредственной зависимостью: полная attachment/media/native voice/base64 приёмка остаётся unverified до media/provider handoff; controlled port fixture не означает E2E PASS.",
+    "Browser UI-017/UI-019 и native CH-006/CH-007 evidence требуют результатов соответствующих будущих задач; HTTP ledger tests не заменяют их.",
+    "Будущие WRITE пути отсутствуют, кроме packages/contracts/src/index.ts; SQL/snapshot placeholders не являются существующими файлами.",
+    "MB4-015/021 должны обеспечить POSIX Docker recipes, настоящий HTTP/DB runner и безопасный выбор synthetic DB до db-migrate; наличие команды в документе не подтверждает working harness.",
+    "В корне отсутствуют the-playbook-v3.md и the-playbook-v3.1.md; Brief остаётся DRAFT, implementation status planned.",
+    "Actual model attestation недоступна; requested параметры сохранены без утверждения фактической модели."
+  ],
+  "proposals": [
+    "Согласовать в D13 единый ledger namespace tenant+actor+key и split enqueue ownership/worker responsibility между MB4-040 и MB4-047 без автоматического изменения DAG/путей.",
+    "Уточнить canonical request fingerprint/normalization и различие authorization нового send и чтения replay outcome через утверждённые MB4-019/D13 контракты.",
+    "Отдельно фиксировать command HTTP/DB evidence и отложенные media/provider/browser evidence, не считать port fixtures полной сквозной приёмкой."
+  ],
+  "verificationExecution": "Inline python3 document validation via direct ssh taskstree-local with cd to verified ROOT; shell=/bin/sh, login=false. No validation script file created.",
+  "registrySha256": "95f65fea9b8c47c44611cc5f4d17d28ec50dddabd6fe9d4de0a9d518c93e1068"
+}

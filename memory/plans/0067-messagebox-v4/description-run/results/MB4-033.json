@@ -1,0 +1,146 @@
+{
+  "taskId": "MB4-033",
+  "authorAgent": "/root/describe_mb4_033",
+  "requestedModel": "gpt-6-astra",
+  "requestedEffort": "ultra",
+  "actualModelAttestation": "not_available",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "changedFiles": [
+    "prog/memory/plans/0067-messagebox-v4/tasks/MB4-033.md",
+    "prog/memory/plans/0067-messagebox-v4/description-run/results/MB4-033.json"
+  ],
+  "artifactSha256": {
+    "prog/memory/plans/0067-messagebox-v4/tasks/MB4-033.md": "80f92240dd37af3f69b48c8b02483d2685cc40ae1b1fcaff8b6550e7c09ce050"
+  },
+  "checks": [
+    {
+      "name": "host_cwd",
+      "status": "PASS",
+      "actual": {
+        "host": "vladimir-CompName",
+        "cwd": "/home/vladimir/Documents/MessageBoxV4+"
+      },
+      "command": "ssh taskstree-local with hostname and pwd; /bin/sh, login=false"
+    },
+    {
+      "name": "required_h2_sections",
+      "status": "PASS",
+      "actual": [
+        "Goal",
+        "Scope",
+        "Constraints",
+        "Done when"
+      ],
+      "method": "Python re.findall over final taskfile"
+    },
+    {
+      "name": "registry_traceability",
+      "status": "PASS",
+      "actual": {
+        "id": "MB4-033",
+        "title": "Перенести контакты, identities и поиск",
+        "status": "planned",
+        "dependencies": [
+          "MB4-019",
+          "MB4-020",
+          "MB4-027"
+        ],
+        "requirements": [
+          "FR-008"
+        ],
+        "capabilities": [
+          "BE-003",
+          "UI-006",
+          "UI-012"
+        ]
+      },
+      "method": "Exact registry preconditions and exact final metadata/title matches; tasks.json unchanged"
+    },
+    {
+      "name": "original_audit_criteria",
+      "status": "PASS",
+      "actual": [
+        "BE-003",
+        "UI-006",
+        "UI-012"
+      ],
+      "method": "Each exact registry criterion exists in original, description-run/baseline/tasks/MB4-033.md and final description"
+    },
+    {
+      "name": "future_write_scope",
+      "status": "PASS",
+      "actual": {
+        "paths": 14,
+        "milestoneA": 10,
+        "milestoneB": 4
+      },
+      "method": "All 14 registry writeScope paths present; existence checked, 13 proposed/absent and contracts index existing"
+    },
+    {
+      "name": "relative_markdown_links",
+      "status": "PASS",
+      "actual": {
+        "checked": 23,
+        "missing": []
+      },
+      "method": "Resolve each local markdown link from tasks directory with pathlib.exists"
+    },
+    {
+      "name": "protected_files_unchanged",
+      "status": "PASS",
+      "actual": {
+        "prog/memory/plans/0067-messagebox-v4/tasks.json": "95f65fea9b8c47c44611cc5f4d17d28ec50dddabd6fe9d4de0a9d518c93e1068",
+        "prog/memory/plans/0067-messagebox-v4/specification.md": "c6abbab4e572c2e1642e6965223db062a0b96befbefaa16d9bec384904b203ef",
+        "prog/memory/plans/0067-messagebox-v4/architecture.md": "22e037f3f20653b41a06bef214df0ed25151abb5f4f1cf7f15b2a4b4711534c2",
+        "prog/memory/status.md": "72a4e36b82685d442d7647a8b84654b74145d6f24c09e146900c32186b5526f2",
+        "prog/memory/project.md": "ae04b535c1a8adbd97b33bc88f8b492834b6b50429ba8830fdba0188ed36ab7f",
+        "prog/AGENTS.md": "8238291d5d17f7565f19b4fc86ba0f4ded887d0c81bcf617641dab54ee27c1a6"
+      },
+      "method": "SHA256 before/after own task write for tasks.json/specification/architecture/status/project/AGENTS"
+    },
+    {
+      "name": "document_whitespace",
+      "status": "PASS",
+      "method": "No trailing whitespace in final taskfile"
+    },
+    {
+      "name": "future_make_targets_read_only",
+      "status": "PASS",
+      "actual": [
+        "check",
+        "test",
+        "db-generate",
+        "db-migrate"
+      ],
+      "method": "Read-only grep of Makefile recipes; no Make command executed"
+    },
+    {
+      "name": "product_execution",
+      "status": "NOT_RUN",
+      "actual": "No code, tests, Docker, DB, migrations, dependencies, live traffic, commit or cleanup"
+    },
+    {
+      "name": "final_readback_and_diff_check",
+      "status": "PASS",
+      "command": "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && git -C prog diff --check -- memory/plans/0067-messagebox-v4/tasks/MB4-033.md memory/plans/0067-messagebox-v4/description-run/results/MB4-033.json'",
+      "method": "Exit 0; separate Python readback rechecked sections/title/status/deps/FR/capabilities/exact audit text/23 links/whitespace/SHA256/protected files"
+    }
+  ],
+  "limitations": [
+    "Product implementation remains planned and unauthorized; only document checks were performed.",
+    "Target the-playbook-v3.md and the-playbook-v3.1.md are absent; project brief remains DRAFT.",
+    "D13 contact/subject ownership and identity/group/responsibility facade arrangement remain unresolved; proposed standalone contacts paths may require separately approved scope correction.",
+    "Exact contacts DTO/error mapping and create replay/idempotency semantics require source-backed compatibility confirmation; general BE-015 is not proof that contact POST is idempotent.",
+    "MB4-015 POSIX foundation and MB4-021 real HTTP/DB/browser harness are future prerequisites; current Makefile uses Bash and contacts implementation paths are absent except shared contracts index.",
+    "UI-006/UI-012 require downstream browser evidence from MB4-071; API-only checks cannot claim complete visual parity.",
+    "This author used existing source audit evidence. Source host/cwd and applicable source AGENTS were checked, but source implementation/runtime were not re-audited.",
+    "Actual model/effort attestation is unavailable; artifactSha256 hashes the task Markdown, not the self-referential result JSON.",
+    "An initial document-write invocation failed during shell/heredoc parsing before Python execution and changed no files; corrected quoting was used for the successful write."
+  ],
+  "proposals": [
+    "Retain registry DAG unchanged; escalate ownership/facade sequencing gaps to coordinator instead of adding dependencies or reading foreign schema.",
+    "Use milestone A for 10 source/schema/contract/test files and separately authorized milestone B for four composition/generated outputs, serializing shared exports and migration journal.",
+    "Keep CRUD restricted to evidenced create/read/search/page and read-only details; bind/rebind, resolve/new talk and frontend remain assigned to their existing tasks."
+  ]
+}

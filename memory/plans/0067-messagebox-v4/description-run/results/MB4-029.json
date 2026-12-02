@@ -1,0 +1,84 @@
+{
+  "taskId": "MB4-029",
+  "authorAgent": "/root/describe_mb4_029",
+  "requestedModel": "gpt-6-astra",
+  "requestedEffort": "ultra",
+  "actualModelAttestation": "not_available",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "changedFiles": [
+    "prog/memory/plans/0067-messagebox-v4/tasks/MB4-029.md",
+    "prog/memory/plans/0067-messagebox-v4/description-run/results/MB4-029.json"
+  ],
+  "artifactSha256": "4d46982d2579ed0cd39ea1c11f630e7ca7b900b46c897823f7100d9c24016b49",
+  "artifactPath": "prog/memory/plans/0067-messagebox-v4/tasks/MB4-029.md",
+  "previousArtifactSha256": "fd5073d22a35628dc35e10147cd36c0e2f8ef845eab3c3ef51f177f8a4b5a451",
+  "checks": [
+    {
+      "name": "exact_required_h2",
+      "status": "PASS",
+      "detail": "Ровно Goal / Scope / Constraints / Done when."
+    },
+    {
+      "name": "immutable_metadata",
+      "status": "PASS",
+      "detail": "ID/title/planned/dependencies/FR/capabilities совпадают с tasks.json."
+    },
+    {
+      "name": "audit_criteria_verbatim",
+      "status": "PASS",
+      "detail": "Все 4 criterion дословно совпадают с tasks.json и baseline taskfile."
+    },
+    {
+      "name": "future_scope_preserved",
+      "status": "PASS",
+      "detail": "Сохранены все 14 будущих путей реестра с ролями и milestones A/B."
+    },
+    {
+      "name": "local_document_links",
+      "status": "PASS",
+      "detail": "Проверено 25 относительных ссылок; broken=[]."
+    },
+    {
+      "name": "no_false_runtime_pass",
+      "status": "PASS",
+      "detail": "Будущие команды и downstream evidence отделены от document PASS."
+    },
+    {
+      "name": "protected_document_hashes",
+      "status": "PASS",
+      "detail": "SHA256 9 read-only документов до/после записи совпадают; tasks.json/status/spec/architecture/audit не менялись этим действием."
+    },
+    {
+      "name": "verified_host_cwd",
+      "status": "PASS",
+      "detail": "hostname/pwd подтверждены через прямой SSH."
+    },
+    {
+      "name": "result_json_and_artifact_integrity",
+      "status": "PASS",
+      "detail": "Повторное чтение JSON после записи: обязательные поля доступны, artifactSha256 совпадает с SHA256 taskfile."
+    },
+    {
+      "name": "balanced_markdown_fences",
+      "status": "PASS",
+      "detail": "4 ограждения code fence образуют 2 закрытых sh блока; обе группы команд помечены NOT RUN."
+    }
+  ],
+  "limitations": [
+    "Только document checks; продуктовая реализация/тесты/DB/Docker/source runtime не выполнялись.",
+    "the-playbook-v3.md и the-playbook-v3.1.md в target отсутствуют; DRAFT не изменён, onboarding не запускался.",
+    "D02/D03/D05/D10/D13 остаются открытыми; exact route/DTO/persistence/lock order/session/logout/jobs policy не утверждены.",
+    "Future paths отсутствуют кроме packages/contracts/src/index.ts; Makefile пока задаёт Bash; MB4-015/021 readiness и verification-harness.md отсутствуют.",
+    "Полный INT-012/INT-013/UI-043 runtime evidence требует downstream transport/call/browser consumers; core/fake evidence не объявляется сквозным PASS.",
+    "Source V3 не читался напрямую: использованы audit reports и дословные auditCriteria baseline.",
+    "Actual model/effort не аттестованы; requested параметры не выданы за фактические."
+  ],
+  "proposals": [
+    "Согласовать D13 revocation transaction context/lock ordering/recovery и необходимость собственной persistence до milestone A; при недостающих facade hooks передать точный blocker координатору без скрытого расширения scope.",
+    "Согласовать D10 class-specific suspension jobs policy и D03 current logout/revoke-all/password/external logout semantics; не выбирать их молча.",
+    "Сохранить неизменный DAG; downstream transport/browser evidence связывать с audit matrix, не требовать реализации этих модулей в MB4-029.",
+    "Сериализовать access wiring, contracts index, API composition root и migration journal; milestone B только после отдельного go-ahead."
+  ],
+  "verificationMethod": "Read-only Python3 document assertions via ssh taskstree-local; remote cwd /home/vladimir/Documents/MessageBoxV4+; shell /bin/sh, login=false. No product runner."
+}

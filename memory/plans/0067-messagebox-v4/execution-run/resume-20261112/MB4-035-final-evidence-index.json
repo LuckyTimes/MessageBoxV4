@@ -1,0 +1,539 @@
+{
+  "task": "MB4-035",
+  "at": "2026-11-13T04:21:00.443471+00:00",
+  "status": "OWN_EVIDENCE_COMPLETE",
+  "uniquePassingCases": 43,
+  "actualCompiledHttpOrPublicOwnerCases": 38,
+  "actualSqlNoApiCases": 5,
+  "combinedRun": false,
+  "historicalDomain20": "Retained only, not rerun or counted among43.",
+  "phases": [
+    {
+      "run": "MB4-035-session-close-rollback-20261113-01",
+      "spec": "apps/api/test/integration/dialog-sessions-close-rollback.spec.ts",
+      "selected": 1,
+      "executed": 1,
+      "passed": 1,
+      "failed": 0,
+      "rawVitestExit": 0,
+      "summary": {
+        "path": ".cache/messagebox-v4/MB4-035/MB4-035-session-close-rollback-20261113-01/summary.json",
+        "sha256": "531789d693d7720e2808c6f18a471b97a8f6f9fbf0617d57f718c8317cdb3857"
+      },
+      "rawResults": {
+        "path": ".cache/messagebox-v4/MB4-035/MB4-035-session-close-rollback-20261113-01/results.json",
+        "sha256": "b35cdecfe0cbe6eb59fa0f1c85a44784278ef3747fa40e9c85785a58c9ce7fa1"
+      },
+      "manifest": {
+        "path": ".cache/messagebox-v4/MB4-035/MB4-035-session-close-rollback-20261113-01/run-manifest.json",
+        "sha256": "23d02517c5ac8b7064129750b62b9fdf3d4c53b5d070c1abb4dbb217471eec06"
+      },
+      "assertions": [
+        {
+          "name": "rolls back an actual old-session close before the new INSERT and safely retries the original key",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "run": "MB4-035-session-fault-recovery-20261113-01",
+      "spec": "apps/api/test/integration/dialog-sessions-fault-recovery.spec.ts",
+      "selected": 4,
+      "executed": 4,
+      "passed": 4,
+      "failed": 0,
+      "rawVitestExit": 0,
+      "summary": {
+        "path": ".cache/messagebox-v4/MB4-035/MB4-035-session-fault-recovery-20261113-01/summary.json",
+        "sha256": "1e8ab2a8763949c5f075e5d8c6a8fedcddaeedfba0768420001f14c6a78ffebb"
+      },
+      "rawResults": {
+        "path": ".cache/messagebox-v4/MB4-035/MB4-035-session-fault-recovery-20261113-01/results.json",
+        "sha256": "aefa5459aa0c24c72dbc56c4c86428c8a900e482b98467db49d234f88385d31a"
+      },
+      "manifest": {
+        "path": ".cache/messagebox-v4/MB4-035/MB4-035-session-fault-recovery-20261113-01/run-manifest.json",
+        "sha256": "abce70c2198e237d31f7d67541f260d46bb94b9ba2b82c48ed8a1ff608b10fb5"
+      },
+      "assertions": [
+        {
+          "name": "rolls back every owning write after actual session-pending-sql and permits a fresh attempt",
+          "status": "passed"
+        },
+        {
+          "name": "rolls back every owning write after actual session-ledger-sql and permits a fresh attempt",
+          "status": "passed"
+        },
+        {
+          "name": "replays session-lost-response after the genuine server commit without a second responsibility, intent or outcome",
+          "status": "passed"
+        },
+        {
+          "name": "replays session-unknown-commit after the genuine server commit without a second responsibility, intent or outcome",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "run": "MB4-035-session-faults-20261113-01",
+      "spec": "apps/api/test/integration/dialog-sessions-faults.spec.ts",
+      "selected": 8,
+      "executed": 8,
+      "passed": 4,
+      "failed": 4,
+      "rawVitestExit": 1,
+      "summary": {
+        "path": ".cache/messagebox-v4/MB4-035/MB4-035-session-faults-20261113-01/summary.json",
+        "sha256": "a4410565e6320237c7f23f3e3ce787163192e05df39ef57f487132a6b981c075"
+      },
+      "rawResults": {
+        "path": ".cache/messagebox-v4/MB4-035/MB4-035-session-faults-20261113-01/results.json",
+        "sha256": "df09698a6e8343205d39db4dbc374c7a632ec0241149d7dbfb25750a6be27ef9"
+      },
+      "manifest": {
+        "path": ".cache/messagebox-v4/MB4-035/MB4-035-session-faults-20261113-01/run-manifest.json",
+        "sha256": "5e26c16ab82c960221fa005aeadfdb95a161b62d802f487318c1f5f84c30c669"
+      },
+      "assertions": [
+        {
+          "name": "rolls back every owning write after actual session-pending-sql and permits a fresh attempt",
+          "status": "failed"
+        },
+        {
+          "name": "rolls back every owning write after actual session-ledger-sql and permits a fresh attempt",
+          "status": "failed"
+        },
+        {
+          "name": "consumes original CSRF and rejects a changed actual hash at the final original query with complete rollback",
+          "status": "passed"
+        },
+        {
+          "name": "fails specifically in the actual pending call-owner guard for an own physical probe and recovers after its exact DROP",
+          "status": "passed"
+        },
+        {
+          "name": "replays session-lost-response after the genuine server commit without a second responsibility, intent or outcome",
+          "status": "failed"
+        },
+        {
+          "name": "replays session-unknown-commit after the genuine server commit without a second responsibility, intent or outcome",
+          "status": "failed"
+        },
+        {
+          "name": "enforces the actual one-active PostgreSQL constraint independently of command serialization",
+          "status": "passed"
+        },
+        {
+          "name": "rejects a real archived subject before changing current state or the command ledger",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "run": "MB4-035-session-main-20261113-01",
+      "spec": "apps/api/test/integration/dialog-sessions-http.spec.ts",
+      "selected": 14,
+      "executed": 14,
+      "passed": 8,
+      "failed": 6,
+      "rawVitestExit": 1,
+      "summary": {
+        "path": ".cache/messagebox-v4/MB4-035/MB4-035-session-main-20261113-01/summary.json",
+        "sha256": "d4d6003ce7fb15f98f134dface6da95874e00bd1150ac68ee07151f8756e8f58"
+      },
+      "rawResults": {
+        "path": ".cache/messagebox-v4/MB4-035/MB4-035-session-main-20261113-01/results.json",
+        "sha256": "effa2f21a4e8e659c923fa9d421ac4ba224cea1b0573b7522e2eba2a170d28fa"
+      },
+      "manifest": {
+        "path": ".cache/messagebox-v4/MB4-035/MB4-035-session-main-20261113-01/run-manifest.json",
+        "sha256": "47a7047db1fa7f2d5c6da01c7333d065072aff9e4900dd43dc0b008a41aae87c"
+      },
+      "assertions": [
+        {
+          "name": "starts for current-authorized manager without a send-policy gate",
+          "status": "passed"
+        },
+        {
+          "name": "starts for current-authorized supervisor without a send-policy gate",
+          "status": "passed"
+        },
+        {
+          "name": "starts for current-authorized tenant_admin without a send-policy gate",
+          "status": "passed"
+        },
+        {
+          "name": "reads none, visible active and hidden active without any writes or implicit claim",
+          "status": "failed"
+        },
+        {
+          "name": "uses only current actual conversation/group intersection for an initial unassigned claim",
+          "status": "passed"
+        },
+        {
+          "name": "attaches only initial pending or matching history and preserves author, incompatible history and existing sessions",
+          "status": "failed"
+        },
+        {
+          "name": "does not attach NULL-history rows for an already assigned subject",
+          "status": "passed"
+        },
+        {
+          "name": "starts once, keeps own-active new-key noop, and closes only the current owner even for admin",
+          "status": "passed"
+        },
+        {
+          "name": "rejects stale expected state {\"expected_version\":1} without writes",
+          "status": "failed"
+        },
+        {
+          "name": "rejects stale expected state {\"dialog_generation\":8} without writes",
+          "status": "failed"
+        },
+        {
+          "name": "rejects stale expected state {\"expected_assignment_version\":1} without writes",
+          "status": "failed"
+        },
+        {
+          "name": "keeps historical command outcome distinct from fresh takeover ownership on replay",
+          "status": "passed"
+        },
+        {
+          "name": "hides a foreign tenant or current-denied subject before state disclosure and replay",
+          "status": "passed"
+        },
+        {
+          "name": "rejects malformed, unknown-field, query, Bearer and original-CSRF input without mutation",
+          "status": "failed"
+        }
+      ]
+    },
+    {
+      "run": "MB4-035-session-protocol-20261113-01",
+      "spec": "apps/api/test/integration/dialog-sessions-protocol.spec.ts",
+      "selected": 6,
+      "executed": 6,
+      "passed": 6,
+      "failed": 0,
+      "rawVitestExit": 0,
+      "summary": {
+        "path": ".cache/messagebox-v4/MB4-035/MB4-035-session-protocol-20261113-01/summary.json",
+        "sha256": "88128d9be231bbadb3c63d95bd0b5cda605262bbe7f1cdbc25dd25998f4d7932"
+      },
+      "rawResults": {
+        "path": ".cache/messagebox-v4/MB4-035/MB4-035-session-protocol-20261113-01/results.json",
+        "sha256": "377793905133bc28390cd720f8d6a5580c454ae1d535b9d783e1e8591ba031ae"
+      },
+      "manifest": {
+        "path": ".cache/messagebox-v4/MB4-035/MB4-035-session-protocol-20261113-01/run-manifest.json",
+        "sha256": "022206328a90c59587ccb57e9cfc4fecb74307bf1c7dadfdf717e62083afe686"
+      },
+      "assertions": [
+        {
+          "name": "rejects GET payload, invalid UUID and POST query selectors and publishes explicit no-store responses",
+          "status": "passed"
+        },
+        {
+          "name": "requires canonical versions and generation and rejects client authority claims rather than trusting them",
+          "status": "passed"
+        },
+        {
+          "name": "captures original raw mutation headers and command fields before the first await on the actual public facade",
+          "status": "passed"
+        },
+        {
+          "name": "takes over using current ACL without disclosing or rewriting the old hidden session group, author or history",
+          "status": "passed"
+        },
+        {
+          "name": "validates stale expectations before own-active noop and does not persist a new outcome for that rejected key",
+          "status": "passed"
+        },
+        {
+          "name": "does not expose or claim an unassigned subject when its actual account/user group intersection is empty",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "run": "MB4-035-session-races-20261113-01",
+      "spec": "apps/api/test/integration/dialog-sessions-races.spec.ts",
+      "selected": 5,
+      "executed": 5,
+      "passed": 0,
+      "failed": 5,
+      "rawVitestExit": 1,
+      "summary": {
+        "path": ".cache/messagebox-v4/MB4-035/MB4-035-session-races-20261113-01/summary.json",
+        "sha256": "98a5add5a5c481224d4dfd6f762e914f8ccdab09d8878c5259459595457b5e12"
+      },
+      "rawResults": {
+        "path": ".cache/messagebox-v4/MB4-035/MB4-035-session-races-20261113-01/results.json",
+        "sha256": "e961699f345497c896e984153e1a702f466cbec1ac8071c697c37f5652243abd"
+      },
+      "manifest": {
+        "path": ".cache/messagebox-v4/MB4-035/MB4-035-session-races-20261113-01/run-manifest.json",
+        "sha256": "c81eba3e5039fce4fd3a62a143c577056c727c219b19fed6082f5d02eba5ab0a"
+      },
+      "assertions": [
+        {
+          "name": "serializes concurrent identical own keys and publishes only one durable result",
+          "status": "failed"
+        },
+        {
+          "name": "gives one actual winner to two different actors claiming the same original version",
+          "status": "failed"
+        },
+        {
+          "name": "serializes real takeover/close with takeover-first and retains exactly one transition",
+          "status": "failed"
+        },
+        {
+          "name": "serializes real takeover/close with close-first and retains exactly one transition",
+          "status": "failed"
+        },
+        {
+          "name": "keeps a real shared read coherent while claim waits, and permits an unrelated tenant to read",
+          "status": "failed"
+        }
+      ]
+    },
+    {
+      "run": "MB4-035-session-races-20261113-02",
+      "spec": "apps/api/test/integration/dialog-sessions-races.spec.ts",
+      "selected": 5,
+      "executed": 5,
+      "passed": 5,
+      "failed": 0,
+      "rawVitestExit": 0,
+      "summary": {
+        "path": ".cache/messagebox-v4/MB4-035/MB4-035-session-races-20261113-02/summary.json",
+        "sha256": "245838bed6c8adafc1db7ca2ecfccf6bb666010580e58ee3e1e4c007f574a7e5"
+      },
+      "rawResults": {
+        "path": ".cache/messagebox-v4/MB4-035/MB4-035-session-races-20261113-02/results.json",
+        "sha256": "6989ebac63fad1a488db4b46f7882ab2439cbe69832238ea86b09aa8d95a1282"
+      },
+      "manifest": {
+        "path": ".cache/messagebox-v4/MB4-035/MB4-035-session-races-20261113-02/run-manifest.json",
+        "sha256": "0b875e8b37c21901a6139d7297962098b44dcbcf03012835093e57350f67bd5b"
+      },
+      "assertions": [
+        {
+          "name": "serializes concurrent identical own keys and publishes only one durable result",
+          "status": "passed"
+        },
+        {
+          "name": "gives one actual winner to two different actors claiming the same original version",
+          "status": "passed"
+        },
+        {
+          "name": "serializes real takeover/close with takeover-first and retains exactly one transition",
+          "status": "passed"
+        },
+        {
+          "name": "serializes real takeover/close with close-first and retains exactly one transition",
+          "status": "passed"
+        },
+        {
+          "name": "keeps a real shared read coherent while claim waits, and permits an unrelated tenant to read",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "run": "MB4-035-session-read-boundary-20261113-01",
+      "spec": "apps/api/test/integration/session-state-boundary.spec.ts",
+      "selected": 5,
+      "executed": 5,
+      "passed": 0,
+      "failed": 5,
+      "rawVitestExit": 1,
+      "summary": {
+        "path": ".cache/messagebox-v4/MB4-035/MB4-035-session-read-boundary-20261113-01/summary.json",
+        "sha256": "fb077a8a4db19cb143f4ecc1a47a14be8b767a095fceac0dd30672b10686e0bd"
+      },
+      "rawResults": {
+        "path": ".cache/messagebox-v4/MB4-035/MB4-035-session-read-boundary-20261113-01/results.json",
+        "sha256": "26efe496a9987474dd19ab5b614fc600886c1e1c29908b647dfe9670b8a74ab3"
+      },
+      "manifest": {
+        "path": ".cache/messagebox-v4/MB4-035/MB4-035-session-read-boundary-20261113-01/run-manifest.json",
+        "sha256": "4d02b117fd1032cfb452fab19203b00cac3a3b0313f0fa9cbc8857c4869599f3"
+      },
+      "assertions": [
+        {
+          "name": "reads genuine current state under shared subject authority without creating responsibility, intent or outcome",
+          "status": "failed"
+        },
+        {
+          "name": "rejects a missing subject lock even with a genuine same-scope read plan",
+          "status": "failed"
+        },
+        {
+          "name": "rejects copied, cross-scope and closed genuine plans before exposing any state",
+          "status": "failed"
+        },
+        {
+          "name": "does not turn an authorized read DTO into start or replay authority even under an exclusive lock",
+          "status": "failed"
+        },
+        {
+          "name": "filters a foreign subject before disclosing versions or responsibility using a real tenant B plan",
+          "status": "failed"
+        }
+      ]
+    },
+    {
+      "run": "MB4-035-session-read-boundary-20261113-02",
+      "spec": "apps/api/test/integration/session-state-boundary.spec.ts",
+      "selected": 5,
+      "executed": 5,
+      "passed": 5,
+      "failed": 0,
+      "rawVitestExit": 0,
+      "summary": {
+        "path": ".cache/messagebox-v4/MB4-035/MB4-035-session-read-boundary-20261113-02/summary.json",
+        "sha256": "ea57a7241786d1975dc8e03858547023ba0b3e9901d857dfb6464b31f99ce266"
+      },
+      "rawResults": {
+        "path": ".cache/messagebox-v4/MB4-035/MB4-035-session-read-boundary-20261113-02/results.json",
+        "sha256": "6c3ab1e4df717c6298903b8473c1d4849d696896c4fd35bf6609d886f5d5e2fc"
+      },
+      "manifest": {
+        "path": ".cache/messagebox-v4/MB4-035/MB4-035-session-read-boundary-20261113-02/run-manifest.json",
+        "sha256": "fc0133f3572e98bf575837ea949e3499f0631a7861e57237eb1dbc8ed096d07d"
+      },
+      "assertions": [
+        {
+          "name": "reads genuine current state under shared subject authority without creating responsibility, intent or outcome",
+          "status": "passed"
+        },
+        {
+          "name": "rejects a missing subject lock even with a genuine same-scope read plan",
+          "status": "passed"
+        },
+        {
+          "name": "rejects copied, cross-scope and closed genuine plans before exposing any state",
+          "status": "passed"
+        },
+        {
+          "name": "does not turn an authorized read DTO into start or replay authority even under an exclusive lock",
+          "status": "passed"
+        },
+        {
+          "name": "filters a foreign subject before disclosing versions or responsibility using a real tenant B plan",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "run": "MB4-035-session-recovery-20261113-01",
+      "spec": "apps/api/test/integration/dialog-sessions-http-recovery.spec.ts",
+      "selected": 6,
+      "executed": 6,
+      "passed": 6,
+      "failed": 0,
+      "rawVitestExit": 0,
+      "summary": {
+        "path": ".cache/messagebox-v4/MB4-035/MB4-035-session-recovery-20261113-01/summary.json",
+        "sha256": "79f9965c7f60f63866daaa87c4055ed3fcbf6dec6fe465943237e0958bb2373f"
+      },
+      "rawResults": {
+        "path": ".cache/messagebox-v4/MB4-035/MB4-035-session-recovery-20261113-01/results.json",
+        "sha256": "df08c50a3fd2137d49ff29262730c1083d97876e9ee5a5141cc3f20d27053932"
+      },
+      "manifest": {
+        "path": ".cache/messagebox-v4/MB4-035/MB4-035-session-recovery-20261113-01/run-manifest.json",
+        "sha256": "f658d972448e71ba5ee048d7702cbce6b945a9d2af1d72a933701ec38faea131"
+      },
+      "assertions": [
+        {
+          "name": "reads none, visible active and hidden active without any writes or implicit claim",
+          "status": "passed"
+        },
+        {
+          "name": "attaches only initial pending or matching history and preserves author, incompatible history and existing sessions",
+          "status": "passed"
+        },
+        {
+          "name": "rejects stale expected state {\"expected_version\":1} without writes",
+          "status": "passed"
+        },
+        {
+          "name": "rejects stale expected state {\"dialog_generation\":8} without writes",
+          "status": "passed"
+        },
+        {
+          "name": "rejects stale expected state {\"expected_assignment_version\":1} without writes",
+          "status": "passed"
+        },
+        {
+          "name": "rejects malformed, unknown-field, query, Bearer and original-CSRF input without mutation",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "run": "MB4-035-session-revocation-20261113-01",
+      "spec": "apps/api/test/integration/dialog-sessions-revocation.spec.ts",
+      "selected": 4,
+      "executed": 4,
+      "passed": 4,
+      "failed": 0,
+      "rawVitestExit": 0,
+      "summary": {
+        "path": ".cache/messagebox-v4/MB4-035/MB4-035-session-revocation-20261113-01/summary.json",
+        "sha256": "611910ffd3e4a01ab1ce8560805be31b0f3d97992d16fc08cbf73a6a19b16dfa"
+      },
+      "rawResults": {
+        "path": ".cache/messagebox-v4/MB4-035/MB4-035-session-revocation-20261113-01/results.json",
+        "sha256": "4d2efa701d384118f7591b497c9b5c0e39dd6e8abe0f3a0c38b1897d141b95e4"
+      },
+      "manifest": {
+        "path": ".cache/messagebox-v4/MB4-035/MB4-035-session-revocation-20261113-01/run-manifest.json",
+        "sha256": "d5ba09d3b2c196578041999ad94a2b72225951645d36203e7a76e169372500d2"
+      },
+      "assertions": [
+        {
+          "name": "lets an already locked claim commit before real group revoke, then denies original-key replay",
+          "status": "passed"
+        },
+        {
+          "name": "lets an already staged real revoke commit before claim and prevents any responsibility or ledger write",
+          "status": "passed"
+        },
+        {
+          "name": "publishes the held authorized read before revoke and never returns its old owner on a later read",
+          "status": "passed"
+        },
+        {
+          "name": "scopes the same client key independently to two actors and two tenants",
+          "status": "passed"
+        }
+      ]
+    }
+  ],
+  "runtimeClosures": {
+    "path": ".cache/messagebox-v4/MB4-035/sequential-20261113/runtime-closure-review.json",
+    "sha256": "d21427972c11b7d91f2fdbebc10b0fd6b1083ad7a03987d3ea135660c1bedcf8"
+  },
+  "currentPins": {
+    "path": ".cache/messagebox-v4/MB4-035/sequential-20261113/final-current-pins.json",
+    "sha256": "3c5d0d623b96a65d2f533ff72205fe75e1b6b69fcee010e561f26d54dfdae2ab"
+  },
+  "knownIdCleanup": {
+    "path": ".cache/messagebox-v4/MB4-035/sequential-20261113/known-id-cleanup-audit.json",
+    "sha256": "ddffa8c7c784e478e967765ca89a675485429ea376049efe7735d6f6c1f09cdb"
+  },
+  "recoveryPackaging": {
+    "path": "memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-035-daemon-recovery-coordinator-admission.json",
+    "sha256": "c92e30661ea8d556285515db59814558b6e61f366145c4fb4738ae0b783512ed"
+  },
+  "failedHistory": "4 first-run failures preserved: main6/fault4/races5/readSQL5; only failed/new cases executed subsequently; no product fix after first acceptedsourcequality.",
+  "limits": "8pg_try actualdenial+independentpg_locks witnesses; applicationpolling contention, notserverblockingwait. Postcommitresponsefailure syntheticHTTP409 distinct fromactualCOMMITACKlossECONNRESET.",
+  "finalFaultExpectationCorrection": {
+    "path": "memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-035-fault-spec-final-correction-result.json",
+    "sha256": "ca72d5172d66d2314827c93a9dcba336e2eeacc41053feb2a6c7444704a0f1e4"
+  }
+}

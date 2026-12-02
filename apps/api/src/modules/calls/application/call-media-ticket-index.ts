@@ -1,0 +1,52 @@
+import { createHash } from 'node:crypto';
+import { Injectable } from '@nestjs/common';
+import type {
+  MessageBoxCallMediaTicketRequest,
+  MessageBoxCallMediaTicketResponse,
+} from '@app/contracts';
+import { CallUnavailableError } from '../domain/call-control.js';
+
+type Entry = Readonly<{ request: MessageBoxCallMediaTicketRequest; expiresAt: number }>;
+
+@Injectable()
+export class CallMediaTicketIndex {
+  private readonly tickets = new Map<string, Entry>();
+  private pending = 0;
+
+  async issue(
+    request: MessageBoxCallMediaTicketRequest,
+    issue: () => Promise<MessageBoxCallMediaTicketResponse>,
+  ): Promise<MessageBoxCallMediaTicketResponse> {
+    const now = Date.now();
+    for (const [digest, entry] of this.tickets) {
+      if (entry.expiresAt <= now) this.tickets.delete(digest);
+    }
+    if (this.tickets.size + this.pending >= 1024) throw new CallUnavailableError();
+    this.pending += 1;
+    try {
+      const issued = await issue();
+      this.tickets.set(digestTicket(issued.ticket), {
+        request: Object.freeze({ ...request }),
+        expiresAt: Date.parse(issued.expires_at),
+      });
+      return issued;
+    } finally {
+      this.pending -= 1;
+    }
+  }
+
+  find(callId: string, ticket: string): MessageBoxCallMediaTicketRequest | undefined {
+    const entry = this.tickets.get(digestTicket(ticket));
+    return entry?.request.call_id === callId && entry.expiresAt > Date.now()
+      ? entry.request
+      : undefined;
+  }
+
+  forget(digest: string): void {
+    this.tickets.delete(digest);
+  }
+}
+
+function digestTicket(ticket: string): string {
+  return createHash('sha256').update(ticket).digest('hex');
+}

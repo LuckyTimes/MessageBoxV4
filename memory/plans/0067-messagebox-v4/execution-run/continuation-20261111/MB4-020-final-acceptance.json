@@ -1,0 +1,269 @@
+{
+  "task": "MB4-020",
+  "status": "READY_FOR_ACCEPTANCE",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "scope": "Own foundation acceptance closed; product-wide completion not claimed. No production changes in final-proof phase.",
+  "newCases": {
+    "sixCases": {
+      "path": "prog/.cache/messagebox-v4/MB4-020/final-proof-20261111-1/summary.json",
+      "sha256": "01de89cf4b89bc14a006f75d5fce89dcaa835a7ff100f203b1c17d839dee91b8",
+      "passedCases": 6,
+      "selectedCases": 6,
+      "sourceDrift": [],
+      "specSha256": "201374b2b920a09c57e98794926d849cc527f32d1b07c3ea5849f92929a02e61"
+    },
+    "errors": {
+      "path": "prog/.cache/messagebox-v4/MB4-020/final-errors-20261111-1/summary.json",
+      "sha256": "a5595d3ccc101728603caaebe887fac6ae926fbdf2926d88bf6ed7bd8a9746ea",
+      "passedCases": 21,
+      "selectedCases": 21,
+      "sourceDrift": [],
+      "specSha256": "6ba889a1dbf42d9545fd9252defd1a8341f792cd9acdb4460cc2a509326819ed"
+    },
+    "redaction": {
+      "path": "prog/.cache/messagebox-v4/MB4-020/final-redaction-20261111-1/summary.json",
+      "sha256": "bf8cb787641112fd9f9782e746e3f3a827c1f2a0838505e9a94ca14db742e056",
+      "passedCases": 6,
+      "selectedCases": 6,
+      "sourceDrift": [],
+      "specSha256": "852fa5763fb17a598cf436badeb6c4eb3f9ad7a12d97c0645f1ee56a6394e1c5"
+    }
+  },
+  "criteria": [
+    {
+      "id": "AC1",
+      "criterion": "Tenant positive/negative",
+      "classification": "covered_foundation_scope",
+      "evidence": "RLS predicate-free SELECT/UPDATE and foreign INSERT denial; independent same key namespaces; mismatched binding, forged admission before checkout, copied/expired scope denied. Source closure exact current.",
+      "priorEvidenceRefs": [
+        "tenant",
+        "transaction"
+      ],
+      "downstreamObligations": [
+        "Actual resource/dialog ACL decisions belong owning modules, not platform."
+      ]
+    },
+    {
+      "id": "AC2",
+      "criterion": "\u041e\u0434\u0438\u043d transaction context",
+      "classification": "covered_foundation_scope",
+      "evidence": "Same pg_backend_pid through cooperating technical calls; both writes committed or constraint-fault rollback; closed/lazy handle rejection; nested independent transaction rejected. Core transaction closure unchanged. Lifecycle nested-case snapshot is historical after two control-only dependency edits; no nested runner implementation changed.",
+      "priorEvidenceRefs": [
+        "transaction",
+        "lifecycle",
+        "provisioning"
+      ],
+      "downstreamObligations": [
+        "Full multi-module business workflows use this same scope; their complete features do not block the foundation."
+      ]
+    },
+    {
+      "id": "AC3",
+      "criterion": "Revoke/block race",
+      "classification": "covered_foundation_scope",
+      "evidence": "Two real authority revision/effect races under T10 S/X: revoke-first rejects stale writer with no effect; writer-first commits before queued revoke, then stale authority denied.",
+      "priorEvidenceRefs": [
+        "transaction",
+        "platformWrite",
+        "accessRaceHistorical"
+      ],
+      "downstreamObligations": [
+        "Specific role/grant/session business changes and all downstream consumers remain module obligations."
+      ]
+    },
+    {
+      "id": "AC4",
+      "criterion": "Optimistic/generation conflict",
+      "classification": "covered_foundation_scope",
+      "evidence": "Two writers using same expected version produce exactly one CAS success; loser rolls back staged effect and maps to safe409. Stale generation changes no state.",
+      "priorEvidenceRefs": [],
+      "downstreamObligations": [
+        "Business-specific counter rules and all provider/message flows remain owner tasks."
+      ]
+    },
+    {
+      "id": "AC5",
+      "criterion": "Pool concurrency \u0438 cleanup",
+      "classification": "covered_foundation_scope",
+      "evidence": "Concurrent A/B assert separate physical connections and transaction-local tenant contexts; failedA rollback followed by B on same max1 physical connection proves no selector/state leak.",
+      "priorEvidenceRefs": [
+        "lifecycle",
+        "transaction",
+        "fault",
+        "platformWrite"
+      ],
+      "downstreamObligations": [
+        "Production capacity/SLA and deployment/load acceptance are downstream."
+      ]
+    },
+    {
+      "id": "AC6",
+      "criterion": "\u041e\u0448\u0438\u0431\u043a\u0438/\u043d\u0435\u0438\u0437\u0432\u0435\u0441\u0442\u043d\u044b\u0439 commit",
+      "classification": "covered_foundation_scope",
+      "evidence": "Existing fault/retry/unknown-commit evidence retained; current unchanged HTTP21-case and diagnostic6-case suites pass with complete current provenance. CAS private detail is absent from safe409 response.",
+      "priorEvidenceRefs": [
+        "fault",
+        "transaction",
+        "platformWrite",
+        "errorsHistorical"
+      ],
+      "downstreamObligations": [
+        "Broader app logging wiring/observability is022/017; do not recreate that implementation."
+      ]
+    },
+    {
+      "id": "AC7",
+      "criterion": "Ownership/ACL",
+      "classification": "covered_foundation_scope",
+      "evidence": "Owned production sources pass boundary lint and typechecks; platform consumes exact registered owner SQL without importing business modules. Finite pinned control scopes are authorized amendments, not generic unscoped ACL. Existing module-owned policies revalidate on common scope; no blanket admin bypass.",
+      "priorEvidenceRefs": [
+        "provisioning",
+        "platformWrite"
+      ],
+      "downstreamObligations": [
+        "Complete per-domain authorization and consumer stale-data behavior remain owning tasks."
+      ]
+    },
+    {
+      "id": "AC8",
+      "criterion": "\u0422\u0438\u043f\u044b \u0438 \u043c\u0438\u0433\u0440\u0430\u0446\u0438\u0438",
+      "classification": "covered_foundation_scope",
+      "evidence": "Scalar lifecycle evidence retained with its documented source-version boundary. Current frozen14 migration chain,32-table catalog and full constraint/index/policy/sequence/function/trigger mapping PASS; one actual installed migrator no-op leaves all catalog metadata/journal and historical receipts identical.",
+      "priorEvidenceRefs": [
+        "lifecycle",
+        "generation",
+        "migration",
+        "migrationRepeat",
+        "icu"
+      ],
+      "downstreamObligations": [
+        "V3 001-016 live-data equivalence, import/export and real migration/cutover are091/092 and explicitly excluded here."
+      ]
+    },
+    {
+      "id": "AC9",
+      "criterion": "Regression post-commit",
+      "classification": "covered_foundation_scope",
+      "evidence": "Foundation has no event publisher/provider dependency. Its only completion signal is fulfilled run/activate promise after known COMMIT; rollback/unknown paths reject. Savepoint result explicitly staged; committed return invalidates scope. Existing real DB rollback, swallowed-SQL and ack-loss tests establish these paths; static source proof shows no before-commit publication hook.",
+      "priorEvidenceRefs": [
+        "transaction",
+        "fault",
+        "platformWrite"
+      ],
+      "downstreamObligations": [
+        "Durable events/inbox/outbox/provider effect delivery/recovery are explicitly047/048. No new event bus or provider tests needed for020."
+      ]
+    }
+  ],
+  "retainedEvidence": {
+    "tenant": {
+      "path": "prog/.cache/messagebox-v4/MB4-020/continuation-20261111-tenant-repository-2/summary.json",
+      "sha256": "a40a1fce44dee024332e8bab5f22c33a64df3a17c2e72cd3b1d9a7cbc9ac9d07",
+      "status": "PASS",
+      "passedCases": 4,
+      "currentSourceDrift": []
+    },
+    "transaction": {
+      "path": "prog/.cache/messagebox-v4/MB4-020/continuation-20261111-transaction-2/summary.json",
+      "sha256": "f25d3f9410a62a0cbc294fe0914a1702923f7507f9b19a9cd62e154c57678ece",
+      "status": "PASS",
+      "passedCases": 12,
+      "currentSourceDrift": []
+    },
+    "fault": {
+      "path": "prog/.cache/messagebox-v4/MB4-020/continuation-20261111-transaction-fault-2/summary.json",
+      "sha256": "54464660651846c7387a178826bab15454274528e9d7affd685d36e0f14cd280",
+      "status": "PASS",
+      "passedCases": 4,
+      "currentSourceDrift": []
+    },
+    "lifecycle": {
+      "path": "prog/.cache/messagebox-v4/MB4-020/continuation-20261111-lifecycle-3/summary.json",
+      "sha256": "63822c36ef3cc28e5e68cb1858841ddfa23b52ae7fc0723c346711c657dfd39f",
+      "status": "PASS",
+      "passedCases": 8,
+      "currentSourceDrift": [
+        "apps/api/src/platform/database/platform-control.providers.ts",
+        "apps/api/src/platform/database/platform-control.adapter.ts"
+      ]
+    },
+    "platformWrite": {
+      "path": "prog/.cache/messagebox-v4/MB4-020/platform-executor-20261111-2/summary.json",
+      "sha256": "861c8170d1dc6764214a7ba8d64a574cc0b945c1fc3d7c2bf37224fd522f3c2e",
+      "status": "PASS",
+      "passedCases": 21,
+      "currentSourceDrift": []
+    },
+    "provisioning": {
+      "path": "prog/.cache/messagebox-v4/MB4-020/platform-executor-provisioning-20261111-1/summary.json",
+      "sha256": "dfea6b037b7e1545f07325aa5d7d0dd130614f0be2966ccda967b02b3237f7b1",
+      "status": "PASS",
+      "passedCases": 12,
+      "currentSourceDrift": []
+    }
+  },
+  "retainedEvidenceBoundary": "Prior passing cases were not repeated merely for freshness. Lifecycle imported control/provider changes already documented in acceptance-map; actual pool/scalar/nested transaction implementation unchanged. Every changed/current-proof closure is recorded separately.",
+  "schemaReport": {
+    "path": "prog/memory/plans/0067-messagebox-v4/execution-run/continuation-20261111/MB4-020-schema-runtime-result.json",
+    "sha256": "14853ae1b6b0a486c7ec929c9782aaa267b99d3058240daf03d7dc6835e56faa"
+  },
+  "quality": {
+    "newSpecLint": "PASS",
+    "productionTypes": "PASS",
+    "testTypes": "PASS",
+    "wholeApiLint": "Historical unrelated lint failures were not rechecked; this report claims scoped quality only."
+  },
+  "artifacts": [
+    {
+      "path": "prog/apps/api/test/integration/persistence-acceptance.spec.ts",
+      "sha256": "201374b2b920a09c57e98794926d849cc527f32d1b07c3ea5849f92929a02e61"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/continuation-20261111/MB4-020-final-proof-lint-2.log",
+      "sha256": "3eea86338085e70a420c487a43b369d4d5b8e6ffd697c3d08c3e755d231351e3"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/continuation-20261111/MB4-020-final-proof-types.log",
+      "sha256": "94bb80beaa3925ae428e041093aa532b51b4521139f51d15dc74bd774e4c7065"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/continuation-20261111/MB4-020-final-proof-db-1.log",
+      "sha256": "d24c21b25b83461896d7146327964a4ef66695423fc0db4df74a2ca0a9393d04"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/continuation-20261111/MB4-020-final-errors.log",
+      "sha256": "0f721ee6af76b5345fa8e7d5542e93adee822d5540fa0f51a9549aa5ca64727b"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/continuation-20261111/MB4-020-final-redaction.log",
+      "sha256": "0bd2adabb3dd370b7e49f13de749dfd0be588b11c32b3d19ce5408e62584906f"
+    }
+  ],
+  "remainingOwn": [],
+  "nonGates": [
+    "Platform auth full HTTP/UI composition026 beyond technical executor",
+    "Full provider parity/messaging workflows",
+    "Real migration/cutover",
+    "Durable delivery047/048",
+    "Global full-product quality gate unrelated module errors"
+  ],
+  "auditCapabilities": [
+    {
+      "id": "INT-001",
+      "classification": "covered_foundation_scope",
+      "downstream": "Create A/B through full platform admin, full V3 service and additional-access UI remain023/024/025 and feature acceptance; explicitly not prerequisite for020."
+    },
+    {
+      "id": "OPS-001",
+      "classification": "covered_foundation_scope",
+      "downstream": "Real V3 data migration and cutover excluded."
+    },
+    {
+      "id": "TARGET-007",
+      "classification": "covered_foundation_scope",
+      "downstream": "Subscriptions/media/search/export/background/iframe implementations do not gate020 once own matrix is closed."
+    }
+  ],
+  "runtime": "All completed, exclusive window released. No commit or cleanup. No credentials copied or project work performed on agent machine."
+}

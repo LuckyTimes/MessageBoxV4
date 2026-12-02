@@ -1,0 +1,30 @@
+{
+  "at": "2026-11-27T13:08:11.599696+00:00",
+  "source": "Owner reply to explicit narrow Stage B archived_at question in current conversation.",
+  "verbatim": "да сделай то что надо",
+  "task": "MB4-042",
+  "decision": "Approve only the narrow Stage B privilege migration for archive/resume.",
+  "change": {
+    "role": "mb4_runtime",
+    "table": "messaging.subjects",
+    "additionalColumnUpdate": "archived_at",
+    "retain": [
+      "existing tenant RLS",
+      "existing exact grants",
+      "existing migration prefix",
+      "other roles"
+    ]
+  },
+  "scope": [
+    "owning database security inventory and narrowly necessary tool-generated migration metadata",
+    "synthetic project-local PostgreSQL application and targeted privilege/RLS verification"
+  ],
+  "outOfScope": [
+    "production connections",
+    "purge",
+    "unrelated schema or privileges",
+    "historical attachment binding",
+    "other tasks' gates"
+  ],
+  "triggerEvidence": ".cache/messagebox-v4/MB4-035/20261127-stage-a-session/report.md"
+}

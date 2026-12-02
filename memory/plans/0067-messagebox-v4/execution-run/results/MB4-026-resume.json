@@ -1,0 +1,594 @@
+{
+  "taskId": "MB4-026",
+  "agent": "/root/resume_mb4_026",
+  "host": "vladimir-CompName",
+  "sshHost": "taskstree-local",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "status": "partial_current_session_admission_runtime_verified_auth_writeflows_pending",
+  "acceptanceComplete": false,
+  "artifactReadyForDownstream": false,
+  "summary": "Private local cookie lookup and current-session admission implemented; actual tenant runner revalidates live session, identity and workspace before work and before COMMIT.",
+  "checks": [
+    {
+      "command": "make -C prog SHELL=/bin/sh test F=apps/api/src/modules/identity/infrastructure/local-auth-adapter.spec.ts TASK_ID=MB4-026 RUN_ID=mb4-026-credential-1 SEED=MB4-D10-1",
+      "result": "PASS",
+      "selected": 6,
+      "executed": 6,
+      "skipped": 0
+    },
+    {
+      "command": "make -C prog SHELL=/bin/sh test F=apps/api/src/modules/identity/presentation/local-auth.transport.spec.ts TASK_ID=MB4-026 RUN_ID=mb4-026-transport-2 SEED=MB4-D10-1",
+      "result": "PASS",
+      "selected": 9,
+      "executed": 9,
+      "skipped": 0
+    },
+    {
+      "command": "make -C prog SHELL=/bin/sh mb4-file-format F=<each of four changed source paths>",
+      "result": "PASS"
+    },
+    {
+      "command": "make -C prog SHELL=/bin/sh mb4-file-lint F=<each of four changed source paths>",
+      "result": "PASS after type/interface and void-arrow lint corrections",
+      "attempts": 3
+    },
+    {
+      "command": "make -C prog SHELL=/bin/sh mb4-api-check",
+      "result": "BLOCKED by concurrent unrelated access-policy.spec.ts syntax errors; full API typecheck NOT PASS"
+    },
+    {
+      "command": "make -C prog SHELL=/bin/sh mb4-api-check",
+      "attempt": 2,
+      "result": "BLOCKED by sole TS6133 unused WorkspaceVersionConflictError in workspace-lifecycle.facade.ts; owner023 notified and reports fixed, no own026 diagnostics"
+    },
+    {
+      "command": "make -C prog SHELL=/bin/sh test F=apps/api/src/modules/identity/infrastructure/persistence/local-session-lookup.spec.ts TASK_ID=MB4-026 RUN_ID=mb4-026-lookup-1 SEED=MB4-D10-1",
+      "result": "PASS",
+      "selected": 8,
+      "executed": 8,
+      "skipped": 0,
+      "note": "Test executed before subsequent Prettier-only spec formatting; no assertions changed; per testing rule not repeated solely after formatting."
+    },
+    {
+      "command": "make -C prog SHELL=/bin/sh mb4-file-format / mb4-file-lint F=<each of three lookup stage paths>",
+      "result": "PASS first attempt"
+    },
+    {
+      "command": "make -C prog SHELL=/bin/sh mb4-api-check",
+      "attempt": 3,
+      "typecheck": "PASS",
+      "lint": "FAIL unrelated025/020/028 files; scoped026 lint PASS",
+      "note": "No026 diagnostics; other owners and parent notified, no unrelated fixes."
+    },
+    {
+      "command": "make -C prog SHELL=/bin/sh test F=apps/api/src/modules/identity/infrastructure/persistence/local-session-lookup.spec.ts TASK_ID=MB4-026 RUN_ID=mb4-026-lookup-2 SEED=MB4-D10-1",
+      "result": "PASS",
+      "selected": 9,
+      "executed": 9,
+      "skipped": 0
+    },
+    {
+      "command": "scoped mb4-file-format+mb4-file-lint for timestamp descriptor/spec and lookup policy table",
+      "result": "PASS"
+    },
+    {
+      "command": "make test exact drizzle-local-auth.repository.spec.ts RUN_ID=mb4-026-repository-1 TASK_ID=MB4-026 SEED=MB4-D10-1",
+      "result": "PASS",
+      "executed": 8,
+      "skipped": 0
+    },
+    {
+      "command": "make test exact local-auth-adapter/local-auth.transport/local-session-lookup specs under sourcefixedaliases, RUN_ID mb4-026-source-*",
+      "result": "PASS",
+      "executed": [
+        6,
+        9,
+        9
+      ],
+      "skipped": 0,
+      "reason": "021 resolveraudit invalidated prior transitive#alias evidence; repeated affected cases once on actualsource."
+    },
+    {
+      "command": "format/lint repository/spec/integration local-auth.spec.ts",
+      "result": "PASS"
+    },
+    {
+      "command": "make -C prog SHELL=/bin/sh test F=apps/api/test/integration/local-auth.spec.ts TASK_ID=MB4-026 RUN_ID=mb4-026-real-lookup-1 SEED=MB4-D10-1",
+      "result": "PASS",
+      "selected": 10,
+      "executed": 10,
+      "skipped": 0,
+      "database": "mb4_synthetic_verify",
+      "scope": "Generated identity table with FORCE RLS/column SELECT;actual same pool; noHTTP/auth claim."
+    },
+    {
+      "command": "make -C prog SHELL=/bin/sh mb4-api-check",
+      "stage": "final read-only lookup integration",
+      "productionTypecheck": "PASS",
+      "testTypecheck": "PASS",
+      "aggregateLint": "FAIL sole unrelated028 drizzle-group-grants.repository maxlines304>300; owner notified",
+      "ownScopedLint": "PASS"
+    }
+  ],
+  "limitations": [
+    "MB4-026 incomplete: full bootstrap/login/logout/CSRF/limiter/session issuance and HTTP/browser acceptance remain pending.",
+    "Private lookup candidate is not authority. Actual opaque session proof only permits entry; same-scope current facts are checked before work and before COMMIT.",
+    "CSRF HMAC construction remains proposal; legacy migration compatibility separately gated.",
+    "Synthetic generated database fixtures only; no real-user/provider traffic/secrets/deployment.",
+    "Playbooks absent in root/prog; no substitute.",
+    "Generic session admission rejects password candidates; closed login activation workflow remains pending."
+  ],
+  "csrfReview": {
+    "status": "PROPOSED_NOT_IMPLEMENTED",
+    "construction": "HMAC-SHA256 keyed by32-byte CSPRNG cookie secret with fixed version/purpose label; only SHA256(CSRF) persisted.",
+    "recovery": "Restore derives same CSRF from same presented cookie without extending expiry. Login/logout rotations generate fresh cookie and new CSRF.",
+    "threats": "Cross-cookie/stale/platform label denied; DB hash disclosure not cookie/CSRF proof; stolen cookie already credential compromise; XSS out of CSRF guarantees.",
+    "legacy": "V3 random plaintext CSRF cannot be reconstructed from hash;090/092 must approve legacy policy/fresh login.",
+    "input": "decision-records/sso-protocol.md §3.1"
+  },
+  "originAdmission": "Coordinator accepted unsafePOST exact single configured http(s) origin required, GET missing allowed but explicit malformed/null/multiple/foreign denied; no forwarded-header trust or arbitrary credential CORS.",
+  "descriptorProposal": {
+    "status": "PROPOSAL_ONLY_REQUIRES_COORDINATOR_AND_020_ADMISSION",
+    "ownership": "Each statement is static owner-defined parameterized SQL registered by DI; public methods accept only listed scalar parameters. No caller SQL, table name, connection, role, purpose override, or callbacks.",
+    "operations": [
+      {
+        "id": "identity.local_auth.lookup",
+        "mode": "credential-lookup",
+        "owner": "026",
+        "input": {
+          "candidateTenantId": "UUID, untrusted selector",
+          "wholeCredentialSha256": "32-byte digest, owner-private"
+        },
+        "statement": "SELECT id, tenant_id, user_id, membership_id, expires_at, revoked_at, credential_revision, auth_revision, membership_revision, csrf_hash, row_version FROM identity.local_auth_sessions WHERE tenant_id = $1::uuid AND token_hash = $2::bytea LIMIT 2",
+        "output": "Owner-private zero-or-one session candidate only; two rows is integrity failure. No authentication or TrustedTenantBinding. Token digest never leaves owner.",
+        "grants": "SELECT listed columns only under FORCE RLS purpose AND exact tenant selector AND token hash. No INSERT/UPDATE/DELETE in lookup mode.",
+        "pending": "Exact session schema/column admission and 020 fixed-operation registration. Table is proposal; no SQL executed."
+      },
+      {
+        "id": "identity.local_credentials.lookup",
+        "mode": "credential-lookup",
+        "owner": "025",
+        "input": {
+          "candidateTenantId": "UUID",
+          "email": "original untrimmed string"
+        },
+        "statement": "025 owns exact fixed SELECT against its own credential/current-membership schema. Predicate tenant_id=$1 AND normalized_email=lower($2 COLLATE approved_pinned_collation); no LIKE, first-match, fallback or caller collation identifier.",
+        "output": "Hash/algorithm remain private to025 verification; bounded nonauthorizing candidate IDs/revisions only.",
+        "grants": "SELECT minimal025-owned credential fields, exact row selector policy. Schema and collation pending025; cannot substitute JS lower.",
+        "peer025Proposal": "Fixed same-owner identity.users u JOIN memberships m ON tenant_id and user_id JOIN password_credentials c on same; WHERE u.tenant_id=$1 AND lower(u.email COLLATE approved)=lower($2 COLLATE same), LIMIT2, private c.hash and current facts. Separate fixed SELECT lower($1 COLLATE same) normalizes limiter email; no JS lowercase. Exact columns/collation pending025."
+      },
+      {
+        "id": "identity.local_login_attempt.reserve",
+        "mode": "login-attempt",
+        "owner": "026",
+        "input": {
+          "bucketDigest": "32-byte HMAC over versioned length-delimited trusted IP and DB-normalized email; no tenant/lane in bucket"
+        },
+        "statement": "WITH moment AS (SELECT statement_timestamp() AS now) INSERT INTO identity.login_attempts(bucket_digest,attempts,window_started) SELECT $1::bytea,1,now FROM moment ON CONFLICT(bucket_digest) DO UPDATE SET attempts=CASE WHEN identity.login_attempts.window_started < (SELECT now FROM moment)-interval '15 minutes' THEN 1 ELSE LEAST(identity.login_attempts.attempts+1,16) END, window_started=CASE WHEN identity.login_attempts.window_started < (SELECT now FROM moment)-interval '15 minutes' THEN (SELECT now FROM moment) ELSE identity.login_attempts.window_started END RETURNING attempts <= 15 AS allowed, window_started",
+        "output": "allowed + retryAfterSeconds computed in the same DB statement from the same materialized moment; allowed→0, denied→LEAST(901,GREATEST(1,floor(extract(epoch FROM window_started+interval 15min-DBmoment))+1)). No app-clock calculation or window timestamp returned publicly.",
+        "grants": "Dedicated fixed upsert permits SELECT/INSERT/UPDATE only exact bucket; separate commit before password KDF; no tenant content, no raw IP/email logs.",
+        "pending": "SQL fixed statement clock, normalized email and HMAC config/key rotation; expired-row cleanup limits; generated RLS/grants actual DB test.",
+        "boundedAdmissionProposal": {
+          "status": "ACCEPTED_COORDINATOR_TECHNICAL_DEV_LIMITS_IMPLEMENTATION_PENDING",
+          "maxRows": 100000,
+          "cleanupBatch": 1000,
+          "steps": [
+            "Fixed UPDATE-existing exact HMAC digest atomically reserves/reset count. If row returned, commit result.",
+            "If absent, acquire fixed control-only allocation advisory lock owned by020 (not tenant authority).",
+            "In a NEW READ COMMITTED statement after lock acquisition, recheck existing; otherwise bounded cleanup strict-expired rows up to1000, bounded count, insert only if below100000.",
+            "All writers that create a bucket follow identical fixed admission path; no public upsert bypass. Same transaction committed before KDF."
+          ],
+          "snapshotReason": "One-statement advisory lock plus COUNT can use snapshot from before lock wait and admit beyond bound; separate fixed steps use fresh snapshot. No arbitrary caller SQL/callback.",
+          "additionalConstraints": [
+            "Existing bucket fastpath reserves atomic count; cannot bypass throttle.",
+            "Cleanup strict-expired row predicates rechecked after row lock; no removal of concurrently reset active bucket.",
+            "Capacity unavailable mapped safely and distinctly from password-attempt429; exact HTTP mapper requires integration review.",
+            "No generic callbacks or public SQL authority."
+          ]
+        }
+      },
+      {
+        "id": "identity.local_auth.bootstrap.create",
+        "mode": "local-bootstrap",
+        "owner": "026",
+        "input": {
+          "tokenHash": "32 bytes",
+          "csrfHash": "32 bytes",
+          "untrustedTenantSelector": "UUID syntax only, no FK or existence lookup"
+        },
+        "statement": "INSERT INTO identity.local_auth_bootstraps(token_hash,csrf_hash,tenant_selector,purpose,created_at,expires_at,consumed_at) VALUES($1::bytea,$2::bytea,$3::uuid,'local_password',statement_timestamp(),statement_timestamp()+interval '12 hours',NULL)",
+        "output": "Success only after known commit. No tenant/user/role projection; no raw credential stored.",
+        "grants": "INSERT only listed security fields, fixed purpose, no tenant table permissions.",
+        "pending": "Mandatory atomic bounded allocation gate BEFORE INSERT; exact capacity/per-IP budget unresolved. Do not deploy plain unbounded INSERT."
+      },
+      {
+        "id": "identity.local_auth.bootstrap.lookup",
+        "mode": "local-bootstrap",
+        "owner": "026",
+        "input": {
+          "wholeCredentialSha256": "32 bytes"
+        },
+        "statement": "SELECT csrf_hash,tenant_selector,expires_at,consumed_at FROM identity.local_auth_bootstraps WHERE token_hash=$1::bytea AND purpose='local_password' LIMIT 2",
+        "output": "Private candidate only. Expired/consumed rejects; selector is never tenant authority.",
+        "grants": "SELECT exact hash row only under fixed purpose."
+      },
+      {
+        "id": "identity.local_auth.bootstrap.consume_and_issue",
+        "mode": "unapproved-promotion-bridge",
+        "owner": "026 with020/025",
+        "input": "Opaque live025 password candidate + exact predecessor hash/CSRF + generated replacement hashes, never raw DTO authority.",
+        "statement": "Must consume matching unexpired/unconsumed bootstrap and insert tenant auth-session plus mandatory predecessor invalidation in one transaction/connection. SELECT-only lookup executor cannot perform this. After KDF, recheck workspace/membership/credential/auth revisions under rank10 authority and rank40 session locks, then CAS bootstrap consumed_at IS NULL AND expires_at>DBnow and tenant selector equals verified tenant. Any CAS failure rolls back all issuance. No after-commit proof.",
+        "output": "Only post-known-commit cookie response; unknown commit is no automatic retry. New session same-scope proof cannot escape closed transaction.",
+        "pending": "Explicit020 promotion bridge mode with finite orchestration, generated policies, lock order and one-transaction actual DB race/crash proof. No generic privileged callback or split-TX consume/issue."
+      }
+    ],
+    "bootstrapAllocationProposal": {
+      "status": "CHOICE_REQUIRED_NOT_IMPLEMENTED",
+      "constraints": [
+        "Bound global active rows and per-trusted-IP bootstrap allocation atomically; refresh must not extend existing12h lifetime.",
+        "Do not delete active rows to admit new requests; deny safe503/429 when saturated.",
+        "Cleanup expired/consumed rows bounded, retaining necessary replay/fence semantics."
+      ],
+      "suggestedDevelopmentLimits": {
+        "globalLiveRows": 100000,
+        "perIpPer15Minutes": 30,
+        "cleanupBatch": 1000
+      },
+      "atomicity": "An owner-fixed capacity/admission row or advisory lock plus bounded count/check/insert in same fixed operation is needed. Limit numbers and extra descriptor/schema not admitted yet; no open-ended COUNT without concurrency fence."
+    },
+    "pathsProposed": [
+      "apps/api/src/modules/identity/application/local-auth-bootstrap.port.ts",
+      "apps/api/src/modules/identity/infrastructure/persistence/local-auth-bootstraps.table.ts",
+      "apps/api/src/modules/identity/infrastructure/persistence/drizzle-local-auth-bootstraps.repository.ts",
+      "apps/api/src/modules/identity/application/local-login-attempt.port.ts",
+      "apps/api/src/modules/identity/infrastructure/persistence/login-attempts.table.ts",
+      "apps/api/src/modules/identity/infrastructure/persistence/drizzle-login-attempts.repository.ts"
+    ],
+    "sessionLookupAdmission": {
+      "authority": "coordinator /root delegated technical review",
+      "status": "accepted_exact_readonly_candidate_contract",
+      "condition": "Source schema/port only after020 finite registry handshake; no implementation/runtime authority claimed"
+    }
+  },
+  "changedPaths": [
+    "prog/apps/api/src/modules/identity/infrastructure/local-auth-adapter.ts",
+    "prog/apps/api/src/modules/identity/infrastructure/local-auth-adapter.spec.ts",
+    "prog/apps/api/src/modules/identity/presentation/local-auth.transport.ts",
+    "prog/apps/api/src/modules/identity/presentation/local-auth.transport.spec.ts",
+    "prog/apps/api/src/modules/identity/infrastructure/persistence/local-session-lookup.ts",
+    "prog/apps/api/src/modules/identity/infrastructure/persistence/local-session-lookup.spec.ts",
+    "prog/apps/api/src/modules/identity/infrastructure/persistence/local-auth.table.ts",
+    "prog/apps/api/src/modules/identity/infrastructure/persistence/drizzle-local-auth.repository.ts",
+    "prog/apps/api/src/modules/identity/infrastructure/persistence/drizzle-local-auth.repository.spec.ts",
+    "prog/apps/api/test/integration/local-auth.spec.ts"
+  ],
+  "updatedAt": "2026-11-09T20:14:50.393378+00:00",
+  "hashes": {
+    "prog/apps/api/src/modules/identity/infrastructure/local-auth-adapter.ts": "6c2655d6d82569f46cbd499f747b59acca9cae94e57cd98569189d92dfa9b5ae",
+    "prog/apps/api/src/modules/identity/infrastructure/local-auth-adapter.spec.ts": "6c425171ff822f365ef6fdf32baf617cc9bf8f79161b7f26bab81e2363f61fbe",
+    "prog/apps/api/src/modules/identity/presentation/local-auth.transport.ts": "a7ca72f6d22ad5bd8253bf11b9be29b4530e9a81e2a7e775b1efb979bfca8a16",
+    "prog/apps/api/src/modules/identity/presentation/local-auth.transport.spec.ts": "2ff40152d81f6a8b5e07fee79a43d2d3dab24890e8ac094d9435be828b0fb2c4",
+    "prog/apps/api/src/modules/identity/infrastructure/persistence/local-session-lookup.ts": "452b223897dccef31977dfdde4a8f8d690e75f58a245414631978045110d5867",
+    "prog/apps/api/src/modules/identity/infrastructure/persistence/local-session-lookup.spec.ts": "f8631288141316695b6fc3bc159e0f3a6b4d1e639cfd7f3e7e08f73b55a3bf2d",
+    "prog/apps/api/src/modules/identity/infrastructure/persistence/local-auth.table.ts": "b1d65fe5512eb63a67dac09de19c0bc2f337a849d534f522691f6149977f1caa",
+    "prog/apps/api/src/modules/identity/infrastructure/persistence/drizzle-local-auth.repository.ts": "f0a1e5d1bd76fe87b5f26d34f1adb992949e0d980fbed0b623ed1ae85281f64d",
+    "prog/apps/api/src/modules/identity/infrastructure/persistence/drizzle-local-auth.repository.spec.ts": "3ada6a3cd9ee41c91f4f60b388814d887833afe9148b8458c5d4c1cc52c31382",
+    "prog/apps/api/test/integration/local-auth.spec.ts": "0f785b4f9f8dd33e608e30711d317db2c4a7473fda20916b6e3639985a3445f2"
+  },
+  "evidence": {
+    "prog/.cache/messagebox-v4/MB4-026/resume/source-transport.log": "f0d66e9a8e37cbaff3ccad15433d683b097a28da11383ced1387949a1f275cb4",
+    "prog/.cache/messagebox-v4/MB4-026/resume/transport-test.log": "d767d7a33ae3c43582e2441119bf57803ac17f244a13b937a76c0c9bb71c5a4a",
+    "prog/.cache/messagebox-v4/MB4-026/resume/repository-test.log": "6695f1ac21be6f5691bfeb80faca47dd9091b749ede88f535eac2f7739fa4097",
+    "prog/.cache/messagebox-v4/MB4-026/resume/api-check.log": "c0bb3f665695a810b13b3e6b8944c15ae5ec80c920dc086b6bfdf67e31d3abda",
+    "prog/.cache/messagebox-v4/MB4-026/resume/source-local-auth-adapter.log": "dc6cc2c5431e91533bbb5baf3c179a1310b85c6b7d1e5ace8f6b357f5ec0ee0a",
+    "prog/.cache/messagebox-v4/MB4-026/resume/credential-test.log": "2103e592027d54e6ab6788851c19f94a2b94f5f480b91a5ba439246a21b0838c",
+    "prog/.cache/messagebox-v4/MB4-026/resume/repository-lint.log": "7d36d4ac28ac71959ccd47760bfe3a66297a4cea1cc4a540307d3ce72d81919e",
+    "prog/.cache/messagebox-v4/MB4-026/resume/transport-test-2.log": "42f97f1e9a9062e295b72e37ae8454434f007f778af29dd614ec8c48e8f35bf4",
+    "prog/.cache/messagebox-v4/MB4-026/resume/lint.log": "b44f1ab634909e3deaaaee8379e010c9ab3302f0a6509b1eb58409540bb20ae8",
+    "prog/.cache/messagebox-v4/MB4-026/resume/lookup-test.log": "d138cf8cefb8934d3729e1d0692d2c1cbfe81e15eb2bf9bd9896ed9e73eadf70",
+    "prog/.cache/messagebox-v4/MB4-026/resume/api-check-3.log": "01b22b14cabe123448c7eab8eac9a3f6976a03c7c971a1b226064ce16fe57747",
+    "prog/.cache/messagebox-v4/MB4-026/resume/api-check-2.log": "c065ee37a5c231200f63bc7ba0badf88e036be737b3ff8da9ce3f901da2c264a",
+    "prog/.cache/messagebox-v4/MB4-026/resume/lookup-format-lint.log": "ed8cce957024e2404ce3c3c59cfae240738185922a5fbe6c0cae0cd3853e1785",
+    "prog/.cache/messagebox-v4/MB4-026/resume/lookup-timestamp-lint.log": "a378671957066dd81d45c4f10d58d00009222bda7cc3d0e8095505a5bd9a00cb",
+    "prog/.cache/messagebox-v4/MB4-026/resume/lint-3.log": "fb403facaa883bef7a79ea5c37318cc5b9eb0dbc88e7b6f17944f7528e87cd43",
+    "prog/.cache/messagebox-v4/MB4-026/resume/lookup-test-2.log": "94c9626d06d491e65103106d981a1b90d1491124b00093a0d9e774fd6d2684ab",
+    "prog/.cache/messagebox-v4/MB4-026/resume/lint-2.log": "36828b4c9c50e0069ef8647d55e1eeb19330b4bbc38617b49cdc527932f5b30b",
+    "prog/.cache/messagebox-v4/MB4-026/resume/lookup-policy-lint.log": "44b4c41b4267e6285f630b6fc8b6046fc1d4a4301f1161fc49e6ac3c0f140290",
+    "prog/.cache/messagebox-v4/MB4-026/resume/source-lookup.log": "9275c0e66367419487e3dda4aa0031434c03aa98dd31f993fed51102cb659238",
+    "prog/.cache/messagebox-v4/MB4-026/resume/source-local-auth.transport.log": "70cefc68356f68a00bfe5f43ee272b61c61906cd9b40c0fa2aa6bd5d9a5455dd",
+    "prog/.cache/messagebox-v4/MB4-026/resume/integration-lint-3.log": "dc819e70e2b612974a8e87b5f9a860964c061bca7839674babb2093d604e6248",
+    "prog/.cache/messagebox-v4/MB4-026/resume/real-lookup-test.log": "3db740e5161b75f4568fb6367adfc66bbd63e42bb35a9995e72f4c61082ee4de",
+    "prog/.cache/messagebox-v4/MB4-026/resume/integration-lint-2.log": "411933f67ef983a58717f8975c05caf598df693261239e29a5e7bf9bbb29329c",
+    "prog/.cache/messagebox-v4/MB4-026/resume/integration-lint.log": "929a7bdcc8ab27084f08508f28d2f88cca22b22424b24af2f424411ff0ec5f29",
+    "prog/.cache/messagebox-v4/MB4-026/resume/api-check-lookup-final.log": "d3c7348c882c9f304ed3ae939a187df1702f7519db698f7079b10a031a1af41e"
+  },
+  "sessionSchemaReadOnlyReview": {
+    "status": "constraint proposal pending actual025 schema and020 finite API",
+    "sources": [
+      "rules/database.md",
+      "decision-records/tenant-isolation-design.md cross-module references andCP-N06/07",
+      "memory/decisions/0067-messagebox-sso-protocol.md local12h and credential separation"
+    ],
+    "requiredConstraints": [
+      "identity.local_auth_sessions contains authenticated local-cookie sessions only; no nullable anonymous tenant rows. Bootstrap is global security table with no tenant FK/authority.",
+      "UUID id primary key plus tenant-qualified uniqueness for own relations; token_hash unique within tenant,32-byte hash; csrf_hash32-byte hash. No raw cookie/password/CSRF persistence in new-v1 proposed lane.",
+      "Same-Identity composite membership/user reference enforces exact tenant+membership+user tuple once025 schema available. No Workspaces FK or cross-schema join; active tenant resolved through023 public live facade.",
+      "created_at/updated_at timestamptz; expires_at greater than creation and no more than12h; restore cannot update expiry. Revocation is monotonic; revisions captured at issuance and never silently rebased.",
+      "Nonnegative revisions must stay within supported integer range; overflow rejects rather than wraps. Current-authority revision mismatch denies.",
+      "Indexes only actual queries: tenant+whole-tokenhash lookup, tenant+user revoke-all, expiry cleanup, own membership reference. Use generated-only migration/RLS/grants under serialized lease."
+    ],
+    "notYetDecided": [
+      "Exact025 same-schema FK names/tuple, revision SQL types/limits.",
+      "New-v1 CSRF derivation/storage compatibility and legacy migration policy.",
+      "Session tombstone lifetime for repeated logout vs cleanup; no content authority from tombstones.",
+      "Actual025 credential lookup collation and020 purpose registry integration."
+    ]
+  },
+  "lookupSourceStage": {
+    "status": "SOURCE_UNIT_AND_ACTUAL_READONLY_DB_LOOKUP_PASS",
+    "schema": "identity.local_auth_sessions",
+    "lookup": "Exact tenant+whole SHA256,strict minimal private rows,zero→null,multiple/malformed→safe unavailable; bigint revisions preserve precision",
+    "constraints": "Same-Identity tenant+membership+user composite FK,tenant+tokenhash unique,hash length32,positive bigint revisions,12h expiry bound,tenantRLS declaration",
+    "pending": "Fullbootstrap/login/restore/logout,write limiter and sameTXpromotion,CSRF policy and auth proofs remain pending. Actual020 finite readonlygateway+generated025026 migration+FORCE RLS and columns verified.",
+    "stableHashes": {
+      "prog/apps/api/src/modules/identity/infrastructure/persistence/local-session-lookup.ts": "452b223897dccef31977dfdde4a8f8d690e75f58a245414631978045110d5867",
+      "prog/apps/api/src/modules/identity/infrastructure/persistence/local-session-lookup.spec.ts": "f8631288141316695b6fc3bc159e0f3a6b4d1e639cfd7f3e7e08f73b55a3bf2d",
+      "prog/apps/api/src/modules/identity/infrastructure/persistence/local-auth.table.ts": "b1d65fe5512eb63a67dac09de19c0bc2f337a849d534f522691f6149977f1caa",
+      "prog/apps/api/src/modules/identity/infrastructure/persistence/drizzle-local-auth.repository.ts": "f0a1e5d1bd76fe87b5f26d34f1adb992949e0d980fbed0b623ed1ae85281f64d",
+      "prog/apps/api/src/modules/identity/infrastructure/persistence/drizzle-local-auth.repository.spec.ts": "3ada6a3cd9ee41c91f4f60b388814d887833afe9148b8458c5d4c1cc52c31382"
+    },
+    "sqlSha256": "f8492fc0e9cceb926faa34ef69533d2286d50178da5b571166c9a7218a6a388e",
+    "timestampFix": "Actual020 pg1184 parser preserves strings, notDate. SQL now to_char UTC exact6microsecond ISO,strict parser retains string,bigint conversion preserves1microsecond differences. No app-clock expiry decision.",
+    "policySource": "Nativegenerated SELECT purpose+tenant+hash policy and guardedordinarytenant policy applied; actual WHEREless role query confirms exactselector even with stale tenantGUC.",
+    "owningAdapter": "DrizzleLocalAuthRepository injects exact020registration+typedport, registers pinnedSQL once, validates input and returned privatecandidate with sameTenant guard. No auth proof or genericSQL call.",
+    "runtimeGrantAdmission": "USAGE ON SCHEMA identity plus SELECT(id,tenant_id,user_id,membership_id,token_hash,expires_at,revoked_at,credential_revision,auth_revision,membership_revision,csrf_hash,row_version); noDML/CREATE/ALTER/ownership."
+  },
+  "harnessInputFailure": "One source-transport rerun RUN_ID accidentally contained a dot; runner rejected identity before tests. Corrected hyphenated RUN_ID then9casesPASS; not a product test failure.",
+  "lookupIntegration": {
+    "path": "prog/apps/api/test/integration/local-auth.spec.ts",
+    "status": "PASS_READONLY_LOOKUP_STAGE",
+    "caseCount": 10,
+    "scope": "Actual DatabaseRuntime/PinnedSessionLookupStatements/PostgresLocalSessionLookup/own repository,synthetic random owner records only,noDDL; exact selectorRLS tested with SELECTwithoutWHERE plus stale tenantGUC",
+    "notClaimed": "NoHTTP/authentication/session issuance/CSRF/limiter runtime evidence.",
+    "evidence": "prog/.cache/messagebox-v4/MB4-026/resume/real-lookup-test.log",
+    "cases": [
+      "Exact tenant/hash and precise timestamps",
+      "Unknownhash no tenant-wide fallback",
+      "Foreigntenant correcthash denies",
+      "UppercaseUUID canonical routing",
+      "A→B lookup no retained selector",
+      "MissingSQL registration failsclosed",
+      "MismatchedSQL rejected",
+      "WHERE-less runtime SELECT plus staleTenantGUC proves exactlookupRLS",
+      "Saturated16pool slots boundedfailure thenpositive recovery",
+      "Nested tenant→control on samepool rejected"
+    ]
+  },
+  "currentUnitCases": {
+    "total": 32,
+    "failed": 0,
+    "skipped": 0
+  },
+  "generatedDatabaseEvidence": {
+    "prog/.cache/messagebox-v4/MB4-020/generated-batch-025_026.json": "7f725af9cf41ca5304f0b43aa8472abe9053148ca6fcd13e5ca8d2252b923479",
+    "prog/.cache/messagebox-v4/MB4-020/migration-verification-025_026.json": "c1865683852e1eedf3f2556e560b1c8a03f11e94ea9d47c70f78269f9c54c62c"
+  },
+  "currentSessionAdmission": {
+    "checks": [
+      {
+        "log": ".cache/messagebox-v4/MB4-026/resume/proof-unit-test.log",
+        "runId": "mb4-026-proof-unit-1",
+        "file": "apps/api/src/modules/identity/application/local-auth.facade.spec.ts",
+        "specSha256": "91f5bc617bc8044d46c9d264cb8b02045de045159f08f97c25a301a009ee8a60",
+        "status": "PASS",
+        "selectedCases": 12,
+        "executedCases": 12,
+        "passedCases": 12,
+        "failedCases": 0,
+        "skippedCases": 0,
+        "sourceDrift": []
+      },
+      {
+        "log": ".cache/messagebox-v4/MB4-026/resume/admission-final.log",
+        "runId": "mb4-026-admission-final",
+        "file": "apps/api/test/integration/local-auth-admission.spec.ts",
+        "specSha256": "34fbdb6ae65a98431ae20e16975ece46f14799a8f7645bda4b59586b6dc78252",
+        "status": "PASS",
+        "selectedCases": 12,
+        "executedCases": 12,
+        "passedCases": 12,
+        "failedCases": 0,
+        "skippedCases": 0,
+        "sourceDrift": []
+      },
+      {
+        "log": ".cache/messagebox-v4/MB4-026/resume/lookup-post-admission.log",
+        "runId": "mb4-026-lookup-post-admission",
+        "file": "apps/api/test/integration/local-auth.spec.ts",
+        "specSha256": "11ec14429a7cb4ce4cbdf1b52b748afe0e1263e32e587d0538f923e64f689540",
+        "status": "PASS",
+        "selectedCases": 10,
+        "executedCases": 10,
+        "passedCases": 10,
+        "failedCases": 0,
+        "skippedCases": 0,
+        "sourceDrift": []
+      },
+      {
+        "log": ".cache/messagebox-v4/MB4-026/resume/repo-post-admission.log",
+        "runId": "mb4-026-repo-post-admission",
+        "file": "apps/api/src/modules/identity/infrastructure/persistence/drizzle-local-auth.repository.spec.ts",
+        "specSha256": "91a5a5cc106ac77041c1f316db0565ad73bf5dcc7b481790fa607a58f0cfced4",
+        "status": "PASS",
+        "selectedCases": 8,
+        "executedCases": 8,
+        "passedCases": 8,
+        "failedCases": 0,
+        "skippedCases": 0,
+        "sourceDrift": []
+      }
+    ],
+    "sourceHashes": {
+      "apps/api/src/modules/identity/domain/local-auth.ts": "dbfae373cc14d5f7c89a81f7bef896f42a70ce0378333fc0c576b417122b0ccf",
+      "apps/api/src/modules/identity/application/local-auth.ts": "8f1114555abfe317004a78e62d51955110f329872686ff94e6e9cab76545e4e1",
+      "apps/api/src/modules/identity/application/local-auth.facade.ts": "06fdb428c3aa70dabd21a6488a0bcf27b42065f970a299d5350a89354ffa2529",
+      "apps/api/src/modules/identity/application/local-auth.facade.spec.ts": "91f5bc617bc8044d46c9d264cb8b02045de045159f08f97c25a301a009ee8a60",
+      "apps/api/src/modules/identity/infrastructure/local-auth-admission.registration.ts": "96c322f9e7e1c8640d1c63d8f35c177f03cf8a03d64466b47e1295c6ad07cc93",
+      "apps/api/src/modules/identity/infrastructure/persistence/drizzle-local-auth.repository.ts": "7123e9e827fa3927ca57a5bf50f7210f1fd2f7d43ec4bfa597a9e0ca8c96b441",
+      "apps/api/src/modules/identity/infrastructure/persistence/drizzle-local-auth.repository.spec.ts": "91a5a5cc106ac77041c1f316db0565ad73bf5dcc7b481790fa607a58f0cfced4",
+      "apps/api/src/modules/identity/identity.module.ts": "c2faa28808f180fba0c2fb04109592a8a782b77b532e5fdcf1563d796931c5c6",
+      "apps/api/src/modules/identity/index.ts": "8c37b21a02971bac34523339c307b1811d06effa01b8684ed53f3906d819e234",
+      "apps/api/test/integration/local-auth.spec.ts": "11ec14429a7cb4ce4cbdf1b52b748afe0e1263e32e587d0538f923e64f689540",
+      "apps/api/test/fixtures/local-auth.ts": "4ec0e6f5a5824b920ae04416eb1b20e60bf11621385eee4055572f232b78e6b6",
+      "apps/api/test/integration/local-auth-admission.spec.ts": "34fbdb6ae65a98431ae20e16975ece46f14799a8f7645bda4b59586b6dc78252"
+    },
+    "scope": "Instance WeakMap session proof only; forged/cloned/cross-tenant denied; exact same transaction current session+membership+active workspace, DB clock expiry before work and COMMIT; no credential-candidate admission.",
+    "actualDatabaseCases": 12,
+    "unitCases": 12,
+    "composition": "LocalAuthenticationFacade public export; fixed startup LocalAuthAdmissionRegistration; IdentityModule imports WorkspacesModule; missing verifier remains unavailable.",
+    "lint": "Scoped five source files, repository and spec, module/index, fixture and integration passed. First integration lint require-await corrected; final runtime rerun PASS.",
+    "limitations": [
+      "Full HTTP/login/bootstrap/CSRF/limiter/logout/session issuance not implemented.",
+      "Intentional own-session invalidation needs narrow owner scope-bound terminal completion intent; no generic skip flag.",
+      "Password candidates are not session authority and must only enter future closed activation workflow after bootstrap/CSRF/rate gates."
+    ]
+  },
+  "astraMediumContinuation": {
+    "status": "IN_PROGRESS_FREEZE_2_PLATFORM_WRITE_DI_PENDING",
+    "host": "vladimir-CompName",
+    "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+    "requestedModel": "gpt-6-astra",
+    "requestedReasoning": "medium",
+    "runtimeAttestation": "unavailable",
+    "localActivation": "Actual7casesPASS at pinned run2; subsequent changes not yet rerun. Globalbootstrap15min,30/IP/15m,100000cap,consume+sessioninsert+sameTenantpredecessorrevoke atomic, precommitfreshmembership/workspace/session. CrossTenantpredecessor independent originalexpiry; browsernewcookie onlyknowncommit.",
+    "publicTransport": "LocalCookieAuthenticationFacade verify+verifyMutation implemented; exactorigin, strictmb_session,Authorizationrejected,actualstoredCSRFhash,invalidCSRF403,realopaqueproof. FullHTTPproofpending.",
+    "platform": "p1readonlyfacadecurrent025authority+020PlatformSessionReadPort, verifyRead GET/verifyRequest mutation; pb1 distinctbootstrap/HMAClabel andsharedIPallocationnamespace. Privateactivation/terminationworkflows/controller written+DIrequested,020runtimewriteportsstillpendingatfreeze; no platformwriteHTTPPASS.",
+    "controller": "Minimalcompilefix approved duringfreeze: node:http types, strictsafeParse genericBadRequest, canonicalSet-Cookie, no dependencies. ActualHTTP localroutes stillpending.",
+    "tests": [
+      {
+        "runId": "mb4-026-bootstrap-crypto-3",
+        "status": "FAIL",
+        "selectedCases": 15,
+        "passedCases": 15,
+        "failedCases": 0,
+        "skippedCases": 0,
+        "aggregateGatePassed": false,
+        "sourceDrift": []
+      },
+      {
+        "runId": "mb4-026-bootstrap-crypto-4",
+        "status": "FAIL",
+        "selectedCases": 15,
+        "passedCases": 15,
+        "failedCases": 0,
+        "skippedCases": 0,
+        "aggregateGatePassed": false,
+        "sourceDrift": []
+      },
+      {
+        "runId": "mb4-026-bootstrap-crypto-5",
+        "status": "PASS",
+        "selectedCases": 15,
+        "passedCases": 15,
+        "failedCases": 0,
+        "skippedCases": 0,
+        "aggregateGatePassed": true,
+        "sourceDrift": []
+      },
+      {
+        "runId": "mb4-026-activation-1",
+        "status": "FAIL",
+        "selectedCases": 7,
+        "passedCases": 3,
+        "failedCases": 4,
+        "skippedCases": 0,
+        "aggregateGatePassed": false,
+        "sourceDrift": []
+      },
+      {
+        "runId": "mb4-026-activation-2",
+        "status": "PASS",
+        "selectedCases": 7,
+        "passedCases": 7,
+        "failedCases": 0,
+        "skippedCases": 0,
+        "aggregateGatePassed": true,
+        "sourceDrift": []
+      }
+    ],
+    "failuresPreserved": [
+      "Firstremoteheredoc quoting strippedTSquotes: correctedwholecommandPOSIXquoting.",
+      "crypto1syntaxfailure;crypto2missingSEED runnerrejection.",
+      "crypto3/4 all15casespassed but duplicateparameterizedtitles aggregatefailure;crypto5 usesuniqueindex.",
+      "activation1 missingPrivateCredentialCandidateLookup.onModuleInit infixture; fixed actualstartup registration;activation2PASS7."
+    ],
+    "latestCheckLogs": [
+      ".cache/messagebox-v4/MB4-026/resume/contracts-1.log",
+      ".cache/messagebox-v4/MB4-026/resume/astra-check-3.log"
+    ],
+    "remaining": [
+      "Finish020actualplatformwriteDI+enum+pinnedops; scopedlint/types",
+      "Actualplatformlogin/logoutHTTPandp1authorityrevoke/readraces",
+      "pb1/b1 and CSRF crosspurpose regressiontests",
+      "Actualbootstrapallocationbounds/concurrency/expiry and localactivationfaults",
+      "CurrentrevisionlocalHTTP/DB reruns afterdependencydrift",
+      "No fulltaskDone"
+    ],
+    "sourceHashes": {
+      "apps/api/src/modules/identity/application/local-auth-bootstrap.ts": "d0eb2e5a5e4a45dda56485b2cfab0a7923183b804fefc1f056ee037fb014130e",
+      "apps/api/src/modules/identity/application/local-password-login.ts": "82c287d2ae8c14c1059a8f82b991928e1311c25aa2c6e0eaf271b37cb3a8c6e1",
+      "apps/api/src/modules/identity/application/local-password-logout.ts": "37f26ca95e635904ab1ae8397a0cf792578c6bf8594f2c7d546f0fd7ee0c8b1c",
+      "apps/api/src/modules/identity/infrastructure/local-auth-activation.adapter.ts": "532d40eddcc7af1964a24a6dfea2b4f5925ca1a701ea67aa3d3e477bb9300db4",
+      "apps/api/src/modules/identity/infrastructure/local-auth-termination.adapter.ts": "d7eb20da7a7d7608e372c67c7b67d041068cc7b49bee080bf594e6f73fa7ce26",
+      "apps/api/src/modules/identity/infrastructure/local-auth-bootstrap-credential.ts": "347e1b60a72418080cbd2fc9e5c6164ba5c404d838b60e48b0cdbadc19daee7e",
+      "apps/api/src/modules/identity/infrastructure/persistence/local-auth-bootstraps.table.ts": "80cc3c6f20849cafa8b9b6b80ef08171a96d4b32e6cd61c0466901d3e78179b5",
+      "apps/api/src/modules/identity/infrastructure/persistence/local-auth-bootstrap.statements.ts": "e2269efc2eeb47dc946253eb9f811ced613c713c1a34e5f631ee25cf34260850",
+      "apps/api/test/integration/local-auth-activation.spec.ts": "d7cc3363830d416804f5f8bf5caa873f1c5f856bd78af617be5b552794a14543",
+      "apps/api/src/modules/identity/application/platform-auth.ts": "6c143886e56d8946582ca460672f1673aa9e3fa694e19de009282f399990f484",
+      "apps/api/src/modules/identity/application/platform-auth.facade.ts": "69845ab0fe5781eee513892992c11e633539f0729529e3ceb74355f41193e483",
+      "apps/api/src/modules/identity/infrastructure/platform-auth-adapter.ts": "a2642e63acc19a146badcd211bcc0f95ef182e02e21c88ddb726bff38c9fadac",
+      "apps/api/src/modules/identity/infrastructure/persistence/platform-auth.table.ts": "759eb68b0067b5cdaf79f36aa77a9f50cfb7e2505fd1dfddcfa9b9ac850d4fee",
+      "apps/api/src/modules/identity/infrastructure/persistence/platform-session-lookup.ts": "e6f230a1ae518acbc752500473946dce48d3f4a695eecdf909f37d88c334c646",
+      "apps/api/src/modules/identity/presentation/local-auth.controller.ts": "656e12e9a24f152a45077a10bcb08b47fd650aa6029a82ff5f43a1f92ff310c8",
+      "packages/contracts/src/messagebox/local-auth.ts": "5abf1c6a9844b979f3bd0341b14d3145543cbaebb508f765297387e5cc886ba4",
+      "apps/api/src/modules/identity/identity.module.ts": "0ff04c80efa84d26907c45895ef7f6332003adfdb6901b3679f9f642a72f7519",
+      "apps/api/src/modules/identity/infrastructure/platform-auth-bootstrap.adapter.ts": "dab852bbf98a580f88989b7a14c692acf596163883b8a768e727a3a619c12e3e",
+      "apps/api/src/modules/identity/infrastructure/platform-auth-activation.adapter.ts": "58acc481292df53c8fda19d7e6b9a038131604b0be8021498ac6573c062a75bb",
+      "apps/api/src/modules/identity/infrastructure/platform-auth-termination.adapter.ts": "3d4288ef03802cbeb7bebfae0f10f3b3c194e2eb328400996fdb726bf1acb2e0",
+      "apps/api/src/modules/identity/presentation/platform-auth.controller.ts": "d9a6fcfce1530a01b1054b60e75e8e72cae9ac067f7adcced1600d7dd6e0316a",
+      "apps/api/test/integration/local-auth-http.spec.ts": "362a68508f93d7283c15462d684ff156b59572994270c19e05581b31b729db07"
+    },
+    "freeze": "Rootfreeze2 remains. Approvedtemporarycompositionstage applied: readonlyp1+025authority available024; unfinishedplatformwriteproviders/controller deferred, allsourcepreserved.0204ops typed+pinnedbutexplicitlyfailclosed until actualexecutor.",
+    "downstreamEvidence": {
+      "owner": "MB4-027",
+      "run": "astra027-http-1",
+      "reportedStatus": "PASS7/7 zero sourceDrift",
+      "scope": "ActualcompiledAccessModule uses realLocalCookieAuthenticationFacade+IdentityModule; missing401,b1denied,Authorization403 nofallback,duplicate403,revoke401,currentprojection200. Notfull026HTTPacceptance."
+    },
+    "localHttp": {
+      "runId": "mb4-026-local-http-1",
+      "status": "PASS",
+      "selectedCases": 8,
+      "passedCases": 8,
+      "failedCases": 0,
+      "skippedCases": 0,
+      "sourceDrift": [],
+      "scope": "ActualcompiledIdentityModule,onlysyntheticAppConfigoverride,realproviders,IPCchild;8login/bootstrap/restore/logout/origin/CSRF/Authorization/safeerrorcases. Buildlog .cache/messagebox-v4/MB4-026/resume/local-http-build-1.log. Currentlaterplatformworknotcovered."
+    },
+    "deferredPlatformComposition": {
+      "restoreOnlyAfter": "020actualclosedplatformsessionwriteexecutor+DI ready androotfreeze release; includeowningSQLregistration",
+      "importsAndProviders": [
+        "PlatformAuthController",
+        "PlatformBrowserAuthentication",
+        "PlatformBootstrap -> PersistentPlatformBootstrap",
+        "PlatformAuthActivationWorkflow",
+        "PlatformAuthTerminationWorkflow",
+        "PlatformPasswordLogin -> PersistentPlatformPasswordLogin",
+        "PlatformPasswordLogout -> PersistentPlatformPasswordLogout",
+        "PlatformSessionWriteStatements"
+      ],
+      "writeRegistration": "FourfixedSQLstartupregistrations movedfromreadonlyPlatformSessionStatements intoown PlatformSessionWriteStatements class in infrastructure/platform-auth-activation.adapter.ts; do notforgetprovider whenrestoring.",
+      "noFullPlatformLoginClaim": true
+    }
+  }
+}

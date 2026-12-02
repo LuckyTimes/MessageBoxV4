@@ -1,0 +1,189 @@
+{
+  "taskId": "MB4-028",
+  "status": "DESIGN_ONLY_AWAITING_COORDINATOR",
+  "acceptanceComplete": false,
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "sourceOrRuntimeChanges": [],
+  "proposedPaths": [
+    "apps/api/src/modules/access/application/user-group-policy.facade.ts",
+    "apps/api/src/modules/access/application/current-user-group-policy.facade.ts",
+    "apps/api/src/modules/access/access.module.ts",
+    "apps/api/src/modules/access/index.ts",
+    "apps/api/src/modules/administration/application/manage-user-group-policy.use-case.ts",
+    "apps/api/src/modules/administration/presentation/user-group-policy.controller.ts",
+    "apps/api/src/modules/administration/administration.module.ts",
+    "packages/contracts/src/messagebox/groups-policy.ts",
+    "packages/contracts/src/index.ts",
+    "apps/api/test/integration/user-group-policy.spec.ts"
+  ],
+  "scopeBoundary": "028 owns narrow group/send-policy commands and Access facade.032 owns combined employee editor; no role/name/password mutation accepted by028 routes, no new aggregate editor version.025 identity-only PATCH remains unchanged.",
+  "routes": [
+    {
+      "method": "GET",
+      "path": "/api/v1/memberships/:userId/group-policy",
+      "body": null,
+      "authorization": "local cookie;027 user_groups_replace permission for exactly path target, conservative same edit permission even for read; rank10 exclusive required by existing027 targets(). No mutation performed.",
+      "response": "MessageBoxUserGroupPolicyResponse"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/memberships/:userId/groups",
+      "body": {
+        "expectedIdentityConfigVersion": "positive signed64 decimal string",
+        "expectedAccessConfigVersion": "positive safe integer",
+        "groupIds": "canonical lowercase UUID array, unique after canonicalization"
+      },
+      "operation": "user_groups_replace",
+      "response": "MessageBoxUserGroupPolicyResponse"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/memberships/:userId/send-policy",
+      "body": {
+        "expectedIdentityConfigVersion": "positive signed64 decimal string",
+        "expectedAccessConfigVersion": "positive safe integer",
+        "policy": "existing MessageBoxUserSendPolicy inherit | selected(accountIds unique UUID[])"
+      },
+      "operation": "user_send_policy_set",
+      "response": "MessageBoxUserGroupPolicyResponse"
+    }
+  ],
+  "dto": {
+    "newSchemas": [
+      "MessageBoxUpdateUserGroupsRequest",
+      "MessageBoxUpdateUserSendPolicyRequest",
+      "MessageBoxUserGroupPolicyResponse"
+    ],
+    "responseFields": {
+      "userId": "UUID",
+      "identityConfigVersion": "positive signed64 decimal string",
+      "accessConfigVersion": "positive safe integer",
+      "accessRevision": "positive safe integer tenant authority revision",
+      "groupIds": "UUID[]",
+      "policy": "stored inherit|selected; selected-empty retained"
+    },
+    "versions": "Identity schema derived from MessageBoxMembershipResponse.shape.configVersion, not a second numeric format. Access uses MessageBoxConfigVersion.min(1). Existing expectedVersion-only request schemas preserved; new paired schemas additive.",
+    "safeProjection": "Only same-tenant authorized target ID, stored group IDs/policy, paired versions and Access revision. No name/email/credential/session token, no account name/connection state or synthetic available-candidate list. A stored selected ID is not an eligibility grant.",
+    "unknownFields": "strict object; tenant/role/owner/identity fields rejected400; malformed UUID/duplicates rejected400"
+  },
+  "authority": {
+    "transport": "LocalCookieAuthenticationFacade.verify for read;verifyMutation for PUT enforces origin+CSRF and rejects bearer/cookie mixing. LocalAuthenticationFacade.resolve gives binding;TransactionRunner.run exclusive tenant-authority rank10; AccessFacade.resolveCurrentContext(kind local_cookie).",
+    "target": "authorizeAdministration exact operation,targetUserIds:[canonical userId]; revalidateAdministration same scope; verify tenant/operation/exact one target before read/CAS. Foreign/missing target ACCESS_DENIED403 without metadata. Ordinary admin cannot change/read protected owner through this editor; eligible owner uses actual027+025 protection.",
+    "versions": "CheckedAdministrationFacts.configVersion is ACTOR Access version, never target Access version. targets[0].configVersion is TARGET Identity bigint. CurrentAccessFactsPort.find(scope,{userId:target,accountIds:[]}) supplies TARGET Access configVersion. Check both expected values before writes, also on no-op.",
+    "read": "Use exact target-bound user_groups_replace permission, not group_list with empty target. Exclusive rank10 read preserves current existing027 protocol; no new027 enum required. Must not relax protected-owner gate to make editor read pass."
+  },
+  "transactionSteps": [
+    "Freeze command and nested arrays before awaits; verify DTO/transport; admit real proof and rank10 exclusive fence.",
+    "Resolve current027 context and exact operation target permission; read paired target Identity/Access versions; reject stale VERSION_CONFLICT409 with no current version details.",
+    "Compute the immutable candidate command from current stored state; do not call a staging method during planning. Existing stageUserGroups later validates every requested group using requireGroups before any of its writes; one foreign/missing group aborts entire transaction.",
+    "Compute actual no-op under same lock. For groups keep inherit as inherit or selected-empty as selected-empty. Nonempty existing selection with actual changed groups requires owner account facts:503 before staging. Identical groups are allowed no-op after validating paired versions and IDs.",
+    "For policy replacement allow inherit and selected-empty. New or retained nonempty selected request returns DEPENDENCY_UNAVAILABLE503 until real Connections proof exists; do not disguise missing proof as invalid IDs or successful empty. Explicit clearing to inherit or selected-empty may remove old selected IDs without reading account facts.",
+    "Call stageUserGroups or stageUserSendPolicy once; if changed=false return current projection without Identity update/finalize/audit.",
+    "If changed=true call finalizeAuthorityChange once(expected prior accessRevision,eventId randomUUID) in same Access facade; missing tenant state/conflict aborts.",
+    "Administration calls IdentityFacade.updateMembership once with expectedIdentityConfigVersion and empty patch solely to CAS/increment employee configuration. Existing025 code increments config even empty patch and preserves membership/credential/auth revisions. It still enforces owner/last-owner validity. Any failure rolls back preceding Access changes.",
+    "Stage existing022 admin.change audit once on actual change using server correlation; preserve accepted audit failed_safe savepoint semantics, do not falsely report audited or synthesize durable delivery. Fatal DB/unknown failure aborts transaction.",
+    "Read safe result within same scope and return only after transaction successful commit; no after-commit exception misreported as safe retry."
+  ],
+  "increments": {
+    "changed": "Access target configVersion +1; tenant accessRevision +1; exactly1 access_changed durable intent; Identity target configVersion +1 and exactly1 membership_changed Identity intent. Identity membershipRevision/credentialRevision/authRevision unchanged because empty patch has no authority or credential fields. One admin.change audit attempt.",
+    "noop": "Both expected versions validated; no version/revision/intent/audit increments. Same group set ignores order; no silent selected->inherit conversion.",
+    "combined032": "Access public facade never writes Identity.032 composes its existing actual Identity update once and028 Access mutation in one admitted transaction with separately bound expected versions. Standalone028 adapter empty-patch bump is not invoked by032, preventing double increment.032 must authorize each required operation; no permissive combined flag.",
+    "lastOwner": "Do not bypass025 LAST_OWNER protection when empty-patch update observes invalid tenant state; valid seeded owner required. No invented identity version bump SQL."
+  },
+  "repositories": [
+    {
+      "method": "CurrentAccessFactsPort.find",
+      "purpose": "target stored groups, selection, target Access config and tenant accessRevision; missing row fails closed"
+    },
+    {
+      "method": "GroupGrantsRepository.stageUserGroups",
+      "purpose": "validates all groups, target Access CAS, writes complete group delta, prunes only supplied subset, preserves mode; returns changed boolean"
+    },
+    {
+      "method": "GrantsStateRepository.stageUserSendPolicy",
+      "purpose": "target Access CAS, exact mode/selection replacement and no-op detection"
+    },
+    {
+      "method": "GrantsStateRepository.finalizeAuthorityChange",
+      "purpose": "single tenant revision CAS plus producer intent"
+    },
+    {
+      "method": "IdentityFacade.updateMembership",
+      "purpose": "same-scope target Identity CAS and +1 config with empty patch; existing domain/repository supplies protections and durable intent"
+    },
+    {
+      "method": "AccessFacade.revalidateAdministration",
+      "purpose": "opaque same-scope exact target permission; protected owner and current actor checked"
+    }
+  ],
+  "accountFactsGap": {
+    "notImplemented": "nonempty selected account validation/candidates; changed-group pruning of nonempty selection; account-group replacement and delete reference proofs.",
+    "selectedEmpty": "Saving selected=[] succeeds and remains send denial. Explicit clear of previous selection to selected=[] succeeds without needing account authorization.",
+    "futurePruning": "Once real account authorization available, intersect stored selected IDs with current authorized account IDs after new groups; maintain selected even empty. Connection outages alone never prune authorization selections. Runtime enabled/connected/nondeleted candidate filter remains separate.",
+    "noMocks": "Access accountAssignmentStates presence is not Connections lifecycle/authority proof. No fake provider, empty fact fallback, permissive adapter or fabricated Messaging zero refs."
+  },
+  "fileDesign": [
+    {
+      "path": "apps/api/src/modules/access/application/user-group-policy.facade.ts",
+      "contents": "Abstract UserGroupPolicyFacade + DTOs/read/replaceGroups/setPolicy result types, no framework/table exports; ~80lines"
+    },
+    {
+      "path": "apps/api/src/modules/access/application/current-user-group-policy.facade.ts",
+      "contents": "Concrete facade injects AccessFacade,CurrentAccessFactsPort,GroupGrantsRepository,GrantsStateRepository (4deps). crypto.randomUUID for own event IDs; validation/revalidate/current projection/writes split into <=50line methods; <=270lines"
+    },
+    {
+      "path": "apps/api/src/modules/administration/application/manage-user-group-policy.use-case.ts",
+      "contents": "UserGroupPolicyCommands(access,identity,policy,audit) plus UserGroupPolicyHttpUseCase(cookies,auth,runner,commands), <=250lines; commands owns standalone identity bump/audit"
+    },
+    {
+      "path": "apps/api/src/modules/administration/presentation/user-group-policy.controller.ts",
+      "contents": "Thin 3 routes, parse UUID/strictDTO, headers/server correlation/response; <=150lines"
+    },
+    {
+      "path": "apps/api/test/integration/user-group-policy.spec.ts",
+      "contents": "Meaningful targeted DB/compiledHTTP spec <=300lines. Reuse existing fixtures. If required fault-child helper cannot fit cleanly, request exact additional test-helper path or split approved milestones before edits; never evade line limit."
+    }
+  ],
+  "tests": [
+    "Actual compiled production DI GET target editor safe projection; no writes and no private fields.",
+    "PUT groups on inherit and selected-empty: paired versions+1, authority+1, exact Access/Identity intents, next current ACL updated.",
+    "inherit->selected-empty, selected-empty->inherit; explicit clearing existing selected values; mode persists through reload.",
+    "Paired stale Identity vs stale Access independently conflict with no side effects, including no-op payload.",
+    "Same group set ordering and identical policy no-op preserve both versions/intents.",
+    "Concurrent same paired versions yields exactly one winner,other409; stored groups/policy coherent.",
+    "Ordinary admin protected-owner403; owner positive; manager/supervisor403; foreign/missing nested group and target denied/no partial.",
+    "Duplicate/case-normalized UUID, browser overrides400; missing/badCSRF/origin/bearer401/403.",
+    "Changed groups with existing nonempty selection and any nonempty selected request503; zero writes; missing account facts never silently clear.",
+    "Fault after Access delta before finalize; after revision before intent; after Identity save before return: realDB owning adapters with injected throw wrappers delegate to original implementation, exact rows/revisions/intents rollback.",
+    "Read after committed revoke denies; current/history group snapshots untouched."
+  ],
+  "faultInjection": {
+    "storage": "Wrap actual DrizzleGroupGrantsRepository.stageUserGroups in test instance: await original then throw. Wrap actual GrantsStateRepository.finalizeAuthorityChange or its generated eventId collision (existing real unique key) to force rollback after staged delta; do not alter production hooks.",
+    "identity": "Wrap actual IdentityFacade.updateMembership in test composition: await original then throw; real Identity+Access SQL rollback asserted.",
+    "http": "Use actual compiled main/AppModule via existing provisioning fixture for HTTP acceptance. Fault cases use direct actual owning compositions/DB with synthetic fault wrappers, explicitly label DB fault evidence, not full compiledHTTP fault injection.",
+    "provenance": "Capture comprehensive API source/dist,contracts source/dist,fixtures/harness/config/schema before/after compiledHTTP runs after fresh build."
+  },
+  "coordinatorDecisionsRequested": [
+    "Approve exact10paths/additive paired DTO routes plus conservative read permission.",
+    "Approve explicit IdentityFacade.updateMembership(empty patch) once for changed standaloneAccess operations, preserving032 one-update composition boundary.",
+    "Approve unavailable503 for unresolved nonempty selections while allowing explicit clear; this is partial own workflow milestone, not full task completion.",
+    "Allow stage split if meaningful <=300line test needs one exact extra helper path; request before mutation."
+  ],
+  "inputHashes": {
+    "apps/api/src/modules/access/infrastructure/access-policy-adapter.ts": "fd4c6d60020d2b39a4cc208be0f36b72da89b8d6c951b8c41b390aa5fa1bbc28",
+    "apps/api/src/modules/access/application/access-context.ts": "0cbef5ab5889ef1d2d31627d54f8af90206c7f9b09ab581e531a46d3ec0ff29c",
+    "apps/api/src/modules/access/application/access-policy.ts": "6929397ce88bbc5deec4ac93661a8479c73451cc751ec8993ec4f7dd838d6184",
+    "apps/api/src/modules/access/application/groups-policy.ts": "6b403597da53f0408b68baf4c0f1b8dbf721b255b9f497fd3f2cd6f38ac8526e",
+    "apps/api/src/modules/access/infrastructure/persistence/drizzle-grants.repository.ts": "91d8b5381fe03094ecc054bed637c05a3c26edc7868eb080a72e2ac89a050e23",
+    "apps/api/src/modules/access/infrastructure/persistence/drizzle-group-grants.repository.ts": "45eba3818543f6d0f136705b0dc341dc53f4c35eb3918945ffbf988af82594e3",
+    "apps/api/src/modules/access/infrastructure/persistence/group-grants.mapper.ts": "9c36c83ef883334b9e94defd4bd28da08dfe053659b73a423c86f90cb067237b",
+    "apps/api/src/modules/identity/application/memberships.ts": "4b8bbacbb1072d9b26293fca63d51b24f3f4d27100c2e14fce14c46139b13992",
+    "apps/api/src/modules/identity/domain/memberships.ts": "7a07f54e4e8b913279fe5e6887b519381d91b2d94b7e513d05524320bd1fa860",
+    "apps/api/src/modules/identity/infrastructure/persistence/drizzle-memberships.repository.ts": "1890da2e1395cf7c66ac4188c2b716467c09f24b5e94aef732a55e00356adbc8",
+    "packages/contracts/src/messagebox/memberships.ts": "37852fb14a3767d5ce9c18d6a79635b834e80d63d9960b7728743292d76d8c1e",
+    "memory/plans/0067-messagebox-v4/tasks/MB4-032.md": "3d13ed30fa51bcaefd026ab14accd448faa1f69792f91740e0cdfc09173e4f64",
+    "memory/plans/0067-messagebox-v4/execution-run/results/MB4-025-resume.json": "c40cc34dc4619ab5dad5dc5753c1ad6681ac63918544c7179646914f2bde5978",
+    "memory/plans/0067-messagebox-v4/execution-run/results/MB4-025.json": "defd367e401ea7dd268352a3b54df6b70f48a771f97937b0e12ba63e385e56b0"
+  }
+}

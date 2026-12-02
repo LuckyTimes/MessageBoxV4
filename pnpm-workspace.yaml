@@ -1,0 +1,69 @@
+# pnpm 12 workspace config. Non-auth settings live here (pnpm ≥11 reads only registry/auth from .npmrc).
+# Registry is NOT set here on purpose: it comes from env `pnpm_config_registry` (see compose.yaml),
+# so the repo works with or without the local Verdaccio cache.
+
+packages:
+  - apps/*
+  - packages/*
+
+# Every dependency version is declared once, here. package.json files use "catalog:".
+# Exact foundation pins admitted by D09-r3 (2026-11-09); see dependency-versions decision.
+catalog:
+  bcryptjs: 3.0.3
+  jsdom: 27.0.1
+  "@playwright/test": 1.64.1
+  # tooling
+  typescript: 6.0.3 # NOT 7.x: typescript-eslint supports <6.1 (ADR 0010)
+  eslint: 10.13.0
+  '@eslint/js': 10.0.1
+  typescript-eslint: 8.72.1
+  eslint-plugin-react-hooks: 7.1.1
+  eslint-config-prettier: 10.1.8
+  globals: 17.13.0
+  prettier: 3.9.10
+  vitest: 5.0.5
+  '@types/node': 26.6.6
+  # shared
+  zod: 4.6.7
+  # backend
+  ws: 8.21.0
+  '@types/ws': 8.18.1
+  body-parser: 2.4.0
+  iconv-lite: 0.7.3
+  '@nestjs/common': 12.3.2
+  '@nestjs/core': 12.3.2
+  '@nestjs/platform-express': 12.3.2
+  '@nestjs/cli': 12.0.11
+  reflect-metadata: 0.2.2
+  rxjs: 7.8.2
+  drizzle-orm: 0.45.4
+  drizzle-kit: 0.31.10
+  pg: 8.23.1
+  '@types/pg': 8.23.1
+  # frontend
+  react: 19.3.1
+  react-dom: 19.3.1
+  '@types/react': 19.3.0
+  '@types/react-dom': 19.3.0
+  react-router: 8.5.1
+  '@tanstack/react-query': 5.105.0
+  vite: 8.3.5
+  '@vitejs/plugin-react': 6.1.2
+
+# `pnpm add <pkg>` must go through the catalog (keeps versions in one place).
+catalogMode: strict
+
+# Lifecycle scripts stay denied; reviewed native optional packages work without postinstall.
+allowBuilds:
+  esbuild@0.25.0: false
+  esbuild@0.25.12: false
+  esbuild@0.28.2: false
+
+# Security default since pnpm 11: ignore versions published less than 1 day ago (minutes).
+minimumReleaseAge: 1440
+
+# D09-r3: only affected versions in the resolved development-tool graph.
+overrides:
+  "jsdom@27.0.1>ws": 8.21.0
+  '@esbuild-kit/core-utils@3.3.2>esbuild': 0.25.0
+  'minimatch@10.2.6': 11.0.1

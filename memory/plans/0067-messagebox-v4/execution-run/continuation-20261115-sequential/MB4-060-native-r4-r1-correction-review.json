@@ -1,0 +1,19 @@
+{
+  "at": "2026-11-16T13:13:14.805669+00:00",
+  "task": "MB4-060",
+  "decision": "SOURCE_R1_CORRECTION_REQUIRED_NOT_ACCEPTED",
+  "reportSha256": "82259763abd8caf7417ce27cbdc48e086572f0bdd4020b6e62b4511d37a791dd",
+  "sourceSnapshot": "prog/.cache/messagebox-v4/MB4-060/native-transport-r4-20261116/coordinator-r1-source-snapshot",
+  "finding": {
+    "file": "apps/api/src/modules/media/infrastructure/voice-recording-adapter.ts",
+    "symbol": "BoundedVoiceNormalizer.execute/cancel",
+    "problem": "void child.stop() drops rejection from async handle wrapper during AbortSignal. Internal LinuxVoiceChild.cancel catches another promise, not this wrapper; cleanup failure can trigger unhandled rejection.",
+    "required": "retain/observe same stop promise, await finalization, preserve primary cancellation/domain failure, retain quarantine on cleanup failure; controlled regression with rejecting stop and abort."
+  },
+  "prior75TestsRetained": true,
+  "next": "Same060worker corrects ownsource; newreport-r2 required; do not repeat unchanged tests absentchangedimportclosure.",
+  "runtimeAdmission": false,
+  "fullTaskDone": false,
+  "terminal": "term_dceb169a-2e0b-4c96-897c-afb41b28005e",
+  "terminalClosedAtReview": false
+}

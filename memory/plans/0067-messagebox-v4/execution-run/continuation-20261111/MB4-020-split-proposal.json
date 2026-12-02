@@ -1,0 +1,7 @@
+{
+  "task": "MB4-020",
+  "request": "Approve one responsibility split before implementation",
+  "path": "apps/api/src/platform/database/platform-session-write.validation.ts",
+  "reason": "Current platform-control.adapter.ts is 261 lines; four finite parameter validators/selectors plus lock/stage changes exceed 300. Keep validation pure with type-only PlatformEntry import; avoid runtime circular dependency with executor.",
+  "scope": "Only finite four-operation detection, stage/parameter validation and selected write/bootstrap GUC values; no new public ports, SQL or authority."
+}

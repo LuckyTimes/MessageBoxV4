@@ -1,0 +1,51 @@
+{
+  "task": "MB4-035",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "phase": "source-001",
+  "status": "proposed-before-product-writes",
+  "maximum_paths": 10,
+  "paths": [
+    {
+      "path": "packages/contracts/src/messagebox/dialog-sessions.ts",
+      "preimage_sha256": "ae1b136fbc17a2259b9b2b4dd31a04fea52ee7a70d73dc15b02e11cc8b082d2a"
+    },
+    {
+      "path": "packages/contracts/src/index.ts",
+      "preimage_sha256": "08022e321551580f90a07f4f2c592e495d5f71177e6b3ae5e36a714c53245bbd"
+    },
+    {
+      "path": "apps/api/src/modules/messaging/application/dialog-sessions.facade.ts",
+      "preimage_sha256": null
+    },
+    {
+      "path": "apps/api/src/modules/messaging/application/dialog-sessions.ts",
+      "preimage_sha256": "e19ceb3b760f1fe5c51d279fdac98eb9fd51e2717d4a1f91eee8c31606dcf614"
+    },
+    {
+      "path": "apps/api/src/modules/messaging/application/session-state.facade.ts",
+      "preimage_sha256": null
+    },
+    {
+      "path": "apps/api/src/modules/messaging/application/get-session-state.use-case.ts",
+      "preimage_sha256": null
+    },
+    {
+      "path": "apps/api/src/modules/messaging/presentation/dialog-sessions.controller.ts",
+      "preimage_sha256": null
+    }
+  ],
+  "purpose": "Concrete command/read contracts and original-CSRF transaction owning usecase; separate readonly state reader; thin controller. No domain transition changes, runtime/schema mutation or registration in this phase.",
+  "limits": {
+    "physical_lines": 300,
+    "function_lines": 50,
+    "complexity": 10,
+    "depth": 3,
+    "parameters": 4
+  },
+  "notes": [
+    "Current global JSON parser already covers new command route; no parser changes.",
+    "Next adapter/schema/harness phases record exact preimages before their writes.",
+    "Full QA003 send races remain required future040/047 evidence, never claimed PASS here."
+  ]
+}

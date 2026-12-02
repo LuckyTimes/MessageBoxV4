@@ -1,0 +1,197 @@
+{
+  "task": "MB4-021",
+  "stage": "finiteTelegram native controller/collector source and shared activation",
+  "status": "SOURCE_AND_PREFLIGHT_VERIFIED_WAIT_COORDINATOR_EXECUTION_ADMISSION",
+  "taskComplete": false,
+  "stageComplete": false,
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "sshHost": "taskstree-local",
+  "agent": "/root/ssh_mb4_021",
+  "at": "2026-11-11T18:48:01.530304+00:00",
+  "source": [
+    {
+      "path": "prog/Makefile",
+      "sha256": "5789ed6a42711ea181e2420374c2d794b2c2657d07516d90b9758ffa930f43e6",
+      "lines": 300
+    },
+    {
+      "path": "prog/docker/verification/messagebox-native.mk",
+      "sha256": "78fbd030e8e374819c62c690d9d2c2f6fd58c2577e886d44a2d57a54b29f5ead",
+      "lines": 14
+    },
+    {
+      "path": "prog/docker/verification/messagebox-native.mjs",
+      "sha256": "ffa5dcfbf7bf23b50812dbfc5f121db69dc4518efab5a2ee598bc5261681b0db",
+      "lines": 194
+    },
+    {
+      "path": "prog/docker/verification/messagebox-native-admission.mjs",
+      "sha256": "91f00e022f8d1218bd1575612d48c918dfcd932b61b389ad78ac8550dc68b9ac",
+      "lines": 179
+    },
+    {
+      "path": "prog/docker/verification/messagebox-native-inspection.mjs",
+      "sha256": "3ba5c8d6178597e1f9f0ec08c5a58b62799eb336334b122583c4a45af6e2f3de",
+      "lines": 131
+    },
+    {
+      "path": "prog/docker/verification/messagebox-native-result.mjs",
+      "sha256": "f467fddf89cf32bc644c16ed28cd4cc661324ddce3d595314c09576abe5b8e2e",
+      "lines": 225
+    },
+    {
+      "path": "prog/docker/verification/messagebox-native-selfcheck.mjs",
+      "sha256": "529282f176d376ff38d37f98ea5980efb9fb6d318a3d2ae8898ea27ac0be8d89",
+      "lines": 220
+    },
+    {
+      "path": "prog/docker/verification/messagebox-native-telegram.sh",
+      "sha256": "b672b93bf9be23ca70075aa1d9af2d3349f02e9c8a1969b199f877e8c747ce87",
+      "lines": 95
+    },
+    {
+      "path": "prog/docker/verification/messagebox-runners.sh",
+      "sha256": "53a2b26c014868ce6e216817d212f50e15b5a9914ad4ab93a38d5ac693a39bfd",
+      "lines": 10
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/verification-harness.md",
+      "sha256": "8ec9550f4abfc02c9f4158badb5d857259fb1157297428e47f51e0b0161f118b",
+      "lines": 451
+    }
+  ],
+  "executionInputs": {
+    "Makefile": "5789ed6a42711ea181e2420374c2d794b2c2657d07516d90b9758ffa930f43e6",
+    "docker/verification/messagebox-native.mk": "78fbd030e8e374819c62c690d9d2c2f6fd58c2577e886d44a2d57a54b29f5ead",
+    "docker/verification/messagebox-native.mjs": "ffa5dcfbf7bf23b50812dbfc5f121db69dc4518efab5a2ee598bc5261681b0db",
+    "docker/verification/messagebox-native-admission.mjs": "91f00e022f8d1218bd1575612d48c918dfcd932b61b389ad78ac8550dc68b9ac",
+    "docker/verification/messagebox-native-inspection.mjs": "3ba5c8d6178597e1f9f0ec08c5a58b62799eb336334b122583c4a45af6e2f3de",
+    "docker/verification/messagebox-native-result.mjs": "f467fddf89cf32bc644c16ed28cd4cc661324ddce3d595314c09576abe5b8e2e",
+    "docker/verification/messagebox-native-selfcheck.mjs": "529282f176d376ff38d37f98ea5980efb9fb6d318a3d2ae8898ea27ac0be8d89",
+    "docker/verification/messagebox-native-telegram.sh": "b672b93bf9be23ca70075aa1d9af2d3349f02e9c8a1969b199f877e8c747ce87",
+    "docker/verification/messagebox-runners.sh": "53a2b26c014868ce6e216817d212f50e15b5a9914ad4ab93a38d5ac693a39bfd",
+    "docker/verification/messagebox-canonical.mjs": "dc81c73f3c27bac33e6da8c92916f991c6d06749452c4e4e3941fa66abe31dbc"
+  },
+  "admissionTemplate": {
+    "path": "prog/memory/plans/0067-messagebox-v4/execution-run/ssh-resume-20261111/MB4-021-TG-execution-admission.template.json",
+    "sha256": "5bd12fa94b16279451ad999be76731dab06e3d3a631843e1db1d05ae657adccb"
+  },
+  "checks": {
+    "scopedJsFormat": "PASS fiveMJS",
+    "scopedJsLint": "PASS fiveMJS",
+    "posixSyntax": "PASS nativecontroller+dispatcher viaMake/Docker",
+    "syntheticNativeChecks": 35,
+    "syntheticStatus": "PASS",
+    "actualNativeCases": 0,
+    "actualNativeSdkContainers": 0,
+    "actualCollection": false,
+    "nativeSdkImported": false,
+    "wholeAPIchecks": "Not repeated; unrelatedAPIowners own them"
+  },
+  "activation": {
+    "rootMakeLines": 300,
+    "previous299bytesUnchanged": true,
+    "dispatcher": "One added native-telegram branch; previous cases retained",
+    "sharedFilesFrozen": true,
+    "proof": "MB4-021-native-activation.json"
+  },
+  "implementation": [
+    "Fixed POSIX host Docker control; tools Node parses receipts without Docker socket",
+    "Exact image/config/fixture/suite and full frozen config.files hashes; distinct historicalMake snapshot/currentexecutionprofile",
+    "Preimport actual image/cmd/CID/labels/network/uid/mount/environment/resource guards",
+    "Independent95actualcollection before separate selectedrun, JSONL lifecycle and summary consistency, rawactualwait/attach/finalinspect/cleanup mandatory",
+    "Finite missing-proof guard target distinct from synthetic parser selfcheck; no arbitrary image/module/path/command fallback",
+    "Bounded never-started-container and wait paths; exactownCID cleanup only"
+  ],
+  "attemptHistory": [
+    "One functions.exec JS template parse error before tool invocation; no source/runtime action",
+    "First scoped parserlint found one no-useless-assignment, corrected let initializer; later all scoped lint PASS",
+    "Synthetic selfcheck34 then35 PASS; final35 retained; repeated only for actual own guard/parser changes",
+    "No actual provider/native test executed; no counters reset; historical021 evidence unchanged"
+  ],
+  "artifacts": [
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-021/ssh-resume-20261111/source/format-1.log",
+      "sha256": "c539f15f4f7dec9750423b77cdea59ad1ba91ee71c1f74f542e8e3bfd6d924fe"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-021/ssh-resume-20261111/source/main-final-quality.log",
+      "sha256": "f02d0c6fc892907b7a3325da0b793e08c211d496cf695b39efbe1fec0301080f"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-021/ssh-resume-20261111/source/parser-final-quality.log",
+      "sha256": "f83b0cedd5a03ea09ec48408d0cf2a2da2f230f82dd5fd456e1922991e5bc631"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-021/ssh-resume-20261111/source/quality-1.log",
+      "sha256": "ef4684448417dc33577ab7c555a5da09ac1be26ad4b4a25bcd0d2c30ce52ebe9"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-021/ssh-resume-20261111/source/quality-2.log",
+      "sha256": "0dccc2f2d70a056805b95bf34e33fb5ef7fc8015cceaf5e4310c08f1fc2cc1d8"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-021/ssh-resume-20261111/source/quality-3.log",
+      "sha256": "a7bc7bf6f6749deddef2a8d8970d34d861303b31624852afa127949f59285405"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-021/ssh-resume-20261111/source/quality-4.log",
+      "sha256": "c76413bbdae35aeed36a14e095e6b9765ced2516d62ccffb5a0a072d3cf866ab"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-021/ssh-resume-20261111/source/selfcheck-1.log",
+      "sha256": "1577ea59f821cce725082e0898e412f33590ce259192d4a93ddec4594062878a"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-021/ssh-resume-20261111/source/selfcheck-2.log",
+      "sha256": "ee837310f0088b821adf389e0a44a879c00f7abf2e9f83a45c5056dada4091aa"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-021/ssh-resume-20261111/source/selfcheck-3.log",
+      "sha256": "3d7b00738bb098415c377a3419c8becdab8d4cdc4305a8bc04e4d47410d6f40b"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-021/ssh-resume-20261111/source/selfcheck-final.log",
+      "sha256": "850a7910a380d4ff45239f081ea8820ccc7612a73f4ac23d59e4e7a251f1003a"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-021/ssh-resume-20261111/source/source-metrics.json",
+      "sha256": "d2595305f4da571268cc09e52dd4155deffc8c6a3e12b8162ae389c3c3f40d16"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-021/ssh-resume-20261111/source/syntax-1.log",
+      "sha256": "8509bcce340558e05e39ad997405d754535f05f14cdf1baa85b6e6bad2a18546"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-021/ssh-resume-20261111/source/syntax-2.log",
+      "sha256": "b12ea077007c0f48499fcc2fa32d660b8f8cd540aa42519be88884a36781218d"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-021/ssh-resume-20261111/source/syntax-final.log",
+      "sha256": "8e4bc97be1c04c0d7153c0dcf1388cd1ac1a83f88be073066c90a8b26af46986"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-021/ssh-native-selfcheck-final/native-selfcheck.json",
+      "sha256": "bbef07600c637eb9513e48f66151086907b9dd203d4fff21c1424881d9e71059"
+    }
+  ],
+  "limitations": [
+    "Actual collect95/run95 and actual missing-proof guard remain NOT_RUN until coordinator admission",
+    "Synthetic35checks are not native product cases or network isolation runtime evidence",
+    "Metadata lexical metrics are conservative named-function inspection, not a JS parser/typecheck",
+    "Fullcodec/privatehooks/nativeABI/source-relink/licenses/redistribution/MAX/WA/differential product replay remain separate incomplete gates",
+    "ProducerbundlehistoricalMake input remains immutable and uses explicit snapshot; currentMake is separatelypinned"
+  ],
+  "lease": "SharedMake/runners/native.mk frozen; ownsource ready/frozen until runtime fault followup; no project child process running",
+  "rules": {
+    "directSSHOnly": true,
+    "shell": "/bin/sh",
+    "login": false,
+    "allArtifactsLocal": true,
+    "noVMProjectWork": true,
+    "noAuthTransfer": true,
+    "noCommits": true,
+    "noLiveCutover": true
+  }
+}

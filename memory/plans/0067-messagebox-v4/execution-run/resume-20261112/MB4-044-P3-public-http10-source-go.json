@@ -1,0 +1,96 @@
+{
+  "task": "MB4-044",
+  "at": "2026-11-13T15:50:44.759675+00:00",
+  "status": "P3_EXACT10_ROOT_HTTP_FRESH_PUBLICATION_SOURCE_AUTHORIZED",
+  "prerequisiteAcceptance": {
+    "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-044-P2-38-private-transport-acceptance.json",
+    "sha256": "2dcb6daa2f47844976113ab752d8d9b70238bdcc385a5369c433f23e43eedc91"
+  },
+  "proposal": {
+    "path": "prog/.cache/messagebox-v4/MB4-044/finish-20261113/P3-contract-source-proposal-001.json",
+    "sha256": "9d8290ca9848a977c7d7a4c9ebf46717936c8b1059a1c0f763077d5c1314ae74"
+  },
+  "paths": [
+    {
+      "path": "prog/apps/api/src/modules/connections/application/provider-contract.ts",
+      "sha256": "3aaaabb619a787cf7082c72f4e0c6cf94b1cea9644a8b4606c1bff404bd0ccd4"
+    },
+    {
+      "path": "prog/apps/api/src/modules/connections/application/read-provider-capabilities.use-case.ts",
+      "sha256": null
+    },
+    {
+      "path": "prog/apps/api/src/modules/connections/infrastructure/provider-capabilities.facade.ts",
+      "sha256": "0284eaa0ccd04ca220e40ea00739ccb3f78bfca136223135ec9ebaf71ad00e94"
+    },
+    {
+      "path": "prog/apps/api/src/modules/connections/infrastructure/provider-account-resource-producer.ts",
+      "sha256": "173d1d58716775ed562b740f37d2615e7b98a8eb12fcc4de1ddebaf7165723ba"
+    },
+    {
+      "path": "prog/apps/api/src/modules/connections/infrastructure/provider-capabilities-projection.ts",
+      "sha256": null
+    },
+    {
+      "path": "prog/apps/api/src/modules/connections/presentation/provider-contract.controller.ts",
+      "sha256": null
+    },
+    {
+      "path": "prog/apps/api/src/modules/connections/connections.module.ts",
+      "sha256": "2026db31706e9207d55f17a2e6ce2d4d21fa430c4a659d5338e44dc43734086d"
+    },
+    {
+      "path": "prog/apps/api/test/fixtures/provider-account-resource.ts",
+      "sha256": "8008cbe98fee5050c87737e355526e76932f9813223a9699e632fb4ac7659ea1"
+    },
+    {
+      "path": "prog/apps/api/test/fixtures/provider-contract-http.ts",
+      "sha256": null
+    },
+    {
+      "path": "prog/apps/api/test/integration/provider-capabilities-http.spec.ts",
+      "sha256": null
+    }
+  ],
+  "approvedContract": {
+    "route": "GET /api/v1/provider-accounts/:accountId/capabilities, strict account UUID, empty query/no body, Cache-Control:no-store, actual LocalCookieAuthenticationFacade only",
+    "workflow": [
+      "First actual cookie verification and authentication.resolve establishes only trusted tenant lock declaration.",
+      "TransactionRunner T10S tenant-authority and T20S connections-account; facade.open checks owning row/admin/030 resource and AccessReadPlan.",
+      "Close transaction before privateGET. facade.observe(oldOpaque,signal) resolves server binding privately; returns unforgeable observation token, never facts/identity/credentials.",
+      "Verify cookie again; new TransactionRunner scope and fresh facade.refresh require genuine current admission/context/030proof/handle and exact owner+authority tuple comparison.",
+      "facade.project(scope,freshHandle,observationToken) validates correct prior-to-fresh linkage and rechecks current proof/readplan before safe DTO parse/publication."
+    ],
+    "authority": "Old handle and observation tokens are private WeakMap comparison records only. Every publication requires fresh genuine admission/context/proof/handle. Do not relax role/purpose or infer group membership as account existence.",
+    "contextCatalog": "Finite stable deduplicated union of existing providerObligationRows operation/direction/chatKind cells across three providers; no invented UI enum. Unknown facts support/advertisedSupport=null,presence=unobserved,provenance=unknown,readiness=unknown,reason=not_observed; retain actual preservationFor(provider,context) and obligation IDs.",
+    "availabilityPriority": [
+      "disabled -> noGET/ACCOUNT_DISABLED",
+      "unbound -> noGET/ACCOUNT_UNBOUND",
+      "nativeConnected null -> noGET/ACCOUNT_OBSERVATION_UNKNOWN",
+      "disconnected -> noGET/ACCOUNT_DISCONNECTED",
+      "valid actual payload -> observed/CAPABILITIES_OBSERVED/actual observedAt",
+      "registry missing -> provider_unavailable/PROVIDER_NOT_CONFIGURED",
+      "HTTP outage/deadline -> provider_unavailable/PROVIDER_UNAVAILABLE",
+      "malformed/oversize -> invalid_observation/INVALID_PROVIDER_OBSERVATION"
+    ],
+    "disabledPolicy": "Reader permits only logical ownadmin read for disabled nonarchived row; use remains fixed read and never dispatch. Real revision/config/lifecycle tuple continues invalidating old publication."
+  },
+  "bootstrap": {
+    "source": "prog/apps/api/src/main.ts",
+    "sha256": "70297a72cdd5776d5e7b6b30e72155b4014d757992ea1d8e735e701883467e66",
+    "approved": "ActualNestFactory.create(AppModule) in testprocess withactualDI andexactexistingmain correlation/logging middleware/DomainExceptionFilter/prefixapi/URIv1/CORS/registerContactBodyParsers/shutdownhook sequence. Listenonlylocalhostephemeral andloggerfalse; mainentrynotexportedautostarts, so no productionmainrefactor/newsource justtotest.",
+    "limitation": "ClaimrealRootAppHTTP/globalmapping andcurrentcompiledAPIbuild, notnewexactcompiledmainentryprocessproof; actualP1compiledConnectionsproofretained."
+  },
+  "constraints": [
+    "Genuinecookieverify+Identityresolver establishestrustedtenantfences, T10S/T20S; closefirstSQLscopeBEFOREnativeGET; observeonlyopaqueWeakMaptoken/no facts/privateidentity fromexpiredhandle.",
+    "Secondcookieverifyfromimmutableoriginalcredentials thenNEWgenuinecontext/030proof/readplan/handle; projectenforcescorrectprior/fresh/observationlink plusfullowner/authority tuple andchecksaroundawaits. Copies/foreign/crossaccount/token pairing deny. Neverreuseoldcontext/proof asfreshgrant.",
+    "AllowdisablednonarchivedownadminlogicalreadforNOFETCHdiagnosticsonly; oldpre-disableobservationinvalidatedbyrealrev/config/ownerfactdelta. Arch/unknown/foreign404; nonadmin403; no platform/iframepurposeupgrade.",
+    "All35oldrequired/factschemas preserved; optionalmetadataalwaysfilled newpublicroute; directedunobservedcellsnull/no legacyfallbackwithoutactualobservation, technicalLifecycleflag serveronly/no accidentalDTOleak.",
+    "Usegenuine045ownerchange/revokeports foractualdisabled/archive/rename/sessionraces. Directfixturebinding/nativeconnectedSQL changes mayprove consumerfactinvalidation underrealD13locks butMUSTbeclassifiedsyntheticfixturestoragefault, notgenuineproductionrebind/credentialrotation/epochwriter.",
+    "Actualremote disconnectbefore/afterheaders required ownfaultcases; callerabort/deadline distinct. Showotherproviderhealthy/recovery,no caches or permanentfalse; logger/readdiagnosticsno mutatingproviderRPC.",
+    "P3exact10 includingoldP1fixture requiredrealProviderPort ctoradaptation, no optionaldefault/testmode. Ifhelperlinecaps forceadditionalfiles requeststagednamedamendmentbeforewriting; no silent11thfile.",
+    "SourceHTTPfixture/testscripts credentialbearing: metadata/hash orsafe declarations only, neverrawseed/auth/Make/env/IPC/log dumps; sourcepreimages/privateartifacts0600, allSSHlocal only."
+  ],
+  "quality": "First mb4-api-check once after sourcephase; affectedcontracts/publicDTO/webtypes onlyifcausallyneeded. Allroutinecausaltypes/strict repeats insideexact10 preauthorized, preservehistories andexistingbounds; no oldP1/P2/A34/RR9 reruns.",
+  "gates": "SOURCEONLY. APIbuild/newpublicHTTPbehavior aftersourcequalityreceipt+actualmatrix/rootgate. No DB/schema/migration/newdependency/liveprovider/customer/commit/reset operations outsideownedfixtures."
+}

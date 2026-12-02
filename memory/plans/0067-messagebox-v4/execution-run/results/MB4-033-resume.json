@@ -1,0 +1,498 @@
+{
+  "taskId": "MB4-033",
+  "agent": "/root/resume_mb4_033",
+  "revision": "domain-schema-source-stage-r2",
+  "updatedAt": "2026-11-09T21:14:48.848532+00:00",
+  "host": "vladimir-CompName",
+  "sshHost": "taskstree-local",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "status": "list_snapshot_implemented_db_verification_pending",
+  "artifactReadyForDownstream": false,
+  "acceptanceComplete": false,
+  "authorization": "Coordinator approved two exact domain/spec paths and opaque recursive JSON preservation after exact V3 read-only evidence.",
+  "changedPaths": [
+    "prog/apps/api/src/modules/messaging/domain/contact.entity.ts",
+    "prog/apps/api/src/modules/messaging/domain/contact.entity.spec.ts",
+    "prog/apps/api/src/modules/messaging/infrastructure/persistence/subjects.table.ts",
+    "prog/apps/api/src/modules/messaging/infrastructure/persistence/contacts.table.ts"
+  ],
+  "hashes": {
+    "prog/apps/api/src/modules/messaging/domain/contact.entity.ts": "0a5e4d7ae0ebbabe1d344c6760b81d89f7708906399e149d1f5134e3d076b38d",
+    "prog/apps/api/src/modules/messaging/domain/contact.entity.spec.ts": "f9e2c630aec95f361ca59ada38797e256d54de98e8233006c935297c76685784",
+    "prog/apps/api/src/modules/messaging/infrastructure/persistence/subjects.table.ts": "80f0f763d8f94cc230ec827b94ca36106319019b8b853634f2b37b8ea342cdaa",
+    "prog/apps/api/src/modules/messaging/infrastructure/persistence/contacts.table.ts": "7322ffe7c10b06237d57a5598b4679b764cdfc3953959be397dec3567856a93f"
+  },
+  "sourceEvidence": {
+    "root": "/home/vladimir/Documents/MessageBox/worktrees/v3",
+    "head": "c5148946340d06c9549ea3a539daab723c88fad5",
+    "readOnly": true,
+    "files": {
+      "solutions/messagebox/service/src/Store.php": {
+        "sha256": "499c22253a4b3d31cd8f6445b7f93a5129efba89e4ed87d4712baf9d1091beb8",
+        "lines": [
+          29,
+          30
+        ]
+      },
+      "solutions/messagebox/service/src/Api.php": {
+        "sha256": "9f574df458f66cf69cb91afec31ae10433b9c40dfcb865e6fdc89c90971b53d2",
+        "lines": [
+          70,
+          116
+        ]
+      }
+    },
+    "findings": [
+      "Api body JSON decode uses associative PHP arrays with depth512; contact POST whitelists display_name/phones/group_id.",
+      "Store create only requires nonempty PHP-trimmed name and is_array(phones); associative objects and heterogeneous nested values are possible, not only string[].",
+      "Phones JSON is stored without string-only narrowing; PHP numeric-key/empty object normalization must be preserved by future compatibility adapter."
+    ]
+  },
+  "checks": [
+    {
+      "command": "make -C prog SHELL=/bin/sh mb4-file-format F=<each of two approved paths>",
+      "result": "PASS"
+    },
+    {
+      "command": "make -C prog SHELL=/bin/sh mb4-file-lint F=<each of two approved paths>",
+      "result": "PASS",
+      "evidence": "prog/.cache/messagebox-v4/MB4-033/domain-lint-2.log"
+    },
+    {
+      "command": "make -C prog SHELL=/bin/sh test F=apps/api/src/modules/messaging/domain/contact.entity.spec.ts TASK_ID=MB4-033 RUN_ID=resume033-domain-2 SEED=MB4-D10-1",
+      "result": "PASS",
+      "summary": {
+        "schemaVersion": "messagebox-verification-v1",
+        "taskId": "MB4-033",
+        "runId": "resume033-domain-2",
+        "seed": "MB4-D10-1",
+        "project": "api",
+        "file": "apps/api/src/modules/messaging/domain/contact.entity.spec.ts",
+        "specSha256": "f9e2c630aec95f361ca59ada38797e256d54de98e8233006c935297c76685784",
+        "node": "v26.13.0",
+        "cwd": "/workspace",
+        "startedAt": "2026-11-09T19:35:13.930Z",
+        "argv": [
+          "run",
+          "apps/api/src/modules/messaging/domain/contact.entity.spec.ts",
+          "--project",
+          "api",
+          "--maxWorkers=1",
+          "--passWithNoTests=false",
+          "--allowOnly=false"
+        ],
+        "selectedCases": 17,
+        "executedCases": 17,
+        "passedCases": 17,
+        "failedCases": 0,
+        "skippedCases": 0,
+        "rawChildExitCode": 0,
+        "signal": null,
+        "aggregateGatePassed": true,
+        "status": "PASS",
+        "reason": "",
+        "finishedAt": "2026-11-09T19:35:16.811Z"
+      },
+      "evidence": "prog/.cache/messagebox-v4/MB4-033/resume033-domain-2/summary.json",
+      "evidenceSha256": "b1b0df395c8a4e0324306d78f95a0d4621d6c14abe6954bd0f46a789659cdf63"
+    },
+    {
+      "command": "make -C prog SHELL=/bin/sh mb4-file-format/mb4-file-lint F=<each of subjects.table.ts and contacts.table.ts>",
+      "result": "PASS",
+      "evidence": "prog/.cache/messagebox-v4/MB4-033/schema-lint-1.log"
+    }
+  ],
+  "decisions": [
+    "Opaque phones accepts recursively decoded JSON array/object only, deep copied and frozen; rejects cycles/accessors/class prototypes/functions/symbols/nonfinite. No arbitrary string[] narrowing.",
+    "Domain depth guard512 is no stricter than source whole HTTP parse bound512; exact HTTP envelope depth/parsing compatibility belongs future adapter.",
+    "PHP default ASCII trim retained; NBSP/Unicode whitespace not silently stripped.",
+    "Nullable group is data only, not an authorization grant; caller IDs remain distinct, no merge/idempotency inferred.",
+    "Restore preserves persisted name and JSON shape; no PHP associative normalization performed here."
+  ],
+  "attempts": {
+    "lintFailures": 1,
+    "testFailures": 0,
+    "note": "First lint rejected control characters in regex; exact ASCII edge scanner replaced regex, expectations unchanged;17cases rerun after semantic-preserving implementation change."
+  },
+  "limitations": [
+    "Full MB4-033 not complete; no HTTP/controller/repository/migration/ACL facade integration implemented. Two table source definitions added only.",
+    "PHP associative array normalization, numeric keys and nested decoding roundtrip not implemented or claimed.",
+    "No contact list snapshot/fingerprint/cursor/projection; accepted readOnlyListSnapshot requires Access-owned immutable scope plan plus one Messaging SQL snapshot.",
+    "Domain tests do not establish authorization, tenant isolation, group membership, SQL rollback, browser behavior or migration parity.",
+    "Full API typecheck not repeated during parallel WIP; two files passed typed ESLint; parent owns integrated foundation gate.",
+    "Playbooks absent in target root/prog; no other project rules substituted."
+  ],
+  "next": "Wait root freeze2/DBexclusive release then run8actualSQL cases, wire034realcursor andGETendpoint, executepagination/HTTPmatrix; rawPHPcompat separateproposal.",
+  "schemaSource": {
+    "authority": "Coordinator accepted exact2 table paths after domain evidence",
+    "objects": [
+      "messaging.subjects",
+      "messaging.contacts"
+    ],
+    "runtimeOperations": [
+      "SELECT",
+      "INSERT"
+    ],
+    "rls": "enableRLS + same-tenant SELECT/INSERT policies in table source. FORCE RLS/runtime grants require subsequent020 tool-generated security migration; not applied.",
+    "relations": "Composite tenant/id FK contacts→subjects in same schema, no crossmodule FK; no phone/name uniqueness",
+    "phones": "Top-level JSON array or object CHECK; nested legacy JSON preserved",
+    "counters": "subject version/assignmentVersion/dialogGeneration between0 and9007199254740991",
+    "generation": "Not admitted to current022023028 batch;020 confirmed explicit reviewed source allowlist excludes033 files. No SQL/journal/migrations changed."
+  },
+  "continuations": [
+    {
+      "at": "2026-11-09T20:41:03.558918+00:00",
+      "agent": "/root/astra_medium_mb4_033",
+      "requestedModel": "gpt-6-astra",
+      "requestedReasoning": "medium",
+      "runtimeAttestation": "Unavailable; requested parameters only",
+      "status": "create_application_actual_db_stage_pass",
+      "host": "vladimir-CompName",
+      "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+      "changedPaths": [
+        "prog/packages/contracts/src/messagebox/contacts.ts",
+        "prog/packages/contracts/src/messagebox/contacts.spec.ts",
+        "prog/apps/api/src/modules/messaging/application/contact.repository.ts",
+        "prog/apps/api/src/modules/messaging/infrastructure/persistence/drizzle-contact.repository.ts",
+        "prog/apps/api/src/modules/messaging/infrastructure/persistence/contact.mapper.ts",
+        "prog/apps/api/src/modules/messaging/application/create-contact.operation.ts",
+        "prog/apps/api/src/modules/messaging/application/create-contact.use-case.ts",
+        "prog/apps/api/src/modules/messaging/messaging.module.ts",
+        "prog/apps/api/src/modules/messaging/index.ts",
+        "prog/apps/api/test/integration/contacts.spec.ts"
+      ],
+      "hashes": {
+        "prog/packages/contracts/src/messagebox/contacts.ts": "9b71c0b7a8778ba905ba19c9a024ccfebcfdecbda6ff2f62f9abe26161c2081b",
+        "prog/packages/contracts/src/messagebox/contacts.spec.ts": "07b91a4ee47c3934c67963eebfae746ba670bbd2ea12da88be0b5d6d61a39337",
+        "prog/apps/api/src/modules/messaging/application/contact.repository.ts": "f929f0140a3c4476163cea12f85d9fca8ef33df3a1d51f1cd350b510e5947dc3",
+        "prog/apps/api/src/modules/messaging/infrastructure/persistence/drizzle-contact.repository.ts": "fd532446529de9e06f1cbf2b334fe5188e24794e04b3423aa14befdbce700c9b",
+        "prog/apps/api/src/modules/messaging/infrastructure/persistence/contact.mapper.ts": "254874fe366dd3390e4adde9f11706285860a1bc865ece4727adbaff1a8df154",
+        "prog/apps/api/src/modules/messaging/application/create-contact.operation.ts": "ef705cc3768623f8bad9aac76f9a6b12da252b3702a9789648a88ed835bf8f16",
+        "prog/apps/api/src/modules/messaging/application/create-contact.use-case.ts": "9b9154d441e0cf237a9f83f7e774c7a184f775b97e4eed937e658fb89599e6de",
+        "prog/apps/api/src/modules/messaging/messaging.module.ts": "906682c3c1a3df04c433f394edbb47720f23678b9ed73d9227632db201c328d1",
+        "prog/apps/api/src/modules/messaging/index.ts": "e48f8082aa59ee8a40acb1dc12bd0a5c9b5772c29214964b8fe9e47be8ef03c7",
+        "prog/apps/api/test/integration/contacts.spec.ts": "5b1535d107bf2cbacbd583010e8d6777ede002aeeefb2dbc45e5b666987b2218"
+      },
+      "checks": [
+        {
+          "runId": "astra033-contracts-1",
+          "path": "prog/.cache/messagebox-v4/MB4-033/astra033-contracts-1/summary.json",
+          "sha256": "1fddf9118d460fd67a6d6bea52e5de9e27fab56ba7ebfe7e5a83c6b4af3e45c3",
+          "status": "PASS",
+          "executedCases": 12,
+          "passedCases": 12,
+          "sourceDrift": [],
+          "command": "make -C prog SHELL=/bin/sh test F=packages/contracts/src/messagebox/contacts.spec.ts TASK_ID=MB4-033 RUN_ID=astra033-contracts-1 SEED=MB4-D10-1"
+        },
+        {
+          "runId": "astra033-create-db-1",
+          "path": "prog/.cache/messagebox-v4/MB4-033/astra033-create-db-1/summary.json",
+          "sha256": "85f2443413a002c4618391269107a42dccccc86da73c221f72c391487890797e",
+          "status": "PASS",
+          "executedCases": 10,
+          "passedCases": 10,
+          "sourceDrift": [],
+          "command": "make -C prog SHELL=/bin/sh test F=apps/api/test/integration/contacts.spec.ts TASK_ID=MB4-033 RUN_ID=astra033-create-db-1 SEED=MB4-D10-1"
+        }
+      ],
+      "lint": "PASS exact ten paths via make -C prog SHELL=/bin/sh mb4-file-lint F=<path>",
+      "apiCheck": {
+        "status": "FAIL_PEER_WIP",
+        "command": "make -C prog SHELL=/bin/sh mb4-api-check",
+        "evidence": "prog/.cache/messagebox-v4/MB4-033/astra033-api-check-1.log",
+        "findings": [
+          "Access init references IdentityMembershipCreationFacade before peer public export",
+          "Identity activation binding missing actorId",
+          "Identity bootstrap AppConfig publicOrigin unavailable"
+        ]
+      },
+      "migration": {
+        "owner": "MB4-020",
+        "applied": [
+          "0006_mb4_foundation_022_024_026_033.sql",
+          "0007_mb4_security_022_024_026_033.sql"
+        ],
+        "evidence": "prog/.cache/messagebox-v4/MB4-020/migration-verification-022_024_026_033.json",
+        "runtimeGrants": "messaging subjects/contacts SELECT INSERT only"
+      },
+      "decisions": [
+        "Server randomUUID subject; actual cookie proof resolves tenant; rank10 tenant-authority shared and rank30 messaging-subject exclusive; only known COMMIT returns snapshot.",
+        "Actual Access context and opaque create-contact grant in same scope; grant revalidation before and after owning persistence.",
+        "Group omission remains omitted; explicit null preserved; foreign groups denied before writes.",
+        "Phone nested input copied/frozen synchronously before auth await. Temporary pre-admission data snapshot uses generated UUID as a placeholder tenant and is replaced with verified binding before transaction; it is never authority or persisted.",
+        "No concrete usecase or repository in public index; own module providers only, no root app wiring.",
+        "Contracts exported by serialized025 barrel owner; V3 whitelist strips extra fields.",
+        "No idempotency/merge inferred: two concurrent identical submissions create distinct IDs."
+      ],
+      "limitations": [
+        "Full task incomplete. No HTTP/controller/CSRF mutation enforcement, contact audit event integration, list/search snapshot/cursor, identities/responsibility projection or browser evidence.",
+        "Raw PHP associative normalization/numeric keys/order/bigint parse parity still unresolved; contract represents decoded JSON only.",
+        "No own controlled revoke-vs-create race or middle-of-two-write failpoint; tested revoked admission and transaction rollback after both staged inserts.",
+        "No public bind/minimal-card facade until downstream owning operation contract is defined.",
+        "Global API check blocked by peer WIP; exact source closure of each successful run captured and no drift during runs."
+      ]
+    },
+    {
+      "at": "2026-11-09T20:56:09.809582+00:00",
+      "agent": "/root/astra_medium_mb4_033",
+      "status": "http_audit_implemented_verification_pending",
+      "changedPaths": [
+        "prog/apps/api/src/modules/messaging/application/create-contact.use-case.ts",
+        "prog/apps/api/src/modules/messaging/application/create-contact.operation.ts",
+        "prog/apps/api/src/modules/messaging/presentation/contacts.controller.ts",
+        "prog/apps/api/src/modules/messaging/messaging.module.ts",
+        "prog/apps/api/src/app.module.ts",
+        "prog/apps/api/test/integration/contacts.spec.ts",
+        "prog/apps/api/test/integration/contacts-http.spec.ts",
+        "prog/packages/contracts/src/messagebox/contacts.ts",
+        "prog/packages/contracts/src/messagebox/contacts.spec.ts"
+      ],
+      "hashes": {
+        "prog/apps/api/src/modules/messaging/application/create-contact.use-case.ts": "4d465c73f45854fe7e3c17060a8e22b66baea8c367d090d7703b1f698d39be7d",
+        "prog/apps/api/src/modules/messaging/application/create-contact.operation.ts": "ad74550b312770926826242bb87062afd9c36a44d0be988626add77452b5db51",
+        "prog/apps/api/src/modules/messaging/presentation/contacts.controller.ts": "fc77a4767bbd46378b10964b408b92c263b489d2a3488974f4dca98de0de6387",
+        "prog/apps/api/src/modules/messaging/messaging.module.ts": "8b7ed5e41f355fded448a725898d6daf56749e3c1594522ed90ab4a0565ccb69",
+        "prog/apps/api/src/app.module.ts": "8c2079e735b2c953ce7f824aff8bc8371fa59810bf4f3e07edcdd5dda6dca25a",
+        "prog/apps/api/test/integration/contacts.spec.ts": "20d1b128c5acda6050d97c7d0fc625f25dd3e268f6d3c8aeebda73db64dd4d39",
+        "prog/apps/api/test/integration/contacts-http.spec.ts": "03799dc859085a8079723f09228be6c4d30a8cb9fc307b98520f9354560c937e",
+        "prog/packages/contracts/src/messagebox/contacts.ts": "d1e104b26c82b03c19e67f3e36f89d1776fc713f588773970b1c0fe351224e67",
+        "prog/packages/contracts/src/messagebox/contacts.spec.ts": "21d60301b1ef431270daeb5d5650201b4aa88bc7b3c5b801f85bfbc7845bf809"
+      },
+      "checks": [
+        {
+          "runId": "astra033-contracts-http-1",
+          "path": "prog/.cache/messagebox-v4/MB4-033/astra033-contracts-http-1/summary.json",
+          "sha256": "50638478522ef4fc476abc347f16682738db28fd6da7ec7cf8d9d9c3bd7a432c",
+          "status": "PASS",
+          "passedCases": 13,
+          "executedCases": 13,
+          "sourceDrift": []
+        },
+        {
+          "runId": "astra033-create-audit-db-1",
+          "path": "prog/.cache/messagebox-v4/MB4-033/astra033-create-audit-db-1/summary.json",
+          "sha256": "f90a11a600b9b5a11884fc969724c0ec0c4a55421248681244ec7a9756c0032b",
+          "status": "FAIL",
+          "passedCases": 10,
+          "executedCases": 10,
+          "sourceDrift": [
+            "apps/api/src/platform/database/platform-control.adapter.ts",
+            "apps/api/src/platform/database/platform-control.providers.ts"
+          ]
+        },
+        {
+          "runId": "astra033-create-http-1",
+          "path": "prog/.cache/messagebox-v4/MB4-033/astra033-create-http-1/summary.json",
+          "sha256": "556b551abccbe6166b90eb82823c7fcd3876468d296a6089a59fe70d754d3b21",
+          "status": "FAIL",
+          "passedCases": 9,
+          "executedCases": 9,
+          "sourceDrift": [
+            "apps/api/src/platform/database/platform-control.providers.ts",
+            "apps/api/src/platform/database/platform-lookup.adapter.ts",
+            "apps/api/src/platform/database/platform-control.adapter.ts",
+            "apps/api/src/platform/database/platform-provisioning.ts",
+            "apps/api/src/platform/database/platform-provisioning.adapter.ts"
+          ]
+        },
+        {
+          "runId": "astra033-create-audit-db-2",
+          "path": "prog/.cache/messagebox-v4/MB4-033/astra033-create-audit-db-2.log",
+          "status": "BLOCKED_PEER_UNRESOLVED_SOURCE",
+          "sha256": "a6df6cf7c2227ee7bf04c8915f92c93ad9eff5822474933cae5396c97b483018"
+        },
+        {
+          "runId": "astra033-create-http-2",
+          "path": "prog/.cache/messagebox-v4/MB4-033/astra033-create-http-2.log",
+          "status": "BLOCKED_PEER_UNRESOLVED_SOURCE",
+          "sha256": "59f44fd9dc1077f023c74a31d56706b7e89e7bd3e6b53c4891b9b345ce2d0f6a"
+        }
+      ],
+      "limitations": [
+        "GLOBAL BUILD FREEZE: no source edits until root release.",
+        "HTTP9 and auditDB10 behavioral PASS but aggregate FAIL due020 platform sourceDrift.",
+        "Second runs blocked before test collection by newly introduced026 local-auth.controller.ts import of nonexistent zod-validation.pipe.",
+        "Exactly two unsuccessful newHTTP/auditDB verification runs so far: drift then unresolved peer dependency; no expectation changes.",
+        "HTTPspec one lint failure emptyfixtureclass resolved native@Module decorator; targeted lint thenPASS. All other changedfiles lintPASS except rootapp notyetformatted/linted after loopstopped.",
+        "List/search/cursor/projection/rawPHP compatibility still unimplemented; no full033 acceptance."
+      ],
+      "decisions": [
+        "CreateContactUseCase now consumes real opaque proof; controller obtains it exclusively from actual026 verifyMutation(origin,cookie,authorization,csrf).",
+        "Verifiedbinding synchronously resolves before snapshot; temporary tenantplaceholder frompreviousstage removed.",
+        "ActualAuditFacade optionalsavepoint invoked sameTX with contact.create and only internalIDs, timestamp, servercorrelation. MissingHTTPcorrelation fails500; clientcorrelationheader ignored.",
+        "New-contact response empty identities valid only for atomically created unboundsubject; not a generalcontactprojection.",
+        "AppModule imports actualMessagingModule; no controller fakes in source. HTTPfixture manually assembles actual026/027/020/022 services over syntheticPostgreSQL."
+      ]
+    },
+    {
+      "at": "2026-11-09T20:58:48.673325+00:00",
+      "status": "audit_db_pass_http_harness_correction",
+      "checks": [
+        {
+          "runId": "astra033-create-audit-db-3",
+          "path": "prog/.cache/messagebox-v4/MB4-033/astra033-create-audit-db-3/summary.json",
+          "sha256": "51ce8f0ccaa3c5e03ea1f3674b079b29456c0dfa2a5700490a8511a042f8fc41",
+          "status": "PASS",
+          "passedCases": 10,
+          "executedCases": 10,
+          "sourceDrift": []
+        },
+        {
+          "runId": "astra033-create-http-3",
+          "path": "prog/.cache/messagebox-v4/MB4-033/astra033-create-http-3/summary.json",
+          "sha256": "2e179bfb3291d0764dcb9bb202ff8028b8dad5eadf36bba5837fcb7d3c63c41d",
+          "status": "FAIL",
+          "passedCases": 0,
+          "executedCases": 0,
+          "sourceDrift": []
+        }
+      ],
+      "attempts": {
+        "auditDb": 3,
+        "http": 3
+      },
+      "approval": "Root explicitly approved fourth HTTP attempt after narrow testfixture transpile correction; no production edits during global freeze.",
+      "failures": [
+        "HTTP1: all9 runtimepass, aggregate sourceDrift020.",
+        "HTTP2: precollection unresolved026 zod-validation.pipe import.",
+        "HTTP3:0cases SyntaxError after native@Module fixture decorator; reverting to proven manualModule registration + meaningful onModuleInit evidence."
+      ],
+      "correction": "Test fixture uses same manual decorator pattern as existing022 audit-http.spec; no lint/test weakening.",
+      "next": "Finish fixture format/lint; ACK freeze and wait root GO after026 realDI fix."
+    },
+    {
+      "at": "2026-11-09T21:00:36.461484+00:00",
+      "agent": "/root/astra_medium_mb4_033",
+      "host": "vladimir-CompName",
+      "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+      "status": "create_http_csrf_audit_actual_pass",
+      "changedPaths": [
+        "prog/apps/api/src/modules/messaging/application/create-contact.use-case.ts",
+        "prog/apps/api/src/modules/messaging/application/create-contact.operation.ts",
+        "prog/apps/api/src/modules/messaging/presentation/contacts.controller.ts",
+        "prog/apps/api/src/modules/messaging/messaging.module.ts",
+        "prog/apps/api/src/app.module.ts",
+        "prog/apps/api/test/integration/contacts.spec.ts",
+        "prog/apps/api/test/integration/contacts-http.spec.ts",
+        "prog/packages/contracts/src/messagebox/contacts.ts",
+        "prog/packages/contracts/src/messagebox/contacts.spec.ts"
+      ],
+      "hashes": {
+        "prog/apps/api/src/modules/messaging/application/create-contact.use-case.ts": "4d465c73f45854fe7e3c17060a8e22b66baea8c367d090d7703b1f698d39be7d",
+        "prog/apps/api/src/modules/messaging/application/create-contact.operation.ts": "ad74550b312770926826242bb87062afd9c36a44d0be988626add77452b5db51",
+        "prog/apps/api/src/modules/messaging/presentation/contacts.controller.ts": "fc77a4767bbd46378b10964b408b92c263b489d2a3488974f4dca98de0de6387",
+        "prog/apps/api/src/modules/messaging/messaging.module.ts": "8b7ed5e41f355fded448a725898d6daf56749e3c1594522ed90ab4a0565ccb69",
+        "prog/apps/api/src/app.module.ts": "8c2079e735b2c953ce7f824aff8bc8371fa59810bf4f3e07edcdd5dda6dca25a",
+        "prog/apps/api/test/integration/contacts.spec.ts": "20d1b128c5acda6050d97c7d0fc625f25dd3e268f6d3c8aeebda73db64dd4d39",
+        "prog/apps/api/test/integration/contacts-http.spec.ts": "f38b2b6028de9337d42ebe8adf008f036d8c01e20f630059aff0843a5708e482",
+        "prog/packages/contracts/src/messagebox/contacts.ts": "d1e104b26c82b03c19e67f3e36f89d1776fc713f588773970b1c0fe351224e67",
+        "prog/packages/contracts/src/messagebox/contacts.spec.ts": "21d60301b1ef431270daeb5d5650201b4aa88bc7b3c5b801f85bfbc7845bf809"
+      },
+      "checks": [
+        {
+          "command": "make -C prog SHELL=/bin/sh test F=apps/api/test/integration/contacts-http.spec.ts TASK_ID=MB4-033 RUN_ID=astra033-create-http-4 SEED=MB4-D10-1",
+          "evidence": "prog/.cache/messagebox-v4/MB4-033/astra033-create-http-4/summary.json",
+          "sha256": "f37429cc144b6a69dc44134fdeb4c37464b62d757f2935a2197e5c6c128f57af",
+          "status": "PASS",
+          "executedCases": 9,
+          "passedCases": 9,
+          "sourceDrift": [],
+          "aggregateGatePassed": true
+        }
+      ],
+      "historicalChecks": [
+        {
+          "runId": "astra033-contracts-http-1",
+          "passedCases": 13,
+          "status": "PASS exact preceding snapshot"
+        },
+        {
+          "runId": "astra033-create-audit-db-3",
+          "passedCases": 10,
+          "status": "PASS exact preceding snapshot before unrelated026 DI update"
+        }
+      ],
+      "attempts": {
+        "http": 4,
+        "auditDb": 3,
+        "authorization": "Root explicitly authorized fourth HTTP run after narrow testfixture correction; previous failure reasons preserved."
+      },
+      "acceptanceComplete": false,
+      "currentCapabilities": [
+        "POST /api/v1/contacts thin controller and actual AppModule composition",
+        "Real026 exact origin, cookie ambiguity/bearer rejection, stored CSRF verification then opaque localproof",
+        "Real027 same-scope grant default/explicitnull/foreign checks",
+        "Real020 tenant/shared plus new subject/exclusive lock and atomic contact/subject persistence",
+        "Actual022 contact.create audit with same server-generated HTTPcorrelation, no personalpayload",
+        "New-contact-only response id/display_name/phones/empty identities after knowncommit"
+      ],
+      "limitations": [
+        "Full033 list/search/pagination/current ACL identity projection not implemented; coordinating034 cursor/conversations ownership.",
+        "Raw PHP JSON integer precision/key order/associative normalization remains unimplemented. Current decodedJSON path does not claim full source wireparity.",
+        "HTTP fixture uses real source controller + actual owning services over real syntheticDB; compiled fullAppModule DI/HTTP evidence owned027 separately.",
+        "Global APIcheck latest own attempt failed preceding peerWIP;027 owns stablecompiledbuild gate.",
+        "app.module import remains intentionally unformatted pending explicitglobalfreeze release; other modified source/spec lint passed.",
+        "Browser UI006/UI012 remains downstream071, no browser acceptance claim."
+      ]
+    },
+    {
+      "at": "2026-11-09T21:14:48.848532+00:00",
+      "status": "list_snapshot_implemented_db_verification_pending",
+      "agent": "/root/astra_medium_mb4_033",
+      "changedPaths": [
+        "prog/apps/api/src/modules/messaging/application/contact-list.repository.ts",
+        "prog/apps/api/src/modules/messaging/application/list-contacts.operation.ts",
+        "prog/apps/api/src/modules/messaging/application/list-contacts.use-case.ts",
+        "prog/apps/api/src/modules/messaging/infrastructure/persistence/contact-list.mapper.ts",
+        "prog/apps/api/src/modules/messaging/infrastructure/persistence/contact-list.query.ts",
+        "prog/apps/api/test/integration/contacts-list.spec.ts",
+        "prog/packages/contracts/src/messagebox/contacts.ts",
+        "prog/packages/contracts/src/messagebox/contacts.spec.ts"
+      ],
+      "hashes": {
+        "prog/apps/api/src/modules/messaging/application/contact-list.repository.ts": "5da924ea250c37569d2f099a59496a86ee1ee12b2fc78c900ec6646de8c683ef",
+        "prog/apps/api/src/modules/messaging/application/list-contacts.operation.ts": "b080954050d7a0647b97a6f5a43077245e8984714846ec2585e8a3826e859fb4",
+        "prog/apps/api/src/modules/messaging/application/list-contacts.use-case.ts": "9d13b44af78dfe69fc485597a108630f3a0ed147fe8084ec89bbda07b3e01d6a",
+        "prog/apps/api/src/modules/messaging/infrastructure/persistence/contact-list.mapper.ts": "7a54282183b17451f3c6a50c62f096a00431b67782edc766cd5dc41d0571f9ca",
+        "prog/apps/api/src/modules/messaging/infrastructure/persistence/contact-list.query.ts": "68e485627cabc2313daab326e33b08ad8f77aa4d5facf79d2b44ca44fea82b8a",
+        "prog/apps/api/test/integration/contacts-list.spec.ts": "b1cfd044bf40e24c2beb0b7e8afae57e55f88bcf4dbf9aa9aa937d54b03daeaf",
+        "prog/packages/contracts/src/messagebox/contacts.ts": "323c290a6111efee4959e1ae5afcd4a94759cb8d07b71e5ae402f336d37e45d2",
+        "prog/packages/contracts/src/messagebox/contacts.spec.ts": "25f3434d2a6a0c4fca0c39f2953f81d2148d6c537aae1cb295e6c4dd26438c33"
+      },
+      "checks": [
+        "Scoped mb4-contracts-build PASS; ownnewlistpaths and contracts/spec typedlintPASS.",
+        "Eight realDBlistcases authored but NOTRUN due root GLOBAL FREEZE2 and024exclusiveDB credential-lockfault window."
+      ],
+      "lintFailures": [
+        "Initial mapperlint failed stalecontracts dist; rebuiltcontracts thenPASS withoutcasts.",
+        "Addedcontracttests had missingexplicitimports; correctedimports thenPASS."
+      ],
+      "sourceEvidence": {
+        "apiModel": {
+          "path": "/home/vladimir/Documents/MessageBox/worktrees/v3/packages/messagebox/typescript/model/api.ts",
+          "sha256": "e7ac6595af9fb81a9b0d756ef5dc1fa206e1438cda9b7a701d0484d0a7b672be",
+          "lines": [
+            3,
+            4,
+            9
+          ]
+        },
+        "Store.php": "contactView29 allsameSubjectidentity; page67-70 hashrole/groups/fullitems andDBcursorbinding",
+        "Api.php": "contacts116 callsfullvisibleitems/paged79; sourceq,queue,group_ids allaffectcontext"
+      },
+      "decisions": [
+        "Root approved localcookie allsameT/subjectidentities aftercurrentG; permittedAccountIds onlyNULLGfallback, notblanketidentityfilter.",
+        "One Messaging SELECT aggregates allvisiblecontacts orderedname/id plus DBstatement_timestamp epoch evenempty result; no prematurecap.",
+        "Identitywhitelist exactlymessenger/external_peer_id/username/phone; unsupportedpersistedshape failsdependencyunavailable, extraproviderfields stripped.",
+        "ContactSQL receives actualopaqueAccessReadPlan and revalidates same-scope before/afterquery; noHTTP parameterDTO authority.",
+        "Common034 ListCursor port consumed; actualcipheradapter/wiring pending034, nofakecursor/default.",
+        "Subjects.table exclusivepolicy lease handed035; rootapp lease024; contractsbarrel delta finishedandreleased."
+      ],
+      "limitations": [
+        "List productioncontroller/modulewiring NOTYETadded until034actualcursoradapter; sourceclass composition prepared only.",
+        "RawPHPnumber/key/assoc compatibility remains unresolved.",
+        "Full033 stillinprogress; prior13contract/10DB/9HTTP evidence keptbyexacthistoricalsourcehash, not mislabeled currentafterlistchanges."
+      ]
+    }
+  ]
+}

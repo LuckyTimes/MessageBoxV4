@@ -1,0 +1,60 @@
+{
+  "task": "MB4-025",
+  "stage": "M1 real opaque receipt source milestone",
+  "status": "SOURCE_AND_TARGETED_FORMAT_COMPLETE_PENDING_SHARED_QUALITY_AND_DB",
+  "taskComplete": false,
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "sshHost": "taskstree-local",
+  "agent": "/root/ssh_mb4_025",
+  "createdAt": "2026-11-11T17:40:58.985826+00:00",
+  "changed": [
+    {
+      "path": "prog/apps/api/src/modules/identity/application/current-membership-self-change.facade.ts",
+      "sha256": "cf46d0cb04322fef2ea20b93413f43faab6c9fd520fcbe6bbbf0b5ddebbdca09",
+      "lines": 144
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/identity.module.ts",
+      "sha256": "4f3b0e6999994cdbe4a018f29d56939528a2f5159284ca7e35bec69fa9e67605",
+      "lines": 164
+    },
+    {
+      "path": "prog/apps/api/test/fixtures/membership-self-change.ts",
+      "sha256": "f705eb3de0f7385476d898784c0a83738b391c1c7db78063ef89e27758c62c8a",
+      "lines": 137
+    },
+    {
+      "path": "prog/apps/api/test/integration/membership-self-change.spec.ts",
+      "sha256": "6bef6828d0cb5e3b436a9933f34ed6b1bb0e8710d384db47d1daf4a76e1017a9",
+      "lines": 290
+    }
+  ],
+  "ownership": "IdentityModule binding/export written by025, formatted and handed026; current final hash also contains026 DI registrations, not exclusive025 delta. Other M1 sources frozen during shared026quality.",
+  "implementation": [
+    "Two-dependency real CurrentMembershipSelfChange uses existing IdentityFacade and TransactionRunner, no026import or SQL/schema changes.",
+    "Assert actual live exclusiveT10 actor=self; snapshot actual before/update/reread; pin all14 canonical MembershipState fields and derive authorityChanged from8 actual authority/credential fields.",
+    "Opaque frozen empty receipt, private same-scope WeakMap; postread revalidation checks live receipt and exact actual poststate; syncfinish inactive-beforedelete."
+  ],
+  "format": {
+    "command": "ssh taskstree-local quoted cd root && for each exact singlefile: make -C prog SHELL=/bin/sh mb4-file-format F=<path>",
+    "status": "PASS",
+    "log": "prog/.cache/messagebox-v4/MB4-025/ssh-resume-20261111/m1-format.log",
+    "sha256": "cc55df6bed6744598b594120ef314784d3cd35450342bfa34f124751f99f46ee",
+    "history": "Initial multi-path F was rejected by target test-f guard beforeformatter/no source changes. Corrected to documented single path. Final spec305/302line source preparation fact addressed by shared test setup helper; final290lines."
+  },
+  "checks": {
+    "quality": "Pending shared mb4-api-check owned026; no separate025gate run",
+    "database": "Not run, requires explicit025DBlease after sharedqualityPASS",
+    "runtimeExecuted": false,
+    "testsExecuted": 0,
+    "counts": "No runtime collection/count asserted"
+  },
+  "boundaries": [
+    "Fixture technical020 workflow proves025receipt boundary only, not owning026auth/session workflow acceptance.",
+    "New test source uses same-registry fresh scopes, actual DB identity/credentials/owner constraints, closure/forgery/finish-await tests and ordinary/outer rollback; no execution claim before run.",
+    "No M2 Admin workflow/routing source changed.",
+    "Prior quality failure history retained from readiness; no new productquality check attempted by025."
+  ],
+  "next": "Await shared quality result, then explicitly granted M1DB lease"
+}

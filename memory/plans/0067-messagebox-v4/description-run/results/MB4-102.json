@@ -1,0 +1,155 @@
+{
+  "taskId": "MB4-102",
+  "authorAgent": "/root/describe_mb4_102",
+  "requestedModel": "gpt-6-astra",
+  "requestedEffort": "ultra",
+  "actualModelAttestation": "not_available",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "changedFiles": [
+    "prog/memory/plans/0067-messagebox-v4/tasks/MB4-102.md",
+    "prog/memory/plans/0067-messagebox-v4/description-run/results/MB4-102.json"
+  ],
+  "artifactSha256": "d2c7318ac6a66837bf469c40e3d53649e62d7037f1900267f332c5d32cd87707",
+  "checks": [
+    {
+      "name": "host_and_cwd",
+      "status": "PASS",
+      "evidence": {
+        "host": "vladimir-CompName",
+        "cwd": "/home/vladimir/Documents/MessageBoxV4+"
+      }
+    },
+    {
+      "name": "four_required_sections",
+      "status": "PASS",
+      "evidence": [
+        "Goal",
+        "Scope",
+        "Constraints",
+        "Done when"
+      ]
+    },
+    {
+      "name": "identity_and_implementation_status",
+      "status": "PASS",
+      "evidence": {
+        "id": "MB4-102",
+        "title": "Упаковать provider native runtimes и runtime controller",
+        "status": "planned"
+      }
+    },
+    {
+      "name": "Непосредственные зависимости_exact",
+      "status": "PASS",
+      "evidence": [
+        "MB4-009",
+        "MB4-015",
+        "MB4-044",
+        "MB4-049",
+        "MB4-050",
+        "MB4-051",
+        "MB4-055"
+      ]
+    },
+    {
+      "name": "FR_exact",
+      "status": "PASS",
+      "evidence": [
+        "FR-004",
+        "FR-010",
+        "FR-025",
+        "FR-026"
+      ]
+    },
+    {
+      "name": "Audit capabilities_exact",
+      "status": "PASS",
+      "evidence": [
+        "CH-023",
+        "OPS-017",
+        "QA-039",
+        "TARGET-009"
+      ]
+    },
+    {
+      "name": "future_write_scope_exact",
+      "status": "PASS",
+      "evidence": [
+        "docker/providers/telegram.Dockerfile",
+        "docker/providers/whatsapp.Dockerfile",
+        "docker/providers/max.Dockerfile",
+        "docker/providers/runtime-compose.yaml",
+        "docker/providers/runtime-controller.sh",
+        "docker/providers/THIRD_PARTY_NOTICES.md",
+        "docker/providers/runtime-controller.spec.ts",
+        "compose.yaml",
+        "Makefile"
+      ]
+    },
+    {
+      "name": "original_audit_criteria_verbatim",
+      "status": "PASS",
+      "evidence": [
+        "CH-023",
+        "OPS-017",
+        "QA-039",
+        "TARGET-009"
+      ]
+    },
+    {
+      "name": "relative_links_exist",
+      "status": "PASS",
+      "evidence": {
+        "count": 25,
+        "missing": []
+      }
+    },
+    {
+      "name": "no_trailing_whitespace",
+      "status": "PASS",
+      "evidence": {
+        "lineCount": 169,
+        "badLines": []
+      }
+    },
+    {
+      "name": "targeted_git_diff_check",
+      "status": "PASS",
+      "evidence": {
+        "command": "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && git -C prog diff --check -- memory/plans/0067-messagebox-v4/tasks/MB4-102.md'",
+        "exitCode": 0,
+        "output": ""
+      }
+    },
+    {
+      "name": "authorization_gates_and_future_commands",
+      "status": "PASS",
+      "evidence": {
+        "live": "MB4-103 separate owner authorization",
+        "cutover": "MB4-095 separate owner authorization",
+        "runtimeTests": "NOT RUN; harness/target blocked"
+      }
+    },
+    {
+      "name": "registry_unchanged_during_authoring",
+      "status": "PASS",
+      "evidence": "Authoring command SHA256-compared tasks.json before and after writing taskfile; unchanged."
+    }
+  ],
+  "limitations": [
+    "Only documentation was authorized and checked. Product builds, tests, Docker/services, DB, installs, live messenger traffic and cutover were not run.",
+    "the-playbook-v3.md and the-playbook-v3.1.md are absent from target root; no other project's Playbook was used.",
+    "D09 and dependent approvals remain open. Runtime source/artifact build inputs and their provenance are not named by the current nine-file WRITE scope; missing approved inputs block milestone A.",
+    "Seven proposed docker/providers files and verification-harness.md are absent. Existing Makefile declares Bash; MB4-015 portability and MB4-021 actual test selection/runner are required before future execution.",
+    "mb4-provider-runtime-verify is a proposed absent target. Native ABI/network/mount-order/controller recovery cannot be marked passed by TypeScript/lint or JSON-only checks.",
+    "Source audit reports are static baseline evidence; deployed compose/controller, live provider compatibility, native duplex and legal distribution clearance were not verified.",
+    "Requested model and effort have no actual runtime attestation available."
+  ],
+  "proposals": [
+    "Keep milestone A at seven provider-owned files and serialize milestone B across existing compose.yaml and Makefile.",
+    "D09/connector owners should approve immutable runtime build inputs and any additional source paths before A; do not expand tasks.json automatically.",
+    "MB4-021 should define the approved offline native/network runner and strict test selection; MB4-102 B may then wire the proposed mb4-provider-runtime-verify target.",
+    "Locking/generation/drain/state-code details remain governed by approved adapter and network contracts; any new mechanism requires an explicit decision."
+  ]
+}

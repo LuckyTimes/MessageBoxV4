@@ -1,0 +1,2 @@
+ALTER TABLE "connections"."accounts" ADD COLUMN "resource_revision" bigint DEFAULT 1 NOT NULL;--> statement-breakpoint
+ALTER TABLE "connections"."accounts" ADD CONSTRAINT "accounts_resource_revision" CHECK ("connections"."accounts"."resource_revision" BETWEEN 1 AND 9007199254740991);

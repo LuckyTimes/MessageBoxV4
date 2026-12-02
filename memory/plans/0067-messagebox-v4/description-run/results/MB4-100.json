@@ -1,0 +1,89 @@
+{
+  "taskId": "MB4-100",
+  "authorAgent": "/root/describe_mb4_100",
+  "requestedModel": "gpt-6-astra",
+  "requestedEffort": "ultra",
+  "actualModelAttestation": "not_available",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "changedFiles": [
+    "prog/memory/plans/0067-messagebox-v4/tasks/MB4-100.md",
+    "prog/memory/plans/0067-messagebox-v4/description-run/results/MB4-100.json"
+  ],
+  "artifactSha256": {
+    "tasks/MB4-100.md": "a0a662cf740980e6f5c536d20c2d3814151fb5dabe5562dcab14309e782f975d"
+  },
+  "baselineArtifactSha256": "f9e325f52fedc0663b1401c75311ce856f6cf6d445119cf63d2c8a8f2d9d7c48",
+  "checks": [
+    {
+      "name": "host_and_cwd",
+      "status": "PASS",
+      "details": "Первый SSH вызов выполнил hostname и pwd: vladimir-CompName; /home/vladimir/Documents/MessageBoxV4+."
+    },
+    {
+      "name": "instructions_and_scope",
+      "status": "PASS",
+      "details": "Прочитаны актуальный /home/vladimir/AGENTS.md, prog/AGENTS.md, полный description-run/brief.md, status/project/workflow/task template и активный план. Применимые промежуточные AGENTS и оба root Playbook отсутствуют. Чтение/правки/проверки только прямым SSH, shell=/bin/sh, login=false."
+    },
+    {
+      "name": "document_structure_traceability_links_and_registry",
+      "status": "PASS",
+      "command": "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && python3 - <<'\\''PY'\\''\nimport hashlib,json,re\nfrom pathlib import Path\nroot=Path.cwd()\nbase=root/\"prog/memory/plans/0067-messagebox-v4\"\ntask=base/\"tasks/MB4-100.md\"\ntext=task.read_text()\nregistry=base/\"tasks.json\"\ndata=json.loads(registry.read_text())\nrecord=next(t for t in data[\"tasks\"] if t[\"id\"]==\"MB4-100\")\nassert hashlib.sha256(registry.read_bytes()).hexdigest()==\"95f65fea9b8c47c44611cc5f4d17d28ec50dddabd6fe9d4de0a9d518c93e1068\"\nheadings=re.findall(r\"^## (.+)$\",text,re.M)\nassert headings==[\"Goal\",\"Scope\",\"Constraints\",\"Done when\"],headings\nassert text.splitlines()[0]==\"# \"+record[\"id\"]+\" — \"+record[\"title\"]\nassert \"Статус реализации: **\"+record[\"status\"]+\"**\" in text\nassert \"Непосредственная зависимость ровно **\"+record[\"dependencies\"][0]+\"**.\" in text\nassert \"FR: **\"+\", \".join(record[\"requirements\"])+\"**.\" in text\nassert record[\"capabilities\"]==[] and record[\"auditCriteria\"]==[]\nassert \"`capabilities: []`\" in text and \"`auditCriteria: []`\" in text\nassert all(s in text for s in record[\"acceptance\"])\nassert all(k in text for k in [\"`decisionGate: true`\",\"`explicitLaterAuthorization: true`\",\"`authorized: false`\",\"`implementationAuthorized: false`\",\"`autoStart: false`\"])\nwrites=re.findall(r\"^\\| `(release/messagebox/[^\\n`]+)` \\|\",text,re.M)\nassert writes==record[\"writeScope\"],writes\nlinks=re.findall(r\"\\[[^\\]]+\\]\\(([^)]+)\\)\",text)\nfor link in links:\n    assert \"://\" not in link\n    path=(task.parent/link.split(\"#\",1)[0]).resolve()\n    assert path.is_file(),str(path)\n    assert path.is_relative_to(root),str(path)\nassert not [t[\"id\"] for t in data[\"tasks\"] if \"MB4-100\" in t[\"dependencies\"]]\nassert not any(line!=line.rstrip() for line in text.splitlines())\nassert text.endswith(\"\\n\")\nbaseline=base/\"description-run/baseline/tasks/MB4-100.md\"\nassert hashlib.sha256(baseline.read_bytes()).hexdigest()==\"f9e325f52fedc0663b1401c75311ce856f6cf6d445119cf63d2c8a8f2d9d7c48\"\nfor rel in record[\"writeScope\"]:\n    assert not (root/\"prog\"/rel).exists()\nprint(json.dumps({\"status\":\"PASS\",\"headings\":headings,\"immutableFields\":\"ID/title/status/dependencies/requirements/capabilities/auditCriteria preserved\",\"acceptanceCriteriaPreserved\":len(record[\"acceptance\"]),\"lateAuthorizationGate\":\"preserved\",\"markdownLinksResolved\":len(links),\"futureWritePaths\":writes,\"futureArtifactsCreated\":False,\"registrySha256Unchanged\":hashlib.sha256(registry.read_bytes()).hexdigest(),\"baselineSha256\":hashlib.sha256(baseline.read_bytes()).hexdigest(),\"artifactSha256\":hashlib.sha256(task.read_bytes()).hexdigest(),\"lines\":len(text.splitlines()),\"utf8Bytes\":len(task.read_bytes())},ensure_ascii=False))\nPY'",
+      "exitCode": 0,
+      "result": {
+        "status": "PASS",
+        "headings": [
+          "Goal",
+          "Scope",
+          "Constraints",
+          "Done when"
+        ],
+        "immutableFields": "ID/title/status/dependencies/requirements/capabilities/auditCriteria preserved",
+        "acceptanceCriteriaPreserved": 3,
+        "lateAuthorizationGate": "preserved",
+        "markdownLinksResolved": 8,
+        "futureWritePaths": [
+          "release/messagebox/cutover-log.md",
+          "release/messagebox/reconciliation.json",
+          "release/messagebox/observation.md"
+        ],
+        "futureArtifactsCreated": false,
+        "registrySha256Unchanged": "95f65fea9b8c47c44611cc5f4d17d28ec50dddabd6fe9d4de0a9d518c93e1068",
+        "baselineSha256": "f9e325f52fedc0663b1401c75311ce856f6cf6d445119cf63d2c8a8f2d9d7c48",
+        "artifactSha256": "a0a662cf740980e6f5c536d20c2d3814151fb5dabe5562dcab14309e782f975d",
+        "lines": 135,
+        "utf8Bytes": 30154
+      }
+    },
+    {
+      "name": "git_whitespace",
+      "status": "PASS",
+      "command": "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && git -C prog diff --check -- memory/plans/0067-messagebox-v4/tasks/MB4-100.md'",
+      "exitCode": 0,
+      "details": "Пустой output. Дополнительно inline Python проверил trailing whitespace и финальный newline самого документа, включая untracked content."
+    },
+    {
+      "name": "future_execution",
+      "status": "NOT_RUN",
+      "details": "Продуктовый код, runtime, сервисы, Docker/DB, тесты, миграция, providers/live traffic, cutover/rollback, установки и commit/push не запускались. Три future WRITE paths не созданы."
+    },
+    {
+      "name": "result_json_readback_and_hash",
+      "status": "PASS",
+      "details": "JSON повторно прочитан; обязательные поля, два разрешённых changedFiles, requested model/effort, not_available attestation, host/cwd, SHA-256 taskfile и неизменённого tasks.json проверены на local через SSH."
+    }
+  ],
+  "limitations": [
+    "Разрешена только детализация описания. MB4-100 сохраняет planned и отдельное позднее authorization gate; реализация/cutover не разрешены.",
+    "Четыре будущих входных файла release bundle MB4-099, три будущих отчёта MB4-100, migration-policy/rehearsal и verification-harness.md отсутствуют; точные операционные команды и resources сейчас не подтверждены.",
+    "D07/D08/D10 и применимые D02/D03/D12/D13 не утверждены этим описанием. Окно, RPO/RTO, численные thresholds, роли smoke, origins и обработка V4-only сущностей требуют утверждённых входов.",
+    "Root the-playbook-v3.md и the-playbook-v3.1.md отсутствуют; brief явно допускает текущую документационную работу при DRAFT.",
+    "У task нет assigned capabilities/auditCriteria и прямых downstream dependencies. Общие upstream release evidence обязательны и не подменены новым аудитом.",
+    "Фактическая модель/effort не аттестованы; requested gpt-6-astra/ultra указаны без утверждения фактического runtime."
+  ],
+  "proposals": [
+    "Формат трёх будущих отчётов уточнён как proposal: chronological cutover journal, reconciliation по tenant/account/entity, observation с thresholds и owner acceptance; публичный JSON/API контракт не установлен.",
+    "Точный поздний authorization record должен связать approved release/runbook с ресурсами, окном, разрешёнными effects, stop/go и rollback/containment после новых writes.",
+    "Исходная формулировка 'обе iframe роли' сохранена дословно и раскрыта как проверка прав в обоих iframe режимах по будущей утверждённой ролевой матрице; новые роли не вводятся."
+  ]
+}

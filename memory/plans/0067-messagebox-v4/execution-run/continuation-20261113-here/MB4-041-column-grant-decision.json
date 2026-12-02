@@ -1,0 +1,37 @@
+{
+  "task": "MB4-041",
+  "authority": "Coordinator least-privilege technical amendment; sourcegate unchanged",
+  "inventoryWriter": "root only at future serializedG",
+  "existingPrivileges": [
+    "SELECT",
+    "INSERT"
+  ],
+  "columnUpdateOnly": {
+    "messaging.send_attempts": [
+      "status",
+      "updated_at",
+      "revision",
+      "native_identity_fingerprint",
+      "external_id",
+      "failure_reason",
+      "retryable",
+      "has_conflict",
+      "delivery_note",
+      "projection_digest"
+    ],
+    "messaging.outgoing_outbox": [
+      "current_attempt_id",
+      "updated_at"
+    ]
+  },
+  "newObservationPrivileges": [
+    "SELECT",
+    "INSERT"
+  ],
+  "noBroadUpdate": true,
+  "toolingVerified": {
+    "generate.mjs": "schema accepts updateColumns, exact old/new securityChanges; emits GRANT UPDATE(column list)",
+    "migrate.mjs": "verifies updateColumns actual ACL"
+  },
+  "notAuthorized": "No inventory edit/generation/runtime now; agent source scope remains exact9."
+}

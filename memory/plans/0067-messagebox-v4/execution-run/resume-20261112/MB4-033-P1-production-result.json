@@ -1,0 +1,256 @@
+{
+  "task": "MB4-033",
+  "status": "P1_PRODUCTION_DOMAIN_INTEGRATED_63_PASS",
+  "at": "2026-11-12T09:43:26.975924+00:00",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "authorization": {
+    "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-033-P1-production-go.json",
+    "sha256": "aa812afdd9cbd79f53182ea2b169e4bb71650b49c01f99365b38d76038ff9ce0",
+    "bytes": 3075
+  },
+  "sourceStage": {
+    "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-033-phone-codec-stage-result.json",
+    "sha256": "8b10dbfc5d77469ef083699a2242c8c4ca688e7824cbe7f50343edd41209d329",
+    "bytes": 27129
+  },
+  "changedPaths": [
+    {
+      "path": "prog/apps/api/src/modules/messaging/domain/contact-json.decoder.ts",
+      "sha256": "248faca49434f0953708523be92288a8bb6396ebfc1bd94cdef7c77609e13489",
+      "bytes": 4787
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/domain/contact-json.encoder.ts",
+      "sha256": "ae7b4d920221bbc08d2e6a2026c3a2ead54e2124962664bd5975080e9b0ff835",
+      "bytes": 2837
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/domain/contact-phones.codec.spec.ts",
+      "sha256": "fbf90efce6fa737d24c9f68c6be09fe3f93fe6db1c182b363284fffb69f9a9b4",
+      "bytes": 11510
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/domain/contact.entity.ts",
+      "sha256": "cb4d407f51af3613c0cb23936d832e65e486c1e775d6fcc6a42ec0e92a62d2ae",
+      "bytes": 3012
+    },
+    {
+      "path": "prog/apps/api/test/fixtures/contact-phone-parity.json",
+      "sha256": "a1a61f483565294118cca91e5aad13c736088537bb2bfa2b77760146fe962c2b",
+      "bytes": 27248
+    }
+  ],
+  "implementation": {
+    "typeOwner": "contact-json.decoder.ts owns recursive ContactJson/ContactJsonObject/ContactPhones including private signed64 bigint. contact.entity.ts imports/reexports same types so every prior typeimport remains valid. Encoder imports these types only; decoder does not import encoder. No duplicate type definitions or runtime cycle.",
+    "entity": "Contact.create and restore call shared safe copyContactJson; deep copy/freeze and bigint bounds/Unicode/raw-wrapper validation unified. TypeError validation from helper maps to owning InvalidContactError; identity/name logic and public snapshots unchanged.",
+    "exactAdoption": "Decoder/encoder bytes and31-case frozen JSON fixture remain byte-identical to accepted staging. Spec retains same31+25 boundaries and independent lexical-number comparison, changes fixture import to native fs validated data load and adds7 actual entity regressions.",
+    "fixtureLoad": "Domain test reads named datafixture with node:fs/newURL; validates unknown records/strings, no forbidden cross-module code imports, no zod/framework dependency in domain. Source strings remain data and unchanged. Other request fields stay existing presentation DTO authority.",
+    "newEntityProofs": [
+      "Create copies/freeze exact signed64 phones before caller nested mutation",
+      "Restore independently copies bigint and preserves stored name",
+      "Both create/restore own InvalidContactError for signed64 overflow on each side, native rawJSON, nonfinite and malformed Unicode"
+    ]
+  },
+  "verification": {
+    "apiCheck": {
+      "command": "make -C prog mb4-api-check",
+      "attempt": 1,
+      "exit": 0,
+      "productionTypes": "PASS",
+      "testTypes": "PASS",
+      "strictLint": "PASS",
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-033/resume-20261112-p1/api-check-1.log",
+        "sha256": "4815ec82a48ba6be9e8c1dfdc5c82545aff048f04d9f29857a389867450b136c",
+        "bytes": 1575
+      }
+    },
+    "format": [
+      "make -C prog mb4-file-format F=apps/api/src/modules/messaging/domain/contact.entity.ts",
+      "make -C prog mb4-file-format F=apps/api/src/modules/messaging/domain/contact-phones.codec.spec.ts"
+    ],
+    "test": {
+      "command": "make -C prog test F=apps/api/src/modules/messaging/domain/contact-phones.codec.spec.ts TASK_ID=MB4-033 RUN_ID=resume-p1-domain-20261112-1 SEED=MB4-D10-1",
+      "attempt": 1,
+      "selected": 63,
+      "executed": 63,
+      "passed": 63,
+      "failed": 0,
+      "skipped": 0,
+      "exit": 0,
+      "sourceDrift": [],
+      "genuinePackageIntegration": true,
+      "summary": {
+        "path": "prog/.cache/messagebox-v4/MB4-033/resume-p1-domain-20261112-1/summary.json",
+        "sha256": "5f721c42302f5b4469915ef9587096e3ea3a6fe7becc1527650433a63fa9bc1c",
+        "bytes": 4294
+      },
+      "inventory": {
+        "path": "prog/.cache/messagebox-v4/MB4-033/resume-p1-domain-20261112-1/selection.json",
+        "sha256": "7257862d87c3333f2968965337731d938ec196cf2d04ca6cabad07b6c02e127c",
+        "bytes": 13661
+      },
+      "rawResults": {
+        "path": "prog/.cache/messagebox-v4/MB4-033/resume-p1-domain-20261112-1/results.json",
+        "sha256": "741abcda2bef2206f355e9fccec03e6960bb779f30e15a1dac745ed384a284d3",
+        "bytes": 18204
+      }
+    },
+    "limits": {
+      "physicalLines": {
+        "prog/apps/api/src/modules/messaging/domain/contact-json.decoder.ts": 148,
+        "prog/apps/api/src/modules/messaging/domain/contact-json.encoder.ts": 78,
+        "prog/apps/api/src/modules/messaging/domain/contact-phones.codec.spec.ts": 257,
+        "prog/apps/api/src/modules/messaging/domain/contact.entity.ts": 94,
+        "prog/apps/api/test/fixtures/contact-phone-parity.json": 40
+      },
+      "fileLimit": 300,
+      "functionLimit": 50,
+      "complexityLimit": 10,
+      "noSuppressions": true
+    },
+    "pinChecks": {
+      "baselineFiles": 886,
+      "currentFiles": 890,
+      "changedExisting": [
+        "prog/apps/api/src/modules/messaging/domain/contact.entity.ts"
+      ],
+      "newExact": [
+        "prog/apps/api/src/modules/messaging/domain/contact-json.decoder.ts",
+        "prog/apps/api/src/modules/messaging/domain/contact-json.encoder.ts",
+        "prog/apps/api/src/modules/messaging/domain/contact-phones.codec.spec.ts",
+        "prog/apps/api/test/fixtures/contact-phone-parity.json"
+      ],
+      "unexpected": [],
+      "changedAndNewCount": 5,
+      "runtimeOwnSourceDrift": [],
+      "runnerSourceDrift": [],
+      "declaredRunnerSourceFiles": 8,
+      "configPins": {
+        "vitest.config.ts": "08e5cc6302860b00888afba7250170f44ee6a5ad58bb8228baa20f88533f5119",
+        "pnpm-lock.yaml": "8cfaf7db374337887f5cec9608998bcce749cf78fe9ae611d5a4cb19eaa22a21",
+        "package.json": "39868d384a3d813ca97ca7e384e7aac81cb59233b135a4aafe28cff0057ec347",
+        "apps/api/vitest.config.ts": "606f2b7202e08022ddb5b3896a1b83a6a6400987dfbd495068cea3a0ee6c5789",
+        "pnpm-workspace.yaml": "ef697a27d58111f1ea3158ab920dfa1bca03de75fe924ba07fe872bd93c2dcda",
+        "Makefile": "5789ed6a42711ea181e2420374c2d794b2c2657d07516d90b9758ffa930f43e6",
+        "apps/api/package.json": "d0dc854857983d666f5d8a12961d3ee36dcf9bb0f53385f0901f707e3952f4dc",
+        "apps/api/tsconfig.json": "5cd30d9d83ebebd1d01b907bc913c15fa56718389bab87eee3d32a2f00dae950",
+        "apps/api/tsconfig.test.json": "08d1ccf7d822d0de361fb72e74cfc0f5ab559cedd78d1ede6d6f4250ed769cd3"
+      }
+    }
+  },
+  "runtime": {
+    "node": "v26.13.0",
+    "vitest": "5.0.5",
+    "execution": "Existing approved Make/Docker tools only. Unit runner removes DATABASE_URL from child env. API production/test tsc and ESLint; source Vitest only. No DB/provider/network app calls; no API build performed, no compiled dist change.",
+    "artifactsOnlyLocal": "All logs/pins/diffs/rawresults in own cache on local; no VM artifacts/copies/auth transfer. Existing unrelated fixture containers preserved; Compose orphan warnings observed, no cleanup of nonowned resources."
+  },
+  "history": {
+    "P1CheckAttempts": 1,
+    "P1CheckFailures": 0,
+    "P1TestAttempts": 1,
+    "P1TestFailures": 0,
+    "priorStageQualityFailures": 2,
+    "priorStageTestPasses": [
+      54,
+      56
+    ],
+    "priorPHPMeasurement": "31 cases measured; seven production differences remain unresolved until P2-P4; preserved original raw evidence.",
+    "priorN2AndHistoricalTests": "Not rerun. All earlier failures/results preserved."
+  },
+  "remainingOwn": "P1 domain only accepted for rootreview. No package/lock/main/controller/persistence/cursor/N3 edits. P2 field-only SQL and cursor, P3 typed parser/presenter/exact dependencies, P4 real rawHTTP/DB lossless proof and N3 details remain. Current API dist not rebuilt intentionally per GO; no production/HTTP parityPASS claimed.",
+  "memory": "Coordinator shared metadata untouched; own report only.",
+  "artifactRefs": [
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-033/resume-20261112-p1/api-check-1.log",
+      "sha256": "4815ec82a48ba6be9e8c1dfdc5c82545aff048f04d9f29857a389867450b136c",
+      "bytes": 1575
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-033/resume-20261112-p1/contact.entity.before.ts",
+      "sha256": "0a5e4d7ae0ebbabe1d344c6760b81d89f7708906399e149d1f5134e3d076b38d",
+      "bytes": 4591
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-033/resume-20261112-p1/contact.entity.p1.diff",
+      "sha256": "d6fd525bd2b165dbcaba4a290ed5b5e931f33c05d8afe8c1cb07562f85c22d15",
+      "bytes": 3124
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-033/resume-20261112-p1/domain-test-1.log",
+      "sha256": "a4b2d0884d42526ae53ac20c050fdcbec7f2475416b053d2acdb98d43367b2fd",
+      "bytes": 4522
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-033/resume-20261112-p1/format-entity.log",
+      "sha256": "af31ea53130f33560034b39b87a3cbf4207407d492284a0776f0cc5b5973d642",
+      "bytes": 706
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-033/resume-20261112-p1/format-spec.log",
+      "sha256": "0cdaa5720845e5b147a22c5433b6cce08e213ecf24a0b4e53eb23ba569ca2c8a",
+      "bytes": 718
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-033/resume-20261112-p1/runtime-source-pins.json",
+      "sha256": "1ffcaa9f536a133e288c087bde6fce945003d138455394123e8cac7077d9f864",
+      "bytes": 946
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-033/resume-20261112-p1/source-after.json",
+      "sha256": "d14d17975de5e26566db960dc1b05c08dba4e72827a6aa2c7561e425aec60d81",
+      "bytes": 167471
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-033/resume-20261112-p1/source-before.json",
+      "sha256": "fe30675efa4b5232c73b611e722987c6c4105846cd9ec3c9e6482e21210ea2c7",
+      "bytes": 166713
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-033/resume-20261112-p1/source-paths.json",
+      "sha256": "97e0dd3a30fecb9ed3f647e6cbd2a72699d0c33fdbebc67be207dab3e2ca924c",
+      "bytes": 349
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-033/resume-p1-domain-20261112-1/results.json",
+      "sha256": "741abcda2bef2206f355e9fccec03e6960bb779f30e15a1dac745ed384a284d3",
+      "bytes": 18204
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-033/resume-p1-domain-20261112-1/run-manifest.json",
+      "sha256": "4d0e1666218ed9d23f7db637557678a9a9355a56eb21e68dbd12b21dcef61e73",
+      "bytes": 3945
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-033/resume-p1-domain-20261112-1/selection.json",
+      "sha256": "7257862d87c3333f2968965337731d938ec196cf2d04ca6cabad07b6c02e127c",
+      "bytes": 13661
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-033/resume-p1-domain-20261112-1/selection.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-033/resume-p1-domain-20261112-1/selection.stdout.log",
+      "sha256": "843142cd8837a8c074196e94054d249aac61dc92fcecbd30fe4adc72d739d512",
+      "bytes": 12968
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-033/resume-p1-domain-20261112-1/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-033/resume-p1-domain-20261112-1/stdout.log",
+      "sha256": "25fa7dc4228df970dd50000730ffc5d20f8139e7eadc97bf826745024cb68def",
+      "bytes": 104
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-033/resume-p1-domain-20261112-1/summary.json",
+      "sha256": "5f721c42302f5b4469915ef9587096e3ea3a6fe7becc1527650433a63fa9bc1c",
+      "bytes": 4294
+    }
+  ]
+}

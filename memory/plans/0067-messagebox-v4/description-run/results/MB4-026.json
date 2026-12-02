@@ -1,0 +1,162 @@
+{
+  "taskId": "MB4-026",
+  "authorAgent": "/root/describe_mb4_026",
+  "requestedModel": "gpt-6-astra",
+  "requestedEffort": "ultra",
+  "actualModelAttestation": "not_available",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "changedFiles": [
+    "prog/memory/plans/0067-messagebox-v4/tasks/MB4-026.md",
+    "prog/memory/plans/0067-messagebox-v4/description-run/results/MB4-026.json"
+  ],
+  "artifactSha256": {
+    "tasks/MB4-026.md": "4439e3b0dafaef18019bf6869dcd7ff8a5f870e7703f2927a76c7b2b4a79c73a"
+  },
+  "baselineTaskSha256": "cb7a34491cdf4645340177bf28cc5311c2833ebc6d4b4108d568b1997ac04988",
+  "registrySha256": "95f65fea9b8c47c44611cc5f4d17d28ec50dddabd6fe9d4de0a9d518c93e1068",
+  "checks": [
+    {
+      "name": "required_sections",
+      "status": "PASS",
+      "details": [
+        "Goal",
+        "Scope",
+        "Constraints",
+        "Done when"
+      ]
+    },
+    {
+      "name": "identity_title_status",
+      "status": "PASS",
+      "details": {
+        "id": "MB4-026",
+        "status": "planned"
+      }
+    },
+    {
+      "name": "direct_dependencies",
+      "status": "PASS",
+      "details": [
+        "MB4-005",
+        "MB4-019",
+        "MB4-021",
+        "MB4-025"
+      ]
+    },
+    {
+      "name": "requirements",
+      "status": "PASS",
+      "details": [
+        "FR-002",
+        "FR-026"
+      ]
+    },
+    {
+      "name": "capabilities",
+      "status": "PASS",
+      "details": [
+        "BE-001",
+        "INT-003",
+        "OPS-014",
+        "QA-001",
+        "UI-001"
+      ]
+    },
+    {
+      "name": "audit_criteria_verbatim",
+      "status": "PASS",
+      "details": {
+        "preserved": [
+          "BE-001",
+          "INT-003",
+          "OPS-014",
+          "QA-001",
+          "UI-001"
+        ],
+        "missing": []
+      }
+    },
+    {
+      "name": "future_write_scope_exact",
+      "status": "PASS",
+      "details": {
+        "paths": 14,
+        "matches_registry_order": true
+      }
+    },
+    {
+      "name": "milestones_10_4",
+      "status": "PASS",
+      "details": {
+        "A": 10,
+        "B": 4
+      }
+    },
+    {
+      "name": "markdown_links",
+      "status": "PASS",
+      "details": {
+        "checked": 14,
+        "broken": []
+      }
+    },
+    {
+      "name": "registry_unchanged",
+      "status": "PASS",
+      "details": "95f65fea9b8c47c44611cc5f4d17d28ec50dddabd6fe9d4de0a9d518c93e1068"
+    },
+    {
+      "name": "document_whitespace",
+      "status": "PASS",
+      "details": {
+        "trailing_whitespace_lines": [],
+        "final_newline": true
+      }
+    },
+    {
+      "name": "future_commands_ssh_local_only",
+      "status": "PASS",
+      "details": {
+        "commands": [
+          "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -C prog SHELL=/bin/sh check'",
+          "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -C prog SHELL=/bin/sh db-generate name=mb4-026'",
+          "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -C prog SHELL=/bin/sh db-migrate'",
+          "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -C prog SHELL=/bin/sh test F=apps/api/test/integration/local-auth.spec.ts'"
+        ],
+        "execution": "NOT RUN"
+      }
+    },
+    {
+      "name": "scoped_git_diff_whitespace",
+      "status": "PASS",
+      "command": "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && git -C prog diff --check -- memory/plans/0067-messagebox-v4/tasks/MB4-026.md'",
+      "exitCode": 0,
+      "details": "Дополнительно inline Python проверил trailing whitespace/final newline, включая untracked документ."
+    }
+  ],
+  "verificationScope": "Документы только; hostname/pwd и применимые актуальные AGENTS прочитаны через SSH. Реализация и продуктовые тесты НЕ запускались.",
+  "limitations": [
+    "D02/D03/D13 открыты: tenant/email/multi-membership, logout/revoke-all/password change/reset, точные auth contracts и transaction/revision механизм не утверждены автором.",
+    "apps, API integration spec, verification-harness.md и decision artifacts MB4-005 отсутствуют; Makefile пока задаёт Bash. Требуются MB4-015/MB4-021 и prerequisites перед будущими командами.",
+    "UI-001 и transport-wide revoke сохраняют совместные obligations MB4-068/027/029/082; серверный prerequisite и поздняя сквозная приёмка разделены без добавления обратных dependencies.",
+    "Запрос logout, не достигший сервера, не доказывает серверный отзыв; немедленная локальная очистка UI и подтверждённый revoke проверяются отдельно по согласованной D03 policy.",
+    "the-playbook-v3.md и the-playbook-v3.1.md в target ROOT отсутствуют; onboarding/Superpowers не запускались.",
+    "Состояние продукта planned; runtime/DB/browser/live/cutover проверки NOT RUN. V3 raw source в этой сессии не открывался: сохранены свидетельства статического аудита."
+  ],
+  "proposals": [
+    "Точные method/path/DTO/error codes и cookie/CSRF transport согласовать через MB4-019 и решения MB4-005, не считать текущий текст wire-контрактом.",
+    "Механизм tenant resolution, concurrent session policy, atomic limiter и revoke ordering реализовать только по approved D02/D03/D13 без выбора за владельца.",
+    "При отсутствии новых persisted данных после MB4-025 доказать переиспользование owning schema и сообщить координатору расхождение с schema-owning scope, не создавать пустые миграции.",
+    "Имена browser/WS/media/call verification targets должен предоставить MB4-021; сейчас не выдуманы."
+  ],
+  "commandIncidents": [
+    {
+      "step": "initial batched read",
+      "exitCode": 2,
+      "cause": "ошибка shell quoting heredoc до чтения запрошенных материалов",
+      "recovery": "исправленный quoted remote command выполнен через SSH с exit 0",
+      "projectFilesReadOrWrittenOnCli": false
+    }
+  ]
+}

@@ -1,0 +1,257 @@
+{
+  "task": "MB4-020",
+  "stage": "finite identity terminal executor extension",
+  "status": "EXECUTOR_STAGE_IMPLEMENTED_VERIFIED_READY_FOR_025_026",
+  "foundationTaskStatus": "Previously accepted full own foundation remains done; no task status change or reset.",
+  "stageComplete": true,
+  "owning025026AcceptanceComplete": false,
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "sshHost": "taskstree-local",
+  "agent": "/root/ssh_mb4_020",
+  "createdAt": "2026-11-11T17:27:10.483345+00:00",
+  "execution": {
+    "allProjectActions": "direct SSH local",
+    "shell": "/bin/sh",
+    "login": false,
+    "runtime": "Make/Docker only",
+    "vmProjectWork": false,
+    "authTransferred": false,
+    "extraSandbox": false,
+    "commits": false,
+    "liveProviderTraffic": false,
+    "cutover": false
+  },
+  "source": [
+    {
+      "path": "prog/apps/api/src/platform/database/identity-terminal-mutation.ts",
+      "sha256": "198231745f5c9bedd0f08c0bdf14ca8c6468924139fe73d330c10d09c5059051",
+      "lines": 15
+    },
+    {
+      "path": "prog/apps/api/src/platform/database/identity-terminal-mutation.adapter.ts",
+      "sha256": "516c1855ec6937b96fc0a2552890d33317280925fec608b0146ab804ad859b84",
+      "lines": 157
+    },
+    {
+      "path": "prog/apps/api/src/platform/database/database.module.ts",
+      "sha256": "e85bb81720a80c7d38403ce77c1dba74770404e25312e0c6c116389bb292bf7f",
+      "lines": 297
+    },
+    {
+      "path": "prog/apps/api/test/fixtures/identity-terminal-mutation.ts",
+      "sha256": "ceaf942baf23bbde37bde3ed179c97989d37bf1334ea59b4f2fbc608bbe36500",
+      "lines": 138
+    },
+    {
+      "path": "prog/apps/api/test/integration/identity-terminal-mutation.spec.ts",
+      "sha256": "c43746051da28009dcc5a9a4a2e074963673b97e5bfdb0699d2ec61deb1d37cb",
+      "lines": 266
+    },
+    {
+      "path": "prog/apps/api/test/integration/identity-terminal-mutation-fault.spec.ts",
+      "sha256": "8d4d17810c19ecd86e7574d50bf631d7d65549388a3dd61af1ff805810df1eaa",
+      "lines": 219
+    }
+  ],
+  "protectedUnchangedInputs": [
+    {
+      "path": "prog/apps/api/src/platform/database/local-session-termination.ts",
+      "sha256": "7194035195ce191a9f1c510d0a5121563af93dbe77cba4b41168fd92c07d297e",
+      "matchesApprovedInput": true
+    },
+    {
+      "path": "prog/apps/api/src/platform/database/local-session-termination.adapter.ts",
+      "sha256": "70395d8c30f609e28a1fcc5487ee6e5688e93dedbd0aa015447d79e6115d5a42",
+      "matchesApprovedInput": true
+    },
+    {
+      "path": "prog/apps/api/src/platform/database/transaction-runner.adapter.ts",
+      "sha256": "665f5e761b3e39dda9b936c30de126c524fe081661ea422b4117b2a9e024d05b",
+      "matchesApprovedInput": true
+    },
+    {
+      "path": "prog/apps/api/src/platform/database/transaction.ts",
+      "sha256": "d6a33ea56e0611e3786422c21034930be261e51701514b7bc788d9c5dc32eb6f",
+      "matchesApprovedInput": true
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/infrastructure/persistence/local-auth.table.ts",
+      "sha256": "b0db46c1c6efa99f2a775088cb9cb6ca76e06d63b6405108a13b8daed1d98ca8",
+      "matchesApprovedInput": true
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/infrastructure/persistence/drizzle-local-auth.repository.ts",
+      "sha256": "ad3f5d77826afd0e43e84f6d79911ab44d51cab85d1a0267dfeb918998519c41",
+      "matchesApprovedInput": true
+    }
+  ],
+  "contract": {
+    "publicPort": "#platform/database/identity-terminal-mutation",
+    "types": [
+      "IdentityTerminalMutationWorkflow",
+      "IdentityTerminalMutationRegistration",
+      "IdentityTerminalMutationPort"
+    ],
+    "exports": "DatabaseModule exports port and registration only; pinned registry and private technical adapter remain internal.",
+    "oneShot": "Non-null object claimed synchronously in private WeakSet before resolve/await. Claims never removed. Duplicate rejection cannot finish active first invocation.",
+    "binding": "Freeze initial tenant/actor and runtime-string lowercase hex64 digest; resolve/digest stay equal at each verifier boundary; same live scope and exact X rank10 tenant-authority fence enforced, childActive denied.",
+    "transaction": "Dedicated private runner/admission; terminate and exact original digest transaction-local only; single default attempt, no caller SQL/callback/revisions or retries.",
+    "cleanup": "Synchronous finish once for each claimed invocation with a registered owner, including resolve failure; missing registration fails before checkout. Verifier active capability deleted before finish. finish/logging exceptions cannot alter commit/error classification; diagnostics constant only.",
+    "outcome": "Void resolves only after acknowledged COMMIT; definite COMMIT rejection rolls back; ACK-loss stays CommitUnknownError with no replay. Original runner semantics unchanged."
+  },
+  "checks": [
+    {
+      "runId": "ssh_terminal_main_final",
+      "file": "apps/api/test/integration/identity-terminal-mutation.spec.ts",
+      "selectedCases": 24,
+      "executedCases": 24,
+      "passedCases": 24,
+      "failedCases": 0,
+      "skippedCases": 0,
+      "status": "PASS",
+      "sourceDrift": [],
+      "currentSourceHashCount": 139,
+      "currentSourceHashMismatches": []
+    },
+    {
+      "runId": "ssh_terminal_fault_final",
+      "file": "apps/api/test/integration/identity-terminal-mutation-fault.spec.ts",
+      "selectedCases": 8,
+      "executedCases": 8,
+      "passedCases": 8,
+      "failedCases": 0,
+      "skippedCases": 0,
+      "status": "PASS",
+      "sourceDrift": [],
+      "currentSourceHashCount": 139,
+      "currentSourceHashMismatches": []
+    }
+  ],
+  "quality": {
+    "productionTypes": "PASS",
+    "testTypes": "PASS",
+    "wholeApiLint": "PASS",
+    "productionBuild": "PASS",
+    "maxLines": "PASS"
+  },
+  "commands": [
+    "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -C prog test F=apps/api/test/integration/identity-terminal-mutation.spec.ts TASK_ID=MB4-020 RUN_ID=ssh_terminal_main_final SEED=MB4-D10-1'",
+    "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -C prog test F=apps/api/test/integration/identity-terminal-mutation-fault.spec.ts TASK_ID=MB4-020 RUN_ID=ssh_terminal_fault_final SEED=MB4-D10-1'",
+    "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -C prog mb4-api-check'",
+    "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -C prog mb4-api-build'",
+    "make -C prog mb4-file-format F=<each owned file>, through direct SSH local"
+  ],
+  "fixture": {
+    "marker": "messagebox-synthetic-database-v1",
+    "runId": "mb4020_20261109_2225",
+    "database": "mb4_synthetic_verify",
+    "admission": "Existing openDatabaseFixture(generated) verifies exact generated receipt, database identity and nonprivileged role; no other volumes created/changed.",
+    "cleanup": "Seeded synthetic tenants/sessions cleaned by existing LocalAuthFixture.close; temp deferred table transaction-local only."
+  },
+  "coverage": [
+    "Actual current session UPDATE plus technical membership effect commit atomically on same backend.",
+    "Real application-role RLS own digest update only; sibling same-tenant token and foreign tenant unchanged by broad SQL; terminate INSERT with original digest denied; WITH CHECK token swap denied; ordinary runner session update denied.",
+    "Pinned registration, missing registration before checkout, malformed/forged/nonobject/coercible nonstring digest and changed tenant/actor/digest denied.",
+    "Concurrent duplicate and spent intent fail without finishing first invocation or second checkout; closed/child-active/actor-mismatch/expired scopes fail; successful scope closes and reused connection has no action/digest/tenant state.",
+    "Execute/final owning verifier failures rollback both effects. Actual deferred unique COMMIT rejection is DatabaseError23505 known rollback with one attempt.",
+    "Actual committed DB change plus injected ACK loss is CommitUnknownError with no replay even if cleanup throws.",
+    "Cleanup errors cannot mask original error or acknowledged success; logger errors also cannot alter either outcome.",
+    "Abort while owning action awaits retires intent, rolls back, and denies late continuation writes/reacquired authority."
+  ],
+  "attemptHistory": {
+    "preservedPriorHistory": true,
+    "environmentAttempt": "main-1 rejected by synthetic runner seed guard before collection; corrected to actual admitted MB4-D10-1, no guard changed.",
+    "qualityFailures": [
+      "api-check-1:9 test-only lint errors (exported return types, void callback forms).",
+      "api-check-2:over-specific test helper PgRaw versus generic QueryResult annotation.",
+      "api-check-3:TS4111 on test helper record.pid index signature."
+    ],
+    "afterThree": "Stopped and asked coordinator. Explicit GO for exactly optional element-access fix and one final API quality attempt; no history reset.",
+    "finalQuality": "api-check-final exit0.",
+    "runtime": "22 preliminary cases then24+8 after guard additions; final24+8 rerun only because helper source hash changed."
+  },
+  "limitations": [
+    "Fake registered workflow proves technical executor boundary only. It is not production025/026 self-mutation acceptance.",
+    "025 must implement owned opaque phase/receipt,027 permission and022 audit;026 must implement original session proof/CSRF and exact terminal rowVersion/revoked poststate plus finish cleanup.",
+    "Compiled login/password/disable/role HTTP/cookie recovery, sole-owner/concurrent-owner barriers and actual name-only owning semantics remain025/026.",
+    "Direct copied/absent-fence/substituted-scope verifier injection is not exposed by public port; no claim those distinct adversarial paths were separately executed. Existing unchanged scope foundation remains accepted.",
+    "No runtime Nest root launch with a registered production terminal workflow in this stage; DI compiles/builds and production registration is intentionally absent/fail-closed pending owning composition.",
+    "Prior full foundation/activation/termination checks not blanket repeated because their inputs remain unchanged."
+  ],
+  "artifacts": [
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-020/ssh_terminal_main_final/summary.json",
+      "sha256": "7cd25d850dacdbbd36af345ed5b321bb151c89eb9f6d3fdd0b205c4857fa2a58"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-020/ssh_terminal_main_final/results.json",
+      "sha256": "c158b2605c1e4b51aad8e288fa733d6846cf752aeef230b6bf341943009937b3"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-020/ssh_terminal_main_final/run-manifest.json",
+      "sha256": "bfdcdcfee313b02bca392c350d4ac9481ecd4abb822ef4fea4b4ee22288725d2"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-020/ssh_terminal_main_final/selection.json",
+      "sha256": "b27ef732fa930517fe84dc07f7e50f97257c570d086d34b60e02091a8334f0b9"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-020/ssh_terminal_main_final/stdout.log",
+      "sha256": "0a08a15db689ea8520a90f95cc4d7fcda38505b3e2ea4791ad2148eede87716f"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-020/ssh_terminal_main_final/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-020/ssh_terminal_fault_final/summary.json",
+      "sha256": "96a206e337252749c29fef4a9dc3f636090f6958983d10d917021ac9cc3b0e69"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-020/ssh_terminal_fault_final/results.json",
+      "sha256": "6c5e79393bb69debdd4f9df652e6e718ac60c254ea7fdb837bd8b7b2ab7e983f"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-020/ssh_terminal_fault_final/run-manifest.json",
+      "sha256": "df4d258ab55477fbe18e5a6621dd1c56a1bd4edeb8bfc0377f16d781d3bc61a9"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-020/ssh_terminal_fault_final/selection.json",
+      "sha256": "cbd0103440cfbfc603fd405c6b4781dd74fe67008cf5fe5b0b7e72dc7fa88eda"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-020/ssh_terminal_fault_final/stdout.log",
+      "sha256": "7950742a42e1ca0ac2f2b9eb547ab98db0a61d42fd80a356976a1d06cb0647a4"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-020/ssh_terminal_fault_final/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-020/ssh-resume-20261111/api-check-final.log",
+      "sha256": "0b9dd2c22742b1a173a8a08918e0cc89db0530485f8fc476f89bf706435e3d1d"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-020/ssh-resume-20261111/api-build.log",
+      "sha256": "c0943ecb4e933a26c99311363ed95552ec96f83823036c4909d229c74db92bc7"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-020/ssh-resume-20261111/api-check-1.log",
+      "sha256": "d75dbd0faca1129cef874d467bdacbab2f1db8b72ad284c24790a19ab78d034b"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-020/ssh-resume-20261111/api-check-2.log",
+      "sha256": "fff2a9b1fb1b050b0112d03443b57ea4907803460a2a95d51dad95adc7bdf574"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-020/ssh-resume-20261111/api-check-3.log",
+      "sha256": "cfb71a076c9b41d0371e53e02d3f82340a74e11f6c2f8dfacf4c13d412541810"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-020/ssh-resume-20261111/main-1.log",
+      "sha256": "8b3fbf2a7a1265337563e5347a1af73b4c1ee4ff1ae73d1ca6da00a81f45a60e"
+    }
+  ],
+  "handoff": "Source/runtime work complete and released to coordinator after report; shared registry/dashboard/status unchanged by this agent."
+}

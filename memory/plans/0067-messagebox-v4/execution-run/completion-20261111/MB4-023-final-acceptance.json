@@ -1,0 +1,115 @@
+{
+  "task": "MB4-023",
+  "status": "READY_FOR_FULL_OWN_SCOPE_ACCEPTANCE",
+  "fullTaskAcceptance": true,
+  "acceptanceScope": "Workspace lifecycle persistence owning scope; not full end-to-end INT-001, provider/UI parity, or full024 task.",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "sshHost": "taskstree-local",
+  "shell": "/bin/sh",
+  "login": false,
+  "finalFollowup": "Read-only linkage plus own report write; no runtime/source changes or repeats.",
+  "criteria": [
+    {
+      "criterion": "A/B positive",
+      "status": "covered_own_scope",
+      "evidence": "023 DB12+HTTP10 namespace/stable identity;024 current11 real provisioning; new canary distinguishes synthetic companiesA/B."
+    },
+    {
+      "criterion": "Suspend positive",
+      "status": "covered_own_scope",
+      "evidence": "023 currentHTTP suspend/resume; actual authenticated tenant denied after commit, B active, stable namespace, one successful audit."
+    },
+    {
+      "criterion": "Cross-tenant/role negative",
+      "status": "covered_own_scope",
+      "evidence": "023 currentDB actual owner/tenant_admin/manager/supervisor denied platform GET/PATCH; currentHTTP grant revocation and bearer overlays denied."
+    },
+    {
+      "criterion": "Retry/partial provision",
+      "status": "covered_own_scope",
+      "evidence": "024 current11 exact owning matrix atomic owner/membership/Access publication; failed owner creation rolls all back; retry retains durable IDs;023 DB provisioning inaccessible."
+    },
+    {
+      "criterion": "Lost-response retry",
+      "status": "covered_own_scope",
+      "evidence": "023 currentHTTP no-op keeps revision/audit, stale expected version409;024 discarded response stable replay."
+    },
+    {
+      "criterion": "Concurrent transitions",
+      "status": "covered_own_scope",
+      "evidence": "023 currentHTTP barrier-start requests yield200+409 and one audit; current024 identical provision concurrent single owner."
+    },
+    {
+      "criterion": "Suspend vs operation",
+      "status": "covered_own_scope",
+      "evidence": "023 finalfault5 actual acquired=false T10exclusive marker while admitted shared operation held; release then suspend commit then deny new activity."
+    },
+    {
+      "criterion": "Fault/rollback",
+      "status": "covered_own_scope",
+      "evidence": "023 finalfault5 actual save22012 rollback; recoverable diagnostic22012 isolates INSERT while business commits; fatal unknown audit failure outer rollback. Safe503 body."
+    },
+    {
+      "criterion": "V3 regression owning scope",
+      "status": "covered_own_scope",
+      "evidence": "Synthetic companyA/B distinct immutable workspace identity/namespace; retained composite constraints through020 exact catalog; own users/contact/session/credentials canaries preserved. Real import and downstream full resource consumers excluded by task split."
+    },
+    {
+      "criterion": "No clone/no purge owning scope",
+      "status": "covered_own_scope",
+      "evidence": "023 seeded nonempty A before actualB provision; existing contact/user/session/password-credential fingerprints unchanged before/afterB+suspendA; B has only its own owner credential and no contact/session. Messages/provider authorizations remain downstream resource owners, no fabricated coverage."
+    },
+    {
+      "criterion": "Wiring/contracts/migrations",
+      "status": "covered_own_scope",
+      "evidence": "Current compiled AppModule real route/auth/permissions/repository and source/dist closure;023 DTO whitelist and authority rejection;020 all55schema pins plus14migration no-op exact evidence."
+    }
+  ],
+  "remainingOwn": [],
+  "currentCases": {
+    "ownNewFaultBarrierCanaries": 5,
+    "ownDb": 12,
+    "ownPlatformHttp": 10,
+    "ownTotal": 27,
+    "consumed024Provisioning": 11
+  },
+  "mechanicalValidation": {
+    "proof024Hash": "036e8d58d36d9cee54e1645c2d620367d768bbe4c141d67d8cc9cc6b4d0bb3df",
+    "proof024ArtifactReferences": 8,
+    "artifactMismatches": [],
+    "current024SnapshotFiles": 771,
+    "current024SourceDrift": [],
+    "ownChangedChecksArtifactsMismatches": [],
+    "schemaPins": 55,
+    "schemaPinDrift": []
+  },
+  "quality": "Own result retains actual API build/types/test-types/wholeAPI lint PASS and final scoped typed lint; no changed code this followup.",
+  "history": "Initial and repeated runtime/lint outcomes retained in prior023 result without overwriting.023 result remains original immutable linkage input for024.",
+  "boundaries": [
+    "024 accepted11case foundation artifact consumed without claiming its remaining restart/post-owner/grant race/full task done.",
+    "Full INT-001 consumers025/029/030/resource features and platformUI remain owning downstream tasks; no reverse fullfeature gate on023.",
+    "Current nonempty noClone proof covers existing contacts/users/local-auth/password credentials only. Provider/messages are not claimed tested.",
+    "Real V3 migration/cutover, live traffic, provider logout/authorization tests not performed."
+  ],
+  "runtimeLease": "Released and remains released",
+  "memory": "Only MB4-023-final-acceptance.json; shared registry/status coordinator-owned.",
+  "evidence": [
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/completion-20261111/MB4-023-result.json",
+      "sha256": "f7893866c24bf4d3e514310f5da4f17e3d53f717ab13eb026d5775fe8db0d02b"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/completion-20261111/MB4-024-current-proof.json",
+      "sha256": "036e8d58d36d9cee54e1645c2d620367d768bbe4c141d67d8cc9cc6b4d0bb3df"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/completion-20261111/MB4-022-result.json",
+      "sha256": "62f47037f4d3c0e291b0cb933cb884aa7ed9da77b656dee51640f9ea31c8dcc0"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/continuation-20261111/MB4-020-schema-runtime-result.json",
+      "sha256": "14853ae1b6b0a486c7ec929c9782aaa267b99d3058240daf03d7dc6835e56faa"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+# 0054 — Public city restoration and geography transport
+
+Status: accepted (coordinator approval, 2026-11-03).
+
+Restore a public city selection from its opaque provider ID through an additive read API. Only an exact existing canonical city snapshot or an authoritative provider lookup may supply the city; never sign names, regions or timezones from URL parameters. Validate Russia and IANA timezone using the existing city policy. Provider details may re-encode IDs and classify an accepted city as an administrative county. Use details only to obtain a canonical search name, then run the existing cities-only geocoding search and require the exact requested opaque ID with resultType city. Sign that geocoding city. Reserve the existing budget separately for each provider call; never invent a new settlement category policy. Keep selection tokens out of URLs and browser persistence. Reuse public geography budgets, concurrency, abort and no-store behavior.
+
+The existing host-network geography egress now connects directly to its existing allowlisted Geoapify hosts on TCP 443. Evidence: the API bridge cannot reach the provider directly, the host can, and the former SOCKS listener on 127.0.0.1:18086 is absent. TLS remains end-to-end between the API and Geoapify. Preserve the exact two-host allowlist, Unix socket mode 0600, 16-connection cap and 10/15-second timeouts. No API credentials, application origin, database or business policy changes are needed.

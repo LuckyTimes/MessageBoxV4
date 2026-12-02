@@ -1,0 +1,162 @@
+{
+  "taskId": "MB4-033",
+  "status": "READ_ONLY_PROPOSAL_AWAITING_COORDINATOR_DECISION",
+  "agent": "/root/ssh_mb4_033",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "sshHost": "taskstree-local",
+  "recordedAt": "2026-11-11T17:18:20.502100+00:00",
+  "lease": "No source/runtime lease.020 owns current runtime.Only this own proposal written.",
+  "recovery": "Rechecked hostname/pwd and current /home/vladimir/AGENTS.md,prog/AGENTS.md before resumed planning; no runtime/tests executed.",
+  "availablePorts": [
+    {
+      "port": "AccessFacade.resolveCurrentContext + AccessReadFacade.create/revalidate",
+      "scope": "Exported public #modules/access; opaque same-scope read plan with current tenant/actor/revisions/account/group intersections. No mutation authority."
+    },
+    {
+      "port": "CreateContactOperation.execute(scope,proof,StagedContactInput)",
+      "scope": "Messaging internal existing finite create stage, no nested runner; uses real ContactGroupGrantFacade, ContactRepository and AuditFacade; suitable for037 same-transaction composition once wrapper validates original proof/input."
+    },
+    {
+      "port": "ContactRepository.find(scope,id) / DrizzleContactRepository",
+      "scope": "Exists internal; requires rank10 shared authority scope but does not itself apply current subject ACL. Must not export as an authorized contact finder."
+    },
+    {
+      "port": "PostgresContactListRepository.snapshot",
+      "scope": "Existing single SQL joins subjects+contacts and aggregates all same-subject identities under approved subject ACL, trusted clock and pre/post read-plan revalidation. Full list only; no single-ID query."
+    },
+    {
+      "port": "DialogSessionRepository.load + DrizzleDialogSessionsRepository",
+      "scope": "Existing035 internal subject/active responsibility/conversation-account proof producer. Not registered in MessagingModule. Its multi-query load requires caller subject lock; not a snapshot detail DTO."
+    },
+    {
+      "port": "SessionResourceAuthorityFacade",
+      "scope": "Public Access facade supports start/takeover/close/mark_read mutation purposes and replay. No read-only contact/details purpose; do not misuse mutation permission to expose owner."
+    },
+    {
+      "port": "HistoryCursorCodec",
+      "scope": "038 cursor codec exists internally; no history visibility summary/repository port verified. Cursor context is not historical ACL evidence."
+    }
+  ],
+  "missingPorts": [
+    "Messaging public index currently exports MessagingModule only; ContactFacade absent.",
+    "No reviewed public/current-subject details read port that returns permitted responsibility and history explanation.",
+    "No full ContactFacade minimum-card same-scope compose contract exported to037/054.",
+    "MessageBoxContactIdentity contains four fields only; no channel kind/account/conversation namespace key in HTTP DTO.",
+    "MessagingModule does not wire existing035 session repository; no assumption that partial classes prove production composition."
+  ],
+  "stages": [
+    {
+      "id": "033-N1",
+      "goal": "Close3provider namespace and coherent identity SQL evidence without production change",
+      "writePaths": [
+        "prog/apps/api/test/integration/contacts-list.spec.ts"
+      ],
+      "runtime": "One targeted file, approved dedicated synthetic database and real access/DB runner. No source/config/schema changes.",
+      "cases": [
+        "Telegram/WhatsApp/MAX identities all rendered through existing four-field DTO on same subject; raw extra private fields removed.",
+        "Same external peer ID across different account UUIDs remains two conversation rows; equal username/phone across different contacts never merges.",
+        "Same account+external ID rejected by real unique constraint; different account+same external ID admitted; other tenant same external ID remains hidden.",
+        "One writer transaction atomically changes contact display name and multiple conversation identities; controlled uncommitted read returns old name+all old identities, then committed read returns new name+all new identities; no mixed tuple.",
+        "Identity/name change between pages invalidates current cursor visible fingerprint using existing operation/cursor; original unchanged continuation remains accepted."
+      ],
+      "boundary": "SQL projection and namespace semantics only; synthetic identities do not prove native provider behavior. Single-statement MVCC coherence is code+DB evidence, not an assertion that an arbitrary reader was paused inside its SQL statement."
+    },
+    {
+      "id": "033-N2",
+      "goal": "Expose minimal finite same-scope contact facade consumed by037, without waiting full037",
+      "proposedPaths": [
+        "prog/apps/api/src/modules/messaging/application/contact.facade.ts",
+        "prog/apps/api/src/modules/messaging/application/current-contact.facade.ts",
+        "prog/apps/api/src/modules/messaging/infrastructure/persistence/contact-card.query.ts",
+        "prog/apps/api/src/modules/messaging/infrastructure/persistence/contact-list.query.ts",
+        "prog/apps/api/src/modules/messaging/messaging.module.ts",
+        "prog/apps/api/src/modules/messaging/index.ts",
+        "prog/apps/api/test/integration/contact-facade.spec.ts"
+      ],
+      "interfaceProposal": [
+        "abstract ContactFacade.find(scope:TransactionScope,plan:unknown,contactId:string):Promise<ContactCard|null>; only real opaque read plans accepted. ContactCard has id,displayName,phones,subjectVersion; authorized current subject membership, no identities/history/owner granted by this card.",
+        "abstract ContactFacade.create(scope:TransactionScope,proof:unknown,input:{contactId,displayName,phones,groupId?,correlationId}):Promise<ContactCard>; internal workflow ID is UUID generated before transaction by owning workflow, never a tenant/role grant. Caller preplans rank10S and rank30X on contactId.033 wrapper derives actual binding from original proof; generates auditId/time; delegates existing CreateContactOperation in same scope. No nested transaction/independent commit.",
+        "One SQL card query filters requested UUID + tenant + kind + same approved currentSubjectAccess predicate, then validates projection. Reuse existing SQL helper rather than copy ACL. Missing/inaccessible/foreign contact all produce null for reviewed consumer mapping. Same-scope proof/plan/lock revalidation remains mandatory."
+      ],
+      "approvalNeeded": [
+        "Exact DTO spelling/null-versus-domain-denial policy with037 consumer.",
+        "Whether035/037 remain strictly internal Messaging consumers per accepted D13; index export only if actual external consumer needs it.",
+        "Scope7files exceeds generic5file threshold but is explicitly enumerated here for coordinator approval."
+      ],
+      "checks": [
+        "Cross tenant/closed scope/copied plan denial; no contact data from raw UUID alone.",
+        "Successful create under correct preplanned subject lock; missing lock fails before writes.",
+        "Outer bind-like stage failure rolls back created subject/contact/audit; outer success commits all.",
+        "Existing contact lookup does not grant mutation/history authority."
+      ]
+    },
+    {
+      "id": "033-N3",
+      "goal": "Agree small read-only details stage across035/037/038; independent of their full Done",
+      "writePaths": "None until exact contract decision; request scoped coowner review first.",
+      "contractProposal": [
+        "035 approves ContactResponsibilitySummary with state none|active, and owner/group identifiers only when approved current-contact read policy permits; no implicit session creation/claim. Source is035-owned active responsibility snapshot, under same preplanned rank30 shared/exclusive subject fence.",
+        "037 approves channel references from actual conversations scoped by tenant+subject: safe conversationId/accountId namespace, messenger and kind direct|group|channel|unknown. Rebind must increment subject version/dialogGeneration and invalidate stale details/cursors. No phone-based inference.",
+        "038 approves a fixed HistoryVisibilitySummary that explains current-and-historical ACL boundaries rather than promising full history; proposed source semantics policy=current-and-historical-v1 plus hasAdditionalHistoricalRestrictions=true, not fabricated counts/timestamps or all-history boolean.",
+        "033 composes an internal ContactDetailsSnapshot only after each owner signs exact finite semantics. HTTP additive schema/route and071 presentation are separate explicit subsequent scope; do not alter current four-field list identities automatically."
+      ],
+      "notAFullTaskGate": "035/037/038 need approve only data provenance, fields and scoped lock/revision contract; do not require their full runtime acceptance before033-N1/N2."
+    }
+  ],
+  "limits": [
+    "No source/runtime changes in this planning turn.",
+    "Full033 not declared Done; downstream071 browser evidence remains owned071.",
+    "No external source project read needed for these stages; rawPHP compatibility evidence remains separate bounded work."
+  ],
+  "inputHashes": [
+    {
+      "path": "prog/apps/api/src/modules/messaging/index.ts",
+      "sha256": "e48f8082aa59ee8a40acb1dc12bd0a5c9b5772c29214964b8fe9e47be8ef03c7"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/messaging.module.ts",
+      "sha256": "8b072848320fff38d3b9dd4e3ea95532c7d6c77c1583211352f4bc22f9c37584"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/contact.repository.ts",
+      "sha256": "f929f0140a3c4476163cea12f85d9fca8ef33df3a1d51f1cd350b510e5947dc3"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/create-contact.operation.ts",
+      "sha256": "ad74550b312770926826242bb87062afd9c36a44d0be988626add77452b5db51"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/list-contacts.operation.ts",
+      "sha256": "d1574c959859a928d2744f44c04d87ffd686f4777c0b6ecc3a951325cb9ae837"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/infrastructure/persistence/contact-list.query.ts",
+      "sha256": "68e485627cabc2313daab326e33b08ad8f77aa4d5facf79d2b44ca44fea82b8a"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/infrastructure/persistence/conversations.table.ts",
+      "sha256": "8c29cd533d2274ba8b6dd5263110070833e1f14fe8a1f6a0aae30d342ce0966d"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/dialog-session.repository.ts",
+      "sha256": "53ae8bfb5f7eff1cd285871256f795ec5ed6c7bf6e0e773a90e5b198ca585aa2"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/history.ts",
+      "sha256": "68217c3ed4cd80164497510efc6679c8e248ab9b7fa22aff1953191f91d7bee7"
+    },
+    {
+      "path": "prog/apps/api/src/modules/access/application/access-read-plan.ts",
+      "sha256": "537b7612fee6e87abd84f3280b5e66afbfafe2690aad1ffeea66a8f4418a1330"
+    },
+    {
+      "path": "prog/apps/api/src/modules/access/application/session-resource-authority.ts",
+      "sha256": "7cc8cc353809a7935780fa80a2a70d697d7c4179f90b34d24af1de47bd9f487f"
+    },
+    {
+      "path": "prog/packages/contracts/src/messagebox/contacts.ts",
+      "sha256": "323c290a6111efee4959e1ae5afcd4a94759cb8d07b71e5ae402f336d37e45d2"
+    }
+  ]
+}

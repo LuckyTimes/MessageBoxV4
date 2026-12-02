@@ -1,0 +1,327 @@
+{
+  "taskId": "MB4-007",
+  "decisionId": "D05",
+  "revision": "D05-r3",
+  "outcome": "completed_with_limitations",
+  "status": "Accepted — delegated technical acceptance",
+  "decisionAccepted": true,
+  "authorization": {
+    "source": "prog/memory/plans/0067-messagebox-v4/execution-run/brief.md",
+    "routineTechnicalDecisionDelegated": true,
+    "decisionAuthor": "MB4-007 executor",
+    "individualOwnerRevisionApprovalClaimed": false
+  },
+  "execution": {
+    "host": "vladimir-CompName",
+    "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+    "sshHost": "taskstree-local",
+    "shell": "/bin/sh",
+    "login": false,
+    "requestedModel": "gpt-6-astra",
+    "requestedReasoning": "ultra",
+    "actualModelAttestation": "not_available",
+    "attemptLimit": 3,
+    "attemptsUsed": 1,
+    "failedAcceptanceChecks": 0,
+    "productCommandsRun": false,
+    "sourceDirectlyRead": false,
+    "sameTaskFinalizationFollowup": 1
+  },
+  "summary": "D05-r3 accepted by delegated supervisor after exact D12-r4/D02-r4 consumption; X1–X5 retained, operation-specific call listing/control/cleanup and timing semantics explicit.",
+  "changedFiles": [
+    {
+      "path": "prog/memory/decisions/0067-messagebox-transport.md",
+      "sha256": "938e58a5e558975ac5b3a6e69ef1cc2f225bca31340b651f034c81593ae3f553",
+      "bytes": 14101,
+      "lines": 96
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/decision-records/transport.md",
+      "sha256": "68fe2f79b07c4e008b08495bfe7827f53d6ab05293d65e7c0c00e9bbdd7d80c4",
+      "bytes": 42456,
+      "lines": 261
+    }
+  ],
+  "dependencyStatus": {
+    "ready": true,
+    "required": [
+      "MB4-002",
+      "MB4-004"
+    ],
+    "consumedFinalInputs": [
+      {
+        "taskId": "MB4-002",
+        "revision": "D12-r4",
+        "status": "accepted_delegated_technical",
+        "finalizedConsumed": true,
+        "artifacts": {
+          "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-002.json": "b5b8ba7ddfca045bb4cde21e33d63402a575aed18e606086c66821d21d6afa1a",
+          "prog/memory/decisions/0067-messagebox-parity-decisions.md": "9b67c342b46007ae5f0bc0a2eb5b1c709bea3fba87192dd2bf0fbc1afbbe5b08",
+          "prog/memory/plans/0067-messagebox-v4/decision-records/parity-decisions.md": "504c8548134572f5359bfa251125f19ddd29296c48b8d01f12b1f8596909a91a"
+        }
+      },
+      {
+        "taskId": "MB4-004",
+        "revision": "MB4-004-r4",
+        "status": "accepted_delegated_technical",
+        "finalizedConsumed": true,
+        "artifacts": {
+          "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-004.json": "a580e1f097a01130f8483b323e9d6991bf48402ec6d8df0b27fcbd6d253746df",
+          "prog/memory/decisions/0067-messagebox-role-scope.md": "383bf5362f963bcecd4424a7a24ea6acb8ac69f8838d17a23530f8056cd87da0",
+          "prog/memory/plans/0067-messagebox-v4/decision-records/role-scope.md": "0ceedf568586e599b30a2a9711d6d83713bb9c129900b90713c88078d708a29b"
+        }
+      }
+    ]
+  },
+  "traceability": {
+    "requirements": [
+      "FR-006",
+      "FR-007",
+      "FR-010",
+      "FR-025"
+    ],
+    "audit": {
+      "INT-013": "T6/T7; ticket/consume/revoke/lease/audio acceptance; timelines4–6",
+      "TARGET-006": "X1–X5; T1–T8 and proxy topology; alternatives and explicit rule wiring handoff",
+      "UI-043": "T2/T3/E; freshness/manual refresh/unknown outcome and late-response cleanup"
+    },
+    "runtimeEvidence": "NOT_RUN",
+    "featureExceptions": []
+  },
+  "verification": {
+    "documentResult": "PASS",
+    "productResult": "NOT_RUN",
+    "command": "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && python3 - <<'\\''PY'\\''\nfrom pathlib import Path\nimport hashlib,json,re,subprocess,datetime\nroot=Path(\"prog\")\nrp=root/\"memory/plans/0067-messagebox-v4/execution-run/results/MB4-007.json\"\nr=json.loads(rp.read_text())\ndocs=[Path(x[\"path\"]) for x in r[\"changedFiles\"]]\nchecks=[];links_count=0\nfor p in docs:\n t=p.read_text(encoding=\"utf-8\")\n assert t.endswith(\"\\n\") and all(line.rstrip()==line for line in t.splitlines()),str(p)\n assert \"D05-r3\" in t and \"Accepted — delegated technical acceptance\" in t\n assert hashlib.sha256(p.read_bytes()).hexdigest()==r[\"artifactSha256\"][str(p)],str(p)\n for link in re.findall(r\"(?<!!)\\[[^\\]]*\\]\\(([^)]+)\\)\",t):\n  if \"://\" not in link and not link.startswith(\"#\"):\n   assert (p.parent/link.split(\"#\")[0]).is_file(),(str(p),link)\n   links_count+=1\nchecks.append({\"name\":\"final UTF-8/EOF/whitespace including untracked and all local links\",\"result\":\"PASS\",\"localLinks\":links_count})\nm=docs[1].read_text();a=docs[0].read_text()\nassert r[\"artifactSha256\"][str(docs[1])] in a\nfor i in range(1,9):assert \"| T\"+str(i)+\" \" in m\nfor i in range(1,6):assert \"| X\"+str(i)+\" \" in a\nfor x in [\"T6-LIST\",\"T6-VIEW\",\"T6-ACQUIRE\",\"T6-CONTROL\",\"T6-CLEANUP\"]:assert \"| \"+x+\":\" in m\nfor x in [\"INT-013\",\"TARGET-006\",\"UI-043\"]:assert x in m\nfor x in [\"MB4-009\",\"MB4-011\",\"MB4-012\",\"MB4-013\",\"MB4-019\",\"MB4-053\",\"MB4-058\",\"MB4-063\",\"MB4-084\"]:assert x in m\nassert \"Five seconds is **not** a guaranteed maximum revoke delay.\" in m\nassert \"selected-empty\" in m and \"NULL\" in m and \"does not require own responsibility/sendAllowed\" in a\nchecks.append({\"name\":\"8 transports,5 exceptions,5 precise call subactions,3 audit mappings,9 consumers and timer clarification\",\"result\":\"PASS\"})\nfor dep in r[\"dependencyStatus\"][\"consumedFinalInputs\"]:\n assert dep[\"finalizedConsumed\"] and dep[\"status\"]==\"accepted_delegated_technical\"\n for name,h in dep[\"artifacts\"].items():assert hashlib.sha256(Path(name).read_bytes()).hexdigest()==h,name\n resultPath=next(p for p in dep[\"artifacts\"] if p.endswith(\".json\"))\n d=json.loads(Path(resultPath).read_text())\n assert d[\"decision\"][\"status\"]==\"accepted_delegated_technical\" and d[\"revision\"]==dep[\"revision\"]\n fields=d.get(\"artifactSha256\") or {p:v[\"sha256\"] for p,v in d[\"artifacts\"].items()}\n for name,h in fields.items():assert dep[\"artifacts\"][name]==h,name\nchecks.append({\"name\":\"six exact finalized D12-r4/D02-r4 hashes, status and embedded artifact pins\",\"result\":\"PASS\"})\nfor old in r[\"revisionHistory\"][-1][\"artifacts\"]:\n p=Path(old[\"path\"])\n assert hashlib.sha256(p.read_bytes()[:old[\"bytes\"]]).hexdigest()==old[\"sha256\"],str(p)\nchecks.append({\"name\":\"complete reviewed D05-r2 prefixes retained append-only\",\"result\":\"PASS\"})\nregistry=json.loads((root/\"memory/plans/0067-messagebox-v4/tasks.json\").read_text())\ntask=next(t for t in registry[\"tasks\"] if t[\"id\"]==\"MB4-007\")\nassert task[\"dependencies\"]==[\"MB4-002\",\"MB4-004\"]\nassert set(task[\"capabilities\"])=={\"INT-013\",\"TARGET-006\",\"UI-043\"}\nassert set(task[\"requirements\"])=={\"FR-006\",\"FR-007\",\"FR-010\",\"FR-025\"}\nassert task[\"scope\"]==[str(p.relative_to(root)) for p in docs]\nassert r[\"decision\"][\"ownerSignature\"] is None and r[\"supervisorAcceptance\"][\"conditionFulfilled\"]\nchecks.append({\"name\":\"unchanged task scope/traceability and actual delegated acceptance provenance\",\"result\":\"PASS\"})\ncmd=[\"git\",\"-C\",\"prog\",\"diff\",\"--check\",\"--\",\"memory/decisions/0067-messagebox-transport.md\",\"memory/plans/0067-messagebox-v4/decision-records/transport.md\"]\np=subprocess.run(cmd,capture_output=True,text=True)\nassert p.returncode==0,p.stdout+p.stderr\nchecks.append({\"name\":\"targeted git diff --check plus direct untracked validation\",\"result\":\"PASS\",\"argv\":cmd})\nr[\"outcome\"]=\"completed_with_limitations\"\nr[\"verification\"][\"documentResult\"]=\"PASS\"\nr[\"verification\"][\"productResult\"]=\"NOT_RUN\"\nr[\"verification\"][\"checks\"]=checks\nr[\"verification\"][\"substantiveReview\"]=\"PASS_DOCUMENT_ONLY: D12 ACL-001–015 and final D02 G/H/O/Q/F/Call distinctions reconciled; same X1–X5; no5s revoke guarantee; no new owner-only gates.\"\nr[\"verifiedAt\"]=datetime.datetime.now(datetime.timezone.utc).isoformat()\nrp.write_text(json.dumps(r,ensure_ascii=False,indent=2)+\"\\n\",encoding=\"utf-8\")\nprint(json.dumps({\"result\":\"PASS\",\"revision\":r[\"revision\"],\"outcome\":r[\"outcome\"],\"checks\":checks,\"artifacts\":r[\"artifactSha256\"],\"resultSha256\":hashlib.sha256(rp.read_bytes()).hexdigest(),\"runtime\":\"NOT_RUN\"},ensure_ascii=False))\nPY'",
+    "shell": "/bin/sh",
+    "login": false,
+    "checks": [
+      {
+        "name": "final UTF-8/EOF/whitespace including untracked and all local links",
+        "result": "PASS",
+        "localLinks": 19
+      },
+      {
+        "name": "8 transports,5 exceptions,5 precise call subactions,3 audit mappings,9 consumers and timer clarification",
+        "result": "PASS"
+      },
+      {
+        "name": "six exact finalized D12-r4/D02-r4 hashes, status and embedded artifact pins",
+        "result": "PASS"
+      },
+      {
+        "name": "complete reviewed D05-r2 prefixes retained append-only",
+        "result": "PASS"
+      },
+      {
+        "name": "unchanged task scope/traceability and actual delegated acceptance provenance",
+        "result": "PASS"
+      },
+      {
+        "name": "targeted git diff --check plus direct untracked validation",
+        "result": "PASS",
+        "argv": [
+          "git",
+          "-C",
+          "prog",
+          "diff",
+          "--check",
+          "--",
+          "memory/decisions/0067-messagebox-transport.md",
+          "memory/plans/0067-messagebox-v4/decision-records/transport.md"
+        ]
+      }
+    ],
+    "substantiveReview": "PASS_DOCUMENT_ONLY: D12 ACL-001–015 and final D02 G/H/O/Q/F/Call distinctions reconciled; same X1–X5; no5s revoke guarantee; no new owner-only gates."
+  },
+  "limitations": [
+    "Document decision only; no product/runtime/browser/native/provider/migration or live audio evidence.",
+    "No source read by MB4-007; exact source facts consumed via accepted D12-r4/D02-r4 and stored audits.",
+    "D09 pins, D10 budgets, D13 transactional mechanism, MB4-019 schemas and explicit shared-rule wiring remain downstream/coordinator work.",
+    "Legacy timer values are separate mechanisms, not measured end-to-end revoke SLA; 5-second renewal is not5-second revoke guarantee.",
+    "the-playbook-v3.md and the-playbook-v3.1.md absent at target root; not substituted.",
+    "Shared registry/status/dashboard/plan/rules untouched; no commit/push, cleanup, live sends, production actions or cutover."
+  ],
+  "nextStep": "MB4-007 document decision complete. Coordinator may publish actual task status; downstream consumers use D05-r3 subject to their own dependencies. No next task started.",
+  "recordedAt": "2026-11-09T16:31:59.553775+00:00",
+  "preparationVerification": {
+    "documentResult": "PASS",
+    "productResult": "NOT_RUN",
+    "checks": [
+      {
+        "kind": "document_structural",
+        "command": "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && python3 - <<'\\''PY'\\''\nfrom pathlib import Path\nimport json,hashlib,re\nroot=Path(\"prog\")\npaths=[root/\"memory/decisions/0067-messagebox-transport.md\",root/\"memory/plans/0067-messagebox-v4/decision-records/transport.md\"]\nartifacts=[]\nfor p in paths:\n s=p.read_text()\n assert s.endswith(\"\\n\")\n assert all(line.rstrip()==line for line in s.splitlines()), str(p)\n links=re.findall(r\"(?<!!)\\[[^\\]]*\\]\\(([^)]+)\\)\",s)\n for link in links:\n  if \"://\" not in link and not link.startswith(\"#\"):\n   assert (p.parent/link.split(\"#\")[0]).is_file(), (str(p),link)\n assert \"D05-r1\" in s and \"prepared_waiting_dependencies\" in s\n artifacts.append({\"path\":str(p),\"sha256\":hashlib.sha256(p.read_bytes()).hexdigest(),\"lines\":len(s.splitlines()),\"localLinksChecked\":len(links)})\nassert artifacts[1][\"sha256\"] in paths[0].read_text()\nr=paths[1].read_text()\nfor token in [\"| T1 \",\"| T2 \",\"| T3 \",\"| T4 \",\"| T5 \",\"| T6 \",\"| T7 \",\"| T8 \",\"INT-013\",\"TARGET-006\",\"UI-043\",\"MB4-009\",\"MB4-011\",\"MB4-012\",\"MB4-013\",\"MB4-019\",\"MB4-053\",\"MB4-058\",\"MB4-063\",\"MB4-084\"]:\n assert token in r,token\nassert all(\"| X\"+str(i)+\" \" in paths[0].read_text() for i in range(1,6))\ndata=json.loads((root/\"memory/plans/0067-messagebox-v4/tasks.json\").read_text())\nt=next(t for t in data[\"tasks\"] if t[\"id\"]==\"MB4-007\")\nassert t[\"dependencies\"]==[\"MB4-002\",\"MB4-004\"]\nassert t[\"capabilities\"]==[\"INT-013\",\"TARGET-006\",\"UI-043\"]\nassert t[\"requirements\"]==[\"FR-006\",\"FR-007\",\"FR-010\",\"FR-025\"]\nassert t[\"scope\"]==[str(p.relative_to(root)) for p in paths]\ndependencies=[]\nfor name in [\"memory/decisions/0067-messagebox-parity-decisions.md\",\"memory/plans/0067-messagebox-v4/decision-records/parity-decisions.md\",\"memory/decisions/0067-messagebox-role-scope.md\",\"memory/plans/0067-messagebox-v4/decision-records/role-scope.md\"]:\n p=root/name\n dependencies.append({\"path\":str(p),\"exists\":p.exists(),\"sha256\":hashlib.sha256(p.read_bytes()).hexdigest() if p.exists() else None,\"finalizedConsumed\":False})\nsources=[]\nfor name in [\"01-ui\",\"02-backend\",\"03-connectors\",\"04-integration-security\",\"06-target-prog\",\"07-acceptance\"]:\n p=root/\"memory/plans/0067-messagebox-v4/audit\"/(name+\".md\")\n sources.append({\"path\":str(p),\"sha256\":hashlib.sha256(p.read_bytes()).hexdigest()})\nprint(json.dumps({\"result\":\"PASS\",\"documents\":artifacts,\"dependenciesObserved\":dependencies,\"auditInputs\":sources,\"checks\":[\"untracked content whitespace and newline\",\"12 local links resolve\",\"same D05-r1 status and companion SHA256 binding\",\"8 transports and 5 scoped exceptions\",\"required audit and immediate-consumer coverage\",\"exact registry dependency/requirements/capability/write scope\"],\"runtime\":\"NOT_RUN\"},ensure_ascii=False))\nPY'",
+        "result": "PASS",
+        "details": [
+          "untracked content whitespace and newline",
+          "12 local links resolve",
+          "same D05-r1 status and companion SHA256 binding",
+          "8 transports and 5 scoped exceptions",
+          "required audit and immediate-consumer coverage",
+          "exact registry dependency/requirements/capability/write scope"
+        ]
+      },
+      {
+        "kind": "tracked_whitespace",
+        "command": "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && git -C prog diff --check -- memory/decisions/0067-messagebox-transport.md memory/plans/0067-messagebox-v4/decision-records/transport.md'",
+        "result": "PASS",
+        "exitCode": 0,
+        "note": "New documents also checked by direct-content validator; git diff alone omits untracked files."
+      },
+      {
+        "kind": "semantic_review",
+        "result": "PASS_FOR_PREPARATION",
+        "details": "Eight surfaces; five exceptions; principal/channel binding; all required audits; commit/delivery/consume/revoke timelines; explicit draft D02 upload vs send refinement; physical audio and live readiness not claimed."
+      }
+    ],
+    "auditInputs": [
+      {
+        "path": "prog/memory/plans/0067-messagebox-v4/audit/01-ui.md",
+        "sha256": "b07fab98729fe3a064186af489f65d2ddc220f01ac3b4e54d1eb94f0c39e1744"
+      },
+      {
+        "path": "prog/memory/plans/0067-messagebox-v4/audit/02-backend.md",
+        "sha256": "5e375bf74adc409146efeb4df5814255ba04cf82c39658a7b34e61a413c62805"
+      },
+      {
+        "path": "prog/memory/plans/0067-messagebox-v4/audit/03-connectors.md",
+        "sha256": "d61b49feeb946cf9416dac86af7a8b5f2134c198e46299827d8feaadec830618"
+      },
+      {
+        "path": "prog/memory/plans/0067-messagebox-v4/audit/04-integration-security.md",
+        "sha256": "3d05d94408e05f2246bc2a7cbce259c5d703e9e2140e00141570f0582b657490"
+      },
+      {
+        "path": "prog/memory/plans/0067-messagebox-v4/audit/06-target-prog.md",
+        "sha256": "07013ec42e66b62c8fb14764ebc9d8ed454ff268043652299a7c6736641dede7"
+      },
+      {
+        "path": "prog/memory/plans/0067-messagebox-v4/audit/07-acceptance.md",
+        "sha256": "733eb436688e849412c7341e75c13ab46bdf6e59dca6fd1016ae351ccae77f68"
+      }
+    ]
+  },
+  "preparationDependencyStatus": {
+    "ready": false,
+    "required": [
+      "MB4-002",
+      "MB4-004"
+    ],
+    "consumedFinalInputs": [],
+    "reviewedProposals": [
+      {
+        "taskId": "MB4-002",
+        "revision": "D12-r1",
+        "adrSha256": "9a28c2ea08cfdb06f12dcaeea85d0597b7deac47995ae0044fb8fac484d918a4",
+        "matrixSha256": "0c522ec7f8197528c32f70bc8a255caea9119aa8d05663fc1e64ad8f2f2d6307"
+      },
+      {
+        "taskId": "MB4-004",
+        "revision": "MB4-004-r2",
+        "contentReview": "Policies explicitly summarized in companion section 11",
+        "exactImmutableRevisionConsumed": false,
+        "observedAfterSectionRead": {
+          "adrSha256": "77717a8cfbab9752a85b8813b6411ba5048ab2dc583bcc52457f3d66c3c7fb90",
+          "matrixSha256": "dd71be36a7352caf2a1374367828db3a77fe39faedd9b498cd63a87fd250fcd2"
+        },
+        "note": "Concurrent upstream edits; hashes are observations, not proof every byte was reread"
+      }
+    ],
+    "observedOnLastCheck": [
+      {
+        "path": "prog/memory/decisions/0067-messagebox-parity-decisions.md",
+        "exists": true,
+        "sha256": "839e45022d5896d662e29d13672ab0347d6f37de77e4591070d979d936784b6f",
+        "finalizedConsumed": false
+      },
+      {
+        "path": "prog/memory/plans/0067-messagebox-v4/decision-records/parity-decisions.md",
+        "exists": true,
+        "sha256": "5a89b841f62fc55126348aaeb2318874fd2985c07e9d735fdd5380f2fdb966b5",
+        "finalizedConsumed": false
+      },
+      {
+        "path": "prog/memory/decisions/0067-messagebox-role-scope.md",
+        "exists": true,
+        "sha256": "77717a8cfbab9752a85b8813b6411ba5048ab2dc583bcc52457f3d66c3c7fb90",
+        "finalizedConsumed": false
+      },
+      {
+        "path": "prog/memory/plans/0067-messagebox-v4/decision-records/role-scope.md",
+        "exists": true,
+        "sha256": "17f6936533d1495ab22d9e78984457d5dbbf0246e9f8b5c9365eb2a4b1a57ad3",
+        "finalizedConsumed": false
+      }
+    ],
+    "observationWarning": "Upstream documents changed while agents worked. Last observed hashes do not mean final acceptance or full reread; finalization must consume the exact final artifacts and result files."
+  },
+  "preparationLimitations": [
+    "D12 and D02 final revisions/results not consumed; D05 remains Proposed.",
+    "Exact schemas/routes/runtime pins/DB ownership/NFR budgets are downstream work, no implementations or service starts.",
+    "No runtime/browser/native/live duplex/provider/proxy evidence; no external availability claim for Quick Tunnel.",
+    "the-playbook-v3.md and the-playbook-v3.1.md absent at target root; not substituted.",
+    "rg unavailable on local; scoped grep and Python document reads used.",
+    "Shared rules/index/registry/status/dashboard left to coordinator serialization.",
+    "No source edits, commit/push, branch changes, cleanup/restore, real sends, production actions or cutover."
+  ],
+  "revisionHistory": [
+    {
+      "revision": "D05-r2",
+      "outcome": "prepared_waiting_dependencies",
+      "artifacts": [
+        {
+          "path": "prog/memory/decisions/0067-messagebox-transport.md",
+          "sha256": "84f883350660529a552461fe6ea8fcb724aa59e0aa05c76daf1bd3ae453f8b41",
+          "bytes": 11176
+        },
+        {
+          "path": "prog/memory/plans/0067-messagebox-v4/decision-records/transport.md",
+          "sha256": "d6fdb05e6bf04a5644762c286ebf0b85dcd9160e6c5f9e55f605ae4585a66402",
+          "bytes": 31363
+        }
+      ],
+      "resultSha256": "1e8914b11056bf443ab80d75e9173b4fdf598969786a58e607e1b694024f91d4"
+    }
+  ],
+  "decision": {
+    "id": "D05",
+    "status": "accepted_delegated_technical",
+    "maker": "supervisor /root",
+    "ownerSignature": null,
+    "featureExceptions": [],
+    "acceptedExceptions": [
+      "X1",
+      "X2",
+      "X3",
+      "X4",
+      "X5"
+    ],
+    "runtimeGuaranteesVerified": false
+  },
+  "supervisorAcceptance": {
+    "by": "/root",
+    "date": "2026-11-09",
+    "source": "same-task message /root -> /root/implement_mb4_007",
+    "transportMessageId": null,
+    "quote": "Прочитал D05-r2 ADR и матрицу, принимаю supervisor технические исключения X1–X5: WSS/Centrifugo + scoped polling, bounded multipart/private binary/Range, PCM 16k mono1920B/60ms, private provider leg.",
+    "reviewedRevision": "D05-r2",
+    "reviewedArtifacts": [
+      {
+        "path": "prog/memory/decisions/0067-messagebox-transport.md",
+        "sha256": "84f883350660529a552461fe6ea8fcb724aa59e0aa05c76daf1bd3ae453f8b41",
+        "bytes": 11176
+      },
+      {
+        "path": "prog/memory/plans/0067-messagebox-v4/decision-records/transport.md",
+        "sha256": "d6fdb05e6bf04a5644762c286ebf0b85dcd9160e6c5f9e55f605ae4585a66402",
+        "bytes": 31363
+      }
+    ],
+    "condition": "Exact accepted MB4-002/004 consumed; final D02 source ACL nuances; timers separated from revoke guarantees",
+    "conditionFulfilled": true
+  },
+  "artifactSha256": {
+    "prog/memory/decisions/0067-messagebox-transport.md": "938e58a5e558975ac5b3a6e69ef1cc2f225bca31340b651f034c81593ae3f553",
+    "prog/memory/plans/0067-messagebox-v4/decision-records/transport.md": "68fe2f79b07c4e008b08495bfe7827f53d6ab05293d65e7c0c00e9bbdd7d80c4"
+  },
+  "verifiedAt": "2026-11-09T16:32:03.996026+00:00"
+}

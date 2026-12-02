@@ -1,0 +1,200 @@
+{
+  "taskId": "MB4-002",
+  "authorAgent": "/root/describe_mb4_002",
+  "requestedModel": "gpt-6-astra",
+  "requestedEffort": "ultra",
+  "actualModelAttestation": "not_available",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "changedFiles": [
+    "prog/memory/plans/0067-messagebox-v4/tasks/MB4-002.md",
+    "prog/memory/plans/0067-messagebox-v4/description-run/results/MB4-002.json"
+  ],
+  "artifactSha256": {
+    "prog/memory/plans/0067-messagebox-v4/tasks/MB4-002.md": "b892c856586d67a3daf02af107bf48f593d40439aa7b9913abb732d37c7977b7"
+  },
+  "checks": [
+    {
+      "name": "ssh_host_cwd",
+      "status": "PASS",
+      "evidence": {
+        "host": "vladimir-CompName",
+        "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+        "transport": "ssh taskstree-local",
+        "shell": "/bin/sh",
+        "login": false
+      }
+    },
+    {
+      "name": "exact_h2_sections",
+      "status": "PASS",
+      "evidence": [
+        "Goal",
+        "Scope",
+        "Constraints",
+        "Done when"
+      ]
+    },
+    {
+      "name": "title_id_status_preserved",
+      "status": "PASS",
+      "evidence": {
+        "taskId": "MB4-002",
+        "title": "Разрешить противоречия поведения V3 и матрицу parity",
+        "status": "awaiting_decision"
+      }
+    },
+    {
+      "name": "dependencies_fr_capabilities_preserved",
+      "status": "PASS",
+      "evidence": {
+        "dependencies": [
+          "MB4-001"
+        ],
+        "requirements": [
+          "FR-001",
+          "FR-028"
+        ],
+        "capabilities": [
+          "INT-009",
+          "UI-005"
+        ]
+      }
+    },
+    {
+      "name": "audit_criteria_verbatim",
+      "status": "PASS",
+      "evidence": [
+        "INT-009",
+        "UI-005"
+      ]
+    },
+    {
+      "name": "markdown_links",
+      "status": "PASS",
+      "evidence": [
+        {
+          "target": "../../0067-messagebox-v4.md",
+          "exists": true
+        },
+        {
+          "target": "../requirements-confirmed.md",
+          "exists": true
+        },
+        {
+          "target": "../specification.md",
+          "exists": true
+        },
+        {
+          "target": "../architecture.md",
+          "exists": true
+        },
+        {
+          "target": "../tasks.json",
+          "exists": true
+        },
+        {
+          "target": "../audit/04-integration-security.md",
+          "exists": true
+        },
+        {
+          "target": "../audit/01-ui.md",
+          "exists": true
+        }
+      ]
+    },
+    {
+      "name": "future_write_paths_named_as_proposals",
+      "status": "PASS",
+      "evidence": [
+        {
+          "path": "memory/decisions/0067-messagebox-parity-decisions.md",
+          "exists": false,
+          "named": true
+        },
+        {
+          "path": "memory/plans/0067-messagebox-v4/decision-records/parity-decisions.md",
+          "exists": false,
+          "named": true
+        }
+      ]
+    },
+    {
+      "name": "direct_consumers_named",
+      "status": "PASS",
+      "evidence": [
+        "MB4-004",
+        "MB4-007",
+        "MB4-008",
+        "MB4-010",
+        "MB4-011",
+        "MB4-014",
+        "MB4-019",
+        "MB4-098"
+      ]
+    },
+    {
+      "name": "decision_and_live_gates_preserved",
+      "status": "PASS",
+      "evidence": {
+        "decisionId": "D12",
+        "implementationAuthorized": false,
+        "liveGate": "separate approval",
+        "cutoverGate": "separate approval"
+      }
+    },
+    {
+      "name": "immutable_registry_unchanged",
+      "status": "PASS",
+      "evidence": "95f65fea9b8c47c44611cc5f4d17d28ec50dddabd6fe9d4de0a9d518c93e1068"
+    },
+    {
+      "name": "baseline_unchanged",
+      "status": "PASS",
+      "evidence": "03e3d61e6fc0be87c49b436a37d5df42a3bf0debbd02413aafdb56c3b139a11f"
+    },
+    {
+      "name": "full_document_whitespace",
+      "status": "PASS",
+      "evidence": {
+        "trailingWhitespaceOrTabs": []
+      }
+    },
+    {
+      "name": "baseline_diff_check",
+      "status": "PASS",
+      "evidence": {
+        "remoteCommand": "git -C prog diff --no-index --check -- memory/plans/0067-messagebox-v4/description-run/baseline/tasks/MB4-002.md memory/plans/0067-messagebox-v4/tasks/MB4-002.md",
+        "exitCode": 1,
+        "stdout": "",
+        "stderr": "",
+        "interpretation": "git --no-index reports changed content with exit 1; no --check diagnostics, full file whitespace independently checked"
+      }
+    },
+    {
+      "name": "result_json_and_task_hash",
+      "status": "PASS",
+      "evidence": {
+        "resultPath": "prog/memory/plans/0067-messagebox-v4/description-run/results/MB4-002.json",
+        "schemaFields": "all required fields present; serialized JSON reparsed",
+        "artifactHash": "matches taskfile"
+      }
+    }
+  ],
+  "limitations": [
+    "D11 baseline artifacts and both D12 decision outputs do not exist; implementation status remains awaiting_decision.",
+    "D12 owner approval has not been obtained; this run only authors its description.",
+    "No root the-playbook-v3.md or the-playbook-v3.1.md; no foreign playbook applied.",
+    "Source code was not re-read in this description run; factual grounding is the existing source-referenced audit plus specification.",
+    "Product, fixture, browser, native/provider and live checks NOT RUN; no services, DB, Docker or dependency actions.",
+    "Future product harness/targets require MB4-021 and POSIX recipes MB4-015; no existing targeted test command is claimed.",
+    "Requested model and effort are not actual model attestation."
+  ],
+  "proposals": [
+    "Matrix row schema and exact ADR/decision-record format are proposals; no D01-D13 choice is accepted by this description.",
+    "Keep the two existing proposed output paths from tasks.json; handle any later name collision through coordinator scope review, without automatic DAG/path edits."
+  ],
+  "documentAcceptance": "PASS",
+  "productVerification": "NOT_RUN",
+  "decisionStatus": "awaiting_decision"
+}

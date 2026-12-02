@@ -1,0 +1,82 @@
+{
+  "taskId": "MB4-068",
+  "date": "2026-11-27",
+  "scope": "Аудит фактических потребителей D12 QA-044/revoke-login и handoff по записи memory/status.md от 2026-11-27T07:45:36Z.",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+/prog",
+  "head": "5d2f32ef0ca42d7582840528a91cba08a749be0f",
+  "playbookV31": "absent",
+  "ownerAdmission": "memory/plans/0067-messagebox-v4/execution-run/continuation-20261115-sequential/owner-stage-a-api-worker-20261126.json",
+  "decision": "memory/plans/0067-messagebox-v4/decision-records/parity-decisions.md#qa-044revoke-login",
+  "clientStage": "complete_no_current_product_caller",
+  "productSourceChanges": [],
+  "findings": {
+    "inventory": ".cache/messagebox-v4/MB4-068/d12-consumer-audit-20261127/consumer-inventory.json",
+    "route": "POST /api/v1/subjects/:id/read",
+    "web": "Проверены все вызовы shared/api и fetch в apps/web/src, включая текущие auth, contacts, client admin и platform admin. Клиентский вызов read и feature timeline-ui отсутствуют. Общий парсер из apps/web/src/shared/api/http-response.ts использует MessageBoxApiError, который после MB4-019 уже распознаёт точный csrf_invalid как HttpFailure(kind=http, status=403, code=csrf_invalid).",
+    "cabinet": "CabinetLifetime завершает текущий контекст на HttpFailure со статусом 401. Искусственно поданный 403 csrf_invalid с read пока сохраняет контекст. Правило для 403 привязано в D12 к конкретному будущему вызову, поэтому обработчик в общем lifetime не добавлен. AccessContext.retire отменяет защищённые запросы и очищает кэш, а проверка frame/context отбрасывает событие старого контекста.",
+    "sdkAndPhp": "В текущем prog нет packages/messagebox-sdk, PHP-исходников и docs/integrations. По D04 SDK отвечает за lifecycle iframe, PHP reference за доверенные server-side SSO launch/revoke. Фактического read-вызова у них нет. Вывод относится к проверенному prog, аудит внешних клиентов и исходников V3 за пределами prog не выполнялся.",
+    "otherCandidates": "Найдены серверный MessageReadsController, классификация доступа, тестовые HTTP/нативные фикстуры и схемы контрактов. Вход private provider-read-receipts относится к другой операции. В инвентаре исключены зависимости, сборки, кэши и документация memory; планы MB4-073 и MB4-087 и D04 прочитаны отдельно."
+  },
+  "selfCheck": {
+    "savedRunnerEvidence": [
+      {
+        "summary": ".cache/messagebox-v4/MB4-068/d12-http-client-20261126/summary.json",
+        "passed": 17,
+        "verifiedSourceAndConfigHashes": 83,
+        "drift": []
+      },
+      {
+        "summary": ".cache/messagebox-v4/MB4-068/d12-cabinet-session-20261126/summary.json",
+        "passed": 8,
+        "verifiedSourceAndConfigHashes": 122,
+        "drift": []
+      }
+    ],
+    "savedSyntheticMatrix": {
+      "log": ".cache/messagebox-v4/MB4-068/d12-read-client-20261126/check-d12-matrix.log",
+      "sha256": "db204a5d611506cf73fcef6f108e91b9c72d4ccd7d3d8dfa1232270c735df3c8",
+      "recordedPass": 7,
+      "freshRun": false,
+      "interpretation": "Сохранённый лог подтверждает текущий parsing и baseline поведения, включая 401 retire, обычный 403 retain, поздний отказ A при активном B и сохранение контекста при искусственном 403 csrf_invalid. Последнее наблюдение фиксирует отложенную реакцию будущего потребителя, а не PASS будущего завершения контекста."
+    },
+    "freshTests": [
+      {
+        "command": "make SHELL=/bin/sh test F=apps/web/src/shared/api/http-client.spec.ts TASK_ID=MB4-068 RUN_ID=d12-http-client-audit-20261127 SEED=MB4-D10-1",
+        "summary": ".cache/messagebox-v4/MB4-068/d12-http-client-audit-20261127/summary.json",
+        "passed": 17,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "command": "make SHELL=/bin/sh test F=apps/web/src/app/cabinet-session.spec.tsx TASK_ID=MB4-068 RUN_ID=d12-cabinet-session-audit-20261127 SEED=MB4-D10-1",
+        "summary": ".cache/messagebox-v4/MB4-068/d12-cabinet-session-audit-20261127/summary.json",
+        "passed": 8,
+        "failed": 0,
+        "skipped": 0
+      }
+    ],
+    "initialRunnerAttempt": "HTTP-client runner с SEED=MB4-D12-1 отказал до выбора тестов (Unapproved seed). Повтор с MB4-D10-1 взят из сохранённых успешных summaries.",
+    "check": {
+      "command": "make SHELL=/bin/sh check",
+      "exitCode": 2,
+      "typecheck": "PASS: contracts, api, web",
+      "lint": "FAIL: 39 ранее зафиксированных ошибок в contacts-ui и dashboard, за пределами MB4-068",
+      "log": ".cache/messagebox-v4/MB4-068/d12-consumer-audit-20261127/make-check.log"
+    }
+  },
+  "handoff": {
+    "MB4-073": [
+      "При подключении фактического read через общий HTTP parser привязать отклик к захваченному активному локальному контексту запроса. Сохранить обработку 401 SESSION_UNAVAILABLE. Только HTTP 403 с точным кодом csrf_invalid от локального cookie POST /api/v1/subjects/:id/read запускает то же завершение текущего контекста.",
+      "Завершение отменяет прежние запросы, таймеры и подписки, очищает защищённый кэш и очереди read и скрывает защищённое дерево. Устаревший отказ A после перехода на B не завершает B. Не повторять мутацию автоматически и не отмечать IDs прочитанными по отказу. Восстановление допускается из заново авторизованного снимка.",
+      "Синтетически проверить старый 401, точный новый 403, обычный 403 ACCESS_DENIED, иной маршрут, иной метод и bearer, поздний отказ A при активном B, отсутствие повторного запроса и отсутствие ложного обновления unread."
+    ],
+    "MB4-087": [
+      "При появлении SDK/PHP/reference подтвердить, какие маршруты реально вызываются. В текущем D04 запуск, обмен и отзыв живут отдельно от cookie read.",
+      "Для любого фактического потребителя read проверить строгий разбор обоих исходов и привязку к текущему контексту до ввода в эксплуатацию. Сохранить bearer/iframe lifecycle и отсутствие fallback на ambient cookie, а также запрет автоматического повтора мутации."
+    ],
+    "producer": "Клиентская сверка текущего prog завершена. Identity/API и последующий синтетический replay QA-044 принадлежат отдельным этапам. Готовность будущего read-потребителя и результат сквозной QA-044 не подтверждены."
+  },
+  "liveChecks": "deferred_by_owner",
+  "tracking": "Общий status, реестр, очередь и дашборд ведёт координатор."
+}

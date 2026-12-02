@@ -1,0 +1,21 @@
+{
+  "task": "MB4-044",
+  "at": "2026-11-13T14:39:06.325731+00:00",
+  "status": "REPEATED_SYNTHETIC_FIXTURE_CREDENTIAL_OUTPUT_DEVIATION_RECORDED",
+  "worker": "/root/finish_mb4_044",
+  "events": [
+    {
+      "phase": "readonlypreflight",
+      "source": "Makefile broadsearch",
+      "fact": "Existing hard-coded synthetic bootstrap credential assignments accidentally output; values notcopied."
+    },
+    {
+      "phase": "P1fixtureinspection",
+      "source": "access.ts fixture boundedbodyread",
+      "fact": "Existing literal synthetic password seed accidentally output; no values copied. Repeat despite priorguard."
+    }
+  ],
+  "scope": "No runtimefixture/privateenv/VM-modelauth or customercredential read reported; no credentialfiles edited. Do not infer secretrotation or securityacceptance from thisrecord.",
+  "correction": "Credential-bearing fixture sources treated as privatecredential files: metadata/hash and known secret-free declaration/signature reads only, no seed/authbody or rawMakefile/IPC/stdin/log output. Worker instructed to preservehistory and continue authorizedP1 only.",
+  "valuesIntentionallyAbsent": true
+}

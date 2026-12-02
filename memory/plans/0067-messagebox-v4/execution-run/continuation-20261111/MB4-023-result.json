@@ -1,0 +1,187 @@
+{
+  "task": "MB4-023",
+  "status": "INITIAL_MILESTONE_AND_ROLE_ACTIVITY_EXTENSION_VERIFIED",
+  "fullTaskAcceptance": false,
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "sshHost": "taskstree-local",
+  "sourceRuntimeLease": "RELEASED; all commands complete, fixtures closed; no background work",
+  "changed": [
+    {
+      "path": "prog/apps/api/test/integration/workspace-lifecycle.spec.ts",
+      "sha256": "8666b2bfa18e7df52b1a230176ea4c6c5d2ffc11a8a3c637469cc9f33cc840fe"
+    },
+    {
+      "path": "prog/apps/api/test/integration/workspace-platform-lifecycle.spec.ts",
+      "sha256": "50e042f636c2b2f7d5a76900d6bc729e96bc52553f735c692e52fa3235821595"
+    }
+  ],
+  "checks": [
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-023/continuation-db-1/summary.json",
+      "sha256": "acd3a982bf1b873f153866ed92948439862693ce8d5c4fc85ab9395ce5341002",
+      "status": "PASS",
+      "executedCases": 8,
+      "passedCases": 8,
+      "failedCases": 0,
+      "skippedCases": 0,
+      "sourceDrift": []
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-023/continuation-db-2/summary.json",
+      "sha256": "80cb568bee8fdbeeec9bebb446b0ed0f604f575cb1e085714bdcb98c02841c36",
+      "status": "PASS",
+      "executedCases": 12,
+      "passedCases": 12,
+      "failedCases": 0,
+      "skippedCases": 0,
+      "sourceDrift": []
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-023/continuation-http-1/summary.json",
+      "sha256": "cb12f9f7a07dfcd39ad1d42298832c640a64e5f42035e6b1a2df2758cefa91f2",
+      "status": "FAIL",
+      "executedCases": 9,
+      "passedCases": 8,
+      "failedCases": 1,
+      "skippedCases": 0,
+      "sourceDrift": []
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-023/continuation-http-2/summary.json",
+      "sha256": "8efe08005766818964be4dafce651c9c7bab55d5d959020b853427ab0df522d1",
+      "status": "PASS",
+      "executedCases": 9,
+      "passedCases": 9,
+      "failedCases": 0,
+      "skippedCases": 0,
+      "sourceDrift": []
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-023/continuation-http-3/summary.json",
+      "sha256": "76071119498b43a3f32d3933f095361c76d89b07da70295dc5bb45e895222d55",
+      "status": "PASS",
+      "executedCases": 10,
+      "passedCases": 10,
+      "failedCases": 0,
+      "skippedCases": 0,
+      "sourceDrift": []
+    }
+  ],
+  "currentCases": {
+    "dbAndRoleHttp": 12,
+    "platformHttp": 10,
+    "total": 22
+  },
+  "retainedEvidence": "Domain19/contracts12 exact source closure unchanged; not rerun. Historical domain/DB evidence preserved.",
+  "quality": {
+    "ownedLint": "PASS both specs",
+    "productionAndTestTypes": "PASS after final change",
+    "globalGate": "Not rerun; other-owner messaging errors remain outside scope"
+  },
+  "build": {
+    "reused026": true,
+    "files": 661,
+    "before": {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/continuation-20261111/MB4-023-build-provenance.json",
+      "sha256": "833bdc7517f63e3dac51a16fe0b06f07aa4f80ae55e7c984d0d47d4bac5cdb74"
+    },
+    "after": {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/continuation-20261111/MB4-023-build-provenance-after.json",
+      "sha256": "117f59a733e09e2e25ca2b55008919427b2fd68f5ad8812e3f465cd1d115d1e3"
+    },
+    "drift": []
+  },
+  "coverage": [
+    "Current8 DB tenant namespace, ordinary-scope denial, copied/closed scope, FORCE RLS and immutable IDs, predicate-free isolation, missing/malformed context and inaccessible provisioning.",
+    "4 actual synthetic tenant-session roles owner/tenant_admin/manager/supervisor cannot GET/PATCH another existing tenant through platform controller; 401 SESSION_UNAVAILABLE.",
+    "9 compiled platform lifecycle cases projection, A/B suspend/resume stable identity, noop/stale retry audit, concurrent revision CAS, missing CSRF, bearer overlay, revoked grant, missing target, invalid state/authority fields.",
+    "Actual tenant authentication+workspace activity initially valid; committed platform suspend denies new tenant operation; B stays active, A retains both users, exactly1 lifecycle audit."
+  ],
+  "failures": [
+    "HTTP1 executed9:8 PASS, missing-CSRF expectation failed. Exact expected403 ACCESS_DENIED was stale against adopted026401 SESSION_UNAVAILABLE. Aligned per MB4-023-csrf-decision.json; strict denial/no audit retained. HTTP2 all9 PASS. HTTP3 adds activity behavior and passes10. No production change.",
+    "No lint/types/test product defect otherwise found. No failure evidence overwritten."
+  ],
+  "rechecks": "DB1 current8 passed, DB2 adds4 role cases and passes12. HTTP3 new import/test necessitates new current spec evidence; no unchanged domain/contracts rerun. Reused unchanged compiled build throughout.",
+  "remainingAcceptance": [
+    "Deterministic shared-operation/suspend ordering barrier beyond already-proven postcommit denial.",
+    "Owning lifecycle precommit fault/rollback with actual registered authority; technical020 faults are not product proof. Audit failure must follow022 accepted policy.",
+    "024 exact retry/partial provisioning/no clone integration and synthetic company/resource mapping; migration journal repeat evidence and complete schema hash linkage.",
+    "INT-001 consumer proofs024/025/029/030 and full resource/provider/UI parity remain explicitly separate; persistence milestone not full task Done."
+  ],
+  "nextScopeProposal": {
+    "paths": [
+      "apps/api/test/fixtures/workspace-lifecycle.ts",
+      "apps/api/test/integration/workspace-lifecycle.spec.ts",
+      "apps/api/test/integration/workspace-platform-lifecycle.spec.ts"
+    ],
+    "why": "Current specs273/286lines approach300line limit; remaining deterministic barrier and fault setup belong in dedicated test fixture. No production files.",
+    "barrier": "Compose existing local-auth and platform-provisioning fixtures; hold real authenticated tenant shared transaction after requireActive, start actual HTTP suspend, observe pending target advisory lock through admin pg_locks, release shared transaction, require successful suspend and reject subsequent real tenant operation.",
+    "fault": "Need supervisor-approved test-only fault seam: wrapping real owning repository save to throw after staged update in a compiled fixture application, with actual020/026/027 authority and DB transaction intact. No production bypass or migration SQL. Must separately specify exact provider override and accepted022 audit policy before implementation.",
+    "noClone": "Consume current024 evidence first; add only uncovered existing-schema canaries without provider traffic."
+  },
+  "artifacts": [
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/continuation-20261111/MB4-023-db-1.log",
+      "sha256": "f42368621779db60b6bec538d0301c3ee625dd89e96444e689bf45dab6260429"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/continuation-20261111/MB4-023-db-2.log",
+      "sha256": "af3984ecdc751c730373f9f78bfdfb79ca4de261d798c9df32b36b321e908e11"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/continuation-20261111/MB4-023-format-1.log",
+      "sha256": "2e090621d4036ee74e85c04a2443262b2c119e11fd8e8f648bfef697ab5e94cf"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/continuation-20261111/MB4-023-format-2.log",
+      "sha256": "90800329c623f1ec91f6256cf6e921e81f9bf715836dc8b7b58e2ea7510f36e0"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/continuation-20261111/MB4-023-format-3.log",
+      "sha256": "151e81a5f5a4efd8dc9ac837e374ee7130827864dc9230fb63438d7da572e038"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/continuation-20261111/MB4-023-format-4.log",
+      "sha256": "65770d8958286dfd2c09c2c553aba3e9a0720cef5fa0704ca7c9bc4702341830"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/continuation-20261111/MB4-023-http-1.log",
+      "sha256": "b4f86e6d533247b62c7ac0e1bce66b81b5abc27e2a43309077010fd0a50d6b56"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/continuation-20261111/MB4-023-http-2.log",
+      "sha256": "41cae8d6d8d733ac7abb69a39dfd81e05520db7921571cca24e247fa4219fc0a"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/continuation-20261111/MB4-023-http-3.log",
+      "sha256": "f85b5d6828feb4c3c8900fb5be402fc5494e95e3da33013aa006de2ff07275b0"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/continuation-20261111/MB4-023-lint-1.log",
+      "sha256": "fa34c84225c922598d23b09d98c819319fb6b399bfff89f54e9008109603fa1d"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/continuation-20261111/MB4-023-lint-2.log",
+      "sha256": "1a5dc55192a7b9df49a0703cc314b46c43eb77d4b9bbb9d0566daccaa50f75d8"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/continuation-20261111/MB4-023-lint-3.log",
+      "sha256": "9eb34f5ff20c6bf07d8fa5875921723309f0e2f8a3122bf9532561a1e1d0630e"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/continuation-20261111/MB4-023-lint-4.log",
+      "sha256": "47755d4dc386caa214dfec585f50c22fd9460e6705bd5445a0f547ad84bc5d0e"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/continuation-20261111/MB4-023-types-1.log",
+      "sha256": "e1fbc896736c80dd7fd6b8a65402829044dd9965d4c32a97d92c1abdb36870a6"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/continuation-20261111/MB4-023-types-2.log",
+      "sha256": "6933c55a542c8fe6c52d8c4464f60071f546d8608675059772e390dee07637c8"
+    }
+  ],
+  "memory": "Own result/proposal only; registry/dashboard/status unchanged",
+  "constraints": "Every project operation direct SSH on local, /bin/sh login=false, Make/Docker runtime. No commits, migrations, dependencies, provider/customer operations, VM files or extra sandbox. Playbook absent."
+}

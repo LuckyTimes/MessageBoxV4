@@ -1,0 +1,168 @@
+{
+  "task": "MB4-029",
+  "status": "C10_SOURCE_READY_FROZEN_WAIT_COMBINED_VERIFICATION_AND_D_GO",
+  "at": "2026-11-12T11:28:54.488241+00:00",
+  "agent": "/root/mb4_029",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "sshHost": "taskstree-local",
+  "shell": "/bin/sh",
+  "login": false,
+  "authority": {
+    "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/parallel-033P3-029C-030A-source-go.json",
+    "sha256": "352571a833dff1ef877a7f4c83368231ce2f0a75235b28207db3036e8bf294e7"
+  },
+  "changedPaths": [
+    {
+      "path": "prog/apps/api/src/modules/access/application/access-policy.ts",
+      "beforeSha256": "2b11d01481e8c6549b72ea94b98ec590bc5b9d5d98bfd7678705c1cd7931bc3a",
+      "sha256": "7dd2ec4ba022842607761ef5aefd70557a9d72f40fdb014bb4acf5481952f0d9",
+      "physicalLines": 157
+    },
+    {
+      "path": "prog/apps/api/src/modules/access/infrastructure/access-policy-adapter.ts",
+      "beforeSha256": "f0c6422a017e8a9d1c440e8cd4c9116edebf5d731487e2bee44a6ca1719dced8",
+      "sha256": "9690f896d324a743ddac1ae386c91d4378be51a716499b3c01f29d6169343056",
+      "physicalLines": 185
+    },
+    {
+      "path": "prog/apps/api/src/modules/administration/application/self-membership-workflow.ts",
+      "beforeSha256": "980d90c9bf49e206b4e68e2d21a4b194b8b10f51eeb57a7d943c3254708c3466",
+      "sha256": "e6eaf9408bdd77a01aef3b7574353e4b7b9e73188a86b072e8bf85eb72c0d9fb",
+      "physicalLines": 242
+    },
+    {
+      "path": "prog/apps/api/src/modules/administration/application/revoke-access.use-case.ts",
+      "beforeSha256": null,
+      "sha256": "558171c48a2411d62f6aa05cd5b4c80a677611906ae43b68f47563fd5d46a7a7",
+      "physicalLines": 98
+    },
+    {
+      "path": "prog/apps/api/src/modules/administration/application/revocation-http.use-case.ts",
+      "beforeSha256": null,
+      "sha256": "6671cc75664fb06a906a2ddddbe492fe2f50060b1f613f0ff7cacd94c96ec266",
+      "physicalLines": 89
+    },
+    {
+      "path": "prog/apps/api/src/modules/administration/application/current-revocation.use-case.ts",
+      "beforeSha256": null,
+      "sha256": "f05854bf7125d10d03ef221f15178fcba506a85e8da41c1a1b03948ac360fdfc",
+      "physicalLines": 57
+    },
+    {
+      "path": "prog/apps/api/src/modules/administration/presentation/revocation.controller.ts",
+      "beforeSha256": null,
+      "sha256": "b15b44a25883969553a3bbe1d6c2e518a03eab8eb01481659c09fe3cb2ac53c9",
+      "physicalLines": 89
+    },
+    {
+      "path": "prog/apps/api/src/modules/administration/administration.module.ts",
+      "beforeSha256": "3ace11efb771435442bcbe1f111b0143e03511aad72bcb83038314813d262bb4",
+      "sha256": "c3eda75bc97f9929fa29391cad5bca3bd805d6e03b4918793ddeedf16b17015d",
+      "physicalLines": 90
+    },
+    {
+      "path": "prog/packages/contracts/src/messagebox/revocation.ts",
+      "beforeSha256": null,
+      "sha256": "2cb5633911ea7ca031eabf54a0cfad4ff3128b0ff236f13c41197f69ba789202",
+      "physicalLines": 26
+    },
+    {
+      "path": "prog/packages/contracts/src/index.ts",
+      "beforeSha256": "6dd29cef7ebeb5a13005870ae9fffdca42294e137bdba877fc0d0e1db825d27d",
+      "sha256": "5f23369e279a20724470f05d7322ab18518b3ba203dfcf04e5e69d3e83a879fe",
+      "physicalLines": 134
+    }
+  ],
+  "facts": {
+    "canonicalIdentity": "MessageBoxUuid = z.uuid() has noexplicitnormalization. ExistingMessageBoxMembershipResponse.shape.id derives from UUID.transform(id=>id.toLowerCase()). Newrevoke userId reusesthisvalidatedcanonicalschema androuting normalizes stringbeforecompare. UppercasevalidownID shouldnotfallintoother-adminroute. Sourcefactonly; DselfmanagerHTTPmustsenduppercase toproveactualbehavior.",
+    "versions": "BodyexpectedConfigVersion andGETcurrentconfigVersion reuseexistingIdentitymembershippositive signed64 decimalstringschema, NOTnumericMessageBoxConfigVersion orAccess.user_send_policies config. BigIntconversiononlyafterstrictrequestvalidation.",
+    "newGet": "GET/api/v1/revocations/current, strictemptyquery/no-store, currentcookieproofT10S, ownactualIdentityFacade.findMembership withfinalsessionrevalidate; returns ownuserId+IdentityconfigVersion only. Noadmindirectorygrant/targetselector.",
+    "newPost": "POST/api/v1/revocations strict{userId,expectedConfigVersion}; genuineOrigin/CSRF/localcookie verification. Self -> sameexistingregisteredterminalworkflow/receipt/lastsessionCSRFexpiry. Other ->normalT10X withnewfinite Access sessions_revoke_all permission andexistingadmin/eligibleowner guards, thenIdentityrevokeSessionsCAS+requiredsanitizedaudit+finalpermissioncheck.",
+    "terminal": "ExistingSelfMembershipWorkflow privatecommand discriminant hasonlymembership_update andsessions_revoke_all. prepareexistingmembershiproute preservesoldauthority; prepareRevocation tiesgenuineactor==target. ApplyusesexistingMembershipSelfChangeFacade.applyRevocation addedB; currentphase/receipt/session/revalidateBeforeAfter/takeResult/finallyrelease unchanged. No secondproduceror genericcallback/verifier.",
+    "commit": "Onlyawaitedknownterminal/normalCOMMITreturns safe200{state:revoked,userId,configVersion}. SelfcookieexpiresafterthatresultwithsamePath/api/v1,HttpOnly,SameSiteLax,HTTPSsecure/MaxAge0flags. UnknownCOMMITthrowswithoutconfirmedresponse orsuccesscookiehandling. No automaticreplayledger/newtargetgrant.",
+    "D10": "No newAPI authorityforbackgroundjobs/media/streams/integration, no foreignSQL/DDL/RLS/dependencies/config/AppModule change. AdministrativeModulealreadyrootwired."
+  },
+  "preservation": {
+    "B9SourcePinsUnchanged": 9,
+    "terminalRlsOwnerPinsUnchanged": 5,
+    "oldMembershipSpecUnchanged": true,
+    "no033030PathEdits": true
+  },
+  "sourceClasses": {
+    "constructors": "All<=4DIdependencies. CurrentGET4, routing4, management4, HTTP3, controller3. No forwardRef/serviceLocator.",
+    "limits": "AllC10<=300physical, largest242. Newhelpers/privatefunctions split byauthority/routing/audit; no suppressions."
+  },
+  "format": {
+    "command": "make -C prog SHELL=/bin/sh mb4-file-format F=<exactC10pathwithoutprog/>",
+    "status": "PASS",
+    "log": {
+      "path": "prog/.cache/messagebox-v4/MB4-029/resume-20261112/C-format-1.log",
+      "sha256": "9bd0e7fd9273129c4bc789ace9bf90ee54e0a9531333901c311acfdb84f0e141"
+    }
+  },
+  "verificationPrerequisite": {
+    "contracts": "API production types/default imports use@app/contracts dist/index.d.ts/index.js; currentnewCexports areSRC only. Combinedfreeze MUSTmaterializechangedcontractdistbeforeAPItypecheck/compile.",
+    "actualScripts": "packages/contracts/package.json build ANDtypecheck use tsc-b; existing mb4-contracts-check invokes thattypecheck andthereforealreadyemitsdist. Do not blindly repeatunchangedcontractbuild aftersuccessfulcheck solelyforfreshness. Rootcoordinatesoncecurrentcontractscheck/emission thenAPIcheck/build andDtests.",
+    "noRuntimeHere": "NoAPIwidecheck/build/test/DB, no contractbuild/typecheckrun inthissourcephase. Previouscompiledchildunchanged."
+  },
+  "DReadiness": {
+    "status": "NOT_WRITTEN_NOT_RUN",
+    "proposedInventory": "Existing17HTTPsource-backedseamreport retained; needseparateexactDsourceGO. AdduppercaseUUIDownmanager toexistingpositivecase, noextraexecutioncount.",
+    "paths": [
+      "prog/apps/api/test/fixtures/revocation-http.ts",
+      "prog/apps/api/test/fixtures/revocation-http-child.mjs",
+      "prog/apps/api/test/integration/revocation-http.spec.ts"
+    ],
+    "oldA18B19": "Notrerunhere; finitepriorstagePASS retainedseparately."
+  },
+  "checks": [
+    {
+      "name": "C10sourceformat",
+      "status": "PASS"
+    },
+    {
+      "name": "B9andterminalownerSHAretained",
+      "status": "PASS"
+    },
+    {
+      "name": "Contractstype/APIquality/build/newHTTP",
+      "status": "NOT_RUN",
+      "reason": "Parallelsourceonlywindow; rootcombinedfreezeGOpending."
+    }
+  ],
+  "defects": [],
+  "limitations": [
+    "CsourcehasnotyetcompiledorbeenactualHTTPverified; no behavioralPASS claimed.",
+    "NewGETselfversion, manager selfrevokeall, ordinaryadminrevoke, unknownCOMMIT mapping andfault/expiry hooks stillDacceptance.",
+    "Nofull029/fullproduct/native/transport/UI/realintegrationacceptance."
+  ],
+  "lease": "C10sourcefrozen; rootcanconsumeexacthasheswithother033P3/030Asourcereadiness. No moreeditswithoutcorrection/sourceGO.",
+  "fullTaskDone": false,
+  "refs": [
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-029/resume-20261112/C-source-before.json",
+      "sha256": "fb333715d51dc08d971b6aeac824ef6d824cb62165395e38198ec6ef4c501d03"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-029/resume-20261112/C-format-1.log",
+      "sha256": "9bd0e7fd9273129c4bc789ace9bf90ee54e0a9531333901c311acfdb84f0e141"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-029-B-source-ready.json",
+      "sha256": "02dd3e61239cc976c6787adeaf0eedfe8d2c54c89337e02c0c6f54462200a75b"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-029-B-domain19-result.json",
+      "sha256": "0fc9748d0cc6c4f3d16977c1920bb2267fcdbfbe1d341d5163d39eba2ac898fe"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-029-B-C-seam-detail.json",
+      "sha256": "d59492875f7bbd1c2baf990bb91eea2125fd88c3b58b47a18ffe26c351c9f20b"
+    },
+    {
+      "path": "prog/packages/contracts/package.json",
+      "sha256": "e61be22d00d48a00cbe5a5ab6f0e2a42193d786153f42cf7c92507fa28c3453d"
+    }
+  ]
+}

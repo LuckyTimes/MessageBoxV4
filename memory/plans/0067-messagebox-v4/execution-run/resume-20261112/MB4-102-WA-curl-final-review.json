@@ -1,0 +1,96 @@
+{
+  "task": "MB4-102",
+  "status": "THIRD_ACQUISITION_ATTEMPT_GO",
+  "at": "2026-11-12T07:53:22.972726+00:00",
+  "checkedSealEntries": 134,
+  "mismatches": [],
+  "source": {
+    "path": "prog/.cache/messagebox-v4/MB4-102/resume-20261112/whatsapp/wa_acquire.py",
+    "sha256": "ad080b11acd78929f150546ba1dd7ff53064b83771922f4966ffb7d515df2884",
+    "physicalLines": 197
+  },
+  "admission": {
+    "path": "prog/.cache/messagebox-v4/MB4-102/resume-20261112/whatsapp/phaseB-admission.json",
+    "sha256": "a4139f6d218e5f10e8bceffee61e62c430bc018cd58bdd21b0c5dd729f32d99f"
+  },
+  "decision": "Execute acquire thirdattempt once then approved offlinebuild if acquisition succeeds. StrictTLS/curl finiteinitialset/h1/endpointlimits unchanged, no listprobe/testlaunch; preserve failhistory. On thirdfailure stop and report exact cause/artifacts before further action. Read-onlysource/context/locks unchanged; request missinggraphartifact explicit amendment rather than automaticfetch.",
+  "checks": [
+    {
+      "name": "HTTP103 thenHTTP200 selects final200",
+      "status": "PASS",
+      "fixture": {
+        "path": "prog/.cache/messagebox-v4/MB4-102/resume-20261112/whatsapp/header-regression-103-final200.txt",
+        "sha256": "0298f0c895d0c98c9250eea2d0cbc468d0b56587c23092cc0392251b7eb80412"
+      }
+    },
+    {
+      "name": "Duplicate case-insensitive Location denied",
+      "status": "PASS",
+      "fixture": {
+        "path": "prog/.cache/messagebox-v4/MB4-102/resume-20261112/whatsapp/header-regression-duplicate-location.txt",
+        "sha256": "aab296d4aae89e2b4a026a32a841898e54da52a3045b89b16f75492a5019b6ac"
+      }
+    },
+    {
+      "name": "Other133 sealrefs unchanged; PythonAST/size/function/branch limits",
+      "status": "PASS",
+      "metrics": [
+        {
+          "name": "validate_url",
+          "lines": 12,
+          "branches": 6
+        },
+        {
+          "name": "read_response",
+          "lines": 12,
+          "branches": 5
+        },
+        {
+          "name": "parse_headers",
+          "lines": 18,
+          "branches": 7
+        },
+        {
+          "name": "curl_hop",
+          "lines": 29,
+          "branches": 3
+        },
+        {
+          "name": "fetch",
+          "lines": 25,
+          "branches": 7
+        },
+        {
+          "name": "validate_payload",
+          "lines": 10,
+          "branches": 5
+        },
+        {
+          "name": "base_image",
+          "lines": 14,
+          "branches": 3
+        },
+        {
+          "name": "acquire_one",
+          "lines": 25,
+          "branches": 6
+        },
+        {
+          "name": "main",
+          "lines": 17,
+          "branches": 4
+        }
+      ]
+    },
+    {
+      "name": "Network acquisitionattempt3/GoBuild/list/native",
+      "status": "NOT_RUN"
+    }
+  ],
+  "defects": [],
+  "limitations": [
+    "This is stdlib static transport regression, not network/provider/native PASS",
+    "PhaseBadmission workerunchanged; stale oldseal prevents runtime",
+    "No hostGo/Node/SDK/projectVMwork/sharedsource/sharedmetadata/authtransfer/Bash/extrasandbox/commit/push/live"
+  ]
+}

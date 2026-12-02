@@ -1,0 +1,159 @@
+{
+  "task": "MB4-068",
+  "milestone": "C",
+  "status": "BOUNDED_NETWORK_METADATA_REVIEW_COMPLETE_EXACT10_CONDITIONAL_SOURCE_PLAN",
+  "observedAtUTC": "2026-11-12T19:27:23.284092+00:00",
+  "execution": {
+    "host": "vladimir-CompName",
+    "sshHost": "taskstree-local",
+    "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+    "shell": "/bin/sh",
+    "login": false,
+    "scope": "Direct quoted root-cd SSH; only bounded exact-project Compose ps/network/container selected metadata and ss on15433/15434. No services/resources/browser/DB connections/start/stop/config/source edits. Only sanitized metadata and result artifacts written."
+  },
+  "instruction": {
+    "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-068-C-bounded-network-readonly-go.json",
+    "sha256": "8601fb89a2cd05fddcf218b59bf51189443604ff00194cc0f97178b0e490c528"
+  },
+  "previousProposal": {
+    "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-068-C-own-browser-readonly-preflight.json",
+    "sha256": "aadd27a208f9975b94d2abce54e7bb90a13073b0b6f4a877f28a671ff4ea546b"
+  },
+  "metadata": {
+    "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-068-C-bounded-network-readonly-metadata.json",
+    "sha256": "cc517db28f66688221f5b60cfd8992cd9fff079a25b0c076adebecff7b86739f"
+  },
+  "facts": {
+    "network": {
+      "name": "messageboxv4-verification-browser",
+      "id": "f20af7158c34ecce8fcf12b20ef42aaa0f5e8b8d465848b3d83535afcb20403c",
+      "driver": "bridge",
+      "internal": true,
+      "ipv6": false,
+      "subnet": "10.213.95.0/28",
+      "gateway": "10.213.95.1",
+      "ipRange": "",
+      "ipamDriver": "default"
+    },
+    "activeEndpoint": {
+      "name": "messageboxv4-fixture-web-dev-1",
+      "id": "2f606168caafdcc6a4048998b56ea4c1f6a6b7f14d9ffd0d407a06e259d62dd6",
+      "address": "10.213.95.2/28",
+      "image": "sha256:6d00ca9c1018b4f1cc45e11bb27439472e62c9fba9682a8a3b2f931b21c9fb53",
+      "state": "running"
+    },
+    "otherOwnFixtures": "fixture-api and fixture-web exist stopped(exit0), exact IDs/images in sanitized metadata; neither currently has allocated IP or static IPAM address. Do not remove/reassign them during readonly work.",
+    "database": "messageboxv4-db-verification-database-1 running on host network, exact pinned Postgres18 image; ss shows only127.0.0.1:15433 listener. No DB connection/query performed.",
+    "proposedRelayPort": "No15434 listener observed by exact ss filter. Availability must be checked again at actual admission, not reserved by this metadata.",
+    "fixtureManifest": {
+      "path": "prog/.cache/messagebox-v4/MB4-020/runtime-fixture.json",
+      "sha256": "2cc16ed45d4fbb4295dafc16c4aa4bdebf0f157b6fb0838fb6daa3140fe51b02",
+      "marker": "messagebox-synthetic-database-v1",
+      "runId": "mb4020_20261109_2225",
+      "database": "mb4_synthetic_verify",
+      "generatedReceiptSha256": "e58eb8958dc7468967246ac362215d052b575ad768737db48e025f29f513cad6"
+    },
+    "metadataCommandFailures": "Initial browser Compose ps returned1 without explicit required runDir/UID/GID interpolation; preserved exit, no raw diagnostic. Exact readonly retry with own path and UID/GID1000 returned0. No run directory or resource was created by interpolation."
+  },
+  "minimalRouteDecision": {
+    "choice": "Keep browser/Web/API on existing internal verification bridge and current same-origin web:8080 proxy. Conditional tiny relay only for exact existing host-loopback DB. No host-network browser or API/proxy alternate architecture.",
+    "why": "Host-network API alternative would change api DNS/proxy routing or add another API forwarding listener, and exposes ordinary API bind outside the private bridge. It does not remove a gateway path. Existing bridge+single DB relay keeps current production host/proxy assumptions and browser security unchanged.",
+    "staticAddressProposal": "10.213.95.14 is a usable host inside observed /28, not gateway/broadcast and absent from all current endpoints. This is a proposed explicit ipv4_address for ONLY own new fixture API, not a claim it is reserved/free forever. Docker default IPAM supports static allocation in configured subnet; actual Compose-create/start collision guards still required. Do not reassign .2 or stopped existing service identity silently.",
+    "firstStartupAdmission": [
+      "Obtain exact root source/runtime lease; recheck network ID/IPAM/internal flag and endpoint collision for proposed14 and gatewayport15434 before creating resources. Reject drift/foreign endpoint, do not broaden IP/subnet.",
+      "Start only newly owned API container with explicit static14 and a bounded wait-gate ENTRYPOINT override. At this stage shell waits on exact read-only mounted own-run admission file and timeout; production node process has NOT started and makes no DB call. No fake bootstrap API and no intentional first failed DB startup.",
+      "Host Make/controller inspects ONLY newly created exact API ID/project/service/pinned-image/network-ID/staticIP and Running gate state; expected14 must match and no other endpoint may own it. Record safe metadata. Do not grant relay using CIDR or allocate by guessed dynamic address.",
+      "Start admitted tools-host-network relay bound ONLY10.213.95.1:15434 and configured single peer10.213.95.14, sole target127.0.0.1:15433. On every accepted connection compare exact remoteAddress; reject any other peer, including .2/currentWeb/browser. No Docker socket/admin URL in relay. Fixed connection cap/idle/overall timeout and own PID/container IDs.",
+      "Verify relay readiness by owned controller bind/identity metadata without opening DB. Publish exact run-scoped nonsecret admission file atomically only after API and relay guards hold. API wait gate execs original production entrypoint from pinned source/image, with runtime-only DB URL to gateway15434. Actual API begins its FIRST DB startup with relay available.",
+      "If IP allocation collision, bind unavailable, gate timeout, container identity mismatch or actual internal bridge-host forwarding fails, stop owned attempt and report exact failure. Never permit broad subnet/0.0.0.0, switch DB, change canonical listener, disable guards or launch second DB."
+    ],
+    "unproven": "Metadata establishes proposed addressing feasibility only. No actual static allocation, gate/relay bind, peer source observation, TCP forward, first API startup or Chromium request has run. API original entrypoint and container wait-gate timeout must be pinned from actual Dockerfile/image source before implementation."
+  },
+  "privacyDesignCorrection": {
+    "policy": "Do not rely solely on known passwords or sensitive key names. Prefer an auth-only allowlist projection of in-memory Playwright result data before any stdout/stderr/report persistence.",
+    "safePersistedFields": [
+      "Fixed validated spec/case titles with finite viewport numbers",
+      "opaque test ID represented as locally computed digest, selection/result correlation checked in memory on actual IDs",
+      "passed/failed/skipped counts, status enum, durations, child exit/signal",
+      "source/image SHA256 computed by owner, no arbitrary header/body field",
+      "boolean error-present and fixed generic error category; no arbitrary error message/sourceSnippet/callLog/attachment/step text"
+    ],
+    "unknownTokenHandling": "Untrusted free error/stderr/call-log text is omitted entirely for auth spec, so even unknown unkeyed cookie/CSRF/session strings never reach disk. Additional private-password exact redaction and cookie/header/base64url token pattern checks are defense-in-depth, not primary guarantee. No raw child stdout/stderr files, including parse failure paths. Invalid JSON uses constant diagnostic + exit only, no SyntaxError fragment of raw payload.",
+    "trace": "Auth trace/video/automatic screenshot off. No HAR/network bodies/headers collection; metadata request evidence only fixed route/method/status/count/Origin-match boolean. Screenshots explicit only after password cleared and no secret overlays. No debugPW body logging.",
+    "networkGuard": "Browser page route permits only exact base origin; own context.request/Node helpers explicitly validate exact same allowed web origin + finite paths and redirects disabled, never accept arbitrary URL from fixture data. Fixtures contain no admin/model auth in browser environment.",
+    "privateInput": "Synthetic login input file0600 under exact own run only, not summary/log artifact; path guarded non-symlink, never embedded fixture object in browser-summary. Delete after cleanup on success/failure. Rate key stays API/controller only. All serialization happens after projection/redaction, beforewrite."
+  },
+  "exactSourcePlan": [
+    {
+      "path": "prog/apps/web/playwright.config.ts",
+      "status": "Modify",
+      "purpose": "Add only exact own spec to finite testMatch; use trace off/video off/screenshot off for auth spec while default old cases retained."
+    },
+    {
+      "path": "prog/docker/verification/messagebox-browser-specs.mjs",
+      "status": "Modify",
+      "purpose": "Add only apps/web/test/browser/local-auth-navigation.spec.ts to closed approved list; do not wildcard."
+    },
+    {
+      "path": "prog/apps/web/test/browser/local-auth-navigation.spec.ts",
+      "status": "New",
+      "purpose": "Real Page route auth/cookie/URL/negative/control-order/width cases, no old071 tests or fake subject grant."
+    },
+    {
+      "path": "prog/apps/web/test/browser/local-auth-browser-fixture.ts",
+      "status": "New",
+      "purpose": "Own typed browser helpers/fixtures; read private synthetic input at exact own run path, fill real Page, collect only finite statuses/attribute booleans, no session/password/CSRF logging."
+    },
+    {
+      "path": "prog/docker/verification/compose.local-auth-browser.yaml",
+      "status": "New",
+      "purpose": "Small explicit override for actual fixture-api runtime DB route, test NODE_ENV, exact public origin and synthetic durable rate key; isolated own fixture control/DB relay only. Browser stays existing nonroot sandbox/internal network."
+    },
+    {
+      "path": "prog/docker/verification/messagebox-local-auth-browser.mk",
+      "status": "New",
+      "purpose": "Finite own prepare/seed/run/cleanup targets invoked with existing Makefile plus this additional -f; no main Makefile edit. Approved existing tools/browser images, readonly source, own run RW bind, no external network."
+    },
+    {
+      "path": "prog/docker/verification/messagebox-local-auth-fixture.mjs",
+      "status": "New",
+      "purpose": "Guard canonical synthetic DB/receipt/migration schema and seed real tenant/user/membership/password-hash only, no fake session/cookie. Separate guarded controller owns finite own-ID revoke/suspend fixture actions, cleanup accounting and timeout. Never supplies admin URL to API/browser."
+    },
+    {
+      "path": "prog/docker/verification/messagebox-local-auth-db-relay.mjs",
+      "status": "New",
+      "purpose": "If canonical DB remains loopback-only: finite temporary TCP relay binding only admitted verification gateway address/port, forwarding only canonical127.0.0.1:15433; exact own fixture-api source IP admission/connection caps/timeouts, no credentials. Tools host-network container only, fail closed on unavailable address/port, trap cleanup. Never expose DB on0.0.0.0 or create second DB."
+    },
+    {
+      "path": "prog/docker/verification/messagebox-browser.mjs",
+      "status": "Modify",
+      "purpose": "Extract only existing executeBrowser implementation to cohesive helper below, preserving runtime admission/source snapshot/closed spec gate/selection count. Adds owned auth privacy path; keep file<=300 (current295)."
+    },
+    {
+      "path": "prog/docker/verification/messagebox-browser-execution.mjs",
+      "status": "New",
+      "purpose": "Actual child execution/selection/results writer with auth-only sensitive-field and known-secret redaction BEFORE raw stdout/stderr is persisted; parse/report failures safe. Preserve old nonauth behavior, finite approved input-path validation and actual child exits/timeouts."
+    }
+  ],
+  "pathCount": 10,
+  "scopeRefinements": {
+    "compose.local-auth-browser.yaml": "Add explicit API ipv4_address14 and bounded wait-gate override; no broad CIDR allow, no changing network definition/DBlisten or stopped container silently. Must own fresh resource naming or explicit root-authorized lease of existing service before creation.",
+    "messagebox-local-auth-browser.mk": "Additional -f Make target coordinates create/wait metadata guards/relay readiness/gate publication and traps all exact own resources; do not edit common Makefile.",
+    "messagebox-local-auth-db-relay.mjs": "Exactbind gateway15434/exactpeer14/soleloopbackDB; no credential parsing, CIDR, host scanning or Docker socket.",
+    "messagebox-browser-execution.mjs": "Auth-only finite projection and constant errors replace prior broad key/value redaction plan; keep real execution selection/status accounting."
+  },
+  "sourceCacheAdmissionRequirements": [
+    "Exact10 source cache GO only after root reviews staticIP/gate and privacy plan. All former source caches/receipts remain untouched.",
+    "No actual create/start/bind/runtime until separate exact source-pinned finite admission, with network/port collision rechecks and cleanup ownership.",
+    "Current028 owns API/contracts source; coordinate only immutable selected API build version for future C. Do not require consumer completion or new backend grant DTO.",
+    "New files<=300physical, funcs<=50/complexity<=10/ctor<=4; preserve current browser runner cap by cohesive execution extraction. Extrahelper requires prior amendment."
+  ],
+  "notPerformed": [
+    "No database connection or schema query",
+    "No Docker create/up/start/stop/rm/connect/build",
+    "No relay bind/TCP probe",
+    "No browser/image launch",
+    "No source/config/spec changes"
+  ],
+  "acceptance": "Readonly network feasibility/design result, no runtime PASS/full068Done. Exact static-IP/gate approach resolves first-start peer admission in design only, pending source review and actual finite execution."
+}

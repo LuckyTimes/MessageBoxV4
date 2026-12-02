@@ -1,0 +1,122 @@
+{
+  "taskId": "MB4-041",
+  "authorAgent": "/root/describe_mb4_041",
+  "requestedModel": "gpt-6-astra",
+  "requestedEffort": "ultra",
+  "actualModelAttestation": "not_available",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "changedFiles": [
+    "prog/memory/plans/0067-messagebox-v4/tasks/MB4-041.md",
+    "prog/memory/plans/0067-messagebox-v4/description-run/results/MB4-041.json"
+  ],
+  "artifactSha256": "eac148b4f596aefc11619e06e2c051f25d475c0565d7751cd249948fa2f55ec8",
+  "artifactPath": "prog/memory/plans/0067-messagebox-v4/tasks/MB4-041.md",
+  "baselineTaskSha256": "3cd9b6bd140884e6fcb0cd65e1893a02432b4c192a9b800db06e1c368b2bd822",
+  "immutableRegistrySha256": "95f65fea9b8c47c44611cc5f4d17d28ec50dddabd6fe9d4de0a9d518c93e1068",
+  "checks": [
+    {
+      "name": "host_cwd_and_instructions",
+      "status": "PASS",
+      "evidence": "Прямой SSH подтвердил vladimir-CompName и /home/vladimir/Documents/MessageBoxV4+; прочитаны актуальные /home/vladimir/AGENTS.md, prog/AGENTS.md, description-run/brief.md и применимые правила."
+    },
+    {
+      "name": "four_exact_h2",
+      "status": "PASS",
+      "evidence": "Python re.findall проверил точный список Goal, Scope, Constraints, Done when."
+    },
+    {
+      "name": "id_title_status",
+      "status": "PASS",
+      "evidence": "H1 и planned совпали с неизменяемой записью MB4-041 в tasks.json."
+    },
+    {
+      "name": "dependencies_preserved",
+      "status": "PASS",
+      "evidence": "Непосредственные зависимости точно MB4-039, MB4-040, в исходном порядке."
+    },
+    {
+      "name": "requirements_preserved",
+      "status": "PASS",
+      "evidence": "Точно FR-006, FR-027."
+    },
+    {
+      "name": "capabilities_preserved",
+      "status": "PASS",
+      "evidence": "Точно BE-017, BE-018, CH-014, QA-008, UI-015, UI-017."
+    },
+    {
+      "name": "all_six_audit_criteria_verbatim",
+      "status": "PASS",
+      "evidence": "Все шесть criterion из tasks.json найдены дословно в taskfile; каждый имеет собственный заголовок и acceptance evidence."
+    },
+    {
+      "name": "all_14_future_paths_preserved",
+      "status": "PASS",
+      "evidence": "Каждый путь исходного writeScope сохранён; новое имя/путь не принято автоматически."
+    },
+    {
+      "name": "milestone_A_exact_paths",
+      "status": "PASS",
+      "evidence": "Все 10 исходных named files находятся в A."
+    },
+    {
+      "name": "milestone_B_exact_paths",
+      "status": "PASS",
+      "evidence": "Все 4 исходных composition/generated files находятся в B; отдельный go-ahead сохранён."
+    },
+    {
+      "name": "all_relative_links_exist",
+      "status": "PASS",
+      "evidence": "24 Markdown-ссылки разрешены относительно taskfile на local; отсутствующих ссылок 0."
+    },
+    {
+      "name": "registry_unchanged",
+      "status": "PASS",
+      "evidence": "SHA-256 tasks.json до/после совпал: 95f65fea9b8c47c44611cc5f4d17d28ec50dddabd6fe9d4de0a9d518c93e1068."
+    },
+    {
+      "name": "baseline_unchanged",
+      "status": "PASS",
+      "evidence": "description-run/baseline/tasks/MB4-041.md сохранил SHA-256 3cd9b6bd140884e6fcb0cd65e1893a02432b4c192a9b800db06e1c368b2bd822."
+    },
+    {
+      "name": "future_commands_explicit_not_run",
+      "status": "PASS",
+      "evidence": "Проверены заголовок и маркировка NOT RUN, явный blocker MB4-021; продуктовые команды не запускались."
+    },
+    {
+      "name": "future_paths_and_make_readonly_inspection",
+      "status": "PASS",
+      "evidence": "Из 14 будущих paths существует только packages/contracts/src/index.ts. verification-harness.md отсутствует. Makefile имеет check/test/db-generate/db-migrate и SHELL := /bin/bash; recipes не исполнялись."
+    }
+  ],
+  "verificationExecution": {
+    "mode": "document_only",
+    "transport": "ssh taskstree-local",
+    "remoteCommandPrefix": "cd -- /home/vladimir/Documents/MessageBoxV4+",
+    "shell": "/bin/sh",
+    "login": false,
+    "runner": "python3 via stdin; pathlib/json/re/hashlib assertions, no product/test/service runtime",
+    "documentAssertionsPassed": 13,
+    "relativeLinksChecked": 24,
+    "productCommands": "NOT RUN",
+    "directSourceInspection": "NOT PERFORMED; used the existing static audits and registry"
+  },
+  "limitations": [
+    "DRAFT/implementation planned сохранены; сейчас только документация, продуктовые тесты, DB/Docker, live и cutover не разрешены и не выполнялись.",
+    "В target root отсутствуют the-playbook-v3.md и the-playbook-v3.1.md; чужие playbook не применялись.",
+    "D13 должен разрешить conversations в architecture против messaging в registry, ownership новых recovery facts и transaction/lease fences. Пути и DAG не изменены.",
+    "Reviewed method/path/DTO/errors, recovery scheduling/backoff и схема хранения не утверждены описанием; применимые D02/D05/D08/D09/D13 остаются открытыми.",
+    "Текущий Makefile требует Bash; прежде будущих запусков необходим MB4-015. HTTP/DB/fault/restart harness и verification-harness.md должны быть подготовлены MB4-021, нельзя считать существующий generic test target достаточным.",
+    "MB4-039/040 пока planned; scoped by-key и durable correlation должны поступить в approved handoff. Недостающий port требует согласования, не скрытого расширения WRITE.",
+    "UI-015/017 проверяются здесь как сохранение backend projection/eligibility; визуальное доказательство остаётся downstream, включая MB4-074. Fake provider не подтверждает live native delivery.",
+    "Фактическая модель/effort инструментарно не аттестованы."
+  ],
+  "proposals": [
+    "Сохранить исходные A=10/B=4 с последовательным изменением shared index/module/composition/journal и отдельным разрешением B.",
+    "До A согласовать identity map message → attempts → provider keys, retry eligibility/error contract и reuse существующих durable ledgers; не создавать дублирующую command/receipt таблицу.",
+    "Если owned schema MB4-039/040 уже хранит все recovery-факты, подтвердить это evidence и не создавать пустую delivery-recovery.table.ts или фиктивную миграцию.",
+    "В будущей приёмке использовать согласованный MB4-021 HTTP + migrated synthetic DB + provider fake, controlled races и restart с persisted state; handoff передать MB4-043/074."
+  ]
+}

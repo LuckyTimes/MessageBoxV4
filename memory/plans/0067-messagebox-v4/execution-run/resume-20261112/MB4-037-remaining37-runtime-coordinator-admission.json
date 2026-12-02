@@ -1,0 +1,117 @@
+{
+  "task": "MB4-037",
+  "at": "2026-11-13T09:50:49.859397+00:00",
+  "status": "REMAINING37_RUNTIME_APPROVED",
+  "executor": "/root/resume_mb4_037",
+  "retainedFirst48": "Accepted unchanged; no reruns",
+  "plan": {
+    "path": "prog/.cache/messagebox-v4/MB4-037/remaining37-runtime-plan-v3.json",
+    "sha256": "3908a7ea581d6de7ac56e4fcef8dbb4ca4a255e58f5a0c313cfd6b02de5986a8"
+  },
+  "currentClosurePins": 209,
+  "mismatches": 0,
+  "quality": "F10/G8/H1/H2/H3 targetedtypes+strict allPASS, fullAPIlint001 retained once +targetedlate corrections, compiled/web unchangedretained",
+  "canonical": "Actual037_00126SQL39tables accepted, no GENAPPLYagain",
+  "runs": [
+    {
+      "name": "scope",
+      "runId": "mb4037_http_scope_20261113d",
+      "spec": "apps/api/test/integration/contact-binding-scope.spec.ts",
+      "logicalCases": 15,
+      "cases": [
+        "executes genuine original scope binding to existing with fresh-proof new replay",
+        "executes genuine original scope binding to new with fresh-proof new replay",
+        "rejects incomplete genuine scope missing-account without effects",
+        "rejects incomplete genuine scope missing-source without effects",
+        "rejects incomplete genuine scope missing-target without effects",
+        "rejects incomplete genuine scope missing-ledger without effects",
+        "rejects unregistered authority copied-scope including old context in a new live scope",
+        "rejects unregistered authority closed including old context in a new live scope",
+        "rejects unregistered authority copied-context including old context in a new live scope",
+        "captures the original in-scope command before its first await",
+        "rejects the prepared new target when the caller held a different target",
+        "captures original facade headers and deep new-contact phones before any await",
+        "rejects scoped boundary foreign-source without writes or leaked result",
+        "rejects scoped boundary invalid-uuid without writes or leaked result",
+        "rejects scoped boundary non-contact-target without writes or leaked result"
+      ],
+      "command": "make -C prog SHELL=/bin/sh test TASK_ID=MB4-037 RUN_ID=mb4037_http_scope_20261113d SEED=MB4-D10-1 F=apps/api/test/integration/contact-binding-scope.spec.ts"
+    },
+    {
+      "name": "faults",
+      "runId": "mb4037_http_faults_20261113e",
+      "spec": "apps/api/test/integration/contact-binding-faults.spec.ts",
+      "logicalCases": 9,
+      "cases": [
+        "rolls back all binding effects after native SQL at session-binding-contact",
+        "rolls back all binding effects after native SQL at session-binding-messages",
+        "rolls back all binding effects after native SQL at session-binding-media",
+        "rolls back all binding effects after native SQL at session-binding-ledger",
+        "rolls back all binding effects after native SQL at session-binding-intent",
+        "commits business effects after actual Audit INSERT fails inside its original savepoint",
+        "recovers actual native COMMIT acknowledgement loss without another effect",
+        "recovers distinct known-committed synthetic application response failure",
+        "rechecks original final CSRF after staging and rolls the entire binding back"
+      ],
+      "command": "make -C prog SHELL=/bin/sh test TASK_ID=MB4-037 RUN_ID=mb4037_http_faults_20261113e SEED=MB4-D10-1 F=apps/api/test/integration/contact-binding-faults.spec.ts"
+    },
+    {
+      "name": "races",
+      "runId": "mb4037_http_races_20261113f",
+      "spec": "apps/api/test/integration/contact-binding-races.spec.ts",
+      "logicalCases": 10,
+      "cases": [
+        "serializes intersecting binding plans unbound-different-targets with one complete effect",
+        "serializes intersecting binding plans contact-rebind with one complete effect",
+        "serializes intersecting binding plans reverse-contacts with one complete effect",
+        "replans a real stale new target after two committed discoveries with fresh proofs",
+        "serializes bind with actual 036 transfer, bind first=true",
+        "serializes bind with actual 036 transfer, bind first=false",
+        "serializes bind with actual 035 close, bind first=true",
+        "serializes bind with actual 035 close, bind first=false",
+        "serializes bind with genuine Access revoke, bind first=true",
+        "serializes bind with genuine Access revoke, bind first=false"
+      ],
+      "command": "make -C prog SHELL=/bin/sh test TASK_ID=MB4-037 RUN_ID=mb4037_http_races_20261113f SEED=MB4-D10-1 F=apps/api/test/integration/contact-binding-races.spec.ts"
+    },
+    {
+      "name": "namespace",
+      "runId": "mb4037_http_namespace_20261113g",
+      "spec": "apps/api/test/integration/contact-binding-namespace.spec.ts",
+      "logicalCases": 2,
+      "cases": [
+        "preserves account conversation and chat message namespaces through two actual bindings",
+        "creates two distinct same-name same-phone contacts in the same tenant without merging"
+      ],
+      "command": "make -C prog SHELL=/bin/sh test TASK_ID=MB4-037 RUN_ID=mb4037_http_namespace_20261113g SEED=MB4-D10-1 F=apps/api/test/integration/contact-binding-namespace.spec.ts"
+    },
+    {
+      "name": "call-guard",
+      "runId": "mb4037_http_call_guard_20261113h",
+      "spec": "apps/api/test/integration/contact-binding-call-guard.spec.ts",
+      "logicalCases": 1,
+      "cases": [
+        "rejects binding with exact own empty ungranted call probe and recovers after exact positive-OID DROP"
+      ],
+      "command": "make -C prog SHELL=/bin/sh test TASK_ID=MB4-037 RUN_ID=mb4037_http_call_guard_20261113h SEED=MB4-D10-1 F=apps/api/test/integration/contact-binding-call-guard.spec.ts"
+    }
+  ],
+  "execution": "FiveexactMakeDocker runs sequential, realcompiledAPIchildperspec. SSHlocal/binsh/loginfalse; originalnativequeries/Auditreturnedoutcomes/COMMIT semantics, no fakeproofs/results/flags/permits.",
+  "probeDDLAuthorized": {
+    "scope": "Only call-guard1case via reviewed binding-call-probe.ts",
+    "allowed": "CREATE ownunique messaging.call_mb4037_probe_<32hex> ordinaryEMPTYtable withoutIFNOTEXISTS; exactpositiveOIDrecord beforefullmeta. DROP ONLYsameknownpositiveOID afterrecheck dbmb4_synthetic_verify/ownermb4_fixture_admin/relkindr/0rows/all7runtimeprivfalse.",
+    "forbidden": "Unknown/missing/changedOID/owner/inuse table NOdrop; no othermanualDDL/realCalls state",
+    "final": "Exactownname absent afterDROP/finally; actualprobe records persist, no fakeCalls065claim"
+  },
+  "proofs": [
+    "Rawselection/results case names exact counts15/9/10/2/1, skipped0",
+    "Beforeafter209current sourcecompiledcanonical pins drift0",
+    "ActualAPIchildexit0/noforce andknowncleanup0 only",
+    "Currentraceeventcursor, originalpg_try false waiterPID/keys +independentgrantedholder, notserverblockingwait",
+    "Samekey realtwoDiscoveryCOMMIT gates outsideTX/locks, realplanchange+freshproofrecovery",
+    "D13Auditfailed_safe diagnostic businesscommit distinct mandatoryledger/intentrollback"
+  ],
+  "failures": "Preserveallrawfailures; unlimitedscoped corrections/history notreset. Rerunfailed/affectedcasesonly, no first48/old035036 rerun.",
+  "afterAll": "One readonlyknownIDunion33tenant-keytables+knownbootstrap audit, one final39structural/26migration/probeabsence, ownscope only no globalzero/freeze",
+  "notClaimed": "TaskDone until remainingproof/finalreport accepted; forward043/048/065/071/083 stillunverified"
+}

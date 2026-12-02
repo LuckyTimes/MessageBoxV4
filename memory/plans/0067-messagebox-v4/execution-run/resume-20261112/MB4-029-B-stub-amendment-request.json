@@ -1,0 +1,14 @@
+{
+  "task": "MB4-029",
+  "status": "REQUEST_ONE_EXACT_EXISTING_STUB_SIGNATURE_PATH",
+  "at": "2026-11-12T10:28:49.570408+00:00",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "path": "prog/apps/api/src/modules/identity/application/local-auth.facade.spec.ts",
+  "sha256": "99ac481d1b70c65e0d9db032fcb6e08661242853bc82ae44495905ab459b94be",
+  "fact": "Bounded actualsymbolsearch found only one existing IdentityFacade subclass besidesproductionCurrentIdentityFacade: local-auth.facade.spec.ts IdentityStub. NewabstractrevokeSessions requires its explicit implementation forAPItypecheck, even thougholdtests are notexecuted.",
+  "proposal": "Approve only add IdentityStub.revokeSessions():Promise<MembershipState> throwing explicit Error if unexpectedlycalled. No oldtestbody/assertion/fixturebehavior change; no newfake revocation implementation, anddo notrun oldsuite.",
+  "reason": "Keep publicIdentityFacademethodabstract and currentproductionimplementationmandatory; do notintroducepermissive/default productionfallback toavoidteststubtyping.",
+  "otherSourceEdits": 0,
+  "runtimeRuns": 0
+}

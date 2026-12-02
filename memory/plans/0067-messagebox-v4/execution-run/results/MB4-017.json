@@ -1,0 +1,470 @@
+{
+  "taskId": "MB4-017",
+  "revision": "MB4-017-preparation-r2",
+  "status": "prepared_waiting_dependencies_and_write_lease",
+  "stage": "read_only_preparation",
+  "artifactReadyForDownstream": false,
+  "acceptanceComplete": false,
+  "productWritesPerformed": false,
+  "requestedModel": {
+    "model": "gpt-6-astra",
+    "reasoning": "ultra",
+    "actualAttestation": "unknown"
+  },
+  "authority": {
+    "development": "execution-run/brief.md owner authorization supersedes historical planning-only task/brief text",
+    "currentWriteScope": [
+      "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-017.json"
+    ],
+    "nextWriteGate": "Same-task coordinator followup with accepted MB4-013/016/019 exact inputs and named stage/shared-file leases.",
+    "noDescendants": true,
+    "registryStatusPlanDashboardRulesReadOnly": true
+  },
+  "environment": {
+    "sshHost": "taskstree-local",
+    "observedHost": "vladimir-CompName",
+    "observedCwd": "/home/vladimir/Documents/MessageBoxV4+",
+    "gitRoot": "prog",
+    "gitHead": "5d2f32ef0ca42d7582840528a91cba08a749be0f",
+    "shell": "/bin/sh",
+    "login": false,
+    "projectOperations": "All via direct SSH with cd to the verified root; no VM project reads/writes/temp/copies; no Bash; no auth transfer; no extra sandbox."
+  },
+  "acceptedScopeAmendments": [
+    {
+      "id": "S017",
+      "by": "supervisor /root",
+      "change": "Replace config/config.ts with config/app-config.ts and config/env.schema.ts; add shared/domain/domain-error.ts."
+    },
+    {
+      "id": "S017E",
+      "by": "supervisor /root",
+      "change": ".env.example and compose.yaml only for a necessary newly introduced env variable and a separate Compose lease; none planned at preparation."
+    },
+    {
+      "id": "S017T",
+      "by": "supervisor /root",
+      "change": "Three named behavioral specs for env/error/health; executed by harness021."
+    },
+    {
+      "id": "S017-config-readiness-seams",
+      "by": "supervisor /root",
+      "source": "Direct coordinator message during preparation; transport message ID unavailable",
+      "change": "Add apps/api/src/platform/config/config.module.ts and apps/api/src/platform/health/readiness.port.ts; ordinary explicit ConfigModule preferred over dynamic AppModule.register. No @nestjs/config, no global mutable state."
+    }
+  ],
+  "healthDecision": {
+    "status": "accepted_delegated_technical",
+    "decisionMaker": "supervisor /root",
+    "source": "Direct coordinator message during this preparation; transport message ID unavailable; owner signature not claimed.",
+    "liveness": {
+      "method": "GET",
+      "path": "/api/health",
+      "status": 200,
+      "body": {
+        "status": "ok"
+      }
+    },
+    "readiness": {
+      "method": "GET",
+      "path": "/api/health/ready",
+      "readyStatus": 200,
+      "readyBody": {
+        "status": "ready"
+      },
+      "notReadyStatus": 503,
+      "notReadyCode": "DEPENDENCY_UNAVAILABLE"
+    },
+    "unboundDatabase": "503, never hardcoded ready",
+    "probeTimeoutMs": 1000,
+    "timeoutMeaning": "Engineering health-probe bound, not an SLA.",
+    "owner019": "Public health schemas in separate packages/contracts/src/messagebox/health.ts, subject to coordinator assigning exact scope/exports to019.",
+    "owner020": "Real DB check through technical port, timeout/recovery and pool lifecycle; no SQL/network in controller.",
+    "contractExports": "Pending exact accepted019 symbols; do not invent locally duplicated wire DTOs."
+  },
+  "dependencyGate": {
+    "MB4-013": {
+      "state": "pending",
+      "needed": "Accepted final D13 ADR and record hashes; concrete technical platform/port ownership."
+    },
+    "MB4-016": {
+      "state": "pending",
+      "needed": "Accepted manifests, ESM subpath imports, exact runtime/build scripts, tool-generated frozen lock and usable Docker/Make runner."
+    },
+    "MB4-019": {
+      "state": "pending",
+      "needed": "Exact reviewed public MessageBox error and health exports plus artifactReady handoff; preserve unrelated TakeRoom exports."
+    },
+    "MB4-020": {
+      "state": "later_B2_gate",
+      "needed": "Real DB readiness port/pool lifecycle before final readiness acceptance; app.module.ts integration remains017."
+    },
+    "MB4-021": {
+      "state": "later_behavior_gate",
+      "needed": "Nonzero targeted specs and synthetic HTTP/image/shutdown harness; no fabricated test PASS."
+    }
+  },
+  "milestones": [
+    {
+      "id": "A1",
+      "fileCount": 10,
+      "writeGate": "Accepted013/016/019 inputs plus explicit coordinator lease",
+      "files": [
+        {
+          "path": "apps/api/src/platform/config/env.schema.ts",
+          "purpose": "Zod environment boundary for NODE_ENV, PORT, DATABASE_URL, CORS_ORIGINS only; reject invalid required values before listen. Port integer1..65535; DB postgres/postgresql URL; CORS exact HTTP(S) origins, no wildcard/userinfo/path/query/fragment. Defaults and exact Zod APIs finalized against016 types."
+        },
+        {
+          "path": "apps/api/src/platform/config/app-config.ts",
+          "purpose": "Immutable typed AppConfig; all process.env access stays within config boundary. Parse unknown env and report invalid key names without values/DSN/Zod raw payload. ConfigModule supplies the one singleton instance; expose only actually used getters."
+        },
+        {
+          "path": "apps/api/src/platform/config/config.module.ts",
+          "purpose": "Explicit ConfigModule exports one immutable AppConfig provider; factory performs the only env read/validation via config boundary before listen. Import only in modules that actually need config. No @nestjs/config or global state; Nest singleton scope verified after016."
+        },
+        {
+          "path": "apps/api/src/shared/domain/domain-error.ts",
+          "purpose": "Tiny framework-free DomainError + kind union; stable subclass code; no Nest/Zod/contracts/business registry."
+        },
+        {
+          "path": "apps/api/src/platform/http/errors.ts",
+          "purpose": "One catch-all global filter maps approved019 codes/statuses and canonical safe messages. Domain errors, framework errors and unknown500 all use public MessageBox envelope. Do not reflect raw message/cause/details/SQL/stack; preserve agreed401/403/404/409/410/422/429/503 semantics."
+        },
+        {
+          "path": "apps/api/src/platform/health/readiness.port.ts",
+          "purpose": "One small technical abstract readiness DI port with agreed1000ms observation bound; no framework/business framework. Initial app composition binds unavailable provider,020 later exports real DB implementation. Exact public method/result finalized with020."
+        },
+        {
+          "path": "apps/api/src/platform/health/health.controller.ts",
+          "purpose": "Version-neutral liveness/readiness routes using019 schemas/types; thin call to readiness.port.ts. No SQL/tenant/role/query business data. Unavailable initial binding503; lifecycle fence prevents a late probe result restoring ready after shutdown. Exact lifecycle owner agreed with020."
+        },
+        {
+          "path": "apps/api/tsconfig.json",
+          "purpose": "Extend root strict config; NodeNext/ESM, development subpath condition, Node types and Nest decorator metadata; no weakened types/rules."
+        },
+        {
+          "path": "apps/api/tsconfig.build.json",
+          "purpose": "Compile real src to dist with source root; exclude specs/fixtures/tool configs from runtime build."
+        },
+        {
+          "path": "apps/api/nest-cli.json",
+          "purpose": "Verified016 Nest builder/sourceRoot/entryFile/tsConfigPath; no guessed unsupported options."
+        }
+      ]
+    },
+    {
+      "id": "B1",
+      "fileCount": 3,
+      "writeGate": "A1 concrete handoff plus coordinator explicit B1/main/app-module lease",
+      "files": [
+        {
+          "path": "apps/api/src/main.ts",
+          "purpose": "reflect-metadata; Nest bootstrap only; ConfigModule validates before listen; api prefix + URI v1, safe non-dev JSON logger, default closed CORS, shutdown hooks and generic nonzero startup failure. Avoid Nest logging raw bootstrap errors while DI/config fails; logger/abortOnError APIs verified after016."
+        },
+        {
+          "path": "apps/api/src/app.module.ts",
+          "purpose": "Ordinary explicit composition root imports ConfigModule; registers global filter, technical controller and unavailable readiness binding. No dynamic AppModule.register, no business placeholders. Existing owner changes preserved under exclusive lease."
+        },
+        {
+          "path": "apps/api/Dockerfile",
+          "purpose": "Approved pinned Node/pnpm; deps/build/runtime stages; frozen installation/build of actual API+contracts; package minimal production dependencies with verified pnpm mechanism; non-root, dist entrypoint, liveness healthcheck; no dev deps/source/store/secrets copied into runtime."
+        }
+      ]
+    },
+    {
+      "id": "A2",
+      "fileCount": 3,
+      "writeGate": "Coordinator stage go-ahead, exact A1/B1 APIs and harness021 handoff coordination",
+      "files": [
+        {
+          "path": "apps/api/src/platform/config/env.schema.spec.ts",
+          "purpose": "Meaningful invalid/missing env, invalid port/DB/CORS and marker-secret sanitization cases through public config boundary; no constant/getter coverage."
+        },
+        {
+          "path": "apps/api/src/platform/http/errors.spec.ts",
+          "purpose": "Known and unknown/domain/framework status preservation, MessageBox schema-valid bodies, raw-message/details/cause redaction and unknown-code safe fallback."
+        },
+        {
+          "path": "apps/api/src/platform/health/health.controller.spec.ts",
+          "purpose": "Unbound/unavailable/timeout/recovery transitions, concurrency and late probe after shutdown; port fakes only demonstrate controller behavior, not real DB acceptance."
+        }
+      ]
+    },
+    {
+      "id": "B2",
+      "fileCount": 1,
+      "writeGate": "Accepted020 public readiness/lifecycle output plus serialized app.module.ts lease",
+      "files": [
+        {
+          "path": "apps/api/src/app.module.ts",
+          "purpose": "017 serialized wiring imports public DatabaseModule/real readiness export from020, replacing unavailable binding; DB imports ConfigModule for the same immutable provider.020 owns implementation,017 retains app.module.ts writer unless coordinator explicitly assigns a different lease. Preserve intervening changes."
+        }
+      ]
+    }
+  ],
+  "proposedInterfaces": [
+    {
+      "name": "ConfigModule -> AppConfig",
+      "status": "accepted_delegated_technical",
+      "reason": "Explicit named config.module.ts owns singleton immutable config factory; consumers import ConfigModule only where required. No dynamic AppModule/global mutable state."
+    },
+    {
+      "name": "ReadinessPort in platform/health/readiness.port.ts",
+      "status": "named_port_path_accepted_exact_method_pending_020",
+      "reason": "Thin controller invokes one small abstract port; initial binding unavailable, actual020 implementation observes DB within1000ms. No SQL/controller or generic health framework."
+    },
+    {
+      "name": "DatabaseModule public readiness export",
+      "status": "pending_020_exact_symbols",
+      "reason": "020 imports ConfigModule and exports its actual readiness provider;017 B2 replaces fallback under serialized app.module lease."
+    }
+  ],
+  "implementationSequence": [
+    "On resume independently verify host/cwd and reread applicable current AGENTS; rehash all accepted inputs/current named paths.",
+    "Inspect actual016 installed package declarations for NestFactory, DynamicModule/DI, exception-filter/adapter, versioning, ConsoleLogger, lifecycle, Zod and chosen pnpm production packaging commands. Training-memory API assumptions are not evidence.",
+    "Finalize019 public health/error names and020 exact readiness method/lifecycle symbols with coordinator; explicit ConfigModule/readiness.port paths and health HTTP behavior are already accepted.",
+    "Implement only authorized A1 paths, review boundaries, then report exact hashes and available checks before B1.",
+    "Implement B1 only with shared wiring lease, then named A2 specs. Avoid package/lock/Make/rules changes.",
+    "Publish artifactReady only after real source/build/static evidence and explicit coordinator handoff; enumerate pending behavioral/DB gates.",
+    "After020, perform B2 serialized wiring; run021 targeted behavior and container/real-DB lifecycle cases; only then request acceptanceComplete017 from supervisor."
+  ],
+  "verificationPlan": {
+    "documentaryNow": [
+      "Verified SSH hostname/pwd and Git HEAD.",
+      "Read current parent/prog AGENTS, relevant rules, exact task017, execution brief/owner rules and relevant foundation/template sections.",
+      "Scoped prerequisite-file existence and named-path Git status; checked root/prog Playbook absence.",
+      "Output report JSON parses; scope/milestone counts checked; scoped git diff --check."
+    ],
+    "future": [
+      {
+        "gate": "Real lint/typecheck",
+        "command": "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -C prog SHELL=/bin/sh check'",
+        "condition": "Only after POSIX015, accepted016 and actual API/web/contracts inputs; contracts-only success is insufficient."
+      },
+      {
+        "gate": "Real workspace build",
+        "command": "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -C prog SHELL=/bin/sh build'",
+        "condition": "Only after actual app sources/build configs; API image independently inspected."
+      },
+      {
+        "gate": "Targeted specs",
+        "command": "Exact approved MB4-021 command pending; named three specs above",
+        "condition": "Nonzero executed count, no mandatory SKIP/passWithNoTests; no full suite."
+      },
+      {
+        "gate": "Synthetic startup/HTTP/probe/lifecycle/image",
+        "command": "Exact approved MB4-021 dispatcher commands pending",
+        "condition": "Marker-secret invalid startup nonzero before listen; /api/health vs /api/health/ready; real versioned fixture route and no duplicate prefix; schema-valid known/unknown404; Origin restrictions; DB timeout/failure/recovery; parallel probes; SIGTERM late result fence and owned pool close; non-root/no dev/source/store/secrets."
+      }
+    ],
+    "runtime": "NOT_RUN",
+    "tests": "NOT_RUN",
+    "build": "NOT_RUN",
+    "installedLibraryApiVerification": "PENDING_MB4_016",
+    "sourceV3": "NOT_READ_NOT_NEEDED",
+    "readRealEnvOrCredentials": false,
+    "packageInstallOrDockerOperations": false
+  },
+  "downstreamHandoffPlan": {
+    "MB4-020": "Explicit ConfigModule/AppConfig singleton and readiness.port.ts abstraction; ordinary AppModule wiring owner017. Real DB check/export/lifecycle owner020; pending DB acceptance remains explicit.",
+    "MB4-021": "Actual entrypoint/config/Dockerfile and three named specs, accepted probe routes/bodies/errors/1000ms budget, pending observable lifecycle matrix.",
+    "MB4-022": "One global errors mapping file and bootstrap logger insertion point; safely generic errors before observability; shared main/app-module edits need new lease."
+  },
+  "limitations": [
+    "Report is a preparation artifact only; artifactReadyForDownstream=false and acceptanceComplete=false.",
+    "Historical planning-only documents remain unchanged; execution brief supplies current authorization.",
+    "Readiness HTTP choice accepted by supervisor, not attributed to a separate owner signature.",
+    "Final accepted D13/016/019 hashes and installed declarations not yet consumed. D13 files appeared while preparation was in progress; their acceptance is not inferred from existence. No actual compatibility claimed.",
+    "Actual DB readiness and shutdown resource safety need020 and021. Unit fakes never prove DB or product parity.",
+    "Existing owner-dirty tracked deletions and unrelated files preserved; no Git restoration or cleanup.",
+    "Root and prog Playbooks v3/v3.1 absent; no substituted instructions.",
+    "rg unavailable on local; bounded find/grep/Python used.",
+    "No env/Compose update presently needed: four planned config key names already occur in existing Compose; any new variable requires S017E lease.",
+    "Scaffold is reference only: it has raw Zod prettification, hardcoded health and extra module files; none copied as approved implementation."
+  ],
+  "attempts": {
+    "limit": 3,
+    "implementationAttemptsUsed": 0,
+    "history": [],
+    "failedRuntimeChecks": []
+  },
+  "changedPaths": [
+    "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-017.json"
+  ],
+  "memoryUpdated": [
+    "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-017.json"
+  ],
+  "noticedNotFixed": [
+    "Makefile currently uses /bin/bash and make sh calls bash;015 owns correction.",
+    "Legacy TakeRoom exports/owner-dirty state are outside017 write scope."
+  ],
+  "questionsForUser": [],
+  "nextAction": "Await same-task coordinator followup with exact accepted inputs and stage/shared-file lease.",
+  "recordedAt": "2026-11-09T16:38:50.978448+00:00",
+  "inputSnapshot": [
+    {
+      "path": "/home/vladimir/AGENTS.md",
+      "sha256": "f953a4ac70d23cbfffe2397e2d1d871192e6a35938d00ef96086722fd1ab8fa1"
+    },
+    {
+      "path": "prog/AGENTS.md",
+      "sha256": "8238291d5d17f7565f19b4fc86ba0f4ded887d0c81bcf617641dab54ee27c1a6"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/tasks/MB4-017.md",
+      "sha256": "a8f48d85a1be51b85d3baf0a034fb38fe4c31deff832c774e3ed874162db7d27"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/brief.md",
+      "sha256": "28fd8b698473afb05667b2667b5a8e3e1e8f142f7652c5ab8bef1d6da6f78324"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/owner-rules.md",
+      "sha256": "f953a4ac70d23cbfffe2397e2d1d871192e6a35938d00ef96086722fd1ab8fa1"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/implementation-foundation.md",
+      "sha256": "3175771184dbb758afa5509db7277b2e9e7bbba772f4ea2c3671e86c6dd2f591"
+    },
+    {
+      "path": "prog/tsconfig.base.json",
+      "sha256": "95640b374a575cbbfa3f6bc59513a4d46882279a123800aa936931c6e7eb9bc3"
+    },
+    {
+      "path": "prog/eslint.config.js",
+      "sha256": "7c74430c9bced0d327b2ec7320bd4f8585ecb45f93250c10b79d4c758ef485d6"
+    },
+    {
+      "path": "prog/Makefile",
+      "sha256": "dcc3ca0a7112d44703d73fd6985d7b7a4bf5e25e9f7c3cc9fff45786cf12d6cc"
+    },
+    {
+      "path": "prog/compose.yaml",
+      "sha256": "d4e6070e93630ecf14db076daddd7332a8e85a479b60474353a2eec8cfe848f1"
+    },
+    {
+      "path": "prog/.env.example",
+      "sha256": "dd3de54345befe306232b42531d90e14de3dc4ffdaca82d8fc45ab2833c1243f"
+    },
+    {
+      "path": "prog/.dockerignore",
+      "sha256": "1ab19d0c11e69edbd5d93c0898aa8941452c362142d911b0324e1c06ebe83006"
+    }
+  ],
+  "targetSnapshot": [
+    {
+      "path": "prog/apps/api/src/platform/config/env.schema.ts",
+      "exists": false,
+      "sha256": null
+    },
+    {
+      "path": "prog/apps/api/src/platform/config/app-config.ts",
+      "exists": false,
+      "sha256": null
+    },
+    {
+      "path": "prog/apps/api/src/platform/config/config.module.ts",
+      "exists": false,
+      "sha256": null
+    },
+    {
+      "path": "prog/apps/api/src/shared/domain/domain-error.ts",
+      "exists": false,
+      "sha256": null
+    },
+    {
+      "path": "prog/apps/api/src/platform/http/errors.ts",
+      "exists": false,
+      "sha256": null
+    },
+    {
+      "path": "prog/apps/api/src/platform/health/readiness.port.ts",
+      "exists": false,
+      "sha256": null
+    },
+    {
+      "path": "prog/apps/api/src/platform/health/health.controller.ts",
+      "exists": false,
+      "sha256": null
+    },
+    {
+      "path": "prog/apps/api/tsconfig.json",
+      "exists": false,
+      "sha256": null
+    },
+    {
+      "path": "prog/apps/api/tsconfig.build.json",
+      "exists": false,
+      "sha256": null
+    },
+    {
+      "path": "prog/apps/api/nest-cli.json",
+      "exists": false,
+      "sha256": null
+    },
+    {
+      "path": "prog/apps/api/src/main.ts",
+      "exists": false,
+      "sha256": null
+    },
+    {
+      "path": "prog/apps/api/src/app.module.ts",
+      "exists": false,
+      "sha256": null
+    },
+    {
+      "path": "prog/apps/api/Dockerfile",
+      "exists": false,
+      "sha256": null
+    },
+    {
+      "path": "prog/apps/api/src/platform/config/env.schema.spec.ts",
+      "exists": false,
+      "sha256": null
+    },
+    {
+      "path": "prog/apps/api/src/platform/http/errors.spec.ts",
+      "exists": false,
+      "sha256": null
+    },
+    {
+      "path": "prog/apps/api/src/platform/health/health.controller.spec.ts",
+      "exists": false,
+      "sha256": null
+    },
+    {
+      "path": "prog/apps/api/src/app.module.ts",
+      "exists": false,
+      "sha256": null
+    }
+  ],
+  "missingPrerequisites": [
+    "prog/apps/api/package.json",
+    "prog/packages/contracts/src/messagebox/errors.ts",
+    "prog/packages/contracts/src/messagebox/health.ts"
+  ],
+  "preparationVerification": {
+    "jsonParse": "PASS",
+    "milestoneCounts": {
+      "status": "PASS",
+      "counts": [
+        10,
+        3,
+        3,
+        1
+      ],
+      "uniqueProductPaths": 16
+    },
+    "namedProductTargetsStillAbsent": "PASS",
+    "reportTrailingWhitespace": "PASS",
+    "scopedDiffCheck": {
+      "status": "PASS",
+      "command": "git -C prog diff --check -- memory/plans/0067-messagebox-v4/execution-run/results/MB4-017.json",
+      "exitCode": 0,
+      "limitation": "Report is untracked; independent JSON and whitespace assertions verify report bytes."
+    },
+    "runtimeChecks": "NOT_RUN",
+    "verifiedAt": "2026-11-09T16:39:15.775659+00:00"
+  },
+  "inputChangesSinceSnapshot": []
+}

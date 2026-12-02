@@ -1,0 +1,47 @@
+{
+  "task": "MB4-034",
+  "at": "2026-11-13T02:08:54.532697+00:00",
+  "status": "APPROVED_EXACT_CANONICAL_SYNTHETIC_APPLY",
+  "review": {
+    "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-034-generated-034_001-coordinator-review.json",
+    "sha256": "4787fe6a033afde6bcff45d905ffdc3ecb5f33e9c97de1b2e1afda193f3cbb49"
+  },
+  "exactInputs": [
+    {
+      "path": "prog/apps/api/drizzle/0018_mb4_foundation_034_001.sql",
+      "sha256": "b364b33963628ba811ad28282b2c5ae706751f9c6af72afc7d8b6616e5e5688c"
+    },
+    {
+      "path": "prog/apps/api/drizzle/0019_mb4_security_034_001.sql",
+      "sha256": "b2886e980bc1a682e5e5d0749e3d287e0483ec09b7606ef9fbd84fd3df968665"
+    },
+    {
+      "path": "prog/apps/api/drizzle/meta/_journal.json",
+      "sha256": "4fe1f34bf890a79a636df82af688308216cfe71cbd884f4d01b9c0121bb41865"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-020/generated-batch-034_001.json",
+      "sha256": "925da3e18af4ce17d29646a828433e9e904fd2bfdd759b59d7a11b7818a28c10"
+    },
+    {
+      "path": "prog/scripts/database/security-inventory.json",
+      "sha256": "58269d69fc08e223cf8a879135454e7184da6ea04b885fb2a901112bc703232f"
+    }
+  ],
+  "target": "Existing local canonical synthetic mb4_synthetic_verify ONLY, approvedadmin127.0.0.1:15433; never production/customer/other database.",
+  "method": "Existing unchanged scripts/database/migrate.mjs through approved MakeDocker/localSSH. No manualDDL/securitySQL/journal edits.",
+  "before": [
+    "Immediately verify actual old18migration hashes match accepted028_001, new2notapplied,35tables.",
+    "Persist old35 rowcounts and OLD-COLUMN fingerprints with safe catalog column list; hashes only, no raw secrets. Persist old owner/RLS/column+tableprivilege facts.",
+    "Fail closed if target/input hashes/drift/baseline differ."
+  ],
+  "expectedAfter": [
+    "Actual20migrations/36tables with old18exacthashprefix+new2exact reviewed hashes.",
+    "Old35 old-column/count fingerprints exact; only addedmessages.attachment_ids defaultempty is expectednewdatafield, no historyrewrite.",
+    "Other34privilege/owner/RLS unchanged. Messages table UPDATEfalse; column attachment_ids UPDATEtrue, alloldmessagecolumnsUPDATEfalse; existingSELECTINSERTpreserved.",
+    "Media newtable ownerapprovedmigrator, RLS+FORCE, runtimeSELECTINSERTonly; UPDATE/DELETE/TRUNCATE/TRIGGER/REFERENCESfalse.",
+    "Save actual migration-verification034_001 receipt and preservation before/after/diff; no unowned/global authbucketcleanup/reset/restore."
+  ],
+  "next": "After actualapplyverification, proceed alreadyapprovedtransport/testphase and targeted new/affected runtime cases. No old49suite repeats or full058/native/bytes claim.",
+  "authorization": "Owner autonomous task/DB permission already provided; delegated exact technical acceptance. Additional correction attempts unlimited, runtime bounds unchanged."
+}

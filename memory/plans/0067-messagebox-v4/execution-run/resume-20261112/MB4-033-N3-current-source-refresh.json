@@ -1,0 +1,292 @@
+{
+  "task": "MB4-033",
+  "status": "N3_READONLY_CURRENT_SOURCE_REFRESH_A7_B8_PROPOSED_NO_IMPLEMENTATION",
+  "at": "2026-11-12T12:41:57.802939+00:00",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "go": {
+    "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-033-N3-refresh-go.json",
+    "sha256": "2f1feccfaf4e920bb741c524561c01db5c212566b8267d58ac80b06390ca6f3b",
+    "bytes": 3217
+  },
+  "oldProposalPreserved": {
+    "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-033-N3-details-proposal.json",
+    "sha256": "9bdc24a149afbfeba9aed32f6ce436982c29e092a7dca6c5822334c172ef1843",
+    "bytes": 14361
+  },
+  "phoneAcceptance": {
+    "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-033-phone-parity-coordinator-review.json",
+    "sha256": "6da3427166cfebdb35ca14bcb61e28502583af179eb687478049a381f9f537ca",
+    "bytes": 2423
+  },
+  "logical035Handoff": {
+    "path": "prog/memory/plans/0067-messagebox-v4/execution-run/ssh-resume-20261111/MB4-035-readiness.json",
+    "sha256": "d70a10eb12257bcc868bb77122b1ec948f0093d7a7e0fa28f51877fe3494bc77",
+    "bytes": 20611
+  },
+  "currentInputs": {
+    "path": "prog/.cache/messagebox-v4/MB4-033/resume-20261112-n3-refresh/current-source-pins.json",
+    "sha256": "b14f402ec86bbaa06615c0a31b93e502b932a7556c1c90f8a2b87f959ab62f9d",
+    "bytes": 6755
+  },
+  "inputCount": 36,
+  "facts": [
+    "CurrentContactCardReader already validates UUID then toLowerCase before SQL/assertRead, but callers must ALSO canonicalize before TransactionRunner locks. Actual normalizeLocks encode hashes raw resourceId strings and assertActive compares exact strings; PostgreSQL UUID equality alone cannot repair differentlycased lock namespace.",
+    "Actual MessageBoxUuid=z.uuid uses installedZod4.6.7 caseinsensitive hex class [a-fA-F], no lowercase transform. Use own canonicalContactDetailsId validating MessageBoxUuid then lowercase, reused by futureusecase before anyawait/lockplanning and reader boundary. Do not modify globalUUIDschema or externalID semantics.",
+    "Actual subjects bigint columns version,assignmentVersion,dialogGeneration have mode:number and DB CHECK 0..9007199254740991 each. Matching three contracts z.int().nonnegative use installedZod safeint. Thus retain distinct validated numbertokens without Number(), bigint->number or stringcoercion. Malformed/outofrange rows dependencyunavailable, not clipped/defaulted.",
+    "Actual ReadPlan revalidation retains same-scope private WeakMapplan and genuinecurrentIdentity/Workspace/readfacts; platform/fulliframe/dialogiframe unsupported and failclosed. No use of new administration sessions_revoke_all as readgrant.",
+    "Current list oneSQL currentSubjectAccess: tenantadmin OR currentgroupin usergroups OR nullgroup plus actualsame-subject conversation with permittedaccount. Once currentgroup authorizes contact do not add accountgate on identities. Linkedrows tenant+subject constrained.",
+    "Current SQLphones::text + decodeStoredContactPhones preserves privatebigints/frozenarrays. Never include phones raw JSONB inside JSON aggregation or pass whole details envelope through phonecodec.",
+    "Existing responsibility uniqueindex oneactive(tenant,subject) WHERE ended_at IS NULL and immutablehistoricalgroup provide exact none/readable/redacted semantics. Currentgroup and owner equality do not replace activegroup check.",
+    "Current history cursor module onlycodec types; no contentread grant or evidence of actualhistoricalrows. Return fixed honest policy explanation only, no allhistory flag/count/cursor/grant.",
+    "Existing ContactFacadeFixture canonical base exposes genuineproofs/runner/currentAccess, but its conversation helper seeds identity{} and close deletes no responsibilities. New ownfixture must seed validwhitelistedidentities and delete own responsibilityrows before baseclose, never modify acceptedbasefixture."
+  ],
+  "snapshot": {
+    "type": "Readonly ContactDetailsSnapshot",
+    "fields": {
+      "id": "canonicalUUID",
+      "displayName": "string",
+      "phones": "ContactPhones from decodeStoredContactPhones(text), private bigint allowed internally only",
+      "currentGroupId": "canonicalUUID|null",
+      "subjectVersion": "validated MessageBoxSubjectVersion number",
+      "assignmentVersion": "validated MessageBoxAssignmentVersion number, distinct",
+      "dialogGeneration": "validated MessageBoxDialogGeneration number, distinct",
+      "conversations": "readonly ordered-by-conversationUUID array {id,accountId,externalConversationId,kind:direct|group|channel|unknown,identity:{messenger:telegram|whatsapp|max,external_peer_id:string,username:string|null,phone:string|null}}",
+      "responsibility": "null | {state:'none'} | {state:'active',sessionId:UUID,ownerUserId:UUID,groupId:UUID}",
+      "historyVisibility": "{policy:'current-and-historical-v1',rule:'current-subject-and-historical-groups'}"
+    },
+    "freeze": "Freeze snapshot, phones via acceptedcodec, conversationarray+eachsafeidentity/item, responsibility/historyobjects. No class/entity/rawqueryresult exported.",
+    "privacy": "Current subject gate first. Active group hidden -> null allowner/session/group identifiers omitted in SQL CASE, not mapperonly. none onlyactualNOTEXISTSactive; endedrows excluded. Tenantadmin based genuine readfacts only; ownownership/platformrole no bypass."
+  },
+  "sqlAndScope": {
+    "statement": "One SELECT own messaging.subjects JOIN contacts tenant+id+kind + currentSubjectAccess(facts), scoped ordered conversation subquery and exact active responsibility scalar CASE. No SQL to Access/Identity/Connections. Phonefield selected phones::text separately, versions ownnumericcolumns; jsonb_build_object onlysafe metadata/conversations/responsibility, no embeddedphones.",
+    "sequence": "Operation validates/canonicalizes target before await, resolves genuine local proof currentcontext +opaqueplan. Reader revalidates plan ->assertActiveT10S/S30S ->oneSQL ->awaitplanrevalidate ->finalassertActiveT10S/S30S immediately before synchronous parse/freeze/return. No readernewtransaction/autocommit/nestedtransaction/upgrade.",
+    "missing": "Hidden/foreign/missing/noncontact null; dependency/invalid storedprojection errors stay503, never null. B usecase maps null to own uniform RESOURCE_UNAVAILABLE/not_found. BadUUID HTTPcontract400 beforetransaction.",
+    "locks": "Caller preplans T10 tenant-authority shared and rank30 messaging-subject shared canonicalUUID. Controlledsameowner writers S30exclusive; historicalgroup revokeT10exclusive. No lowerlock acquisition late."
+  },
+  "wireDefinitiveProposed": {
+    "route": "GET /api/v1/contacts/:id, additiveonly",
+    "fields": [
+      "id",
+      "display_name",
+      "phones",
+      "current_group_id",
+      "subject_version",
+      "assignment_version",
+      "dialog_generation",
+      "conversations",
+      "responsibility",
+      "history_visibility"
+    ],
+    "conversationFields": [
+      "id",
+      "account_id",
+      "external_conversation_id",
+      "kind",
+      "identity"
+    ],
+    "responsibility": "null | {state:'none'} | {state:'active',session_id,owner_user_id,group_id}",
+    "history_visibility": "{policy:'current-and-historical-v1',rule:'current-subject-and-historical-groups'}",
+    "presentation": "Strict detailsmetadata schema .omit({phones:true}) validation; fields map explicitly, JSON.stringify metadata only; append fixed phonesfragment encoded with encodeContactJson(snapshot.phones). No bigint public schema/wrapper/rawphone_json/globalJSON override or depthinflation. No duplicateflatidentities field or secrets.",
+    "auth": "Existing LocalCookieAuthenticationFacade.verify read semantics, Bearerpresence denies no cookiefallback. No mutationCSRF requiredfor GET, no claim/send/intent/providerlookup. Genericintegrationpurpose unavailable until real081/083owner."
+  },
+  "stages": [
+    {
+      "stage": "N3-A_INTERNAL_ONE_SNAPSHOT",
+      "paths": [
+        {
+          "path": "prog/apps/api/src/modules/messaging/application/contact-details.ts",
+          "reason": "FiniteplainContactDetailsSnapshot/readerport and owninguniformresource-error; no publicmoduleexports"
+        },
+        {
+          "path": "prog/apps/api/src/modules/messaging/application/read-contact-details.operation.ts",
+          "reason": "Originallocalproof->genuineAccesscontext/opaqueplan->owningreader; no transactionownership"
+        },
+        {
+          "path": "prog/apps/api/src/modules/messaging/infrastructure/persistence/contact-details.query.ts",
+          "reason": "OneownschemaSQL snapshot/currentpredicate+historicalresponsibilityredaction/safeprojection"
+        },
+        {
+          "path": "prog/apps/api/src/modules/messaging/infrastructure/persistence/contact-details.mapper.ts",
+          "reason": "Separate strict scalar/conversation/responsibility parsing, immutable arrays and phones text restore from SQL/fenced reader; query execute <=50lines and file<=300."
+        },
+        {
+          "path": "prog/apps/api/src/modules/messaging/messaging.module.ts",
+          "reason": "Internalreader/operationDI only; serializedsamefilewriter"
+        },
+        {
+          "path": "prog/apps/api/test/fixtures/contact-details.ts",
+          "reason": "Compose accepted033N2 genuinefixture; boundedlinkedconversation/actualresponsibility seeds and owncleanup"
+        },
+        {
+          "path": "prog/apps/api/test/integration/contact-details.spec.ts",
+          "reason": "NewDB/privacy/coherence/fence/fault cases; no historicPASSrerun"
+        }
+      ],
+      "pathCount": 7,
+      "deltaFromOldA6": "One named mapperhelper split by parsing responsibility; necessary to keep SQLreader/execute50 andfile300. Other six exact oldpaths retained, no publicexports/contracts/controllerchanges inA.",
+      "plannedPrimaryCases": 24,
+      "cases": [
+        {
+          "id": "provider-namespaces",
+          "expectation": "Three provider identities and equal externalpeer across distinctaccounts preserved, fourkind enum direct/group/channel/unknown; private identityextras stripped."
+        },
+        {
+          "id": "zero-conversations",
+          "expectation": "Visible group-bound contact with no conversations returns empty array."
+        },
+        {
+          "id": "no-active",
+          "expectation": "No active responsibility -> state none, never infer from redactedrow."
+        },
+        {
+          "id": "active-visible",
+          "expectation": "Active immutable group in currentusergroups yields exact safe owner/session/group."
+        },
+        {
+          "id": "active-hidden",
+          "expectation": "Activehistorical inaccessiblegroup -> null and no identifiers in serializedprojection."
+        },
+        {
+          "id": "own-owner-hidden",
+          "expectation": "Currentactor owner does not override historicalgroup denial."
+        },
+        {
+          "id": "ended-only",
+          "expectation": "Only endedrows -> none; endedowner neverreturned."
+        },
+        {
+          "id": "tenant-admin",
+          "expectation": "Genuine tenant_admin can see historicalsummary after current subject gate."
+        },
+        {
+          "id": "nullgroup-associated",
+          "expectation": "Actual same-subject permittedaccount association grants nullgroupcontact."
+        },
+        {
+          "id": "nullgroup-unassociated",
+          "expectation": "Unrelated permittedaccount without actual same-subject association denies."
+        },
+        {
+          "id": "current-denied",
+          "expectation": "Historicalaccess alone never grants currentlyhiddencontact; null."
+        },
+        {
+          "id": "foreign-contact",
+          "expectation": "Other tenant samevalid UUID -> uniformnull."
+        },
+        {
+          "id": "missing-contact",
+          "expectation": "Missing valid UUID -> sameuniformnull."
+        },
+        {
+          "id": "noncontact-subject",
+          "expectation": "Conversation subject with no contact -> sameuniformnull."
+        },
+        {
+          "id": "forged-plan",
+          "expectation": "Structurallycopied/forged opaqueplan denies."
+        },
+        {
+          "id": "closed-plan",
+          "expectation": "Retainedplan after transactionclose denies."
+        },
+        {
+          "id": "cross-scope-plan",
+          "expectation": "Genuine plan fromdifferent live scope denies."
+        },
+        {
+          "id": "missing-tenant-fence",
+          "expectation": "Genuine scope without required T10 cannot exposecontent; runner/facade denial."
+        },
+        {
+          "id": "missing-subject-fence",
+          "expectation": "Genuine tenantfenced scope without exact S30 denies."
+        },
+        {
+          "id": "canonical-id-fence",
+          "expectation": "Uppercase validUUID canonicalized before plannedlock and SQL; lowercase exactfence succeeds; uppercase-only mismatchedlock never authorizes lowercase row. OpaqueexternalIDs untouched."
+        },
+        {
+          "id": "coherent-subject-writer",
+          "expectation": "Real T10S+S30X controlledfixture writer blocked behind heldreadS; after release atomic name/conversations/responsibility update observed allnew in freshread. No full035lifecycle claim."
+        },
+        {
+          "id": "historical-revoke-order",
+          "expectation": "Genuine owningAccess grouprevoke T10X waitsreadS; subsequentread redacts orcurrentlydenies. No fakepermissionreceipt."
+        },
+        {
+          "id": "late-authority-failure",
+          "expectation": "Real initialauthority then postSQL genuine revalidation denies ordependencyfailure; no partialprojection released; finalscope assertion remains."
+        },
+        {
+          "id": "phone-and-versions",
+          "expectation": "Storedphones bare signedint64 plus nestedemptyshape restored with privatebigints; three versions independent at distinctsafeintegervalues including MAXsafe, readno writes/countchanges."
+        }
+      ],
+      "checksNotRun": [
+        "Afterrootexactsourcefreeze make -C prog SHELL=/bin/sh mb4-api-check",
+        "AfterrootbuildGO make -C prog SHELL=/bin/sh mb4-api-build",
+        "AftersoleDBGO make -C prog SHELL=/bin/sh test F=apps/api/test/integration/contact-details.spec.ts TASK_ID=MB4-033 RUN_ID=<fresh> SEED=MB4-D10-1"
+      ],
+      "size": "Allfiles300/functions50/complexity10. Newfixture ~24primarycases use bounded tabledriven denies and ownhelpers; if exactimplementation exceeds limits request named extra split beforewriting, never silentlygrowpaths."
+    },
+    {
+      "stage": "N3-B_ADDITIVE_HTTP_SEPARATE_AFTER_A_ACCEPTANCE",
+      "paths": [
+        {
+          "path": "prog/packages/contracts/src/messagebox/contact-details.ts",
+          "reason": "Strictresource/params/schema/types only; canonicalUUID/version/phones/identity schemas reused"
+        },
+        {
+          "path": "prog/packages/contracts/src/index.ts",
+          "reason": "Serializedadditiveexport ofapprovedresource"
+        },
+        {
+          "path": "prog/apps/api/src/modules/messaging/application/get-contact-details.use-case.ts",
+          "reason": "GenuineIdentitybinding openssingleT10S+S30Sscope thenreadoperation; no autocommitinfacades"
+        },
+        {
+          "path": "prog/apps/api/src/modules/messaging/presentation/contacts.controller.ts",
+          "reason": "OneadditiveGET /api/v1/contacts/:id method; existingPOST/GETlist unchanged; constructor3->4deps"
+        },
+        {
+          "path": "prog/apps/api/src/modules/messaging/presentation/contact-json-response.ts",
+          "reason": "Named additive details presenter validates nonphone metadata and independently encodes existing private ContactPhones; no wholeenvelope codec."
+        },
+        {
+          "path": "prog/apps/api/src/modules/messaging/messaging.module.ts",
+          "reason": "Registernewusecase only; preserveA/currentproviders"
+        },
+        {
+          "path": "prog/apps/api/test/fixtures/contact-details-http.ts",
+          "reason": "ComposeexistingcompiledAppModulecontactsHTTPfixture/ownedsyntheticdata, no fakeDI"
+        },
+        {
+          "path": "prog/apps/api/test/integration/contact-details-http.spec.ts",
+          "reason": "Exactcompiledroute+DTO/currentauth/tenantnegative/revoke tests"
+        }
+      ],
+      "pathCount": 8,
+      "deltaFromOldB7": "Named existing contact-json-response.ts presenter amendment required by acceptedphonecodec; no newpublicBigIntABI. Controllersconstructor3->4deps; keep existingPOST/list routes behavior and presenters.",
+      "checksNotRun": [
+        "Aftercontractsourcefreeze mb4-contracts-check emits actualcurrentdist, no duplicatecontractbuild",
+        "CurrentcausalAPIcheck/build afternewBsource only",
+        "Onlynewcontact-details-http.spec.ts actualcompiledmain genuinecookie/authority/tenant/uniformnotfound/schema/privatephoneprecision cases aftersoleDBlease"
+      ],
+      "limits": "N3Bwirecontract remains proposed and requires rootexplicitGO afterA, no endpointimplementation now."
+    }
+  ],
+  "handoffAuthority": "035finite projection can live within033largerdetailsstatement as actual035proposal permits, no duplicate035readregistry;037/054 sameMessagingowner,038historypolicyexplanation only. Rootdelegatedlogicaltechnicaldecision canaccept; no coownersignature/fulltaskPASSfabricated.",
+  "verification": {
+    "sourceEdits": 0,
+    "runtimeCommands": 0,
+    "Docker": 0,
+    "build": 0,
+    "tests": 0,
+    "DB": 0,
+    "ownReportAndCacheMetadataOnly": true,
+    "phoneAndNativeSuiteReruns": 0
+  },
+  "next": "Request root review A7/B8 exactnamed splits then separate A sourcelease or exactA7 owncache staginglease. Currentproduction398/dist451 remains frozen; do not implement on impliedpermission. FullMB4-033 remainsOPEN N3notdone."
+}

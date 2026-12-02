@@ -1,0 +1,106 @@
+{
+  "task": "MB4-045",
+  "status": "A5_SOURCE_ACCEPTED_B5_TEST_SOURCE_AUTHORIZED",
+  "at": "2026-11-13T13:59:58.181647+00:00",
+  "A5receipt": {
+    "path": "prog/.cache/messagebox-v4/MB4-045/finish-20261113/A5-receipt.json",
+    "sha256": "1e97f51c993db5a9450b595196cadd6a8d34870525a7602ea5901531263f09c9"
+  },
+  "verifiedSource": [
+    {
+      "path": "prog/apps/api/src/modules/connections/domain/provider-accounts.ts",
+      "sha256": "1b64344e7c63669713b8f06c9a6bb296aca4bb4acb5af29349289dc20c0dc3ae"
+    },
+    {
+      "path": "prog/apps/api/src/modules/connections/infrastructure/persistence/provider-accounts.table.ts",
+      "sha256": "55ab9d0b15262d2ef591b2fb58f079b685d5db18e6ca21c932d31026113803ff"
+    },
+    {
+      "path": "prog/apps/api/src/modules/connections/infrastructure/persistence/provider-accounts.mapper.ts",
+      "sha256": "e583a46dd2fa15c24f3792d6c31d101552acc0c218df8ed2c5f611f50809d37b"
+    },
+    {
+      "path": "prog/apps/api/src/modules/connections/infrastructure/persistence/drizzle-provider-accounts.repository.ts",
+      "sha256": "59f787ba2144bb1289326a0e9d965da977d7efa1e7f1df937fe3ddcd59e22f44"
+    },
+    {
+      "path": "prog/memory/decisions/0067-045-account-resource-revision.md",
+      "sha256": "79841d23410db00c3b1ff580eef4ea642a5363e4e4212ffcc4b4257d04f02637"
+    }
+  ],
+  "quality": "actual mb4-api-check0 prodtypes/testtypes/APIlint, private exactlog hash/mode verified; no functional/runtime acceptance",
+  "B5proposal": {
+    "path": "prog/.cache/messagebox-v4/MB4-045/finish-20261113/B5-proposal.json",
+    "sha256": "a6d171364aa7a3c3ff226d61ca708d8ef29fadd41ced05146ff4a8a2ba1965aa"
+  },
+  "authorizedSource": [
+    {
+      "path": "prog/apps/api/test/fixtures/provider-account-resource-revision.ts",
+      "purpose": "Wrap existing real ProviderAccountsFixture; own bounded SQL read oracle/resourceRevision MAX setup, real rollback after staged writes, scoped cleanup; no production native writer claim."
+    },
+    {
+      "path": "prog/apps/api/test/fixtures/provider-account-resource-revision-process.ts",
+      "purpose": "Fresh child lifecycle and safe IPC decoder adds required resourceRevision; derived from unchanged existing registry restart helper; fixed deadlines and unique private artifacts."
+    },
+    {
+      "path": "prog/apps/api/test/fixtures/provider-account-resource-revision-child.mjs",
+      "purpose": "Actual compiled ConnectionsModule child; existing real authentication and T10/T20 facade reads, safe explicit revision projection; no fake repository."
+    },
+    {
+      "path": "prog/apps/api/test/fixtures/provider-account-resource-revision-closure.ts",
+      "purpose": "Pin reviewed current source/compiled/canonical/harness dependencies before and after runtime, retain exact native process exit receipts."
+    },
+    {
+      "path": "prog/apps/api/test/integration/provider-account-resource-revision.spec.ts",
+      "purpose": "New behavior-specific cases; separate from unchanged accepted registry12."
+    }
+  ],
+  "cases": [
+    {
+      "id": "RR01",
+      "assert": "Real create/read persists0/0/1 and DB oracle matches required positive resourceRevision."
+    },
+    {
+      "id": "RR02",
+      "assert": "Rename advances config only; real disable then enable advances resource each time; independent origin means resource never computed from config/generation."
+    },
+    {
+      "id": "RR03",
+      "assert": "Archive advances revision with atomic ownstop intent; repeat archive and unchanged set_enabled preserve revision; no extra stop."
+    },
+    {
+      "id": "RR04",
+      "assert": "Native SQL failure after staged disable+stop rolls all counters/stop back; successful new attempt advances once."
+    },
+    {
+      "id": "RR05",
+      "assert": "Two genuine concurrent lifecycle saves same expected config: exactly one wins, one conflicts; DB revision advances once; no mixed state or duplicate stop."
+    },
+    {
+      "id": "RR06",
+      "assert": "Explicit owned fixture MAX resource revision then effective lifecycle refuses before account/stop writes; name-only rename remains legal when other counters permit. Synthetic setup is not production writer evidence."
+    },
+    {
+      "id": "RR07",
+      "assert": "Required mapper rejects absent/zero/fractional/unsafe resource revision using genuine mapping boundary; no optional/default."
+    },
+    {
+      "id": "RR08",
+      "assert": "Unknown/foreign reads cannot expose revision; genuine missing T20/closed/copied scope cannot retrieve or mutate it. Existing auth behavior not relabeled new broad coverage."
+    },
+    {
+      "id": "RR09",
+      "assert": "Two sequential actual compiled child processes read committed noninitial revision from same admitted DB; distinct original PID, both exit0/nonforced; source/compiled/canonical closure unchanged."
+    }
+  ],
+  "commands": [
+    "make -C prog SHELL=/bin/sh mb4-api-check"
+  ],
+  "constraints": [
+    "No source outside exact5, request named helpers before adding. Preserve allA5 source/current038cutoff.",
+    "No bound changes; arrange genuine expensive process fixtures in existing hooks if needed. Full9case statements need actualnativeDB/children or explicit nonPASS.",
+    "Independent DBoracle, rollback after actualstagedaccount+stop, deterministic concurrency notsleep/mock; copied/missing scope failclosed. SyntheticMAXsetup ownIDs only notprodwriterclaim.",
+    "All secretbearing files/logs/stdin private0600, neverprintvalues. Onlymetadata summaries.",
+    "No build/GEN/APPLY/functionalruntime yet. Return concrete generatorinventory/helper proposal next and sourcequality receipt."
+  ]
+}

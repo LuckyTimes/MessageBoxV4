@@ -1,0 +1,15 @@
+# Project-level Codex config (loaded only when the project is trusted).
+# Personal settings (model, profiles, auth) belong in ~/.codex/config.toml — see the guide.
+# Check what is effective: `/debug-config` and `/status` inside Codex.
+
+# Default effort for routine work; raise per task (`/model`) for hard design problems only.
+model_reasoning_effort = "medium"
+plan_mode_reasoning_effort = "medium"
+model_verbosity = "low"
+
+approval_policy = "on-request"
+sandbox_mode = "workspace-write"
+
+[sandbox_workspace_write]
+# `make` targets call Docker and the local npm cache; without network they fail with misleading errors.
+network_access = true
