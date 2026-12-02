@@ -1,0 +1,363 @@
+{
+  "task": "MB4-009",
+  "decisionGate": "D09",
+  "status": "blocked",
+  "taskDone": false,
+  "at": "2026-12-02T20:15:11+00:00",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+/prog",
+  "artifactReadyForDownstream": true,
+  "reviewedRows": {
+    "api": 103,
+    "postgres": 157
+  },
+  "elfClosureCounts": {
+    "api": {
+      "no-hit-in-reviewed-elf-closure": 82,
+      "reachable-package-files": 21
+    },
+    "postgres": {
+      "no-hit-in-reviewed-elf-closure": 68,
+      "reachable-package-files": 89
+    }
+  },
+  "narrowDisposition": {
+    "advisory": "CVE-2026-120666",
+    "apiManifest": "sha256:74c7f0ba969412bbce2ac2ac569221ba11e408de93e354d535e6198d9beb5b09",
+    "selectedAndAvailableNodeVendoredOpenSSL": {
+      "26.13.1": "3.5.9",
+      "26.14.0": "3.5.9"
+    },
+    "apiReviewedCipherCallSites": [
+      {
+        "file": "app/dist/modules/administration/infrastructure/tenant-audit-cursor.adapter.js",
+        "line": 87,
+        "cipher": "aes-256-gcm",
+        "sha256": "70efd09002bac81031c59966afa9b5d5d9f0ffc49479fd6994494efc1fb47e75"
+      },
+      {
+        "file": "app/dist/modules/administration/infrastructure/tenant-audit-cursor.adapter.js",
+        "line": 123,
+        "cipher": "aes-256-gcm",
+        "sha256": "70efd09002bac81031c59966afa9b5d5d9f0ffc49479fd6994494efc1fb47e75"
+      },
+      {
+        "file": "app/dist/modules/connections/infrastructure/connector-operations-adapter.js",
+        "line": 208,
+        "cipher": "aes-256-gcm",
+        "sha256": "48cd4974a1e8f272f5e598598cbe5ec76f3fb2d4ea7006a0de9921eb10bff435"
+      },
+      {
+        "file": "app/dist/modules/connections/infrastructure/connector-operations-adapter.js",
+        "line": 232,
+        "cipher": "aes-256-gcm",
+        "sha256": "48cd4974a1e8f272f5e598598cbe5ec76f3fb2d4ea7006a0de9921eb10bff435"
+      },
+      {
+        "file": "app/dist/modules/messaging/infrastructure/cursor-cipher.js",
+        "line": 27,
+        "cipher": "aes-256-gcm",
+        "sha256": "5de48d7ae1eca0983ebc14de2e672d3d0e37bb340799189679d0326a63de496e"
+      },
+      {
+        "file": "app/dist/modules/messaging/infrastructure/cursor-cipher.js",
+        "line": 55,
+        "cipher": "aes-256-gcm",
+        "sha256": "5de48d7ae1eca0983ebc14de2e672d3d0e37bb340799189679d0326a63de496e"
+      }
+    ],
+    "postgresReviewedPgcryptoModes": [
+      "aes-cbc",
+      "aes-cfb",
+      "aes-ecb"
+    ],
+    "postgresExactReleaseSources": [
+      {
+        "file": "postgres18-pgcrypto-openssl.c",
+        "sha256": "ba0f038d23986dc6129bec1dc7bea5156836cef57ea59904bf8ee2c03ded296d"
+      },
+      {
+        "file": "postgres18-pgcrypto.c",
+        "sha256": "126e94f378eea1cbf5480ba54dd3deac8c6dd3fe69c43de23efd2f7697f8a932"
+      },
+      {
+        "file": "postgres18-backend-tls.c",
+        "sha256": "68195987503c2b0c32048559352fa8e7e7265cdd047777941eb8fefae98fb4f7"
+      },
+      {
+        "file": "postgres19-libpq-tls.c",
+        "sha256": "1c80f0204bc5e66a5d86b5f9cd76b1230fcd9f60f6453ac8553003c66428d489"
+      }
+    ],
+    "verdict": "Affected cipher use absent in the reviewed app call sites and published PostgreSQL pgcrypto/TLS sources.",
+    "limitation": "This determination does not qualify generic use of system OpenSSL, arbitrary Node code, alternative profiles, other advisories, or broader release."
+  },
+  "coreLicenses": {
+    "alpine": {
+      "alpine-keys": {
+        "architecture": "x86_64",
+        "authoritativeCopyrightStatement": "unavailable for the exact component",
+        "commit": "b9f23becced4d7b3ccc0fa0f28530243ccd314a0",
+        "license": "MIT",
+        "maintainer": "Natanael Copa",
+        "upstreamPackage": "https://pkgs.alpinelinux.org/package/v3.24/main/x86_64/alpine-keys",
+        "version": "2.6-r0"
+      },
+      "alpine-release": {
+        "architecture": "x86_64",
+        "authoritativeCopyrightStatement": "unavailable for the exact component",
+        "commit": "105b835acd9971b9770fb61f5a1ddcc133c180dc",
+        "license": "MIT",
+        "maintainer": "Natanael Copa",
+        "upstreamPackage": "https://pkgs.alpinelinux.org/package/v3.24/main/x86_64/alpine-release",
+        "version": "3.24.4-r0"
+      }
+    },
+    "members": {
+      "MIT.txt": "6d7c9e9d7d12c8d3753bdb24417b84819ba4d6c2f025c37948113d86dc81eef9",
+      "alpine-keys-commits.json": "f74f1586336813687994bd4a9b6b3d187f08749c07c7a0f6bb262877e83ebf5b",
+      "alpine-keys-x86_64.html": "c82a9c4f4a34f6cf68ea3d785ec48f22fe95ea2927d65d061a020d7f062b5f09",
+      "alpine-release-commits.json": "8ce2f684a8f680f9dd0d72f3545ce0559d8899340910715283a053f93350629e",
+      "alpine-release-x86_64.html": "9af74335504ab71ab6b0b6a479ceb819e3570c35cd78b6557690e928663020a1",
+      "nginx-alpine-slim.Dockerfile": "49f2e823a7b9961f8af8df72d8a294f11d245d0ab74e06006cffb6caec01276a",
+      "nginx-pkg-oss-license": "27f9ab0ec92219f0bd7a70ae37e53eb0c3cd4a29351e418c06ed9bb8dd36674e"
+    },
+    "nginx": {
+      "license": "BSD-2-Clause",
+      "pending": "Full archive 1.30.8-1 availability, for the source-build branch.",
+      "recipeScope": "Selected Linux amd64 installs publisher-signed APK. The complete pkg-oss archive is downloaded by the source-build branch.",
+      "sourceLicenseUrl": "https://raw.githubusercontent.com/nginx/pkg-oss/1.30.8-1/LICENSE",
+      "sourceLicenseVersion": "1.30.8-1"
+    },
+    "noticeScope": "Upstream MIT license declarations and maintainer metadata for exact components. Separate rights attribution is still unavailable."
+  },
+  "preparedWebPatchApks": [
+    {
+      "name": "busybox",
+      "origin": "busybox",
+      "version": "1.37.0-r32",
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/busybox-1.37.0-r32.apk",
+      "exit": 0,
+      "http": "200",
+      "sha256": "5aa726009dd00e4b0f07cc78b8ed7310c02dd628e2cc093cd8d2af577538b88b",
+      "signedDataSha256": "2ec1ff806d359e2854cbc8a9df306d3b1035fc6c4a67fbf8a69b1c979b02dc20",
+      "packageRevision": "b52cea3aa8201f39769a614bd1a3d422eafc8a1c",
+      "license": "GPL-2.0-only",
+      "arch": "x86_64"
+    },
+    {
+      "name": "busybox-binsh",
+      "origin": "busybox",
+      "version": "1.37.0-r32",
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/busybox-binsh-1.37.0-r32.apk",
+      "exit": 0,
+      "http": "200",
+      "sha256": "d07c503fd58968b3246c37a03084f053e58aaa81e7317a89983e603e93c30b8b",
+      "signedDataSha256": "0540716f3d8c132267944d7fa21f2fef238d09173dfd4e550bed1bde61b73f05",
+      "packageRevision": "b52cea3aa8201f39769a614bd1a3d422eafc8a1c",
+      "license": "GPL-2.0-only",
+      "arch": "noarch"
+    },
+    {
+      "name": "libcrypto3",
+      "origin": "openssl",
+      "version": "3.5.10-r0",
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/libcrypto3-3.5.10-r0.apk",
+      "exit": 0,
+      "http": "200",
+      "sha256": "4d83ddbbfb98473a7a203abcef0388a1ded210d9e08d9605cc3efb1f5904c817",
+      "signedDataSha256": "0333124c6c9e3d28bf0d4b2bb21240d8e099044b354ef5d7bb51ef8d83754b35",
+      "packageRevision": "cfb6d6707229d0229667025f983ba271d3c02bec",
+      "license": "Apache-2.0",
+      "arch": "x86_64"
+    },
+    {
+      "name": "libssl3",
+      "origin": "openssl",
+      "version": "3.5.10-r0",
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/libssl3-3.5.10-r0.apk",
+      "exit": 0,
+      "http": "200",
+      "sha256": "f854b75592662f5cf4057386deda2af70b88cf24c688ab516c45bb08039534a4",
+      "signedDataSha256": "c0f0611a960154f2bbd7acac9b422c0cda5e55dcfa467da81bf3dcb4151bc928",
+      "packageRevision": "cfb6d6707229d0229667025f983ba271d3c02bec",
+      "license": "Apache-2.0",
+      "arch": "x86_64"
+    },
+    {
+      "name": "ssl_client",
+      "origin": "busybox",
+      "version": "1.37.0-r32",
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/ssl_client-1.37.0-r32.apk",
+      "exit": 0,
+      "http": "200",
+      "sha256": "4e3079af6bfb7ff406283fca446100744543defdbae4baa61b1787028e4d7739",
+      "signedDataSha256": "30368336f5ce5c783a5f1df5ff8595ac0ec167222dc187a743cadab9e24e3d4e",
+      "packageRevision": "b52cea3aa8201f39769a614bd1a3d422eafc8a1c",
+      "license": "GPL-2.0-only",
+      "arch": "x86_64"
+    }
+  ],
+  "remaining": [
+    "Final disposition for remaining advisories on exact Core profiles, including packages reached by approved runtime and Debian issues without published corrective inputs.",
+    "Authoritative MIT copyright attribution or an owner's explicit written disposition for Alpine release and keys in the distribution profile."
+  ],
+  "nativeAcquisitionReceipt": "execution-run/results/MB4-009-tg-max-public-inputs-20261202.json",
+  "evidence": [
+    {
+      "path": ".cache/messagebox-v4/MB4-009/core-final-inputs.nOi3tnA5/core-system-reachability.json",
+      "sha256": "3a90a54995d7240fe6ce35a0d4ccd8fa1c90649b845037fe14f719913e0699c2",
+      "bytes": 807877
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-009/core-final-inputs.nOi3tnA5/core-runtime-surface.log",
+      "sha256": "e40ef921540a08e610a7ffa8e6d7da50a336dac1e5650f611c28f6e96f1bf5af",
+      "bytes": 168
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-009/core-final-inputs.nOi3tnA5/assess-core-runtime-surface.py",
+      "sha256": "8807518ddd634976f73c99db34fe13eecd788f427c1171e621a983c422a31aa0",
+      "bytes": 4203
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-009/core-final-inputs.nOi3tnA5/core-openssl-aes-siv-scope.json",
+      "sha256": "137450ff856435e796020e4030da79fe93ea9ff5e9ab326aaf80b64a01907226",
+      "bytes": 2631
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-009/core-final-inputs.nOi3tnA5/openssl-security-20261201.txt",
+      "sha256": "f6ca8c3c4c64ca5e90ac52aca573f88366653b33d9a09bdac933e4a27b979b3c",
+      "bytes": 11759
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-009/core-final-inputs.nOi3tnA5/debian-openssl-advisory.html",
+      "sha256": "5b5a906f7fec944015189a87da44f0d74cd973826b7243a35475f2fac8d261bb",
+      "bytes": 5593
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-009/core-final-inputs.nOi3tnA5/debian-openssl-source.html",
+      "sha256": "9212b864af417dbd177edf833fe10a03f940f41e9d2d1b65bdf234b61ad1238a",
+      "bytes": 67963
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-009/core-final-inputs.nOi3tnA5/node-26.13.1-openssl-version",
+      "sha256": "6dae52ea88792578bc22594ec2a0a26b2cf675b925ce81ce8792a1ccdf10cdb5",
+      "bytes": 100
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-009/core-final-inputs.nOi3tnA5/node-26.14.0-openssl-version",
+      "sha256": "6dae52ea88792578bc22594ec2a0a26b2cf675b925ce81ce8792a1ccdf10cdb5",
+      "bytes": 100
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-009/core-final-inputs.nOi3tnA5/node-december-2026-security.html",
+      "sha256": "9ffeb701b7271716e8e2b176b484b8525ba2476a3cbdca6958d4f75f8adfae5e",
+      "bytes": 258552
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-009/core-final-inputs.nOi3tnA5/node-26.14.0-release.html",
+      "sha256": "00be2ff0be3df54d916c504a7226abb9c13e43d630ae97bc359f5190d61836f1",
+      "bytes": 508780
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-009/core-final-inputs.nOi3tnA5/postgres-versioning.html",
+      "sha256": "41da46a68d93dbb23cd19c3c88836d9d9c044b4ac2f69cd7f6f5798f29902532",
+      "bytes": 12815
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-009/core-final-inputs.nOi3tnA5/postgres18-pgcrypto-openssl.c",
+      "sha256": "ba0f038d23986dc6129bec1dc7bea5156836cef57ea59904bf8ee2c03ded296d",
+      "bytes": 20111
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-009/core-final-inputs.nOi3tnA5/postgres18-pgcrypto.c",
+      "sha256": "126e94f378eea1cbf5480ba54dd3deac8c6dd3fe69c43de23efd2f7697f8a932",
+      "bytes": 11858
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-009/core-final-inputs.nOi3tnA5/postgres18-backend-tls.c",
+      "sha256": "68195987503c2b0c32048559352fa8e7e7265cdd047777941eb8fefae98fb4f7",
+      "bytes": 47579
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-009/core-final-inputs.nOi3tnA5/postgres19-libpq-tls.c",
+      "sha256": "1c80f0204bc5e66a5d86b5f9cd76b1230fcd9f60f6453ac8553003c66428d489",
+      "bytes": 54833
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-009/core-final-inputs.nOi3tnA5/core-license-source-index.json",
+      "sha256": "e9721e0351a8ab3687dccc59ef4ec8bd29e13e50eea5ad5bdea3beec7acb3248",
+      "bytes": 2059
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-009/core-final-inputs.nOi3tnA5/nginx-pkg-oss-license",
+      "sha256": "27f9ab0ec92219f0bd7a70ae37e53eb0c3cd4a29351e418c06ed9bb8dd36674e",
+      "bytes": 1280
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-009/core-final-inputs.nOi3tnA5/alpine-release-x86_64.html",
+      "sha256": "9af74335504ab71ab6b0b6a479ceb819e3570c35cd78b6557690e928663020a1",
+      "bytes": 12456
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-009/core-final-inputs.nOi3tnA5/alpine-keys-x86_64.html",
+      "sha256": "c82a9c4f4a34f6cf68ea3d785ec48f22fe95ea2927d65d061a020d7f062b5f09",
+      "bytes": 11597
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-009/core-final-inputs.nOi3tnA5/source-retry.json",
+      "sha256": "302b49ec651350e59fd177dcf10cce46ef5b1ed36e3c77a6137bae63e6998902",
+      "bytes": 2106
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-009/core-final-inputs.nOi3tnA5/source-excerpts.json",
+      "sha256": "657ce67318d9ec3c2663f7e8f7937ff7fa25329abedb5ab0fc329db661536ba1",
+      "bytes": 1963
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-009/core-final-inputs.nOi3tnA5/vendor-release-checks.json",
+      "sha256": "76b4c65d823487ffbe6463cebc62ebe495aa50b8829e50855da0d3b096e139b6",
+      "bytes": 1312
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-009/core-final-inputs.nOi3tnA5/core-license-provenance-supplement.tar.gz",
+      "sha256": "a9151bc7c4c6dc6feeba9683b11fd8f399ab06600f048cbf370881fdbb91d5e3",
+      "bytes": 8041
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-009/d09-source-inputs-20261202.T42IbuB1/core-web-apk-candidates.json",
+      "sha256": "0b3566a85c63e44389fe082211bd1c80bceb5d7f9deeab686e4d36ec9f1b4a0f",
+      "bytes": 2549
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-009/tg-max-public-inputs-20261202.9Dp4aKp9/openssl-3.5.10.tar.gz",
+      "sha256": "809c73022dfbda5dc7c6c6908cb838d59cbbace61c02f4e6b5cbf0b3c456ca03",
+      "bytes": 53337293
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-009/d09-source-inputs-20261202.T42IbuB1/busybox-1.37.0-r32.apk",
+      "sha256": "5aa726009dd00e4b0f07cc78b8ed7310c02dd628e2cc093cd8d2af577538b88b",
+      "bytes": 504768
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-009/d09-source-inputs-20261202.T42IbuB1/busybox-binsh-1.37.0-r32.apk",
+      "sha256": "d07c503fd58968b3246c37a03084f053e58aaa81e7317a89983e603e93c30b8b",
+      "bytes": 1565
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-009/d09-source-inputs-20261202.T42IbuB1/libcrypto3-3.5.10-r0.apk",
+      "sha256": "4d83ddbbfb98473a7a203abcef0388a1ded210d9e08d9605cc3efb1f5904c817",
+      "bytes": 1981271
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-009/d09-source-inputs-20261202.T42IbuB1/libssl3-3.5.10-r0.apk",
+      "sha256": "f854b75592662f5cf4057386deda2af70b88cf24c688ab516c45bb08039534a4",
+      "bytes": 383411
+    },
+    {
+      "path": ".cache/messagebox-v4/MB4-009/d09-source-inputs-20261202.T42IbuB1/ssl_client-1.37.0-r32.apk",
+      "sha256": "4e3079af6bfb7ff406283fca446100744543defdbae4baa61b1787028e4d7739",
+      "bytes": 4683
+    }
+  ]
+}
