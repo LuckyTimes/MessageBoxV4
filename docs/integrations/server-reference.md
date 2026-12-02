@@ -14,6 +14,74 @@ The PHP example uses the host application's existing authenticated session and C
 
 Both launch DTOs contain only `reference`, `code`, `expiresAt`, `purpose` and `parentOrigin`. The cabinet assertion adds `jti`, `purpose`, `integration_generation` and `external_session` to the RS256 issuer, audience, subject and time claims. The dialog assertion uses its own audience and legacy claim shape. MessageBox limits assertion lifetime to 300 seconds. Codes expire at the earlier of issuance plus 60 seconds and assertion expiry. After exchange the cabinet bearer is capped at 300 seconds, and the dialog bearer at 900 seconds, in each case further capped by assertion expiry. Use returned deadlines. Exchange consumes a code once. Preserve separate cabinet and dialog transport scopes, including `X-MessageBox-Scope-Revision` where the dialog contract requires the current revision. Standalone password login stays in its first-party cookie and CSRF flow.
 
+## Dialog SDK HTTP v1
+
+The SDK 1.0.0 dialog profile uses HTTP v1 and frame-event schema v1. The host backend authenticates its own session, checks its CSRF token and resolves an allowed dialog handle to a MessageBox subject. Keep the grant with that host session until confirmation. For each S2S request send `Content-Type: application/json` and `Authorization: Integration <service-credential>` through a trusted transport. Omit Cookie and query parameters. The host browser receives only the bootstrap DTO and calls its first-party confirmation adapter. [Wire schemas](../../packages/contracts/src/messagebox/dialog-embed-api.ts) · [Browser adapter](browser-reference.md)
+
+**Issue the SDK grant.** Sign the first object below as a compact RS256 assertion with the configured `kid`. Use the actual clock and a fresh `jti`. The time values, IDs and opaque strings throughout these examples are illustrative. Verify the configured issuer, exact dialog audience, integration revision and byte-exact parent origin. The signed subject and parent origin must match the request.
+
+```json
+{
+  "iss": "https://issuer.example", "aud": "messagebox-dialog", "sub": "employee-17",
+  "iat": 1893456000, "exp": 1893456120, "jti": "example-launch-1",
+  "purpose": "dialog_sdk_launch_v1",
+  "integrationId": "11111111-1111-4111-8111-111111111111", "integrationRevision": 3,
+  "externalSessionId": "22222222-2222-4222-8222-222222222222",
+  "parentOrigin": "https://portal.example",
+  "subjectId": "33333333-3333-4333-8333-333333333333"
+}
+```
+
+`POST /api/v1/dialog-embed/sdk-launch` accepts this body and returns HTTP 201 with the following bootstrap. Supply the returned values verbatim. The server caps the code lifetime at 60 seconds and at the assertion deadline.
+
+```json
+{"assertion":"SIGNED_LAUNCH_JWT","parentOrigin":"https://portal.example","subjectId":"33333333-3333-4333-8333-333333333333"}
+```
+
+```json
+{"reference":"44444444-4444-4444-8444-444444444444","code":"OPAQUE_ONE_USE_CODE","expiresAt":"2030-01-01T00:01:00.000Z","purpose":"dialog","parentOrigin":"https://portal.example"}
+```
+
+**Confirm the destination.** The SDK supplies a reference and correlation to `confirmDialogPeer`. The backend retrieves the matching grant from the current host session, validates the correlation shape and signs the second assertion. It uses its own stored code. The credential, external session, subject, revision and parent origin must still match. Sign with a distinct `jti`.
+
+```json
+{
+  "iss": "https://issuer.example", "aud": "messagebox-dialog", "sub": "employee-17",
+  "iat": 1893456000, "exp": 1893456120, "jti": "example-confirm-1",
+  "purpose": "dialog_sdk_confirm_v1",
+  "integrationId": "11111111-1111-4111-8111-111111111111", "integrationRevision": 3,
+  "externalSessionId": "22222222-2222-4222-8222-222222222222",
+  "parentOrigin": "https://portal.example", "reference": "44444444-4444-4444-8444-444444444444",
+  "correlation": {"schemaVersion":1,"instanceId":"55555555-5555-4555-8555-555555555555","generation":1,"requestNonce":"66666666-6666-4666-8666-666666666666"}
+}
+```
+
+`POST /api/v1/dialog-embed/sdk-confirm` accepts the following body. Return `true` from the browser adapter only after HTTP 204 with an empty body. The server persists one binding before acknowledging it. SDK responses carry `Cache-Control: no-store` and `Referrer-Policy: no-referrer`.
+
+```json
+{"assertion":"SIGNED_CONFIRM_JWT","code":"OPAQUE_ONE_USE_CODE"}
+```
+
+**Exchange in the frame.** Navigate the credentialless frame to the configured MessageBox origin. The renderer clears the code from the URL. Its same-origin `POST /api/v1/dialog-embed/exchange` uses `credentials: 'omit'` and the browser's MessageBox Origin. One HTTP 200 returns authority for this dialog. The frame keeps the bearer in memory.
+
+```json
+{"reference":"44444444-4444-4444-8444-444444444444","code":"OPAQUE_ONE_USE_CODE"}
+```
+
+```json
+{"bearer":"OPAQUE_DIALOG_BEARER","expiresAt":"2030-01-01T00:02:00.000Z","purpose":"dialog","subjectId":"33333333-3333-4333-8333-333333333333","scopeRevision":1}
+```
+
+| Observed outcome | Host action |
+| --- | --- |
+| Confirmation response lost while the grant is live and awaiting exchange | Resend the exact signed confirmation and original code from the same authorized backend. An empty 204 confirms the existing binding with its original deadline. A different binding can return 409 `VERSION_CONFLICT`. |
+| Issuance response lost | Keep the UI closed. Reusing the launch assertion returns 410 `LAUNCH_UNAVAILABLE` once committed. This response carries no code. Reconcile withdrawal or wait for the applicable deadline before an explicit new launch. |
+| Exchange response lost | Close the affected view. Never retry exchange for a bearer. An unavailable code (410) also covers pending, expired or consumed grants and cannot identify which event occurred. Wait for confirmed withdrawal or the prior authority's hard expiry before starting again. |
+| Origin, purpose or active mapping denied | Treat 403 `ACCESS_DENIED` as a terminal denial for this request. A tenant administrator can withdraw the mapping through the versioned integration settings. This affects **all** sessions covered by that mapping. |
+| Dependency or transaction outcome unknown | Keep the view closed pending reconciliation. The reference or correlation alone cannot authorize recovery. |
+
+**Open in a separate tab.** The signed-in host opens its own first-party page with `noopener`. Its backend checks the host session and dialog permission again and requests a fresh `POST /api/v1/dialog-embed/launch` with the legacy dialog assertion described in the PHP example. The new tab navigates to the configured MessageBox `/embed/launch?code=<fresh-code>` and exchanges once. It gets an independent dialog bearer. Keep the iframe's reference, code, bearer and correlation out of the handoff. The SDK-bound grant belongs to the embedded lifecycle. [D03 standalone and recovery](../../memory/decisions/0067-messagebox-sso-protocol.md)
+
 ## PHP example
 
 Use PHP with OpenSSL and HTTPS streams. Wire this function into your first-party POST endpoint with `session_start()` and a server-owned configuration. Pass `$_SESSION` by reference under the host's session lock, the decoded JSON object (or a rejected request for malformed input), and the configuration selected from the authenticated session. The signed-in session supplies `subject`, `externalSession`, `csrf`, `cabinetAllowed`, and `dialogs` (handle to UUID). Initialize the CSRF token server-side with random bytes and give it to the first-party form or script. Keep the integration configuration and the boolean admission decisions exclusively on the backend. Set `cabinetAdmitted` and `dialogAdmitted` only for the corresponding approved renderer and browser profile.

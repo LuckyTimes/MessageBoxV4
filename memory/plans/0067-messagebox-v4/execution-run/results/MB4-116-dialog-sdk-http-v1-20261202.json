@@ -1,0 +1,337 @@
+{
+  "task": "MB4-116",
+  "status": "done",
+  "taskDone": true,
+  "recordedAt": "2026-12-02T19:43:16.982839+00:00",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+/prog",
+  "gitHead": "5d2f32ef0ca42d7582840528a91cba08a749be0f",
+  "revision": {
+    "workingTreeInputs": {
+      "path": ".cache/messagebox-v4/MB4-116/runs/acceptance.Cm5I3Ed1/source.sha256",
+      "sha256": "ef21a0cd60346d0c27c7a4be17774fde2261add93096b76c31aff1a49c6e3a4f"
+    },
+    "numberOfInputFiles": 1407,
+    "sourceComparedToPublishedFiles": "before and after the acceptance run",
+    "contractAndEntrypoints": [
+      {
+        "path": "docs/integrations/server-reference.md",
+        "sha256": "26d8da0841017baaade08ef9350b4601a8754bfa0569518663bc8cef07415e51"
+      },
+      {
+        "path": "docs/integrations/browser-reference.md",
+        "sha256": "0cd30830ab0cad5e982f8c30e1f7994d03806cae29e815aa547d4fbb12f74c26"
+      },
+      {
+        "path": "packages/contracts/src/messagebox/dialog-embed-api.ts",
+        "sha256": "9cdaa92bbfd44be7ceac05be6af38474a4fd18cf9429b2bdecd9ddc0d4c87e39"
+      },
+      {
+        "path": "packages/messagebox-sdk/src/client.ts",
+        "sha256": "319ac175d361e37b82e0d87281edb0eb6c161a740613099906e01f974a557dcb"
+      },
+      {
+        "path": "apps/api/src/main.ts",
+        "sha256": "f3024232449a5395b2433bfdb7e1725910c3352784b27ca098a1df3dd99c0671"
+      },
+      {
+        "path": "apps/api/src/modules/integration-entrypoints/presentation/dialog-embed-api.controller.ts",
+        "sha256": "86e4268b7485a16b47db6c12f726122bf5b7048a2bc3abdc8957aeb65c9e67fa"
+      },
+      {
+        "path": "apps/api/src/modules/integration-entrypoints/application/dialog-embed-api.ts",
+        "sha256": "fa3c26c356eeaf8224db58ab647ab1137c66cca31617e8d5b9f17faba64779e9"
+      },
+      {
+        "path": "apps/api/src/modules/integrations/application/dialog-sdk-assertions.ts",
+        "sha256": "ca354ba09165419d9a1958009424588221742125cc586271e4682061ad7d8a94"
+      },
+      {
+        "path": "docker/gateway/dialog-renderer.mjs",
+        "sha256": "684f247a0b5d4d99f8683696614c1552c8db652f58bf0b1b9f46f3b980dce652"
+      },
+      {
+        "path": "apps/web/src/pages/dialog-iframe-ui/Page.tsx",
+        "sha256": "43e591711ad9022d795c23c741d30d3c2f0bca6fa83d99ff46f4e11c32fcb673"
+      },
+      {
+        "path": "packages/messagebox-sdk/package.json",
+        "sha256": "a4a9d2908ffa7ef6bc887743d2f4dbad473119c32bc8de24d3ffa423ad041cec"
+      },
+      {
+        "path": "apps/api/drizzle/meta/_journal.json",
+        "sha256": "8cb68aea6a6ca77844bd100d99efbc454225c41b2d8fa8b57f7ea6c5f4d5db8a"
+      }
+    ]
+  },
+  "description": {
+    "path": "memory/plans/0067-messagebox-v4/tasks/MB4-116.md",
+    "sha256": "1c16a04192dce847feece8163d5504d5d32590138b38fc491b69bbca5e0079f5"
+  },
+  "directDependencies": [
+    {
+      "task": "MB4-006",
+      "path": "memory/plans/0067-messagebox-v4/execution-run/results/MB4-006.json",
+      "sha256": "7f6ef535277d1aaa5245762729939205f476feddf633682158202ec0d85508e5"
+    },
+    {
+      "task": "MB4-019",
+      "path": "memory/plans/0067-messagebox-v4/execution-run/results/MB4-019-qa044-revoke-login-contract-20261126.json",
+      "sha256": "7496686e67ea28cb4043f8ce5aa8cfed9c6ceb0de6553c19394992495d239182"
+    },
+    {
+      "task": "MB4-027",
+      "path": "memory/plans/0067-messagebox-v4/execution-run/results/MB4-027-max-archive-authority-20261127.json",
+      "sha256": "9eb39392af1f7eee28495d5101a65bdc2367ed3b5e8789802bb9176bb07bd893"
+    },
+    {
+      "task": "MB4-081",
+      "path": "memory/plans/0067-messagebox-v4/execution-run/continuation-20261115-sequential/MB4-081-own-scope-acceptance.json",
+      "sha256": "6bab747df77b08a7c6efb8abb267b3c609000c6539c47a12030a679012539d81"
+    },
+    {
+      "task": "MB4-082",
+      "path": "memory/plans/0067-messagebox-v4/execution-run/results/MB4-082-owning-cabinet-current-browser-correction-20261129.json",
+      "sha256": "fb0a8701cc7f1ef9205c69ff69c64023c3a2989f03360b024a6cc1228951ca22"
+    }
+  ],
+  "contract": {
+    "httpMajor": 1,
+    "sdk": "@messagebox/browser-sdk 1.0.0",
+    "frameEventSchema": 1,
+    "launch": "POST /api/v1/dialog-embed/sdk-launch → 201 MessageBoxDialogLaunchResponse",
+    "confirm": "POST /api/v1/dialog-embed/sdk-confirm → 204 (empty)",
+    "exchange": "POST /api/v1/dialog-embed/exchange → 200 MessageBoxDialogExchangeResponse, once",
+    "standalone": "User action on authenticated host → fresh dialog-embed/launch → separate tab → exchange",
+    "withdrawal": "Authorized tenant mapping update and authenticated readback cover all sessions of that mapping."
+  },
+  "outcome": "На опубликованном сервере новая вкладка независимо получила доступ к своему диалогу. Потеря ответа на подтверждение допускает точное восстановление. Потерянный ответ обмена закрыл iframe. Сервер повторно проверил mapping и группы при новой выдаче.",
+  "verification": [
+    {
+      "command": "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+/prog && make -f .cache/messagebox-v4/MB4-116/verify.mk verify'",
+      "exit": 0,
+      "result": {
+        "path": ".cache/messagebox-v4/MB4-116/runs/acceptance.Cm5I3Ed1/result.json",
+        "sha256": "8a02c744e209ba7b6e234f1eaf7d4749a1ffc4d6b0a4d8d354a83fc527f02e90"
+      },
+      "database": {
+        "status": "PASS",
+        "receiptSha256": "9fa907e987b474f6a7ed730c8311755f0c2a8abc0b16b5249ac3a9d0670335e8",
+        "tables": 69,
+        "migrations": 90,
+        "batch": "078_001",
+        "evidence": {
+          "path": ".cache/messagebox-v4/MB4-116/runs/acceptance.Cm5I3Ed1/checks/owning-database.json",
+          "sha256": "ca6a3f259e5cc472e6ed4a37858f24a53c910abc543a2c3ff25272b17e312e11"
+        }
+      },
+      "d03": {
+        "passed": 48,
+        "evidence": {
+          "path": ".cache/messagebox-v4/MB4-116/runs/acceptance.Cm5I3Ed1/checks/d03.json",
+          "sha256": "22fba09e09ce7b76a843517b56c34da4acd1a7333caca88e3087fd1eb92b1c9d"
+        },
+        "recovery": "HTTP connection dropped after commit. After a new AppModule instance the identical confirmation returned 204 with one replay row and an unchanged binding. After lost launch the same assertion returned 410 and the count increased by exactly one."
+      },
+      "sdkAcceptance": {
+        "passed": 7,
+        "chromium": "156.0.8078.80",
+        "evidence": {
+          "path": ".cache/messagebox-v4/MB4-116/runs/acceptance.Cm5I3Ed1/checks/acceptance.json",
+          "sha256": "3a34dca702169ee5498896103cde69876927b737d057870cb001fde5cce52223"
+        },
+        "cases": [
+          {
+            "id": "documented-v1-examples",
+            "status": "PASS",
+            "sdk": "1.0.0",
+            "http": 1,
+            "eventSchema": 1,
+            "validatedJsonExamples": 7
+          },
+          {
+            "id": "sdk-iframe-on-stock-api",
+            "status": "PASS",
+            "issuer": "stock Nest main",
+            "sdkLaunch": 201,
+            "sdkConfirm": 204,
+            "exchange": 200,
+            "snapshot": 200,
+            "replay": 410,
+            "browserExchanges": 1
+          },
+          {
+            "id": "standalone-from-active-iframe",
+            "status": "PASS",
+            "explicitHostAction": true,
+            "freshLaunch": 201,
+            "exchange": 200,
+            "snapshot": 200,
+            "independentReferenceCodeBearer": true,
+            "opener": false,
+            "persistentStorage": false,
+            "cleanUrlReload": 404
+          },
+          {
+            "id": "exact-origin-unconfirmed-and-expired-code",
+            "status": "PASS",
+            "beforeConfirm": 410,
+            "wrongBrowserOrigin": 403,
+            "afterActualDeadline": 410,
+            "bearerIssued": false
+          },
+          {
+            "id": "exchange-response-lost-after-commit",
+            "status": "PASS",
+            "upstream": 200,
+            "browserState": "frame_error",
+            "committed": true,
+            "exchanges": 1,
+            "framesAfterLoss": 0
+          },
+          {
+            "id": "withdrawal-and-denied-new-tab",
+            "status": "PASS",
+            "disable": 200,
+            "authenticatedMappingReadback": "disabled",
+            "deniedPreviousBearers": 3,
+            "pendingExchange": 403,
+            "freshSdkLaunch": 403,
+            "newTabLaunch": 403,
+            "newTabCodeIssued": false
+          },
+          {
+            "id": "fresh-authorization-and-dialog-acl",
+            "status": "PASS",
+            "freshExplicitSdkExchange": 200,
+            "oldBearerAfterReenable": 403,
+            "oldCodeAfterReenable": 403,
+            "mappingActive": true,
+            "groupWithdrawal": 200,
+            "standaloneWithoutGroup": 404,
+            "sdkWithoutGroup": 404
+          }
+        ]
+      },
+      "topology": {
+        "path": ".cache/messagebox-v4/MB4-116/runs/acceptance.Cm5I3Ed1/checks/isolated-topology.json",
+        "sha256": "0e41cdf9233a8de46b707d3a15814a2e8c32974891c4a05051883164028e1522"
+      },
+      "runtimeImages": {
+        "path": ".cache/messagebox-v4/MB4-116/runs/acceptance.Cm5I3Ed1/checks/runtime-images.log",
+        "sha256": "873eb3d0de7051f7029a6f56c0ff4180e36c22bab307c433adc7d3a1afb3ec45"
+      },
+      "build": {
+        "path": ".cache/messagebox-v4/MB4-116/runs/acceptance.Cm5I3Ed1/build.log",
+        "sha256": "e16a28299fa763a74afb2717ce0c33b834f3b4d8aad260197c55a2358937efcf"
+      },
+      "emittedManifests": [
+        {
+          "path": ".cache/messagebox-v4/MB4-116/runs/acceptance.Cm5I3Ed1/contracts-build.sha256",
+          "sha256": "3aba31a40049f15e615fdc416bafc47c59d492f87f7434229cad3351261ee73b"
+        },
+        {
+          "path": ".cache/messagebox-v4/MB4-116/runs/acceptance.Cm5I3Ed1/api-build.sha256",
+          "sha256": "22faee6ddf4af1cbf3b8e0e86ce0f5f7b36355f0bf9415ef9cbb93836c5a18c9"
+        },
+        {
+          "path": ".cache/messagebox-v4/MB4-116/runs/acceptance.Cm5I3Ed1/web-build.sha256",
+          "sha256": "03e200daf0cd50302fc44cd2780445e01e3201dad62d40a20c55f726c56c1082"
+        },
+        {
+          "path": ".cache/messagebox-v4/MB4-116/runs/acceptance.Cm5I3Ed1/messagebox-sdk-build.sha256",
+          "sha256": "8bfdc377223cfa667b40a82384f7502ec6aa7db55d4ea19cb90ab2f854229886"
+        }
+      ],
+      "cleanup": {
+        "path": ".cache/messagebox-v4/MB4-116/runs/acceptance.Cm5I3Ed1/cleanup.log",
+        "sha256": "75236506551c1faf2d8970e6a11d9ff8aa1dbe0ee3bfd93dfa04dbdf22d27d47"
+      }
+    },
+    {
+      "command": "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+/prog && make check'",
+      "exit": 0,
+      "result": "PASS",
+      "log": {
+        "path": ".cache/messagebox-v4/MB4-116/runs/acceptance.Cm5I3Ed1/make-check.log",
+        "sha256": "1e2197bdeeeb2b033a3db07772fc1a3946ab2751d597f2964cd6eada0f805997"
+      }
+    }
+  ],
+  "reproduce": {
+    "workingDirectory": "/home/vladimir/Documents/MessageBoxV4+/prog",
+    "commands": [
+      "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+/prog && make -f .cache/messagebox-v4/MB4-116/verify.mk verify'",
+      "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+/prog && make check'"
+    ],
+    "runnerInputs": [
+      {
+        "path": ".cache/messagebox-v4/MB4-116/verify.mk",
+        "sha256": "d67f685aa6aece787dfae00765901c45fea6532149705a56fc64d281af4dedf7"
+      },
+      {
+        "path": ".cache/messagebox-v4/MB4-116/verify.sh",
+        "sha256": "84cf1550d407125c77d2032dd71ba339c49884984ecbd191699682a12910ee0b"
+      },
+      {
+        "path": ".cache/messagebox-v4/MB4-116/trusted-host.mjs",
+        "sha256": "9d86d08c3c3bc0bade783ddc5b91866df58f9358faa50bafc7653d0a2f7b3922"
+      },
+      {
+        "path": ".cache/messagebox-v4/MB4-116/acceptance.mjs",
+        "sha256": "ab8dee92e8808fb1e42c009f0445cdb2ad142d7d3db1e80aa1492a4d27971618"
+      },
+      {
+        "path": ".cache/messagebox-v4/MB4-116/d03/sdk-http.mjs",
+        "sha256": "caedbc157c7c24674b9442c835ec708e5c967cbfc278782ea7b5a37dff641ed1"
+      },
+      {
+        "path": ".cache/messagebox-v4/MB4-116/d03/runtime-fixture.mjs",
+        "sha256": "50b546060272726982390c31afcf37b3e4a48c64f0db9a748599426ff2a528e5"
+      }
+    ],
+    "prerequisites": "The project Docker images and frozen prog workspace dependencies on local. Each verification creates a fresh synthetic PostgreSQL and removes its own Docker services, networks and volumes.",
+    "d03FixtureOrigin": {
+      "path": ".cache/messagebox-v4/dashboard/priority-20261202/sdk-OdzImG7p/inputs.sha256",
+      "sha256": "4cedb19467e2a8d0d8d464133db5298d001f10551d02b90887cd45fd61abf92a"
+    },
+    "fixtureAdaptation": "48 historical assertions are byte-identical. Their fixture selects the current generated receipt from the verified batch manifest."
+  },
+  "selfReview": {
+    "contractExamplesValidated": 7,
+    "previousReferenceSamples": [
+      {
+        "language": "php",
+        "sha256": "c53c691ec268a738774e017f2655ce3ecfafdfe7af6427a6807c5bb98a98c2de"
+      },
+      {
+        "language": "ts",
+        "sha256": "a8efc185962f7dc50445c8182d8a9f22084ad8d35f6c9ef83e4a3b6e363e3375"
+      }
+    ],
+    "comparisonSource": {
+      "path": ".cache/messagebox-v4/MB4-087/sdk-server-browser-reference-20261128/publication/evidence/canonical-snippets.sha256",
+      "sha256": "4e26a1def965ea1539d3acf31c32ae7b16626e4f9f1f0de14e7bc45ad5fdf1a8"
+    },
+    "serviceCodeChangeRequired": false,
+    "recordedChecks": "Current group revocation with mapping enabled denies both launch profiles. Loss of exchange was injected after a successful pinned-TLS gateway request. Advisory test diagnostics contain no issued credentials."
+  },
+  "attemptHistory": [
+    {
+      "status": "fixture_error",
+      "evidence": {
+        "path": ".cache/messagebox-v4/MB4-116/runs/acceptance.71DdU6Xo/result.json",
+        "sha256": "3eb5a27bfe1ea9cab885732b591fb1461ee73ec15554bebb0c55fdc49e626bd9"
+      },
+      "cause": "The first response-loss proxy used a separate TLS client without the test CA. The isolated run was torn down. The final proxy forwards the paused request once through the fixture CA-pinned gateway client."
+    },
+    {
+      "status": "pass",
+      "evidence": {
+        "path": ".cache/messagebox-v4/MB4-116/runs/acceptance.Cm5I3Ed1/result.json",
+        "sha256": "8a02c744e209ba7b6e234f1eaf7d4749a1ffc4d6b0a4d8d354a83fc527f02e90"
+      }
+    }
+  ],
+  "limits": "Локальная синтетическая приёмка. Подключение фактического внешнего backend/IdP, публикация в registry и продуктивные проверки остаются отдельными этапами владельца."
+}

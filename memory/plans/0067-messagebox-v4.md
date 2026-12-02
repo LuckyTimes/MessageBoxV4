@@ -11,6 +11,10 @@
 
 **MB4-106 закрыта.** Start и Takeover привязывают ожидающие звонки в транзакции открытия сессии. На опубликованных файлах прошли 14 интеграционных проверок и 69 доменных тестов. Все предшественники MB4-107 завершены. [Квитанция MB4-106](0067-messagebox-v4/execution-run/results/MB4-106-pending-call-session-association-20261202.json).
 
+## MB4-116 · 2 декабря 2026
+
+**MB4-116 закрыта.** На штатном API и Chromium прошли 48 проверок D03 и 7 проверок контракта и сквозных сценариев. Все предшественники MB4-087 завершены. [Карточка](0067-messagebox-v4/tasks/MB4-116.md) · [Квитанция на 106_001](0067-messagebox-v4/execution-run/results/MB4-116-dialog-sdk-http-v1-106_001-20261202.json).
+
 ## Owner priority — 2026-11-13T13:50:47.671098+00:00
 
 MB4-044 → MB4-045 → MB4-069, one fresh executor at a time. Sole /root/finish_mb4_044 read-only remainder preflight; source phase requires exact named milestone admission. Historical accepted partial evidence retained, unlimited corrective attempts with counters and fixed runtime bounds. MB4-038 executor checkpoint complete, task notDone; no concurrent writer. Dispatch: execution-run/resume-20261112/MB4-044-finish-20261113-dispatch.json.
