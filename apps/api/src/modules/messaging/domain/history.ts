@@ -77,7 +77,7 @@ export function compareHistoryOrderKeys(a: HistoryOrderKey, b: HistoryOrderKey):
 }
 
 export interface OrderedHistoryEntry {
-  readonly kind: HistoryEntryKind;
+  readonly kind: HistoryEntryKind | 'call';
   readonly orderKey: HistoryOrderKey;
 }
 export interface HistoryContinuation {

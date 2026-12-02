@@ -1,0 +1,1 @@
+ALTER TABLE "messaging"."conversations" ADD CONSTRAINT "conversations_call_route_unique" UNIQUE("tenant_id","id","account_id","subject_id");

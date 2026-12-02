@@ -1,5 +1,6 @@
 import { Injectable } from '@nestjs/common';
-import type { MessageBoxHistoryResponse } from '@app/contracts';
+import type { MessageBoxHistoryResponse, MessageBoxHistoryResponseWithCalls } from '@app/contracts';
+import type { CallHistoryTimelineReader } from './call-history.repository.js';
 import { LocalAuthenticationFacade } from '#modules/identity';
 import { TransactionRunner, DatabaseUnavailableError } from '#platform/database/transaction-runner';
 import type { TransactionScope } from '#platform/database/transaction-scope';
@@ -15,6 +16,12 @@ import {
   unavailableHistoryPlan,
 } from './history-planning.js';
 
+type LocalHistoryPage<Result> = (
+  scope: TransactionScope,
+  authorization: object,
+  query: HistoryReadQuery,
+) => Promise<Result>;
+
 @Injectable()
 export class ReadHistoryUseCase extends HistoryFacade {
   constructor(
@@ -26,7 +33,27 @@ export class ReadHistoryUseCase extends HistoryFacade {
     super();
   }
 
-  async execute(proof: unknown, input: HistoryReadQuery): Promise<MessageBoxHistoryResponse> {
+  execute(proof: unknown, query: HistoryReadQuery): Promise<MessageBoxHistoryResponse> {
+    return this.readLocal(proof, query, (scope, authorization, prepared) =>
+      this.pages.execute(scope, authorization, prepared),
+    );
+  }
+
+  executeWithCalls(
+    proof: unknown,
+    query: HistoryReadQuery,
+    calls: CallHistoryTimelineReader,
+  ): Promise<MessageBoxHistoryResponseWithCalls> {
+    return this.readLocal(proof, query, (scope, authorization, prepared) =>
+      this.pages.executeWithCalls(scope, authorization, prepared, calls),
+    );
+  }
+
+  private async readLocal<Result>(
+    proof: unknown,
+    input: HistoryReadQuery,
+    read: LocalHistoryPage<Result>,
+  ): Promise<Result> {
     const query = prepareHistoryRead(input);
     const tenantId = this.authentication.resolve(proof).tenantId;
     let accounts = await this.discoverLocal(proof, tenantId, query);
@@ -38,7 +65,7 @@ export class ReadHistoryUseCase extends HistoryFacade {
             operationId: 'history:read',
             locks: historyReadLocks(tenantId, query.subjectId, accounts),
           },
-          (scope) => this.localPage(scope, proof, query),
+          (scope) => this.localPage(scope, proof, query, read),
         );
       } catch (error: unknown) {
         if (!(error instanceof HistoryAccountPlanChangedError)) throw error;
@@ -71,18 +98,19 @@ export class ReadHistoryUseCase extends HistoryFacade {
     );
   }
 
-  private async localPage(
+  private async localPage<Result>(
     scope: TransactionScope,
     proof: unknown,
     query: HistoryReadQuery,
-  ): Promise<MessageBoxHistoryResponse> {
+    read: LocalHistoryPage<Result>,
+  ): Promise<Result> {
     const admission = await this.operation.admitLocal(scope, proof);
     const plan = await this.operation.plan(scope, admission);
     const subject = await this.pages.subject(scope, plan, query.subjectId);
     const authorization = await this.operation.authorizeLocal(scope, admission, subject);
     const current = await this.operation.revalidate(scope, authorization);
     assertHistoryAccountPlan(this.transactions, scope, current.subject);
-    const result = await this.pages.execute(scope, authorization, query);
+    const result = await read(scope, authorization, query);
     await this.operation.revalidate(scope, authorization);
     return result;
   }

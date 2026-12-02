@@ -171,6 +171,7 @@ export * from './messagebox/dialog-transfer.js';
 export * from './messagebox/contact-binding.js';
 
 export * from './messagebox/history.js';
+export * from './messagebox/call-history.js';
 
 export * from './messagebox/provider-accounts.js';
 export {

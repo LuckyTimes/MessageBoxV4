@@ -7,6 +7,10 @@
 - One task per new Codex terminal, GPT-6.2-Sol High, Standard, up to three workers, SSH/local only. The executor self-reviews and completes their card. [Owner workflow](0067-messagebox-v4/execution-run/owner-executor-self-review-20261129.md).
 - Original planning scope below is retained history. Live/customer migration/production/cutover remain later concrete gates.
 
+## MB4-106 · 2 декабря 2026
+
+**MB4-106 закрыта.** Start и Takeover привязывают ожидающие звонки в транзакции открытия сессии. На опубликованных файлах прошли 14 интеграционных проверок и 69 доменных тестов. Все предшественники MB4-107 завершены. [Квитанция MB4-106](0067-messagebox-v4/execution-run/results/MB4-106-pending-call-session-association-20261202.json).
+
 ## Owner priority — 2026-11-13T13:50:47.671098+00:00
 
 MB4-044 → MB4-045 → MB4-069, one fresh executor at a time. Sole /root/finish_mb4_044 read-only remainder preflight; source phase requires exact named milestone admission. Historical accepted partial evidence retained, unlimited corrective attempts with counters and fixed runtime bounds. MB4-038 executor checkpoint complete, task notDone; no concurrent writer. Dispatch: execution-run/resume-20261112/MB4-044-finish-20261113-dispatch.json.

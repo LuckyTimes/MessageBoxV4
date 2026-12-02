@@ -41,6 +41,12 @@ export const conversations = pgSchema('messaging')
         table.id,
         table.accountId,
       ),
+      unique('conversations_call_route_unique').on(
+        table.tenantId,
+        table.id,
+        table.accountId,
+        table.subjectId,
+      ),
       unique('conversations_tenant_account_external_unique').on(
         table.tenantId,
         table.accountId,

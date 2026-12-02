@@ -66,16 +66,8 @@ import { MessageReadsController } from './presentation/message-reads.controller.
 import { AccountLifecycleFacade } from './application/account-lifecycle.js';
 import { PostgresAccountLifecycle } from './infrastructure/persistence/account-lifecycle.adapter.js';
 import { ConnectionsModule } from '#modules/connections';
-import { AppConfig } from '#platform/config/app-config';
-import * as History from './application/history.js';
-import { HistoryRepository } from './application/history-repository.js';
-import { HistoryOperation } from './application/history-operation.js';
-import { HistoryPage } from './application/history-page.js';
-import { HistoryOwners } from './application/history-owners.js';
-import { ReadHistoryUseCase } from './application/history-use-case.js';
-import { PostgresHistoryReader } from './infrastructure/history-adapter.js';
-import { EncryptedHistoryCursor } from './infrastructure/history-cursor.js';
-import { CurrentHistoryContextFactory } from './infrastructure/history-context.js';
+import { HistoryFacade } from './application/history.js';
+import { historyProviders } from './history.providers.js';
 import { HistoryController } from './presentation/history.controller.js';
 import { deletionPreviewProviders } from './infrastructure/dialog-delete-adapter.js';
 import { DialogDeletionPreviewController } from './presentation/dialog-delete.controller.js';
@@ -188,7 +180,7 @@ import * as Realtime from './realtime-control.providers.js';
     DeliveryRecoveryFacade,
     ProviderReceiptsFacade,
     AccountLifecycleFacade,
-    History.HistoryFacade,
+    HistoryFacade,
     ContactBindingFacade,
     DialogTransferFacade,
     ConfirmChannelConsentFacade,
@@ -242,19 +234,8 @@ import * as Realtime from './realtime-control.providers.js';
     MessageReadEligibility,
     { provide: MessageReadRepository, useClass: DrizzleMessageReadRepository },
     { provide: AccountLifecycleFacade, useClass: PostgresAccountLifecycle },
-    { provide: History.HistoryFacade, useClass: ReadHistoryUseCase },
-    { provide: HistoryRepository, useClass: PostgresHistoryReader },
-    { provide: History.HistoryContextFactory, useClass: CurrentHistoryContextFactory },
-    {
-      provide: History.HistoryCursorCodec,
-      useFactory: (config: AppConfig) => new EncryptedHistoryCursor(config.historyCursorKey),
-      inject: [AppConfig],
-    },
-    HistoryOperation,
+    ...historyProviders,
     ...deletionPreviewProviders,
-    { provide: History.HistoryReadCheckpoint, useExisting: HistoryOperation },
-    HistoryOwners,
-    HistoryPage,
     { provide: ContactBindingFacade, useClass: ContactBindingUseCase },
     { provide: ContactBindingRepository, useClass: PostgresContactBinding },
     ContactBindingOperation,

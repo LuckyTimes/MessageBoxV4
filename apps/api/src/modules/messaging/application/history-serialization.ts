@@ -1,4 +1,5 @@
 import type {
+  MessageBoxHistoryCallLine,
   MessageBoxHistoryEntry,
   MessageBoxHistoryMessage,
   MessageBoxHistorySessionEvent,
@@ -6,6 +7,7 @@ import type {
 import type { HistoryAttachmentResult } from '#modules/media';
 import { DatabaseUnavailableError } from '#platform/database/transaction-runner';
 import { projectProviderRead } from '../domain/message-reads.js';
+import type { HistoryCallLine } from './call-history.repository.js';
 import type { HistoryAccountFacts } from './history.js';
 import type { HistoryMessageFact, HistoryServiceFact } from './history-repository.js';
 
@@ -100,4 +102,16 @@ export function serializeHistoryFact(
   return fact.kind === 'message'
     ? messageView(fact, presentation)
     : serviceView(fact, presentation);
+}
+
+export function serializeCallHistoryLine(fact: HistoryCallLine): MessageBoxHistoryCallLine {
+  const fields = {
+    id: fact.id,
+    order_key: [...fact.order_key] satisfies MessageBoxHistoryCallLine['order_key'],
+    occurred_at: fact.occurred_at,
+    direction: fact.direction,
+  };
+  return fact.kind === 'call_started'
+    ? { ...fields, kind: fact.kind, outcome: null }
+    : { ...fields, kind: fact.kind, outcome: fact.outcome };
 }

@@ -4,10 +4,12 @@ import {
   MessageBoxHistoryParams,
   MessageBoxHistoryQuery,
   MessageBoxHistoryResponse,
+  MessageBoxHistoryResponseWithCalls,
 } from '@app/contracts';
 import { LocalCookieAuthenticationFacade } from '#modules/identity';
 import { DomainError } from '#shared/domain/domain-error';
-import { HistoryFacade } from '../application/history.js';
+import { ReadHistoryUseCase } from '../application/history-use-case.js';
+import { CallHistoryTimelineReader } from '../application/call-history.repository.js';
 
 class InvalidHistoryRequestError extends DomainError {
   readonly code = 'VALIDATION_FAILED';
@@ -46,7 +48,8 @@ function assertNoBody(request: IncomingMessage): void {
 export class HistoryController {
   constructor(
     private readonly authentication: LocalCookieAuthenticationFacade,
-    private readonly history: HistoryFacade,
+    private readonly history: ReadHistoryUseCase,
+    private readonly calls: CallHistoryTimelineReader,
   ) {}
 
   @Get(':subjectId/history')
@@ -55,7 +58,7 @@ export class HistoryController {
     @Req() request: IncomingMessage,
     @Param() params: unknown,
     @Query() query: unknown,
-  ): Promise<MessageBoxHistoryResponse> {
+  ): Promise<MessageBoxHistoryResponse | MessageBoxHistoryResponseWithCalls> {
     const includeCalls = includeCallsMode(request);
     const parsedParams = MessageBoxHistoryParams.safeParse(params);
     const parsedQuery = MessageBoxHistoryQuery.safeParse(query);
@@ -72,13 +75,17 @@ export class HistoryController {
       cookie: request.headers.cookie,
       authorization: request.headers.authorization,
     });
-    const result = await this.history.execute(proof, {
+    const read = {
       subjectId: parsedParams.data.subjectId,
       messenger: parsedQuery.data.messenger ?? null,
       cursor: parsedQuery.data.cursor ?? null,
       direction: parsedQuery.data.direction ?? null,
       includeCalls,
-    });
-    return MessageBoxHistoryResponse.parse(result);
+    };
+    if (includeCalls)
+      return MessageBoxHistoryResponseWithCalls.parse(
+        await this.history.executeWithCalls(proof, read, this.calls),
+      );
+    return MessageBoxHistoryResponse.parse(await this.history.execute(proof, read));
   }
 }

@@ -1,12 +1,17 @@
 import { Injectable } from '@nestjs/common';
-import type { MessageBoxHistoryResponse, MessageBoxHistoryEntry } from '@app/contracts';
+import type {
+  MessageBoxHistoryResponse,
+  MessageBoxHistoryResponseWithCalls,
+  MessageBoxHistoryEntryWithCalls,
+} from '@app/contracts';
 import type { TransactionScope } from '#platform/database/transaction-scope';
 import { DatabaseUnavailableError } from '#platform/database/transaction-runner';
 import {
-  selectHistoryPage,
   type HistoryContinuation,
   type HistoryPageSelection,
   type HistoryOrderKey,
+  compareHistoryOrderKeys,
+  selectHistoryPage,
 } from '../domain/history.js';
 import {
   HistoryCursorCodec,
@@ -20,18 +25,21 @@ import {
 } from './history.js';
 import {
   HistoryRepository,
+  type TimelineFact,
   type HistoryMessageFact,
   type HistoryServiceFact,
   type HistorySubjectSnapshot,
   type HistoryCutoffAccount,
   type HistoryMessageQuery,
+  type HistoryServiceQuery,
 } from './history-repository.js';
+import type { CallHistoryTimelineReader } from './call-history.repository.js';
 import { HistoryOwners } from './history-owners.js';
-import { serializeHistoryFact } from './history-serialization.js';
+import { serializeCallHistoryLine, serializeHistoryFact } from './history-serialization.js';
 
-type HistoryFact = HistoryMessageFact | HistoryServiceFact;
 interface HistoryFactsInput {
   readonly plan: object;
+  readonly calls: CallHistoryTimelineReader | null;
   readonly query: HistoryReadQuery;
   readonly selection: HistoryPageSelection;
   readonly accounts: readonly HistoryCutoffAccount[];
@@ -66,7 +74,7 @@ function eventWindow(
   return { floor, eventFloor };
 }
 function oldestServiceBoundary(
-  events: readonly HistoryServiceFact[],
+  events: readonly Exclude<TimelineFact, HistoryMessageFact>[],
   selection: HistoryPageSelection,
   floor: HistoryOrderKey | null,
 ): HistoryOrderKey | null {
@@ -94,12 +102,44 @@ export class HistoryPage {
     return subject;
   }
 
-  async execute(
+  execute(
     scope: TransactionScope,
     authorization: object,
     query: HistoryReadQuery,
   ): Promise<MessageBoxHistoryResponse> {
+    return this.read(scope, authorization, query, null);
+  }
+
+  executeWithCalls(
+    scope: TransactionScope,
+    authorization: object,
+    query: HistoryReadQuery,
+    calls: CallHistoryTimelineReader,
+  ): Promise<MessageBoxHistoryResponseWithCalls> {
+    return this.read(scope, authorization, query, calls);
+  }
+
+  private read(
+    scope: TransactionScope,
+    authorization: object,
+    query: HistoryReadQuery,
+    calls: null,
+  ): Promise<MessageBoxHistoryResponse>;
+  private read(
+    scope: TransactionScope,
+    authorization: object,
+    query: HistoryReadQuery,
+    calls: CallHistoryTimelineReader,
+  ): Promise<MessageBoxHistoryResponseWithCalls>;
+  private async read(
+    scope: TransactionScope,
+    authorization: object,
+    query: HistoryReadQuery,
+    calls: CallHistoryTimelineReader | null,
+  ): Promise<MessageBoxHistoryResponseWithCalls> {
     const authority = await this.owners.authority(scope, authorization);
+    if (authority.subject.subjectId !== query.subjectId)
+      throw new HistoryResourceUnavailableError();
     const accounts = await this.owners.accounts(
       scope,
       authorization,
@@ -107,13 +147,20 @@ export class HistoryPage {
     );
     const context = this.cursorContext(authority, accounts, query);
     this.cursors.assertAvailable();
+    const cursor = query.cursor === null ? null : this.cursors.decode(context, query.cursor);
+    // The event anchor already fences refresh. Dropping the older message floor
+    // here lets reverse traversal recover service-only pages below that floor.
     const selection: HistoryPageSelection = {
-      continuation: query.cursor === null ? null : this.cursors.decode(context, query.cursor),
+      continuation:
+        calls !== null && query.direction === 'newer' && cursor?.event
+          ? { ...cursor, floor: null }
+          : cursor,
       direction: query.direction,
     };
-    if (query.includeCalls) throw new HistoryCallHistoryUnavailableError();
+    if (query.includeCalls !== (calls !== null)) throw new HistoryCallHistoryUnavailableError();
     const facts = await this.facts(scope, authorization, {
       plan: authority.plan,
+      calls,
       query,
       selection,
       accounts: selectedCutoffs(accounts, query.messenger),
@@ -175,7 +222,7 @@ export class HistoryPage {
     scope: TransactionScope,
     authorization: object,
     input: HistoryFactsInput,
-  ): Promise<readonly HistoryFact[]> {
+  ): Promise<readonly TimelineFact[]> {
     const state = continuation(input.selection);
     const newer = input.selection.direction === 'newer';
     const base: HistoryMessageQuery = {
@@ -190,7 +237,7 @@ export class HistoryPage {
         : await this.repository.messages(scope, input.plan, base);
     await this.owners.authority(scope, authorization);
     const window = eventWindow(messages, input.selection);
-    const events = await this.repository.services(scope, input.plan, {
+    const events = await this.services(scope, authorization, input, {
       ...base,
       boundary: state.event,
       floor: window.eventFloor,
@@ -201,7 +248,7 @@ export class HistoryPage {
     const probe =
       messages.length > 50 || oldE === null
         ? []
-        : await this.repository.services(scope, input.plan, {
+        : await this.services(scope, authorization, input, {
             ...base,
             boundary: oldE,
             direction: 'older',
@@ -209,18 +256,46 @@ export class HistoryPage {
             limit: 1,
           });
     await this.owners.authority(scope, authorization);
-    const extra = probe.filter((fact) => !events.some((event) => event.id === fact.id));
+    const extra = probe.filter(
+      (fact) =>
+        !events.some((event) => compareHistoryOrderKeys(event.orderKey, fact.orderKey) === 0),
+    );
     return Object.freeze([...messages, ...events, ...extra]);
+  }
+
+  private async services(
+    scope: TransactionScope,
+    authorization: object,
+    input: HistoryFactsInput,
+    query: HistoryServiceQuery,
+  ): Promise<readonly Exclude<TimelineFact, HistoryMessageFact>[]> {
+    const sessions = await this.repository.services(scope, input.plan, query);
+    if (input.calls === null) return sessions;
+    const entries = await input.calls.read(scope, authorization, {
+      ...query,
+      messenger: input.query.messenger,
+    });
+    const facts = entries.map((line) => ({
+      kind: 'call' as const,
+      line,
+      orderKey: line.order_key,
+    }));
+    const direction = query.direction === 'newer' ? 1 : -1;
+    return [...sessions, ...facts]
+      .sort((a, b) => direction * compareHistoryOrderKeys(a.orderKey, b.orderKey))
+      .slice(0, query.limit);
   }
 
   private async present(
     scope: TransactionScope,
     authorization: object,
-    facts: readonly HistoryFact[],
+    facts: readonly TimelineFact[],
     accounts: readonly HistoryAccountFacts[],
-  ): Promise<MessageBoxHistoryEntry[]> {
+  ): Promise<MessageBoxHistoryEntryWithCalls[]> {
     const messages = facts.filter((fact): fact is HistoryMessageFact => fact.kind === 'message');
-    const events = facts.filter((fact): fact is HistoryServiceFact => fact.kind !== 'message');
+    const events = facts.filter(
+      (fact): fact is HistoryServiceFact => fact.kind !== 'message' && fact.kind !== 'call',
+    );
     const references = await this.owners.attachments(scope, authorization, messages);
     const actors = await this.owners.actors(scope, authorization, events);
     const presentation = {
@@ -228,6 +303,10 @@ export class HistoryPage {
       attachments: new Map(references.map((reference) => [reference.messageId, reference])),
       actors,
     };
-    return facts.map((fact) => serializeHistoryFact(fact, presentation));
+    return facts.map((fact) =>
+      fact.kind === 'call'
+        ? serializeCallHistoryLine(fact.line)
+        : serializeHistoryFact(fact, presentation),
+    );
   }
 }

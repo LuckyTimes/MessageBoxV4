@@ -5,6 +5,7 @@ import type {
 } from '@app/contracts';
 import type { TransactionScope } from '#platform/database/transaction-scope';
 import type { HistoryOrderKey } from '../domain/history.js';
+import type { HistoryCallLine } from './call-history.repository.js';
 
 export interface HistorySubjectSnapshot {
   readonly subjectId: string;
@@ -100,3 +101,12 @@ export abstract class HistoryRepository {
     query: HistoryServiceQuery,
   ): Promise<readonly HistoryServiceFact[]>;
 }
+
+type HistoryFact = HistoryMessageFact | HistoryServiceFact;
+export type TimelineFact =
+  | HistoryFact
+  | {
+      readonly kind: 'call';
+      readonly line: HistoryCallLine;
+      readonly orderKey: HistoryOrderKey;
+    };

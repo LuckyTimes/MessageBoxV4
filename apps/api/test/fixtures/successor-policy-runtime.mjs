@@ -69,6 +69,15 @@ export const successorPolicyProfiles = Object.freeze({
     migrations: 90,
     tables: 69,
   }),
+  '106_001': Object.freeze({
+    receipt: '728bcd6b2d4ddaba7543cc2f222c359459501809503c3ba51282448a662e04fc',
+    inventory: 'adae4f770a92bd847e5e162ad9eaf9341a0e8a0c8bac4ec2ce3284a03c6502cb',
+    previous: '106_000',
+    priorReceiptSha: '33ec9d1b61b36ce4bc3de84f02eab351d3f00ab2b93aba46c9c66ae9f5e3d7b6',
+    priorJournalSha: 'b8b2e392b9d75223007a34ae0f6be4aff5985397b0fe02f5fa2f85e204463147',
+    migrations: 94,
+    tables: 75,
+  }),
 });
 
 export function isSuccessorPolicyBatch(batch) {

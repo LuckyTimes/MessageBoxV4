@@ -1,5 +1,5 @@
 {
-  "batch": "078_001",
+  "batch": "106_001",
   "sources": [
     {
       "path": "apps/api/src/modules/audit/infrastructure/persistence/audit-event.table.ts",
@@ -67,7 +67,7 @@
     },
     {
       "path": "apps/api/src/modules/messaging/infrastructure/persistence/conversations.table.ts",
-      "sha256": "8c29cd533d2274ba8b6dd5263110070833e1f14fe8a1f6a0aae30d342ce0966d"
+      "sha256": "68e2c728e7d06380ff0ff33b26411646e29e41baf7686c06eab3a2a10278e8be"
     },
     {
       "path": "apps/api/src/modules/messaging/infrastructure/persistence/dialog-sessions.table.ts",
@@ -176,6 +176,14 @@
     {
       "path": "apps/api/src/modules/connections/infrastructure/persistence/telegram-company-settings.table.ts",
       "sha256": "0b6eabc5919f7a752697a692fcd89d419e48f4b7c2639880474d834b754f899f"
+    },
+    {
+      "path": "apps/api/src/modules/messaging/infrastructure/persistence/call-history.table.ts",
+      "sha256": "cda8ed003a7756b80065cbff2daf0ef4f1fb2d96221ea978b8e00d26430954a5"
+    },
+    {
+      "path": "apps/api/src/modules/messaging/infrastructure/persistence/dialog-purge-read.table.ts",
+      "sha256": "509e1e3a7f369e925637675e33f3ff2a37f1fee1987860afa9b30e6cc608b9ea"
     }
   ],
   "tables": [
@@ -1002,10 +1010,59 @@
         "store_reference",
         "updated_at"
       ]
+    },
+    {
+      "schema": "messaging",
+      "name": "call_histories",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ],
+      "updateColumns": [
+        "history_group_id",
+        "session_id"
+      ]
+    },
+    {
+      "schema": "messaging",
+      "name": "call_history_receipts",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ]
+    },
+    {
+      "schema": "messaging",
+      "name": "call_history_revisions",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ]
+    },
+    {
+      "schema": "messaging",
+      "name": "dialog_purge_boundaries",
+      "privileges": [
+        "SELECT"
+      ]
+    },
+    {
+      "schema": "messaging",
+      "name": "dialog_purge_tombstones",
+      "privileges": [
+        "SELECT"
+      ]
+    },
+    {
+      "schema": "messaging",
+      "name": "dialog_purge_routes",
+      "privileges": [
+        "SELECT"
+      ]
     }
   ],
-  "previousReceipt": "generated-batch-052_002.json",
-  "previousInventory": "security-inventory-052_002.json",
+  "previousReceipt": "generated-batch-106_000.json",
+  "previousInventory": "security-inventory-106_000.json",
   "emailCollation": {
     "schema": "pg_catalog",
     "name": "und-x-icu",

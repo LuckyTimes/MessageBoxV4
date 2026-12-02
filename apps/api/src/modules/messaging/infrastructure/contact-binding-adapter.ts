@@ -1,3 +1,4 @@
+import { callHistoryStorage } from './persistence/call-history-storage.js';
 import { randomUUID } from 'node:crypto';
 import { AuditFacade } from '#modules/audit';
 import { Inject, Injectable } from '@nestjs/common';
@@ -17,7 +18,6 @@ import { subjects } from './persistence/subjects.table.js';
 import { conversations } from './persistence/conversations.table.js';
 import { messagingChangeIntents } from './persistence/change-intents.table.js';
 import {
-  assertBindingCallReadiness,
   relocateBindingResponsibility,
   relocateBindingMessages,
   attachBindingPending,
@@ -87,7 +87,7 @@ export class PostgresContactBinding extends ContactBindingRepository {
     )
       throw new DatabaseUnavailableError();
     const connection = () => this.connection(scope, ids);
-    await assertBindingCallReadiness(connection);
+    const hasCalls = await callHistoryStorage(connection());
     await this.advance(scope, transition.source);
     await this.advance(scope, transition.target);
     await relocateBindingResponsibility(connection, scope.tenantId, change);
@@ -105,8 +105,8 @@ export class PostgresContactBinding extends ContactBindingRepository {
       .returning({ id: conversations.id });
     connection();
     if (moved.length !== 1) throw new ContactBindingConflictError('VERSION_CONFLICT');
-    await relocateBindingMessages(connection, scope.tenantId, change);
-    await attachBindingPending(connection, scope.tenantId, change);
+    await relocateBindingMessages(connection, scope.tenantId, change, hasCalls);
+    await attachBindingPending(connection, scope.tenantId, change, hasCalls);
     await snapshotBindingRoutes(connection, scope.tenantId, transition);
     await this.attachments.relocateBinding(scope, {
       sourceSubjectId: transition.source.id,

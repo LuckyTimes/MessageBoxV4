@@ -1,5 +1,5 @@
 import { sql } from 'drizzle-orm';
-import { z } from 'zod';
+import { callHistoryStorage } from './call-history-storage.js';
 import type { DatabaseConnection } from '#platform/database/transaction';
 import { DatabaseUnavailableError } from '#platform/database/transaction-runner';
 import type { SessionTransition } from '../../domain/dialog-sessions.js';
@@ -13,15 +13,8 @@ export async function preserveTransferHistory(
   const target = transition.initialHistoryGroupId;
   if (!transition.changed || target === null || transition.opened !== null)
     throw new DatabaseUnavailableError();
-  const unsupported = await db.execute(sql`SELECT NOT EXISTS (
-    SELECT 1 FROM pg_catalog.pg_class c JOIN pg_catalog.pg_namespace n ON n.oid=c.relnamespace
-    WHERE n.nspname='messaging' AND c.relname LIKE 'call%' AND c.relkind IN ('r','p','f')
-  ) AS valid`);
-  const parsed = z
-    .array(z.strictObject({ valid: z.boolean() }))
-    .length(1)
-    .safeParse(unsupported.rows);
-  if (!parsed.success || !parsed.data[0]?.valid) throw new DatabaseUnavailableError();
+  // The route foreign key keeps call ownership valid. Transfer preserves both historical fields.
+  await callHistoryStorage(db);
   // Accepted D12/V3 exception: only unassigned message history takes the target group.
   await db.execute(sql`UPDATE ${messages} SET history_group_id=${target}::uuid
     WHERE ${messages.tenantId}=${transition.subject.tenantId}::uuid

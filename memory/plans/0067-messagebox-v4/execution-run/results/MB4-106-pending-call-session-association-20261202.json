@@ -1,0 +1,371 @@
+{
+  "task": "MB4-106",
+  "status": "done",
+  "taskDone": true,
+  "recordedAt": "2026-12-02T19:55:25.540604+00:00",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+/prog",
+  "gitHead": "5d2f32ef0ca42d7582840528a91cba08a749be0f",
+  "revision": {
+    "type": "local-working-tree",
+    "publishedFileCount": 32,
+    "publishedFiles": {
+      "path": ".cache/messagebox-v4/MB4-106/published.sha256",
+      "sha256": "edb54d031394aea3018dbd4de9d74d66bb0eed8b664df70b1d04277ebd49887a"
+    },
+    "generatorRecords": {
+      "path": ".cache/messagebox-v4/MB4-106/shared-receipts.sha256",
+      "sha256": "c073ba73556c5ac35b618c51591a8b8588cf3109a37d52d765412bb2bcc6389d"
+    },
+    "checkedBeforeAndAfter": "Все 32 файла сверены до и после приёмки. После выхода проверены также рабочая копия и шесть квитанций генератора.",
+    "pathBase": "Все пути артефактов отсчитываются от cwd."
+  },
+  "description": "Штатные Start и Takeover в Messaging атомарно привязывают ожидающие звонки к открытой сессии. Подтверждённые события Telegram доступны через существующий запрос истории с include_calls=1 и с проверкой текущих и исторических прав.",
+  "directDependencies": [
+    "MB4-035",
+    "MB4-036",
+    "MB4-038",
+    "MB4-063"
+  ],
+  "ownership": {
+    "decision": "D13",
+    "durableCallHistory": "Messaging",
+    "liveCallControl": "Calls",
+    "removalCommand": "MB4-107",
+    "nativeIngressAndFullCallHistory": "MB4-065"
+  },
+  "database": {
+    "engine": "18.6 (Debian 18.6-1.pgdg13+2)",
+    "synthetic": true,
+    "predecessor": "078_001",
+    "generatedBatches": [
+      "106_000",
+      "106_001"
+    ],
+    "generatedJournalEntries": [
+      "0090_mb4_foundation_106_000",
+      "0091_mb4_security_106_000",
+      "0092_mb4_foundation_106_001",
+      "0093_mb4_security_106_001"
+    ],
+    "predecessorEntries": 90,
+    "appliedEntries": 94,
+    "originalSqlAndSnapshotFilesCompared": 180,
+    "originalGrantsPreserved": 69,
+    "forceRlsTables": 75,
+    "callAssociationRuntimeUpdateColumns": [
+      "history_group_id",
+      "session_id"
+    ],
+    "oldLedgerAndSyntheticRowPreserved": true,
+    "repeatApplySameLedger": true,
+    "exactSuccessorFixtureAdmitted": true,
+    "generatorReceipts": [
+      {
+        "path": ".cache/messagebox-v4/MB4-020/generated-batch-106_000.json",
+        "sha256": "33ec9d1b61b36ce4bc3de84f02eab351d3f00ab2b93aba46c9c66ae9f5e3d7b6"
+      },
+      {
+        "path": ".cache/messagebox-v4/MB4-020/generated-batch-106_001.json",
+        "sha256": "728bcd6b2d4ddaba7543cc2f222c359459501809503c3ba51282448a662e04fc"
+      }
+    ]
+  },
+  "verification": {
+    "run": "published2",
+    "processExit": 0,
+    "contractsAndApiBuild": "PASS",
+    "makeCheck": "PASS",
+    "testProjectTypecheckAndScopedLint": "PASS",
+    "domainSuites": [
+      {
+        "file": "apps/api/src/modules/messaging/domain/history.spec.ts",
+        "passed": 15,
+        "failed": 0,
+        "skipped": 0,
+        "summary": {
+          "path": ".cache/messagebox-v4/MB4-106/runs/published2/workspace/.cache/messagebox-v4/MB4-106/published2-history/summary.json",
+          "sha256": "d81ef0e8147965a1335eecda9fef223d6e72755ebd3b9b94ece272954c70abe0"
+        }
+      },
+      {
+        "file": "apps/api/src/modules/messaging/domain/dialog-sessions.spec.ts",
+        "passed": 20,
+        "failed": 0,
+        "skipped": 0,
+        "summary": {
+          "path": ".cache/messagebox-v4/MB4-106/runs/published2/workspace/.cache/messagebox-v4/MB4-106/published2-dialog-sessions/summary.json",
+          "sha256": "55716d338fc169cee64bb1aa6fd363e21fcfd2ba77ee2de2651deca6df1cced0"
+        }
+      },
+      {
+        "file": "apps/api/src/modules/messaging/domain/call-history.spec.ts",
+        "passed": 34,
+        "failed": 0,
+        "skipped": 0,
+        "summary": {
+          "path": ".cache/messagebox-v4/MB4-106/runs/published2/workspace/.cache/messagebox-v4/MB4-106/published2-call-history/summary.json",
+          "sha256": "2a32e3ff523234b4d0ff109f523520ab24977207ed563cfc2980cdb2e34ee95d"
+        }
+      }
+    ],
+    "domainTestsPassed": 69,
+    "domainTestsFailed": 0,
+    "domainTestsSkipped": 0,
+    "integrationChecksPassed": 14,
+    "integrationChecks": [
+      {
+        "case": "runtime can update only the two association columns under FORCE RLS",
+        "observed": {
+          "update": 2,
+          "forbidden": "42501"
+        }
+      },
+      {
+        "case": "Start links pending call in new group and leaves a different historical group untouched",
+        "observed": {
+          "status": 200,
+          "associated": 1,
+          "hiddenWithoutTenant": 1
+        }
+      },
+      {
+        "case": "Takeover attaches matching pending call and preserves linked and unassigned history",
+        "observed": {
+          "status": 200,
+          "associated": 1,
+          "untouched": 2
+        }
+      },
+      {
+        "case": "start rolls back staged association, recovery and replay have one durable outcome",
+        "observed": {
+          "staged": true,
+          "http": 503,
+          "retry": 200
+        }
+      },
+      {
+        "case": "takeover rolls back staged association, recovery and replay have one durable outcome",
+        "observed": {
+          "staged": true,
+          "http": 503,
+          "retry": 200
+        }
+      },
+      {
+        "case": "committed opt-in history reads linked evidence through stock API and historical ACL",
+        "observed": {
+          "lines": 2,
+          "missingReceipt": true,
+          "filtered": 0,
+          "legacyLines": 0
+        }
+      },
+      {
+        "case": "foreign session, RLS and neighboring dialog cannot read or change the association",
+        "observed": {
+          "deniedRead": 404,
+          "deniedWrite": 404,
+          "unchangedForeign": true,
+          "unchangedNeighbor": true
+        }
+      },
+      {
+        "case": "Takeover keeps prior session attribution and exposes only proven revisions after commit",
+        "observed": {
+          "lines": 4,
+          "afterReceiptMismatch": 2
+        }
+      },
+      {
+        "case": "contended start/start commits exactly one association",
+        "observed": {
+          "locked": true,
+          "commit": 200,
+          "conflict": 409,
+          "active": 1
+        }
+      },
+      {
+        "case": "contended takeover/takeover commits exactly one association",
+        "observed": {
+          "locked": true,
+          "commit": 200,
+          "conflict": 409,
+          "active": 1
+        }
+      },
+      {
+        "case": "contended start/takeover commits exactly one association",
+        "observed": {
+          "locked": true,
+          "commit": 200,
+          "conflict": 409,
+          "active": 1
+        }
+      },
+      {
+        "case": "stock bind moves call route through its FK, preserving established history and attaching eligible pending call",
+        "observed": {
+          "bound": 200,
+          "moved": 2
+        }
+      },
+      {
+        "case": "stock transfer preserves linked and unassigned call history",
+        "observed": {
+          "http": 200,
+          "unchanged": 2
+        }
+      },
+      {
+        "case": "opt-in history pages contain every confirmed call phase and session exactly once",
+        "observed": {
+          "pages": 2,
+          "callPhases": 56,
+          "session": 1
+        }
+      }
+    ],
+    "logs": [
+      {
+        "path": ".cache/messagebox-v4/MB4-106/runs/published2/build.log",
+        "sha256": "6b5ed015ad14230a122ee2c2dd3c94094678058ad3bd96bd23daf7f3dffa91d7"
+      },
+      {
+        "path": ".cache/messagebox-v4/MB4-106/runs/published2/check.log",
+        "sha256": "41301d03caa32da954a825ec50178a955079ea5ae15104b00db02db41492e9d2"
+      },
+      {
+        "path": ".cache/messagebox-v4/MB4-106/runs/published2/quality.log",
+        "sha256": "f3e79b61fa95e671d584d42c0b77620b9752377b7ab1a3d2750f3e093b8a8621"
+      },
+      {
+        "path": ".cache/messagebox-v4/MB4-106/runs/published2/predecessor-migrate.log",
+        "sha256": "99e443659812400e3c8c3bbe5d1adbecd75de0e8931fadcb8e4727dd83cb44e5"
+      },
+      {
+        "path": ".cache/messagebox-v4/MB4-106/runs/published2/predecessor-ledger",
+        "sha256": "6466e1b1f09fb93f1ff612985209bed24b28c7edee556c8e48fbce665644802b"
+      },
+      {
+        "path": ".cache/messagebox-v4/MB4-106/runs/published2/predecessor-row",
+        "sha256": "ee86e2d77a640e8cdcd0a914bbfd1c5a05845a7d41213e8a73ac7acf49b39641"
+      },
+      {
+        "path": ".cache/messagebox-v4/MB4-106/runs/published2/migrate.log",
+        "sha256": "99e443659812400e3c8c3bbe5d1adbecd75de0e8931fadcb8e4727dd83cb44e5"
+      },
+      {
+        "path": ".cache/messagebox-v4/MB4-106/runs/published2/ledger",
+        "sha256": "a24531a2a0510423b3d7f8d1b7cd1bb265c3d1555b56ac81b2ed5619f5052c43"
+      },
+      {
+        "path": ".cache/messagebox-v4/MB4-106/runs/published2/fixture-admission.log",
+        "sha256": "3e2b82bda721205ed33ffc57f11338da1276e15c57ce69f86b48fb42615139b2"
+      },
+      {
+        "path": ".cache/messagebox-v4/MB4-106/runs/published2/test.log",
+        "sha256": "4f8bd26c28f9b8b00fcf1659812659348bd873f7bac589b9d681c0e197b21b6d"
+      },
+      {
+        "path": ".cache/messagebox-v4/MB4-106/runs/published2/repeat.log",
+        "sha256": "99e443659812400e3c8c3bbe5d1adbecd75de0e8931fadcb8e4727dd83cb44e5"
+      },
+      {
+        "path": ".cache/messagebox-v4/MB4-106/runs/published2/migration.json",
+        "sha256": "d6bc362b552c0c695cca0e04e592101a39aba71f953af136c388ced4fd669ec2"
+      },
+      {
+        "path": ".cache/messagebox-v4/MB4-106/runs/published2/postgres-version",
+        "sha256": "01491b0db046beeef789de329e17e4ab4d177033a0e0813371416c493a4613b0"
+      },
+      {
+        "path": ".cache/messagebox-v4/MB4-106/runs/published2/force-rls",
+        "sha256": "84b9bb077be0d8a29d0d01ef350d718b77c2ec5f40c3ab90502b1b4b5016c550"
+      },
+      {
+        "path": ".cache/messagebox-v4/MB4-106/runs/published2/source.log",
+        "sha256": "75538256f9f9e8347ddb8b1f4d919725170d703f797f6df384e619c5ef8980ae"
+      },
+      {
+        "path": ".cache/messagebox-v4/MB4-106/runs/published2/source-after.log",
+        "sha256": "75538256f9f9e8347ddb8b1f4d919725170d703f797f6df384e619c5ef8980ae"
+      },
+      {
+        "path": ".cache/messagebox-v4/MB4-106/runs/published2/working-tree.log",
+        "sha256": "75538256f9f9e8347ddb8b1f4d919725170d703f797f6df384e619c5ef8980ae"
+      },
+      {
+        "path": ".cache/messagebox-v4/MB4-106/runs/published2/cleanup.log",
+        "sha256": "45833eb1370d4d5d87658a25d135c3617979244a5b52c7009d5332b230fd7d34"
+      },
+      {
+        "path": ".cache/messagebox-v4/MB4-106/runs/published2/resources-before",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": ".cache/messagebox-v4/MB4-106/runs/published2/resources-after",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": ".cache/messagebox-v4/MB4-106/runs/published2/exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      }
+    ],
+    "composeResourcesRemaining": 0
+  },
+  "reproduce": {
+    "executed": "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+/prog && make --no-print-directory SHELL=/bin/sh -f .cache/messagebox-v4/MB4-106/verify.mk verify RUN_ID=published2'",
+    "freshRun": "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+/prog && make --no-print-directory SHELL=/bin/sh -f .cache/messagebox-v4/MB4-106/verify.mk verify RUN_ID=mb4106-repeat-01'",
+    "runIdRule": "Использовать новый идентификатор для каждого прогона.",
+    "driver": [
+      {
+        "path": ".cache/messagebox-v4/MB4-106/verify.mk",
+        "sha256": "eae0804afae7063e1d4753c09f4d7bef984d0afce1efe7599bd6e2f135036c7b"
+      },
+      {
+        "path": ".cache/messagebox-v4/MB4-106/run.sh",
+        "sha256": "6fc1bf3a359373487ff755c6d2b48cb60d67af29f9d93fa88379d3a3e64675b9"
+      },
+      {
+        "path": ".cache/messagebox-v4/MB4-106/upgrade.sh",
+        "sha256": "6ba8df92d7f27a3d16c0738bc2b34ce1ec0e588b22418914d286e4d0d09a9e0f"
+      },
+      {
+        "path": ".cache/messagebox-v4/MB4-106/fixture.compose.yaml",
+        "sha256": "a2c96004d9b5f3414ea7a3fcbaee435955e2cf4af5da00bff37260cd5dfc7826"
+      },
+      {
+        "path": ".cache/messagebox-v4/MB4-106/acceptance.mjs",
+        "sha256": "df1f356e8dc62b9f1f6d6908b8cfd372655c9adef83cddbb10360c104f82975c"
+      }
+    ]
+  },
+  "selfReview": {
+    "sources": {
+      "path": ".cache/messagebox-v4/MB4-106/review-source.patch",
+      "sha256": "d2405424aae14ce0ea383ad1b47b46a331f95ea1511d6806ce40739427302b6f"
+    },
+    "schema": {
+      "path": ".cache/messagebox-v4/MB4-106/schema-review.json",
+      "sha256": "460a142416389e2b2f534d1c20a34d27449ddde696a37eeb26006c7c6ac02f1d"
+    },
+    "predecessor": {
+      "path": ".cache/messagebox-v4/MB4-106/predecessor.sha256",
+      "sha256": "e627904f7319c26d101caf928ef1ff716d90bb50497384ba0a76940ee2488c14"
+    },
+    "decisions": [
+      "Уникальный ключ маршрута создаётся в 106_000 до внешнего ключа в 106_001. Оба батча созданы генератором проекта.",
+      "Роль приложения изменяет только session_id и history_group_id. Перепривязку маршрута при объединении контактов выполняет внешний ключ PostgreSQL.",
+      "Проверены регистрация reader в Nest, текущий и исторический доступ, связь с подтверждённой ревизией, отсечение и пагинация."
+    ]
+  },
+  "attemptHistory": [
+    "При ревью генерации обнаружен неверный порядок DDL. Последовательность исправлена двумя отдельными генерациями до установки в рабочую копию.",
+    "Проверка стиля и запуск Nest выявили ошибки организации провайдеров и импорта для внедрения зависимости. Исправления вошли в проверенные исходники.",
+    "В первом прогоне рабочей копии Vitest не удалось очистить кэш в каталоге зависимостей. Каждому прогону выделены собственные каталоги кэша. Полная приёмка выполнена заново."
+  ],
+  "environment": "Локальные Make и Docker, синтетические пользователи и PostgreSQL. Проверка не использовала подключения к реальным аккаунтам."
+}

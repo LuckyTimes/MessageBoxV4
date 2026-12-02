@@ -1,5 +1,5 @@
 import { and, eq, isNull, sql } from 'drizzle-orm';
-import { z } from 'zod';
+import { callHistories } from './call-history.table.js';
 import type { DatabaseConnection } from '#platform/database/transaction';
 import { DatabaseUnavailableError } from '#platform/database/transaction-runner';
 import type { BindingPersistenceChange } from '../../application/contact-binding.js';
@@ -10,19 +10,6 @@ import { responsibilities } from './dialog-sessions.table.js';
 
 type Connection = () => DatabaseConnection;
 
-/** MB4-065 must supply an actual participant before installing physical call state. */
-export async function assertBindingCallReadiness(connection: Connection): Promise<void> {
-  const result = await connection().execute(sql`SELECT NOT EXISTS (
-    SELECT 1 FROM pg_catalog.pg_class c JOIN pg_catalog.pg_namespace n ON n.oid=c.relnamespace
-    WHERE n.nspname='messaging' AND c.relname LIKE 'call%' AND c.relkind IN ('r','p','f')
-  ) AS valid`);
-  const parsed = z
-    .array(z.strictObject({ valid: z.boolean() }))
-    .length(1)
-    .safeParse(result.rows);
-  if (!parsed.success || !parsed.data[0]?.valid) throw new DatabaseUnavailableError();
-  connection();
-}
 function responsibilityChanges(change: BindingPersistenceChange) {
   const { moved, closed } = change.transition;
   if (moved !== null) return { subjectId: moved.subjectId };
@@ -65,6 +52,7 @@ export async function relocateBindingMessages(
   connection: Connection,
   tenantId: string,
   change: BindingPersistenceChange,
+  hasCalls: boolean,
 ): Promise<void> {
   const { command, targetSubjectId } = change.execution;
   await connection()
@@ -93,12 +81,28 @@ export async function relocateBindingMessages(
           isNull(messages.historyGroupId),
         ),
       );
+  // The conversation FK already moved the owner. Only a first assignment may fill a missing group.
+  if (hasCalls && group !== null)
+    await connection()
+      .update(callHistories)
+      .set({ historyGroupId: group })
+      .where(
+        and(
+          eq(callHistories.tenantId, tenantId),
+          eq(callHistories.conversationId, command.conversationId),
+          eq(callHistories.accountId, command.accountId),
+          eq(callHistories.subjectId, targetSubjectId),
+          isNull(callHistories.sessionId),
+          isNull(callHistories.historyGroupId),
+        ),
+      );
   connection();
 }
 export async function attachBindingPending(
   connection: Connection,
   tenantId: string,
   change: BindingPersistenceChange,
+  hasCalls: boolean,
 ): Promise<void> {
   const active = change.transition.targetActive;
   if (active === null) return;
@@ -112,5 +116,17 @@ export async function attachBindingPending(
           AND ${conversations.id}=${messages.conversationId}
           AND ${conversations.accountId}=${messages.accountId}
           AND ${conversations.subjectId}=${active.subjectId}::uuid)`);
+  if (hasCalls)
+    await connection()
+      .update(callHistories)
+      .set({ sessionId: active.id })
+      .where(
+        and(
+          eq(callHistories.tenantId, tenantId),
+          eq(callHistories.subjectId, active.subjectId),
+          isNull(callHistories.sessionId),
+          eq(callHistories.historyGroupId, active.groupId),
+        ),
+      );
   connection();
 }

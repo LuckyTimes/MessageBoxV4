@@ -10,31 +10,27 @@ import { messages } from './messages.table.js';
 import { conversations } from './conversations.table.js';
 import { responsibilities } from './dialog-sessions.table.js';
 import { subjects } from './subjects.table.js';
+import { callHistories } from './call-history.table.js';
+import { callHistoryStorage } from './call-history-storage.js';
 
 const assertion = z.strictObject({ valid: z.boolean() });
-/** MB4-065 must replace this assertion with a real participant before installing call state. */
-async function assertNoUnsupportedCallOwner(db: DatabaseConnection): Promise<void> {
-  const result = await db.execute(sql`SELECT NOT EXISTS (
-    SELECT 1 FROM pg_catalog.pg_class c JOIN pg_catalog.pg_namespace n ON n.oid=c.relnamespace
-    WHERE n.nspname='messaging' AND c.relname LIKE 'call%' AND c.relkind IN ('r','p','f')
-  ) AS valid`);
-  const parsed = z.array(assertion).length(1).safeParse(result.rows);
-  if (!parsed.success || !parsed.data[0]?.valid) throw new DatabaseUnavailableError();
-}
-function pendingStatement(transition: SessionTransition) {
+function pendingStatement(
+  transition: SessionTransition,
+  table: typeof messages | typeof callHistories,
+) {
   const opened = transition.opened;
   if (opened?.id !== transition.attachPendingToSessionId) throw new DatabaseUnavailableError();
   const eligible =
     transition.initialHistoryGroupId === opened.groupId
-      ? sql`(${messages.historyGroupId}=${opened.groupId}::uuid OR ${messages.historyGroupId} IS NULL)`
-      : sql`${messages.historyGroupId}=${opened.groupId}::uuid`;
-  return sql`UPDATE ${messages} SET session_id=${opened.id}::uuid,
-    history_group_id=coalesce(${messages.historyGroupId},${opened.groupId}::uuid)
-    WHERE ${messages.tenantId}=${opened.tenantId}::uuid AND ${messages.subjectId}=${opened.subjectId}::uuid
-      AND ${messages.sessionId} IS NULL AND ${eligible}
+      ? sql`(${table.historyGroupId}=${opened.groupId}::uuid OR ${table.historyGroupId} IS NULL)`
+      : sql`${table.historyGroupId}=${opened.groupId}::uuid`;
+  return sql`UPDATE ${table} SET session_id=${opened.id}::uuid,
+    history_group_id=coalesce(${table.historyGroupId},${opened.groupId}::uuid)
+    WHERE ${table.tenantId}=${opened.tenantId}::uuid AND ${table.subjectId}=${opened.subjectId}::uuid
+      AND ${table.sessionId} IS NULL AND ${eligible}
       AND EXISTS (SELECT 1 FROM ${conversations}
-        WHERE ${conversations.tenantId}=${messages.tenantId} AND ${conversations.id}=${messages.conversationId}
-          AND ${conversations.accountId}=${messages.accountId} AND ${conversations.subjectId}=${opened.subjectId}::uuid)`;
+        WHERE ${conversations.tenantId}=${table.tenantId} AND ${conversations.id}=${table.conversationId}
+          AND ${conversations.accountId}=${table.accountId} AND ${conversations.subjectId}=${opened.subjectId}::uuid)`;
 }
 async function assertOpened(db: DatabaseConnection, transition: SessionTransition): Promise<void> {
   const opened = transition.opened;
@@ -82,8 +78,9 @@ export class PostgresPendingSessionAttachment extends PendingSessionAttachment {
       mode: 'exclusive',
     });
     const db = this.database.resolve(scope, binding);
-    await assertNoUnsupportedCallOwner(db);
+    const hasCalls = await callHistoryStorage(db);
     await assertOpened(db, transition);
-    await db.execute(pendingStatement(transition));
+    await db.execute(pendingStatement(transition, messages));
+    if (hasCalls) await db.execute(pendingStatement(transition, callHistories));
   }
 }
