@@ -70,6 +70,7 @@ import { LocalAuthenticationFacade } from './dist/modules/identity/index.js';
 import { CommunityDialogReader, MessagingModule, SessionStateReader } from './dist/modules/messaging/index.js';
 import { TransactionRunner } from './dist/platform/database/transaction-runner.js';
 import { DATABASE } from './dist/platform/database/transaction.js';
+import { PostgresCommunitySnapshots } from './dist/modules/media/infrastructure/communities-adapter.js';
 import { subjects } from './dist/modules/messaging/infrastructure/persistence/subjects.table.js';
 import { conversations } from './dist/modules/messaging/infrastructure/persistence/conversations.table.js';
 
@@ -116,6 +117,9 @@ try {
   const discover = (scope, lookup) => reader.discoverSubjectLock(scope, lookup);
   const lock = await run(a, input, [], discover);
   const expectedLock = subjectLock(a.tenantId, known.subjectId);
+  const exclusive = subjectLock(a.tenantId, known.subjectId, 'exclusive');
+  const updateSubject = (scope, values) => db.resolve(scope, transactions.assertActive(scope, exclusive))
+    .update(subjects).set(values).where(and(eq(subjects.tenantId, a.tenantId), eq(subjects.id, known.subjectId)));
   const projection = { account: input.account, childId, subjectId: known.subjectId,
     conversationId: known.conversationId, dialogGeneration: 7, kind: 'group', archived: false };
   const read = (patch, chosen = expectedLock) => run(a, { ...input, ...patch },
@@ -158,8 +162,17 @@ try {
   } else if (phase === 'readback') {
     const states = app.get(SessionStateReader);
     const load = states.find.bind(states);
-    const exclusive = subjectLock(a.tenantId, known.subjectId, 'exclusive');
     const rollback = new Error('synthetic fault rolled back');
+    await assert.rejects(run(a, input, [], async scope => {
+      const store = new PostgresCommunitySnapshots(db, transactions);
+      const root = { account: input.account, rootId: '100@g.us', rootRevision: 7 };
+      const provenance = { runtimeEpoch: 'a'.repeat(64), observationRevision: 37 };
+      const snapshot = { root, generation: 1, title: null, children: [], provenance };
+      assert.equal(await store.publish(scope, { expectedGeneration: 0, snapshot }), true);
+      assert.equal(await store.publish(scope, { expectedGeneration: 1, snapshot: { ...snapshot, generation: 2 } }), true);
+      assert.deepEqual(await store.latest(scope, root), snapshot, 'empty tree replay retains its local generation');
+      throw rollback;
+    }), error => error === rollback);
     for (const fault of ['identity', 'generation']) {
       states.find = async (scope, plan, id) => {
         const state = await load(scope, plan, id);
@@ -171,8 +184,7 @@ try {
           }).where(and(eq(conversations.tenantId, a.tenantId),
             eq(conversations.id, known.conversationId)));
         } else {
-          await connection.update(subjects).set({ dialogGeneration: 8 })
-            .where(and(eq(subjects.tenantId, a.tenantId), eq(subjects.id, known.subjectId)));
+          await updateSubject(scope, { dialogGeneration: 8 });
         }
         return state;
       };
@@ -186,12 +198,8 @@ try {
   } else {
     const staged = Promise.withResolvers();
     const finish = Promise.withResolvers();
-    const exclusive = subjectLock(a.tenantId, known.subjectId, 'exclusive');
     const writer = run(a, input, [exclusive], async scope => {
-      const binding = transactions.assertActive(scope, exclusive);
-      await db.resolve(scope, binding).update(subjects)
-        .set({ archivedAt: sql.raw('now()'), dialogGeneration: 8 })
-        .where(and(eq(subjects.tenantId, a.tenantId), eq(subjects.id, known.subjectId)));
+      await updateSubject(scope, { archivedAt: sql.raw('now()'), dialogGeneration: 8 });
       staged.resolve();
       await finish.promise;
     });
@@ -204,12 +212,7 @@ try {
     }
     assert.equal(await read({}), null, 'late commit wins before read, stale T30 key cannot revive it');
     assert.equal(await run(a, input, [], discover), null, 'archived child has no discovery key');
-    await run(a, input, [exclusive], async scope => {
-      const binding = transactions.assertActive(scope, exclusive);
-      await db.resolve(scope, binding).update(subjects)
-        .set({ archivedAt: null, dialogGeneration: 9 })
-        .where(and(eq(subjects.tenantId, a.tenantId), eq(subjects.id, known.subjectId)));
-    });
+    await run(a, input, [exclusive], scope => updateSubject(scope, { archivedAt: null, dialogGeneration: 9 }));
     assert.deepEqual(await read({}), { ...projection, dialogGeneration: 9 }, 'current generation');
   }
   process.stdout.write('PASS ' + phase + '\\n');

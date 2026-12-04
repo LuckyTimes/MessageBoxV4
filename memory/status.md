@@ -1,11 +1,16 @@
 <!-- orca-current-0067:start -->
 ## Текущее исполнение плана 0067
 
-Завершено 87 из 136. В работе — MB4-134.
+Завершено 88 из 136. Активных карточек нет.
 Действующая очередь и связи — [дашборд](plans/0067-messagebox-v4/dashboard/index.html).
 Цель запуска — завершить MB4-102, MB4-107 и MB4-075. Для MB4-075 нужны MB4-113, MB4-119 и их предшественники. [План](plans/0067-messagebox-v4.md).
-Последние подтверждения — [MB4-136](plans/0067-messagebox-v4/execution-run/results/MB4-136-sticker-avatar-done-20261204.json), [MB4-129](plans/0067-messagebox-v4/execution-run/results/MB4-129-run_5df35875a275-df2f4e13.json), [MB4-128](plans/0067-messagebox-v4/execution-run/results/MB4-128-run_5df35875a275.json), [MB4-130](plans/0067-messagebox-v4/execution-run/results/MB4-130-run_5df35875a275.json), [MB4-131](plans/0067-messagebox-v4/execution-run/results/MB4-131-run_5df35875a275-7b05ec15.json), [MB4-133](plans/0067-messagebox-v4/execution-run/results/MB4-133-run_5df35875a275.json), [MB4-132](plans/0067-messagebox-v4/execution-run/results/MB4-132-run_5df35875a275-4c1dedd6.json).
+Последние подтверждения — [MB4-134](plans/0067-messagebox-v4/execution-run/results/MB4-134-community-snapshot-134_001.json), [MB4-136](plans/0067-messagebox-v4/execution-run/results/MB4-136-sticker-avatar-done-20261204.json), [MB4-129](plans/0067-messagebox-v4/execution-run/results/MB4-129-run_5df35875a275-df2f4e13.json), [MB4-128](plans/0067-messagebox-v4/execution-run/results/MB4-128-run_5df35875a275.json), [MB4-130](plans/0067-messagebox-v4/execution-run/results/MB4-130-run_5df35875a275.json), [MB4-131](plans/0067-messagebox-v4/execution-run/results/MB4-131-run_5df35875a275-7b05ec15.json), [MB4-133](plans/0067-messagebox-v4/execution-run/results/MB4-133-run_5df35875a275.json), [MB4-132](plans/0067-messagebox-v4/execution-run/results/MB4-132-run_5df35875a275-4c1dedd6.json).
 <!-- orca-current-0067:end -->
+
+## 2026-12-04 · MB4-134 завершена
+
+Миграция `134_001` сохранила прежние строки при обновлении с `130_001`. Повтор подтверждённого дерева, в том числе пустого, сохраняет локальное поколение. Прошли 52 из 52 профильных тестов и `make check`. Следующий шаг MB4-114 — подключить приватную публикацию и провести сквозную проверку discover/refresh. [Квитанция MB4-134](plans/0067-messagebox-v4/execution-run/results/MB4-134-community-snapshot-134_001.json) · [Комплект для MB4-114](plans/0067-messagebox-v4/execution-run/admissions/MB4-134-community-snapshot-proof.tgz) · [Дашборд](plans/0067-messagebox-v4/dashboard/index.html).
+
 
 ## 2026-12-04 · MB4-136 завершена
 

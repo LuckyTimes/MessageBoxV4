@@ -24,6 +24,8 @@ export const communitySnapshots = mediaSchema
       resourceRevision: bigint('resource_revision', { mode: 'number' }).notNull(),
       rootRevision: bigint('root_revision', { mode: 'number' }).notNull(),
       generation: bigint('generation', { mode: 'number' }).notNull(),
+      nativeRevision: bigint('native_revision', { mode: 'number' }),
+      runtimeEpoch: text('runtime_epoch'),
       title: text('title'),
       children: jsonb('children').$type<readonly CommunityChild[]>().notNull(),
       createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
@@ -43,6 +45,13 @@ export const communitySnapshots = mediaSchema
         and ${table.configVersion} between 0 and 9007199254740991
         and ${table.resourceRevision} between 1 and 9007199254740991
         and ${table.rootRevision} between 0 and 9007199254740991`,
+      ),
+      check(
+        'community_snapshots_native_source',
+        sql`(${table.nativeRevision} is null and ${table.runtimeEpoch} is null)
+        or (${table.provider} = 'whatsapp' and ${table.nativeRevision} is not null
+          and ${table.nativeRevision} between 1 and 9007199254740991
+          and ${table.runtimeEpoch} is not null and ${table.runtimeEpoch} ~ '^[A-Za-z0-9_-]{1,128}$')`,
       ),
       check(
         'community_snapshots_children_limit',

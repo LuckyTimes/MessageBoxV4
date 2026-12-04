@@ -1,0 +1,515 @@
+{
+  "task": "MB4-134",
+  "status": "done",
+  "taskDone": true,
+  "recordedAt": "2026-12-04T19:30:49+00:00",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "result": "Штатная ревизия и эпоха WhatsApp хранятся вместе со снимком. Повтор полного дерева сохраняет локальное поколение. Миграция 134_001 и 52 профильных теста прошли. Приватный вход передан MB4-114.",
+  "worker": {
+    "run": "run_5df35875a275"
+  },
+  "selfReview": true,
+  "localCriteriaComplete": true,
+  "liveConnectionUsed": false,
+  "workerReport": {
+    "path": "prog/.cache/messagebox-v4/MB4-134/run_5df35875a275.76G55pzW/MB4-134-receipt.json",
+    "sha256": "70525200dcfa17023c5ca397aa79a1fc3a1a240a0892f530363b02a8788c13e2"
+  },
+  "handoff": {
+    "path": "prog/.cache/messagebox-v4/MB4-134/orca-run_5df35875a275-handoff.json",
+    "sha256": "07aa7bbb95404da7be1c1c0ef7d716e521f42742c83d477ec9f88ddcc4d912ca"
+  },
+  "downstream": {
+    "task": "MB4-114",
+    "interface": {
+      "path": "prog/.cache/messagebox-v4/MB4-134/run_5df35875a275.76G55pzW/MB4-114-handoff.md",
+      "sha256": "671ef1baeb26e6a575487599be91f60965bbc6825676e0025afd4c288d110156"
+    }
+  },
+  "traceability": [
+    "FR-009",
+    "BE-035",
+    "CH-016",
+    "OPS-013"
+  ],
+  "acceptance": [
+    {
+      "criterion": "Ревизия, эпоха и идемпотентность",
+      "evidence": [
+        "published-wire",
+        "published-reader"
+      ],
+      "observation": "Ревизия и эпоха сохранены по ключу tenant/account/root. Повтор обычного и пустого дерева сохраняет generation, xmin и updated_at."
+    },
+    {
+      "criterion": "Запоздалый результат, смена сессии и поколения",
+      "evidence": [
+        "published-wire",
+        "published-communities-02"
+      ],
+      "observation": "Результат старой сессии, меньшая ревизия и конфликтующие данные той же ревизии отклонены. Новый контекст требует полного наблюдения. При смене поколения аккаунта впервые принята ревизия 1."
+    },
+    {
+      "criterion": "Совместимость строк 130_001",
+      "evidence": [
+        "upgrade-seed",
+        "upgrade-proof",
+        "upgrade-adopt"
+      ],
+      "observation": "Миграция сохранила все прежние поля обеих строк и выставила NULL для новой пары. Частичный ответ сохранил строку. Первое подтверждение подняло поколение 23 до 24, повтор вернул 24. У второй организации осталось 29 и NULL."
+    },
+    {
+      "criterion": "Генерация, применение и изоляция данных",
+      "evidence": [
+        "generate-134-02",
+        "generation-readback",
+        "clean-migrate",
+        "clean-proof",
+        "upgrade-130",
+        "upgrade-migrate",
+        "upgrade-repeat",
+        "upgrade-proof"
+      ],
+      "observation": "Штатный протокол MB4-020 сгенерировал 134_001 после 130_001 в отдельном стенде. На двух базах сверены все 104 SQL и 83 таблицы с FORCE RLS. Проверены ограничения источника и запрет runtime-роли читать и изменять строки другой организации."
+    },
+    {
+      "criterion": "Откат и параллельные обновления",
+      "evidence": [
+        "upgrade-ddl-rollback",
+        "published-wire",
+        "published-postgres",
+        "published-reader"
+      ],
+      "observation": "Оба новых SQL откатились в одной транзакции. Проверены откат записи, конкурентная первая публикация одинакового дерева и конкуренция разных деревьев."
+    },
+    {
+      "criterion": "Приватная передача MB4-114",
+      "evidence": [
+        "prog/.cache/messagebox-v4/MB4-134/run_5df35875a275.76G55pzW/MB4-114-handoff.md",
+        "published-build-final",
+        "published-wire"
+      ],
+      "observation": "Переданы интерфейсы CommunityMetadata, CommunityProvider и CommunitySnapshots, источник текущей эпохи, образец повторного запуска и ссылка на эту квитанцию."
+    }
+  ],
+  "testResults": {
+    "selected": 52,
+    "executed": 52,
+    "passed": 52,
+    "failed": 0,
+    "skipped": 0,
+    "suites": [
+      {
+        "spec": {
+          "path": "prog/apps/api/test/integration/communities.spec.ts",
+          "sha256": "ba9df9ff344ce31f77f314a149b99247ed1ba5b03db12426f0a5d8200e903652"
+        },
+        "passed": 38,
+        "summary": {
+          "path": "prog/.cache/messagebox-v4/MB4-134/run_5df35875a275.76G55pzW/candidate-stand/cache/messagebox-v4/MB4-134/mb4134-76g55pzw-published-flow02/summary.json",
+          "sha256": "3940fd952d1b5f8dc87540624da7c8d0ea0452d7db29b7db977910f0cde74d45"
+        }
+      },
+      {
+        "spec": {
+          "path": "prog/apps/api/test/integration/communities-postgres.spec.ts",
+          "sha256": "a220b0ba55af3453c75dc3c3f561ad7a1036efcc2086c0cc2ae4717f3e8e58dd"
+        },
+        "passed": 13,
+        "summary": {
+          "path": "prog/.cache/messagebox-v4/MB4-134/run_5df35875a275.76G55pzW/clean-stand/cache/messagebox-v4/MB4-134/mb4134-76g55pzw-published-postgres/summary.json",
+          "sha256": "56f03763eda9b6a53f2d0aed3afe25dc1098ccead0864db797852474cf0d4176"
+        }
+      },
+      {
+        "spec": {
+          "path": "prog/apps/api/test/integration/community-dialog-reader.spec.ts",
+          "sha256": "719ba207ee0e0ac58c3175d805cda932315ab089640e743452d3912b78ab5af3"
+        },
+        "passed": 1,
+        "summary": {
+          "path": "prog/.cache/messagebox-v4/MB4-134/run_5df35875a275.76G55pzW/clean-stand/cache/messagebox-v4/MB4-134/mb4134-76g55pzw-published-reader/summary.json",
+          "sha256": "fdb7b9cb57bda309a91c568ae526bd6dce24e7207ad1e2a6ac622ab38548db04"
+        }
+      }
+    ]
+  },
+  "database": {
+    "server": "PostgreSQL 18.6",
+    "predecessor": {
+      "path": "prog/.cache/messagebox-v4/MB4-134/run_5df35875a275.76G55pzW/retained/generated-batch-130_001.json",
+      "sha256": "b296354ce9963a7b3f2253e72c9261b599747969583268296034cab2221d98ca"
+    },
+    "batch": {
+      "path": "prog/.cache/messagebox-v4/MB4-020/generated-batch-134_001.json",
+      "sha256": "92971ec8e26a97a93e2c526adf06b0b486dc0d79a54ca94d238aa836fef8bdff"
+    },
+    "runs": [
+      {
+        "stand": "clean",
+        "batch": "134_001",
+        "applied": 104,
+        "tablesWithForcedRLS": 83,
+        "verification": {
+          "path": "prog/.cache/messagebox-v4/MB4-134/run_5df35875a275.76G55pzW/clean-stand/cache/messagebox-v4/MB4-020/migration-verification-134_001.json",
+          "sha256": "eee0f89b58ec7fb604840161b65249af87e00ded519bfc7ccb47ea5f44d25089"
+        }
+      },
+      {
+        "stand": "upgrade",
+        "batch": "130_001",
+        "applied": 102,
+        "tablesWithForcedRLS": 83,
+        "verification": {
+          "path": "prog/.cache/messagebox-v4/MB4-134/run_5df35875a275.76G55pzW/upgrade-stand/cache/messagebox-v4/MB4-020/migration-verification-130_001.json",
+          "sha256": "2f1e6f920688e8cdf9e2722d75b6714aac7833cb07280b7701fa1a8073a8ae1f"
+        }
+      },
+      {
+        "stand": "upgrade",
+        "batch": "134_001",
+        "applied": 104,
+        "tablesWithForcedRLS": 83,
+        "verification": {
+          "path": "prog/.cache/messagebox-v4/MB4-134/run_5df35875a275.76G55pzW/upgrade-stand/cache/messagebox-v4/MB4-020/migration-verification-134_001.json",
+          "sha256": "eee0f89b58ec7fb604840161b65249af87e00ded519bfc7ccb47ea5f44d25089"
+        }
+      }
+    ],
+    "oldRows": {
+      "path": "prog/.cache/messagebox-v4/MB4-134/run_5df35875a275.76G55pzW/upgrade-stand/cache/prior-community-rows.json",
+      "sha256": "6e25321d2ecc9465406fe1b867fe41c925c475528100dd8b658f91ea58b7571f"
+    },
+    "network": "Изолированные Compose-проекты, PostgreSQL на loopback с network_mode=none, без опубликованных портов."
+  },
+  "reviewedDiff": {
+    "path": "prog/.cache/messagebox-v4/MB4-134/run_5df35875a275.76G55pzW/review.patch",
+    "sha256": "1bbf3dffab6800962bda9642b8b3c0031716868aa381fd4e9b1ecb4e5ccdc6da"
+  },
+  "verifiedPaths": [
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-020/generated-batch-134_001.json",
+      "sha256": "92971ec8e26a97a93e2c526adf06b0b486dc0d79a54ca94d238aa836fef8bdff"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-020/journal-before-134_001.json",
+      "sha256": "8bd9d3172d2e02b80ac8c3a482930223df6e24cc88f22a86cec8392f3439ee40"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-020/security-inventory-130_001.json",
+      "sha256": "9fb04bcce00b58101818d3df56ce5ccaa7bdc375740331569b2dc17ff6b516f6"
+    },
+    {
+      "path": "prog/apps/api/drizzle/0102_mb4_foundation_134_001.sql",
+      "sha256": "0810837edfda82f562ad6f2be23a5d07531b7a4bc0d3ff655e9465e8ac180dfc"
+    },
+    {
+      "path": "prog/apps/api/drizzle/0103_mb4_security_134_001.sql",
+      "sha256": "4e6be173c23620c090498d4df41bbff8fcf99fda0120fe6180e65670072f35a2"
+    },
+    {
+      "path": "prog/apps/api/drizzle/meta/0102_snapshot.json",
+      "sha256": "7a6484293a00b8fe905bc1a239b660f7fc6a7a239c315ce28cf3e2220c3d780e"
+    },
+    {
+      "path": "prog/apps/api/drizzle/meta/0103_snapshot.json",
+      "sha256": "3022326fb195d3c90469d558ac741049b94b63af8d85b322ce8aaf8ee944b80b"
+    },
+    {
+      "path": "prog/apps/api/drizzle/meta/_journal.json",
+      "sha256": "c09f0f5bbeb5447959fba7007839aba81cd97ae589edf379915cf096b4ed724c"
+    },
+    {
+      "path": "prog/apps/api/src/modules/media/application/communities.ts",
+      "sha256": "fdcabd66f64caa69f2172dde0d03c72651e2f42554f70c44885fce344ea8109a"
+    },
+    {
+      "path": "prog/apps/api/src/modules/media/infrastructure/communities-adapter.ts",
+      "sha256": "27fa024afbd31dc60151f49776c3ef6170ab10a53928d0405252d66f49be6c33"
+    },
+    {
+      "path": "prog/apps/api/src/modules/media/infrastructure/persistence/communities.table.ts",
+      "sha256": "9b1053e262815b36992a011a9a5fc2c9c608906eeb54b0725a75bd8fc287ffd4"
+    },
+    {
+      "path": "prog/apps/api/test/integration/community-dialog-reader.spec.ts",
+      "sha256": "719ba207ee0e0ac58c3175d805cda932315ab089640e743452d3912b78ab5af3"
+    },
+    {
+      "path": "prog/scripts/database/security-inventory.json",
+      "sha256": "a11e8c656e1466276ac7305dc55c604f02b7cd5d61f0a9507c839ab1b6a9145c"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-134/run_5df35875a275.76G55pzW/MB4-114-handoff.md",
+      "sha256": "671ef1baeb26e6a575487599be91f60965bbc6825676e0025afd4c288d110156"
+    }
+  ],
+  "verification": [
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && python3 -B prog/.cache/messagebox-v4/MB4-134/run_5df35875a275.76G55pzW/record.py candidate-review-final python3 -B prog/.cache/messagebox-v4/MB4-134/run_5df35875a275.76G55pzW/release.py review'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-134/run_5df35875a275.76G55pzW/logs/candidate-review-final.log",
+        "sha256": "e6f79aa5cce1fb35551b6074c3fcac63b567aa61823e0e65c85397a4ac6d20d9"
+      }
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && python3 -B prog/.cache/messagebox-v4/MB4-134/run_5df35875a275.76G55pzW/record.py candidate-build-01 /bin/sh prog/.cache/messagebox-v4/MB4-134/run_5df35875a275.76G55pzW/bench.sh candidate candidate gate mb4-contracts-build mb4-api-build'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-134/run_5df35875a275.76G55pzW/logs/candidate-build-01.log",
+        "sha256": "c436792d5b2efbe848cdb93477881496336e5fb7b95ef3e999d120ea33e6aa97"
+      }
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && python3 -B prog/.cache/messagebox-v4/MB4-134/run_5df35875a275.76G55pzW/record.py generate-134-02 /bin/sh prog/.cache/messagebox-v4/MB4-134/run_5df35875a275.76G55pzW/bench.sh candidate candidate generate'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-134/run_5df35875a275.76G55pzW/logs/generate-134-02.log",
+        "sha256": "310ea47a20edb4b962ef4b00548deeed76229e0ffd5827ee3f98f19bfc3d896a"
+      }
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && python3 -B prog/.cache/messagebox-v4/MB4-134/run_5df35875a275.76G55pzW/record.py publish python3 -B prog/.cache/messagebox-v4/MB4-134/run_5df35875a275.76G55pzW/release.py publish'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-134/run_5df35875a275.76G55pzW/logs/publish.log",
+        "sha256": "fcc69046b80d203a88374bef34cbccdc7a6f8f0c2fcefd53145f2e83014da77c"
+      }
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && python3 -B prog/.cache/messagebox-v4/MB4-134/run_5df35875a275.76G55pzW/record.py published-digests /bin/sh prog/.cache/messagebox-v4/MB4-134/run_5df35875a275.76G55pzW/bench.sh clean published gate published-digests'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-134/run_5df35875a275.76G55pzW/logs/published-digests.log",
+        "sha256": "c052fbcf4329d45577b37914bd923535285d03e304a4ac88ec0a4e4d8e499ee6"
+      }
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && python3 -B prog/.cache/messagebox-v4/MB4-134/run_5df35875a275.76G55pzW/record.py republish-owned python3 -B prog/.cache/messagebox-v4/MB4-134/run_5df35875a275.76G55pzW/release.py publish'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-134/run_5df35875a275.76G55pzW/logs/republish-owned.log",
+        "sha256": "fcc69046b80d203a88374bef34cbccdc7a6f8f0c2fcefd53145f2e83014da77c"
+      }
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && python3 -B prog/.cache/messagebox-v4/MB4-134/run_5df35875a275.76G55pzW/record.py release-digests-final /bin/sh prog/.cache/messagebox-v4/MB4-134/run_5df35875a275.76G55pzW/bench.sh clean published gate published-digests DIGESTS=published-final.sha256'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-134/run_5df35875a275.76G55pzW/logs/release-digests-final.log",
+        "sha256": "dd2db551c2377fe31cbdd18b9b2ea5eb9c31427a59a608cd26877d49730a5e3c"
+      }
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && python3 -B prog/.cache/messagebox-v4/MB4-134/run_5df35875a275.76G55pzW/record.py generation-readback /bin/sh prog/.cache/messagebox-v4/MB4-134/run_5df35875a275.76G55pzW/bench.sh candidate published gate mb4-call-db-generate'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-134/run_5df35875a275.76G55pzW/logs/generation-readback.log",
+        "sha256": "851296cf03cf63776843d62cf00895bcabc0fbf1c350d7774c54e05fc389fd43"
+      }
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && python3 -B prog/.cache/messagebox-v4/MB4-134/run_5df35875a275.76G55pzW/record.py verify-published python3 -B prog/.cache/messagebox-v4/MB4-134/run_5df35875a275.76G55pzW/release.py verify'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-134/run_5df35875a275.76G55pzW/logs/verify-published.log",
+        "sha256": "fcc69046b80d203a88374bef34cbccdc7a6f8f0c2fcefd53145f2e83014da77c"
+      }
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && python3 -B prog/.cache/messagebox-v4/MB4-134/run_5df35875a275.76G55pzW/record.py clean-bootstrap /bin/sh prog/.cache/messagebox-v4/MB4-134/run_5df35875a275.76G55pzW/bench.sh clean published init-db'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-134/run_5df35875a275.76G55pzW/logs/clean-bootstrap.log",
+        "sha256": "8174f17a21ff52dc27744da312e91c9b847e1fa55df7c8c4df8499a80a70857a"
+      }
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && python3 -B prog/.cache/messagebox-v4/MB4-134/run_5df35875a275.76G55pzW/record.py clean-receipt /bin/sh prog/.cache/messagebox-v4/MB4-134/run_5df35875a275.76G55pzW/bench.sh clean published stage-receipt'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-134/run_5df35875a275.76G55pzW/logs/clean-receipt.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && python3 -B prog/.cache/messagebox-v4/MB4-134/run_5df35875a275.76G55pzW/record.py clean-migrate /bin/sh prog/.cache/messagebox-v4/MB4-134/run_5df35875a275.76G55pzW/bench.sh clean published migrate'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-134/run_5df35875a275.76G55pzW/logs/clean-migrate.log",
+        "sha256": "9824e230316ff475fa3988fdd5db59ecab6c587fb212ee1af077dd785cf38855"
+      }
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && python3 -B prog/.cache/messagebox-v4/MB4-134/run_5df35875a275.76G55pzW/record.py clean-proof /bin/sh prog/.cache/messagebox-v4/MB4-134/run_5df35875a275.76G55pzW/bench.sh clean published db-gate migration-proof PROBE=clean'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-134/run_5df35875a275.76G55pzW/logs/clean-proof.log",
+        "sha256": "c8c496a5edaad63b327282eab8c96e49f5871a28a503ad837f4c0f3d0f05eceb"
+      }
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && python3 -B prog/.cache/messagebox-v4/MB4-134/run_5df35875a275.76G55pzW/record.py upgrade-bootstrap-02 /bin/sh prog/.cache/messagebox-v4/MB4-134/run_5df35875a275.76G55pzW/bench.sh upgrade old init-db'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-134/run_5df35875a275.76G55pzW/logs/upgrade-bootstrap-02.log",
+        "sha256": "6fa2d7a725db0d5a28ac0504253207ea34141b50aec37da61807de4fe235f813"
+      }
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && python3 -B prog/.cache/messagebox-v4/MB4-134/run_5df35875a275.76G55pzW/record.py upgrade-130 /bin/sh prog/.cache/messagebox-v4/MB4-134/run_5df35875a275.76G55pzW/bench.sh upgrade old migrate'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-134/run_5df35875a275.76G55pzW/logs/upgrade-130.log",
+        "sha256": "665f0533fb4a551c55f3bfd09e1c7f6b8cab4629b9854af8f4112ef0d1f7b691"
+      }
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && python3 -B prog/.cache/messagebox-v4/MB4-134/run_5df35875a275.76G55pzW/record.py upgrade-seed /bin/sh prog/.cache/messagebox-v4/MB4-134/run_5df35875a275.76G55pzW/bench.sh upgrade old db-gate migration-proof PROBE=seed'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-134/run_5df35875a275.76G55pzW/logs/upgrade-seed.log",
+        "sha256": "cdaa81d76d7e861abcfd1c1dcc3072161dbd3989aeabe878930da3d8a3e83ccc"
+      }
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && python3 -B prog/.cache/messagebox-v4/MB4-134/run_5df35875a275.76G55pzW/record.py upgrade-ddl-rollback /bin/sh prog/.cache/messagebox-v4/MB4-134/run_5df35875a275.76G55pzW/bench.sh upgrade published db-gate migration-proof PROBE=ddl-rollback'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-134/run_5df35875a275.76G55pzW/logs/upgrade-ddl-rollback.log",
+        "sha256": "c9cf8bf1837b62f52d2a0ccc908e02ece782a80d61db716186cd31d7ef3e29d7"
+      }
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && python3 -B prog/.cache/messagebox-v4/MB4-134/run_5df35875a275.76G55pzW/record.py upgrade-receipt /bin/sh prog/.cache/messagebox-v4/MB4-134/run_5df35875a275.76G55pzW/bench.sh upgrade published stage-receipt'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-134/run_5df35875a275.76G55pzW/logs/upgrade-receipt.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && python3 -B prog/.cache/messagebox-v4/MB4-134/run_5df35875a275.76G55pzW/record.py upgrade-migrate /bin/sh prog/.cache/messagebox-v4/MB4-134/run_5df35875a275.76G55pzW/bench.sh upgrade published migrate'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-134/run_5df35875a275.76G55pzW/logs/upgrade-migrate.log",
+        "sha256": "665f0533fb4a551c55f3bfd09e1c7f6b8cab4629b9854af8f4112ef0d1f7b691"
+      }
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && python3 -B prog/.cache/messagebox-v4/MB4-134/run_5df35875a275.76G55pzW/record.py upgrade-repeat /bin/sh prog/.cache/messagebox-v4/MB4-134/run_5df35875a275.76G55pzW/bench.sh upgrade published migrate'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-134/run_5df35875a275.76G55pzW/logs/upgrade-repeat.log",
+        "sha256": "665f0533fb4a551c55f3bfd09e1c7f6b8cab4629b9854af8f4112ef0d1f7b691"
+      }
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && python3 -B prog/.cache/messagebox-v4/MB4-134/run_5df35875a275.76G55pzW/record.py upgrade-proof /bin/sh prog/.cache/messagebox-v4/MB4-134/run_5df35875a275.76G55pzW/bench.sh upgrade published db-gate migration-proof PROBE=upgrade'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-134/run_5df35875a275.76G55pzW/logs/upgrade-proof.log",
+        "sha256": "86c623690fb0f81f9de531e64eb20c3ac45506702e1f7f6a5336b8823c0a8cb8"
+      }
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && python3 -B prog/.cache/messagebox-v4/MB4-134/run_5df35875a275.76G55pzW/record.py published-build-final /bin/sh prog/.cache/messagebox-v4/MB4-134/run_5df35875a275.76G55pzW/bench.sh clean published gate mb4-contracts-build mb4-api-build'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-134/run_5df35875a275.76G55pzW/logs/published-build-final.log",
+        "sha256": "2c61d4e63e489305025ed344e913929a95989534e9d71f3bfc88d2f47aa1f117"
+      }
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && python3 -B prog/.cache/messagebox-v4/MB4-134/run_5df35875a275.76G55pzW/record.py upgrade-build /bin/sh prog/.cache/messagebox-v4/MB4-134/run_5df35875a275.76G55pzW/bench.sh upgrade published gate mb4-contracts-build mb4-api-build'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-134/run_5df35875a275.76G55pzW/logs/upgrade-build.log",
+        "sha256": "df22a2ae6962332c834442f912551395e95c34bac7d8453ef8c08bb68789e343"
+      }
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && python3 -B prog/.cache/messagebox-v4/MB4-134/run_5df35875a275.76G55pzW/record.py published-wire /bin/sh prog/.cache/messagebox-v4/MB4-134/run_5df35875a275.76G55pzW/bench.sh clean published db-gate wire-proof'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-134/run_5df35875a275.76G55pzW/logs/published-wire.log",
+        "sha256": "e089db5a2ca4f29971fcee2c1b36ee219b48aedb7cf9f09823fd22350cf44ce2"
+      }
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && python3 -B prog/.cache/messagebox-v4/MB4-134/run_5df35875a275.76G55pzW/record.py upgrade-adopt /bin/sh prog/.cache/messagebox-v4/MB4-134/run_5df35875a275.76G55pzW/bench.sh upgrade published db-gate wire-proof PROBE=adopt'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-134/run_5df35875a275.76G55pzW/logs/upgrade-adopt.log",
+        "sha256": "ad09827041743e3000be7d20aede927994b2362c39b3fee9631249017d728134"
+      }
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && python3 -B prog/.cache/messagebox-v4/MB4-134/run_5df35875a275.76G55pzW/record.py published-communities-02 /bin/sh prog/.cache/messagebox-v4/MB4-134/run_5df35875a275.76G55pzW/bench.sh candidate published gate test F=apps/api/test/integration/communities.spec.ts TASK_ID=MB4-134 RUN_ID=mb4134-76g55pzw-published-flow02 SEED=MB4-D10-1'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-134/run_5df35875a275.76G55pzW/logs/published-communities-02.log",
+        "sha256": "13dccc24cc6b14c4de25ee6c360b98452f98a050fe624289ea2396f08f2f32e6"
+      }
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && python3 -B prog/.cache/messagebox-v4/MB4-134/run_5df35875a275.76G55pzW/record.py published-postgres /bin/sh prog/.cache/messagebox-v4/MB4-134/run_5df35875a275.76G55pzW/bench.sh clean published db-gate test F=apps/api/test/integration/communities-postgres.spec.ts TASK_ID=MB4-134 RUN_ID=mb4134-76g55pzw-published-postgres SEED=MB4-D10-1'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-134/run_5df35875a275.76G55pzW/logs/published-postgres.log",
+        "sha256": "55b916dfe8f62d278e77f70718dd01c22520fe71072cfa1252dea1fba56d14ae"
+      }
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && python3 -B prog/.cache/messagebox-v4/MB4-134/run_5df35875a275.76G55pzW/record.py published-reader /bin/sh prog/.cache/messagebox-v4/MB4-134/run_5df35875a275.76G55pzW/bench.sh clean published db-gate test F=apps/api/test/integration/community-dialog-reader.spec.ts TASK_ID=MB4-134 RUN_ID=mb4134-76g55pzw-published-reader SEED=MB4-D10-1'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-134/run_5df35875a275.76G55pzW/logs/published-reader.log",
+        "sha256": "9dff54514b628003b278c2973cba509c9690aeab87486a9977f4b4a0f206082d"
+      }
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && python3 -B prog/.cache/messagebox-v4/MB4-134/run_5df35875a275.76G55pzW/record.py published-quality /bin/sh prog/.cache/messagebox-v4/MB4-134/run_5df35875a275.76G55pzW/bench.sh candidate published gate check format-check-card card-lint'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-134/run_5df35875a275.76G55pzW/logs/published-quality.log",
+        "sha256": "85d4202127f31158e009fd40e39b07ccf93c8754179d5386151e89c5733f088e"
+      }
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && python3 -B prog/.cache/messagebox-v4/MB4-134/run_5df35875a275.76G55pzW/record.py resources-clean /bin/sh prog/.cache/messagebox-v4/MB4-134/run_5df35875a275.76G55pzW/bench.sh clean published down'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-134/run_5df35875a275.76G55pzW/logs/resources-clean.log",
+        "sha256": "a5065be63ac790a0f6942ba595743b662217de67122ff6f5fbc13233e1125f89"
+      }
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && python3 -B prog/.cache/messagebox-v4/MB4-134/run_5df35875a275.76G55pzW/record.py resources-upgrade /bin/sh prog/.cache/messagebox-v4/MB4-134/run_5df35875a275.76G55pzW/bench.sh upgrade published down'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-134/run_5df35875a275.76G55pzW/logs/resources-upgrade.log",
+        "sha256": "a78c6ffccf6a44c77fce995d7f22a563c6d6f990acc3fd30a32b41042d48e223"
+      }
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && python3 -B prog/.cache/messagebox-v4/MB4-134/run_5df35875a275.76G55pzW/record.py resources-candidate /bin/sh prog/.cache/messagebox-v4/MB4-134/run_5df35875a275.76G55pzW/bench.sh candidate published down'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-134/run_5df35875a275.76G55pzW/logs/resources-candidate.log",
+        "sha256": "fbd6bcc4f465131d27ce477bae33675e9ba8fb9c7a56ce6cba0e92848e213284"
+      }
+    },
+    {
+      "command": "make -C prog --no-print-directory check",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-134/closeout.hk8aoV4H/make-check.log",
+        "sha256": "d225e0effe246268b87e65380046a951538f2feb877fa07e5ef693b439ada80b"
+      }
+    }
+  ],
+  "liveChecks": "owner"
+}

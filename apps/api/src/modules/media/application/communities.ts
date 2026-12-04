@@ -1,3 +1,5 @@
+import { isDeepStrictEqual } from 'node:util';
+import type { WhatsAppCommunityObservation } from '#modules/connections';
 import type { TransactionScope } from '#platform/database/transaction-scope';
 import {
   buildCommunitySnapshot,
@@ -12,17 +14,14 @@ import {
   type CommunitySnapshot,
 } from '../domain/communities.js';
 
-type MetadataTarget = Readonly<{ proof: unknown; accountId: string; rootId: string }>;
+type AccountTarget = Readonly<{ proof: unknown; accountId: string }>;
+type MetadataTarget = AccountTarget & Readonly<{ rootId: string }>;
 type RefreshRequest = MetadataTarget & Readonly<{ operation: 'refresh'; signal: AbortSignal }>;
 export type CommunityMetadataRequest =
   (MetadataTarget & Readonly<{ operation: 'read' }>) | RefreshRequest;
 
-export type ExistingCommunityChildRequest = Readonly<{
-  operation: 'open_existing';
-  proof: unknown;
-  accountId: string;
-  childId: string;
-}>;
+export type ExistingCommunityChildRequest = AccountTarget &
+  Readonly<{ operation: 'open_existing'; childId: string }>;
 
 type CommunityRequest = CommunityMetadataRequest | ExistingCommunityChildRequest;
 
@@ -44,6 +43,8 @@ export type CommunityMetadataAccess = CommunityAccess &
     root: CommunityRootBinding;
     capability: boolean | null;
     membership: CommunityMembership;
+    // Current owner-verified epoch of the selected runtime, independent of the proposed tree.
+    runtimeEpoch?: string;
   }>;
 export type CommunityChildAccess = CommunityAccess & Readonly<{ account: CommunityAccountBinding }>;
 
@@ -64,20 +65,25 @@ export abstract class CommunityAuthority {
   ): Promise<CommunityChildAccess | null>;
 }
 
+type StockTree = Extract<WhatsAppCommunityObservation, { status: 'complete' }>;
+type ProviderTree = CommunityObservation | StockTree;
+type NativeSource = Pick<StockTree['provenance'], 'runtimeEpoch' | 'observationRevision'>;
+export type StoredSnapshot = CommunitySnapshot & Readonly<{ provenance?: NativeSource }>;
+
 export abstract class CommunityProvider {
   // The owning adapter verifies native provenance and normalizes expected outages.
-  abstract observe(root: CommunityRootBinding, signal: AbortSignal): Promise<CommunityObservation>;
+  abstract observe(root: CommunityRootBinding, signal: AbortSignal): Promise<ProviderTree>;
 }
 
-type SnapshotPublication = Readonly<{ expectedGeneration: number; snapshot: CommunitySnapshot }>;
+type SnapshotPublication = Readonly<{ expectedGeneration: number; snapshot: StoredSnapshot }>;
 
 export abstract class CommunitySnapshots {
   // Latest complete generation for the stable tenant/account/root key, across revisions.
   abstract latest(
     scope: TransactionScope,
     root: CommunityRootBinding,
-  ): Promise<CommunitySnapshot | null>;
-  // Compare and replace under the same authority fence. Missing generation is zero.
+  ): Promise<StoredSnapshot | null>;
+  // True also covers an identical verified replay. latest() then holds the committed generation in this scope.
   abstract publish(scope: TransactionScope, publication: SnapshotPublication): Promise<boolean>;
 }
 
@@ -136,23 +142,32 @@ function matchesAccount(
   return scope.tenantId === account.tenantId && request.accountId === account.accountId;
 }
 
-function sameActor(before: CommunityActor, current: CommunityActor): boolean {
-  return (
-    before.userId === current.userId &&
-    before.role === current.role &&
-    before.authorizationRevision === current.authorizationRevision &&
-    before.scope.kind === current.scope.kind &&
-    before.scope.revision === current.scope.revision &&
-    before.scope.subjectId === current.scope.subjectId
-  );
-}
-
 function blockedMetadata(access: CommunityMetadataAccess): CommunityMetadataUnavailable | null {
   if (access.capability === false) return { status: 'unsupported' };
   if (access.capability !== true || access.root.account.provider !== 'whatsapp')
     return { status: 'unknown', reason: 'capability' };
   if (access.membership === 'unknown') return { status: 'unknown', reason: 'membership' };
   return access.membership === 'joined' ? null : denied;
+}
+
+function confirmedTree(access: CommunityMetadataAccess, next: number, observation: ProviderTree) {
+  if (!('provenance' in observation)) {
+    if (observation.status === 'complete' && access.runtimeEpoch !== undefined) return stale;
+    return buildCommunitySnapshot(access.root, next, observation);
+  }
+  if (
+    observation.provenance.runtimeEpoch !== access.runtimeEpoch ||
+    observation.authorizationRevision !== access.actor.authorizationRevision
+  )
+    return stale;
+  const result = buildCommunitySnapshot(
+    access.root,
+    Math.min(next, Number.MAX_SAFE_INTEGER),
+    observation,
+  );
+  return result.status === 'complete'
+    ? { ...result, snapshot: { ...result.snapshot, provenance: observation.provenance } }
+    : result;
 }
 
 function visibleDialogs(
@@ -163,12 +178,8 @@ function visibleDialogs(
   const byId = new Map<string, CommunityDialog>();
   const ambiguous = new Set<string>();
   for (const dialog of dialogs) {
-    if (
-      dialog.archived ||
-      dialog.kind === 'direct' ||
-      !sameCommunityAccount(account, dialog.account)
-    )
-      continue;
+    if (dialog.archived || dialog.kind === 'direct') continue;
+    if (!sameCommunityAccount(account, dialog.account)) continue;
     if (scope.kind === 'dialog_iframe' && scope.subjectId !== dialog.subjectId) continue;
     if (byId.has(dialog.childId)) ambiguous.add(dialog.childId);
     byId.set(dialog.childId, dialog);
@@ -177,10 +188,7 @@ function visibleDialogs(
   return byId;
 }
 
-type RefreshBaseline = Readonly<{
-  access: CommunityMetadataAccess;
-  snapshot: CommunitySnapshot | null;
-}>;
+type RefreshBaseline = Readonly<{ access: CommunityMetadataAccess; generation: number }>;
 
 export class CommunityMetadata {
   constructor(
@@ -190,10 +198,26 @@ export class CommunityMetadata {
     private readonly provider: CommunityProvider,
   ) {}
 
-  execute(request: CommunityMetadataRequest): Promise<CommunityMetadataResult> {
-    return request.operation === 'read'
-      ? this.authority.withScope(request, (scope) => this.read(scope, request))
-      : this.refresh(request);
+  async execute(request: CommunityMetadataRequest): Promise<CommunityMetadataResult> {
+    const initial = await this.authority.withScope(request, async (scope) => {
+      const current = await this.check(scope, request);
+      if (current.status !== 'ready') return current;
+      const { access } = current;
+      const snapshot = await this.snapshots.latest(scope, access.root);
+      const result =
+        request.operation === 'refresh'
+          ? { ...current, generation: snapshot?.generation ?? 0, request }
+          : await this.cached(scope, access, snapshot);
+      const fresh = await this.check(scope, request, access);
+      return fresh.status === 'ready' ? result : fresh;
+    });
+    if (initial.status !== 'ready') return initial;
+    const refresh = initial.request;
+    if (refresh.signal.aborted) return providerUnavailable;
+    const observation = await this.provider.observe(initial.access.root, refresh.signal);
+    return this.authority.withScope(refresh, (scope) =>
+      this.finishRefresh(scope, refresh, initial, observation),
+    );
   }
 
   private async authorize(scope: TransactionScope, request: CommunityMetadataRequest) {
@@ -214,92 +238,69 @@ export class CommunityMetadata {
     if (!access) return denied;
     if (
       before &&
-      (!sameActor(before.actor, access.actor) || !sameCommunityRoot(before.root, access.root))
+      (!isDeepStrictEqual(before.actor, access.actor) ||
+        !sameCommunityRoot(before.root, access.root) ||
+        before.runtimeEpoch !== access.runtimeEpoch)
     )
       return stale;
     return blockedMetadata(access) ?? ({ status: 'ready', access } as const);
   }
 
-  private async load(scope: TransactionScope, request: CommunityMetadataRequest) {
-    const current = await this.check(scope, request);
-    if (current.status !== 'ready') return current;
-    return { ...current, snapshot: await this.snapshots.latest(scope, current.access.root) };
-  }
-
-  private async read(scope: TransactionScope, request: CommunityMetadataRequest) {
-    const loaded = await this.load(scope, request);
-    if (loaded.status !== 'ready') return loaded;
-    const { access, snapshot } = loaded;
-    const result = !snapshot
-      ? ({ status: 'unknown', reason: 'snapshot' } as const)
-      : sameCommunityRoot(snapshot.root, access.root)
-        ? await this.project(scope, access, snapshot)
-        : stale;
-    const current = await this.check(scope, request, access);
-    return current.status === 'ready' ? result : current;
-  }
-
-  private async refresh(request: RefreshRequest): Promise<CommunityMetadataResult> {
-    const before = await this.authority.withScope(request, async (scope) => {
-      const loaded = await this.load(scope, request);
-      if (loaded.status !== 'ready') return loaded;
-      const current = await this.check(scope, request, loaded.access);
-      return current.status === 'ready' ? loaded : current;
-    });
-    if (before.status !== 'ready') return before;
-    if (request.signal.aborted) return providerUnavailable;
-
-    const observed = await this.provider.observe(before.access.root, request.signal);
-    return this.authority.withScope(request, (scope) =>
-      this.finishRefresh(scope, request, before, observed),
-    );
+  private cached(
+    scope: TransactionScope,
+    access: CommunityMetadataAccess,
+    snapshot: StoredSnapshot | null,
+  ) {
+    if (!snapshot) return { status: 'unknown', reason: 'snapshot' } as const;
+    if (snapshot.provenance && snapshot.provenance.runtimeEpoch !== access.runtimeEpoch)
+      return stale;
+    return sameCommunityRoot(snapshot.root, access.root)
+      ? this.project(scope, access, snapshot)
+      : stale;
   }
 
   private async finishRefresh(
     scope: TransactionScope,
     request: RefreshRequest,
     before: RefreshBaseline,
-    observation: CommunityObservation,
+    observation: ProviderTree,
   ): Promise<CommunityMetadataResult> {
     const current = await this.check(scope, request, before.access);
     if (current.status !== 'ready') return current;
     const { access } = current;
-    const expectedGeneration = before.snapshot?.generation ?? 0;
+    const expectedGeneration = before.generation;
     const result = request.signal.aborted
       ? providerUnavailable
-      : buildCommunitySnapshot(access.root, expectedGeneration + 1, observation);
+      : confirmedTree(access, expectedGeneration + 1, observation);
     if (result.status !== 'complete') return result;
-    const projected = await this.project(scope, access, result.snapshot);
+    const snapshot: StoredSnapshot = result.snapshot;
+    const projected = await this.project(scope, access, snapshot);
     const fresh = await this.check(scope, request, access);
     if (fresh.status !== 'ready') return fresh;
     if (request.signal.aborted) return providerUnavailable;
 
-    const publication = { expectedGeneration, snapshot: result.snapshot };
-    return (await this.snapshots.publish(scope, publication)) ? projected : stale;
+    if (!(await this.snapshots.publish(scope, { expectedGeneration, snapshot }))) return stale;
+    if (!snapshot.provenance) return projected;
+    const stored = await this.snapshots.latest(scope, access.root);
+    return stored ? { ...projected, generation: stored.generation } : stale;
   }
 
   private async project(
     scope: TransactionScope,
     access: CommunityMetadataAccess,
     snapshot: CommunitySnapshot,
-  ): Promise<CommunityMetadataResult> {
+  ): Promise<Extract<CommunityMetadataResult, { status: 'complete' }>> {
     const { account, rootId } = access.root;
-    const children = snapshot.children;
-    const dialogs =
-      children.length === 0
-        ? []
-        : await this.dialogs.findAllowed(scope, {
-            account,
-            childIds: children.map((child) => child.id),
-            readPlan: access.dialogReadPlan,
-          });
+    const childIds = snapshot.children.map((child) => child.id);
+    const lookup = { account, childIds, readPlan: access.dialogReadPlan };
+    const dialogs = childIds.length ? await this.dialogs.findAllowed(scope, lookup) : [];
     const visible = visibleDialogs(account, access.actor.scope, dialogs);
     return {
       status: 'complete',
       account_id: account.accountId,
       root: { id: rootId, title: snapshot.title },
       generation: snapshot.generation,
-      children: children
+      children: snapshot.children
         .filter((child) => visible.get(child.id)?.kind === child.kind)
         .map((child) => ({ ...child, can_open: true })),
     };
@@ -327,7 +328,7 @@ export class OpenExistingCommunityChild {
       if (!dialog) return denied;
 
       const current = await this.authority.child(scope, request);
-      if (!current || !sameActor(access.actor, current.actor)) return denied;
+      if (!current || !isDeepStrictEqual(access.actor, current.actor)) return denied;
       if (!sameCommunityAccount(access.account, current.account)) return denied;
 
       return {

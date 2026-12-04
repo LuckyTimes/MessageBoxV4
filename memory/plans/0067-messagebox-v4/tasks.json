@@ -18,7 +18,7 @@
     "attemptsUsed": 0,
     "executionNote": "Из доступных карточек выбирать группу по числу задач, которые можно начать сразу после её закрытия. При равенстве выше группа с большим числом проверенных карточек, затем учитываются снятые прямые связи и порядок реестра.",
     "verificationNote": "Сверка очереди учитывает фактические входы из квитанций и отдельный допуск боевых задач.",
-    "statusUpdatedAt": "2026-12-04T14:22:56.272892+00:00",
+    "statusUpdatedAt": "2026-12-04T19:30:49.824294+00:00",
     "authorizationRecord": "execution-run/brief.md",
     "executionState": "RESUMED_BY_EXPLICIT_OWNER_REQUEST",
     "ownerPause": false,
@@ -15499,7 +15499,7 @@
       "id": "MB4-134",
       "epic": "E06",
       "title": "Хранить ревизию WhatsApp отдельно от версии снимка сообщества",
-      "status": "in_progress",
+      "status": "done",
       "kind": "foundation",
       "priority": "P0",
       "effort": "L",
@@ -15596,16 +15596,16 @@
         "implementationAuthorized": true,
         "autoStart": false,
         "role": "исполнитель",
-        "taskDone": false
+        "taskDone": true
       },
       "explicitLaterAuthorization": false,
       "decisionId": null,
       "details": "# MB4-134 — Хранить ревизию WhatsApp отдельно от версии снимка сообщества\n\n## Goal\n\nСохранять в PostgreSQL подтверждённую нативную ревизию и эпоху WhatsApp и не увеличивать локальную версию при повторе того же дерева.\n\n## Scope\n\nПредшественники — [MB4-020](MB4-020.md), [MB4-130](MB4-130.md), [MB4-131](MB4-131.md). Потребитель — [MB4-114](MB4-114.md). [Штатная диагностика повторной ревизии](../execution-run/results/MB4-114-run_5df35875a275-published-image.json).\n\nСохранить локальное поколение CAS и добавить сведения о происхождении и актуальной нативной эпохе к media.community_snapshots. Проверять revision/epoch перед изменением полного снимка. Точное значение неизвестно для прежних строк и остаётся пустым до нового стокового подтверждения. Использовать текущую схему после 130_001, генерировать 134_001 штатным протоколом из отдельного стенда.\n\nОбласть записи от корня `prog/`\n\n- `apps/api/src/modules/media/application/communities.ts`\n- `apps/api/src/modules/media/infrastructure/communities-adapter.ts`\n- `apps/api/src/modules/media/infrastructure/persistence/communities.table.ts`\n- `apps/api/test/integration/community-dialog-reader.spec.ts`\n- `apps/api/drizzle`\n- `scripts/database/security-inventory.json`\n- `.cache/messagebox-v4/MB4-020/security-inventory-130_001.json`\n- `.cache/messagebox-v4/MB4-020/journal-before-134_001.json`\n- `.cache/messagebox-v4/MB4-020/generated-batch-134_001.json`\n- `.cache/messagebox-v4/MB4-134/`\n\n## Constraints\n\nНе менять пользовательские HTTP-маршруты, права доступа и прошлые миграции. Сохранить tenant/account ACL и принятый контракт версий. Работать на local через SSH средствами Make и Docker на синтетических данных.\n\n## Done when\n\n- Нативная ревизия хранится вместе с эпохой и снимком нужного tenant/account/root. Повтор той же ревизии в той же сессии идемпотентен, включая подтверждённое пустое дерево.\n- Запоздалый результат не заменяет свежий снимок. Смена сессии или поколения требует свежего подтверждения. Прежние строки совместимы и получают поля источника после новой полной проверки.\n- Сгенерированная миграция и RLS проверены на чистой базе и с опубликованного 130_001 без потери данных. Проверены откат и конкурирующие обновления. Потребитель MB4-114 получает приватный интерфейс публикации и квитанцию.\n\nТрассировка — FR-009, BE-035, CH-016, OPS-013.\n",
       "progress": {
-        "updatedAt": "2026-12-03T19:12:58.619023+00:00",
-        "note": "Отдельный терминал Codex GPT-6.2-Astra Max. Через прямой Orca API передана только ссылка на карточку.",
-        "evidence": "execution-run/results/MB4-114-run_5df35875a275-published-image.json",
-        "sha256": "30cc0eceb5bf34b0dd53745d778101c347466b87f168b3fa48e1235103271350",
+        "updatedAt": "2026-12-04T19:30:49.824294+00:00",
+        "note": "Штатная ревизия и эпоха WhatsApp хранятся вместе со снимком. Повтор полного дерева сохраняет локальное поколение. Миграция 134_001 и 52 профильных теста прошли. Приватный вход передан MB4-114.",
+        "evidence": "execution-run/results/MB4-134-community-snapshot-134_001.json",
+        "sha256": "0a05b24f673738e6e363544c86c87722b2c59c9951ca2b1d9e4cc5b1efc6c802",
         "assignee": "term_619e6193-e305-44c5-8b1a-66e81e0f702a"
       }
     },
