@@ -1,3 +1,11 @@
+import type {
+  CreationBinding,
+  CreationLookup,
+  TelegramJournalResolver,
+  ProviderInboundBackend,
+} from '../application/provider-inbound.facade.js';
+import type { InboundOrigin } from '../domain/provider-inbound.js';
+import { requestTelegramJournal } from './provider-inbound-source-validation.js';
 import { z } from 'zod';
 import type {
   EventResult,
@@ -269,5 +277,37 @@ export class TelegramOutboundBackend implements ProviderOutboundBackend {
 
   verifyEvent(): Promise<EventResult> {
     return Promise.resolve({ status: 'not_observed', reason: 'unsupported' });
+  }
+}
+
+// The private composition selects the current credential for each account and resource revision.
+export class TelegramInboundAdapter implements ProviderInboundBackend {
+  readonly provider = 'telegram';
+  constructor(private readonly resolve: TelegramJournalResolver) {}
+
+  poll(origin: InboundOrigin, cursor: string | null, signal: AbortSignal): Promise<unknown> {
+    const path = cursor === null ? 'events' : 'events?cursor=' + encodeURIComponent(cursor);
+    return this.request(origin, path, undefined, signal);
+  }
+  acknowledge(origin: InboundOrigin, cursor: string, signal: AbortSignal): Promise<unknown> {
+    return this.request(origin, 'events/ack', { cursor }, signal);
+  }
+  creationOrder(
+    binding: CreationBinding,
+    lookup: CreationLookup | null,
+    signal: AbortSignal,
+  ): Promise<unknown> {
+    const path = lookup === null ? 'creation-order/boundary' : 'creation-order/verify';
+    return this.request(binding.origin, path, { binding, ...lookup }, signal);
+  }
+  private async request(
+    origin: InboundOrigin,
+    path: string,
+    body: object | undefined,
+    signal: AbortSignal,
+  ) {
+    signal.throwIfAborted();
+    const entry = await this.resolve(origin, signal);
+    return requestTelegramJournal(entry, origin, { path, body }, signal);
   }
 }

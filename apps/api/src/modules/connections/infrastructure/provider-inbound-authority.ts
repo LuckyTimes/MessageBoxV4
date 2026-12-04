@@ -63,10 +63,13 @@ export class ProviderInboundAuthority {
   private readonly authorized = new WeakSet<InboundBatch>();
   private ownerRegistered = false;
   constructor(private readonly transactions: TransactionRunner) {}
-  registerOwner(): MessagingInboxIssuer {
+  registerOwner(
+    order: Pick<MessagingInboxIssuer, 'captureBoundary' | 'verifyCreation' | 'revalidateCreation'>,
+  ): MessagingInboxIssuer {
     if (this.ownerRegistered) throw new ProviderInboundUnavailableError();
     this.ownerRegistered = true;
     return Object.freeze({
+      ...order,
       authorizePoll: (scope: TransactionScope, raw: InboundPollReadback): InboundPolling => {
         const rows = capturePollReadback(raw);
         const actorId = this.requireScope(scope, rows.origin);
@@ -152,6 +155,21 @@ export class ProviderInboundAuthority {
   describe(handle: InboundBatch): InboundBatchView {
     const batch = this.batches.get(handle);
     if (!batch) throw new ProviderInboundUnavailableError();
+    return batch.view;
+  }
+  creationBatch(
+    handle: InboundBatch,
+    backend: ProviderInboundBackend,
+    actorId: string,
+  ): InboundBatchView {
+    const batch = this.batches.get(handle);
+    if (
+      batch?.backend !== backend ||
+      batch.view.actorId !== actorId ||
+      this.authorized.has(handle) ||
+      Date.parse(batch.view.leaseExpiresAt) <= Date.now()
+    )
+      throw new ProviderInboundUnavailableError();
     return batch.view;
   }
   private authorize(

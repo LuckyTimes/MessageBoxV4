@@ -32,6 +32,10 @@ export const inboundStreams = pgSchema('messaging')
         withTimezone: true,
         mode: 'string',
       }).notNull(),
+      creationReplay:
+        jsonb('creation_replay').$type<
+          Readonly<{ cursor: string | null; eventIds: readonly string[] }>
+        >(),
       checkpointCursor: text('checkpoint_cursor'),
       batchFingerprint: text('batch_fingerprint'),
       createdAt: timestamp('created_at', { withTimezone: true, mode: 'string' })
@@ -73,7 +77,9 @@ export const inboundInbox = pgSchema('messaging')
       envelopeFingerprint: text('envelope_fingerprint').notNull(),
       envelope: jsonb('envelope')
         .$type<
-          NativeInboundEnvelope | Readonly<{ kind: 'ignored_before_cutoff'; eventId: string }>
+          | NativeInboundEnvelope
+          | Readonly<{ kind: 'ignored_before_cutoff'; eventId: string }>
+          | Readonly<{ kind: 'purged_dialog' | 'purged_call'; boundaryId: string }>
         >()
         .notNull(),
       disposition: jsonb('disposition').$type<InboxDisposition>().notNull(),

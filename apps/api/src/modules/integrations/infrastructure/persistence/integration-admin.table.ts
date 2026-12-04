@@ -100,6 +100,8 @@ export const integrationChangeIntents = integrations
       tenantId: uuid('tenant_id').notNull(),
       integrationId: uuid('integration_id').notNull(),
       actorId: uuid('actor_id').notNull(),
+      targetKind: text('target_kind', { enum: ['session', 'lineage', 'external'] }),
+      targetKey: text('target_key'),
       revision: bigint('revision', { mode: 'number' }).notNull(),
       createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
       updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
@@ -109,6 +111,13 @@ export const integrationChangeIntents = integrations
       index('integration_intents_pending').on(table.tenantId, table.createdAt, table.id),
       index('integration_intents_integration').on(table.tenantId, table.integrationId),
       index('integration_intents_actor').on(table.tenantId, table.actorId),
+      check(
+        'integration_privacy_target',
+        sql`(${table.targetKind} is null and ${table.targetKey} is null) or
+        (${table.targetKind} is not null and ${table.targetKey} is not null and
+         ((${table.targetKind} in ('session','lineage') and ${table.targetKey} ~ '^[0-9a-f-]{36}$') or
+          (${table.targetKind}='external' and ${table.targetKey} ~ '^[0-9a-f]{64}$')))`,
+      ),
       check('integration_intents_revision', sql`${table.revision} BETWEEN 1 AND 9007199254740990`),
       pgPolicy('integration_intents_select', { for: 'select', using: tenantPolicy }),
       pgPolicy('integration_intents_insert', { for: 'insert', withCheck: tenantPolicy }),

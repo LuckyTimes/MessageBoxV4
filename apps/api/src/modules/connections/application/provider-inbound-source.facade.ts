@@ -7,6 +7,12 @@ export type InboundSourceSnapshot = Readonly<{
   runtimeEpoch: string;
   expiresAt: string;
 }>;
+export type AssignedInboundRoute = Readonly<{
+  purpose: 'assigned_telegram_journal';
+  origin: Omit<InboundOrigin, 'effectiveCutoff'>;
+  runtimeEpoch: string;
+  workspaceRevision: number;
+}>;
 export type InboundServicePrincipal = InboundSourceSnapshot &
   Readonly<{
     kind: 'native_account_service';
@@ -28,7 +34,7 @@ export interface NativeInboundSourceIssuer {
 export interface NativeInboundSource {
   bindIssuer(issuer: NativeInboundSourceIssuer): void;
   /** Routing only, from a privately held runtime reference; never admission authority. */
-  resolve(reference: object): InboundSourceSnapshot;
+  resolve(reference: object): InboundSourceSnapshot | AssignedInboundRoute;
   /** Must reject invented/copied references and recheck actual runtime stop/revoke/epoch. */
   requireCurrent(scope: TransactionScope, reference: object): Promise<InboundSourceSnapshot>;
 }

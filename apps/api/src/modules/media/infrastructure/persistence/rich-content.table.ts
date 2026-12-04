@@ -2,8 +2,10 @@ import { sql } from 'drizzle-orm';
 import {
   bigint,
   check,
+  foreignKey,
   index,
   integer,
+  jsonb,
   pgPolicy,
   text,
   timestamp,
@@ -17,10 +19,13 @@ const tenantPolicy = sql`tenant_id = nullif(current_setting('messagebox.tenant_i
   and coalesce(current_setting('messagebox.control_purpose', true), '') = ''`;
 
 const storyLifetime = check(
-  'story_metadata_lifetime',
+  'story_metadata_lifetime_v2',
   sql`(
           published_at is null and provider_expires_at is null and expires_at is null
           and state in ('revoked', 'protected')
+        ) or (
+          state = 'revoked' and expires_at is not null
+          and (provider_expires_at is null or provider_expires_at = expires_at)
         ) or (
           published_at is not null and provider_expires_at is not null and expires_at is not null
           and published_at < expires_at
@@ -112,6 +117,80 @@ export const storyMetadata = mediaSchema
         for: 'update',
         using: tenantPolicy,
         withCheck: tenantPolicy,
+      }),
+    ],
+  )
+  .enableRLS();
+
+// V3 evidence is private to the offline migration role. Live Media only sees admitted metadata.
+export const storyImportReceipts = mediaSchema
+  .table(
+    'story_import_receipts',
+    {
+      storyId: uuid('story_id').primaryKey(),
+      tenantId: uuid('tenant_id').notNull(),
+      accountId: uuid('account_id').notNull(),
+      authorId: uuid('author_id'),
+      sourceFacts: jsonb('source_facts').$type<unknown>().notNull(),
+      mediaPath: text('media_path'),
+      mediaAttemptedAt: timestamp('media_attempted_at', { withTimezone: true, mode: 'string' }),
+    },
+    (row) => [
+      unique('story_import_receipts_gc_identity').on(
+        row.tenantId,
+        row.accountId,
+        row.storyId,
+        row.mediaPath,
+      ),
+      pgPolicy('story_import_receipts_migration', {
+        to: 'mb4_migrator',
+        using: tenantPolicy,
+        withCheck: tenantPolicy,
+      }),
+    ],
+  )
+  .enableRLS();
+
+const cleanupScope = sql`coalesce(current_setting('messagebox.control_purpose', true), '') = ''
+  and tenant_id is not distinct from nullif(current_setting('messagebox.tenant_id', true), '')::uuid`;
+
+export const storyCleanupJobs = mediaSchema
+  .table(
+    'story_cleanup_jobs',
+    {
+      path: text('path').primaryKey(),
+      tenantId: uuid('tenant_id'),
+      accountId: uuid('account_id'),
+      storyId: uuid('story_id'),
+      state: text('state').$type<'pending' | 'quarantined'>().notNull(),
+      createdAt: timestamp('created_at', { withTimezone: true, mode: 'string' }).notNull(),
+    },
+    (row) => [
+      check(
+        'story_cleanup_jobs_scope',
+        sql`(
+        state = 'pending' and tenant_id is not null and account_id is not null and story_id is not null
+      ) or (
+        state = 'quarantined' and tenant_id is null and account_id is null and story_id is null
+      )`,
+      ),
+      foreignKey({
+        name: 'story_cleanup_jobs_source_fk',
+        columns: [row.tenantId, row.accountId, row.storyId, row.path],
+        foreignColumns: [
+          storyImportReceipts.tenantId,
+          storyImportReceipts.accountId,
+          storyImportReceipts.storyId,
+          storyImportReceipts.mediaPath,
+        ],
+      }),
+      index('story_cleanup_jobs_pending')
+        .on(row.tenantId, row.createdAt, row.path)
+        .where(sql`${row.state} = 'pending'`),
+      pgPolicy('story_cleanup_jobs_migration', {
+        to: 'mb4_migrator',
+        using: cleanupScope,
+        withCheck: cleanupScope,
       }),
     ],
   )

@@ -20,6 +20,7 @@ export const identityChangeIntents = identitySchema
       tenantId: uuid('tenant_id').notNull(),
       actorUserId: uuid('actor_user_id').notNull(),
       userId: uuid('user_id').notNull(),
+      sessionId: uuid('session_id'),
       reason: text('reason').notNull(),
       configVersion: bigint('config_version', { mode: 'bigint' }).notNull(),
       membershipRevision: bigint('membership_revision', { mode: 'bigint' }).notNull(),
@@ -35,7 +36,11 @@ export const identityChangeIntents = identitySchema
       index('identity_intents_actor').on(table.tenantId, table.actorUserId),
       check(
         'identity_intent_reason',
-        sql`${table.reason} IN ('membership_created', 'membership_changed', 'credential_changed', 'authentication_revoked')`,
+        sql`${table.reason} IN ('membership_created', 'membership_changed', 'credential_changed', 'authentication_revoked', 'session_revoked')`,
+      ),
+      check(
+        'identity_intent_session_scope',
+        sql`(${table.reason}='session_revoked') = (${table.sessionId} is not null)`,
       ),
       pgPolicy('identity_intents_tenant', {
         for: 'all',

@@ -1,5 +1,5 @@
 {
-  "batch": "106_001",
+  "batch": "130_001",
   "sources": [
     {
       "path": "apps/api/src/modules/audit/infrastructure/persistence/audit-event.table.ts",
@@ -23,7 +23,7 @@
     },
     {
       "path": "apps/api/src/modules/identity/infrastructure/persistence/change-intents.table.ts",
-      "sha256": "1519dfacea0851c44599e9b7eb315f197dd0426c1cbad30f72cda4834f48070a"
+      "sha256": "c15e600e852830d278de2349a669a9186784c038969194345a7fdd2519d50485"
     },
     {
       "path": "apps/api/src/modules/identity/infrastructure/persistence/local-auth.table.ts",
@@ -75,7 +75,7 @@
     },
     {
       "path": "apps/api/src/modules/messaging/infrastructure/persistence/messages.table.ts",
-      "sha256": "97b6244499db80f2f59cfd4808c1b3db06faab775840946bdea13d132fb75ad1"
+      "sha256": "08d95071c62e59dd5fde62912dbeb83887aae782b2495f9efb1228ef0a656366"
     },
     {
       "path": "apps/api/src/modules/messaging/infrastructure/persistence/message-reads.table.ts",
@@ -123,7 +123,7 @@
     },
     {
       "path": "apps/api/src/modules/integrations/infrastructure/persistence/integration-admin.table.ts",
-      "sha256": "fcd6f918dceddcac7003774579995067f2917882ab74c2364d629886ff1d83d8"
+      "sha256": "b8427f6bbd12e262c601040e39200ddd0bbcdab7a8b779d86434c9bf6eadad34"
     },
     {
       "path": "apps/api/src/modules/integrations/infrastructure/persistence/cabinet-sso.table.ts",
@@ -143,7 +143,7 @@
     },
     {
       "path": "apps/api/src/modules/messaging/infrastructure/persistence/inbound-ingest.table.ts",
-      "sha256": "29d6cda7776b5060e5495826853bfadd4629bcedca1850fc24e9bc9456293b05"
+      "sha256": "2adcb3802426e00c74d1137be92c0367ce8e84807959cf86352d66b062052f0a"
     },
     {
       "path": "apps/api/src/modules/media/infrastructure/persistence/communities.table.ts",
@@ -155,7 +155,7 @@
     },
     {
       "path": "apps/api/src/modules/media/infrastructure/persistence/rich-content.table.ts",
-      "sha256": "60e08a868d1b6c4d8bed06129f8abcf758d0fbbe89d3eec6fd911b113ba6018c"
+      "sha256": "56d32d14f72f74cdb72b499c1cc25f8d6f2a619f8f4d611f102c98f558a83154"
     },
     {
       "path": "apps/api/src/modules/connections/infrastructure/persistence/connector-operations.table.ts",
@@ -179,11 +179,43 @@
     },
     {
       "path": "apps/api/src/modules/messaging/infrastructure/persistence/call-history.table.ts",
-      "sha256": "cda8ed003a7756b80065cbff2daf0ef4f1fb2d96221ea978b8e00d26430954a5"
+      "sha256": "b7e88af0d193ea7f5b651875549d7e8b7d35ab5022a460f2f24b6c7d69658fca"
     },
     {
       "path": "apps/api/src/modules/messaging/infrastructure/persistence/dialog-purge-read.table.ts",
-      "sha256": "509e1e3a7f369e925637675e33f3ff2a37f1fee1987860afa9b30e6cc608b9ea"
+      "sha256": "d46b712935de43211aeac8901a6cd4365d4ff5c4fc2cd3ab0524ac05140d75dd"
+    },
+    {
+      "path": "apps/api/src/modules/messaging/infrastructure/persistence/dialog-purge-inbox.table.ts",
+      "sha256": "7c3eb544183f9b58fc0a664e5132edd3302e1cbd05c847ac685e61378fb59955"
+    },
+    {
+      "path": "apps/api/src/modules/messaging/infrastructure/persistence/dialog-purge-dispatch.table.ts",
+      "sha256": "7765332f1e8b0436519b9b6b967f595819b44f9fe8dd9d0b9f330dde67485db7"
+    },
+    {
+      "path": "apps/api/src/modules/messaging/infrastructure/persistence/dialog-purge-stage.table.ts",
+      "sha256": "d51f79914beb017a9daeb84f957c380d0a0732b771b8e1a1c53a4a3c23841a4d"
+    },
+    {
+      "path": "apps/api/src/modules/messaging/infrastructure/persistence/dialog-purge-replay.table.ts",
+      "sha256": "9da78f504da7cb08052f7b5cd05fe60e677a0b3819f6d4cf98e7f5994e86a338"
+    },
+    {
+      "path": "apps/api/src/modules/access/infrastructure/persistence/realtime-receipts.table.ts",
+      "sha256": "572bd7e5aad87c4817840d9eb404e9d04bc814304298304f0a38cd8f3a2d1123"
+    },
+    {
+      "path": "apps/api/src/modules/realtime/infrastructure/persistence/subscription-bindings.table.ts",
+      "sha256": "60e04ab1f11281c5e631bc20bbb547c97cc39483687b2a85fb15e89bdc3c8a40"
+    },
+    {
+      "path": "apps/api/src/modules/workspaces/infrastructure/persistence/realtime-receipts.table.ts",
+      "sha256": "bd7ce92d5a27022d4875096c75a3f21368745c346ab2a8c4c48cffcf3c76bcbb"
+    },
+    {
+      "path": "apps/api/src/modules/messaging/infrastructure/persistence/dialog-creation-cuts.table.ts",
+      "sha256": "a46b9f52d323344754c5f58f329933d911217438addab0d065aa4115e6bfc122"
     }
   ],
   "tables": [
@@ -511,7 +543,8 @@
       "name": "messages",
       "privileges": [
         "SELECT",
-        "INSERT"
+        "INSERT",
+        "DELETE"
       ],
       "updateColumns": [
         "attachment_ids",
@@ -677,7 +710,8 @@
       "name": "send_attempts",
       "privileges": [
         "SELECT",
-        "INSERT"
+        "INSERT",
+        "DELETE"
       ],
       "updateColumns": [
         "status",
@@ -697,7 +731,8 @@
       "name": "outgoing_outbox",
       "privileges": [
         "SELECT",
-        "INSERT"
+        "INSERT",
+        "DELETE"
       ],
       "updateColumns": [
         "current_attempt_id",
@@ -867,6 +902,12 @@
       "privileges": [
         "SELECT",
         "INSERT"
+      ],
+      "updateColumns": [
+        "disposition",
+        "envelope",
+        "media",
+        "target"
       ]
     },
     {
@@ -926,6 +967,16 @@
         "media_retry_at",
         "updated_at"
       ]
+    },
+    {
+      "schema": "media",
+      "name": "story_import_receipts",
+      "privileges": []
+    },
+    {
+      "schema": "media",
+      "name": "story_cleanup_jobs",
+      "privileges": []
     },
     {
       "schema": "connections",
@@ -1016,7 +1067,8 @@
       "name": "call_histories",
       "privileges": [
         "SELECT",
-        "INSERT"
+        "INSERT",
+        "DELETE"
       ],
       "updateColumns": [
         "history_group_id",
@@ -1028,7 +1080,8 @@
       "name": "call_history_receipts",
       "privileges": [
         "SELECT",
-        "INSERT"
+        "INSERT",
+        "DELETE"
       ]
     },
     {
@@ -1036,33 +1089,90 @@
       "name": "call_history_revisions",
       "privileges": [
         "SELECT",
-        "INSERT"
+        "INSERT",
+        "DELETE"
       ]
     },
     {
       "schema": "messaging",
       "name": "dialog_purge_boundaries",
       "privileges": [
-        "SELECT"
+        "SELECT",
+        "INSERT"
       ]
     },
     {
       "schema": "messaging",
       "name": "dialog_purge_tombstones",
       "privileges": [
-        "SELECT"
+        "SELECT",
+        "INSERT"
       ]
     },
     {
       "schema": "messaging",
       "name": "dialog_purge_routes",
       "privileges": [
-        "SELECT"
+        "SELECT",
+        "INSERT"
+      ]
+    },
+    {
+      "schema": "messaging",
+      "name": "purged_dispatches",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ]
+    },
+    {
+      "schema": "access",
+      "name": "realtime_receipts",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ]
+    },
+    {
+      "schema": "workspaces",
+      "name": "change_intents",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ]
+    },
+    {
+      "schema": "workspaces",
+      "name": "realtime_receipts",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ]
+    },
+    {
+      "schema": "realtime",
+      "name": "subscription_bindings",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ],
+      "updateColumns": [
+        "disconnected_at",
+        "updated_at"
+      ]
+    },
+    {
+      "schema": "messaging",
+      "name": "dialog_creation_cuts",
+      "privileges": [
+        "SELECT",
+        "INSERT"
       ]
     }
   ],
-  "previousReceipt": "generated-batch-106_000.json",
-  "previousInventory": "security-inventory-106_000.json",
+  "securityChanges": [],
+  "previousReceipt": "generated-batch-127_001.json",
+  "previousInventory": "security-inventory-127_001.json",
   "emailCollation": {
     "schema": "pg_catalog",
     "name": "und-x-icu",

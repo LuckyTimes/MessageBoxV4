@@ -1,3 +1,4 @@
+import { activeCallPurge } from './call-purge-policy.js';
 import { sql, type SQLWrapper } from 'drizzle-orm';
 import {
   bigint,
@@ -95,6 +96,7 @@ export const callHistories = messaging
         index('call_histories_session_idx').on(t.tenantId, t.sessionId),
         index('call_histories_history_group_idx').on(t.tenantId, t.historyGroupId),
         ...tenantPolicies('call_histories', t.tenantId),
+        purgeHistoryPolicy(t),
         pgPolicy('call_histories_update', { for: 'update', using: tenant, withCheck: tenant }),
       ];
     },
@@ -133,6 +135,11 @@ export const callHistoryRevisions = messaging
         sql`${t.startStamp} is null or ${t.endStamp} is null or ${t.startStamp} < ${t.endStamp}`,
       ),
       ...tenantPolicies('call_history_revisions', t.tenantId),
+      pgPolicy('call_history_revisions_purge_delete', {
+        for: 'delete',
+        to: 'mb4_runtime',
+        using: stageCallChildDelete(t),
+      }),
     ],
   )
   .enableRLS();
@@ -164,6 +171,36 @@ export const callHistoryReceipts = messaging
       ),
       index('call_history_receipts_history_idx').on(t.tenantId, t.historyId),
       ...tenantPolicies('call_history_receipts', t.tenantId),
+      pgPolicy('call_history_receipts_purge_delete', {
+        for: 'delete',
+        to: 'mb4_runtime',
+        using: stageCallChildDelete(t),
+      }),
     ],
   )
   .enableRLS();
+
+function stageCallChildDelete(child: { tenantId: SQLWrapper; historyId: SQLWrapper }) {
+  const h = callHistories;
+  return sql`${child.tenantId} = nullif(current_setting('messagebox.tenant_id', true), '')::uuid
+    and exists (select 1 from ${h} where ${h.tenantId} = ${child.tenantId}
+      and ${h.id} = ${child.historyId} and ${activeCallPurge(
+        h,
+        sql`${conversations.id} = ${h.conversationId}
+          and ${conversations.subjectId} = ${h.subjectId}`,
+      )})`;
+}
+
+function purgeHistoryPolicy(
+  t: Parameters<typeof activeCallPurge>[0] & { conversationId: SQLWrapper; subjectId: SQLWrapper },
+) {
+  return pgPolicy('call_histories_purge_delete', {
+    for: 'delete',
+    to: 'mb4_runtime',
+    using: sql`${t.tenantId} = nullif(current_setting('messagebox.tenant_id',true),'')::uuid and ${activeCallPurge(
+      t,
+      sql`${conversations.id} = ${t.conversationId}
+            and ${conversations.subjectId} = ${t.subjectId}`,
+    )}`,
+  });
+}

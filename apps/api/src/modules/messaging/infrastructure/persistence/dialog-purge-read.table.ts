@@ -1,4 +1,5 @@
 export {
+  messagesPurgeDelete,
   dialogPurgeBoundaries,
   dialogPurgeRoutes,
   dialogPurgeTombstones,

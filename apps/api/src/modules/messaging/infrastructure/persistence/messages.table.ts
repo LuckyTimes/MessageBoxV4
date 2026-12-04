@@ -11,6 +11,7 @@ import {
   unique,
   uuid,
 } from 'drizzle-orm/pg-core';
+import type { CreationEvidence } from '../../application/inbound-creation.repository.js';
 import { conversations } from './conversations.table.js';
 import { responsibilities } from './dialog-sessions.table.js';
 import { subjects } from './subjects.table.js';
@@ -25,6 +26,7 @@ export const messages = pgSchema('messaging')
       conversationId: uuid('conversation_id').notNull(),
       accountId: uuid('account_id').notNull(),
       externalId: text('external_id'),
+      creationEvidence: jsonb('creation_evidence').$type<CreationEvidence>(),
       sessionId: uuid('session_id'),
       historyGroupId: uuid('history_group_id'),
       direction: text('direction', { enum: ['inbound', 'outbound'] }).notNull(),
