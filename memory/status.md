@@ -11,6 +11,7 @@
 
 Миграция `134_001` сохранила прежние строки при обновлении с `130_001`. Повтор подтверждённого дерева, в том числе пустого, сохраняет локальное поколение. Прошли 52 из 52 профильных тестов и `make check`. Следующий шаг MB4-114 — подключить приватную публикацию и провести сквозную проверку discover/refresh. [Квитанция MB4-134](plans/0067-messagebox-v4/execution-run/results/MB4-134-community-snapshot-134_001.json) · [Комплект для MB4-114](plans/0067-messagebox-v4/execution-run/admissions/MB4-134-community-snapshot-proof.tgz) · [Дашборд](plans/0067-messagebox-v4/dashboard/index.html).
 
+Коммит реализации `a7492c88759d` сохранён в локальной ветке `feat/mb4-134-community-revision`. При отправке в `LuckyTimes/MessageBoxV4` GitHub отказал настроенному deploy key в записи. Публикация ветки ожидает подключения с правом записи.
 
 ## 2026-12-04 · MB4-136 завершена
 
