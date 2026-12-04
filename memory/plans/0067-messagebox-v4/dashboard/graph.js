@@ -21,6 +21,7 @@
     if (!window.MessageBoxGraph) throw new Error("Не загружен graph-layout.js. Проверьте файлы рядом с index.html.");
     model = window.MessageBoxGraph.build(plan);
     if (!window.MessageBoxProgress) throw new Error("Не загружен task-status.js. Проверьте файлы дашборда.");
+    if (!window.MessageBoxQueue) throw new Error("Не загружен queue-view.js. Проверьте файлы дашборда.");
     progress = window.MessageBoxProgress.create(plan);
   } catch (error) {
     $("error").textContent = error instanceof Error ? error.message : "Не удалось построить граф.";
@@ -31,7 +32,7 @@
   const epicMap = new Map(epics.map((epic, index) => [epic.id, { ...epic, color: palette[index % palette.length] }]));
   const status = progress.label;
   const color = id => epicMap.get(id).color;
-  let selected = null, matches = [], matchIndex = -1, camera;
+  let selected = null, matches = [], matchIndex = -1, camera, home = "catalog";
   const picture = window.MessageBoxGraph.render(model, { color, status, select: selectTask });
 
   function closure(id, direction) {
@@ -71,7 +72,7 @@
       node.classList.toggle("downstream", links.after.has(id));
       node.classList.toggle("match", found.has(id));
       node.classList.toggle("epic-match", epicMatch);
-      node.classList.toggle("dim", id !== selected && (filtered ? !filterMatches(model.byId.get(id)) : Boolean(selected && !links.related.has(id))));
+      node.classList.toggle("dim", selected ? !links.related.has(id) : filtered && !filterMatches(model.byId.get(id)));
       node.setAttribute("aria-pressed", String(id === selected));
     });
     progress.syncFilter();
@@ -98,6 +99,8 @@
     paintNodes(links);
     paintEdges(links);
     $("center").disabled = !selected;
+    $("show-all").setAttribute("aria-pressed", String(!selected && home === "catalog"));
+    $("show-queue").setAttribute("aria-pressed", String(!selected && home === "queue"));
     $("selection-info").textContent = selected ? selected + " · " + links.before.size +
       " предшеств. · " + links.after.size + " последов. · " + ($("chain").checked ? "Вся цепочка" : "Прямые связи") :
       $("epic-filter").value ? "Подсвечен " + $("epic-filter").value + " · Все задачи и связи сохранены" :
@@ -110,19 +113,25 @@
     const list = append(parent, "ul", undefined, className);
     items.forEach(value => append(list, "li", value));
   }
-  function dependencies(panel, label, ids, empty) {
-    heading(panel, label + " · " + ids.length);
+  function dependencies(panel, task, direction) {
+    const incoming = direction === "in";
+    const ids = incoming ? task.dependencies : model.children.get(task.id);
+    heading(panel, (incoming ? "Прямые предшественники" : "Зависят от этой задачи") + " · " + ids.length);
     const list = append(panel, "div", undefined, "dependency-list");
-    if (!ids.length) append(list, "span", empty, "empty");
+    list.dataset.direction = direction;
+    if (!ids.length) append(list, "span", incoming ? "Нет предшественников" : "Нет зависимых задач", "empty");
     for (const id of ids) {
-      const dependency = model.byId.get(id);
-      const title = id + " · " + dependency.title + " · " + status(progress.state(dependency));
-      const button = append(list, "button", id + " · " + status(progress.state(dependency)));
-      button.dataset.status = progress.state(dependency);
+      const other = model.byId.get(id), state = progress.state(other);
+      const accepted = incoming ? progress.acceptedInput(task, id) : progress.acceptedInput(other, task.id);
+      const caption = status(state) + (accepted ? " · Промежуточный результат принят" : "");
+      const title = id + " · " + other.title + " · " + caption;
+      const button = append(list, "button", id + " · " + caption);
+      button.dataset.task = id;
+      button.dataset.status = state;
       button.type = "button";
       button.title = title;
       button.setAttribute("aria-label", title);
-      button.addEventListener("click", () => selectTask(id, { move: true, focus: true }));
+      button.addEventListener("click", () => selectTask(id, { move: true, panelFocus: true }));
     }
   }
   function materialLinks(panel) {
@@ -138,19 +147,12 @@
     append(panel, "div", message, "notice");
   }
   function renderWelcome() {
-    const panel = $("detail"); panel.replaceChildren();
-    const top = append(panel, "div", undefined, "panel-top");
-    append(top, "b", "КАРТА ЗАВИСИМОСТЕЙ"); append(top, "span", "Только чтение");
-    append(panel, "h2", "Выберите задачу на карте");
-    append(panel, "p", "Здесь появятся полное описание, критерии приёмки и переходы к связанным задачам.", "muted");
-    heading(panel, "Как читать карту");
-    append(panel, "p", "Работы идут сверху вниз. Каждый этап начинается после своих предпосылок. Это порядок зависимостей, а не календарный срок.");
-    append(panel, "p", "Цвет полосы обозначает эпик, цветная метка — статус выполнения. Нажмите карточку: синим выделятся входящие связи, охрой — исходящие. Остальная карта станет тише.");
-    append(panel, "p", "«Вся цепочка» покажет всех предшественников и последователей. Поиск по ID или названию переносит к результату; ↑ и ↓ переключают совпадения.");
-    append(panel, "p", "Счётчики показывают весь план. Нажмите статус, чтобы подсветить задачи; поиск, эпик и статус работают совместно. Ожидание зависимостей рассчитывается по незавершённым предшественникам.");
-    heading(panel, "Навигация");
-    append(panel, "p", "Прокручивайте карту или перетаскивайте фон. Tab — переход между задачами, Enter / пробел — выбор. В фокусе карты: + / − — масштаб, Home / End — начало и конец.");
-    notice(panel); materialLinks(panel);
+    const panel = $("detail");
+    const options = { append, select: selectTask, filter: filterMatches, dependencies };
+    if (home === "catalog") window.MessageBoxQueue.renderCatalog(panel, model, progress, options);
+    else window.MessageBoxQueue.render(panel, model, progress, options);
+    materialLinks(panel);
+    panel.scrollTop = 0;
   }
   function extraDetails(panel, task) {
     const extra = append(panel, "details");
@@ -170,6 +172,9 @@
     if (!selected) { renderWelcome(); return; }
     const task = model.byId.get(selected), epic = epicMap.get(task.epic), panel = $("detail");
     panel.replaceChildren();
+    const back = append(panel, "button", "← Все задачи", "catalog-back");
+    back.type = "button";
+    back.addEventListener("click", () => $("show-all").click());
     const top = append(panel, "div", undefined, "panel-top");
     append(top, "b", task.id);
     const badge = append(top, "span", status(progress.state(task)), "status-badge");
@@ -178,10 +183,11 @@
     const tag = append(panel, "span", epic.id + " · " + epic.title, "tag");
     tag.style.setProperty("--epic", epic.color);
     append(panel, "p", (kindNames[task.kind] || task.kind) + " · " + task.priority + " · Оценка " + task.effort, "muted");
+    window.MessageBoxQueue.reviewDetails(panel, task, progress, append);
     progress.detail(panel, task);
     heading(panel, "Что делаем"); append(panel, "p", task.summary || "Описание не указано.");
-    dependencies(panel, "Сначала необходимо", task.dependencies, "Нет предшествующих задач");
-    dependencies(panel, "Что открывает дальше", model.children.get(task.id), "Нет зависимых задач");
+    dependencies(panel, task, "in");
+    dependencies(panel, task, "out");
     values(panel, "Целевая приёмка", task.acceptance, "acceptance");
     if (task.decisionGate) append(panel, "p", "Точка согласования: требуется отдельное решение владельца.", "muted");
     if (typeof task.file === "string" && /^\.\.\/tasks\/[A-Za-z0-9_-]+\.md$/u.test(task.file)) {
@@ -191,28 +197,36 @@
     extraDetails(panel, task); notice(panel); materialLinks(panel);
     panel.scrollTop = 0;
   }
+  function focusPanel() {
+    const panel = $("detail");
+    panel.focus({ preventScroll: true });
+    if (window.matchMedia("(max-width: 900px)").matches) panel.scrollIntoView({ block: "start", behavior: "instant" });
+  }
   function selectTask(id, options = {}) {
     if (!model.byId.has(id)) return;
     selected = id; renderDetail(); paint();
     if (options.move) camera.jump(id);
-    if (options.focus) picture.nodes.get(id).focus({ preventScroll: true });
+    if (options.panelFocus) focusPanel();
   }
   function searchSummary() {
     const filtered = hasFilters();
+    const position = matchIndex < 0 ? "" : " · " + (matchIndex + 1) + " / " + matches.length;
     $("result-count").textContent = filtered ? matches.length ?
-      "Найдено " + matches.length + " · " + (matchIndex + 1) + " / " + matches.length : "Ничего не найдено" : "";
+      "Найдено " + matches.length + position : "Ничего не найдено" : "";
     $("result-count").classList.toggle("no-results", Boolean(filtered && !matches.length));
     $("search-prev").disabled = !matches.length; $("search-next").disabled = !matches.length;
   }
   function nextMatch(step) {
     if (!matches.length) return;
-    matchIndex = (matchIndex + step + matches.length) % matches.length;
+    if (matchIndex < 0) matchIndex = step > 0 ? 0 : matches.length - 1;
+    else matchIndex = (matchIndex + step + matches.length) % matches.length;
     selectTask(matches[matchIndex], { move: true }); searchSummary();
   }
   function search() {
     matches = hasFilters() ? model.tasks.filter(filterMatches).map(task => task.id) : [];
     selected = null; matchIndex = -1;
-    if (matches.length) nextMatch(1); else { renderWelcome(); paint(); searchSummary(); }
+    if (matches.length && (home === "queue" || (matches.length === 1 && $("search").value.trim()))) nextMatch(1);
+    else { renderWelcome(); paint(); searchSummary(); }
   }
   function chooseEpic(id) {
     $("epic-filter").value = id;
@@ -234,9 +248,14 @@
     });
   }
   function reset() {
+    home = "catalog";
     selected = null; matches = []; matchIndex = -1;
     $("search").value = ""; $("epic-filter").value = ""; $("status-filter").value = ""; $("chain").checked = false;
     renderWelcome(); paint(); searchSummary(); camera.reset();
+  }
+  function centerQueue() {
+    const next = progress.next[0];
+    if (next) camera.jump(next.id);
   }
   function bindControls() {
     $("search").addEventListener("input", search);
@@ -252,17 +271,25 @@
     $("zoom-in").addEventListener("click", () => camera.setScale(camera.scale + .15));
     $("zoom-out").addEventListener("click", () => camera.setScale(camera.scale - .15));
     $("fit").addEventListener("click", () => camera.fit());
+    $("show-all").addEventListener("click", () => { reset(); focusPanel(); });
+    $("show-queue").addEventListener("click", () => {
+      home = "queue"; selected = null;
+      renderWelcome(); paint(); centerQueue();
+      focusPanel();
+    });
     $("start").addEventListener("click", () => selectTask(model.tasks[0].id, { move: true }));
     const finalTask = [...model.tasks].sort((a, b) => model.rank.get(b.id) - model.rank.get(a.id))[0];
     $("finish").addEventListener("click", () => selectTask(finalTask.id, { move: true }));
     $("center").addEventListener("click", () => camera.jump(selected));
     $("reset").addEventListener("click", reset);
   }
-  for (const [count, label] of [[model.tasks.length, "задачи"], [model.edges.length, "связи"], [epics.length, "эпиков"]]) {
-    const stat = append($("stats"), "span"); append(stat, "b", count); append(stat, "span", label);
+  for (const [count, label] of [[model.tasks.length, "Задачи"], [model.edges.length, "Связи"], [epics.length, "Эпики"]]) {
+    const stat = append($("stats"), "span"); append(stat, "span", label + " "); append(stat, "b", count);
   }
   progress.decorate(picture.nodes); progress.summary(chooseStatus);
-  renderEpics(); renderWelcome(); bindControls();
+  $("show-all").textContent += " · " + model.tasks.length;
+  renderEpics(); window.MessageBoxQueue.renderShortcuts($("priority-shortcuts"), progress, { append, select: selectTask });
+  renderWelcome(); bindControls();
   $("toolbar").hidden = false; $("dashboard").hidden = false;
   camera = window.MessageBoxGraph.camera(model, picture.svg);
   camera.reset(); paint();

@@ -1,0 +1,247 @@
+{
+  "task": "MB4-107",
+  "status": "blocked",
+  "taskDone": false,
+  "recordedAt": "2026-12-02T23:28:24.552389+00:00",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "description": "tasks/MB4-107.md",
+  "worker": {
+    "terminal": "term_17693150-0703-4f28-b373-df822e48e608",
+    "model": "gpt-6.2-astra",
+    "reasoning": "max",
+    "transport": "direct local Orca terminal API",
+    "run": "run_bb9c93cf1779"
+  },
+  "result": "Выполнены 5 из 6 критериев D13. Штатное удаление, чтение после потери ответа, откат, outbox, повторная очистка Media и отсечение replay проверены. Для нового входящего сообщения нужен подтверждённый источником порядок создания native ID относительно границы удаления в том же потоке и epoch. В текущем контракте Connections и адаптеров этого входа нет.",
+  "workerReport": {
+    "path": "prog/.cache/messagebox-v4/MB4-107/receipt.json",
+    "sha256": "8479a60709ea48d4869525180864d5be59f567d2a04d8807fa41b6b52778e119"
+  },
+  "checks": {
+    "publishedCases": 17,
+    "existingUnitCases": 50,
+    "criteria": [
+      [
+        "PASS",
+        "Штатные preview, POST purge и GET исхода после фактического разрыва ответа"
+      ],
+      [
+        "PASS",
+        "Откат сохраняет связанные данные"
+      ],
+      [
+        "PASS",
+        "Оставшиеся RESTRICT-ссылки outbox / send attempts"
+      ],
+      [
+        "PASS",
+        "Очистка Media с повтором"
+      ],
+      [
+        "PASS",
+        "Исторический replay сохраняет границу"
+      ],
+      [
+        "BLOCKED",
+        "Доверенное новое native message после purge"
+      ]
+    ],
+    "synthetic": true,
+    "makeCheck": "PASS",
+    "databaseBatch": "107_001",
+    "migrations": 96,
+    "nativeSourceEvidence": "prog/.cache/messagebox-v4/MB4-107/native-source-order.json"
+  },
+  "verifiedPaths": [
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-020/generated-batch-107_001.json",
+      "sha256": "013b622935166b1d4fd46e6c7c0b53915b19bec85a580bbf239552cde16b144b"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-020/journal-before-107_001.json",
+      "sha256": "6658a28550102cb4e7a8b39632452cc9ef9f4df25134fb682ff59a8e5fef6c11"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-020/security-inventory-106_001.json",
+      "sha256": "adae4f770a92bd847e5e162ad9eaf9341a0e8a0c8bac4ec2ce3284a03c6502cb"
+    },
+    {
+      "path": "prog/apps/api/drizzle/0094_mb4_foundation_107_001.sql",
+      "sha256": "b15dc316cb03cc391176d3a188c5c98fe571ceb50d640eaf70df873431f43929"
+    },
+    {
+      "path": "prog/apps/api/drizzle/0095_mb4_security_107_001.sql",
+      "sha256": "6cfa41b9af5eced0db96b06c636b5393b84dde6e4321d21f581ab661d5c5028d"
+    },
+    {
+      "path": "prog/apps/api/drizzle/meta/0094_snapshot.json",
+      "sha256": "0e2778c59a913e2bf4e1afda328a4f77c2aab32408136ccf971d4595f9764bf5"
+    },
+    {
+      "path": "prog/apps/api/drizzle/meta/0095_snapshot.json",
+      "sha256": "01e68ecd3e832173dc16a6aee3f26da114bf0995498f558bd378f655d2531595"
+    },
+    {
+      "path": "prog/apps/api/drizzle/meta/_journal.json",
+      "sha256": "0d917f0033309b9167071123f3de5bb12a28023d8b2b55818df3e5e847a30bb0"
+    },
+    {
+      "path": "prog/apps/api/src/modules/media/application/dialog-media-purge.ts",
+      "sha256": "236adee2ef164985cdf71d5ff7931f392cd27ebe7f694d9b9a9c90e9997fa0c8"
+    },
+    {
+      "path": "prog/apps/api/src/modules/media/index.ts",
+      "sha256": "5f10ee035f0cb86ce1ffacce57ef8c6955594ab7bc61478462994cdc9e48ec09"
+    },
+    {
+      "path": "prog/apps/api/src/modules/media/infrastructure/persistence/dialog-media-purge.ts",
+      "sha256": "50e050d2ef539ac2b2cf6b6f61318fee55fd005d3f773f45457b64eb8154432f"
+    },
+    {
+      "path": "prog/apps/api/src/modules/media/media.module.ts",
+      "sha256": "eef3ddb72c2c18deb551dc6211e3300d540f3c371bc0bdeea38a0fb5ef680bbc"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/dialog-archive-outcome.ts",
+      "sha256": "1c704a7ae5668aa7610f394184995951ad51fa562fac910ef648e79a9ef3be1c"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/dialog-delete.ts",
+      "sha256": "0e233d73996536bcbc4506dfca24b6f30bdb0ace0b08c357cea7a7a9e4f0c876"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/dialog-deletion-commands.ts",
+      "sha256": "7bd568f1c241f929a91c86324def4dab51043d24896c88314106703274e72552"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/dialog-purge-planning.ts",
+      "sha256": "9f0aa4e842a071f20834cc78cd8a5c3f14d14d0eba83650a9c6bc1bd6eb965ea"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/dialog-purge.operation.ts",
+      "sha256": "84298b7f919b7e5bc78be3dc54bb1240268b2234e84de58b493966f90706216e"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/dialog-purge.providers.ts",
+      "sha256": "d6caefffd6f8dddef1c652f91a86354b19617b571f696f2bf35369674b495967"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/domain/dialog-command.ts",
+      "sha256": "b5ff8fb36686176480330ab3954ef2226fc258a7fac7ff933480e556c4899787"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/domain/dialog-delete.ts",
+      "sha256": "f976657e7befb1036d5f1a01c7767607d34d9c7733cef7ebbdf59890c93e6eae"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/infrastructure/delivery-observation-adapter.ts",
+      "sha256": "6c471bbb01eb6a9a7a5a41a528648c6549d6a067c65c7f9144998fd5f9ef32c7"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/infrastructure/dialog-purge-adapter.ts",
+      "sha256": "3e4385a28e71fd5ce9e694924ac162d52bee7d11f950cfd975a3b4c924a26d73"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/infrastructure/dialog-purge-delivery.ts",
+      "sha256": "a6a7367fbe6af7197c56169e7ff4d41cb168ef3e7eebece04128d7720249c204"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/infrastructure/dialog-purge-fence.ts",
+      "sha256": "2ba3d8a856159dc47996a802a750a3fd4e536b5cdd8881ebfcb985af9bc6bd4a"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/infrastructure/inbound-event-effects.ts",
+      "sha256": "b61c7157186d82ee93c8790727949d64257f875df164321d1adfdf5d427c7a00"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/infrastructure/persistence/call-history.table.ts",
+      "sha256": "b7e88af0d193ea7f5b651875549d7e8b7d35ab5022a460f2f24b6c7d69658fca"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/infrastructure/persistence/call-purge-policy.ts",
+      "sha256": "6726446f426c87d7be6d49761222385f9a78eec56821848b03eb1bc9d1e8bce4"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/infrastructure/persistence/call-purge.repository.ts",
+      "sha256": "364280eeeeea76f3ef60a26b692a647f26ec1f5e2c62b58e46aad1c190990929"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/infrastructure/persistence/dialog-message-purge.ts",
+      "sha256": "7c6b8716093aa81032e09b97564d677051876d34e95a2a564a5879a0da5d0e1b"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/infrastructure/persistence/dialog-purge-dispatch.table.ts",
+      "sha256": "7765332f1e8b0436519b9b6b967f595819b44f9fe8dd9d0b9f330dde67485db7"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/infrastructure/persistence/dialog-purge-dispatch.ts",
+      "sha256": "f2e2aeba46aea096d62ef3fdb8ca8523f3c8d1857b5fc070ebf9261797841769"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/infrastructure/persistence/dialog-purge-inbox.table.ts",
+      "sha256": "7c3eb544183f9b58fc0a664e5132edd3302e1cbd05c847ac685e61378fb59955"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/infrastructure/persistence/dialog-purge-inbox.ts",
+      "sha256": "a6c542161d3858cd767df99bb79621383bf4642a07669b142302c77614adb80a"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/infrastructure/persistence/dialog-purge-read.table.ts",
+      "sha256": "d46b712935de43211aeac8901a6cd4365d4ff5c4fc2cd3ab0524ac05140d75dd"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/infrastructure/persistence/dialog-purge-replay.table.ts",
+      "sha256": "9d618a7566bc7b162d7154a561d7c933bf2c32ea482d651b373e1bf09664e1da"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/infrastructure/persistence/dialog-purge-stage.table.ts",
+      "sha256": "d51f79914beb017a9daeb84f957c380d0a0732b771b8e1a1c53a4a3c23841a4d"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/infrastructure/persistence/dialog-purge.repository.ts",
+      "sha256": "07a6e1cfc5a20fd8d12d9a5c375fab159077e909037c2997679b89fe9247a524"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/infrastructure/persistence/dialog-sessions.mapper.ts",
+      "sha256": "eee258df90a5e3cedfab2bfab787693faf8910a18b644c9c2110ee40a2233317"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/infrastructure/persistence/inbound-ingest.table.ts",
+      "sha256": "a8b3327e161e08274a90ed8cf66e4791aa813da08c18b3b3fbb7d6b11c1b7f6e"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/infrastructure/persistence/purge-database.ts",
+      "sha256": "f04968a2d2ce7e5b6c00139ef224b4adb04483bfea730d42ab2a9d7a3122329a"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/messaging.module.ts",
+      "sha256": "70bd361361ecec81d32fe4268d57a5ed284dd440d39ca7eec4a39013363fc4d4"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/presentation/dialog-delete.controller.ts",
+      "sha256": "430f857c30bc89adbbf77001272f19486497c7d6d1b0532b67ea546147e631bf"
+    },
+    {
+      "path": "prog/apps/api/test/fixtures/successor-policy-runtime.mjs",
+      "sha256": "285afcef3f7bc9e7f68ad286f45aaf8129bf36655e056618fd373ed622c07996"
+    },
+    {
+      "path": "prog/packages/contracts/src/messagebox/dialog-delete.ts",
+      "sha256": "1038fd6540ee3f0aa72263d2dc105af498f52599fdbb0af523225ad957f0ca57"
+    },
+    {
+      "path": "prog/scripts/database/security-inventory.json",
+      "sha256": "5668b393daafa5cb04f3f34da3a3ef8efcb08505189fb7c7693bcdfe2dd9116a"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-107/published.sha256",
+      "sha256": "6f961216afeda09b8b841a6f5425961379df8fbfc83ea5c164ad5e8bff9972bf"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-107/publication-paths.json",
+      "sha256": "140ffe130d3ae8ed38b973d119a8bdf282664c541d8bc158b1c9988449d31988"
+    }
+  ],
+  "liveChecks": "owner"
+}

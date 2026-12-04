@@ -1,0 +1,530 @@
+{
+  "task": "MB4-136",
+  "status": "done",
+  "taskDone": true,
+  "recordedAt": "2026-12-04T14:22:56.227900+00:00",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "result": "Кабинет и ограниченный диалог выдают подтверждённые TGS/WAS. Веб-клиент проверяет SHA-256 исходных байтов, воспроизводит анимацию и прекращает показ при потере полномочий. Публикация MAX пропускает только полностью декодированную, повторно авторизованную копию JPEG/PNG.",
+  "previousReceipt": {
+    "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-136-run_5df35875a275.json",
+    "sha256": "9ac6cda3057521e5841a00110a54ee6ffbd414294bea90166d006f8b655b10df"
+  },
+  "writeScope": {
+    "path": "prog/.cache/messagebox-v4/MB4-136/implementation-dvGtZi0T/scope.json",
+    "sha256": "06d800f26a721609891de34ea1b6c15d4edc56e4d8063003056725178b2425c8"
+  },
+  "reviewedDiff": {
+    "path": "prog/.cache/messagebox-v4/MB4-136/implementation-dvGtZi0T/review.diff",
+    "sha256": "cbcdbc4f4f9a654647ad4e6eacabddd1549e021681fd32e46cb8ae5500a9480c"
+  },
+  "inputs": {
+    "source": "Сохранённые синтетические нативные байты MB4-113 и их новая выдача через WhatsApp ingress, Messaging и частное Media-хранилище.",
+    "native": {
+      "tgs-valid": "c2ba5c2938d8e108dcec58c7137e0c7a8dca4ca8a44d22e5e05dafbf8c2e9939",
+      "was-valid": "e9d15fe253067e8bbfeeaf0f3340cd363e0d8a4925e7f54906f92807536e93a0"
+    },
+    "priorPrivateHttp": {
+      "path": "prog/.cache/messagebox-v4/MB4-136/implementation-dvGtZi0T/pinned/published-01/http.json",
+      "sha256": "3070e54647f85d25c99c72b6025bee35a9c3e1020be6667b2f75f5b9d4339dbe"
+    }
+  },
+  "privateDelivery": {
+    "cabinet": {
+      "anonymous": 401,
+      "otherGeneration": 404,
+      "rejectedProofs": [
+        "job",
+        "size",
+        "mime",
+        "native account",
+        "ack media id",
+        "missing journal binding",
+        "original message"
+      ]
+    },
+    "scoped": [
+      {
+        "sample": "tgs-valid",
+        "sha256": "c2ba5c2938d8e108dcec58c7137e0c7a8dca4ca8a44d22e5e05dafbf8c2e9939",
+        "metadata": 200,
+        "get": 200,
+        "head": 200,
+        "range": 206,
+        "revoked": 403
+      },
+      {
+        "sample": "was-valid",
+        "sha256": "e9d15fe253067e8bbfeeaf0f3340cd363e0d8a4925e7f54906f92807536e93a0",
+        "metadata": 200,
+        "get": 200,
+        "head": 200,
+        "range": 206,
+        "revoked": 403
+      }
+    ],
+    "transport": "Обычные маршруты кабинета и scoped-сессии. Сервер сверяет сообщение, оригинал, порядковый номер вложения, Media jobId и digest. GET исходного тела остаётся приватным application/octet-stream с Cache-Control: no-store."
+  },
+  "stockBrowser": {
+    "runtime": {
+      "version": "156.0.8078.80",
+      "processId": 19,
+      "executablePath": "/ms-playwright/chromium-1248/chrome-linux64/chrome",
+      "binarySha256": "1bcad71ad1bff85955db13c6d8dd9f32374934d5a5cb079b526c46fb51f9bd97",
+      "uid": 1000,
+      "sandbox": true
+    },
+    "measurements": {
+      "samples": [
+        {
+          "format": "tgs",
+          "sha256": "c2ba5c2938d8e108dcec58c7137e0c7a8dca4ca8a44d22e5e05dafbf8c2e9939",
+          "playing": {
+            "painted": 854,
+            "frames": [
+              55,
+              57,
+              59,
+              2,
+              4,
+              6,
+              8,
+              10,
+              12,
+              15,
+              17
+            ],
+            "paused": false,
+            "openAndSampleMs": 5433
+          },
+          "reduced": {
+            "painted": 854,
+            "frames": [
+              0
+            ],
+            "paused": true
+          },
+          "resumed": true
+        },
+        {
+          "format": "was",
+          "sha256": "e9d15fe253067e8bbfeeaf0f3340cd363e0d8a4925e7f54906f92807536e93a0",
+          "playing": {
+            "painted": 854,
+            "frames": [
+              44,
+              46,
+              49,
+              51,
+              53,
+              55,
+              57,
+              0,
+              2,
+              4,
+              6
+            ],
+            "paused": false,
+            "openAndSampleMs": 7423
+          },
+          "reduced": {
+            "painted": 854,
+            "frames": [
+              0
+            ],
+            "paused": true
+          },
+          "resumed": true
+        }
+      ],
+      "generationStoppedBoth": true,
+      "externalRequests": [],
+      "bothInitiallyStill": true,
+      "revocationStoppedBoth": true,
+      "bothOpened": true,
+      "maxConcurrentServerReads": 1,
+      "changedBytesRejected": 2
+    },
+    "cases": [
+      "G01 live TGS and WAS, motion preference, generation change",
+      "G01 initial reduced motion, native ACL revocation",
+      "G01 concurrent opening of two private stickers",
+      "G01 private body digest mismatch"
+    ],
+    "spaIndexSha256": "41663e654f40040bcfde195b9ccdb01b66ddc0c95024b7cb83ad798236bea5f6",
+    "assets": {
+      "browser-reference-jyxZ3cbH.md": "fc2d702a4076e2644540f1e387fc2d447977b293d0ed1da2af7ac152df306598",
+      "index-BzV73R_h.css": "45aa763dccbbe439030865ec412f1f8d0d90507a19c365175e66ffac86b6b933",
+      "index-Cn00QH00.js": "e0b2692ac0b0a55de5b7a6544a6aa618cac3f7e4b697b5dd4f92a0fb645efa99",
+      "lottie_light_canvas.min-B_-jxE18.js": "6dfa0b294b91f2f21ef91f22ff2708103ea9cc2b85e00ec708314476c68990f1",
+      "server-reference-DfraV6xn.md": "d3531bf4b9efe3e997d0b152297e56b855139208390a2c08fabec089eee0b7c0"
+    },
+    "fixture": "Список, вход в оболочку и история синтетические. Все метаданные и исходные байты стикеров поступают через реальную private API cookie того же пользователя. Два исходных нативных файла изображают статический эллипс. Измерены окрашенные пиксели и продвижение кадров плеера."
+  },
+  "maxAvatars": {
+    "rasterChecks": 33,
+    "accepted": 10,
+    "rejected": 23,
+    "limits": {
+      "bytes": 2097152,
+      "perAxis": 4096,
+      "pixels": 4194304
+    },
+    "publication": "Ограниченная копия, сверка подтверждённого SHA-256 и полного RGBA. Проверены точный владелец, поколение, отказ без байтов, однократное разрешение и финальная проверка после чтения."
+  },
+  "dependencyDecision": {
+    "versions": [
+      {
+        "name": "jpeg-js",
+        "version": "0.4.4",
+        "commit": "9ccd35fb5f55a6c4f1902ac5b0f270f675750c27",
+        "source": "https://github.com/eugeneware/jpeg-js/tree/9ccd35fb5f55a6c4f1902ac5b0f270f675750c27",
+        "license": "BSD-3-Clause",
+        "integrity": "sha512-WZzeDOEtTOBK4Mdsar0IqEU5sMr3vSV2RqkAIzUEV2BHnUfKGyswWFPFwK5EeDo93K3FohSHbLAjj0s1Wzd+dg==",
+        "verifiedFiles": 5
+      },
+      {
+        "name": "pngjs",
+        "version": "7.0.0",
+        "commit": "f1c25f943efa01a00caa4c017b38abcd7ce749c6",
+        "source": "https://github.com/pngjs/pngjs/tree/f1c25f943efa01a00caa4c017b38abcd7ce749c6",
+        "license": "MIT",
+        "integrity": "sha512-LKWqWJRhstyYo9pGvgor/ivk2w94eSjE3RGVuzLGlr3NmD8bf7RcYGze1mNdEHRP6TRP6rMuDHk5t44hnTRyow==",
+        "verifiedFiles": 23
+      },
+      {
+        "name": "lottie-web",
+        "version": "5.13.0",
+        "commit": "bede03d25d232826e0c9dca1733d542d8a7754fb",
+        "source": "https://github.com/airbnb/lottie-web/tree/bede03d25d232826e0c9dca1733d542d8a7754fb",
+        "license": "MIT",
+        "integrity": "sha512-+gfBXl6sxXMPe8tKQm7qzLnUy5DUPJPKIyRHwtpCpyUEYjHYRJC/5gjUvdkuO2c3JllrPtHXH5UJJK8LRYl5yQ==",
+        "verifiedFiles": 5
+      }
+    ],
+    "lockSha256": "0528227ef696008bbe40a466ec9d1adce0ce625c0de88833ccd6a7b660a5ea0c",
+    "offlineFrozenInstall": {
+      "path": "prog/.cache/messagebox-v4/MB4-136/implementation-dvGtZi0T/link-offline.log",
+      "sha256": "5fe8e509abb7a13fa95761c3fcae190600f7b8dc60071000ef9b6423110395a3"
+    },
+    "journal": {
+      "path": "prog/memory/decisions/0067-messagebox-dependency-versions.md",
+      "sha256": "0ed8b0e21200ef48132ab95b16d1f9b733bdd34375181eb8be15e2b2604c8afd"
+    }
+  },
+  "verification": {
+    "replayKit": {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/admissions/MB4-136-sticker-avatar-replay-20261204.tgz",
+      "sha256": "2fcafa3f83fd141021bb8f2241e921ea08608445997e34184648026af9af2f63"
+    },
+    "replayInstructions": "README.md внутри архива. Из проверенного корня запустить через SSH на local.",
+    "repeatedFromArchive": true,
+    "migrations": 104,
+    "regressions": {
+      "avatar": 4,
+      "was": 9,
+      "webMedia": 9
+    },
+    "runs": [
+      {
+        "directory": "prog/.cache/messagebox-v4/MB4-136/implementation-dvGtZi0T",
+        "measurements": [
+          {
+            "path": "prog/.cache/messagebox-v4/MB4-136/implementation-dvGtZi0T/out/http.json",
+            "sha256": "c17dfee7d15d23a2752f0685675c574be666890248daeaa962888a8ff8b670cf"
+          },
+          {
+            "path": "prog/.cache/messagebox-v4/MB4-136/implementation-dvGtZi0T/out/scoped.json",
+            "sha256": "cdc752ba7f3a308fa2f26bb48861423c871e8aeec9faf83391260ff8d94e9a74"
+          },
+          {
+            "path": "prog/.cache/messagebox-v4/MB4-136/implementation-dvGtZi0T/out/pixels.json",
+            "sha256": "4ce38ff5443cdaf455f0a3085ce9037439a7d16facfd2044d69b1f0d5d8d2676"
+          },
+          {
+            "path": "prog/.cache/messagebox-v4/MB4-136/implementation-dvGtZi0T/out/browser/browser-results.json",
+            "sha256": "1a3036b86b564db53a09c0679786fdabae8f6a91426e019072e346caa4a93bfd"
+          }
+        ]
+      },
+      {
+        "directory": "prog/.cache/messagebox-v4/MB4-136/repeat-YoY5RvSL",
+        "measurements": [
+          {
+            "path": "prog/.cache/messagebox-v4/MB4-136/repeat-YoY5RvSL/out/http.json",
+            "sha256": "94eedd907a32b0236769864fc9e5f932039b3a9870300208d4fc0431cda3a0c1"
+          },
+          {
+            "path": "prog/.cache/messagebox-v4/MB4-136/repeat-YoY5RvSL/out/scoped.json",
+            "sha256": "cdc752ba7f3a308fa2f26bb48861423c871e8aeec9faf83391260ff8d94e9a74"
+          },
+          {
+            "path": "prog/.cache/messagebox-v4/MB4-136/repeat-YoY5RvSL/out/pixels.json",
+            "sha256": "4ce38ff5443cdaf455f0a3085ce9037439a7d16facfd2044d69b1f0d5d8d2676"
+          },
+          {
+            "path": "prog/.cache/messagebox-v4/MB4-136/repeat-YoY5RvSL/out/browser/browser-results.json",
+            "sha256": "4ac1978b1bd25875b8d697b191acfdd78c2c29f10645f2bc4c80ec057e7599d6"
+          }
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "target": "up",
+        "exitCode": 0,
+        "log": {
+          "path": "prog/.cache/messagebox-v4/MB4-136/repeat-YoY5RvSL/logs/up.log",
+          "sha256": "56879043a9448c293361c7380d944254c108d34821d934d8998a265a90c89889"
+        }
+      },
+      {
+        "target": "dbsetup",
+        "exitCode": 0,
+        "log": {
+          "path": "prog/.cache/messagebox-v4/MB4-136/repeat-YoY5RvSL/logs/dbsetup.log",
+          "sha256": "1e0483b8df7debf56fedcd635db48b9bc9a15bccf1dfa8844a90ca60601d25ac"
+        }
+      },
+      {
+        "target": "build",
+        "exitCode": 0,
+        "log": {
+          "path": "prog/.cache/messagebox-v4/MB4-136/repeat-YoY5RvSL/logs/build.log",
+          "sha256": "d4709717fee534140341d4427bb78a4f195e2ed7070d37ab36a4c51696cebbee"
+        }
+      },
+      {
+        "target": "private",
+        "exitCode": 0,
+        "log": {
+          "path": "prog/.cache/messagebox-v4/MB4-136/repeat-YoY5RvSL/logs/private.log",
+          "sha256": "c6076486ccbefc79ef0a9b2c941ad6131f20ac7c8f7289d18a697044d3f3ea07"
+        }
+      },
+      {
+        "target": "scoped",
+        "exitCode": 0,
+        "log": {
+          "path": "prog/.cache/messagebox-v4/MB4-136/repeat-YoY5RvSL/logs/scoped.log",
+          "sha256": "bfeef2201e9c9cc956eb696918367cb31f482248c3250b77d1160fe8c7c8d60d"
+        }
+      },
+      {
+        "target": "browser-proof",
+        "exitCode": 0,
+        "log": {
+          "path": "prog/.cache/messagebox-v4/MB4-136/repeat-YoY5RvSL/logs/browser-proof.log",
+          "sha256": "7a35a42d08107b4bd50ea850cf4fda405aab1e113a6b317c82d1e2eaad67bf36"
+        }
+      },
+      {
+        "target": "pixels",
+        "exitCode": 0,
+        "log": {
+          "path": "prog/.cache/messagebox-v4/MB4-136/repeat-YoY5RvSL/logs/pixels.log",
+          "sha256": "30727ae243bf8b42958e7c4a5f7f0b357691f2b43bf513260a72ebdde00a9ffe"
+        }
+      },
+      {
+        "target": "avatar",
+        "exitCode": 0,
+        "log": {
+          "path": "prog/.cache/messagebox-v4/MB4-136/repeat-YoY5RvSL/logs/avatar.log",
+          "sha256": "4ecd901ff01f370608d713a0e4794a1e69445112a9a64cd849a40331e791de6f"
+        }
+      },
+      {
+        "target": "was-regression",
+        "exitCode": 0,
+        "log": {
+          "path": "prog/.cache/messagebox-v4/MB4-136/repeat-YoY5RvSL/logs/was-regression.log",
+          "sha256": "e92c936dc4042b1b2766d66293bfd374b743b05c9426fd1a70934586a2ece099"
+        }
+      },
+      {
+        "target": "web-regression",
+        "exitCode": 0,
+        "log": {
+          "path": "prog/.cache/messagebox-v4/MB4-136/repeat-YoY5RvSL/logs/web-regression.log",
+          "sha256": "36b5ff73d5f8e22635b319296d0b1ad0bb81401af4fae0cb319e120467d4e29e"
+        }
+      },
+      {
+        "target": "check",
+        "exitCode": 0,
+        "log": {
+          "path": "prog/.cache/messagebox-v4/MB4-136/repeat-YoY5RvSL/logs/check.log",
+          "sha256": "59218e69bbb95aa9d401a3d620c5863c869db86ce21e50e700691ef4703e1b79"
+        }
+      },
+      {
+        "target": "down",
+        "exitCode": 0,
+        "log": {
+          "path": "prog/.cache/messagebox-v4/MB4-136/repeat-YoY5RvSL/logs/down.log",
+          "sha256": "10fba835e501dc5092b63a779d32037476b58879430148528227630bf0edbe13"
+        }
+      }
+    ],
+    "cleanup": {
+      "path": "prog/.cache/messagebox-v4/MB4-136/implementation-dvGtZi0T/resources-after.json",
+      "sha256": "fa7a531fbce48df1b1c8d14745b0d127c751ed7ba75b78cb480b3df351eacd00"
+    },
+    "dashboardReadbackAfterTransition": "prog/.cache/messagebox-v4/MB4-136/implementation-dvGtZi0T/dashboard/status.json"
+  },
+  "verifiedPaths": [
+    {
+      "path": "prog/apps/api/package.json",
+      "sha256": "109ece0f8904f0236ff29eb9b8ac53695636088faa1bf732a267c2e1d1927aff"
+    },
+    {
+      "path": "prog/apps/api/src/modules/media-entrypoints/application/attachment-reads.ts",
+      "sha256": "89adb805b461e76c789c8241512f271871de532f68076a4e7a4a1d81a018b000"
+    },
+    {
+      "path": "prog/apps/api/src/modules/media-entrypoints/application/media-delivery-authority.ts",
+      "sha256": "7a310629f07c660ba5ce367dcd7f0aa5521e11af18bfcc84ee763136cc68484d"
+    },
+    {
+      "path": "prog/apps/api/src/modules/media-entrypoints/application/media-delivery-sessions.ts",
+      "sha256": "61afcd6858f2f4f96b55b9455762f5affbb61d856b01b5b64d1538600a1d2db6"
+    },
+    {
+      "path": "prog/apps/api/src/modules/media/application/avatar-authority.ts",
+      "sha256": "ba8623ec48f06be863890679ade0e096efba3a3bce2c7b177245e997e9e12aa4"
+    },
+    {
+      "path": "prog/apps/api/src/modules/media/application/media-delivery.ts",
+      "sha256": "5cd586b63f0bcae6be387c4f91a4e6a8544368dca6f71830be92ee0f9faed3f9"
+    },
+    {
+      "path": "prog/apps/api/src/modules/media/domain/attachments.ts",
+      "sha256": "abc4fc90494a3638333e4301ae85ae77a19ad415a92a5dba7e6f8594b79d4438"
+    },
+    {
+      "path": "prog/apps/api/src/modules/media/domain/media-delivery.ts",
+      "sha256": "d18129c4e81e372e1a7b5b271225f11bb7bf6ceac9d72944b9823ed52d2b0aa4"
+    },
+    {
+      "path": "prog/apps/api/src/modules/media/domain/sticker-animation.ts",
+      "sha256": "0e7c2f73cf0b0d3f76e06a99aadc3208eb88175cd28455ae04f626a507b7ad77"
+    },
+    {
+      "path": "prog/apps/api/src/modules/media/index.ts",
+      "sha256": "f651964d90aa7012ea2a1873d1478aad69e3995749ca434878951036f1a0fcb9"
+    },
+    {
+      "path": "prog/apps/api/src/modules/media/infrastructure/max-avatar-decoder.ts",
+      "sha256": "f5735475cfd2e68ee82b90b4954ad2edf1e781cdea95f65f788a906556a6045a"
+    },
+    {
+      "path": "prog/apps/api/src/modules/media/infrastructure/media-delivery-adapter.ts",
+      "sha256": "07973d4129d3bce875a244e2c6206cd5a965116eb4ba080aee7900a33900795b"
+    },
+    {
+      "path": "prog/apps/api/src/modules/media/infrastructure/persistence/attachment-availability.repository.ts",
+      "sha256": "1fc05a182c80496e453f2a36ca968eef89a0debe2cd066de70666f567050409a"
+    },
+    {
+      "path": "prog/apps/api/src/modules/media/infrastructure/pngjs.d.ts",
+      "sha256": "d1dac0e05f81ac6153b8c87689c81276714fcd8ead77eb86fb04633879086d9f"
+    },
+    {
+      "path": "prog/apps/api/src/modules/media/infrastructure/rich-content-adapter.ts",
+      "sha256": "c266e75e3583b6434d1e99d9868952f3984dc0dca209229cfde7228f1fd14092"
+    },
+    {
+      "path": "prog/apps/api/src/modules/media/infrastructure/tgs-sticker-validation.ts",
+      "sha256": "efbe05e70b03dafe280904a6b2185f9d195284ddb421f503cf3ba9c42ede7444"
+    },
+    {
+      "path": "prog/apps/api/src/modules/media/infrastructure/was-sticker-validation.ts",
+      "sha256": "5523db2f6db0950391ba9cc355d4ac0a1b46c879ca64dc07fa9d039f53dfe78b"
+    },
+    {
+      "path": "prog/apps/api/src/modules/media/media.module.ts",
+      "sha256": "7d86bebbbe065162ca2df91a821810ca722aec62e37f97dad1388c36d2fe3ea7"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/current-message-resource-references.ts",
+      "sha256": "4be25571a2ec9d304e94d7f70fb365a15bfddd8dad0650ffcd1d5c0727429474"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/history-repository.ts",
+      "sha256": "1fdf25d988851311e4d7f8db3ed0723184dd4a7dcacea33163990f8957cdbe7e"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/message-resource-references.facade.ts",
+      "sha256": "5a397e8fcc6f89a1c4345f43ef2b813bb04a01b0a49ad9e67dab780f448b15f4"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/infrastructure/persistence/history-reference.query.ts",
+      "sha256": "f59060b5e58f70ccd8bf89bd02d1b5a08ee4facba9aff32b7559e2ae3fc400e1"
+    },
+    {
+      "path": "prog/apps/api/test/fixtures/rich-content-postgres.ts",
+      "sha256": "11a4a2a2e7ce72c9e4c6ef703b77392a79fd3b8b8a2029f9a63d6b7b495cad14"
+    },
+    {
+      "path": "prog/apps/api/test/integration/rich-content-avatar-authority.spec.ts",
+      "sha256": "34d149a4581a60af3557f7641ae840f62d96abab4a1db664ed598c501eb836f7"
+    },
+    {
+      "path": "prog/apps/web/package.json",
+      "sha256": "425754cd7589a49eec78d11f5c2de3956850ea455d91a389aeadbf8fcf13ac53"
+    },
+    {
+      "path": "prog/apps/web/src/features/media-ui/api/bind.ts",
+      "sha256": "7d7778e62b11e679d98bad2b40548d4d08c368604f3acb9bd29d7a47180ef323"
+    },
+    {
+      "path": "prog/apps/web/src/features/media-ui/api/delivery.ts",
+      "sha256": "fe63f3d81e9c91d7a57789825c2c9e131ed2f296c9b7b641397d8957d7beceea"
+    },
+    {
+      "path": "prog/apps/web/src/features/media-ui/api/requests.ts",
+      "sha256": "2020b8452dfe6ba48a5dde7b759656a5f2e080d94b67a6238d1c93ebfe3a9126"
+    },
+    {
+      "path": "prog/apps/web/src/features/media-ui/api/sticker.ts",
+      "sha256": "1543a970083cbd1e148bc9c644cde20099c4bf5586b45eca826bcb0142d0364b"
+    },
+    {
+      "path": "prog/apps/web/src/features/media-ui/ui/VectorSticker.tsx",
+      "sha256": "65e406b9f32a594ba094cc2bc79a830e49dbef38354edeeae4c1eae496b694c8"
+    },
+    {
+      "path": "prog/apps/web/src/features/media-ui/ui/View.module.css",
+      "sha256": "8b164a60288e2ae3f2a2fd077e9439974d916901f6c9247b9979017ef1da37cc"
+    },
+    {
+      "path": "prog/apps/web/src/features/media-ui/ui/View.tsx",
+      "sha256": "5713ab496e39379e07ae55d6dd5fe58f2795e897eb5764365356d6a058a89bcb"
+    },
+    {
+      "path": "prog/apps/web/src/features/media-ui/ui/lottie-light.d.ts",
+      "sha256": "2c360afd6f8eb413bc77d03fbbd0f4db742e416e7c8c7aed23cc5a96ac6a180b"
+    },
+    {
+      "path": "prog/packages/contracts/src/messagebox/media-delivery.ts",
+      "sha256": "cf01c75c28aaa629e6734d07148f629d51f4623e7cf944783872c9dca2cb55a5"
+    },
+    {
+      "path": "prog/pnpm-lock.yaml",
+      "sha256": "0528227ef696008bbe40a466ec9d1adce0ce625c0de88833ccd6a7b660a5ea0c"
+    },
+    {
+      "path": "prog/pnpm-workspace.yaml",
+      "sha256": "76746b828205f94627431631a3079230cb53e50a655cc9998ba56c203d841949"
+    }
+  ],
+  "blockers": [],
+  "handoff": {
+    "task": "MB4-113",
+    "provided": "Проверенные форматы вложений и серверный декодер MAX. MB4-135 поставляет собственные приватные маршруты историй и аватаров.",
+    "replayKit": "execution-run/admissions/MB4-136-sticker-avatar-replay-20261204.tgz"
+  },
+  "liveChecks": "owner",
+  "worker": "term_6cedf6cc-d633-46ca-868e-f6e370b2825e"
+}

@@ -1,0 +1,105 @@
+{
+  "task": "MB4-132",
+  "status": "done",
+  "taskDone": true,
+  "recordedAt": "2026-12-04T08:57:07.401769+00:00",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "worker": {
+    "terminal": "term_4c1dedd6-fc2c-43f5-9f81-806eab1150f0",
+    "run": "run_5df35875a275"
+  },
+  "handoff": {
+    "path": "prog/.cache/messagebox-v4/MB4-132/orca-run_5df35875a275-handoff.json",
+    "sha256": "f690b1d3fc09080d3219850bdfce28f119cf4eafc2c8f8a84b4373eb85be513f"
+  },
+  "workerReport": {
+    "path": "prog/.cache/messagebox-v4/MB4-132/run_5df35875a275.T23p0Uwb/MB4-132-receipt.json",
+    "sha256": "4d5ae8013ea519fc1505f8b5a49ef3f444df36f7b394580a182ce614ecdf6de7"
+  },
+  "result": "Штатный HTTPS-профиль диалога прошёл приёмку трёх маршрутов D05 с vitest.config.ts в снимке, отдельный make check также прошёл.",
+  "verification": [
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && cd -- prog && make --no-print-directory -f .cache/messagebox-v4/MB4-132/run_5df35875a275.T23p0Uwb/verify.mk wire-published'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-132/run_5df35875a275.T23p0Uwb/wire-published.Jb0ZKEXT/check.log",
+        "sha256": "e0e5b5bfb63b5de042ae1f058749097db06ddc55d12750af38a6895368c69952"
+      }
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && cd -- prog && make --no-print-directory -f .cache/messagebox-v4/MB4-132/run_5df35875a275.T23p0Uwb/verify.mk profile-local'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-132/run_5df35875a275.T23p0Uwb/profile-local.GQb1UcfY/check.log",
+        "sha256": "84558788d60f457e1662e7d09e6024405a28c39bdb50066f01ffe16a4267906e"
+      }
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && cd -- prog && make --no-print-directory -f .cache/messagebox-v4/MB4-132/run_5df35875a275.T23p0Uwb/verify.mk prog-check'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-132/run_5df35875a275.T23p0Uwb/prog-check.6aA1qjDE/check.log",
+        "sha256": "c4b17b372d315e0a2d7764acc73a240a481370bb764c40e70ebfd2473ad6bf24"
+      }
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && cd -- prog && make --no-print-directory -f .cache/messagebox-v4/MB4-132/run_5df35875a275.T23p0Uwb/verify.mk input-bytes'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-132/run_5df35875a275.T23p0Uwb/published-after.log",
+        "sha256": "36733354269efd745219d39c21e4aa481fcb1c13b9a5da5a9dd196fe2e11386b"
+      }
+    }
+  ],
+  "verifiedPaths": [
+    {
+      "path": "prog/docker/gateway/dialog-ingress.conf",
+      "sha256": "1734417655e7ebc9d7c8d9e4654afba247c71559eed9a6a9f7827ac1ef922d53"
+    },
+    {
+      "path": "prog/docker/gateway/dialog-request-admission.js",
+      "sha256": "f28578c5f152556fb7d2bc6dfcfbef11ff2e700735c122201bdda389b729e902"
+    },
+    {
+      "path": "prog/docker/verification/dialog-ingress-b/local-probe.mjs",
+      "sha256": "646b9fb7df5c991a8d798fb6b6ffa45425c4cfc3ed461e0b16a485d35981dcd1"
+    },
+    {
+      "path": "prog/docker/verification/dialog-ingress-b/local-gateway.compose.yaml",
+      "sha256": "6bfc8d6de653108ea0214527bc18296132042fe3e6a3e54b9dd5d4c27714fcbd"
+    },
+    {
+      "path": "prog/docker/verification/dialog-ingress-b/run.sh",
+      "sha256": "9a4a636117cfee9b716066568ee50f3ffe8fc119950cc605c778d8a26f9ec265"
+    },
+    {
+      "path": "prog/vitest.config.ts",
+      "sha256": "8a38c78959ca025da79a1032855345b435e29a8d074c5982f334549b465a2ab3"
+    }
+  ],
+  "liveChecks": "owner",
+  "downstream": {
+    "task": "MB4-115",
+    "origin": "https://gateway084.test:8443",
+    "upstream": "dialog_exchange_api → dialog-api:18081",
+    "controls": [
+      "POST /api/v1/calls/media/ticket",
+      "POST /api/v1/calls/media/renew"
+    ],
+    "controlHeaders": [
+      "Host (проверенная публичная authority)",
+      "Origin",
+      "Authorization: Bearer mbdb1.…",
+      "Content-Type",
+      "X-MessageBox-Scope-Revision (если задан)"
+    ],
+    "upgrade": "GET /api/v1/calls/{callId}/media/ws",
+    "upgradeUrl": "wss://gateway084.test:8443/api/v1/calls/{callId}/media/ws",
+    "offer": [
+      "mb-call-media-v1",
+      "mb-embed-media.<одноразовый билет>"
+    ],
+    "authority": "Calls и D03 проверяют оператора, права на звонок, выдачу, отзыв и расход билета."
+  }
+}

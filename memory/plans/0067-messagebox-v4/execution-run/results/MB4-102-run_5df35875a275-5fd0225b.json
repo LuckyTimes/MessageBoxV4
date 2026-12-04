@@ -1,0 +1,185 @@
+{
+  "task": "MB4-102",
+  "status": "done",
+  "taskDone": true,
+  "recordedAt": "2026-12-03T15:16:18.142836+00:00",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "worker": {
+    "terminal": "term_5fd0225b-a489-49e0-8f27-31d5a4ffcd86",
+    "model": "gpt-6.2-astra",
+    "reasoning": "max",
+    "transport": "local native Orca terminal API",
+    "run": "run_5df35875a275"
+  },
+  "result": "Штатный Telegram-контроллер получил границу приёма из PostgreSQL, подтвердил первый и повторный poll и остановил чтение прежним допуском при смене поколения и отзыве назначения.",
+  "workerReport": {
+    "path": "prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-journal.plDuwKEO/MB4-102-receipt.json",
+    "sha256": "193b3994a35aaedd8920ceb0ce8e624f4a129f48785a239e6a68f76fc7059eb7"
+  },
+  "verification": [
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-journal.plDuwKEO/checks/run.sh setup /bin/sh prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-journal.plDuwKEO/checks/make.sh stand-up stamp-db mb4-db-fixture-bootstrap prepare-migration mb4-call-db-migrate'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-journal.plDuwKEO/logs/setup.log",
+        "sha256": "e8b52c016508c008402e026be8ace3cd11bf4f6818f2e24a34d74c389ec2ad20"
+      }
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-journal.plDuwKEO/checks/run.sh compile-final /bin/sh prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-journal.plDuwKEO/checks/make.sh compile-api'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-journal.plDuwKEO/logs/compile-final.log",
+        "sha256": "a34d657e9b721523849a0e80f6ce21b71c3cef057eada6ae62971ee265fd737c"
+      }
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-journal.plDuwKEO/checks/run.sh quality-published /bin/sh prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-journal.plDuwKEO/checks/make.sh check'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-journal.plDuwKEO/logs/quality-published.log",
+        "sha256": "67ab59251cc8e8d7b4b80d61683ea5a3b69ba32c824f4570771545e12cedd806"
+      }
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-journal.plDuwKEO/checks/run.sh binding-unit /bin/sh prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-journal.plDuwKEO/checks/make.sh test F=apps/api/test/integration/provider-runtime-controller.spec.ts TASK_ID=MB4-102 RUN_ID=pldu-journal-binding SEED=MB4-D10-1'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-journal.plDuwKEO/logs/binding-unit.log",
+        "sha256": "1c137aecebb5e7d2270363721c4d379e321f812527e2dce033bf29ab9429112b"
+      }
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-journal.plDuwKEO/checks/run.sh controller-unit /bin/sh prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-journal.plDuwKEO/checks/make.sh test F=docker/providers/runtime-controller.spec.ts TASK_ID=MB4-102 RUN_ID=pldu-runtime-controller SEED=MB4-D10-1'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-journal.plDuwKEO/logs/controller-unit.log",
+        "sha256": "bd4389302a21f8b77c5417c06775529508fe157338f00d3cfc156c8596661a3d"
+      }
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-journal.plDuwKEO/checks/run.sh package-published /bin/sh prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-journal.plDuwKEO/checks/package.sh'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-journal.plDuwKEO/logs/package-published.log",
+        "sha256": "3d49e05405347e94584089d141f39e7dbb55be3ca1a10761f56eb70ef8074578"
+      }
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-journal.plDuwKEO/checks/run.sh native-published /bin/sh prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-journal.plDuwKEO/checks/native-final.sh'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-journal.plDuwKEO/logs/native-published.log",
+        "sha256": "0cfafc6a2679ed6dd9b2a55d191b775c984a977e51efaea05b0df738bd093ecc"
+      }
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-journal.plDuwKEO/checks/run.sh max-final /bin/sh prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-journal.plDuwKEO/checks/make.sh assigned-max PHASE=published1'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-journal.plDuwKEO/logs/max-final.log",
+        "sha256": "0ea25da122c07c56ba999fbd57dee77e7634924869bfb482121a256022c613a6"
+      }
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-journal.plDuwKEO/checks/run.sh whatsapp-final /bin/sh prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-journal.plDuwKEO/checks/make.sh assigned-whatsapp PHASE=published'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-journal.plDuwKEO/logs/whatsapp-final.log",
+        "sha256": "51fd11d56032e3131e2b8f42eced41e434b3faf2648fccc90bb79ad091ddfc9b"
+      }
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-journal.plDuwKEO/checks/run.sh telegram-published /bin/sh prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-journal.plDuwKEO/checks/make.sh assigned-telegram PHASE=published3'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-journal.plDuwKEO/logs/telegram-published.log",
+        "sha256": "0992c831592280d200f448329f6457da7255537fc5a75cb8c6af15563c623a5e"
+      }
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-journal.plDuwKEO/checks/run.sh final-stream /bin/sh prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-journal.plDuwKEO/checks/stream.sh'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-journal.plDuwKEO/logs/final-stream.log",
+        "sha256": "7aa9fdf883ed4e44b35b78acc7d4eb9ea74c79cc41fd65da170c02bde35941c3"
+      }
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-journal.plDuwKEO/checks/run.sh stand-down /bin/sh prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-journal.plDuwKEO/checks/make.sh stand-down'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-journal.plDuwKEO/logs/stand-down.log",
+        "sha256": "24f07dfdc49b6cfae3d82094155e455842c3c5dfd1f8b96d00c631ad2a078a93"
+      }
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-journal.plDuwKEO/checks/run.sh release-cache /bin/sh prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-journal.plDuwKEO/checks/release-cache.sh'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-journal.plDuwKEO/logs/release-cache.log",
+        "sha256": "9935f2d98fe674b49468acc532fee12d00bc7c59d7266b09096ca028adbeb6bd"
+      }
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh -n prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-journal.plDuwKEO/stand/verify-telegram.sh && /bin/sh prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-journal.plDuwKEO/checks/run.sh replay-verified /bin/sh prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-journal.plDuwKEO/checks/repeat.sh'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-journal.plDuwKEO/logs/replay-verified.log",
+        "sha256": "020e9b2c0d5e5f51db19c63e2178ccdfe7a434290be7237df95a95bf021e909b"
+      }
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh -n prog/docker/providers/runtime-controller.sh && /bin/sh prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-journal.plDuwKEO/checks/run.sh self-review python3 prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-journal.plDuwKEO/checks/provenance.py replay-jewsct4c'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-journal.plDuwKEO/logs/self-review.log",
+        "sha256": "8b133f9de018ab2f4175b5dc0d8491a67ee8c8237de212754f5813401962ec2f"
+      }
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-journal.plDuwKEO/checks/run.sh stand-closure python3 prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-journal.plDuwKEO/checks/close.py prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-journal.plDuwKEO'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-journal.plDuwKEO/logs/stand-closure.log",
+        "sha256": "dd2ec7742d2d1ac412164119c2f5785b141eecb5de4c2a6386e33a1913c69a4c"
+      }
+    }
+  ],
+  "verifiedPaths": [
+    {
+      "path": "prog/apps/api/src/modules/connections/application/provider-inbound-source.facade.ts",
+      "sha256": "f6777d3c970f24a4666b56a19666cf6676f0597ee5df1f90f512544f601130cf"
+    },
+    {
+      "path": "prog/apps/api/src/modules/connections/connections.module.ts",
+      "sha256": "005899d2326e22356eb21afd2ee95db7949b36101f1e220605541d9b3a384e2e"
+    },
+    {
+      "path": "prog/apps/api/src/modules/connections/infrastructure/provider-inbound-bootstrap.ts",
+      "sha256": "db416dc18863226011523056e38e23ace67a1544b90a617041f2dd4fff84f170"
+    },
+    {
+      "path": "prog/apps/api/src/modules/connections/infrastructure/provider-inbound-source.ts",
+      "sha256": "7c69b60a1653c427e64ee1813cebf6e5bd88eaf1120f3e76e0ae28e2948fa1ac"
+    },
+    {
+      "path": "prog/apps/api/src/runtime-controller-main.ts",
+      "sha256": "340a97fee726f5bd05cfb2817bf79102a6f9ecd05d4ef1029d6673575e70ff15"
+    },
+    {
+      "path": "prog/apps/api/test/integration/provider-runtime-controller.spec.ts",
+      "sha256": "91be07b2c6c4d4c2de5f1283d44a37029cf11ea8af610e6b4b606228b58fad37"
+    },
+    {
+      "path": "prog/docker/providers/runtime-controller.sh",
+      "sha256": "b74041d0576db509af4ee0f0a6fe8d13e2a347937ae44e5440ec2974496a5548"
+    }
+  ],
+  "handoff": {
+    "path": "prog/.cache/messagebox-v4/MB4-102/orca-run_5df35875a275-handoff.json",
+    "sha256": "bbedb5f516086964d7f5770bf86fff629d35ec419a75a23dc351ad09173b5af4"
+  },
+  "liveChecks": "owner"
+}

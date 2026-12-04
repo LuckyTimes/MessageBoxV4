@@ -1,0 +1,117 @@
+{
+  "task": "MB4-126",
+  "status": "done",
+  "taskDone": true,
+  "recordedAt": "2026-12-03T11:53:19.407601+00:00",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "worker": {
+    "terminal": "term_7091c82e-57f0-4902-be06-1d92776fd31c",
+    "model": "gpt-6.2-astra",
+    "reasoning": "max",
+    "transport": "local native Orca terminal API",
+    "run": "run_5df35875a275"
+  },
+  "result": "Штатные inner и outer relay MAX передали данные SDK через изолированный WireGuard-туннель и прошли проверки отказа на опубликованном воспроизводимом образе.",
+  "workerReport": {
+    "path": "prog/.cache/messagebox-v4/MB4-126/run_5df35875a275.nyU8Ql1P/MB4-126-receipt.json",
+    "sha256": "abca893caf1b9aad03c7fd033827cc95011ac8084647bdd636e0d90ea14e37a9"
+  },
+  "verification": [
+    {
+      "command": "make -C prog SHELL=/bin/sh MB4_MAX_RELAY_OUTPUT=/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-126/run_5df35875a275.nyU8Ql1P/build-published mb4-max-relay-build",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-126/run_5df35875a275.nyU8Ql1P/logs/build-published.log",
+        "sha256": "d28db0389734aa8c32ef7391af767acb08c3ab65e03d418c4640ce9ad4a5c4b1"
+      }
+    },
+    {
+      "command": "make -C prog SHELL=/bin/sh MB4_MAX_RELAY_OUTPUT=/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-126/run_5df35875a275.nyU8Ql1P mb4-max-relay-verify",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-126/run_5df35875a275.nyU8Ql1P/logs/transport-final.log",
+        "sha256": "3c12cf8ddaa446584eda7ee5b36721b416da5e90aca5af0391219023cc717ec8"
+      }
+    },
+    {
+      "command": "make -C prog SHELL=/bin/sh -f Makefile -f .cache/messagebox-v4/MB4-126/run_5df35875a275.nyU8Ql1P/review.mk VERIFICATION=verify.qSHX1x8p mb4-126-reproduction",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-126/run_5df35875a275.nyU8Ql1P/logs/repro-final.log",
+        "sha256": "4c61168718b9473389544f33a2c60c2c3c48028a8337fcba06c8b96572e7acd8"
+      }
+    },
+    {
+      "command": "make -C prog SHELL=/bin/sh -f Makefile -f .cache/messagebox-v4/MB4-126/run_5df35875a275.nyU8Ql1P/review.mk mb4-126-config-review",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-126/run_5df35875a275.nyU8Ql1P/logs/config-final.log",
+        "sha256": "87d99dce7701228687a40a6dc7070e1d62fbcff3e55b4ad76869562543593da7"
+      }
+    },
+    {
+      "command": "make -C prog SHELL=/bin/sh 'TOOLS_COMPOSE=docker compose --env-file /dev/null --project-name mb4-126-nyu8-check -f compose.yaml -f .cache/messagebox-v4/MB4-126/run_5df35875a275.nyU8Ql1P/tools.yaml' check",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-126/run_5df35875a275.nyU8Ql1P/logs/prog-check-recheck.log",
+        "sha256": "3f9e7db828c89835a018338224c28803fd0668819a8626a477aed07b42943dc9"
+      }
+    }
+  ],
+  "verifiedPaths": [
+    {
+      "path": "prog/Makefile",
+      "sha256": "5dfd2692ffb275401b1f71dd0ab04614d4ceee8a1cc20920bc3847401d1deddf"
+    },
+    {
+      "path": "prog/docker/providers/runtime-compose.yaml",
+      "sha256": "ab5df66c7c424b479efedf7c7b9d6527b0995085096e2061af4dda17b46dc1a5"
+    },
+    {
+      "path": "prog/docker/providers/max-relay/Dockerfile",
+      "sha256": "094b76025bd74f1c50ca3f7e8dade8abca8d4b4643bf0da9185c442975e7736c"
+    },
+    {
+      "path": "prog/docker/providers/max-relay/NOTICE.md",
+      "sha256": "a7dd07f20fc30cd4089d4ea5346d7de815a0c0b01755a7b5c97b1aec4713293a"
+    },
+    {
+      "path": "prog/docker/providers/max-relay/README.md",
+      "sha256": "b9988972e25d9954b0c42f47b9d3fbe6983f36c3ad7cf67609b6bb1b9ea1febd"
+    },
+    {
+      "path": "prog/docker/providers/max-relay/entrypoint.py",
+      "sha256": "beb5c39a85bc280e6149b4f23cab58fbe2d3b8bc4bc33091a27e4e6e14223a52"
+    },
+    {
+      "path": "prog/docker/providers/max-relay/relay.py",
+      "sha256": "336c9ebcf20a3a81bd59a1da910f4affbf71385f787825619449af21a41099a8"
+    },
+    {
+      "path": "prog/docker/providers/max-relay/targets.mk",
+      "sha256": "32aee03b003ed3e2782c84a82f2d25f1dd88a6f8e6abff688b8714d246f525ed"
+    },
+    {
+      "path": "prog/docker/providers/max-relay/verify/Dockerfile",
+      "sha256": "7ce7b9bc8e9f8475bcc74cd7395785b1b344c18d6f8888c3dec143b2432e1bbe"
+    },
+    {
+      "path": "prog/docker/providers/max-relay/verify/bench.py",
+      "sha256": "e22d3426c1c93e820cb94d825b1e1c56ba3b2350a0d719442450ac253a6e53a7"
+    },
+    {
+      "path": "prog/docker/providers/max-relay/verify/probe.py",
+      "sha256": "52b2cddc69a0f1201911ecb5fa3de5a9cd4a921990880ef84b858bcb984fbf23"
+    },
+    {
+      "path": "prog/docker/providers/max-relay/verify/run.sh",
+      "sha256": "5bf3132233fbe7a2431b3baebc9f424c6f7850a88720d3f53d5df0a662b8d8b2"
+    }
+  ],
+  "handoff": {
+    "path": "prog/.cache/messagebox-v4/MB4-126/orca-run_5df35875a275-handoff.json",
+    "sha256": "45096a59d870132673b435ce02e7b6109386bb3a081757c03d5c0cf543b21c70"
+  },
+  "liveChecks": "owner"
+}

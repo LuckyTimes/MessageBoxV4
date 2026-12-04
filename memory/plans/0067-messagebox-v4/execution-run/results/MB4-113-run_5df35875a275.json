@@ -1,0 +1,398 @@
+{
+  "task": "MB4-113",
+  "status": "blocked",
+  "taskDone": false,
+  "recordedAt": "2026-12-03T16:47:19.322347+00:00",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "worker": {
+    "terminal": "term_833c2718-6024-47dc-ae88-5bbdc8623492",
+    "model": "gpt-6.2-astra",
+    "reasoning": "max",
+    "run": "run_5df35875a275",
+    "transport": "local native Orca terminal API"
+  },
+  "result": "Приняты публикация WA story до ACK, порядок и повтор MAX, приватная выдача вложений и совпадение digest TGS/WAS. Остаются пути выдачи историй и аватаров, воспроизведение и декодирование, хранение TTL и заданий очистки старых историй.",
+  "workerReport": {
+    "path": "prog/.cache/messagebox-v4/MB4-113/run_5df35875a275.sF3wzeRS/MB4-113-receipt.json",
+    "sha256": "baf9e98ae7069b30e9ff789d8f925aed89aeb4b70218953af96308861ec8d414"
+  },
+  "verification": [
+    {
+      "name": "published-start",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh prog/.cache/messagebox-v4/MB4-113/run_5df35875a275.sF3wzeRS/verify-published.sh published-01'",
+      "step": "python3 \"$CARD_DIR/release.py\" verify",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-113/run_5df35875a275.sF3wzeRS/published-01/logs/published-start.log",
+        "sha256": "ce0d3d2bb2994096073633f7eaf15b8cfef453ada4c02d924df44abca508ed7f"
+      }
+    },
+    {
+      "name": "db-up",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh prog/.cache/messagebox-v4/MB4-113/run_5df35875a275.sF3wzeRS/verify-published.sh published-01'",
+      "step": "compose up -d --wait --wait-timeout 45 db",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-113/run_5df35875a275.sF3wzeRS/published-01/logs/db-up.log",
+        "sha256": "28f7b642b68db88b4c1755a0d2bb201ab8d68fcbf7cf3f5743c94798f875c569"
+      }
+    },
+    {
+      "name": "build",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh prog/.cache/messagebox-v4/MB4-113/run_5df35875a275.sF3wzeRS/verify-published.sh published-01'",
+      "step": "gate mb4-contracts-build mb4-api-build",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-113/run_5df35875a275.sF3wzeRS/published-01/logs/build.log",
+        "sha256": "04ff97e7ae46c38b1017af955e72ff95434752c4a12f04568d82e91236b04a95"
+      }
+    },
+    {
+      "name": "bootstrap",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh prog/.cache/messagebox-v4/MB4-113/run_5df35875a275.sF3wzeRS/verify-published.sh published-01'",
+      "step": "gate mb4113-bootstrap",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-113/run_5df35875a275.sF3wzeRS/published-01/logs/bootstrap.log",
+        "sha256": "20bcd9a7a49faed28a6615a1083c698cd1aa1f6f9c497633cdd4c26a537de216"
+      }
+    },
+    {
+      "name": "empty-bootstrap-schemas",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh prog/.cache/messagebox-v4/MB4-113/run_5df35875a275.sF3wzeRS/verify-published.sh published-01'",
+      "step": "db -qc 'DROP SCHEMA identity, media, realtime RESTRICT'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-113/run_5df35875a275.sF3wzeRS/published-01/logs/empty-bootstrap-schemas.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "migrate",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh prog/.cache/messagebox-v4/MB4-113/run_5df35875a275.sF3wzeRS/verify-published.sh published-01'",
+      "step": "gate mb4-call-db-migrate",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-113/run_5df35875a275.sF3wzeRS/published-01/logs/migrate.log",
+        "sha256": "33c7bdd8468e896dabcad4b722258a0faa2f0b887ae332e0baad415e85db4740"
+      }
+    },
+    {
+      "name": "native-assets",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh prog/.cache/messagebox-v4/MB4-113/run_5df35875a275.sF3wzeRS/verify-published.sh published-01'",
+      "step": "make --no-print-directory -f \"$CARD_DIR/native.mk\" SHELL=/bin/sh native-assets SAMPLE_OUT=\"$CARD_OUT/cache/mb4113-native\"",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-113/run_5df35875a275.sF3wzeRS/published-01/logs/native-assets.log",
+        "sha256": "deb9b06027e2e9a20946d5d35bfcb3a9c34e67c0e53e52cbe7f0e8c3ccbd5c18"
+      }
+    },
+    {
+      "name": "rich-regression",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh prog/.cache/messagebox-v4/MB4-113/run_5df35875a275.sF3wzeRS/verify-published.sh published-01'",
+      "step": "gate mb4113-rich-regression",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-113/run_5df35875a275.sF3wzeRS/published-01/logs/rich-regression.log",
+        "sha256": "110b5cd287c6a85e58420b23440e46c8a8cd20b93ee4ecfdf3e36926858e8f3f"
+      }
+    },
+    {
+      "name": "native-max-avatar",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh prog/.cache/messagebox-v4/MB4-113/run_5df35875a275.sF3wzeRS/verify-published.sh published-01'",
+      "step": "make --no-print-directory -f \"$CARD_DIR/max-avatar.mk\" SHELL=/bin/sh max-avatar SAMPLE_OUT=\"$CARD_OUT/cache/mb4113-max-avatar\"",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-113/run_5df35875a275.sF3wzeRS/published-01/logs/native-max-avatar.log",
+        "sha256": "edf96e2b06dbc59164782366fe74d52e9d4625f4164cbf8750c0f76ad505aa85"
+      }
+    },
+    {
+      "name": "stock",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh prog/.cache/messagebox-v4/MB4-113/run_5df35875a275.sF3wzeRS/verify-published.sh published-01'",
+      "step": "gate mb4113-stock SAMPLE=\"$sample\"",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-113/run_5df35875a275.sF3wzeRS/published-01/logs/stock.log",
+        "sha256": "a9e08456957aced437a11e1a39d89ce12dd4dfa657718f5aa48f017fde215f8e"
+      }
+    },
+    {
+      "name": "projection",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh prog/.cache/messagebox-v4/MB4-113/run_5df35875a275.sF3wzeRS/verify-published.sh published-01'",
+      "step": "gate mb4113-projection",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-113/run_5df35875a275.sF3wzeRS/published-01/logs/projection.log",
+        "sha256": "7e75a68bc5e184fed5c0ed98cd845a5555712534d115bfaeb8a3b2204e4ba69b"
+      }
+    },
+    {
+      "name": "delivery",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh prog/.cache/messagebox-v4/MB4-113/run_5df35875a275.sF3wzeRS/verify-published.sh published-01'",
+      "step": "gate mb4113-delivery",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-113/run_5df35875a275.sF3wzeRS/published-01/logs/delivery.log",
+        "sha256": "434afedf6635423f0464fb5fefaddaae6efc8fd62ca2f45745638fa8c8d2026c"
+      }
+    },
+    {
+      "name": "stickers",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh prog/.cache/messagebox-v4/MB4-113/run_5df35875a275.sF3wzeRS/verify-published.sh published-01'",
+      "step": "gate mb4113-stickers",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-113/run_5df35875a275.sF3wzeRS/published-01/logs/stickers.log",
+        "sha256": "3a9c4a91948f165c822fee99a4c607876df1824159d6a3fb71c53999265b8644"
+      }
+    },
+    {
+      "name": "format",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh prog/.cache/messagebox-v4/MB4-113/run_5df35875a275.sF3wzeRS/verify-published.sh published-01'",
+      "step": "gate mb4113-format",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-113/run_5df35875a275.sF3wzeRS/published-01/logs/format.log",
+        "sha256": "109d2679d08dd82724d63879b16c5252ae97ab158be9330848e882ecec369896"
+      }
+    },
+    {
+      "name": "quality",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh prog/.cache/messagebox-v4/MB4-113/run_5df35875a275.sF3wzeRS/verify-published.sh published-01'",
+      "step": "gate check",
+      "exitCode": 2,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-113/run_5df35875a275.sF3wzeRS/published-01/logs/quality.log",
+        "sha256": "07ff5b65e6d04b1e33a16bc22f652942f9b4e4cce70825b78a4e077bc7dbfe92"
+      }
+    },
+    {
+      "name": "down",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh prog/.cache/messagebox-v4/MB4-113/run_5df35875a275.sF3wzeRS/verify-published.sh published-01'",
+      "step": "compose down --volumes",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-113/run_5df35875a275.sF3wzeRS/published-01/logs/down.log",
+        "sha256": "24e8183682855b372d758c735dde716c83de2715d4c4d546b85f2bc94b750197"
+      }
+    },
+    {
+      "name": "ESLint опубликованных TS-файлов карточки",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh prog/.cache/messagebox-v4/MB4-113/run_5df35875a275.sF3wzeRS/verify-quality.sh published-scope-01 scope'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-113/run_5df35875a275.sF3wzeRS/published-scope-01/check.log",
+        "sha256": "7e83bb9cf23aa263a883fa91ddb66749e98f9dbf139a8431eb0975c7d819148a"
+      }
+    },
+    {
+      "name": "mb4-api-check",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh prog/.cache/messagebox-v4/MB4-113/run_5df35875a275.sF3wzeRS/verify-quality.sh published-api-01 api'",
+      "exitCode": 2,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-113/run_5df35875a275.sF3wzeRS/published-api-01/check.log",
+        "sha256": "c2f6b6c19bdb1da5e8230d9d06b1295ea1dcc36a9c79cdd05add12ad786b0da7"
+      }
+    },
+    {
+      "name": "legacy-inbox-replay",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh prog/.cache/messagebox-v4/MB4-113/run_5df35875a275.sF3wzeRS/verify-compat.sh compat-01'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-113/run_5df35875a275.sF3wzeRS/compat-01/logs/legacy.log",
+        "sha256": "0ff7fea13345cf43aaea68a46a87254484089887ef4ac723664d5e87eaac2c7c"
+      }
+    }
+  ],
+  "verifiedPaths": [
+    {
+      "path": "prog/apps/api/src/modules/messaging/infrastructure/inbound-event-adapter.ts",
+      "before": "66718932e1d69734d15d02558dabb3640c01b2c0578ee8e81a75eac336b0a1b3",
+      "sha256": "700632f1191cac716d03e0c45997295d1d495d4e5a9aea431437ad0dc95a21cf",
+      "bytes": 8793,
+      "change": "Связывает квитанцию inbox с сохранённой историей и сохраняет порядок частей сообщения при повторе."
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/infrastructure/inbound-event-effects.ts",
+      "before": "b61c7157186d82ee93c8790727949d64257f875df164321d1adfdf5d427c7a00",
+      "sha256": "2172be09c0644af263bff498b2ac1c6fc3261785b9a37ad0638e4b7ae09079e6",
+      "bytes": 8318,
+      "change": "Планирует блокировки текущего автора каждой истории."
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/infrastructure/inbound-media-adapter.ts",
+      "before": "36b1746b05399b26d73f928ace2e34688ac312c3988914a2494b59fe909439e3",
+      "sha256": "b3989abc340c7fc15ad1e06575367452b79545b4a969efe50bf89a8ba38a0f43",
+      "bytes": 8413,
+      "change": "Переносит ошибку и время повтора в существующее задание Media по позиции и текущей связи."
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/infrastructure/inbound-committed-inbox.ts",
+      "before": "9e0bc5570314194357ac3ce6781673c576b2847d5b49229b21c6cdda53a8c0ac",
+      "sha256": "7decd4bc9069172e910bf6122c3112650ba82b7b70c81e31eb829efb1c122d96",
+      "bytes": 7607,
+      "change": "Сверяет фактическую запись истории перед ACK."
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/inbound-ingest.repository.ts",
+      "before": "a8dcd51ede1108427072b3139eb47d560e7924e133e57613ecb9ed872685c7e4",
+      "sha256": "8a0c3512986c9f1060c5045c2ef30a6bb02d9347f9e60d7a1d4124111d391876",
+      "bytes": 2435,
+      "change": "Передаёт закрытый объект принятой страницы и автора события."
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/inbound-ingest.ts",
+      "before": "b8f8e4c22ef4184d7d9fa7bfbf6e35f98d99accdc5738e428ec5bd11ef3c4678",
+      "sha256": "2c5934dcf1ea1499f014c3cc71a937cd138f248a59fc07320a4e3554e08e9469",
+      "bytes": 4406,
+      "change": "Сохраняет выданный Connections объект страницы до повторного чтения."
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/inbound-ingest.providers.ts",
+      "before": "515252de4354a2b3652a1681899a2855e8216d249dc6186ed35751dd22f0aac9",
+      "sha256": "25a5b5b8defde2977a7dfcda7d1957b5fb34ff29730c761bdad8a7c828273cd3",
+      "bytes": 2225,
+      "change": "Подключает обработчик историй в штатный граф Nest."
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/infrastructure/inbound-stories.ts",
+      "before": null,
+      "sha256": "da64bfc591cec1a462af6a7b0cd72283d63a3a980def9e676c1d9e495ab0530f",
+      "bytes": 7621,
+      "change": "Проверяет профиль, событие, текущий аккаунт и единственного автора PN/LID."
+    },
+    {
+      "path": "prog/apps/api/src/modules/media/application/story-ingress.ts",
+      "before": "871590016ac4a69429b423589f4d99543eda860fae51805764b25913d003e37b",
+      "sha256": "c66a100655457d288ee218653de84c16365ce600006dc6e8c66b0a0223c5e9c3",
+      "bytes": 4491,
+      "change": "Применяет общий переход Media и сверяет ранее записанный ID медиа после отзыва."
+    },
+    {
+      "path": "prog/apps/api/src/modules/media/infrastructure/persistence/attachment-availability.repository.ts",
+      "before": "f06ced98edcbe1e7479b7b5e2fad24d8e6b5f757b6fa8e468fc7d2c4804b8e66",
+      "sha256": "1fc05a182c80496e453f2a36ca968eef89a0debe2cd066de70666f567050409a",
+      "bytes": 10128,
+      "change": "Сохраняет микросекунды retry_at при чтении."
+    },
+    {
+      "path": "prog/migration/messagebox-v3/story-projection.sql",
+      "before": null,
+      "sha256": "4a8e54da306546564052f50f7a75e2eeaeab2bf5ed6badf257cf01765791a37e",
+      "bytes": 3099,
+      "change": "Проецирует приватные строки V3 по исходным UUID и ключам очереди очистки."
+    },
+    {
+      "path": "prog/apps/api/src/modules/media/application/rich-content.ts",
+      "before": "304f448772ed30b96b5714d97152874a496001e19bae1d6f0eb02488f50df5a9",
+      "sha256": "229dc8ee3ed5969395356659350c7dbdde15fee819ca597093e5a405717c55b3",
+      "bytes": 11539,
+      "change": "Возвращает владельцу сохранённый ID при повторном чтении."
+    },
+    {
+      "path": "prog/apps/api/src/modules/media/infrastructure/persistence/drizzle-story-metadata.repository.ts",
+      "before": "a0f67c315782c8b136127f368c16afd25abe876669aa5b7ccdcabcb6f158ed78",
+      "sha256": "45368276b0dcd9829ebae6b43eb37ea5519df17de952f11c3792a47460d95106",
+      "bytes": 8360,
+      "change": "Читает UUID строки под блокировками Media."
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/infrastructure/inbound-ingest-adapter.ts",
+      "before": "7c9040599555bfe99a412df7da62540bb48eec0cd4f1744ef5e6cbe85de9dbe0",
+      "sha256": "7c934a4476ef154e8b6876aa500e80396ea8cc4d3cbf9852cd1667e4d07be43e",
+      "bytes": 8968,
+      "change": "Фиксирует автора из плана для записи и проверки перед ACK."
+    }
+  ],
+  "blockers": [
+    {
+      "criteria": [
+        "FR-009",
+        "FR-023",
+        "BE-036",
+        "BE-037"
+      ],
+      "owners": [
+        "D05 / Access и Integrations (MB4-083)",
+        "Connections, Messaging и Media (MB4-059/061)"
+      ],
+      "missing": "Для штатной выдачи аватаров и историй отсутствует принятый контракт кабинета и scoped Dialog API с текущими правами на конкретный ресурс. Локальный договор MB4-083 распространяется на вложения. Допуск контроллера MB4-102 к аккаунту уже имеется.",
+      "unblock": "Владельцам D05/Access/Integrations утвердить методы, параметры, права текущей scoped-сессии, revision и ответы при истечении или отзыве. Координатору выделить пути контракта и integration-entrypoints. Затем связать конкретные приватные чтения с аккаунтом, peer и эпохой, проверить повторную авторизацию до выдачи для кабинета и scoped-сессии. Для выдачи исходной причины MAX в UI отдельно определить разрешённые коды в DTO.",
+      "paths": [
+        "prog/memory/plans/0067-messagebox-v4/execution-run/dialog-attachment-delivery-local-contract-20261201.md",
+        "prog/packages/contracts/src/messagebox/media-delivery.ts",
+        "prog/packages/contracts/src/messagebox/dialog-embed-api.ts",
+        "prog/packages/contracts/src/messagebox/history.ts",
+        "prog/apps/api/src/modules/integration-entrypoints/presentation/dialog-attachment-delivery.controller.ts",
+        "prog/apps/api/src/modules/integration-entrypoints/application/dialog-attachment-delivery.ts",
+        "prog/apps/api/src/modules/media/infrastructure/rich-content-adapter.ts",
+        "prog/apps/api/src/runtime-controller-main.ts"
+      ]
+    },
+    {
+      "criteria": [
+        "FR-026",
+        "BE-028",
+        "BE-036"
+      ],
+      "owners": [
+        "D09 / зависимости",
+        "Media, Connections и владельцы UI MB4-066/076"
+      ],
+      "missing": "Для встроенного воспроизведения TGS/WAS и полного декодирования MAX-аватара в V4 нет принятого декодера и привязки решения к закрытой выдаче. Проверены нативные дескрипторы, digest и положительная выдача исходных файлов.",
+      "unblock": "D09 и владельцам UI/Media принять реализацию и версию декодера для TGS/WAS и полной проверки JPEG/PNG с пределами 2 MiB, 4096 на ось и 4 194 304 пикселя. Связать решение с исходным дескриптором и digest. Проверить выдачу по принятым правам, reduced motion и смену поколения на штатном клиенте.",
+      "paths": [
+        "prog/memory/decisions/0067-messagebox-dependency-versions.md",
+        "prog/apps/api/package.json",
+        "prog/apps/web/src/features/media-ui/api/requests.ts",
+        "prog/apps/web/src/features/media-ui/ui/View.tsx",
+        "prog/.cache/messagebox-v4/MB4-102/inputs/whatsapp/source/avatar.go",
+        "prog/.cache/messagebox-v4/MB4-102/inputs/max/source/service.py",
+        "prog/.cache/messagebox-v4/MB4-102/inputs/max/source/media.py"
+      ]
+    },
+    {
+      "criteria": [
+        "BE-037",
+        "OPS-012"
+      ],
+      "owners": [
+        "Media / D13 (MB4-061 и MB4-020)",
+        "Migration (MB4-090)",
+        "Координатор общих схем"
+      ],
+      "missing": "В V4 отсутствует принимающее представление исходных alias/proof и очереди повторов/GC, включая путь без сохранившейся истории. CHECK story_metadata_lifetime исключает исходный вариант с исходным expires_at и пустым published_at.",
+      "unblock": "Media и Migration должны согласовать хранение исходного ID, исходного срока отзыва без публикации, доказательств псевдонимов и ключа задания очистки с retry и явной обработкой задания без связанной истории. Координатору выделить пакет миграции Drizzle и инвентарь RLS. Затем выполнить применение в целевые таблицы V4 и сверку по исходным ключам.",
+      "paths": [
+        "prog/apps/api/src/modules/media/infrastructure/persistence/rich-content.table.ts",
+        "prog/apps/api/drizzle/",
+        "prog/apps/api/drizzle/meta/_journal.json",
+        "prog/scripts/database/security-inventory.json",
+        "prog/migration/messagebox-v3/mapping.json",
+        "prog/migration/messagebox-v3/story-projection.sql"
+      ]
+    },
+    {
+      "criteria": [
+        "PROG quality gate"
+      ],
+      "owners": [
+        "Access",
+        "Integrations",
+        "Координатор областей записи"
+      ],
+      "missing": "Общий lint опубликованного дерева завершился ошибкой в коде других областей. Прицельный lint изменённых файлов MB4-113 прошёл.",
+      "unblock": "В Access указать тип результата requireCurrent и убрать дублирующую проверку literal call_media, разделить isFiniteOperation. В Integrations сократить dialog-embed-api.ts до допустимого размера и заменить составную проверку в dialog-embed-api-adapter.ts на optional chain. Также разделить тест integration-scope.spec.ts, который превышает предел длины файла. Владельцам путей повторить make check и make mb4-api-check. Поимённые диагностики представлены в логах.",
+      "paths": [
+        "prog/apps/api/src/modules/access/application/integration-scope.ts",
+        "prog/apps/api/src/modules/access/domain/integration-scope.ts",
+        "prog/apps/api/src/modules/integrations/application/dialog-embed-api.ts",
+        "prog/apps/api/src/modules/integrations/infrastructure/dialog-embed-api-adapter.ts",
+        "prog/apps/api/test/integration/integration-scope.spec.ts"
+      ]
+    }
+  ],
+  "liveChecks": "owner"
+}

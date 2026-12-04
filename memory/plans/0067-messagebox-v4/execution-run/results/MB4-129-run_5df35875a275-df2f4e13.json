@@ -1,0 +1,157 @@
+{
+  "task": "MB4-129",
+  "status": "done",
+  "taskDone": true,
+  "recordedAt": "2026-12-03T17:35:20.534528+00:00",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "worker": {
+    "terminal": "term_df2f4e13-cbc2-42dc-a45b-a03772a9d082",
+    "model": "gpt-6.2-astra",
+    "reasoning": "max",
+    "transport": "local native Orca terminal API",
+    "run": "run_5df35875a275"
+  },
+  "result": "Реализован и проверен отзывный серверный допуск Call Media для текущего D03-диалога, сессии оператора и конкретного звонка во всех трёх D05-операциях.",
+  "workerReport": {
+    "path": "prog/.cache/messagebox-v4/MB4-129/run_5df35875a275.TvVQMMB5/MB4-129-receipt.json",
+    "sha256": "dd254c98fa60b92e3a445d20e8af323367e5303dc7a17d430312f5d76a5ffd0d"
+  },
+  "verification": [
+    {
+      "command": "docker compose --env-file /dev/null --project-name mb4129-run-5df35875a275-tvvqmmb5-final-05 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-129/run_5df35875a275.TvVQMMB5/stand.yaml up -d --wait --wait-timeout 45 db",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-129/run_5df35875a275.TvVQMMB5/final-05/logs/db-up.log",
+        "sha256": "23f6c56c99462e8414fd4038d50aacf9e234cf0f1f39c09471a3693abc443e45"
+      }
+    },
+    {
+      "command": "make -j1 --no-print-directory -C /home/vladimir/Documents/MessageBoxV4+/prog SHELL=/bin/sh -f Makefile -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-129/run_5df35875a275.TvVQMMB5/checks.mk 'TOOLS_COMPOSE=docker compose --env-file /dev/null --project-name mb4129-run-5df35875a275-tvvqmmb5-final-05 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-129/run_5df35875a275.TvVQMMB5/stand.yaml' 'RUN=docker compose --env-file /dev/null --project-name mb4129-run-5df35875a275-tvvqmmb5-final-05 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-129/run_5df35875a275.TvVQMMB5/stand.yaml run --rm --no-deps -T tools' mb4-contracts-build mb4-api-build",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-129/run_5df35875a275.TvVQMMB5/final-05/logs/build.log",
+        "sha256": "5ed0fa0eae8bf80991f80497b3c83625b90d239390184c4d5f87ed6772286889"
+      }
+    },
+    {
+      "command": "make -j1 --no-print-directory -C /home/vladimir/Documents/MessageBoxV4+/prog SHELL=/bin/sh -f Makefile -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-129/run_5df35875a275.TvVQMMB5/checks.mk 'TOOLS_COMPOSE=docker compose --env-file /dev/null --project-name mb4129-run-5df35875a275-tvvqmmb5-final-05 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-129/run_5df35875a275.TvVQMMB5/stand.yaml' 'RUN=docker compose --env-file /dev/null --project-name mb4129-run-5df35875a275-tvvqmmb5-final-05 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-129/run_5df35875a275.TvVQMMB5/stand.yaml run --rm --no-deps -T tools' mb4129-bootstrap",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-129/run_5df35875a275.TvVQMMB5/final-05/logs/bootstrap.log",
+        "sha256": "09da74b75f8116dc2766f061b8c4041ead4f5abd451ca606f4457ef769683423"
+      }
+    },
+    {
+      "command": "docker compose --env-file /dev/null --project-name mb4129-run-5df35875a275-tvvqmmb5-final-05 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-129/run_5df35875a275.TvVQMMB5/stand.yaml exec -T db psql -X -p 15433 -U mb4_fixture_admin -d mb4_synthetic_verify -v ON_ERROR_STOP=1 -qc 'DROP SCHEMA identity, media, realtime RESTRICT'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-129/run_5df35875a275.TvVQMMB5/final-05/logs/empty-bootstrap-schemas.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "command": "make -j1 --no-print-directory -C /home/vladimir/Documents/MessageBoxV4+/prog SHELL=/bin/sh -f Makefile -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-129/run_5df35875a275.TvVQMMB5/checks.mk 'TOOLS_COMPOSE=docker compose --env-file /dev/null --project-name mb4129-run-5df35875a275-tvvqmmb5-final-05 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-129/run_5df35875a275.TvVQMMB5/stand.yaml' 'RUN=docker compose --env-file /dev/null --project-name mb4129-run-5df35875a275-tvvqmmb5-final-05 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-129/run_5df35875a275.TvVQMMB5/stand.yaml run --rm --no-deps -T tools' mb4-call-db-migrate",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-129/run_5df35875a275.TvVQMMB5/final-05/logs/migrate.log",
+        "sha256": "3e281cee2e40dba23af71b7483c483f4b6eb46bd76702c5715c5f5f0f4401d7d"
+      }
+    },
+    {
+      "command": "make -j1 --no-print-directory -C /home/vladimir/Documents/MessageBoxV4+/prog SHELL=/bin/sh -f Makefile -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-129/run_5df35875a275.TvVQMMB5/checks.mk 'TOOLS_COMPOSE=docker compose --env-file /dev/null --project-name mb4129-run-5df35875a275-tvvqmmb5-final-05 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-129/run_5df35875a275.TvVQMMB5/stand.yaml' 'RUN=docker compose --env-file /dev/null --project-name mb4129-run-5df35875a275-tvvqmmb5-final-05 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-129/run_5df35875a275.TvVQMMB5/stand.yaml run --rm --no-deps -T tools' mb4129-probe",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-129/run_5df35875a275.TvVQMMB5/final-05/logs/probe.log",
+        "sha256": "2636e3e19906a27e29b56c947aba9e7475015dfe82d9f1852dfce14b266d3017"
+      }
+    },
+    {
+      "command": "make -j1 --no-print-directory -C /home/vladimir/Documents/MessageBoxV4+/prog SHELL=/bin/sh -f Makefile -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-129/run_5df35875a275.TvVQMMB5/checks.mk 'TOOLS_COMPOSE=docker compose --env-file /dev/null --project-name mb4129-run-5df35875a275-tvvqmmb5-final-05 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-129/run_5df35875a275.TvVQMMB5/stand.yaml' 'RUN=docker compose --env-file /dev/null --project-name mb4129-run-5df35875a275-tvvqmmb5-final-05 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-129/run_5df35875a275.TvVQMMB5/stand.yaml run --rm --no-deps -T tools' mb4129-scope",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-129/run_5df35875a275.TvVQMMB5/final-05/logs/scope.log",
+        "sha256": "2e53e1b9dd41a26ad13bed2a135f11c7f060d669ba04a2a00f0b749963d930df"
+      }
+    },
+    {
+      "command": "make -j1 --no-print-directory -C /home/vladimir/Documents/MessageBoxV4+/prog SHELL=/bin/sh -f Makefile -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-129/run_5df35875a275.TvVQMMB5/checks.mk 'TOOLS_COMPOSE=docker compose --env-file /dev/null --project-name mb4129-run-5df35875a275-tvvqmmb5-final-05 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-129/run_5df35875a275.TvVQMMB5/stand.yaml' 'RUN=docker compose --env-file /dev/null --project-name mb4129-run-5df35875a275-tvvqmmb5-final-05 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-129/run_5df35875a275.TvVQMMB5/stand.yaml run --rm --no-deps -T tools' mb4129-d03",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-129/run_5df35875a275.TvVQMMB5/final-05/logs/d03.log",
+        "sha256": "8a5afd02e10cd87255b3dea37ff7097202d222bad48986339ea2c09f21712ff7"
+      }
+    },
+    {
+      "command": "make -j1 --no-print-directory -C /home/vladimir/Documents/MessageBoxV4+/prog SHELL=/bin/sh -f Makefile -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-129/run_5df35875a275.TvVQMMB5/checks.mk 'TOOLS_COMPOSE=docker compose --env-file /dev/null --project-name mb4129-run-5df35875a275-tvvqmmb5-final-05 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-129/run_5df35875a275.TvVQMMB5/stand.yaml' 'RUN=docker compose --env-file /dev/null --project-name mb4129-run-5df35875a275-tvvqmmb5-final-05 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-129/run_5df35875a275.TvVQMMB5/stand.yaml run --rm --no-deps -T tools' mb4129-test-types",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-129/run_5df35875a275.TvVQMMB5/final-05/logs/test-types.log",
+        "sha256": "9a705c4bbbb513ac7b0747e63df24a2a5cdc09d80abe0c0ea02eab737d08385a"
+      }
+    },
+    {
+      "command": "make -j1 --no-print-directory -C /home/vladimir/Documents/MessageBoxV4+/prog SHELL=/bin/sh -f Makefile -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-129/run_5df35875a275.TvVQMMB5/checks.mk 'TOOLS_COMPOSE=docker compose --env-file /dev/null --project-name mb4129-run-5df35875a275-tvvqmmb5-final-05 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-129/run_5df35875a275.TvVQMMB5/stand.yaml' 'RUN=docker compose --env-file /dev/null --project-name mb4129-run-5df35875a275-tvvqmmb5-final-05 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-129/run_5df35875a275.TvVQMMB5/stand.yaml run --rm --no-deps -T tools' check",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-129/run_5df35875a275.TvVQMMB5/final-05/logs/quality.log",
+        "sha256": "08bd30bf039ca9e6ac00198db4a200b78b2a00cb1f8e0467b2086f8745377135"
+      }
+    },
+    {
+      "command": "sha256sum -c /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-129/run_5df35875a275.TvVQMMB5/final-05/published.sha256",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-129/run_5df35875a275.TvVQMMB5/final-05/logs/published-sha.log",
+        "sha256": "cd2aecb075fb71d20597b7330bb09e10d860ba590807998544acafba266af06b"
+      }
+    },
+    {
+      "command": "docker compose --env-file /dev/null --project-name mb4129-run-5df35875a275-tvvqmmb5-final-05 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-129/run_5df35875a275.TvVQMMB5/stand.yaml down --volumes",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-129/run_5df35875a275.TvVQMMB5/final-05/logs/down.log",
+        "sha256": "8f19580d50cd3b22adea2403fdeb4fef419ac658e3f5b365add7774df582fcf4"
+      }
+    }
+  ],
+  "verifiedPaths": [
+    {
+      "path": "prog/apps/api/src/modules/access/domain/integration-scope.ts",
+      "sha256": "08dbe7bec6cc0ea4bd8b57c46e77bb1242010272782cbc7f69fbfd98c2d55f3f"
+    },
+    {
+      "path": "prog/apps/api/src/modules/access/application/integration-scope.ts",
+      "sha256": "047a498b86ddc07efb633b48ec4dcf36781d51526fe27c8e87353f05b0d060ac"
+    },
+    {
+      "path": "prog/apps/api/src/modules/access/infrastructure/integration-scope.adapter.ts",
+      "sha256": "b251a02635e71cf293d93c8da4291aa1cdf6c43b881defa8e7cd40dab5ee7283"
+    },
+    {
+      "path": "prog/apps/api/src/modules/integrations/domain/dialog-embed-api.ts",
+      "sha256": "d09daaacfcf416bf39308b0cea95d1b35bd5635123c4e2fb9c380af8c7ad70f6"
+    },
+    {
+      "path": "prog/apps/api/src/modules/integrations/application/dialog-embed-api.port.ts",
+      "sha256": "ad04b9955f7eb682497b76da3763b9b8f6a2f71def799af225e17270b76b1f0d"
+    },
+    {
+      "path": "prog/apps/api/test/integration/integration-scope.spec.ts",
+      "sha256": "6df82b2485a5ecf64725b8812dd759604cf2be1a70aad5b600cd5c8b9ff86cdc"
+    },
+    {
+      "path": "prog/apps/api/src/modules/integrations/infrastructure/dialog-embed-api-adapter.ts",
+      "sha256": "2267a59b0bd3e77b86a5e55ab81088491c424487a22e7541f008ee253f7b60af"
+    },
+    {
+      "path": "prog/apps/api/src/modules/integrations/application/dialog-embed-api.ts",
+      "sha256": "f9cf755f90f12904636ecff0c34d60983c2766f3f2f40244091733a560d92c27"
+    }
+  ],
+  "handoff": {
+    "path": "prog/.cache/messagebox-v4/MB4-129/orca-run_5df35875a275-handoff.json",
+    "sha256": "54106f8424dec6e514876923dd4244b9f6a97432d0493987835c514604f67c56"
+  },
+  "liveChecks": "owner"
+}

@@ -1,0 +1,329 @@
+{
+  "task": "MB4-110",
+  "status": "done",
+  "taskDone": true,
+  "recordedAt": "2026-12-02T23:51:22.578411+00:00",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "worker": {
+    "terminal": "term_2673c509-8739-4e92-b7f7-3c5c98730fec",
+    "model": "gpt-6.2-astra",
+    "reasoning": "max",
+    "transport": "local native Orca terminal API",
+    "run": "run_bb9c93cf1779"
+  },
+  "result": "API собран с закреплённым ws 8.23.0. На одном образе дважды прошли 25 сценариев D05 и 10 проверок PostgreSQL, включая повтор после загрузки OCI-архива.",
+  "workerReport": {
+    "path": "prog/.cache/messagebox-v4/MB4-110/receipt.json",
+    "sha256": "57975720170411dfade069ddadde5f785118ad0c1f12bd6cdc12eb8f0d92562f"
+  },
+  "verification": [
+    {
+      "command": "python3 prog/.cache/messagebox-v4/MB4-110/source.py snapshot run-01",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-110/run-01/source.log",
+        "sha256": "c841954a846bbac432e912a341089dc657c7bd8c907e550117011a7a31a937c4"
+      }
+    },
+    {
+      "command": "docker build --progress=plain --network=host --platform=linux/amd64 --iidfile prog/.cache/messagebox-v4/MB4-110/run-01/api.iid -f prog/.cache/messagebox-v4/MB4-110/run-01/context/apps/api/Dockerfile -t mb4-110-api:run-01 prog/.cache/messagebox-v4/MB4-110/run-01/context",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-110/run-01/docker-build.log",
+        "sha256": "98c5c54b95d520c3ede4269896f344aa7cd4f1a798739d8d3ed5b0e426ecbe84"
+      }
+    },
+    {
+      "command": "/bin/sh prog/.cache/messagebox-v4/MB4-110/quality.sh run-01",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-110/run-01/quality.log",
+        "sha256": "d9d8cd8106062adbb80464a3138b601d0ecafda345ff17b3ae620bb7f49e2496"
+      }
+    },
+    {
+      "command": "python3 prog/.cache/messagebox-v4/MB4-110/pg-image.py run-01",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-110/run-01/pg-image.log",
+        "sha256": "fa36c1d73c628f87e3709331352038a064f595ed38f82724c94f3012884933c8"
+      }
+    },
+    {
+      "command": "make -C prog SHELL=/bin/sh mb4-api-image-verify MB4_API_IMAGE=sha256:ca3f07073022706faaa66ac9e1324d59f76a2e7b2e4722e2a36c631e4310493d",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-110/run-01/runtime-layout.log",
+        "sha256": "b7791b2219a3dd479f55fa9a8dc4ec8909a32bb96593a42d3ff7a002a4e1706a"
+      }
+    },
+    {
+      "command": "docker image save -o prog/.cache/messagebox-v4/MB4-110/run-01/api.oci.tar mb4-110-api:run-01",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-110/run-01/save-image.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "command": "docker run --rm --init --pull=never --network none --read-only --label mb4.task=MB4-110 -v /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-110/imports.mjs:/app/mb4-110-imports.mjs:ro -v /home/vladimir/Documents/MessageBoxV4+/prog/pnpm-lock.yaml:/evidence/pnpm-lock.yaml:ro -e MB4_LOCK_SHA=76ef45e2d650f0fbf0141393db8b98f50bb327669699f8d11f6b4f2b9fbdfdcf --entrypoint node sha256:ca3f07073022706faaa66ac9e1324d59f76a2e7b2e4722e2a36c631e4310493d /app/mb4-110-imports.mjs",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-110/run-01/runtime-imports.log",
+        "sha256": "6dacf63c314b41274e6ad326dcdc641b7e6c1503df9be06e625b8a13936e33ce"
+      }
+    },
+    {
+      "command": "/bin/sh prog/.cache/messagebox-v4/MB4-110/verify-d05.sh run-01 d05a",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-110/run-01/d05.log",
+        "sha256": "3aad95098a0dfc795d140bfbc494b4e9a1329de687ada57627767353b8c28296"
+      }
+    },
+    {
+      "command": "docker compose --env-file /dev/null --project-name mb4-110-run-01-d05a -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-110/fixture.compose.yaml up -d --wait --wait-timeout 60 --no-build db",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-110/run-01/d05a-up.log",
+        "sha256": "5163cbc8a7a53abbc2c80801a7058289f60588bb5cdd0073be27a8910aea601a"
+      }
+    },
+    {
+      "command": "docker compose --env-file /dev/null --project-name mb4-110-run-01-d05a -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-110/fixture.compose.yaml run --rm --no-deps -T tools node scripts/database/bootstrap-roles.mjs",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-110/run-01/d05a-bootstrap.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "command": "make -C /home/vladimir/Documents/MessageBoxV4+/prog SHELL=/bin/sh 'TOOLS_COMPOSE=docker compose --env-file /dev/null --project-name mb4-110-run-01-d05a -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-110/fixture.compose.yaml' mb4-call-db-migrate",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-110/run-01/d05a-migrate.log",
+        "sha256": "b9bb3926ef4ce648c85867e13562368699808f719c628ab4be7c9d40d923b436"
+      }
+    },
+    {
+      "command": "docker start -a c3ceb634cdba0043a383a7b53af9051a49013e4834d897db93392ababdf83e94",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-110/run-01/d05a-ingress.log",
+        "sha256": "3f28ae8688b27c7e7adbedb21253a7a346adeca0a4b8ca576e4f547dbc18f3ca"
+      }
+    },
+    {
+      "command": "python3 prog/.cache/messagebox-v4/MB4-110/verify-image.py run-01",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-110/run-01/oci-bytes.log",
+        "sha256": "970266231df88841c2fb672a7340f9a863e279e27e57858c9be3fd036a1aa42c"
+      }
+    },
+    {
+      "command": "docker compose --env-file /dev/null --project-name mb4-110-run-01-d05a -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-110/fixture.compose.yaml run --rm --no-deps -T tools pnpm exec vitest run --project api --maxWorkers=1 --passWithNoTests=false --allowOnly=false --reporter verbose apps/api/test/integration/call-media-postgres.spec.ts",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-110/run-01/d05a-cas.log",
+        "sha256": "918cdc2b4cdfefce7103d8c6e361f00150c8b6847c66329678b090d27c9ddcfd"
+      }
+    },
+    {
+      "command": "python3 prog/.cache/messagebox-v4/MB4-110/source.py verify run-01",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-110/run-01/published-inputs.log",
+        "sha256": "f30c0b3d5bd154470b99020467502cb1d96ec1e7387a805a2c76ff8f86a33a4e"
+      }
+    },
+    {
+      "command": "/bin/sh prog/.cache/messagebox-v4/MB4-110/replay.sh d05b",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-110/run-01/archive-replay.log",
+        "sha256": "97738399a437c9c1102a9698372340afbdca6131226521e5b2336e7a772d0e9c"
+      }
+    },
+    {
+      "command": "docker compose --env-file /dev/null --project-name mb4-110-run-01-d05b -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-110/fixture.compose.yaml up -d --wait --wait-timeout 60 --no-build db",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-110/run-01/d05b-up.log",
+        "sha256": "5cd4ebf25e67d3d237e8dec8b08d382bb8912648ba176b1d2cf1508d58e0491e"
+      }
+    },
+    {
+      "command": "docker compose --env-file /dev/null --project-name mb4-110-run-01-d05b -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-110/fixture.compose.yaml run --rm --no-deps -T tools node scripts/database/bootstrap-roles.mjs",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-110/run-01/d05b-bootstrap.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "command": "make -C /home/vladimir/Documents/MessageBoxV4+/prog SHELL=/bin/sh 'TOOLS_COMPOSE=docker compose --env-file /dev/null --project-name mb4-110-run-01-d05b -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-110/fixture.compose.yaml' mb4-call-db-migrate",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-110/run-01/d05b-migrate.log",
+        "sha256": "73b4808fc0c6b7a629c21def0517fd4540ca90c4de869c58bbfac05c03b75422"
+      }
+    },
+    {
+      "command": "docker start -a 3bb7cf42d26551e2bff541f37b8158aa876ba046052333307648b728e40e9be1",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-110/run-01/d05b-ingress.log",
+        "sha256": "3f28ae8688b27c7e7adbedb21253a7a346adeca0a4b8ca576e4f547dbc18f3ca"
+      }
+    },
+    {
+      "command": "docker compose --env-file /dev/null --project-name mb4-110-run-01-d05b -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-110/fixture.compose.yaml run --rm --no-deps -T tools pnpm exec vitest run --project api --maxWorkers=1 --passWithNoTests=false --allowOnly=false --reporter verbose apps/api/test/integration/call-media-postgres.spec.ts",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-110/run-01/d05b-cas.log",
+        "sha256": "85650815233e688f3650a7b46f420d2d2c3b852c9baf6753cd4558ba75c860e4"
+      }
+    },
+    {
+      "command": "python3 prog/.cache/messagebox-v4/MB4-110/self-review.py",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-110/run-01/self-review.log",
+        "sha256": "e9e51684a4e90d3d0809d542790f78ca70a890468adf7c61cdbd5b6004dbe7c9"
+      }
+    },
+    {
+      "command": "docker image rm mb4-110-pg:run-01",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-110/run-01/release-pg-tag.log",
+        "sha256": "f201bf605175c796aa3be08f0be595a8b71b0979badfe5d3a729b83e2b778406"
+      }
+    }
+  ],
+  "verifiedPaths": [
+    {
+      "path": "prog/pnpm-lock.yaml",
+      "sha256": "76ef45e2d650f0fbf0141393db8b98f50bb327669699f8d11f6b4f2b9fbdfdcf"
+    },
+    {
+      "path": "prog/pnpm-workspace.yaml",
+      "sha256": "1111eb8d549f01181136f4f87973c8154f8fdb0c102cd96859de1c963b9f8ca5"
+    },
+    {
+      "path": "prog/package.json",
+      "sha256": "9341fdf7d31da9fb69d9d76a5146db8e6f1b9c31e27f27e9bb23a677e51f5553"
+    },
+    {
+      "path": "prog/apps/api/package.json",
+      "sha256": "b480e40cead21c9cfc300b9ad2977553884021e16fc1ce6a8e037274d4a76722"
+    },
+    {
+      "path": "prog/apps/api/Dockerfile",
+      "sha256": "d20e815a1bb35c5117f94c3aaedf6cef2db68cb19b46793c9f362197f1e00dd7"
+    },
+    {
+      "path": "prog/.dockerignore",
+      "sha256": "1ab19d0c11e69edbd5d93c0898aa8941452c362142d911b0324e1c06ebe83006"
+    },
+    {
+      "path": "prog/docker/install-trixie-security.sh",
+      "sha256": "1b4dae4385c9e3f135fefc0a03a0b24c5d43d8f3df243fad1ec1ff794b6c78c4"
+    },
+    {
+      "path": "prog/Makefile",
+      "sha256": "a4cba8cb103b5530686811d8265358b93a8c22ec2bfef5c75aee501eeed8a959"
+    },
+    {
+      "path": "prog/apps/api/src/modules/calls/application/call-media.ts",
+      "sha256": "d3f4926a986a246b1d9e88e9df62200bbec375635e074b011c32fb5c627212a6"
+    },
+    {
+      "path": "prog/apps/api/src/modules/calls/application/call-media-ingress.ts",
+      "sha256": "be39b2417d7588bd709bc731e99d85efe5e3d23221df7cfe33f61104494c5b7c"
+    },
+    {
+      "path": "prog/apps/api/src/modules/calls/call-media-websocket.ts",
+      "sha256": "c9fe9484d1a2ad575beba762f7dc4e189bf7228b5cd6cf166618913501630d2d"
+    },
+    {
+      "path": "prog/apps/api/src/modules/calls/presentation/call-media.controller.ts",
+      "sha256": "d045a3e6deaa82f5f2ecc41a8cb51e58ff7a3ba590c5e9e2b0f47e1c81e5ccb6"
+    },
+    {
+      "path": "prog/apps/api/src/modules/calls/presentation/call-media-upgrade.ts",
+      "sha256": "ad3ddedff83a59d22fa49a25913071433838ab174ea70d70ee83b439285927be"
+    },
+    {
+      "path": "prog/apps/api/src/modules/calls/presentation/call-media-websocket.ts",
+      "sha256": "636e1a21cc0f56538f01f2fbf6ccdde7ef401b80fba08eb1109c531ef71c1895"
+    },
+    {
+      "path": "prog/apps/api/src/modules/calls/infrastructure/private-call-media-leg.ts",
+      "sha256": "41bfab041b007507d8c1df523b41103f691afb029b15eb03776e1e6431610ac7"
+    },
+    {
+      "path": "prog/apps/api/test/fixtures/call-media-ingress.mjs",
+      "sha256": "acef3cbde11414813ebb90122d7095b84d6a8545b311a9b4861899bfd3743967"
+    },
+    {
+      "path": "prog/apps/api/test/fixtures/call-media-native-fixture.mjs",
+      "sha256": "a1d4709fad9dd8c07da4f9b6e12c40f041af2e6a1a1eaea6f2a5a3df773b0512"
+    },
+    {
+      "path": "prog/apps/api/test/fixtures/call-media-ws-cases.mjs",
+      "sha256": "d114dc027d43745bc39c11eadd5bd581dca82cf8ad4cc82e870284a2657ca0fb"
+    },
+    {
+      "path": "prog/apps/api/test/integration/call-media-postgres.spec.ts",
+      "sha256": "9b0af8c9e34b7eaa90ea07d416911da3e31523673054616c0fb14956c2a58fe7"
+    },
+    {
+      "path": "prog/scripts/database/bootstrap-roles.mjs",
+      "sha256": "16d1181e0a2495ac47bb2519bf55000a5caa97ce967424ebb62e76e0e26a67c9"
+    },
+    {
+      "path": "prog/scripts/database/migrate.mjs",
+      "sha256": "63f8b4f533689521a94956541d945fb15cec2f18543d553a1b76c43d69baa6e9"
+    },
+    {
+      "path": "prog/scripts/database/security-inventory.json",
+      "sha256": "5668b393daafa5cb04f3f34da3a3ef8efcb08505189fb7c7693bcdfe2dd9116a"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-020/generated-batch-107_001.json",
+      "sha256": "013b622935166b1d4fd46e6c7c0b53915b19bec85a580bbf239552cde16b144b"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-009-d09-local-development-done-20261203.json",
+      "sha256": "fbbc09d3b751dade24531be7e2e271131b8b2c3e6c40cae3a1abfde311fa64c3"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-064-full-card-d05-native-admission-20261202.json",
+      "sha256": "1a8d0439e90355caff8cec62afe00c9cea6a21c60e69ee94193b86af5c1d3275"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/decision-records/dependency-versions.md",
+      "sha256": "a137f1b147987533838cbf602728df1ce286d5092fb8fbe2ff0478a0991d5628"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-110/run-01/api-source.json",
+      "sha256": "e32b8d6e2ae0b0fa583c74b4b028e25466eb7d1a8569739b0d303c7300c9f38c"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-110/run-01/image.json",
+      "sha256": "7508d8a1130041fec8bd2603b08ec625d0c2e909a55f56c6a9d3f60785ee05af"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-110/run-01/api.oci.tar",
+      "sha256": "b80704c6888f3a7f5b80da7dbf3867fd99b5b84c334bffdd317417b91c943e1e"
+    }
+  ],
+  "handoff": {
+    "path": "prog/.cache/messagebox-v4/MB4-110/orca-run_bb9c93cf1779-handoff.json",
+    "sha256": "119e55986cb40bcfe232af007123b178402d65a609e43c2946081930d5a42c84"
+  },
+  "liveChecks": "owner"
+}

@@ -1,0 +1,241 @@
+{
+  "task": "MB4-127",
+  "status": "blocked",
+  "taskDone": false,
+  "recordedAt": "2026-12-03T12:38:19.243690+00:00",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "worker": {
+    "terminal": "term_32036a72-ffa2-4c49-a187-bc55a51bddbc",
+    "model": "gpt-6.2-astra",
+    "reasoning": "max",
+    "run": "run_5df35875a275",
+    "transport": "local native Orca terminal API"
+  },
+  "result": "Источник Telegram подтвердил новое создание после среза. Штатный poll и restrictive RLS действующей схемы удерживают удалённый диалог. Для следующей штатной миграции нужны три точечных файла общего журнала и инвентаря MB4-020.",
+  "workerReport": {
+    "path": "prog/.cache/messagebox-v4/MB4-127/run_5df35875a275/receipt.json",
+    "sha256": "842ff169ccc960bca641495f82f5bc5b93fef4ad6ea0b1aacc2d45fa0fd96504"
+  },
+  "verification": [
+    {
+      "name": "prepare",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh prog/.cache/messagebox-v4/MB4-127/run_5df35875a275/bench.sh prepare > prog/.cache/messagebox-v4/MB4-127/run_5df35875a275/logs/prepare.log 2>&1'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-127/run_5df35875a275/logs/prepare.log",
+        "sha256": "efa77d4c4d40609b8d0d2feaa4520230fdd1bee0126d9856ca2fa94103c00b01"
+      },
+      "observation": "Изолированное рабочее дерево собрано из опубликованных файлов."
+    },
+    {
+      "name": "db",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh prog/.cache/messagebox-v4/MB4-127/run_5df35875a275/bench.sh db > prog/.cache/messagebox-v4/MB4-127/run_5df35875a275/logs/db.log 2>&1'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-127/run_5df35875a275/logs/db.log",
+        "sha256": "0dd5b8b44651d586837b5872747b1257e17c86e87972245aa75ae3251d62b944"
+      },
+      "observation": "Чистый PostgreSQL, штатный bootstrap и RLS-верификатор для опубликованной 111_001."
+    },
+    {
+      "name": "build",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh prog/.cache/messagebox-v4/MB4-127/run_5df35875a275/bench.sh build > prog/.cache/messagebox-v4/MB4-127/run_5df35875a275/logs/build.log 2>&1'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-127/run_5df35875a275/logs/build.log",
+        "sha256": "d847fc5c7cc8302b9c3ce9fc29649cf29ec52df7690ab603279c504d5ef51223"
+      },
+      "observation": "Собраны контракты и API для штатного HTTP."
+    },
+    {
+      "name": "native-up",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh prog/.cache/messagebox-v4/MB4-127/run_5df35875a275/bench.sh native-up > prog/.cache/messagebox-v4/MB4-127/run_5df35875a275/logs/native-up.log 2>&1'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-127/run_5df35875a275/logs/native-up.log",
+        "sha256": "89df71b3768975511f065e10dee9d7faf33e210671aaae65a5274694c9542871"
+      },
+      "observation": "Синтетический Telegram на закреплённом образе в пространстве сети собственной БД."
+    },
+    {
+      "name": "proof",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh prog/.cache/messagebox-v4/MB4-127/run_5df35875a275/bench.sh proof > prog/.cache/messagebox-v4/MB4-127/run_5df35875a275/logs/proof.log 2>&1'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-127/run_5df35875a275/logs/proof.log",
+        "sha256": "5a5a428f5eb7f3e2aa42b98aeb1ac81b51cc1a8a14470979759dbc7a32b5c57b"
+      },
+      "observation": "Исходный закрытый harness MB4-125. PTS, исходное TL, повтор, пропуск, восстановление соединения и подмена epoch проверены источником. Штатный потребитель отвергает создание."
+    },
+    {
+      "name": "regression",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh prog/.cache/messagebox-v4/MB4-127/run_5df35875a275/bench.sh matrix regression > prog/.cache/messagebox-v4/MB4-127/run_5df35875a275/logs/regression.log 2>&1'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-127/run_5df35875a275/logs/regression.log",
+        "sha256": "db4db5868f5858c03c6e8794977a38ccc499cd1be2c4fed0d48337bc820c7bc6"
+      },
+      "observation": "Штатный purge, откат, потерянный ответ, outbox, повтор очистки Media, исторический replay и FORCE RLS исходной схемы."
+    },
+    {
+      "name": "max",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh prog/.cache/messagebox-v4/MB4-127/run_5df35875a275/bench.sh matrix max > prog/.cache/messagebox-v4/MB4-127/run_5df35875a275/logs/max.log 2>&1'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-127/run_5df35875a275/logs/max.log",
+        "sha256": "48fe8fe6c408c361ec4888fb8e091997e25aa01eff1077d5fbf55552d15e1548"
+      },
+      "observation": "После purge непроверенный порядок сохраняет границу и checkpoint."
+    },
+    {
+      "name": "whatsapp",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh prog/.cache/messagebox-v4/MB4-127/run_5df35875a275/bench.sh matrix whatsapp > prog/.cache/messagebox-v4/MB4-127/run_5df35875a275/logs/whatsapp.log 2>&1'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-127/run_5df35875a275/logs/whatsapp.log",
+        "sha256": "930f646af32ae22f8524b8bd1e5cbd98c62f1f7ecc8199ad7120dcd52b98a3f2"
+      },
+      "observation": "После purge непроверенный порядок сохраняет границу и checkpoint."
+    },
+    {
+      "name": "check-02",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh prog/.cache/messagebox-v4/MB4-127/run_5df35875a275/bench.sh check > prog/.cache/messagebox-v4/MB4-127/run_5df35875a275/logs/check-02.log 2>&1'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-127/run_5df35875a275/logs/check-02.log",
+        "sha256": "7947b84320257fea00915711428deba5e7eca69baf8b1c96e238e8c6f1478c64"
+      },
+      "observation": "Финальный make check опубликованной версии прошёл. Включает typecheck и ESLint."
+    },
+    {
+      "name": "baseline-generation",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh prog/.cache/messagebox-v4/MB4-127/run_5df35875a275/bench.sh baseline-generation > prog/.cache/messagebox-v4/MB4-127/run_5df35875a275/logs/baseline-generation.log 2>&1'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-127/run_5df35875a275/logs/baseline-generation.log",
+        "sha256": "1db2c55405348c2eca877302a8629517f4d8f2cc0dc1dd6076210d05938ca741"
+      },
+      "observation": "mb4-call-db-generate с исходными байтами подтвердил прежнюю квитанцию."
+    },
+    {
+      "name": "generation-probe",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh prog/.cache/messagebox-v4/MB4-127/run_5df35875a275/bench.sh generation-probe > prog/.cache/messagebox-v4/MB4-127/run_5df35875a275/logs/generation-probe.log 2>&1'",
+      "exitCode": 2,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-127/run_5df35875a275/logs/generation-probe.log",
+        "sha256": "bf7c7b5ec2453bc1ff01f87a5264e89709b93df7210439cf73f8f9c151fbbe56"
+      },
+      "observation": "Ожидаемый отказ в диагностической проекции заголовка следующей партии. Не найден архив инвентаря security-inventory-111_001.json. Код возврата Make сохранён."
+    },
+    {
+      "name": "migration-probe",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh prog/.cache/messagebox-v4/MB4-127/run_5df35875a275/bench.sh migration-probe > prog/.cache/messagebox-v4/MB4-127/run_5df35875a275/logs/migration-probe.log 2>&1'",
+      "exitCode": 2,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-127/run_5df35875a275/logs/migration-probe.log",
+        "sha256": "95faa4023cc30cf39ae2e8541b20d7270e59d8707488a1ef7b3553d7a05d8ccd"
+      },
+      "observation": "Ожидаемый отказ в той же проекции. До обращения к PostgreSQL верификатор читает generated-batch-127_001.json из фиксированного каталога MB4-020."
+    },
+    {
+      "name": "policy-probe",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh prog/.cache/messagebox-v4/MB4-127/run_5df35875a275/bench.sh policy-probe > prog/.cache/messagebox-v4/MB4-127/run_5df35875a275/logs/policy-probe.log 2>&1'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-127/run_5df35875a275/logs/policy-probe.log",
+        "sha256": "cc852d88c0b62bf15bc984b809dab893d0d9d1f004560468676998cc9cedf4bd"
+      },
+      "observation": "Тот же закрытый harness с двумя дополнительными наблюдениями. Revalidate подтвердил объект для актуальной границы 8. Для того же tenant, route и ID, которого нет в tombstones, mb4_runtime получил 42501 на inbound/live INSERT. HTTP poll вернул 409."
+    },
+    {
+      "name": "stand",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make --no-print-directory -sf prog/.cache/messagebox-v4/MB4-127/run_5df35875a275/bench.mk SHELL=/bin/sh stand-facts > prog/.cache/messagebox-v4/MB4-127/run_5df35875a275/logs/stand.log 2>&1'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-127/run_5df35875a275/logs/stand.log",
+        "sha256": "408a5086761655dabefb98a5e7795fdf7afb3324a2ec0cd8a7da9f26b7d507ae"
+      },
+      "observation": "Два контейнера MB4-127, loopback-only, ноль опубликованных портов."
+    },
+    {
+      "name": "self-review",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -s --no-print-directory -f prog/.cache/messagebox-v4/MB4-127/run_5df35875a275/review.mk SHELL=/bin/sh self-review > prog/.cache/messagebox-v4/MB4-127/run_5df35875a275/self-review.json 2> prog/.cache/messagebox-v4/MB4-127/run_5df35875a275/logs/self-review.stderr'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-127/run_5df35875a275/self-review.json",
+        "sha256": "178a7ce1fa5a972b1efc8008e72c9213f278dc833affe1c5ceaa0c9159d20492"
+      },
+      "observation": "Побайтная сверка опубликованных исходников, SQL, снимков, ранее принятых квитанций и фактического резерва. Проверены условия всех диагностических наблюдений."
+    },
+    {
+      "name": "down",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh prog/.cache/messagebox-v4/MB4-127/run_5df35875a275/bench.sh down > prog/.cache/messagebox-v4/MB4-127/run_5df35875a275/logs/down.log 2>&1'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-127/run_5df35875a275/logs/down.log",
+        "sha256": "60cd91d1516b2114206fbacfec52d483c198109799336558174f848a7bff7f18"
+      },
+      "observation": "Остановлены собственные контейнеры."
+    },
+    {
+      "name": "empty",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -s --no-print-directory -f prog/.cache/messagebox-v4/MB4-127/run_5df35875a275/review.mk SHELL=/bin/sh empty > prog/.cache/messagebox-v4/MB4-127/run_5df35875a275/logs/empty.log 2>&1'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-127/run_5df35875a275/logs/empty.log",
+        "sha256": "99cdf9482d9785b2dda93dca98e7d44dec6e946aaabc049a2469a55ee1f2dd02"
+      },
+      "observation": "Остались ноль контейнеров, сетей и томов проекта этого стенда."
+    }
+  ],
+  "verifiedPaths": [],
+  "blockers": {
+    "owner": "Координатор очереди и общего резерва MB4-020",
+    "gatingOperation": "Публикация нового общего журнала и инвентаря с сохранением штатного mb4-call-db-migrate и проверяемого происхождения партии.",
+    "reason": "Даже подтверждённое приватным источником новое событие блокируется действующей restrictive-политикой messages_purge_replay_guard. Обойти её в Messaging без смены identity или ослабления D13 нельзя. Нужна следующая штатная миграция. Текущая квитанция 111_001 закрепляет SHA-256 всего _journal.json. Простая публикация нового журнала делает эту квитанцию неприменимой. Обычная генерация сохраняет снимок журнала, читает предыдущий инвентарь и выпускает новую квитанцию; RLS-верификатор принимает её из фиксированной области MB4-020.",
+    "diagnosticScope": "Для проверки выбора путей изменены только поля batch, previousReceipt и previousInventory в отдельном файле MB4-127, поданном контейнеру read-only. Выбран возможный номер 127_001. Это диагностика файлового протокола до генерации, а не сгенерированная миграция.",
+    "currentPriorInventory": {
+      "path": "prog/scripts/database/security-inventory.json",
+      "sha256": "29d97312ebadd07f9dd69d738ce52ae7149b8112efbd45bd863b5d864631d073"
+    },
+    "stagedExactPriorInventory": {
+      "path": "prog/.cache/messagebox-v4/MB4-127/run_5df35875a275/preflight/security-inventory-111_001.json",
+      "sha256": "29d97312ebadd07f9dd69d738ce52ae7149b8112efbd45bd863b5d864631d073"
+    },
+    "priorJournal": {
+      "path": "prog/apps/api/drizzle/meta/_journal.json",
+      "sha256": "b93b5cc0e2e1f4428e8f7354c0d8b5f60918978963a784892b3a30bb57cc67a3"
+    },
+    "resolution": "Координатору закрепить в карточке и резерве три точечных имени ниже либо взять публикацию этих артефактов на себя. Сохранить точные байты инвентаря 111_001. После реализации сформировать снимок журнала и новую квитанцию штатным генератором в личном стенде, опубликовать новый общий журнал, инвентарь и сопровождающие артефакты вместе. Повторить проверку на чистой БД и обновление с 111_001, а затем полный HTTP/Telegram сценарий. Предыдущие квитанции сохраняются.",
+    "paths": [
+      {
+        "path": "prog/.cache/messagebox-v4/MB4-020/security-inventory-111_001.json",
+        "use": "Архив исходных байтов 111_001 для previousInventory; точная копия сохранена в папке этого запуска."
+      },
+      {
+        "path": "prog/.cache/messagebox-v4/MB4-020/journal-before-127_001.json",
+        "use": "Неизменяемый снимок общего журнала перед новой партией; generate.mjs создаёт его с wx."
+      },
+      {
+        "path": "prog/.cache/messagebox-v4/MB4-020/generated-batch-127_001.json",
+        "use": "Квитанция финальных SQL, снимков и журнала; migrate.mjs читает её до открытия БД. Даже при частной генерации для штатной проверки опубликованной версии нужна её публикация здесь."
+      }
+    ],
+    "priorPublishedExample": [
+      {
+        "path": "prog/.cache/messagebox-v4/MB4-020/generated-batch-111_001.json",
+        "sha256": "44254d6e2708918faf29609ed3c3485f671713b4b09d7927458d817299566c67"
+      },
+      {
+        "path": "prog/.cache/messagebox-v4/MB4-020/journal-before-111_001.json",
+        "sha256": "0d917f0033309b9167071123f3de5bb12a28023d8b2b55818df3e5e847a30bb0"
+      },
+      {
+        "path": "prog/.cache/messagebox-v4/MB4-020/security-inventory-107_001.json",
+        "sha256": "5668b393daafa5cb04f3f34da3a3ef8efcb08505189fb7c7693bcdfe2dd9116a"
+      }
+    ]
+  },
+  "liveChecks": "owner"
+}

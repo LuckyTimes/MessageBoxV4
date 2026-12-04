@@ -1,0 +1,403 @@
+{
+  "task": "MB4-125",
+  "status": "blocked",
+  "taskDone": false,
+  "recordedAt": "2026-12-03T12:16:16.892289+00:00",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "worker": {
+    "terminal": "term_9e8d1e12-b221-47cd-bb44-e94c723af793",
+    "model": "gpt-6.2-astra",
+    "reasoning": "max",
+    "run": "run_5df35875a275",
+    "transport": "local native Orca terminal API"
+  },
+  "result": "Telegram прошёл положительную проверку создания native ID после подтверждённой границы. Изолированный образ воспроизводим. Для MAX и WhatsApp нет подтверждённого источником порядка создания в обычных direct-диалогах.",
+  "workerReport": {
+    "path": "prog/.cache/messagebox-v4/MB4-125/run_5df35875a275-telegram-02/receipt.json",
+    "sha256": "55fae531d4bc914a0daae9365d3ac4aef70df70a7023c13df95bb892e4812da5"
+  },
+  "verification": [
+    {
+      "name": "Итоговая синтетическая приёмка",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh prog/.cache/messagebox-v4/MB4-125/run_5df35875a275-telegram-02/verify.sh published-01 > prog/.cache/messagebox-v4/MB4-125/run_5df35875a275-telegram-02/verify-published-01.log 2>&1'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-125/run_5df35875a275-telegram-02/verify-published-01.log",
+        "sha256": "ec8d04a4e46f825323b54397e51082921364bc30fd7d5749fcb5c485ce997b1c"
+      }
+    },
+    {
+      "name": "prepare",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && MB4125_STAND=published-01 /bin/sh prog/.cache/messagebox-v4/MB4-125/run_5df35875a275-telegram-02/bench.sh prepare'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-125/run_5df35875a275-telegram-02/published-01/logs/prepare.log",
+        "sha256": "efa77d4c4d40609b8d0d2feaa4520230fdd1bee0126d9856ca2fa94103c00b01"
+      }
+    },
+    {
+      "name": "source-before",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && MB4125_STAND=published-01 make -s --no-print-directory -f prog/.cache/messagebox-v4/MB4-125/run_5df35875a275-telegram-02/native.mk SHELL=/bin/sh OUT=/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-125/run_5df35875a275-telegram-02/published-01 snapshot'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-125/run_5df35875a275-telegram-02/published-01/logs/source-before.log",
+        "sha256": "9b54c5dd6650e84e8f9b06f2bc11e3aead0bdc814736cd9831fd511af8fbaca8"
+      }
+    },
+    {
+      "name": "image-build",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && MB4125_STAND=published-01 make -C prog --no-print-directory SHELL=/bin/sh MB4_PROVIDER_OUTPUT=/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-125/run_5df35875a275-telegram-02/published-01/oci mb4-provider-build-telegram'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-125/run_5df35875a275-telegram-02/published-01/logs/image-build.log",
+        "sha256": "0288e441de867f8d8a0eddab07261f65fdb5e6e9410cd148f9c7c1835a3eaa7f"
+      }
+    },
+    {
+      "name": "image-load",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && MB4125_STAND=published-01 make --no-print-directory -f prog/.cache/messagebox-v4/MB4-125/run_5df35875a275-telegram-02/native.mk SHELL=/bin/sh OUT=/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-125/run_5df35875a275-telegram-02/published-01 BUNDLE=/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-125/run_5df35875a275-telegram-02/published-01/oci image'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-125/run_5df35875a275-telegram-02/published-01/logs/image-load.log",
+        "sha256": "ad1df51fa12e877e8de10d85e4b3ed7a988d4610b34ecb5de362bbdb45722bac"
+      }
+    },
+    {
+      "name": "image-bytes",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && MB4125_STAND=published-01 make -s --no-print-directory -f prog/.cache/messagebox-v4/MB4-125/run_5df35875a275-telegram-02/native.mk SHELL=/bin/sh BUNDLE=/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-125/run_5df35875a275-telegram-02/published-01/oci image-bytes'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-125/run_5df35875a275-telegram-02/published-01/logs/image-bytes.log",
+        "sha256": "02b4843db32da4919285db829cf1f4d642ac0108ec5b9bdc7e65b07d9a1b005b"
+      }
+    },
+    {
+      "name": "network-gate",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && MB4125_STAND=published-01 make --no-print-directory -f prog/.cache/messagebox-v4/MB4-125/run_5df35875a275-telegram-02/native.mk SHELL=/bin/sh gate'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-125/run_5df35875a275-telegram-02/published-01/logs/network-gate.log",
+        "sha256": "18bbc7d3772cd54044bb0ae93d16e1040d0e731bfda4e0571eb882aed60d77fe"
+      }
+    },
+    {
+      "name": "api-build",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && MB4125_STAND=published-01 /bin/sh prog/.cache/messagebox-v4/MB4-125/run_5df35875a275-telegram-02/bench.sh build'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-125/run_5df35875a275-telegram-02/published-01/logs/api-build.log",
+        "sha256": "14ae1dc63081628a0d334865a84af044f048a390db46d12239a36a7a294dfe2e"
+      }
+    },
+    {
+      "name": "database",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && MB4125_STAND=published-01 /bin/sh prog/.cache/messagebox-v4/MB4-125/run_5df35875a275-telegram-02/bench.sh db'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-125/run_5df35875a275-telegram-02/published-01/logs/database.log",
+        "sha256": "f39e753e80e56db5e0b505bc878d6ed98649cb81461c1cefa63bed81d0a56f24"
+      }
+    },
+    {
+      "name": "native-up",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && MB4125_STAND=published-01 /bin/sh prog/.cache/messagebox-v4/MB4-125/run_5df35875a275-telegram-02/bench.sh native-up'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-125/run_5df35875a275-telegram-02/published-01/logs/native-up.log",
+        "sha256": "86ed6095d81b24ccd54d27c9b9f9412c14a41e6b56bd4af5309d4a70493db244"
+      }
+    },
+    {
+      "name": "telegram",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && MB4125_STAND=published-01 /bin/sh prog/.cache/messagebox-v4/MB4-125/run_5df35875a275-telegram-02/bench.sh proof'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-125/run_5df35875a275-telegram-02/published-01/logs/telegram.log",
+        "sha256": "878c8d80c1dc0308d631819acefb8d5dba57bc4a6fb1178db2a0b699327a316c"
+      }
+    },
+    {
+      "name": "max-protocol",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && MB4125_STAND=published-01 make --no-print-directory -f prog/.cache/messagebox-v4/MB4-125/run_5df35875a275-telegram-02/native.mk SHELL=/bin/sh OUT=/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-125/run_5df35875a275-telegram-02/published-01 max'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-125/run_5df35875a275-telegram-02/published-01/logs/max-protocol.log",
+        "sha256": "ef4f038542c698d9ca2b18a07ae2e9717aa63e67b85d3e1e0bf81c0b9954915c"
+      }
+    },
+    {
+      "name": "whatsapp-protocol",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && MB4125_STAND=published-01 make --no-print-directory -f prog/.cache/messagebox-v4/MB4-125/run_5df35875a275-telegram-02/native.mk SHELL=/bin/sh OUT=/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-125/run_5df35875a275-telegram-02/published-01 whatsapp'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-125/run_5df35875a275-telegram-02/published-01/logs/whatsapp-protocol.log",
+        "sha256": "b69b15f060dcf3a8cbf60f3d6cb54c32402df015a4db7d08ec981318a0e84843"
+      }
+    },
+    {
+      "name": "protocol-pins",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && MB4125_STAND=published-01 make -s --no-print-directory -f prog/.cache/messagebox-v4/MB4-125/run_5df35875a275-telegram-02/native.mk SHELL=/bin/sh pins'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-125/run_5df35875a275-telegram-02/published-01/logs/protocol-pins.log",
+        "sha256": "79181a697371c4cc234585220c6c78c0fdaae39b8b774382322084976b75988c"
+      }
+    },
+    {
+      "name": "max-messaging",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && MB4125_STAND=published-01 /bin/sh prog/.cache/messagebox-v4/MB4-125/run_5df35875a275-telegram-02/bench.sh matrix max'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-125/run_5df35875a275-telegram-02/published-01/logs/max-messaging.log",
+        "sha256": "b712f0b00cadaa8ea62ee8f2f37e3fb1064848cbd0386bc1227e76376eee00b4"
+      }
+    },
+    {
+      "name": "whatsapp-messaging",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && MB4125_STAND=published-01 /bin/sh prog/.cache/messagebox-v4/MB4-125/run_5df35875a275-telegram-02/bench.sh matrix whatsapp'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-125/run_5df35875a275-telegram-02/published-01/logs/whatsapp-messaging.log",
+        "sha256": "a244122ddaa5d8e5a2ab14a4b7c115b523da896d41a53e6c79e3543545f9f646"
+      }
+    },
+    {
+      "name": "purge-regression",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && MB4125_STAND=published-01 /bin/sh prog/.cache/messagebox-v4/MB4-125/run_5df35875a275-telegram-02/bench.sh matrix regression'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-125/run_5df35875a275-telegram-02/published-01/logs/purge-regression.log",
+        "sha256": "bdb3c6ad4f80d14998e90296f24bfcbc47b60e5ad47315d929e639dbff15d603"
+      }
+    },
+    {
+      "name": "creation-spec",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && MB4125_STAND=published-01 /bin/sh prog/.cache/messagebox-v4/MB4-125/run_5df35875a275-telegram-02/bench.sh test mb4125-published-01-order'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-125/run_5df35875a275-telegram-02/published-01/logs/creation-spec.log",
+        "sha256": "05b57dd0d43b1fc969dcd1d9ef490cc262b66f674ce86e18ea44bebf6343b8f5"
+      }
+    },
+    {
+      "name": "inbound-spec",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && MB4125_STAND=published-01 /bin/sh prog/.cache/messagebox-v4/MB4-125/run_5df35875a275-telegram-02/bench.sh test mb4125-published-01-inbound apps/api/src/modules/messaging/domain/inbound-ingest.spec.ts'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-125/run_5df35875a275-telegram-02/published-01/logs/inbound-spec.log",
+        "sha256": "e0c5301cdd87f257d22db5473ef51b47e9298873f98172e9d257c19d02b0a39a"
+      }
+    },
+    {
+      "name": "check",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && MB4125_STAND=published-01 /bin/sh prog/.cache/messagebox-v4/MB4-125/run_5df35875a275-telegram-02/bench.sh check'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-125/run_5df35875a275-telegram-02/published-01/logs/check.log",
+        "sha256": "bc0b4fda6774fe1424957c801a99b57828f641cf4c320e26cbcda706d82fcf71"
+      }
+    },
+    {
+      "name": "source-after",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && MB4125_STAND=published-01 make -s --no-print-directory -f prog/.cache/messagebox-v4/MB4-125/run_5df35875a275-telegram-02/native.mk SHELL=/bin/sh OUT=/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-125/run_5df35875a275-telegram-02/published-01 snapshot'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-125/run_5df35875a275-telegram-02/published-01/logs/source-after.log",
+        "sha256": "9b54c5dd6650e84e8f9b06f2bc11e3aead0bdc814736cd9831fd511af8fbaca8"
+      }
+    },
+    {
+      "name": "clean",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && MB4125_STAND=published-01 /bin/sh prog/.cache/messagebox-v4/MB4-125/run_5df35875a275-telegram-02/bench.sh down'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-125/run_5df35875a275-telegram-02/published-01/logs/clean.log",
+        "sha256": "1c7923455839e4bc212937a9c27edddfb5f6bd803a5698945c23a5a586ffe469"
+      }
+    },
+    {
+      "name": "Саморевью финального diff, источников, образа, проверок и предыдущих квитанций",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -s --no-print-directory -f prog/.cache/messagebox-v4/MB4-125/run_5df35875a275-telegram-02/native.mk SHELL=/bin/sh self-review > prog/.cache/messagebox-v4/MB4-125/run_5df35875a275-telegram-02/self-review.json 2> prog/.cache/messagebox-v4/MB4-125/run_5df35875a275-telegram-02/self-review.stderr'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-125/run_5df35875a275-telegram-02/self-review.json",
+        "sha256": "865ea774eb01df5a23e85b73b0aac46d40997a1ab05a6aa615860ac060db3bdd"
+      }
+    }
+  ],
+  "verifiedPaths": [
+    {
+      "path": "prog/apps/api/src/modules/connections/application/provider-inbound.facade.ts",
+      "sha256": "567896ec7491de79773e8543cb2ef86230d048dc63d6ffc072c4d9be03e5670b"
+    },
+    {
+      "path": "prog/apps/api/src/modules/connections/infrastructure/provider-inbound-authority.ts",
+      "sha256": "2dccb40c4607cd7e7f0d4bcd304720cfb0cd38336921771086d216b6b81a9571"
+    },
+    {
+      "path": "prog/apps/api/src/modules/connections/infrastructure/provider-inbound-registration.ts",
+      "sha256": "beef33a676e12245131fb42914ede658f0be8d918d62f565a7cb681ff34876e6"
+    },
+    {
+      "path": "prog/apps/api/src/modules/connections/infrastructure/provider-inbound-source-validation.ts",
+      "sha256": "c01cfc4666d2c4196fc86f2ade4f7de5b3264f7005bce8f84cd0733741b97ff8"
+    },
+    {
+      "path": "prog/apps/api/src/modules/connections/infrastructure/telegram-adapter-adapter.ts",
+      "sha256": "8ebd9126113472da9fe1942f4e3e9ef5ec67a1c4aeaebd602ad1249b1ff8c551"
+    },
+    {
+      "path": "prog/apps/api/test/integration/provider-inbound-creation-order.spec.ts",
+      "sha256": "6fed9fdd143116e04549046671347030cb1e576328dee254378fc48a099884ac"
+    },
+    {
+      "path": "prog/docker/providers/telegram_creation_order.py",
+      "sha256": "498b0cc52353f2c5ea992d6110856692b3e41fa479ecd9431fc5d05b17c59a0d"
+    },
+    {
+      "path": "prog/docker/providers/telegram.Dockerfile",
+      "sha256": "127a6a52d783dceef6a5967790517a501fee72b0bc02a4e6a0493ada78710a4e"
+    }
+  ],
+  "blockers": [
+    {
+      "provider": "max",
+      "owner": "MB4-051 и владелец протокола MAX, подключение через Connections MB4-044",
+      "unmet": "Для конкретного native ID direct chat отсутствует подтверждённая привязка создания к свежему срезу. get_chat может вернуть кэш, а prevMessageId бывает пустым.",
+      "remedy": "Предоставить закреплённый источник и синтетический пример свежей серверной вершины (включая пустой чат) и неизменной позиции (chat_id, message.id), либо проверяемой непрерывной цепочки первичных созданий с доказанной семантикой prevMessageId. Покрыть разрыв, edit/delete, поздний старый ID и reconnect.",
+      "paths": [
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-102/inputs/max/source/service.py",
+          "sha256": "c4b4e0b889f9c759d0b3549acdb6348b100cd1d988028c1c0cf85eee4a658942"
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-102/inputs/max/wheelhouse/maxapi_python-2.4.1-py3-none-any.whl",
+          "sha256": "49c996cebebdcd490b8fc1424c84faad3c33d0b75eff4bb86cf1de9d968d76ea"
+        },
+        {
+          "path": "prog/apps/api/src/modules/connections/infrastructure/max-adapter-adapter.ts",
+          "sha256": "7c3e78dde197ed156e75b59a64c892fa33b3362ef223665704c1efed48e573fe"
+        }
+      ],
+      "acceptance": [
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-125/run_5df35875a275-telegram-02/published-01/logs/max-protocol.log",
+          "sha256": "ef4f038542c698d9ca2b18a07ae2e9717aa63e67b85d3e1e0bf81c0b9954915c"
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-125/run_5df35875a275-telegram-02/published-01/logs/max-messaging.log",
+          "sha256": "b712f0b00cadaa8ea62ee8f2f37e3fb1064848cbd0386bc1227e76376eee00b4"
+        }
+      ]
+    },
+    {
+      "provider": "whatsapp",
+      "owner": "MB4-049 и владелец протокола WhatsApp, подключение через Connections MB4-044",
+      "unmet": "Для обычного direct JID отсутствует авторитетное отношение создания Info.ID к границе. Закреплённый ServerID относится к newsletter. Очерёдность добавления в SQLite отражает доставку.",
+      "remedy": "Поставить версионированный серверный срез обычного direct JID и сравнимую неизменную позицию (JID, Info.ID), либо проверяемый ответ провайдера по ID и срезу. Подтвердить задержанный callback, offline sync и повтор после reconnect в том же epoch.",
+      "paths": [
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-102/inputs/whatsapp/source/adapter.go",
+          "sha256": "d48f062fc4fef5da0b7816f39184506c591b365d5b80eb76768583eae2fce003"
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-102/inputs/whatsapp/source/service.go",
+          "sha256": "d661ef29141cc082e238eba06adb9e33a25b07097d38fdfcd5aef317eb115000"
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-102/inputs/whatsapp/proxy/github.com/polymorfa/hypermeow/@v/v0.0.0-20260906031440-90f9e4ec2c88.zip",
+          "sha256": "57e819f203f1303498f17cf7ccc504e0c320f3e2c43ed2cc565def897663e3c2"
+        },
+        {
+          "path": "prog/apps/api/src/modules/connections/infrastructure/whatsapp-adapter-adapter.ts",
+          "sha256": "8052656108670ba18e96a6a5eff9ba5989c29e0a2e0de2c7a8e00a46629e5c40"
+        }
+      ],
+      "acceptance": [
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-125/run_5df35875a275-telegram-02/published-01/logs/whatsapp-protocol.log",
+          "sha256": "b69b15f060dcf3a8cbf60f3d6cb54c32402df015a4db7d08ec981318a0e84843"
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-125/run_5df35875a275-telegram-02/published-01/logs/whatsapp-messaging.log",
+          "sha256": "a244122ddaa5d8e5a2ab14a4b7c115b523da896d41a53e6c79e3543545f9f646"
+        }
+      ]
+    }
+  ],
+  "perProvider": {
+    "telegram": {
+      "status": "verified_supported",
+      "localCriteriaComplete": true,
+      "baseWorker": {
+        "path": "prog/.cache/messagebox-v4/MB4-102/inputs/telegram/source/worker.py",
+        "sha256": "05ce47fa4ca0ff9b7b1db50b2d3f1441ab228df114970b22df3561ad82e6b674"
+      },
+      "sdk": "Telethon 1.45.0, все 156 Python-файлов сверены с закреплённым wheel.",
+      "coverage": "Чтение последнего завершённого purge, authenticated poll и ACK, direct raw UpdateNewMessage, независимый State.pts, закрытый интервал, delayed/duplicate, нулевой recovery PTS, другой peer, разрыв и DifferenceTooLong, отозванный proof, подмена batch/envelope/cut, T30, два purge, смена MTProto-сессии во время GetState, повторное открытие SQLite.",
+      "positive": {
+        "nativeMessageId": "1060001:73",
+        "cutPts": 100,
+        "pts": 102,
+        "ptsCount": 1,
+        "rawSha256": "7ea36b69dbb8be3ecc5ffbe141496f31c825ebdfcf564419922fe7cb65513aac",
+        "evidence": {
+          "path": "prog/.cache/messagebox-v4/MB4-125/run_5df35875a275-telegram-02/published-01/logs/telegram.log",
+          "sha256": "878c8d80c1dc0308d631819acefb8d5dba57bc4a6fb1178db2a0b699327a316c"
+        }
+      },
+      "image": {
+        "platform": "linux/amd64",
+        "manifestDigest": "sha256:c3964b11d2ae7c5a37c58043e2f7bc19a9b803e0f3ce538ed0f8c2b46797ef4d",
+        "configDigest": "sha256:6fee5e93117c2acc70a4cc65bb12cc17a043393e401bc4172d5b2ea2da7f268b",
+        "archive": {
+          "path": "prog/.cache/messagebox-v4/MB4-125/run_5df35875a275-telegram-02/published-01/oci/telegram.oci.tar",
+          "sha256": "a929ef10158a2a5a4f41508f5f7a5a603d7b649af4507e194758240bbdb506c6"
+        },
+        "metadata": {
+          "path": "prog/.cache/messagebox-v4/MB4-125/run_5df35875a275-telegram-02/published-01/oci/telegram.json",
+          "sha256": "fde2877b3e17b5f050d2e80aba9a82710e15cf4ab27b1fef2d3af71ac8836ebd"
+        },
+        "independentPriorBuild": {
+          "path": "prog/.cache/messagebox-v4/MB4-125/run_5df35875a275-telegram-02/oci-published/telegram.json",
+          "sha256": "75c6df96f4da68b25d40b201b93f540c65d0a70d5816b5abebc5ce86964a8780"
+        }
+      },
+      "handoffMB4102": {
+        "instructions": {
+          "path": "prog/.cache/messagebox-v4/MB4-125/run_5df35875a275-telegram-02/handoff.md",
+          "sha256": "432180cf9b6c5a008056f1a5e19cde5d82f7820281480a4fb33885ea6e976591"
+        },
+        "registration": "ProviderInboundRegistration.registerTelegram(resolve); current private account resolver, shared by poll, ACK and both creation-order operations",
+        "runtimeOwner": "MB4-102",
+        "reservedPaths": [
+          "prog/docker/providers/runtime-compose.yaml",
+          "prog/docker/providers/runtime-controller.sh"
+        ]
+      }
+    },
+    "max": {
+      "status": "blocked_external_source_contract",
+      "verifiedFallback": "unknown, граница и checkpoint сохраняются"
+    },
+    "whatsapp": {
+      "status": "blocked_external_source_contract",
+      "verifiedFallback": "unknown, граница и checkpoint сохраняются"
+    }
+  },
+  "consumerMB4107": {
+    "interface": {
+      "path": "prog/apps/api/src/modules/connections/application/provider-inbound.facade.ts",
+      "sha256": "567896ec7491de79773e8543cb2ef86230d048dc63d6ffc072c4d9be03e5670b"
+    },
+    "handoff": {
+      "path": "prog/.cache/messagebox-v4/MB4-125/run_5df35875a275-telegram-02/handoff.md",
+      "sha256": "432180cf9b6c5a008056f1a5e19cde5d82f7820281480a4fb33885ea6e976591"
+    },
+    "boundary": "Первый успешно сохранённый серверный State.pts после COMMIT для последнего прочитанного purge. Учитываются tenant/provider/profile, account/native identity, ревизии, источник, runtimeEpoch, native stream, subject, generation, conversation, peer и boundaryId.",
+    "decision": "verifyCreation сверяет живой источник до/после внешнего IO, выданный backend и batch, страницу журнала, raw ID, PTS и связность интервала. В owning transaction под T10/T20/T30 revalidateCreation принимает только подлинное доказательство с текущим proof и тем же batch. MB4-107 читает последний purge и обе дедупликации, записывает эффекты и checkpoint атомарно, ACK после COMMIT/readback.",
+    "localLimit": "Проверен источник и его транзакционная перепроверка. Существующий продуктовый потребитель MB4-107 пока удерживает удалённый диалог, в том числе при POST poll нового ID. Изменения Messaging и схемы принадлежат MB4-107."
+  },
+  "liveChecks": "owner"
+}

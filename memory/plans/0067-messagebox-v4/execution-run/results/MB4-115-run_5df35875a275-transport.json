@@ -1,0 +1,307 @@
+{
+  "task": "MB4-115",
+  "status": "blocked",
+  "taskDone": false,
+  "recordedAt": "2026-12-03T18:41:45.306101+00:00",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "worker": {
+    "terminal": "term_02e451af-cf08-41b7-b263-889f036b9edb",
+    "model": "gpt-6.2-astra",
+    "reasoning": "max",
+    "run": "run_5df35875a275",
+    "transport": "local native Orca terminal API"
+  },
+  "result": "Приватный транспорт Connections прошёл шесть сценариев звонков на синтетике. Сквозная D05-проверка ждёт опубликованные маршруты Gateway. Поддержку отрицательного direct ID в MAX нужно подтвердить у нативного источника.",
+  "workerReport": {
+    "path": "prog/.cache/messagebox-v4/MB4-115/run_5df35875a275.El8PgGre/MB4-115-receipt.json",
+    "sha256": "5abbabe46e6feca94ccd2f691dc62d88c3275beba648db5433c3d57bd7f8c8c6"
+  },
+  "verification": [
+    {
+      "name": "native-whatsapp-fixture",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make --no-print-directory -C prog SHELL=/bin/sh -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-115/run_5df35875a275.El8PgGre/checks.mk HOST_UID=\"$(id -u)\" HOST_GID=\"$(id -g)\" CARD_DIR=/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-115/run_5df35875a275.El8PgGre mb4115-native-wa'",
+      "exitCode": 0,
+      "evidence": {
+        "path": "prog/.cache/messagebox-v4/MB4-115/run_5df35875a275.El8PgGre/wa/build-03.log",
+        "sha256": "39b76489a39ebfe11bee0d7dc7855c8654948e39a59bc19ecfa753b663c4bd66"
+      }
+    },
+    {
+      "name": "review-before",
+      "command": "docker run --rm --init --pull=never --network none --read-only --cap-drop ALL --security-opt no-new-privileges --label messagebox.task=MB4-115 --user \"1000:1000\" -e PYTHONDONTWRITEBYTECODE=1 -w /project -v \"/home/vladimir/Documents/MessageBoxV4+:/project:ro\" -v \"/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-115/run_5df35875a275.El8PgGre:/project/prog/.cache/messagebox-v4/MB4-115/run_5df35875a275.El8PgGre\" --entrypoint python mb4-102-max@sha256:472c266736f46e8606807d9863cd61e37bfa5af3600125284474c10f132d2e87 \"prog/.cache/messagebox-v4/MB4-115/run_5df35875a275.El8PgGre/source-review.py\"",
+      "exitCode": 0,
+      "evidence": {
+        "path": "prog/.cache/messagebox-v4/MB4-115/run_5df35875a275.El8PgGre/review-before.log",
+        "sha256": "92fd42c77750b6cb1dee1105947a79deafb9c9dae3d7a648b858ca7ccda777c0"
+      }
+    },
+    {
+      "name": "scoped-style",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh prog/.cache/messagebox-v4/MB4-115/run_5df35875a275.El8PgGre/tools.sh port-lint-02 mb4-contracts-build mb4115-source-check'",
+      "exitCode": 0,
+      "evidence": {
+        "path": "prog/.cache/messagebox-v4/MB4-115/run_5df35875a275.El8PgGre/port-lint-02/check.log",
+        "sha256": "6db3064478aa9612dd59b2fe6697d58b5b53af0027a1681644fc374f2b67bce0"
+      }
+    },
+    {
+      "name": "db-up",
+      "sample": "published-07",
+      "command": "docker compose --env-file /dev/null --project-name mb4115-run-5df35875a275-el8pggre-published-07 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-115/run_5df35875a275.El8PgGre/stand.yaml up -d --wait --wait-timeout 45 db",
+      "evidence": {
+        "path": "prog/.cache/messagebox-v4/MB4-115/run_5df35875a275.El8PgGre/published-07/logs/db-up.log",
+        "sha256": "7aec05acb2600cbad55dcb60c0f55a58ed297454512aad229ac0803bd1dc26f2"
+      },
+      "exitCode": 0
+    },
+    {
+      "name": "build",
+      "sample": "published-07",
+      "command": "make -j1 --no-print-directory -C /home/vladimir/Documents/MessageBoxV4+/prog SHELL=/bin/sh -f Makefile -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-115/run_5df35875a275.El8PgGre/checks.mk 'TOOLS_COMPOSE=docker compose --env-file /dev/null --project-name mb4115-run-5df35875a275-el8pggre-published-07 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-115/run_5df35875a275.El8PgGre/stand.yaml' 'RUN=docker compose --env-file /dev/null --project-name mb4115-run-5df35875a275-el8pggre-published-07 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-115/run_5df35875a275.El8PgGre/stand.yaml run --rm --no-deps -T tools' mb4-contracts-build mb4-api-build",
+      "evidence": {
+        "path": "prog/.cache/messagebox-v4/MB4-115/run_5df35875a275.El8PgGre/published-07/logs/build.log",
+        "sha256": "c7d804075d51d113ab7b002e3a06b2fa7ce9411f9ef8db9bd903727cd470e2c8"
+      },
+      "exitCode": 0
+    },
+    {
+      "name": "bootstrap",
+      "sample": "published-07",
+      "command": "make -j1 --no-print-directory -C /home/vladimir/Documents/MessageBoxV4+/prog SHELL=/bin/sh -f Makefile -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-115/run_5df35875a275.El8PgGre/checks.mk 'TOOLS_COMPOSE=docker compose --env-file /dev/null --project-name mb4115-run-5df35875a275-el8pggre-published-07 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-115/run_5df35875a275.El8PgGre/stand.yaml' 'RUN=docker compose --env-file /dev/null --project-name mb4115-run-5df35875a275-el8pggre-published-07 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-115/run_5df35875a275.El8PgGre/stand.yaml run --rm --no-deps -T tools' mb4115-bootstrap",
+      "evidence": {
+        "path": "prog/.cache/messagebox-v4/MB4-115/run_5df35875a275.El8PgGre/published-07/logs/bootstrap.log",
+        "sha256": "80516cf546d5b7c3a02a03891bc95091270bac8c732b4af7d21ae418b8a43d36"
+      },
+      "exitCode": 0
+    },
+    {
+      "name": "empty-bootstrap-schemas",
+      "sample": "published-07",
+      "command": "docker compose --env-file /dev/null --project-name mb4115-run-5df35875a275-el8pggre-published-07 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-115/run_5df35875a275.El8PgGre/stand.yaml exec -T db psql -X -p 15433 -U mb4_fixture_admin -d mb4_synthetic_verify -v ON_ERROR_STOP=1 -qc 'DROP SCHEMA identity, media, realtime RESTRICT'",
+      "evidence": {
+        "path": "prog/.cache/messagebox-v4/MB4-115/run_5df35875a275.El8PgGre/published-07/logs/empty-bootstrap-schemas.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "exitCode": 0
+    },
+    {
+      "name": "migrate",
+      "sample": "published-07",
+      "command": "make -j1 --no-print-directory -C /home/vladimir/Documents/MessageBoxV4+/prog SHELL=/bin/sh -f Makefile -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-115/run_5df35875a275.El8PgGre/checks.mk 'TOOLS_COMPOSE=docker compose --env-file /dev/null --project-name mb4115-run-5df35875a275-el8pggre-published-07 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-115/run_5df35875a275.El8PgGre/stand.yaml' 'RUN=docker compose --env-file /dev/null --project-name mb4115-run-5df35875a275-el8pggre-published-07 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-115/run_5df35875a275.El8PgGre/stand.yaml run --rm --no-deps -T tools' mb4-call-db-migrate",
+      "evidence": {
+        "path": "prog/.cache/messagebox-v4/MB4-115/run_5df35875a275.El8PgGre/published-07/logs/migrate.log",
+        "sha256": "9a5103460bfa60a7c0b7d283b3170c9997a2f91f52852ea18bd0ab5dbd6f02c6"
+      },
+      "exitCode": 0
+    },
+    {
+      "name": "providers",
+      "sample": "published-07",
+      "command": "docker compose --env-file /dev/null --project-name mb4115-run-5df35875a275-el8pggre-published-07 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-115/run_5df35875a275.El8PgGre/stand.yaml up -d --no-deps telegram max whatsapp",
+      "evidence": {
+        "path": "prog/.cache/messagebox-v4/MB4-115/run_5df35875a275.El8PgGre/published-07/logs/providers.log",
+        "sha256": "204c2358c9005ebbcc5d37c6aa1fe72e5c356efa36aec013822016b02b3b6719"
+      },
+      "exitCode": 0
+    },
+    {
+      "name": "native-port",
+      "sample": "published-07",
+      "command": "make -j1 --no-print-directory -C /home/vladimir/Documents/MessageBoxV4+/prog SHELL=/bin/sh -f Makefile -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-115/run_5df35875a275.El8PgGre/checks.mk 'TOOLS_COMPOSE=docker compose --env-file /dev/null --project-name mb4115-run-5df35875a275-el8pggre-published-07 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-115/run_5df35875a275.El8PgGre/stand.yaml' 'RUN=docker compose --env-file /dev/null --project-name mb4115-run-5df35875a275-el8pggre-published-07 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-115/run_5df35875a275.El8PgGre/stand.yaml run --rm --no-deps -T tools' mb4115-port",
+      "evidence": {
+        "path": "prog/.cache/messagebox-v4/MB4-115/run_5df35875a275.El8PgGre/published-07/logs/native-port.log",
+        "sha256": "6056a3efc5ddf18ebe685d9e0b18c3885716d1cc9dc162135cb6f513035a03f6"
+      },
+      "exitCode": 0
+    },
+    {
+      "name": "tests",
+      "sample": "published-07",
+      "command": "make -j1 --no-print-directory -C /home/vladimir/Documents/MessageBoxV4+/prog SHELL=/bin/sh -f Makefile -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-115/run_5df35875a275.El8PgGre/checks.mk 'TOOLS_COMPOSE=docker compose --env-file /dev/null --project-name mb4115-run-5df35875a275-el8pggre-published-07 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-115/run_5df35875a275.El8PgGre/stand.yaml' 'RUN=docker compose --env-file /dev/null --project-name mb4115-run-5df35875a275-el8pggre-published-07 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-115/run_5df35875a275.El8PgGre/stand.yaml run --rm --no-deps -T tools' mb4115-tests",
+      "evidence": {
+        "path": "prog/.cache/messagebox-v4/MB4-115/run_5df35875a275.El8PgGre/published-07/logs/tests.log",
+        "sha256": "3831d6c44cd6a665a19b2f5cf4c95f480878400ce9588405b127044cd3df5847"
+      },
+      "exitCode": 0
+    },
+    {
+      "name": "down",
+      "sample": "published-07",
+      "command": "docker compose --env-file /dev/null --project-name mb4115-run-5df35875a275-el8pggre-published-07 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-115/run_5df35875a275.El8PgGre/stand.yaml down --volumes",
+      "evidence": {
+        "path": "prog/.cache/messagebox-v4/MB4-115/run_5df35875a275.El8PgGre/published-07/logs/down.log",
+        "sha256": "24677ca91a8e56b883c7174ca7e3efd26510080d70543ec4cb82a01952fbb812"
+      },
+      "exitCode": 0
+    },
+    {
+      "name": "ingress",
+      "sample": "published-09",
+      "command": "make -j1 --no-print-directory -C /home/vladimir/Documents/MessageBoxV4+/prog SHELL=/bin/sh -f Makefile -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-115/run_5df35875a275.El8PgGre/checks.mk 'TOOLS_COMPOSE=docker compose --env-file /dev/null --project-name mb4115-run-5df35875a275-el8pggre-published-09 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-115/run_5df35875a275.El8PgGre/stand.yaml' 'RUN=docker compose --env-file /dev/null --project-name mb4115-run-5df35875a275-el8pggre-published-09 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-115/run_5df35875a275.El8PgGre/stand.yaml run --rm --no-deps -T tools' mb4115-ingress",
+      "evidence": {
+        "path": "prog/.cache/messagebox-v4/MB4-115/run_5df35875a275.El8PgGre/published-09/logs/ingress.log",
+        "sha256": "327ac295a04734d42388f4c870d12340b3a2a5a53d1af5808fe00192e3314e6e"
+      },
+      "exitCode": 0
+    },
+    {
+      "name": "quality",
+      "sample": "published-09",
+      "command": "make -j1 --no-print-directory -C /home/vladimir/Documents/MessageBoxV4+/prog SHELL=/bin/sh -f Makefile -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-115/run_5df35875a275.El8PgGre/checks.mk 'TOOLS_COMPOSE=docker compose --env-file /dev/null --project-name mb4115-run-5df35875a275-el8pggre-published-09 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-115/run_5df35875a275.El8PgGre/stand.yaml' 'RUN=docker compose --env-file /dev/null --project-name mb4115-run-5df35875a275-el8pggre-published-09 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-115/run_5df35875a275.El8PgGre/stand.yaml run --rm --no-deps -T tools' check",
+      "evidence": {
+        "path": "prog/.cache/messagebox-v4/MB4-115/run_5df35875a275.El8PgGre/published-09/logs/quality.log",
+        "sha256": "793d008c9ab672e5a0ad0f3f2781be62b6876e25acb57a65a8c0882e7ae27852"
+      },
+      "exitCode": 0
+    },
+    {
+      "name": "api-quality",
+      "sample": "published-09",
+      "command": "make -j1 --no-print-directory -C /home/vladimir/Documents/MessageBoxV4+/prog SHELL=/bin/sh -f Makefile -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-115/run_5df35875a275.El8PgGre/checks.mk 'TOOLS_COMPOSE=docker compose --env-file /dev/null --project-name mb4115-run-5df35875a275-el8pggre-published-09 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-115/run_5df35875a275.El8PgGre/stand.yaml' 'RUN=docker compose --env-file /dev/null --project-name mb4115-run-5df35875a275-el8pggre-published-09 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-115/run_5df35875a275.El8PgGre/stand.yaml run --rm --no-deps -T tools' mb4-api-check",
+      "evidence": {
+        "path": "prog/.cache/messagebox-v4/MB4-115/run_5df35875a275.El8PgGre/published-09/logs/api-quality.log",
+        "sha256": "1351fbcd73cdabc6e341a1af49edd3d6c8fdaa56e704a4515c2628a3bd500afd"
+      },
+      "exitCode": 0
+    },
+    {
+      "name": "down",
+      "sample": "published-09",
+      "command": "docker compose --env-file /dev/null --project-name mb4115-run-5df35875a275-el8pggre-published-09 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-115/run_5df35875a275.El8PgGre/stand.yaml down --volumes",
+      "evidence": {
+        "path": "prog/.cache/messagebox-v4/MB4-115/run_5df35875a275.El8PgGre/published-09/logs/down.log",
+        "sha256": "d36c857a9f95f9a4b0483e5391bb09766dc18d55dfc0f8df259f613f184df52d"
+      },
+      "exitCode": 0
+    },
+    {
+      "name": "published-dialog-gateway",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh prog/.cache/messagebox-v4/MB4-115/run_5df35875a275.El8PgGre/gateway.sh gateway-final'",
+      "exitCode": 0,
+      "evidence": {
+        "path": "prog/.cache/messagebox-v4/MB4-115/run_5df35875a275.El8PgGre/gateway-final/check.log",
+        "sha256": "f9386ff6f3cc91d76b42bded1d70bafd7b9a1303ae990cb7e7b140d381fd9738"
+      }
+    },
+    {
+      "name": "published-max-input",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make --no-print-directory -C prog SHELL=/bin/sh -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-115/run_5df35875a275.El8PgGre/max-input.mk HOST_UID=\"$(id -u)\" HOST_GID=\"$(id -g)\" PROBE=/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-115/run_5df35875a275.El8PgGre/max-input.py max-input'",
+      "exitCode": 0,
+      "evidence": {
+        "path": "prog/.cache/messagebox-v4/MB4-115/run_5df35875a275.El8PgGre/max-input.log",
+        "sha256": "5668492281fb42ac299cdaf82cf24c3c09cb16929d2d53a6d6e3e6e40d92492b"
+      }
+    },
+    {
+      "name": "review-after",
+      "command": "docker run --rm --init --pull=never --network none --read-only --cap-drop ALL --security-opt no-new-privileges --label messagebox.task=MB4-115 --user \"1000:1000\" -e PYTHONDONTWRITEBYTECODE=1 -w /project -v \"/home/vladimir/Documents/MessageBoxV4+:/project:ro\" -v \"/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-115/run_5df35875a275.El8PgGre:/project/prog/.cache/messagebox-v4/MB4-115/run_5df35875a275.El8PgGre\" --entrypoint python mb4-102-max@sha256:472c266736f46e8606807d9863cd61e37bfa5af3600125284474c10f132d2e87 \"prog/.cache/messagebox-v4/MB4-115/run_5df35875a275.El8PgGre/source-review.py\"",
+      "exitCode": 0,
+      "evidence": {
+        "path": "prog/.cache/messagebox-v4/MB4-115/run_5df35875a275.El8PgGre/review-after.log",
+        "sha256": "92fd42c77750b6cb1dee1105947a79deafb9c9dae3d7a648b858ca7ccda777c0"
+      }
+    }
+  ],
+  "verifiedPaths": [
+    {
+      "path": "prog/apps/api/src/modules/connections/application/native-call-connector.ts",
+      "sha256": "8fd8a52b208ab9fffcf06a22bbc6a1b647d907623880b4a5d347f6a43fd2342e",
+      "beforeSha256": null
+    },
+    {
+      "path": "prog/apps/api/src/modules/connections/connections.module.ts",
+      "sha256": "1c723b8f00cafe3016831f3b2fc50fa4583cd7aa9cf4af7d85fcc99eb86378ab",
+      "beforeSha256": "005899d2326e22356eb21afd2ee95db7949b36101f1e220605541d9b3a384e2e"
+    },
+    {
+      "path": "prog/apps/api/src/modules/connections/index.ts",
+      "sha256": "437e19aa3e2375cbacb5b1ce05926657abc37aef5836caf6fb8ff8c6deb7e957",
+      "beforeSha256": "31eafae2e8d19aa73a917da682958cf8176da2443b263c9b34747e8a0fdfcbe0"
+    },
+    {
+      "path": "prog/apps/api/src/modules/connections/infrastructure/native-call-connector.ts",
+      "sha256": "99a99abce3cfe9ac48900ac8852feb9e8934af57b6f840d2ed6c687865e895c6",
+      "beforeSha256": null
+    },
+    {
+      "path": "prog/apps/api/src/modules/connections/infrastructure/platform-connector.providers.ts",
+      "sha256": "cb7341d340630633a5c59bb21e156cd2e5959560f59d6ab8a9f97d9b65ad2a01",
+      "beforeSha256": "e8b9157fc10257c361329dda3d25991ce948488a55e0f9a899de0ebccd2b3a84"
+    }
+  ],
+  "blockers": [
+    {
+      "owner": "Gateway, владелец области MB4-109 (исполнитель назначается координатором)",
+      "criterion": "Штатный D05 с HTTPS Origin dialog iframe",
+      "observed": "POST ticket, POST renew и GET upgrade на gateway084.test:8443 вернули 404. Для всех троих upstream получил 0 запросов. Контрольный D03 прошёл в тот же upstream. Попытка с Origin диалога на виртуальном хосте кабинета дала 403.",
+      "unblock": "Опубликовать на HTTPS-входе диалога точные POST /api/v1/calls/media/ticket и /api/v1/calls/media/renew с D03 bearer и GET /api/v1/calls/:callId/media/ws с одноразовым embed ticket. Передавать точный Origin в owning API. Обновить существующее ожидание 404 для допустимой формы upgrade и сохранить отрицательные проверки scope, Origin и смешения cookie/bearer.",
+      "files": [
+        {
+          "path": "prog/docker/gateway/dialog-ingress.conf",
+          "sha256": "06272515cc6c50450cee44f3a0cd5aa8044a96cea240200b4b9bc69cf79fbcd2"
+        },
+        {
+          "path": "prog/docker/gateway/dialog-request-admission.js",
+          "sha256": "1976005e6eb35dd5d1117b05cd6fd1829afb99269779c352d17925d7b19c498c"
+        },
+        {
+          "path": "prog/docker/gateway/cabinet-ingress.conf",
+          "sha256": "01ad60838f2ff9e493d21f8973b9a98e6ccc3cc0e3f7c0aff5dd890eabc70e5f"
+        },
+        {
+          "path": "prog/docker/gateway/cabinet-entry.js",
+          "sha256": "3eac3c76a2e025d2cc893a484f3ddd699465a25520aaf4a36d532f062b9827cc"
+        },
+        {
+          "path": "prog/docker/verification/dialog-ingress-b/local-probe.mjs",
+          "sha256": "247a6b466e480fe711d7b6067ff5b4326fcf5b655e04069e71c26acc1a075bfa"
+        },
+        {
+          "path": "prog/docker/verification/dialog-ingress-b/local-gateway.compose.yaml",
+          "sha256": "6bfc8d6de653108ea0214527bc18296132042fe3e6a3e54b9dd5d4c27714fcbd"
+        }
+      ],
+      "evidence": {
+        "path": "prog/.cache/messagebox-v4/MB4-115/run_5df35875a275.El8PgGre/gateway-final/check.log",
+        "sha256": "f9386ff6f3cc91d76b42bded1d70bafd7b9a1303ae990cb7e7b140d381fd9738"
+      }
+    },
+    {
+      "owner": "MAX/MB4-051 и упаковка MB4-102 совместно с владельцем канонического адресата MB4-128",
+      "criterion": "Исходящий Pre-Start для опубликованного канонического MAX direct ID",
+      "observed": "В принятом тесте MB4-128 адресат -9007199254740993054 отличен от peer 9007199254740998. Тот же адресат в закреплённом MAX даёт HTTP 422 invalid_call до peer resolver и до появления резерва. Положительный chat ID 389001 из кеша DIALOG резервируется с отдельным peer 8921.",
+      "unblock": "Согласовать с нативным владельцем поддерживаемый класс идентификаторов. Для поддерживаемого отрицательного direct ID опубликовать подтверждённое нативным источником разрешение и новый закреплённый вход. Если эта категория не поддерживается, зафиксировать применимость и явный отказ capability до создания резерва. Повторить кейс MB4-128 без преобразования external_id в peer.",
+      "files": [
+        {
+          "path": "prog/apps/api/test/integration/dialog-transfer-call-guard.spec.ts",
+          "sha256": "bd7643f8a84184307b4f041d2483413210511aa6661d93fbf486ce8c0c3e8e7f"
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-102/inputs/max/source/calls.py",
+          "sha256": "70ef31073ed4277f6d98573752724e2c1a2576fe2b22072b566dc119980e70cd"
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-102/inputs/max/source/service.py",
+          "sha256": "c4b4e0b889f9c759d0b3549acdb6348b100cd1d988028c1c0cf85eee4a658942"
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-102/inputs/max/INPUTS.sha256",
+          "sha256": "89696ae4088dc837238c0ca3755fe2d51efb3c8cfc745397fc60df827b0c90e1"
+        }
+      ],
+      "evidence": {
+        "path": "prog/.cache/messagebox-v4/MB4-115/run_5df35875a275.El8PgGre/max-input.log",
+        "sha256": "5668492281fb42ac299cdaf82cf24c3c09cb16929d2d53a6d6e3e6e40d92492b"
+      }
+    }
+  ],
+  "resume": "После передачи входов перенести проверенные части candidate.diff с сопоставлением пяти опубликованных файлов. Исправить замечания self-review.md. Повторить штатный Prepare и HTTP/D05 через публичные виртуальные хосты, смену scope, отзыв и expiry для обоих направлений. До этого полная карточка открыта.",
+  "resumePaths": [
+    "prog/apps/api/src/modules/calls/application/call-control.ts",
+    "prog/apps/api/src/modules/calls/application/call-media-ingress.ts",
+    "prog/apps/api/src/modules/calls/calls.module.ts",
+    "prog/apps/api/src/modules/integration-entrypoints/presentation/dialog-credential-boundary.ts"
+  ],
+  "liveChecks": "owner"
+}

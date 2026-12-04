@@ -1,0 +1,48 @@
+{
+  "task": "MB4-075",
+  "status": "blocked",
+  "taskDone": false,
+  "recordedAt": "2026-12-03T02:34:04.006605+00:00",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "description": "tasks/MB4-075.md",
+  "worker": {
+    "terminal": "term_f8012012-aa7d-4d46-9791-e265ab9874b8",
+    "model": "gpt-6.2-astra",
+    "reasoning": "max",
+    "transport": "direct local Orca terminal API",
+    "run": "run_bb9c93cf1779"
+  },
+  "result": "Исправлена очистка Voice при смене контекста. В кабинете и во вложенном кабинете отправка и сверка исходного ключа прошли при COMMIT и откате без дубликатов. В полном iframe защищённые медиа вернули 404. Для полного результата нужны публичная отправка и чтение команды в dialog iframe, защищённый просмотр в штатных iframe и положительный TGS/WAS с подтверждённым источником и декодером.",
+  "workerReport": {
+    "path": "prog/.cache/messagebox-v4/MB4-075/https-voice-run_bb9c93cf1779/MB4-075-receipt.json",
+    "sha256": "4ba0b98e2026d6a4d10b21d5576bef00e35479823f26953f7dafc9f2a8a56266"
+  },
+  "checks": {
+    "localStage": "PASS",
+    "checksWithExitZero": 12,
+    "unitTests": 9,
+    "withContextRegression": 10,
+    "voiceCommitRead": 200,
+    "voiceRollbackRead": 404,
+    "scopedDocumentStatus": [
+      200,
+      200,
+      200,
+      206
+    ],
+    "liveConnectionUsed": false,
+    "localCriteriaComplete": false
+  },
+  "verifiedPaths": [
+    {
+      "path": "prog/apps/web/src/features/media-ui/api/requests.ts",
+      "sha256": "4302ebd4d855ba56925b4aba551379d374c22e34ef1da1c9f8a26717a8af14a3"
+    },
+    {
+      "path": "prog/apps/web/src/features/media-ui/index.ts",
+      "sha256": "27cc3a51f4042ffd92366f3a133dfbd70864c271f4caba3961e929a08cef1187"
+    }
+  ],
+  "liveChecks": "owner"
+}

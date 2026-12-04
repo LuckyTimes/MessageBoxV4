@@ -1,0 +1,267 @@
+{
+  "task": "MB4-124",
+  "status": "blocked",
+  "taskDone": false,
+  "recordedAt": "2026-12-03T11:44:55.159326+00:00",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "worker": {
+    "terminal": "term_f3d4159f-dabf-403d-b41b-36de02c64c9d",
+    "model": "gpt-6.2-astra",
+    "reasoning": "max",
+    "run": "run_5df35875a275",
+    "transport": "local native Orca terminal API"
+  },
+  "result": "Выдача, повторная сверка и отзыв допуска прошли 9 интеграционных проверок. Для штатного запуска нужен операционный инвентарь Platform с отзывом и допущенный контекст транзакции для контроллера.",
+  "workerReport": {
+    "path": "prog/.cache/messagebox-v4/MB4-124/run_5df35875a275/MB4-124-receipt-final.json",
+    "sha256": "102419b3f58969faa3fec06617f1b5423f2598dbda7efc5b43a709c5dbb2d9e4"
+  },
+  "verification": [
+    {
+      "name": "stand-migrate",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh -eu prog/.cache/messagebox-v4/MB4-124/run_5df35875a275/logs/stand-migrate.command'",
+      "projectCommand": "p=prog/.cache/messagebox-v4/MB4-124/run_5df35875a275\n/bin/sh \"$p/make.sh\" prepare-migration\n/bin/sh \"$p/make.sh\" mb4-call-db-migrate\n/bin/sh \"$p/make.sh\" build-contracts\njq '{generatedBatch,generatedReceiptSha256}' \"$p/workspace-cache/messagebox-v4/MB4-020/runtime-fixture.json\"\njq '{status,tables:(.tables|length),migrations:(.migrations|length)}' \"$p/workspace-cache/messagebox-v4/MB4-020/migration-verification-111_001.json\"",
+      "exitCode": 0,
+      "commandFile": {
+        "path": "prog/.cache/messagebox-v4/MB4-124/run_5df35875a275/logs/stand-migrate.command",
+        "sha256": "0e168e74be5eb832413143e345ede63dc7d82219a4a8e6633b97b23040d04925"
+      },
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-124/run_5df35875a275/logs/stand-migrate.log",
+        "sha256": "f4daa54ce737fc47bf73afafde75e5fdafea343aab25fa8438299c927c1942b9"
+      }
+    },
+    {
+      "name": "candidate-quality",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh -eu prog/.cache/messagebox-v4/MB4-124/run_5df35875a275/logs/candidate-quality.command'",
+      "projectCommand": "/bin/sh prog/.cache/messagebox-v4/MB4-124/run_5df35875a275/make.sh format-candidate\n/bin/sh prog/.cache/messagebox-v4/MB4-124/run_5df35875a275/make.sh authority-lint 'TOOLS_COMPOSE=docker compose --env-file /dev/null --project-name mb4-124-5df3 -f .cache/messagebox-v4/MB4-124/run_5df35875a275/stand.yaml -f .cache/messagebox-v4/MB4-124/run_5df35875a275/candidate.yaml'\n/bin/sh prog/.cache/messagebox-v4/MB4-124/run_5df35875a275/make.sh authority-test-types 'TOOLS_COMPOSE=docker compose --env-file /dev/null --project-name mb4-124-5df3 -f .cache/messagebox-v4/MB4-124/run_5df35875a275/stand.yaml -f .cache/messagebox-v4/MB4-124/run_5df35875a275/candidate.yaml'",
+      "exitCode": 0,
+      "commandFile": {
+        "path": "prog/.cache/messagebox-v4/MB4-124/run_5df35875a275/logs/candidate-quality.command",
+        "sha256": "063854e811c57973dd457a5a4e53afe2403e461d702ffa357323bc2ea383a29c"
+      },
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-124/run_5df35875a275/logs/candidate-quality.log",
+        "sha256": "70f05e45b35d529c63fbbaf19e31d5f5525b26af11e8adf1c4a299f6cc6723d1"
+      }
+    },
+    {
+      "name": "candidate-acceptance",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh -eu prog/.cache/messagebox-v4/MB4-124/run_5df35875a275/logs/candidate-acceptance.command'",
+      "projectCommand": "/bin/sh prog/.cache/messagebox-v4/MB4-124/run_5df35875a275/make.sh test 'TOOLS_COMPOSE=docker compose --env-file /dev/null --project-name mb4-124-5df3 -f .cache/messagebox-v4/MB4-124/run_5df35875a275/stand.yaml -f .cache/messagebox-v4/MB4-124/run_5df35875a275/candidate.yaml' TASK_ID=MB4-124 RUN_ID=candidate04 SEED=MB4-D10-1 F=apps/api/test/integration/provider-runtime-lifecycle-authority.spec.ts",
+      "exitCode": 0,
+      "commandFile": {
+        "path": "prog/.cache/messagebox-v4/MB4-124/run_5df35875a275/logs/candidate-acceptance.command",
+        "sha256": "e2a9ab6e9ebf66c61bec1ee463fb181ad6ad277dd701e44e0006aef2091b5e00"
+      },
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-124/run_5df35875a275/logs/candidate-acceptance.log",
+        "sha256": "f4b38f47d3130a51e3e5eebb0a0ea4fea82e422b98b6eeb390e2b7adc96fb8ba"
+      }
+    },
+    {
+      "name": "publish",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh -eu prog/.cache/messagebox-v4/MB4-124/run_5df35875a275/logs/publish.command'",
+      "projectCommand": "python3 -B - <<'PY'\nfrom pathlib import Path\nimport difflib, hashlib, json, os, stat\nbase=Path('prog')\nrun=Path('prog/.cache/messagebox-v4/MB4-124/run_5df35875a275')\npaths=[\"apps/api/src/modules/connections/application/provider-account-lifecycle.ts\",\"apps/api/src/modules/connections/infrastructure/provider-account-lifecycle.facade.ts\",\"apps/api/src/modules/connections/infrastructure/platform-connector-runtime.ts\",\"apps/api/src/modules/connections/infrastructure/platform-connector.providers.ts\",\"apps/api/test/integration/provider-runtime-lifecycle-authority.spec.ts\"]\nassert (run/'logs/candidate-quality.exit').read_text().strip()=='0'\nassert (run/'logs/candidate-acceptance.exit').read_text().strip()=='0'\nstage=run/'publish-staging'\nstage.mkdir()\nbefore_and_after=[]\nreconstructed=[]\nfor name in paths:\n    target=base/name\n    old=run/'before'/target.name\n    assert (target.read_bytes() if target.exists() else None)==(old.read_bytes() if old.exists() else None), name\n    candidate=(run/'candidate'/name).read_bytes()\n    prior=old.read_bytes() if old.exists() else None\n    reconstructed.extend(difflib.unified_diff((prior or b'').decode().splitlines(True), candidate.decode().splitlines(True), 'a/'+name if prior is not None else '/dev/null', 'b/'+name))\n    staged=stage/target.name\n    staged.write_bytes(candidate)\n    staged.chmod(stat.S_IMODE(target.stat().st_mode) if target.exists() else 0o664)\n    before_and_after.append({'path':str(target),'before':hashlib.sha256(prior).hexdigest() if prior is not None else None,'sha256':hashlib.sha256(candidate).hexdigest()})\nassert ''.join(reconstructed).encode()==(run/'review.diff').read_bytes()\nassert hashlib.sha256((run/'review.diff').read_bytes()).hexdigest()=='55bdeb75ea936bd95f02de1088939cacb4b9b880eda530f4e6919201b8d3dedb'\nfor entry in before_and_after:\n    target=Path(entry['path'])\n    os.replace(stage/target.name,target)\nfor entry in before_and_after:\n    assert hashlib.sha256(Path(entry['path']).read_bytes()).hexdigest()==entry['sha256']\n(run/'publication.json').write_text(json.dumps(before_and_after,indent=2)+'\\n')\nprint('Published all five reviewed files and verified SHA-256 against the reviewed diff.')\nPY",
+      "exitCode": 0,
+      "commandFile": {
+        "path": "prog/.cache/messagebox-v4/MB4-124/run_5df35875a275/logs/publish.command",
+        "sha256": "973a1001a2bf856d4dc02c8426687c4811ca103163d49faabf126d27fb7baff4"
+      },
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-124/run_5df35875a275/logs/publish.log",
+        "sha256": "b5da2a531dc02f6522ffb7e7ce1a95606e0530e30cd2d427641cbc055c06f215"
+      }
+    },
+    {
+      "name": "published-spec",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh -eu prog/.cache/messagebox-v4/MB4-124/run_5df35875a275/logs/published-spec.command'",
+      "projectCommand": "/bin/sh prog/.cache/messagebox-v4/MB4-124/run_5df35875a275/make.sh test TASK_ID=MB4-124 RUN_ID=published01 SEED=MB4-D10-1 F=apps/api/test/integration/provider-runtime-lifecycle-authority.spec.ts",
+      "exitCode": 0,
+      "commandFile": {
+        "path": "prog/.cache/messagebox-v4/MB4-124/run_5df35875a275/logs/published-spec.command",
+        "sha256": "fb041e3cf7b3f046635d506b77271f18ab328da1a3cdba21d19d9fb519351dbc"
+      },
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-124/run_5df35875a275/logs/published-spec.log",
+        "sha256": "fc508f4ecbbf92a6b898fa13e9175ca6c19570f5946d8a01335ed96ec05d5339"
+      }
+    },
+    {
+      "name": "published-check",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh -eu prog/.cache/messagebox-v4/MB4-124/run_5df35875a275/logs/published-check.command'",
+      "projectCommand": "/bin/sh prog/.cache/messagebox-v4/MB4-124/run_5df35875a275/make.sh check",
+      "exitCode": 0,
+      "commandFile": {
+        "path": "prog/.cache/messagebox-v4/MB4-124/run_5df35875a275/logs/published-check.command",
+        "sha256": "e3c9def9375297ac7107366f84e9ff88b4e5c451375ffedde5be146688790982"
+      },
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-124/run_5df35875a275/logs/published-check.log",
+        "sha256": "b35557e6371bf406e03fabbc02f9e9213c60e92d17f773cf38c08902fc2db5f8"
+      }
+    },
+    {
+      "name": "published-test-types",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh -eu prog/.cache/messagebox-v4/MB4-124/run_5df35875a275/logs/published-test-types.command'",
+      "projectCommand": "/bin/sh prog/.cache/messagebox-v4/MB4-124/run_5df35875a275/make.sh authority-test-types",
+      "exitCode": 0,
+      "commandFile": {
+        "path": "prog/.cache/messagebox-v4/MB4-124/run_5df35875a275/logs/published-test-types.command",
+        "sha256": "4e26870be8d745fc10333b53e97b2384ba655f43f18413b82803233d5ddfc5e9"
+      },
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-124/run_5df35875a275/logs/published-test-types.log",
+        "sha256": "ec10e0aa88936abaf3d2526ab8793d573b24cc7001dac560af8ba6d311dbc1f1"
+      }
+    },
+    {
+      "name": "published-build",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh -eu prog/.cache/messagebox-v4/MB4-124/run_5df35875a275/logs/published-build.command'",
+      "projectCommand": "/bin/sh prog/.cache/messagebox-v4/MB4-124/run_5df35875a275/make.sh mb4-api-build\n/bin/sh prog/.cache/messagebox-v4/MB4-124/run_5df35875a275/make.sh compiled-authority",
+      "exitCode": 0,
+      "commandFile": {
+        "path": "prog/.cache/messagebox-v4/MB4-124/run_5df35875a275/logs/published-build.command",
+        "sha256": "cd708206a224aee9176601c515dd91c99fba54e20fbc2be392c2db7b6ef1b94a"
+      },
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-124/run_5df35875a275/logs/published-build.log",
+        "sha256": "a6686d94cb754691724b63a0584248574f0ee38882ca210232e126adbe5bc252"
+      }
+    },
+    {
+      "name": "inventory-audit",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh -eu prog/.cache/messagebox-v4/MB4-124/run_5df35875a275/logs/inventory-audit.command'",
+      "projectCommand": "python3 -B - <<'PY'\nfrom pathlib import Path\nimport json, hashlib, re\nbase=Path('prog')\nrun=Path('prog/.cache/messagebox-v4/MB4-124/run_5df35875a275')\npaths={\n'account_record':'apps/api/src/modules/connections/infrastructure/persistence/provider-accounts.table.ts',\n'account_identity':'apps/api/src/modules/connections/infrastructure/history-accounts.adapter.ts',\n'workspace':'apps/api/src/modules/workspaces/application/workspace-lifecycle.facade.ts',\n'stop_intents':'apps/api/src/modules/connections/infrastructure/persistence/provider-stop-intents.repository.ts',\n'capability_purpose':'apps/api/src/modules/connections/infrastructure/provider-account-resource-producer.ts',\n'tenant_admission':'apps/api/src/platform/database/tenant-admission.ts',\n'inbound_purpose':'apps/api/src/platform/database/native-account-service.ts',\n'configured_connector':'apps/api/src/platform/config/env.schema.ts',\n'selection':'apps/api/src/modules/connections/infrastructure/platform-connector-store.ts',\n'control':'apps/api/src/platform/database/platform-connector-control.adapter.ts',\n'health':'apps/api/src/modules/connections/infrastructure/connector-operations-adapter.ts',\n'private_auth_graph':'apps/api/src/modules/connections/infrastructure/private-provider-auth-storage.ts',\n'profiles':'docker/providers/network-profile.yaml',\n'network_policy':'docker/providers/network-policy.md',\n'controller':'docker/providers/runtime-controller.sh',\n'composition':'docker/providers/runtime-compose.yaml',\n'registration':'apps/api/src/modules/connections/infrastructure/platform-connector.providers.ts',\n'consumer_blocker':'memory/plans/0067-messagebox-v4/execution-run/results/MB4-102-run_5df35875a275.json',\n'static_state_manifest':'migration/messagebox-v3/provider-state-manifest.json',\n'card':'memory/plans/0067-messagebox-v4/tasks/MB4-124.md'}\nfacts={key: {'path':str(base/value),'sha256':hashlib.sha256((base/value).read_bytes()).hexdigest()} for key,value in paths.items()}\ndef source(key):\n    return Path(facts[key]['path']).read_text()\nassert \"localId: 'provider-capabilities'\" in source('capability_purpose')\nassert \"purpose: 'native_account_inbound'\" in source('inbound_purpose')\nassert 'native_process_lifecycle' not in source('tenant_admission')+source('inbound_purpose')\nassert 'platform_connector_configurations' in source('selection') and 'WHERE provider=$1 AND connector_id=$2' in source('selection')\nassert 'serviceCredential:' in source('configured_connector') and 'connectorId:' in source('configured_connector')\nassert 'registry_sha=' in source('controller') and 'project=mb4-102-local-$2' in source('controller')\nassert 'MB4_RUNTIME_DIRECTORY' in source('composition')\nexisting=json.loads(source('static_state_manifest'))\nassert existing['deployedFacts']['storeRootsAndMounts'] is None\nfound={}\nfor path in (base/'apps/api/src').rglob('*.ts'):\n    if not path.name.endswith('.spec.ts'):\n        lines=[i for i,line in enumerate(path.read_text().splitlines(),1) if 'PlatformRuntimeInventorySource' in line]\n        if lines: found[str(path)]=lines\nassert len(found)==3,found\nassert not any(re.search(r'provide\\s*:\\s*PlatformRuntimeInventorySource\\b',Path(path).read_text()) for path in found)\nresult={'checked':facts,'productionReferences':found,'tenantProofInputs':'Identity, original-session, integration, provider-receipt, realtime privacy and native-account inbound/bootstrap. There is no controller lifecycle verifier in those registries.', 'ownerInventory':'The stock composition consumes an optional PlatformRuntimeInventorySource. No production provider of that token is registered. Runtime profiles describe topology, the controller accepts an instance and fixture registry hashes, and the migration inventory has no deployed allocation. The independent stock-module negative test proves denial on this configuration.'}\n(run/'inventory-audit.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\\n')\nprint(f\"{len(facts)} source paths verified. Production inventory references:\",json.dumps(found))\nPY",
+      "exitCode": 0,
+      "commandFile": {
+        "path": "prog/.cache/messagebox-v4/MB4-124/run_5df35875a275/logs/inventory-audit.command",
+        "sha256": "f085b981f02ff97b9a5617e514edd0024de8b6c1d9386ce125d2ba429406bca9"
+      },
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-124/run_5df35875a275/logs/inventory-audit.log",
+        "sha256": "6c8d40e671d735190355cbca4ec93b258ff24caeacfc85428ec63219a13631a1"
+      }
+    },
+    {
+      "name": "stand-attestation",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh -eu prog/.cache/messagebox-v4/MB4-124/run_5df35875a275/logs/stand-attestation.command'",
+      "projectCommand": "/bin/sh prog/.cache/messagebox-v4/MB4-124/run_5df35875a275/make.sh verify-stand",
+      "exitCode": 0,
+      "commandFile": {
+        "path": "prog/.cache/messagebox-v4/MB4-124/run_5df35875a275/logs/stand-attestation.command",
+        "sha256": "3f1afeb1f2c099cc75acefe36ebee6d59339f07128684fadcbcd8e9a58f75457"
+      },
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-124/run_5df35875a275/logs/stand-attestation.log",
+        "sha256": "af77cc03d1089be9d6185da2beb3653a017135bbdfb8b661b7d659feb14365a9"
+      }
+    },
+    {
+      "name": "published-bytes",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh -eu prog/.cache/messagebox-v4/MB4-124/run_5df35875a275/logs/published-bytes.command'",
+      "projectCommand": "python3 -B - <<'PY'\nfrom pathlib import Path\nimport difflib,hashlib,json\nrun=Path('prog/.cache/messagebox-v4/MB4-124/run_5df35875a275')\npaths=[\"apps/api/src/modules/connections/application/provider-account-lifecycle.ts\",\"apps/api/src/modules/connections/infrastructure/provider-account-lifecycle.facade.ts\",\"apps/api/src/modules/connections/infrastructure/platform-connector-runtime.ts\",\"apps/api/src/modules/connections/infrastructure/platform-connector.providers.ts\",\"apps/api/test/integration/provider-runtime-lifecycle-authority.spec.ts\"]\npublication=json.loads((run/'publication.json').read_text())\ncase=run/'workspace-cache/messagebox-v4/MB4-124/published01'\nmanifest=json.loads((case/'run-manifest.json').read_text())\nsummary=json.loads((case/'summary.json').read_text())\nassert summary['status']=='PASS' and summary['aggregateGatePassed']\nassert (summary['selectedCases'],summary['executedCases'],summary['passedCases'],summary['failedCases'],summary['skippedCases'])==(9,9,9,0,0)\nassert summary['sourceDrift']==[]\ndiff=[]\nfor path,entry in zip(paths,publication,strict=True):\n    published=Path('prog')/path\n    baseline=run/'before'/published.name\n    old=baseline.read_bytes() if baseline.exists() else None\n    content=published.read_bytes()\n    assert entry['path']==str(published)\n    assert (hashlib.sha256(old).hexdigest() if old is not None else None)==entry['before']\n    assert hashlib.sha256(content).hexdigest()==entry['sha256']==manifest['sourceHashes'][path]\n    assert content==(run/'candidate'/path).read_bytes()\n    diff.extend(difflib.unified_diff((old or b'').decode().splitlines(True),content.decode().splitlines(True),'a/'+path if old is not None else '/dev/null','b/'+path))\nassert (run/'review.diff').read_text()==''.join(diff)\nprint('All five published SHA-256 values match the reviewed diff and the independently enumerated Make test source closure.')\nprint('Verified test cases: 9 executed, 9 passed, 0 failed, 0 skipped. Source drift: 0.')\nPY",
+      "exitCode": 0,
+      "commandFile": {
+        "path": "prog/.cache/messagebox-v4/MB4-124/run_5df35875a275/logs/published-bytes.command",
+        "sha256": "1000f46580fe03729300f8ac615352500a6825480b0b698a398dff1813c637db"
+      },
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-124/run_5df35875a275/logs/published-bytes.log",
+        "sha256": "71f23f3be309f33adbbfcbbb305befb24dbf5015a138153f0b4bf171f3682885"
+      }
+    },
+    {
+      "name": "stand-cleanup",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh -eu prog/.cache/messagebox-v4/MB4-124/run_5df35875a275/logs/stand-cleanup.command'",
+      "projectCommand": "/bin/sh prog/.cache/messagebox-v4/MB4-124/run_5df35875a275/make.sh stand-down\ntest -z \"$(docker ps -aq --filter label=com.docker.compose.project=mb4-124-5df3)\"\ntest -z \"$(docker network ls -q --filter label=com.docker.compose.project=mb4-124-5df3)\"\ntest -z \"$(docker volume ls -q --filter label=com.docker.compose.project=mb4-124-5df3)\"\necho 'MB4-124 stand released; zero containers, networks and volumes for project mb4-124-5df3.'",
+      "exitCode": 0,
+      "commandFile": {
+        "path": "prog/.cache/messagebox-v4/MB4-124/run_5df35875a275/logs/stand-cleanup.command",
+        "sha256": "b071cde53b7505a4ec42c73e0f338c2f2520ce7432ef7f1b354fcf4ecb86ab43"
+      },
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-124/run_5df35875a275/logs/stand-cleanup.log",
+        "sha256": "5080fd9adf02e7c95282d05222a829dbb418b87e6f6f60abac0f7aac93afbdfa"
+      }
+    },
+    {
+      "name": "inventory-at-handoff",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh -eu prog/.cache/messagebox-v4/MB4-124/run_5df35875a275/logs/inventory-at-handoff.command'",
+      "projectCommand": "python3 -B - <<'PY'\nfrom pathlib import Path\nimport hashlib, json\nrun = Path('prog/.cache/messagebox-v4/MB4-124/run_5df35875a275')\noriginal = run/'inventory-audit.json'\nscript = (run/'logs/inventory-audit.command').read_text()\nassert script.startswith(\"python3 -B - <<'PY'\\n\") and script.rstrip().endswith('\\nPY')\ncontents = script.split('\\n',1)[1].rsplit('\\nPY', 1)[0]\nassert contents.count(\"(run/'inventory-audit.json')\") == 1\ncontents = contents.replace(\"(run/'inventory-audit.json')\",\"(run/'inventory-at-handoff.json')\")\nprevious = json.loads(original.read_text())['checked']\nsource = Path(previous['composition']['path'])\nsnapshot = run/'input-at-handoff'/'runtime-compose.yaml'\nsnapshot.parent.mkdir(exist_ok=True)\nwith snapshot.open('xb') as f: f.write(source.read_bytes())\nexec(compile(contents, 'inventory-at-handoff', 'exec'), {})\nlatest=json.loads((run/'inventory-at-handoff.json').read_text())['checked']\nassert hashlib.sha256(snapshot.read_bytes()).hexdigest() == latest['composition']['sha256']\nchanged=[key for key, value in latest.items() if value != previous[key]]\nassert 'MB4_RUNTIME_DIRECTORY' in snapshot.read_text() and 'MB4_MAX_HOLDER' in snapshot.read_text()\nassert 'PlatformRuntimeInventorySource' not in snapshot.read_text()\nprint('Inputs changed between the two recorded inspections:', changed)\nprint('Compose input SHA-256:', latest['composition']['sha256'])\nPY",
+      "exitCode": 0,
+      "commandFile": {
+        "path": "prog/.cache/messagebox-v4/MB4-124/run_5df35875a275/logs/inventory-at-handoff.command",
+        "sha256": "12dd52da7697e8d44a0ba064e39257e10e67ba20153385517b32495f68f299d4"
+      },
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-124/run_5df35875a275/logs/inventory-at-handoff.log",
+        "sha256": "a96ef79fd0c1389e61d5ba9c9b0ff3b4ec108cdc5505c2a39742a6568ed5bba2"
+      }
+    }
+  ],
+  "verifiedPaths": [
+    {
+      "path": "prog/apps/api/src/modules/connections/application/provider-account-lifecycle.ts",
+      "sha256": "0d22da819dfb3ab3089681f038cfc547df6c9eb033e55a3f1375a64a0846634d"
+    },
+    {
+      "path": "prog/apps/api/src/modules/connections/infrastructure/provider-account-lifecycle.facade.ts",
+      "sha256": "7d4f51240fc0df04bc9652e55ba1bc1d2bcc6efed51674988ec376291b4af5a7"
+    },
+    {
+      "path": "prog/apps/api/src/modules/connections/infrastructure/platform-connector-runtime.ts",
+      "sha256": "74a92c6507abad19005bb18f1100d1e31cabe3defdd5c7d93bb1cded5f893299"
+    },
+    {
+      "path": "prog/apps/api/src/modules/connections/infrastructure/platform-connector.providers.ts",
+      "sha256": "149972e960fd774ae2ef3ef4000b1b17e75716a03359462d775368d50b8bd7d5"
+    },
+    {
+      "path": "prog/apps/api/test/integration/provider-runtime-lifecycle-authority.spec.ts",
+      "sha256": "19e233fd89dd6e64a2bd4498fb9469414c2794689b726c80a66adc8ed9e7a4a3"
+    }
+  ],
+  "blockers": [
+    {
+      "owner": "Platform / оператор, который выделяет ресурсы нативного процесса, совместно с владельцем допуска к tenant-транзакции.",
+      "missing": "Доверенное текущее соответствие (субъект контроллера, tenant, workspace namespace, provider, accountId, native identity, generation, revisions) → фактические ресурсы и состояние отзыва. Для автономного повторного запуска также нужен утверждённый способ открыть транзакцию от этого субъекта.",
+      "evidence": [
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-124/run_5df35875a275/inventory-audit.json",
+          "sha256": "bfb7fa927ab68df053d7e44a9f0b09bb211f1efe4df8dc0cb66a29d8eb57bbba"
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-124/run_5df35875a275/logs/published-build.log",
+          "sha256": "a6686d94cb754691724b63a0584248574f0ee38882ca210232e126adbe5bc252"
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-124/run_5df35875a275/workspace-cache/messagebox-v4/MB4-124/published01/summary.json",
+          "sha256": "afd00d9f1dcf4f92d6b3ae1e13faf818daa2d6a8c1124339f41e27f20766b09f"
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-124/run_5df35875a275/inventory-at-handoff.json",
+          "sha256": "a6168e0f669b8fa537ebaa177d282d0259c0eef391c9cf3a8d8753499d2d4a4b"
+        }
+      ],
+      "minimumDelivery": [
+        "Владелец указывает проверяемый серверный интерфейс своего реестра выделений, способ удостоверить controller и его отдельный principal. Запись должна происходить при выделении реальных ресурсов собственного синтетического стенда, а отзыв и повторное выделение меняют ревизию либо epoch. Для проверки нужны назначения двух синтетических tenant и управляемый отзыв. Секретные байты передавать не требуется.",
+        "В prog/apps/api/src/modules/connections/infrastructure/platform-connector-runtime.ts подключить чтение этого источника. В prog/apps/api/src/modules/connections/infrastructure/platform-connector.providers.ts зарегистрировать реализацию токена PlatformRuntimeInventorySource. Формат и типы уже опубликованы в prog/apps/api/src/modules/connections/application/provider-account-lifecycle.ts.",
+        "Для независимого фонового старта владелец либо называет имеющийся утверждённый способ получения tenant-транзакции от controllerId, либо координатор выделяет prog/apps/api/src/platform/database/tenant-admission.ts для отдельного purpose native_process_lifecycle с привязкой к tenant/account, ограничением операций и проверкой отзыва. В текущем реестре такого purpose нет. Синтетическая cookie использовалась только для проверки работы фасадов в транзакции.",
+        "Повторить штатный положительный сценарий без внедрения тестового источника, подмену назначения и отзыв при сверке. После этого передать MB4-102 интерфейс для его контроллера."
+      ],
+      "paths": [
+        "prog/apps/api/src/modules/connections/application/provider-account-lifecycle.ts",
+        "prog/apps/api/src/modules/connections/infrastructure/platform-connector-runtime.ts",
+        "prog/apps/api/src/modules/connections/infrastructure/platform-connector.providers.ts",
+        "prog/apps/api/src/platform/database/tenant-admission.ts",
+        "prog/apps/api/src/platform/config/env.schema.ts",
+        "prog/docker/providers/network-profile.yaml",
+        "prog/docker/providers/runtime-controller.sh",
+        "prog/docker/providers/runtime-compose.yaml"
+      ]
+    }
+  ],
+  "liveChecks": "owner"
+}

@@ -1,0 +1,110 @@
+{
+  "task": "MB4-129",
+  "status": "blocked",
+  "taskDone": false,
+  "recordedAt": "2026-12-03T16:21:09.925386+00:00",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "worker": {
+    "terminal": "term_3af71b11-33b0-46cb-b23a-182703de33ee",
+    "model": "gpt-6.2-astra",
+    "reasoning": "max",
+    "run": "run_5df35875a275",
+    "transport": "local native Orca terminal API"
+  },
+  "result": "Действующий D03-bearer подтверждён через локальный HTTP. В штатной D05-транзакции чтение Integrations требует эксклюзивный T10 до политики Access, хотя операция читает под разделяемым T10. Для завершения выделяется точный read-only путь адаптера.",
+  "workerReport": {
+    "path": "prog/.cache/messagebox-v4/MB4-129/run_5df35875a275.XlGfBEPZ/MB4-129-receipt.json",
+    "sha256": "b7058d1991253d815f40837221197be8918ad7e58ed7b2d268d6b9a31e6e2db7"
+  },
+  "verification": [
+    {
+      "command": "docker compose --env-file /dev/null --project-name mb4129-run-5df35875a275-xlgfbepz-verified-01 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-129/run_5df35875a275.XlGfBEPZ/stand.yaml up -d --wait --wait-timeout 45 db",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-129/run_5df35875a275.XlGfBEPZ/verified-01/logs/db-up.log",
+        "sha256": "163fbbaba7c87aaecbd54509678ebea12068cc419855901e751b4ed5b152aa7f"
+      }
+    },
+    {
+      "command": "make -j1 --no-print-directory -C /home/vladimir/Documents/MessageBoxV4+/prog SHELL=/bin/sh -f Makefile -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-129/run_5df35875a275.XlGfBEPZ/checks.mk 'TOOLS_COMPOSE=docker compose --env-file /dev/null --project-name mb4129-run-5df35875a275-xlgfbepz-verified-01 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-129/run_5df35875a275.XlGfBEPZ/stand.yaml' 'RUN=docker compose --env-file /dev/null --project-name mb4129-run-5df35875a275-xlgfbepz-verified-01 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-129/run_5df35875a275.XlGfBEPZ/stand.yaml run --rm --no-deps -T tools' mb4-contracts-build mb4-api-build",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-129/run_5df35875a275.XlGfBEPZ/verified-01/logs/build.log",
+        "sha256": "8a0fdb3d4d165714cc047c5c659e9228fff151f0f0b27fc7fa872ed13ca8c225"
+      }
+    },
+    {
+      "command": "make -j1 --no-print-directory -C /home/vladimir/Documents/MessageBoxV4+/prog SHELL=/bin/sh -f Makefile -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-129/run_5df35875a275.XlGfBEPZ/checks.mk 'TOOLS_COMPOSE=docker compose --env-file /dev/null --project-name mb4129-run-5df35875a275-xlgfbepz-verified-01 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-129/run_5df35875a275.XlGfBEPZ/stand.yaml' 'RUN=docker compose --env-file /dev/null --project-name mb4129-run-5df35875a275-xlgfbepz-verified-01 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-129/run_5df35875a275.XlGfBEPZ/stand.yaml run --rm --no-deps -T tools' mb4129-bootstrap",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-129/run_5df35875a275.XlGfBEPZ/verified-01/logs/bootstrap.log",
+        "sha256": "4b49038b98efb12b23eba13e5a62accafcef7a2906c1823ccd2f2ababf4e6f6e"
+      }
+    },
+    {
+      "command": "docker compose --env-file /dev/null --project-name mb4129-run-5df35875a275-xlgfbepz-verified-01 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-129/run_5df35875a275.XlGfBEPZ/stand.yaml exec -T db psql -X -p 15433 -U mb4_fixture_admin -d mb4_synthetic_verify -v ON_ERROR_STOP=1 -qc 'DROP SCHEMA identity, media, realtime RESTRICT'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-129/run_5df35875a275.XlGfBEPZ/verified-01/logs/empty-bootstrap-schemas.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "command": "make -j1 --no-print-directory -C /home/vladimir/Documents/MessageBoxV4+/prog SHELL=/bin/sh -f Makefile -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-129/run_5df35875a275.XlGfBEPZ/checks.mk 'TOOLS_COMPOSE=docker compose --env-file /dev/null --project-name mb4129-run-5df35875a275-xlgfbepz-verified-01 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-129/run_5df35875a275.XlGfBEPZ/stand.yaml' 'RUN=docker compose --env-file /dev/null --project-name mb4129-run-5df35875a275-xlgfbepz-verified-01 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-129/run_5df35875a275.XlGfBEPZ/stand.yaml run --rm --no-deps -T tools' mb4-call-db-migrate",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-129/run_5df35875a275.XlGfBEPZ/verified-01/logs/migrate.log",
+        "sha256": "6fb5c1d9fa26e2d2ab5aaffc2dd5ae6a72a3de9d8eac9e59e4e34f6c64e1c07f"
+      }
+    },
+    {
+      "command": "make -j1 --no-print-directory -C /home/vladimir/Documents/MessageBoxV4+/prog SHELL=/bin/sh -f Makefile -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-129/run_5df35875a275.XlGfBEPZ/checks.mk 'TOOLS_COMPOSE=docker compose --env-file /dev/null --project-name mb4129-run-5df35875a275-xlgfbepz-verified-01 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-129/run_5df35875a275.XlGfBEPZ/stand.yaml' 'RUN=docker compose --env-file /dev/null --project-name mb4129-run-5df35875a275-xlgfbepz-verified-01 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-129/run_5df35875a275.XlGfBEPZ/stand.yaml run --rm --no-deps -T tools' mb4129-probe",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-129/run_5df35875a275.XlGfBEPZ/verified-01/logs/probe.log",
+        "sha256": "b95d5ade8ff1492f14ab4dab9727e16a84ac1f57e90b5cb6264fcb411eb1f95c"
+      }
+    },
+    {
+      "command": "make -j1 --no-print-directory -C /home/vladimir/Documents/MessageBoxV4+/prog SHELL=/bin/sh -f Makefile -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-129/run_5df35875a275.XlGfBEPZ/checks.mk 'TOOLS_COMPOSE=docker compose --env-file /dev/null --project-name mb4129-run-5df35875a275-xlgfbepz-verified-01 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-129/run_5df35875a275.XlGfBEPZ/stand.yaml' 'RUN=docker compose --env-file /dev/null --project-name mb4129-run-5df35875a275-xlgfbepz-verified-01 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-129/run_5df35875a275.XlGfBEPZ/stand.yaml run --rm --no-deps -T tools' check",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-129/run_5df35875a275.XlGfBEPZ/verified-01/logs/quality.log",
+        "sha256": "2af14fcfde13b1839993f1b27e0d6ea6806e7af603c7cc2219e99ff299b82683"
+      }
+    },
+    {
+      "command": "sha256sum -c /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-129/run_5df35875a275.XlGfBEPZ/published.sha256",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-129/run_5df35875a275.XlGfBEPZ/verified-01/logs/published-sha.log",
+        "sha256": "56831c186b5e20bf8f3e8dc801c70697d881a5280f6132354ec462e3036e6889"
+      }
+    },
+    {
+      "command": "docker compose --env-file /dev/null --project-name mb4129-run-5df35875a275-xlgfbepz-verified-01 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-129/run_5df35875a275.XlGfBEPZ/stand.yaml down --volumes",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-129/run_5df35875a275.XlGfBEPZ/verified-01/logs/down.log",
+        "sha256": "712d7c81a7fa154da1c15af3c9b23ec058c26cabc8a29b8c3dca171867fbcdd4"
+      }
+    }
+  ],
+  "verifiedPaths": [],
+  "blockers": [
+    {
+      "owner": "Integrations (D03); координатор назначает область записи.",
+      "additionalWritePath": "prog/apps/api/src/modules/integrations/infrastructure/dialog-embed-api-adapter.ts",
+      "method": "DrizzleDialogEmbed.find, строки 94–101; DrizzleDialogEmbed.db, строки 158–166.",
+      "observedCode": "DEPENDENCY_UNAVAILABLE",
+      "upstreamRead": "prog/apps/api/src/modules/integrations/application/dialog-embed-api.ts:99",
+      "normalFence": "prog/apps/api/src/modules/calls/application/call-media-fences.ts:160",
+      "admissionBeforeWork": "prog/apps/api/src/platform/database/transaction-runner.adapter.ts:159",
+      "decision": "prog/memory/plans/0067-messagebox-v4/decision-records/module-boundaries.md:131",
+      "why": "В каждой новой транзакции реестр повторно проверяет D03 proof через CurrentDialogEmbed.revalidateAdmission. DrizzleDialogEmbed.find вызывает db(scope), который требует T10 exclusive ещё до SELECT. Это происходит до вызова предоставленного обработчика или политики Access. Отдельная предварительная транзакция не обеспечивает актуальность после отзыва.",
+      "resolution": "Координатору выделить указанный путь владельцу Integrations. Для find(scope, id) обеспечить чтение по tenant/id на существующем соединении при T10 shared без FOR UPDATE для read-only пути. Сохранить исключительную защиту изменений, однократного обмена и отзыва. Проверить чтение при настоящем T10 shared и отказ после зафиксированного отзыва. Возобновить MB4-129 с этой ревизией и реализовать проверку отдельных D05-операций в пределах карточки."
+    }
+  ],
+  "liveChecks": "owner"
+}

@@ -1,0 +1,77 @@
+{
+  "task": "MB4-009",
+  "status": "done",
+  "taskDone": true,
+  "at": "2026-12-02T21:33:15+00:00",
+  "decisionGate": "D09",
+  "acceptance": "Owner requested completion. Technical acceptance applies to dependency selection and local development. Build/runtime and release evidence are evaluated in the receiving stages.",
+  "selection": {
+    "scope": "MessageBox V4 local development and synthetic integration inputs on linux/amd64",
+    "core": {
+      "node": "26.13.1",
+      "postgresql": "18.7",
+      "nginx": "1.30.8 Alpine slim",
+      "apiOci": "sha256:74c7f0ba969412bbce2ac2ac569221ba11e408de93e354d535e6198d9beb5b09",
+      "webOci": "sha256:35c8adc6def2dd957c150aec3aefd6a8412fd0d0c3d5a12afa538f2e2610f259",
+      "postgresOci": "sha256:daac1dcceae348005d2883c77fd8e636657620ea7ea14c15bacf85a104e8d6e7"
+    },
+    "workspace": {
+      "ws": "8.23.0",
+      "lockSha256": "76ef45e2d650f0fbf0141393db8b98f50bb327669699f8d11f6b4f2b9fbdfdcf",
+      "catalogSha256": "1111eb8d549f01181136f4f87973c8154f8fdb0c102cd96859de1c963b9f8ca5"
+    },
+    "telegram": {
+      "ntgcalls": "3.0.7",
+      "ffmpeg": "9.0.2",
+      "glib": "2.90.1",
+      "webRtcRelease": "m157.8103.4.1"
+    },
+    "max": {
+      "pyav": "17.1.0",
+      "cryptoCandidate": "cryptography 51.0.0 + pyOpenSSL 26.5.1",
+      "srtpSourceCandidate": "pylibsrtp 1.1.0 + libSRTP 2.8.2 + OpenSSL 3.5.10"
+    },
+    "whatsapp": {
+      "publicMlowSource": "wacore 0.8.0",
+      "assetsByteIdentical": 3
+    }
+  },
+  "reviewedEvidence": [
+    {
+      "path": "execution-run/results/MB4-009-core-system-scope-notices-20261202.json",
+      "sha256": "b59563b9898e1e82ecde5939ae7bdfacfcfa23b606de36203281ad8ad1da760b",
+      "verifiedLocalReferences": 31
+    },
+    {
+      "path": "execution-run/results/MB4-009-tg-max-public-inputs-20261202.json",
+      "sha256": "7bac308fc173cfafa1091034e6a92cb763738859c06b481e7e1d2bf7347a7691",
+      "verifiedLocalReferences": 60
+    },
+    {
+      "path": "execution-run/results/MB4-009-public-mlow-core-inputs-20261202.json",
+      "sha256": "0a653865c6454868e6e13ee07bf7a88f38fc339ff2b428478901d0b1d7bc1039",
+      "verifiedLocalReferences": 35
+    }
+  ],
+  "verification": {
+    "makeCheck": "passed in current PROG tree",
+    "frozenLockfile": "passed on identical lock",
+    "systemAdvisoryInventory": {
+      "api": 103,
+      "postgres": 157
+    },
+    "alpinePackageLicenseDeclarations": "MIT for both exact packages"
+  },
+  "receivingStages": {
+    "MB4-102": "Perform native builds, relink, packaging and runtime checks using the pinned inputs.",
+    "MB4-110": "Build API with ws 8.23.0 and verify Call Media.",
+    "MB4-096": "Evaluate remaining security issues against the actual candidate, including the unresolved Debian/PGDG and Alpine/system qualifications.",
+    "MB4-099": "Bind final OCI and complete notices to the release. Preserve the authoritative attribution decision for alpine-release/alpine-keys, and all open qualification boundaries."
+  },
+  "releaseAuthorized": false,
+  "releaseOpen": [
+    "Apply the verified web APK patch inputs and verify the resulting OCI.",
+    "Complete system advisory dispositions for the precise release images.",
+    "Resolve authoritative MIT attribution for alpine-release and alpine-keys before distribution."
+  ]
+}

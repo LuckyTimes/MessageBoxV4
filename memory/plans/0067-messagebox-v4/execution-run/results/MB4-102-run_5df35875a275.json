@@ -1,0 +1,448 @@
+{
+  "task": "MB4-102",
+  "status": "blocked",
+  "taskDone": false,
+  "recordedAt": "2026-12-03T11:04:43.124915+00:00",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "worker": {
+    "terminal": "term_45676fc8-9a4e-4353-87c4-555838ca4a88",
+    "model": "gpt-6.2-astra",
+    "reasoning": "max",
+    "run": "run_5df35875a275",
+    "transport": "local native Orca terminal API"
+  },
+  "result": "Исправлен холодный запуск Telegram. Две воспроизводимые сборки, переход со старого образа, 95 тестов Telegram, 10 контроллера и 10 сетевых сценариев прошли. Для закрытия нужны исходный файл MAX relay.py из утверждённой ревизии и штатный приватный допуск к ресурсам Connections/Platform.",
+  "workerReport": {
+    "path": "prog/.cache/messagebox-v4/MB4-102/orca-5df35875a275/MB4-102-receipt.json",
+    "sha256": "7390b0b2678569bfdccdd946727acd845a29841059d5a09f67014245859be886"
+  },
+  "verification": [
+    {
+      "command": "set -eu\nd=prog/.cache/messagebox-v4/MB4-102/orca-5df35875a275\npin=ccb16ab465cbd07d2f4ebd65d91fb1514acde146\nexpected=336c9ebcf20a3a81bd59a1da910f4affbf71385f787825619449af21a41099a8\nfind prog/.cache/messagebox-v4 \\( -name node_modules -o -name .pnpm-store -o -name go-cache -o -name .pnpm -o -name objects -o -name github-auth -o -iname '*chrome*' -o -name '.env*' -o -name '*secrets*' -o -name runtime -o -name instances -o -name state -o -name bindings \\) -prune -o -name .git -print -prune -o -type f \\( -name relay.py -o -name \"$pin\" -o -name \"$expected\" -o -name '*.bundle' \\) -print > \"$d/locations.txt\"\nprintf '%s\\n' prog/.git >> \"$d/locations.txt\"\nsort -u \"$d/locations.txt\" -o \"$d/locations.txt\"\nexport GIT_NO_LAZY_FETCH=1 GIT_TERMINAL_PROMPT=0 GIT_ALLOW_PROTOCOL=''\nwhile IFS= read -r item; do\n    case \"$item\" in\n      */.git)\n        repo=${item%/.git}\n        if [ -f \"$item\" ]; then\n            gitpath=$(sed -n 's/^gitdir: //p' \"$item\")\n            case \"$gitpath\" in /*) ;; *) gitpath=\"$repo/$gitpath\";; esac\n            case \"$(realpath -m \"$gitpath\")\" in \"$PWD\"/prog/*) ;; *) printf 'outside_target_gitdir %s\\n' \"$repo\"; continue;; esac\n        fi\n        common=$(git -C \"$repo\" rev-parse --path-format=absolute --git-common-dir)\n        case \"$common\" in \"$PWD\"/prog/*) ;; *) printf 'outside_common_dir %s\\n' \"$repo\"; continue;; esac\n        if [ -s \"$common/objects/info/alternates\" ]; then\n            printf 'alternate_object_store %s\\n' \"$repo\"\n            continue\n        fi\n        printf '%s: ' \"$repo\"\n        printf '%s\\n%s\\n' \"$pin\" c5148946340d06c9549ea3a539daab723c88fad5 | git -C \"$repo\" cat-file --batch-check='%(objectname) %(objecttype)' | tr '\\n' ' '\n        printf '\\n'\n        ;;\n      *.bundle) printf 'bundle %s\\n' \"$item\" ;;\n      *) printf 'candidate %s ' \"$item\"; git -C prog hash-object --no-filters -- \"$PWD/$item\"; sha256sum -- \"$item\";;\n    esac\ndone < \"$d/locations.txt\"\nprintf 'Located Git stores, bundles and candidates: '; wc -l < \"$d/locations.txt\"",
+      "exitCode": 0,
+      "commandFile": {
+        "path": "prog/.cache/messagebox-v4/MB4-102/orca-5df35875a275/logs/object-stores.command",
+        "sha256": "909015a1cb4bace335123b6237c5f04ee347e7789ee7151e7dc4f3d89089026f"
+      },
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-102/orca-5df35875a275/logs/object-stores.log",
+        "sha256": "487eb5e83824de38cbe25de11829b588e24686f3c6e41bdb477fd14c962a1edd"
+      }
+    },
+    {
+      "command": "set -eu\nrepo=prog/.cache/messagebox-v4/MB4-009/done-20261203.OPRFmeQP/github\nobjects=\"$repo/.git/objects\"\npin=ccb16ab465cbd07d2f4ebd65d91fb1514acde146\nrevision=c5148946340d06c9549ea3a539daab723c88fad5\nexport GIT_NO_LAZY_FETCH=1 GIT_TERMINAL_PROMPT=0 GIT_ALLOW_PROTOCOL=''\nwhile IFS= read -r alt; do\n    case \"$alt\" in /*) path=$alt;; *) path=\"$objects/$alt\";; esac\n    resolved=$(realpath -e -- \"$path\")\n    case \"$resolved\" in \"$PWD\"/prog/*) printf 'in-project alternate %s\\n' \"$resolved\";; *) echo 'outside project alternate'; exit 65;; esac\ndone < \"$objects/info/alternates\"\nprintf '%s\\n%s\\n' \"$pin\" \"$revision\" | git -C \"$repo\" cat-file --batch-check='%(objectname) %(objecttype)'\nfor work in prog \"$repo\" prog/.cache/messagebox-v4/initial-v4-github-20261202/checkout; do\n    printf 'reachable relay path commits in %s: ' \"$work\"\n    git -C \"$work\" log --all --format=%H -- ':(glob)**/deploy/tunnel/relay.py' 'solutions/max/deploy/tunnel/relay.py' | wc -l\ndone",
+      "exitCode": 0,
+      "commandFile": {
+        "path": "prog/.cache/messagebox-v4/MB4-102/orca-5df35875a275/logs/d09-history.command",
+        "sha256": "f6c4baadcd97f87c5f70ae5af85a111092153a1027fe81677bb1dee0171fa7e0"
+      },
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-102/orca-5df35875a275/logs/d09-history.log",
+        "sha256": "b28e89d11552601f8167f3db1d2bba95691362457cbbf55ef0afca4215059c44"
+      }
+    },
+    {
+      "command": "set -eu\npin=ccb16ab465cbd07d2f4ebd65d91fb1514acde146\nnet=prog/.cache/messagebox-v4/MB4-055/network-profiles-stage-a-20261128\nbase=prog/.cache/messagebox-v4/MB4-102/completion-20261111\nfor file in \"$base/source-export-manifest.json\" prog/.cache/messagebox-v4/MB4-102/max-runtime-package-stage-a-20261128/evidence/source-export-manifest.json; do\n    sha256sum -- \"$file\"\ndone\ntest ! -f \"$base/source-c514894/solutions/max/deploy/tunnel/relay.py\"\ntest ! -f prog/.cache/messagebox-v4/MB4-102/inputs/max/source/relay.py\ntest ! -f \"$net/source/max/relay.py\"\nfind prog/docker prog/release prog/migration -name .git -prune -o -type f \\( -name 'relay.py' -o -name \"$pin\" -o -name '*.bundle' \\) -print\nfind prog/.cache/messagebox-v4/MB4-009 prog/.cache/messagebox-v4/MB4-051 prog/.cache/messagebox-v4/MB4-055 prog/.cache/messagebox-v4/MB4-102 \\( -name .git -o -name node_modules -o -name go-cache -o -iname '*chrome*' -o -name state -o -name instances -o -name runtime -o -name bindings -o -name '*secrets*' -o -name orca-5df35875a275 \\) -prune -o -type f \\( -name '*.patch' -o -name '*.diff' \\) -print > prog/.cache/messagebox-v4/MB4-102/orca-5df35875a275/patch-locations.txt\nprintf 'Diff files checked: '; wc -l < prog/.cache/messagebox-v4/MB4-102/orca-5df35875a275/patch-locations.txt\nwhile IFS= read -r file; do\n    if LC_ALL=C grep -qaE '^(diff --git .*[/ ]relay\\.py |\\+\\+\\+ [ab]/(.*?/)?deploy/tunnel/relay\\.py)' \"$file\"; then printf 'relay patch candidate %s\\n' \"$file\"; fi\ndone < prog/.cache/messagebox-v4/MB4-102/orca-5df35875a275/patch-locations.txt",
+      "exitCode": 0,
+      "commandFile": {
+        "path": "prog/.cache/messagebox-v4/MB4-102/orca-5df35875a275/logs/relay-patches.command",
+        "sha256": "a83e4e1ee119dd99cd60546448ba519605cd3a235884e602fcf8bff3605c5f2e"
+      },
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-102/orca-5df35875a275/logs/relay-patches.log",
+        "sha256": "c9ec58604236845263ecccbc92db21b4af485cbcc9197605e185778d98cc2efc"
+      }
+    },
+    {
+      "command": "set -eu\nbase=prog/.cache/messagebox-v4/MB4-102/max-runtime-package-stage-a-20261128/evidence/source-export-manifest.json\npins=prog/.cache/messagebox-v4/MB4-055/network-profiles-stage-a-20261128\npath=solutions/max/deploy/tunnel/relay.py\njq -e --arg p \"$path\" '{commit,sourceRoot,destination,method,filesVerified,excludedFromExport:(.excludedPaths|index($p)!=null),exported:(.files | map(.path) | index($p)!=null)} | select(.commit==\"c5148946340d06c9549ea3a539daab723c88fad5\" and .excludedFromExport and (.exported|not))' \"$base\"\ngrep -F -e \"$path\" \"$pins/source-pins.tsv\" \"$pins/v3-source.sha256\"\nfor file in \"$pins/source/max/\"*.py; do\n    printf '%s %s\\n' \"$(git -C prog hash-object --no-filters -- \"$PWD/$file\")\" \"$file\"\n    sha256sum -- \"$file\"\ndone\ntest ! -f \"$pins/source/max/relay.py\"\nwc -l prog/.cache/messagebox-v4/MB4-102/inputs/max/INPUTS.sha256\ngrep -E 'source/.*\\.py$|max-start\\.py$' prog/.cache/messagebox-v4/MB4-102/inputs/max/INPUTS.sha256\nsha256sum -- \"$pins/v3-source.sha256\" \"$pins/source-pins.tsv\" \"$base\"",
+      "exitCode": 0,
+      "commandFile": {
+        "path": "prog/.cache/messagebox-v4/MB4-102/orca-5df35875a275/logs/source-export.command",
+        "sha256": "a3a6d384fff312b88009ef5a1acef9c4f13437c6b1f5740a1c3127fa8f55cc80"
+      },
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-102/orca-5df35875a275/logs/source-export.log",
+        "sha256": "111377bf856b0d1810b477332ca9ae3c0dedf723d5817689db8470b520967df9"
+      }
+    },
+    {
+      "command": "make -C prog SHELL=/bin/sh -f Makefile -f .cache/messagebox-v4/MB4-102/orca-5df35875a275/evidence.mk 'TOOLS_COMPOSE=docker compose --env-file /dev/null --project-name mb4-102-5df3 -f compose.yaml -f .cache/messagebox-v4/MB4-102/verification/tools.yaml' max-input-inventory",
+      "exitCode": 0,
+      "commandFile": {
+        "path": "prog/.cache/messagebox-v4/MB4-102/orca-5df35875a275/logs/d09-archives-final.command",
+        "sha256": "c50685685b4d5ef4ea11b1ed227ab2e4bc22b99ea2eda16d3ae92fce2209834d"
+      },
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-102/orca-5df35875a275/logs/d09-archives-final.log",
+        "sha256": "b9f5ef5c1e72de8ce721c94494eabc3b20766bccc4652b90d3360d288b936869"
+      }
+    },
+    {
+      "command": "set -eu\nprior=prog/.cache/messagebox-v4/MB4-102/orca-bb9c93cf1779/MB4-102-receipt.json\njq -r '.verifiedInputs[]|select(.path|contains(\"execution-run/results\"))|[.sha256,.path]|join(\"  \")' \"$prior\" | sha256sum -c --strict\nsha256sum -- \"$prior\" prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-102-orca-20261203-031743.json",
+      "exitCode": 0,
+      "commandFile": {
+        "path": "prog/.cache/messagebox-v4/MB4-102/orca-5df35875a275/logs/deps.command",
+        "sha256": "ec1ac040b498b41ca8e22a10faf3d947b79beab86a5789b6b4b8ae5b982612b6"
+      },
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-102/orca-5df35875a275/logs/deps.log",
+        "sha256": "0d04720be0215e6954d8722dc2af0c7867234a9a5f7bd44253399f2fcac1fc26"
+      }
+    },
+    {
+      "command": "make -C prog SHELL=/bin/sh -f Makefile -f .cache/messagebox-v4/MB4-102/orca-5df35875a275/evidence.mk 'TOOLS_COMPOSE=docker compose --env-file /dev/null --project-name mb4-102-5df3 -f compose.yaml -f .cache/messagebox-v4/MB4-102/verification/tools.yaml' current-owner-api",
+      "exitCode": 0,
+      "commandFile": {
+        "path": "prog/.cache/messagebox-v4/MB4-102/orca-5df35875a275/logs/owner-api.command",
+        "sha256": "f2e6ef7382415621f6eab2b7e551c6a8c9f045ca07f5e095dbd539655da9b9a7"
+      },
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-102/orca-5df35875a275/logs/owner-api.log",
+        "sha256": "d8e0ec1701abebd6cd65bc167287318a4957cfb6c50d6ba00962160f4bb121d4"
+      }
+    },
+    {
+      "command": "set -eu\nd=prog/.cache/messagebox-v4/MB4-102/orca-5df35875a275\nold=sha256:5f2299416d8651e8561819b158168ee2eb7fdd0b51b55aed457d2f797d4fe85f\nnew=$(jq -er '.[\"containerimage.digest\"]' \"$d/candidate-build/telegram.json\")\ntest \"$new\" != \"$old\"\ntest \"$(grep -cF \"$old\" \"$d/before/runtime-compose.yaml\")\" -eq 2\ntest \"$(grep -cF \"$old\" \"$d/before/runtime-controller.sh\")\" -eq 1\nsed \"s/$old/$new/g\" \"$d/before/runtime-compose.yaml\" > \"$d/candidate/runtime-compose.yaml\"\nsed -e \"s/$old/$new/g\" -e '/^    previous_wa=/a\\    previous_telegram='\"$old\" -e '/^        \"\\$project|whatsapp|\\$previous_wa\")/a\\        \"$project|telegram-local|$previous_telegram\") [ \"$provider\" = telegram ] || fail foreign_container 65 ;;' \"$d/before/runtime-controller.sh\" > \"$d/candidate/runtime-controller.sh\"\nfor f in runtime-controller.sh runtime-compose.yaml; do chmod --reference=\"$d/before/$f\" \"$d/candidate/$f\"; done\n/bin/sh -n \"$d/candidate/runtime-controller.sh\"\ntest \"$(grep -cF 'previous_telegram' \"$d/candidate/runtime-controller.sh\")\" -eq 2\nfor f in telegram.Dockerfile runtime-controller.sh runtime-compose.yaml; do\n    code=0\n    diff -u --label \"a/docker/providers/$f\" --label \"b/docker/providers/$f\" \"$d/before/$f\" \"$d/candidate/$f\" || code=$?\n    test \"$code\" -eq 1\ndone",
+      "exitCode": 0,
+      "commandFile": {
+        "path": "prog/.cache/messagebox-v4/MB4-102/orca-5df35875a275/logs/tg-reviewed-diff.command",
+        "sha256": "7c5d1e2eff118d57a937833e4afcb2f425802cc44e15bb69e55cfa78f1eaebbf"
+      },
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-102/orca-5df35875a275/logs/tg-reviewed-diff.log",
+        "sha256": "7ea588ae00f6f5596d78ab6693e7668477828676efc1408764a53288ea347d0b"
+      }
+    },
+    {
+      "command": "set -eu\nd=prog/.cache/messagebox-v4/MB4-102/orca-5df35875a275\ntest \"$(cat \"$d/logs/tg-candidate-suite.exit\")\" = 0\nmkdir -m 700 -- \"$d/publish\"\nfor f in telegram.Dockerfile runtime-controller.sh runtime-compose.yaml; do\n    cmp -- \"$d/before/$f\" \"prog/docker/providers/$f\"\n    cp -p -- \"$d/candidate/$f\" \"$d/publish/$f\"\ndone\nfor f in telegram.Dockerfile runtime-controller.sh runtime-compose.yaml; do\n    cmp -- \"$d/before/$f\" \"prog/docker/providers/$f\"\n    mv -T -- \"$d/publish/$f\" \"prog/docker/providers/$f\"\n    cmp -- \"$d/candidate/$f\" \"prog/docker/providers/$f\"\n    stat -c '%a %n' -- \"prog/docker/providers/$f\"\n    sha256sum -- \"prog/docker/providers/$f\"\ndone",
+      "exitCode": 0,
+      "commandFile": {
+        "path": "prog/.cache/messagebox-v4/MB4-102/orca-5df35875a275/logs/publish.command",
+        "sha256": "00198cc44efb819199dba71d72a4ce913139f0ea46f3c026f6c4453bd559c16c"
+      },
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-102/orca-5df35875a275/logs/publish.log",
+        "sha256": "ebd9d80aea485263ace6806dc8acebcdb1be0ee79c9247dd394a59a125bcb91e"
+      }
+    },
+    {
+      "command": "make -C prog SHELL=/bin/sh MB4_PROVIDER_OUTPUT=/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-102/orca-5df35875a275/build-ready mb4-provider-build-telegram",
+      "exitCode": 0,
+      "commandFile": {
+        "path": "prog/.cache/messagebox-v4/MB4-102/orca-5df35875a275/logs/build-final.command",
+        "sha256": "cc3cf185184632728b546dc803644079c7f47647c525db35579182209b2a52b2"
+      },
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-102/orca-5df35875a275/logs/build-final.log",
+        "sha256": "6c535588cdc8e991ea9b87f69743eca137f3a2dc3e4ce3441110e768177c11bb"
+      }
+    },
+    {
+      "command": "make -C prog SHELL=/bin/sh -f .cache/messagebox-v4/MB4-102/verification/rebuild.mk MB4_PROVIDER_OUTPUT=/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-102/orca-5df35875a275/build-replay-ready mb4-provider-build-telegram",
+      "exitCode": 0,
+      "commandFile": {
+        "path": "prog/.cache/messagebox-v4/MB4-102/orca-5df35875a275/logs/clean-telegram-build.command",
+        "sha256": "cdc7f128a9728a4593065520e391351240b020886cad000beb499d2b5ab07b4e"
+      },
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-102/orca-5df35875a275/logs/clean-telegram-build.log",
+        "sha256": "7bc70faccd26c6b2736c20c0b017d24ad21c5b6878769a5c08aebe79806153d2"
+      }
+    },
+    {
+      "command": "make -C prog SHELL=/bin/sh -f Makefile -f .cache/messagebox-v4/MB4-102/orca-5df35875a275/evidence.mk 'TOOLS_COMPOSE=docker compose --env-file /dev/null --project-name mb4-102-5df3 -f compose.yaml -f .cache/messagebox-v4/MB4-102/verification/tools.yaml' final-oci",
+      "exitCode": 0,
+      "commandFile": {
+        "path": "prog/.cache/messagebox-v4/MB4-102/orca-5df35875a275/logs/final-oci.command",
+        "sha256": "0364767c11c2292a14b4462ad57b07ece29227ee908cd81e2edee7b9c5f47d74"
+      },
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-102/orca-5df35875a275/logs/final-oci.log",
+        "sha256": "e331a331cef98385804b1a8ed18fe651276b9186c09dbb718255d5bb57826213"
+      }
+    },
+    {
+      "command": "make -C prog SHELL=/bin/sh -f Makefile -f .cache/messagebox-v4/MB4-102/orca-5df35875a275/evidence.mk 'TOOLS_COMPOSE=docker compose --env-file /dev/null --project-name mb4-102-5df3 -f compose.yaml -f .cache/messagebox-v4/MB4-102/verification/tools.yaml' final-telegram-bytecode",
+      "exitCode": 0,
+      "commandFile": {
+        "path": "prog/.cache/messagebox-v4/MB4-102/orca-5df35875a275/logs/bytecode.command",
+        "sha256": "73137441b6d3103517418121cf489bc65773cd272a6f243ee0df37a1b2ac7a1c"
+      },
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-102/orca-5df35875a275/logs/bytecode.log",
+        "sha256": "3845c5b3946a1eb2f7d1bf133bbc4f0104a82b225b3ea5262ff598e3531eeddd"
+      }
+    },
+    {
+      "command": "make -C prog SHELL=/bin/sh -f Makefile -f .cache/messagebox-v4/MB4-102/orca-5df35875a275/evidence.mk 'TOOLS_COMPOSE=docker compose --env-file /dev/null --project-name mb4-102-5df3 -f compose.yaml -f .cache/messagebox-v4/MB4-102/verification/tools.yaml' telegram-shutdown-timing",
+      "exitCode": 0,
+      "commandFile": {
+        "path": "prog/.cache/messagebox-v4/MB4-102/orca-5df35875a275/logs/timing-final.command",
+        "sha256": "3c6e401a75bbb3fa542c2f63bda37723cb926b787adfe4cce72e714aa5405131"
+      },
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-102/orca-5df35875a275/logs/timing-final.log",
+        "sha256": "b59ef13289eeffa2d285d99a0b0c839e31b939f5267ef970650a9a9de0827b17"
+      }
+    },
+    {
+      "command": "make -C prog SHELL=/bin/sh -f .cache/messagebox-v4/MB4-102/verification/stage.mk telegram-suite",
+      "exitCode": 0,
+      "commandFile": {
+        "path": "prog/.cache/messagebox-v4/MB4-102/orca-5df35875a275/logs/telegram-published.command",
+        "sha256": "7cd6b11035367319b14168a67c7b442b400d577e6a2617eabfd52660a9ef7c94"
+      },
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-102/orca-5df35875a275/logs/telegram-published.log",
+        "sha256": "ad459ee244754faa8f3878a35354b77aa142a252247a78952fa82c2d25b7d2bb"
+      }
+    },
+    {
+      "command": "make -C prog SHELL=/bin/sh 'TOOLS_COMPOSE=docker compose --env-file /dev/null --project-name mb4-102-5df3 -f compose.yaml -f .cache/messagebox-v4/MB4-102/orca-5df35875a275/tools.yaml' test TASK_ID=MB4-102 RUN_ID=published-5df3 F=docker/providers/runtime-controller.spec.ts SEED=MB4-D10-1",
+      "exitCode": 0,
+      "commandFile": {
+        "path": "prog/.cache/messagebox-v4/MB4-102/orca-5df35875a275/logs/controller-final.command",
+        "sha256": "5839b4697f2e19e0be148569054a74a11d785cf27e5d8899c6cf4347ef669517"
+      },
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-102/orca-5df35875a275/logs/controller-final.log",
+        "sha256": "340fd7c65f81fc759a88db2b76d3e47d557835bb6d7bed9e37552c7553d385b1"
+      }
+    },
+    {
+      "command": "make -C prog SHELL=/bin/sh -f .cache/messagebox-v4/MB4-102/verification/stage.mk composition-proof",
+      "exitCode": 0,
+      "commandFile": {
+        "path": "prog/.cache/messagebox-v4/MB4-102/orca-5df35875a275/logs/compose-final.command",
+        "sha256": "fe710fd047224eef44200975f73c2eabb98a94b108fa7d6fdde2ef248b2aff43"
+      },
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-102/orca-5df35875a275/logs/compose-final.log",
+        "sha256": "6fec0d043eab1fad210a9907e5eb0e530b4e1787e087bc21fc4250e59cd75798"
+      }
+    },
+    {
+      "command": "make -C prog SHELL=/bin/sh MB4_PROVIDER_PROBES=.cache/messagebox-v4/MB4-102/orca-5df35875a275/probes mb4-provider-runtime-verify RUN_ID=51205",
+      "exitCode": 0,
+      "commandFile": {
+        "path": "prog/.cache/messagebox-v4/MB4-102/orca-5df35875a275/logs/runtime-published.command",
+        "sha256": "f6ba939dea4ac093bebd83418bdfc4371eb42922d7fb0714fe3fddd0595f1b1f"
+      },
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-102/orca-5df35875a275/logs/runtime-published.log",
+        "sha256": "1c89124a2e48e05f87f1fc41fc240c4278689ffec611532bee292faa3816ab87"
+      }
+    },
+    {
+      "command": "make -C prog SHELL=/bin/sh -f Makefile -f .cache/messagebox-v4/MB4-102/orca-5df35875a275/evidence.mk 'TOOLS_COMPOSE=docker compose --env-file /dev/null --project-name mb4-102-5df3 -f compose.yaml -f .cache/messagebox-v4/MB4-102/verification/tools.yaml' telegram-upgrade RUN_ID=51206",
+      "exitCode": 0,
+      "commandFile": {
+        "path": "prog/.cache/messagebox-v4/MB4-102/orca-5df35875a275/logs/telegram-upgrade.command",
+        "sha256": "32c21b9c4cd23e5fab5a2df944fcb80876661d3f92fafc7660718c04aaa002cd"
+      },
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-102/orca-5df35875a275/logs/telegram-upgrade.log",
+        "sha256": "7cadc71025a9c81c722aeaed38f0b9553dcf9ad96c8f8adf5e080a2c667c0535"
+      }
+    },
+    {
+      "command": "make -C prog SHELL=/bin/sh 'TOOLS_COMPOSE=docker compose --env-file /dev/null --project-name mb4-102-5df3 -f compose.yaml -f .cache/messagebox-v4/MB4-102/orca-5df35875a275/tools.yaml' check",
+      "exitCode": 0,
+      "commandFile": {
+        "path": "prog/.cache/messagebox-v4/MB4-102/orca-5df35875a275/logs/check-final.command",
+        "sha256": "494cfc07c5ba56ecb238b888ad035645ee234296ca02695671ef26f0655f632a"
+      },
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-102/orca-5df35875a275/logs/check-final.log",
+        "sha256": "078d2923fe1246177b4c54bf12cbf2aa2807bf7fce95aa2e7321ccf5f9e9299e"
+      }
+    },
+    {
+      "command": "make -C prog SHELL=/bin/sh 'TOOLS_COMPOSE=docker compose --env-file /dev/null --project-name mb4-102-5df3 -f compose.yaml -f .cache/messagebox-v4/MB4-102/orca-5df35875a275/tools.yaml' -f Makefile -f .cache/messagebox-v4/MB4-102/verification/stage.mk controller-types",
+      "exitCode": 0,
+      "commandFile": {
+        "path": "prog/.cache/messagebox-v4/MB4-102/orca-5df35875a275/logs/scoped-format.command",
+        "sha256": "9108a96507ee51367a7b17cda2ab6cb9ceac038f7eb6d855730773a30cb59d3b"
+      },
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-102/orca-5df35875a275/logs/scoped-format.log",
+        "sha256": "f7ae2ed292ca352d281b13a0a45720daa9e8cd825e0f79cf0e1d0d7e99917580"
+      }
+    },
+    {
+      "command": "set -eu\nd=prog/.cache/messagebox-v4/MB4-102/orca-5df35875a275\nold=prog/.cache/messagebox-v4/MB4-102/verification/MB4-102-receipt.json\nfor path in $(jq -r '.published[].path' \"$old\"); do sha256sum -- \"$path\"; done > \"$d/published.sha256\"\nfor f in telegram.Dockerfile runtime-controller.sh runtime-compose.yaml; do cmp -- \"prog/docker/providers/$f\" \"$d/candidate/$f\"; done\n/bin/sh -n prog/docker/providers/runtime-controller.sh\nif grep -nE '^\\+[^+].*[[:blank:]]$' \"$d/logs/tg-reviewed-diff.log\"; then exit 1; fi\ngit -C prog diff --check -- docker/providers/telegram.Dockerfile docker/providers/runtime-controller.sh docker/providers/runtime-compose.yaml\njq -er '.aggregateGatePassed and (.sourceDrift|length)==0 and .executedCases==10 and .passedCases==10' \"$d/harness/published-5df3/summary.json\"\njq -r '(.configHashes + .sourceHashes) | to_entries[] | .value+\"  prog/\"+.key' \"$d/harness/published-5df3/summary.json\" | sha256sum -c --strict\nsha256sum -c --strict \"$d/published.sha256\"\nfor f in VERIFICATION.sha256 role-checks.mk native.py network.sh max-state.py private-probe.py; do cmp -- \"prog/.cache/messagebox-v4/MB4-102/verification/$f\" \"$d/probes/$f\"; done\nsha256sum -- \"$d/build-ready/telegram.oci.tar\" \"$d/build-replay-ready/telegram.oci.tar\" && cmp -- \"$d/build-ready/telegram.oci.tar\" \"$d/build-replay-ready/telegram.oci.tar\"\ntest \"$(jq -er '.[\"containerimage.digest\"]' \"$d/build-ready/telegram.json\")\" = \"$(jq -er '.[\"containerimage.digest\"]' \"$d/candidate-build/telegram.json\")\"",
+      "exitCode": 0,
+      "commandFile": {
+        "path": "prog/.cache/messagebox-v4/MB4-102/orca-5df35875a275/logs/product-review.command",
+        "sha256": "f08332732922faaba31c70add79705f493b89e47a5173685f08e3ae74b944058"
+      },
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-102/orca-5df35875a275/logs/product-review.log",
+        "sha256": "43ffb8e3be69de3b58cbce6ec18afe3c8155cfae30226775f855913669ad57e9"
+      }
+    },
+    {
+      "command": "make -C prog SHELL=/bin/sh -f Makefile -f .cache/messagebox-v4/MB4-102/orca-5df35875a275/evidence.mk 'TOOLS_COMPOSE=docker compose --env-file /dev/null --project-name mb4-102-5df3 -f compose.yaml -f .cache/messagebox-v4/MB4-102/verification/tools.yaml' own-resource-check",
+      "exitCode": 0,
+      "commandFile": {
+        "path": "prog/.cache/messagebox-v4/MB4-102/orca-5df35875a275/logs/resource-check.command",
+        "sha256": "41cba644cc0f8689168da53e1303de1087da0675db97d2c2be008f08241fe551"
+      },
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-102/orca-5df35875a275/logs/resource-check.log",
+        "sha256": "f745c8559f11a906d66d96922361bbcd7c29464d288a2afd684c6f3318666158"
+      }
+    }
+  ],
+  "verifiedPaths": [
+    {
+      "path": "prog/docker/providers/telegram.Dockerfile",
+      "sha256": "2f6785bbc606d944f5ea68c6f2efefccef804b2a738fc66205d00877b11d513b"
+    },
+    {
+      "path": "prog/docker/providers/whatsapp.Dockerfile",
+      "sha256": "69565ec3beeeeba267392d21f5ecd85ff07ed221d2a9730ab8d2db2ad901163f"
+    },
+    {
+      "path": "prog/docker/providers/max.Dockerfile",
+      "sha256": "af0789983239477d920a6bb718e4f5128a5deed17647c87ce2925d6a5f091ec3"
+    },
+    {
+      "path": "prog/docker/providers/runtime-controller.sh",
+      "sha256": "a325d00677cbd69449b546f6e483a865345168ac41e20c4143dcb5d048f88c45"
+    },
+    {
+      "path": "prog/docker/providers/runtime-controller.spec.ts",
+      "sha256": "5493552f01d492dab831fd7f77587de0896ef92d3d0e46a391a9e6af55744e88"
+    },
+    {
+      "path": "prog/docker/providers/runtime-compose.yaml",
+      "sha256": "eea585f63179a373eeac089675abb2d264e2705ae20be3189b93399bee4910bd"
+    },
+    {
+      "path": "prog/docker/providers/THIRD_PARTY_NOTICES.md",
+      "sha256": "5d332156ba2e387509855f5953a5774eb777b9865c8538b21e1c8f85a3337fb2"
+    },
+    {
+      "path": "prog/compose.yaml",
+      "sha256": "d3d7263080f729110b47a0be2b7174ad1b65389bea60cd04cc29af1f2e45af7d"
+    },
+    {
+      "path": "prog/Makefile",
+      "sha256": "dfc791e2c075bcc1dd80a0159ed752a3c40618dc52518960baceede84f861de4"
+    },
+    {
+      "path": "prog/vitest.config.ts",
+      "sha256": "8a38c78959ca025da79a1032855345b435e29a8d074c5982f334549b465a2ab3"
+    },
+    {
+      "path": "prog/docker/verification/messagebox-result.mjs",
+      "sha256": "7f552812d63d353509d637bb418488807a4a1edaa513be368ff9297672b243b5"
+    }
+  ],
+  "blockers": [
+    {
+      "criterion": "CH-023 / OPS-017 / QA-039 — приёмка штатной роли relay MAX",
+      "owner": "Владелец исходного MessageBox V3 совместно с владельцем входов MB4-055 / D09",
+      "sourceRootInManifest": "/home/vladimir/Documents/MessageBox/worktrees/v3",
+      "sourceRootAccessedThisRun": false,
+      "sourceRevision": "c5148946340d06c9549ea3a539daab723c88fad5",
+      "sourcePath": "solutions/max/deploy/tunnel/relay.py",
+      "gitBlob": "ccb16ab465cbd07d2f4ebd65d91fb1514acde146",
+      "sha256": "336c9ebcf20a3a81bd59a1da910f4affbf71385f787825619449af21a41099a8",
+      "finding": "В исходном экспорте релизного дерева путь записан в excludedPaths. Набор MB4-055 содержит start.py и gateway.py. Объект не найден в шести локальных Git-репозиториях, включая дополнительные объекты D09. В проверенных пакетах и двух OCI совпадений по байтам не обнаружено.",
+      "search": {
+        "sourceExportFiles": 265,
+        "gitRepositories": 6,
+        "patchesChecked": 263,
+        "maxInventoryFiles": 57,
+        "checkedInputFiles": 92,
+        "pythonMembersHashed": 5704,
+        "sameNameDifferentBytes": [],
+        "pinnedRelayMatches": [],
+        "ociLayersChecked": {
+          "max": 15,
+          "profile": 11
+        },
+        "rpmScope": "Outer SHA-256 verified for three AlmaLinux graphics-library source RPMs"
+      },
+      "minimumDelivery": "Экспортировать один исходный файл из указанной ревизии без изменений. Приложить commit, путь, Git blob и SHA-256. После поступления MB4-102 сможет собрать роль и проверить штатные inner/outer relay на изолированном стенде.",
+      "sourceLookupByOwner": "git rev-parse c5148946340d06c9549ea3a539daab723c88fad5:solutions/max/deploy/tunnel/relay.py",
+      "extractByOwner": "git show c5148946340d06c9549ea3a539daab723c88fad5:solutions/max/deploy/tunnel/relay.py",
+      "proposedDeliveryPath": "prog/.cache/messagebox-v4/MB4-102/source-intake/c5148946340d06c9549ea3a539daab723c88fad5/solutions/max/deploy/tunnel/relay.py",
+      "evidence": [
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-102/completion-20261111/source-export-manifest.json",
+          "sha256": "a92c9cd1c4d1f813722e1516eea566103d42e3fcb9bdd4f7bb5b04cefd6bb883"
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-055/network-profiles-stage-a-20261128/source-pins.tsv",
+          "sha256": "ef889048df7044ee4a4259d05d92eb2555cce04f8630d1f9877c88e448c9950e"
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-055/network-profiles-stage-a-20261128/v3-source.sha256",
+          "sha256": "2b0ee51f26878f7a2fc4c7745a1b9244fce46624460e4ff64410f10d1eb55bc0"
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-102/orca-5df35875a275/locations.txt",
+          "sha256": "53f16e2456b429d9d79722fad6dc0dfa7208ffc27f66bcadef1d798f5638484c"
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-102/orca-5df35875a275/logs/d09-archives-final.log",
+          "sha256": "b9f5ef5c1e72de8ce721c94494eabc3b20766bccc4652b90d3360d288b936869"
+        }
+      ]
+    },
+    {
+      "criterion": "FR-004/010/026, OPS-017 / CH-023 — штатный start/stop/reconcile и единственный writer для аккаунта",
+      "owner": "Connections (идентичность, состояние и поколение аккаунта) и Platform / владелец развёртывания (фактические ресурсы и их отзыв)",
+      "available": [
+        "ProviderAccountResourceReader/Producer под T10/T20 возвращает tenantId, namespaceId рабочего пространства, provider, accountId, accountGeneration, configRevision и resourceRevision. Зарегистрированная область разрешает только read provider-capabilities в транзакции tenant admin.",
+        "NativeAccountBinding / ServerBoundAccount дают connectorId, companyId, nativeAccountId, profile и credentialRef, а lifecycle сверяет неприменённое намерение остановки с текущим поколением и привязкой.",
+        "Приватная inbound-регистрация сверяет активный workspace, nativeIdentityFingerprint, origin, runtimeEpoch и срок действия. Выдача ограничена native_account_inbound и зависит от уже зарегистрированного источника и подключённого аккаунта.",
+        "PlatformConnectorRuntime выбирает конфигурацию коннектора и selectionVersion. Дайджест охватывает provider, connectorId, origin и набор companyId/credentialRef/profile. При отсутствии сохранённого выбора версия равна 0. Эта область общая для аккаунтов одного коннектора.",
+        "BoundConnectorRuntimeHealth сравнивает маршрут, поколение и версию выбора и возвращает ready/unavailable/unknown. Источник здоровья опционален. PrivateProviderAuthStorage возвращает ссылку на сохранённый граф состояния авторизации для tenant/account/native binding."
+      ],
+      "missing": "Нет приватного владельца, который по текущей серверной идентичности разрешает конкретному контроллеру lifecycle-действие над фактически выделенными ресурсами и подтверждает его актуальность при изменении поколения/отзыве. Имена Docker-проекта, фиксированные хеши fixture registry и признаки health в таком качестве неприменимы.",
+      "minimumChange": [
+        {
+          "owner": "Connections",
+          "paths": [
+            "prog/apps/api/src/modules/connections/application/provider-account-lifecycle.ts",
+            "prog/apps/api/src/modules/connections/infrastructure/provider-account-lifecycle.facade.ts"
+          ],
+          "work": "Выдать отдельный внутренний допуск к операции над штатным runtime. Под текущими T10/T20 связать tenantId, workspace namespace, provider, accountId, native identity, accountGeneration, config/resource revisions, состояние/stop intent и runtime epoch либо выдаваемое владельцем поколение процесса. Использовать текущие источники аккаунта; сохранить отдельное назначение capability-read и inbound."
+        },
+        {
+          "owner": "Platform с оператором развёртывания",
+          "paths": [
+            "prog/apps/api/src/modules/connections/infrastructure/platform-connector-runtime.ts",
+            "prog/apps/api/src/modules/connections/infrastructure/platform-connector.providers.ts"
+          ],
+          "work": "Зарегистрировать приватный поставщик из доверенного инвентаря развёртывания. Для того же аккаунта и поколения вернуть ID принадлежащего ему state; private API socket/volume для MAX/WA или private TCP endpoint для TG; ссылку, идентичность и ревизию registry; назначенные holder/netns, gateway, relay, resolver и поколение status volume для туннельных ролей. Данные удостоверяет владелец ресурсов. Нужна проверка актуальности и отзыва без выдачи секретного материала."
+        },
+        {
+          "owner": "MB4-102 после получения контракта",
+          "paths": [
+            "prog/docker/providers/runtime-controller.sh",
+            "prog/docker/providers/runtime-compose.yaml"
+          ],
+          "work": "Сопоставить полученный допуск с наблюдаемыми ресурсами под блокировкой до и после старта. При restart/reconcile и потере допуска остановить прежнего writer, сохраняя состояние/неопределённый исход. Проверить совпадающие account ID в разных организациях, старое поколение, повторный старт и отзыв во время старта."
+        }
+      ],
+      "pathNote": "Первые две группы — предлагаемые минимальные точки подключения владельца. Текущий WRITE MB4-102 не включает модули приложения. Указанный в старом плане connections/infrastructure/network-adapter.ts отсутствует.",
+      "evidence": [
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-102/orca-5df35875a275/logs/owner-api.log",
+          "sha256": "d8e0ec1701abebd6cd65bc167287318a4957cfb6c50d6ba00962160f4bb121d4"
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-102/orca-5df35875a275/logs/authority-locations.log",
+          "sha256": "12b9f18f42991b97392eecc60c5c04b32932da8f77d8019bb80ef470b1fabedb"
+        }
+      ]
+    }
+  ],
+  "liveChecks": "owner"
+}

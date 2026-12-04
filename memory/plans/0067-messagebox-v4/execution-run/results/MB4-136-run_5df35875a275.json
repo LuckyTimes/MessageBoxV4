@@ -1,0 +1,80 @@
+{
+  "task": "MB4-136",
+  "status": "blocked",
+  "taskDone": false,
+  "recordedAt": "2026-12-04T13:09:09.174668+00:00",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "worker": {
+    "terminal": "term_6cedf6cc-d633-46ca-868e-f6e370b2825e",
+    "run": "run_5df35875a275"
+  },
+  "result": "На опубликованном API подтверждены закрытая выдача и целостность TGS/WAS. В D09 зафиксированы закреплённые версии и результаты автономной проверки рендера и декодирования. Для сквозного включения нужны изменения контракта вложения и строгого каталога вне области записи MB4-136.",
+  "workerReport": {
+    "path": "prog/.cache/messagebox-v4/MB4-136/run_5df35875a275.xYvIWN3x/MB4-136-receipt.json",
+    "sha256": "46123f7c78c96f0704e4c628ff75764b1ef4763fb62850e60cc45ac5d2ae0015"
+  },
+  "verification": [
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && python3 -B prog/.cache/messagebox-v4/MB4-136/run_5df35875a275.xYvIWN3x/result.py prog/.cache/messagebox-v4/MB4-136/run_5df35875a275.xYvIWN3x verify'",
+      "exitCode": 0
+    }
+  ],
+  "verifiedPaths": [
+    {
+      "path": "prog/memory/decisions/0067-messagebox-dependency-versions.md",
+      "sha256": "54ab7e8eff9e58c2f7122a77d8e4890824355660702d027e21c5299e64bdc4ff"
+    }
+  ],
+  "acceptedLocal": [
+    "В собственной БД PostgreSQL 18.6 после 104 миграций штатный API принял два синтетических нативных события WhatsApp из MB4-113. Для каждого SHA-256 исходных, сохранённых и полученных по HTTP байтов совпали. Доступ владельца дал 200, анонимный GET — 401, неверное поколение — 404.",
+    "Штатные валидаторы и политика представления проверены на 33 образцах. Сценарий штатного веб-приложения в Chromium показал закрытый исход для архивов без подтверждённого формата. Три проверки полномочий аватара с реальным синтетическим PostgreSQL прошли.",
+    "Проверены первичные ревизии и лицензии jpeg-js 0.4.4, pngjs 7.0.0 и lottie-web 5.13.0. Сверены npm SRI и 33 файла исходников. Два независимо полученных lockfile отдельного стенда совпали. Frozen-установка на чистом дереве прошла без сети.",
+    "Шесть синтетических JPEG/PNG полностью декодированы в RGBA, включая нативный PNG MAX и для обоих форматов размеры 4096 × 1 и 2048 × 2048. Декодеры отклонили короткие префиксы, тест CRC завершился отказом повреждённому PNG.",
+    "Лёгкая сборка Canvas в Chromium с тем же SHA-256 исполняемого файла отрисовала оба сохранённых приватных тела. Для каждого образца подтверждены 3309 пикселей с ненулевой альфой, продвижение кадров, остановка на первом кадре, удаление Canvas и отсутствие внешних запросов."
+  ],
+  "notAccepted": [
+    "Штатное приложение не получает решение о формате и SHA-256 серверного источника. Продуктовое воспроизведение TGS/WAS, автоматические prefers-reduced-motion, остановка при смене поколения и отзыве во время активного воспроизведения остаются открыты.",
+    "В API отсутствует обязательный путь полной декомпрессии подтверждённых MAX-байтов перед публикацией. Сквозной отказ по лимитам 2 MiB / 4096 на ось / 4 194 304 пикселя не принят. В штатном MAX вход из 12 байтов с верной сигнатурой проходит начальную проверку. Даже строгий PyAV на стенде прочитал JPEG без конечного маркера.",
+    "Продуктовые манифесты и lockfile продолжают содержать прежний набор зависимостей."
+  ],
+  "blockers": [
+    {
+      "owner": "Координатор областей записи совместно с Media и Messaging; сверить публичную проекцию с владельцем MB4-135.",
+      "evidence": "В истории приходят id/kind, в состоянии id/state/retry_at. У GET обеих исходных тел application/octet-stream, disposition attachment, в заголовках и DTO отсутствует исходный формат и серверный SHA-256. Внутренний digest хранилища проверяется, принадлежность к первоначальному типу в клиентскую проекцию не передаётся.",
+      "unblock": "Выделить пути и утвердить минимальную проекцию в существующем авторизованном GET состояния вложения. Для конкретных tenant/account, subject/message, attachment и поколения связать нативный дескриптор, завершённое задание и фактически проверенные байты. Только при подтверждении вернуть формат TGS/WAS, длину и серверный SHA-256. Применить в кабинетной и scoped-ветке с действующей повторной авторизацией. После этого media-ui сможет сверить digest отдельной приватной загрузки перед рендером и снять плеер при потере контекста.",
+      "paths": [
+        "prog/packages/contracts/src/messagebox/media-delivery.ts",
+        "prog/apps/api/src/modules/media/domain/media-delivery.ts",
+        "prog/apps/api/src/modules/media/application/media-delivery.ts",
+        "prog/apps/api/src/modules/messaging/infrastructure/inbound-media-adapter.ts",
+        "prog/apps/api/src/modules/media/application/attachment-availability.facade.ts",
+        "prog/apps/api/src/modules/media/infrastructure/persistence/attachment-availability.repository.ts"
+      ],
+      "authorization": "Предлагаемые пути требуют согласования координатора. Изменений в этих файлах от MB4-136 нет."
+    },
+    {
+      "owner": "Координатор общего каталога зависимостей / D09.",
+      "evidence": "Действуют catalogMode: strict и правила PROG о единственном месте точных версий. В каталоге приложений нет проверенных jpeg-js, pngjs и lottie-web. В область записи входят манифесты и lockfile, но не каталог версий.",
+      "unblock": "Добавить prog/pnpm-workspace.yaml в область MB4-136 или опубликовать через владельца каталога jpeg-js 0.4.4, pngjs 7.0.0 и lottie-web 5.13.0. Затем подключить catalog: в уже разрешённых манифестах и сгенерировать штатный продуктовый lockfile. На пути CheckAvatarAuthority привязать проверку к копии принятых байтов и исходному владельцу, ограничить размеры и распаковку до выделения памяти и отдать эти же байты только после финальной проверки прав.",
+      "paths": [
+        "prog/pnpm-workspace.yaml"
+      ],
+      "alreadyAllocated": [
+        "prog/apps/api/package.json",
+        "prog/apps/web/package.json",
+        "prog/pnpm-lock.yaml",
+        "prog/apps/api/src/modules/media/application/avatar-authority.ts",
+        "prog/apps/api/src/modules/media/infrastructure/max-avatar-decoder.ts",
+        "prog/apps/api/src/modules/media/infrastructure/rich-content-adapter.ts",
+        "prog/apps/api/test/integration/rich-content-avatar-authority.spec.ts"
+      ]
+    }
+  ],
+  "downstream": {
+    "task": "MB4-113",
+    "readyForFullAcceptance": false,
+    "verified": "Использовать хеши двух приватных тел, испытанные версии декодеров, журналы HTTP, Chromium и полной декомпрессии как отдельные входы MB4-113. Автоматическое воспроизведение в штатном клиенте и продуктовую публикацию MAX-аватаров принимать после устранения двух блокеров."
+  },
+  "liveChecks": "owner"
+}

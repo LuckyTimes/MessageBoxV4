@@ -4,16 +4,36 @@
 - Current authority: [execution brief](0067-messagebox-v4/execution-run/brief.md).
 - Foundation: [accepted r3](0067-messagebox-v4/implementation-foundation.md).
 - Tracking: [queue](0067-messagebox-v4/execution-run/queue.json), [dashboard](0067-messagebox-v4/dashboard/index.html).
-- One task per new Codex terminal, GPT-6.2-Sol High, Standard, up to three workers, SSH/local only. The executor self-reviews and completes their card. [Owner workflow](0067-messagebox-v4/execution-run/owner-executor-self-review-20261129.md).
+- Каждой карточке выделяется новый терминал Codex через прямой Orca API. До трёх совместимых задач одновременно, GPT-6.2-Astra Max. [Порядок выполнения](0067-messagebox-v4/execution-run/owner-direct-orca-20261203.md).
 - Original planning scope below is retained history. Live/customer migration/production/cutover remain later concrete gates.
 
-## MB4-106 · 2 декабря 2026
+## Действующая очередь · 3 декабря 2026
+
+В плане 136 карточек и 690 прямых связей. Актуальные статусы, доступные карточки и свободные места показывает [дашборд](0067-messagebox-v4/dashboard/index.html). Одновременно выполняются до трёх независимых задач. Координатор пересчитывает очередь после каждого результата.
+
+Из 136 карточек завершены 85. В предыдущем запуске приняты девять карточек. MB4-102 сразу открывает шесть задач, MB4-107 — MB4-072. В MB4-075 принят вход полного SSO от MB4-123, остаются MB4-113 и MB4-119. [Результаты запуска и недостающие данные](0067-messagebox-v4/execution-run/owner-direct-orca-20261203.md#результаты-запуска).
+
+**Повторная приёмка.** Владелец поручил закрыть MB4-102, MB4-107 и MB4-075. Первые две карточки идут параллельно. Для MB4-075 выдаются обязательные входы MB4-113, MB4-114 и MB4-115, затем MB4-119. Квитанции предыдущих запусков сохраняются. [MB4-124](0067-messagebox-v4/tasks/MB4-124.md) поставляет MB4-102 штатный допуск Connections/Platform. Исходник MAX получен из закреплённой ревизии. [MB4-126](0067-messagebox-v4/tasks/MB4-126.md) подтвердила штатный обмен по изолированному транспорту MAX. [MB4-125](0067-messagebox-v4/tasks/MB4-125.md) подтвердила порядок создания в Telegram. [MB4-127](0067-messagebox-v4/tasks/MB4-127.md) подтвердила штатное восстановление по этому входу. Порядок в MAX и WhatsApp остаётся открытым.
+
+**MB4-102 завершена.** Все три штатных процесса приняты локально. Telegram получил границу приёма из PostgreSQL и подтвердил poll. Старый допуск закрывается при отзыве и смене поколения. Для MB4-075 теперь выполняются MB4-115, MB4-113 и MB4-114, затем MB4-119. Для MB4-113 принят локальный этап приватных источников и принят перенос сроков и очистки [MB4-130](0067-messagebox-v4/execution-run/results/MB4-130-run_5df35875a275.json). Для MB4-114 принят нативный вход WhatsApp [MB4-131](0067-messagebox-v4/tasks/MB4-131.md). Для хранения версии и эпохи выделена [MB4-134](0067-messagebox-v4/tasks/MB4-134.md). Для MB4-115 приняты [MB4-128](0067-messagebox-v4/tasks/MB4-128.md) и [MB4-129](0067-messagebox-v4/tasks/MB4-129.md). Остаются [MB4-132](0067-messagebox-v4/tasks/MB4-132.md) и [MB4-133](0067-messagebox-v4/tasks/MB4-133.md). [Квитанция MB4-102](0067-messagebox-v4/execution-run/results/MB4-102-run_5df35875a275-5fd0225b.json).
+
+**Согласования владельца.** Разрешены маршруты discover/refresh для MB4-114, приватные story/avatar в MB4-135 и допуск закреплённых декодеров в MB4-136. Источник порядка создания у MAX и WhatsApp для MB4-107 отсутствует у владельца. [Контракты](0067-messagebox-v4/execution-run/public-contracts-local-development-20261201.md#согласование-от-3-декабря-2026).
+
+**Результаты первой группы.** [MB4-087](0067-messagebox-v4/execution-run/results/MB4-087-orca-20261203-021024.json) и [MB4-109](0067-messagebox-v4/execution-run/results/MB4-109-orca-20261203-022149.json) завершены. [MB4-107](0067-messagebox-v4/execution-run/results/MB4-107-orca-20261203-022824.json) прошла пять критериев из шести. Положительная проверка нового входящего сообщения ждёт доказательства от источника. До полного закрытия MB4-107 потребители её полной приёмки остаются в очереди.
+
+**Первая группа исполнителей.** [MB4-107](0067-messagebox-v4/tasks/MB4-107.md) отвечает за штатное удаление диалога, [MB4-087](0067-messagebox-v4/tasks/MB4-087.md) — за SDK и примеры интеграции, [MB4-109](0067-messagebox-v4/tasks/MB4-109.md) — за локальный HTTPS/WSS-шлюз. Все прямые предшественники завершены. У трёх карточек отдельные области записи. Их закрытие снимает 14 зависимостей. MB4-107 сразу открывает MB4-072, MB4-087 сразу открывает MB4-088. Тройка выбрана из 56 сочетаний с учётом резервов файлов. К моменту выбора тройки общий `compose.yaml` занимал резерв MB4-020. Резерв освобождён по квитанции о закрытии её терминала, файл доступен следующему исполнителю в своём окне записи. [Резервы файлов](0067-messagebox-v4/execution-run/leases.json).
 
 **MB4-106 закрыта.** Start и Takeover привязывают ожидающие звонки в транзакции открытия сессии. На опубликованных файлах прошли 14 интеграционных проверок и 69 доменных тестов. Все предшественники MB4-107 завершены. [Квитанция MB4-106](0067-messagebox-v4/execution-run/results/MB4-106-pending-call-session-association-20261202.json).
 
-## MB4-116 · 2 декабря 2026
+**MB4-116 закрыта.** Сервер Dialog SDK прошёл 48 проверок D03 и 7 проверок контракта, штатного API и Chromium. Все предшественники MB4-087 завершены. [Квитанция MB4-116 на 106_001](0067-messagebox-v4/execution-run/results/MB4-116-dialog-sdk-http-v1-106_001-20261202.json) · [Стартовый расчёт для MB4-106 и MB4-116](0067-messagebox-v4/execution-run/priority-review-20261202.md).
 
-**MB4-116 закрыта.** На штатном API и Chromium прошли 48 проверок D03 и 7 проверок контракта и сквозных сценариев. Все предшественники MB4-087 завершены. [Карточка](0067-messagebox-v4/tasks/MB4-116.md) · [Квитанция на 106_001](0067-messagebox-v4/execution-run/results/MB4-116-dialog-sdk-http-v1-106_001-20261202.json).
+- D13 и удаление — MB4-106 → MB4-107 → MB4-072.
+- Voice — MB4-112 и HTTPS MB4-109 поставляют локальный обработчик. MB4-123 подтвердила защищённое чтение в полном SSO. Полная MB4-075 ждёт источник вложений MB4-113 и операции dialog iframe MB4-119. Затем выполняется MB4-060. Звонки — MB4-106 и MB4-115 → MB4-065 → MB4-077 → MB4-064.
+- Диалог — серверный peer MB4-116 → SDK MB4-087. HTTPS MB4-109 и scoped API MB4-119 вместе с SDK и UI открывают MB4-086 → MB4-083. Полный gateway принимает обе браузерные ветки.
+- D09 → MB4-102 → штатные источники провайдеров, Resolve и диагностика. Независимые серверные и браузерные входы можно готовить параллельно с D09.
+- MB4-121 даёт кандидат и исходный backup/restore, MB4-122 — импорт снимка B. Репетиции MB4-093/094 и замеры MB4-097 предшествуют окончательной приёмке MB4-091/092. Боевые проверки MB4-103 и переключение MB4-100 проводятся по отдельному разрешению владельца.
+
+Доступность на текущем срезе показывает [дашборд](0067-messagebox-v4/dashboard/index.html). Команда `python3 prog/memory/plans/0067-messagebox-v4/execution-run/coordinator.py --next` выводит ближайшую выдачу.
 
 ## Owner priority — 2026-11-13T13:50:47.671098+00:00
 

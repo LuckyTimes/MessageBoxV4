@@ -67,11 +67,9 @@
     if (!context) throw new Error("Браузер не поддерживает измерение текста карты.");
     context.font = "600 13px system-ui";
     const measure = value => context.measureText(value).width;
-    const epicOrder = new Map(model.plan.epics.map(epic => [epic.id, epic.order]));
     let y = 48, rowIndex = 0;
     for (let rank = 0; rank <= Math.max(...model.rank.values()); rank += 1) {
       const group = model.tasks.filter(task => model.rank.get(task.id) === rank);
-      group.sort((a, b) => epicOrder.get(a.epic) - epicOrder.get(b.epic) || a.id.localeCompare(b.id));
       model.stages.push({ rank, y: y - 17, count: group.length });
       for (let offset = 0; offset < group.length; offset += columns) {
         const row = group.slice(offset, offset + columns);
@@ -87,10 +85,18 @@
     }
     model.height = y - 28;
   }
+  function portPositions(card, neighbors, positions) {
+    const ordered = [...neighbors].sort((a, b) => {
+      const first = positions.get(a), second = positions.get(b);
+      return first.x - second.x || first.row - second.row;
+    });
+    const spacing = (card.width - 16) / (ordered.length + 1);
+    return new Map(ordered.map((id, index) => [id, card.x + 8 + (index + 1) * spacing]));
+  }
   function route(edge, model, index) {
     const from = model.positions.get(edge.from), to = model.positions.get(edge.to);
-    const sx = from.x + from.width / 2, sy = from.y + from.height;
-    const tx = to.x + to.width / 2, ty = to.y;
+    const sx = from.outputs.get(edge.to), sy = from.y + from.height;
+    const tx = to.inputs.get(edge.from), ty = to.y;
     edge.long = to.row - from.row > 1;
     if (!edge.long) {
       const half = (ty - sy) / 2;
@@ -116,6 +122,11 @@
       model.edges.push({ from: id, to: task.id });
     }
     positionNodes(model);
+    for (const task of model.tasks) {
+      const card = model.positions.get(task.id);
+      card.inputs = portPositions(card, task.dependencies, model.positions);
+      card.outputs = portPositions(card, model.children.get(task.id), model.positions);
+    }
     model.edges.forEach((edge, index) => { edge.path = route(edge, model, index); });
     return model;
   }
@@ -158,7 +169,7 @@
   function render(model, options) {
     const svg = svgElement("svg", {
       id: "diagram", width: model.width, height: model.height, viewBox: "0 0 " + model.width + " " + model.height,
-      role: "group", "aria-label": model.tasks.length + " задач. Стрелка идёт от предпосылки к зависимой задаче.",
+      role: "group", "aria-label": "Карта задач, всего " + model.tasks.length + ". Стрелка идёт от предпосылки к зависимой задаче.",
     });
     markers(svg);
     for (const stage of model.stages) {
@@ -171,11 +182,14 @@
         d: edge.path, class: "edge" + (edge.long ? " long" : ""), "data-from": edge.from,
         "data-to": edge.to, "marker-end": "url(#arrow)",
       });
+      const title = svgElement("title");
+      title.textContent = edge.from + " → " + edge.to;
+      edge.element.append(title);
       edges.append(edge.element);
     });
     svg.append(edges);
     const nodes = new Map();
-    [...model.tasks].sort((a, b) => model.rank.get(a.id) - model.rank.get(b.id) || a.id.localeCompare(b.id))
+    [...model.tasks].sort((a, b) => model.rank.get(a.id) - model.rank.get(b.id))
       .forEach(task => { const node = nodeElement(task, model, options); nodes.set(task.id, node); svg.append(node); });
     document.getElementById("extent").replaceChildren(svg);
     return { svg, nodes, edges };
