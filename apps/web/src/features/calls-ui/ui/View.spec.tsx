@@ -88,7 +88,7 @@ function grant() {
   };
 }
 
-function settle(action: () => void | Promise<void>) {
+function settle(action: () => unknown) {
   return act(async () => {
     await action();
   });
@@ -187,13 +187,19 @@ it.each(['cancel', 'unmount', 'revoke', 'scope switch'])(
     expect(track.stop).toHaveBeenCalledTimes(1);
     expect(f.openMedia).not.toHaveBeenCalled();
     expect(f.command).not.toHaveBeenCalled();
-    },
+  },
 );
 
-it('keeps one start per gesture, renews at 5 s, and releases on server ownership loss', async () => {
+it.each([5000, 2500])('renews at %d ms and releases on ownership loss', async (renewalDelay) => {
   const f = fixture();
   const { track, resolve } = grant();
-  const active: CallRecord = { ...f.initial, state: 'active', revision: 2 };
+  const expiresAt = new Date(clock + renewalDelay + 5000).toISOString();
+  const active: CallRecord = {
+    ...f.initial,
+    state: 'active',
+    revision: 2,
+    lease_expires_at: expiresAt,
+  };
   const renewed: CallRecord = {
     ...active,
     revision: 3,
@@ -210,23 +216,15 @@ it('keeps one start per gesture, renews at 5 s, and releases on server ownership
     call?.click();
   });
   await settle(resolve);
-  await settle(async () => {
-    await vi.advanceTimersByTimeAsync(4999);
-  });
+  await settle(() => vi.advanceTimersByTimeAsync(renewalDelay - 1));
   expect(f.command).toHaveBeenCalledTimes(1);
   expect(track.enabled).toBe(true);
-  await settle(async () => {
-    await vi.advanceTimersByTimeAsync(1);
-  });
+  await settle(() => vi.advanceTimersByTimeAsync(1));
   expect(f.command.mock.calls.map(([request]) => request.action)).toEqual(['start', 'renew']);
 
   f.state.record = { ...renewed, controls_available: false, lease_generation: 2, revision: 4 };
-  await settle(async () => {
-    await vi.advanceTimersByTimeAsync(1000);
-  });
-  await settle(async () => {
-    await vi.advanceTimersByTimeAsync(5000);
-  });
+  await settle(() => vi.advanceTimersByTimeAsync(1000));
+  await settle(() => vi.advanceTimersByTimeAsync(5000));
 
   expect(getUserMedia).toHaveBeenCalledTimes(1);
   expect(track.stop).toHaveBeenCalledTimes(1);
@@ -298,21 +296,17 @@ it('keeps the microphone action disabled outside the secure browser context', as
 it('uses only CSRF-protected same-origin local control endpoints and parses the scope', async () => {
   const f = fixture();
   const { scope, context } = f.binding;
-  const fetchMock = vi.fn(() =>
-    Promise.resolve(
-      new Response(
-        JSON.stringify({
-          accounts: [{ account_id: context.account_id, calls: [f.initial] }],
-        }),
-        { headers: { 'Content-Type': 'application/json' } },
-      ),
-    ),
-  );
+  const { provider, direction, state, id: callId } = f.initial;
+  const views = [{ provider, direction, state, id: callId, mine: true, can_claim: true }];
+  const accounts = [{ account_id: context.account_id, calls: [f.initial], call_views: views }];
+  const fetchMock = vi.fn(() => Promise.resolve(Response.json({ accounts })));
   vi.stubGlobal('fetch', fetchMock);
 
   await render({ ...f.binding, port: createLocalCallPort(scope, 'synthetic-csrf') });
 
   expect(button('Позвонить')?.disabled).toBe(true);
+  expect(host.querySelector('li')?.textContent).toContain('MAX');
+  expect(button('Отменить подготовку')?.disabled).toBe(true);
   expect(fetchMock).toHaveBeenCalledWith(
     new URL('/api/v1/calls/control/query', location.origin),
     expect.objectContaining({
@@ -323,7 +317,11 @@ it('uses only CSRF-protected same-origin local control endpoints and parses the 
         'Content-Type': 'application/json',
         'X-CSRF-Token': 'synthetic-csrf',
       }),
-      body: JSON.stringify({ contexts: [context] }),
+      body: JSON.stringify({
+        contexts: [
+          { ...context, include_directional_availability: true, include_call_views: true },
+        ],
+      }),
     }),
   );
   expect(getUserMedia).not.toHaveBeenCalled();

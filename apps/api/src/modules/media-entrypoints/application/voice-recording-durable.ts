@@ -1,4 +1,5 @@
-import { Injectable } from '@nestjs/common';
+import { CabinetSsoFacade } from '#modules/integrations';
+import { Inject, Injectable } from '@nestjs/common';
 import { DomainError } from '#shared/domain/domain-error';
 import { LocalMutationSessionFacade, type LocalMutationHeaders } from '#modules/identity';
 import {
@@ -12,7 +13,7 @@ import type { SessionLockHandle, TransactionScope } from '#platform/database/tra
 import type { AttachmentCommand } from './attachment-authority.js';
 import { attachmentLocks } from './attachment-planning.js';
 import { VoicePreparationStages, type VoiceStageRequest } from './voice-recording-stages.js';
-import { voiceAuthBinding } from './voice-recording-authority.js';
+import { voiceAuthBinding, type VoiceDialogAuthorization } from './voice-recording-authority.js';
 
 export interface VoiceDurableInput {
   readonly command: AttachmentCommand;
@@ -22,13 +23,30 @@ export interface VoiceDurableInput {
   readonly bytes: Uint8Array;
   readonly signal: AbortSignal;
 }
+export type VoiceAction = 'prepare' | 'cancel' | 'read';
+export interface VoiceAdmission {
+  readonly tenantId: string;
+  readonly authBindingHash: string;
+  readonly authorizeDialog?: VoiceDialogAuthorization;
+  proof(index: number): object;
+  revalidate(scope: TransactionScope, index: number): Promise<void>;
+}
+export function captureVoiceInput(input: VoiceDurableInput): VoiceDurableInput {
+  if (input.command.messageId !== null) throw new VoiceRecordingError('invalid');
+  return {
+    ...input,
+    command: Object.freeze({ ...input.command }),
+    bytes: Uint8Array.from(input.bytes),
+  };
+}
 interface VoiceRun {
   readonly request: VoiceStageRequest;
-  readonly intents: readonly object[];
+  readonly admission: VoiceAdmission;
   readonly accounts: readonly string[];
 }
 @Injectable()
 export class DurablePrepareVoiceRecording {
+  @Inject(CabinetSsoFacade) private readonly sso: CabinetSsoFacade | null = null;
   private readonly active = new Map<string, AbortController>();
   constructor(
     private readonly mutations: LocalMutationSessionFacade,
@@ -40,37 +58,78 @@ export class DurablePrepareVoiceRecording {
     headers: LocalMutationHeaders,
     input: VoiceDurableInput,
   ): Promise<VoicePreparationRecord> {
-    return this.run(headers, input, false);
+    return this.local(headers, input, 'prepare');
   }
   cancel(headers: LocalMutationHeaders, input: VoiceDurableInput): Promise<VoicePreparationRecord> {
-    return this.run(headers, input, true);
+    return this.local(headers, input, 'cancel');
   }
-  private async run(
+  async cabinet(
+    action: VoiceAction,
+    bearer: string,
+    input: VoiceDurableInput,
+  ): Promise<VoicePreparationRecord> {
+    const sso = this.sso;
+    if (!sso) throw new VoiceRecordingError('unavailable');
+    const captured = captureVoiceInput(input);
+    const proof = await sso.bearerProof(bearer);
+    return this.runAdmitted(
+      captured,
+      {
+        tenantId: sso.resolve(proof).tenantId,
+        authBindingHash: voiceAuthBinding(JSON.stringify(['full_iframe', bearer])),
+        proof: () => proof,
+        revalidate: async (scope) => {
+          await sso.requireSession(scope, proof);
+        },
+      },
+      action,
+    );
+  }
+  private async local(
     headers: LocalMutationHeaders,
     input: VoiceDurableInput,
-    cancel: boolean,
+    action: VoiceAction,
   ): Promise<VoicePreparationRecord> {
-    if (input.command.messageId !== null) throw new VoiceRecordingError('invalid');
-    const captured = {
-      ...input,
-      command: Object.freeze({ ...input.command }),
-      bytes: Uint8Array.from(input.bytes),
-    };
+    const captured = captureVoiceInput(input);
     const capturedHeaders = Object.freeze({ ...headers });
     const intents: object[] = [];
     try {
       for (let i = 0; i < 7; i++) intents.push(await this.mutations.prepare(capturedHeaders));
       const first = this.intent(intents, 0);
-      const request: VoiceStageRequest = {
-        input: captured,
-        authBindingHash: voiceAuthBinding(capturedHeaders.cookie),
-      };
-      const accounts = await this.discover(captured, first);
-      const run = { request, intents, accounts };
-      return cancel ? await this.cancelRun(run) : await this.prepare(run);
+      return await this.runAdmitted(
+        captured,
+        {
+          tenantId: this.mutations.resolve(first).tenantId,
+          authBindingHash: voiceAuthBinding(capturedHeaders.cookie),
+          proof: (index) => this.mutations.proof(this.intent(intents, index)),
+          revalidate: (scope, index) =>
+            this.mutations.revalidate(scope, this.intent(intents, index)),
+        },
+        action,
+      );
     } finally {
       for (const intent of intents) this.mutations.finish(intent);
     }
+  }
+
+  async runAdmitted(
+    input: VoiceDurableInput,
+    admission: VoiceAdmission,
+    action: VoiceAction,
+  ): Promise<VoicePreparationRecord> {
+    const request = {
+      input,
+      authBindingHash: admission.authBindingHash,
+      authorizeDialog: admission.authorizeDialog,
+    };
+    const discovery = { admission, request, accounts: [] };
+    const accounts = await this.scoped(discovery, 0, (scope, proof) =>
+      this.stages.authority.discover(scope, proof, input, admission.authorizeDialog),
+    );
+    const run = { admission, request, accounts };
+    if (action === 'read')
+      return this.scoped(run, 2, (scope, proof) => this.stages.current(scope, proof, request));
+    return action === 'cancel' ? this.cancelRun(run) : this.prepare(run);
   }
   private async cancelRun(run: VoiceRun): Promise<VoicePreparationRecord> {
     const cancelled = await this.scoped(run, 2, (scope, proof) =>
@@ -80,25 +139,6 @@ export class DurablePrepareVoiceRecording {
     if (!cancelled.uploadId) return cancelled;
     return this.scoped(run, 3, (scope, proof) =>
       this.stages.cleanupCancelled(scope, proof, run.request),
-    );
-  }
-  private async discover(input: VoiceDurableInput, intent: object): Promise<readonly string[]> {
-    const binding = this.mutations.resolve(intent);
-    return this.transactions.run(
-      {
-        admission: this.mutations.proof(intent),
-        operationId: 'voice:discover',
-        locks: attachmentLocks(binding.tenantId, input.command, []),
-      },
-      async (scope) => {
-        const result = await this.stages.authority.discover(
-          scope,
-          this.mutations.proof(intent),
-          input,
-        );
-        await this.mutations.revalidate(scope, intent);
-        return result;
-      },
     );
   }
   private async prepare(run: VoiceRun): Promise<VoicePreparationRecord> {
@@ -192,12 +232,13 @@ export class DurablePrepareVoiceRecording {
   }
 
   private transaction(run: VoiceRun, index: number) {
-    const intent = this.intent(run.intents, index);
-    const binding = this.mutations.resolve(intent);
+    const locks = attachmentLocks(run.admission.tenantId, run.request.input.command, run.accounts);
     return {
-      admission: this.mutations.proof(intent),
-      operationId: 'voice:durable-stage',
-      locks: attachmentLocks(binding.tenantId, run.request.input.command, run.accounts),
+      admission: run.admission.proof(index),
+      operationId: index === 0 ? 'voice:discover' : 'voice:durable-stage',
+      locks: run.admission.authorizeDialog
+        ? locks.map((lock) => (lock.rank === 10 ? { ...lock, mode: 'exclusive' as const } : lock))
+        : locks,
     };
   }
 
@@ -207,13 +248,12 @@ export class DurablePrepareVoiceRecording {
     work: (scope: TransactionScope, proof: object) => Promise<T>,
     session?: Readonly<{ handle: SessionLockHandle; signal: AbortSignal }>,
   ): Promise<T> {
-    const intent = this.intent(run.intents, index);
     const request = this.transaction(run, index);
     const signal = session?.signal ?? run.request.input.signal;
     const stage = async (scope: TransactionScope) => {
       if (index <= 4) this.assertActive(signal);
-      const value = await work(scope, this.mutations.proof(intent));
-      await this.mutations.revalidate(scope, intent);
+      const value = await work(scope, request.admission);
+      await run.admission.revalidate(scope, index);
       if (index <= 4) this.assertActive(signal);
       return value;
     };

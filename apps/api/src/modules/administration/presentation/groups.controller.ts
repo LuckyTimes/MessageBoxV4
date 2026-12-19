@@ -1,3 +1,4 @@
+import { adminReadHeaders } from '../application/tenant-admin-overview.use-case.js';
 import type { IncomingMessage } from 'node:http';
 import {
   BadRequestException,
@@ -72,8 +73,7 @@ export class GroupsController {
 }
 function headers(request: IncomingMessage) {
   return {
-    cookie: request.headers.cookie,
-    authorization: request.headers.authorization,
+    ...adminReadHeaders(request),
     origin: request.headers.origin,
     csrfToken: request.headers['x-csrf-token'],
   };

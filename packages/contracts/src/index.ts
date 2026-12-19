@@ -83,6 +83,7 @@ export {
 export { MessageBoxLivenessResponse, MessageBoxReadinessResponse } from './messagebox/health.js';
 
 export {
+  MessageBoxRealtimeHint,
   MessageBoxRealtimeRecoveryRequest,
   MessageBoxRealtimeRecoveryResponse,
   MessageBoxRealtimeRefreshRequest,
@@ -120,7 +121,10 @@ export {
   MessageBoxMembershipDirectoryEntry,
   MessageBoxMembershipDirectoryResponse,
 } from './messagebox/memberships.js';
-export { MessageBoxCurrentAccessResponse } from './messagebox/access-policy.js';
+export {
+  MessageBoxCurrentAccessResponse,
+  MessageBoxResolveAccountsResponse,
+} from './messagebox/access-policy.js';
 export * from './messagebox/workspace-lifecycle.js';
 
 export {
@@ -175,7 +179,11 @@ export * from './messagebox/call-history.js';
 
 export * from './messagebox/provider-accounts.js';
 export {
+  MessageBoxProviderAccountHealthQuery,
   MessageBoxProviderAccountHealthResponse,
+  MessageBoxProviderAccountHealthWithHistoryResponse,
+  MessageBoxProviderAccountHistory,
+  MessageBoxProviderAccountHistoryState,
   MessageBoxConnectorLogQuery,
   MessageBoxConnectorLogPageResponse,
   MessageBoxPlatformConnectorConfigurationResponse,
@@ -204,8 +212,14 @@ export * from './messagebox/voice-recording.js';
 
 export { InboundPollRequest, InboundPollResponse } from './messagebox/inbound-ingest.js';
 
-export { MessageBoxCommunityMetadataResponse } from './messagebox/communities.js';
 export {
+  MessageBoxCommunityMetadataRequest,
+  MessageBoxCommunityMetadataResponse,
+} from './messagebox/communities.js';
+export {
+  MessageBoxStoryCursor,
+  MessageBoxStoryPageResponse,
+  messageBoxAvatarMaxBytes,
   MessageBoxStoryListResponse,
   MessageBoxStoryMetadataResponse,
 } from './messagebox/rich-content.js';
@@ -218,3 +232,4 @@ export {
 export * from './messagebox/call-media.js';
 
 export * from './messagebox/telegram-company-settings.js';
+export { MessageBoxPrivateRichContentQuery } from './messagebox/media-delivery.js';

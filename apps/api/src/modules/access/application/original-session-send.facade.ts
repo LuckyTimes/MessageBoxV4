@@ -113,6 +113,7 @@ export class CurrentOriginalSessionSend extends OriginalSessionSendFacade {
   private async check(entry: Entry): Promise<CheckedOriginalSessionSend> {
     const before = await this.contexts.originalSessionSend(entry.scope, entry.context);
     const initial = this.current(entry);
+    await this.contexts.requireSubject(entry.scope, entry.context, initial.subjectId);
     const projection = await this.facts.load(
       entry.scope,
       before.actor.userId,

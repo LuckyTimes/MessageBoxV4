@@ -41,7 +41,7 @@ const post = vi.fn<() => Response | Promise<Response>>();
 const renderActions = vi.fn<(reply: SessionReplyContext | null) => null>(() => null);
 const invalidated = vi.fn();
 
-function read(route: string): Response {
+function read(route: string, operation: string): Response {
   if (route === 'deletion-preview') {
     const snapshot = context.current;
     return Response.json({
@@ -53,7 +53,7 @@ function read(route: string): Response {
       deletion_version: deletionVersion,
       contact_preserved: true,
       active_session_id: null,
-      available_operations: ['archive'],
+      available_operations: [operation],
       channels: ['telegram', 'whatsapp', 'max'].map((platform, index) => ({
         platform,
         account_id: id(30 + index),
@@ -115,7 +115,7 @@ beforeEach(() => {
   });
   vi.stubGlobal('fetch', (url: URL, init: RequestInit) => {
     const route = url.pathname.split('/').at(-1) ?? '';
-    if (init.method !== 'POST') return read(route);
+    if (init.method !== 'POST') return read(route, url.searchParams.get('operation') ?? 'archive');
     expect(new Headers(init.headers).get('x-csrf-token')).toBe(context.session.csrfToken);
     const body: unknown = typeof init.body === 'string' ? JSON.parse(init.body) : null;
     posts.push({ route, body, signal: init.signal ?? null });
@@ -123,9 +123,7 @@ beforeEach(() => {
   });
 });
 afterEach(() => {
-  act(() => {
-    root.unmount();
-  });
+  act(root.unmount.bind(root));
   client.clear();
   Reflect.deleteProperty(HTMLDialogElement.prototype, 'showModal');
   Reflect.deleteProperty(HTMLDialogElement.prototype, 'close');
@@ -150,9 +148,8 @@ function button(label: string): HTMLButtonElement {
   return result;
 }
 function click(label: string): void {
-  act(() => {
-    button(label).click();
-  });
+  const target = button(label);
+  act(target.click.bind(target));
 }
 function select(value: string): void {
   const field = document.querySelector('select');
@@ -248,57 +245,60 @@ it('T2 requires the exact eligible account for composer and call', async () => {
   await visible('Выберите доступный исходящий канал');
   expect(renderActions).toHaveBeenLastCalledWith(null);
 });
-it('D1/D3 presents every channel and requires a new explicit archive after conflict', async () => {
-  draw();
-  await visible('Архивировать диалог');
-  click('Архивировать диалог');
-  expect(document.querySelectorAll('dialog li')).toHaveLength(3);
-  click('Закрыть');
-  post.mockReturnValue(error(409, 'VERSION_CONFLICT'));
-  await archive();
-  await visible('подтвердите действие заново');
-  deletionVersion = 'b'.repeat(64);
-  draw({ refreshVersion: 1 });
-  expect(posts).toHaveLength(1);
-  post.mockReturnValue(Response.json(archiveResult));
-  await archive();
-  await visible('Диалог в архиве.');
-  const attempts = posts.map(({ body }) => MessageBoxDeletionCommandRequest.parse(body));
-  const versions = attempts.map((attempt) => attempt.deletion_version);
-  expect(versions).toEqual(['a'.repeat(64), deletionVersion]);
-  expect(attempts[0]?.idempotency_key).not.toBe(attempts[1]?.idempotency_key);
-  draw({ current: { ...current, dialog_generation: 4, subject_version: 8 } });
-  await visible('Возобновить диалог');
-  click('Возобновить диалог');
-  const resumed = { ...current, subject_version: 9, dialog_generation: 5, responsibility: own };
-  post.mockReturnValue(sessionResult(resumed));
-  click('Подтвердить возобновление');
-  await visible('Владелец сессии: вы');
-  expect(posts[2]?.body).toMatchObject({ action: 'start', resume_archived: true });
-});
-it.each([false, true])('D2 retains the archive attempt (server reported unknown: %s)', async (reported) => {
-  if (reported) post.mockReturnValue(error(409, 'COMMAND_OUTCOME_UNKNOWN'));
-  else post.mockRejectedValue(Error('lost response'));
-  draw();
-  await archive();
-  await visible('Исход команды неизвестен');
-  act(() => {
-    window.dispatchEvent(new Event('online'));
-  });
-  draw({ refreshVersion: 1 });
-  await visible('Исход команды неизвестен');
-  expect(invalidated).toHaveBeenCalledExactlyOnceWith('unknown');
-  expect(posts).toMatchObject([{ body: { operation: 'archive', deletion_version: deletionVersion } }]);
-});
+it.each(['archive', 'purge'] as const)(
+  'D1/D3 refreshes the %s preview after conflict',
+  async (operation) => {
+    const open = operation === 'archive' ? 'Архивировать диалог' : 'Очистить историю';
+    const confirm =
+      operation === 'archive' ? 'Подтвердить архивирование' : 'Подтвердить очистку истории';
+    async function prepare() {
+      await visible(open);
+      click(open);
+      await visible('Telegram');
+      expect(document.querySelectorAll('dialog li')).toHaveLength(3);
+    }
+    draw();
+    post.mockReturnValue(error(409, 'VERSION_CONFLICT'));
+    await prepare();
+    click(confirm);
+    await visible('подтвердите действие заново');
+    deletionVersion = 'b'.repeat(64);
+    draw({ refreshVersion: 1 });
+    const result = { ...archiveResult, outcome: { ...archiveResult.outcome, operation } };
+    post.mockReturnValue(Response.json(result));
+    await prepare();
+    click(confirm);
+    await visible('Диалог в архиве.');
+    const [first, second] = posts.map(({ body }) => MessageBoxDeletionCommandRequest.parse(body));
+    expect(first).toMatchObject({ operation, deletion_version: 'a'.repeat(64) });
+    expect(second).toMatchObject({ operation, deletion_version: deletionVersion });
+    expect(first?.idempotency_key).not.toBe(second?.idempotency_key);
+  },
+);
+it.each([false, true])(
+  'D2 retains the archive attempt (server reported unknown: %s)',
+  async (reported) => {
+    if (reported) post.mockReturnValue(error(409, 'COMMAND_OUTCOME_UNKNOWN'));
+    else post.mockRejectedValue(Error('lost response'));
+    draw();
+    await archive();
+    await visible('Исход команды неизвестен');
+    act(() => void window.dispatchEvent(new Event('online')));
+    draw({ refreshVersion: 1 });
+    await visible('Проверить исход удаления');
+    expect(invalidated).toHaveBeenCalledExactlyOnceWith('unknown');
+    expect(posts).toMatchObject([
+      { body: { operation: 'archive', deletion_version: deletionVersion } },
+    ]);
+  },
+);
 it('R1 aborts a command on scope revoke and discards its late success', async () => {
   const pending = Promise.withResolvers<Response>();
   post.mockReturnValue(pending.promise);
   draw();
   await archive();
   await visible('Выполняем команду');
-  act(() => {
-    scope.abort();
-  });
+  act(scope.abort.bind(scope));
   pending.resolve(Response.json(archiveResult));
   await visible('Доступ к диалогу закрыт');
   expect(posts[0]?.signal?.aborted).toBe(true);

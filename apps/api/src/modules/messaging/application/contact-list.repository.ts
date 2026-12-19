@@ -18,7 +18,21 @@ export interface ContactListSnapshot {
   readonly nowEpochSeconds: number;
 }
 
+export type BindingCandidateSearch = Readonly<{
+  sourceId: string;
+  sourceGroupId: string | null;
+  query: string;
+  after?: string;
+  limit: number;
+}>;
+export type BindingCandidate = Readonly<{ id: string; displayName: string }>;
+
 export abstract class ContactListRepository {
+  abstract bindingCandidates(
+    scope: TransactionScope,
+    plan: unknown,
+    search: BindingCandidateSearch,
+  ): Promise<readonly BindingCandidate[]>;
   abstract snapshot(
     scope: TransactionScope,
     plan: unknown,

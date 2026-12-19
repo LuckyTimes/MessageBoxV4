@@ -1,7 +1,18 @@
-import { MessageBoxDialogSnapshotResponse, MessageBoxDialogTransferResponse } from '@app/contracts';
-import type { MessageBoxDialogExchangeRequest } from '@app/contracts';
+import {
+  MessageBoxDialogBindRequest,
+  MessageBoxDialogBindResponse,
+  MessageBoxDialogBindTargetsQuery,
+  MessageBoxDialogBindTargetsResponse,
+  MessageBoxDialogCommunityOpenRequest,
+  MessageBoxDialogCommunityOpenResponse,
+  MessageBoxDialogCommunityTreeQuery,
+  MessageBoxDialogCommunityTreeResponse,
+  MessageBoxDialogSnapshotResponse,
+  MessageBoxDialogTransferResponse,
+  type MessageBoxDialogExchangeRequest,
+} from '@app/contracts';
 import { HttpFailure, requestDialogEmbedExchange, requestJson } from '#shared/api';
-import type { AccessScope } from '#shared/api';
+import type { AccessScope, Credentials } from '#shared/api';
 import type { z } from 'zod';
 
 export type DialogSnapshot = z.infer<typeof MessageBoxDialogSnapshotResponse>;
@@ -17,9 +28,20 @@ export type DialogScope = Readonly<{
 export type DialogTransferOutcome =
   | { kind: 'transferred' | 'access-revoked'; scopeRevision: number }
   | { kind: 'uncertain' | 'rejected' };
+export type DialogChannel = Pick<
+  DialogSnapshot['candidates'][number],
+  'accountId' | 'conversationId'
+>;
+export type DialogBindTarget = MessageBoxDialogBindTargetsResponse['targets'][number];
+export type DialogScopeChange = Readonly<{
+  subjectId: string;
+  scopeRevision: number;
+  status: 'bound' | 'opened' | 'access_revoked';
+}>;
 export type DialogReadFailure = 'denied' | 'expired' | 'conflict' | 'stale';
 export type DialogTransport = Readonly<{
   authority: DialogAuthority;
+  credentials: Extract<Credentials, { mode: 'bearer' }>;
   snapshot: (signal: AbortSignal) => Promise<DialogSnapshot>;
   transfer: (
     snapshot: DialogSnapshot,
@@ -38,7 +60,7 @@ export function createDialogScope({ subjectId, scopeRevision }: DialogAuthority)
 }
 
 export function classifyDialogRead(error: unknown): DialogReadFailure {
-  if (!(error instanceof HttpFailure)) return 'stale';
+  if (!(error instanceof HttpFailure) || error.code === 'TRANSACTION_BUSY') return 'stale';
   switch (error.status) {
     case 401:
     case 403:
@@ -85,6 +107,7 @@ export async function openDialogTransport(
   const credentials = { mode: 'bearer', token: bearer } as const;
   return {
     authority: { subjectId, scopeRevision, expiresAt },
+    credentials,
     snapshot: (signal: AbortSignal) =>
       requestJson({
         baseUrl: '/api',
@@ -152,7 +175,7 @@ export function dialogTransferTargets({
 }
 
 export function checkDialogSnapshot(
-  before: DialogAuthority | null,
+  before: DialogSnapshot | DialogAuthority | null,
   after: DialogSnapshot,
   minimumRevision: number,
 ): 'current' | 'advanced' | 'conflict' | 'stale' {
@@ -165,5 +188,128 @@ export function checkDialogSnapshot(
   ) {
     return 'conflict';
   }
-  return after.scopeRevision > before.scopeRevision ? 'advanced' : 'current';
+  return after.scopeRevision > before.scopeRevision ||
+    ('history' in before && dialogResourcesChanged(before, after))
+    ? 'advanced'
+    : 'current';
+}
+
+function dialogResourcesChanged(previous: DialogSnapshot, current: DialogSnapshot): boolean {
+  return (
+    previous.history.access_revision !== current.history.access_revision ||
+    previous.current.assignment_version !== current.current.assignment_version ||
+    previous.current.dialog_generation !== current.current.dialog_generation
+  );
+}
+
+export interface DialogReadContext {
+  scope: DialogScope;
+  data: DialogSnapshot;
+  credentials: DialogTransport['credentials'];
+}
+
+type DialogResource = Pick<DialogReadContext, 'scope' | 'credentials'>;
+
+export function resourceRequest(
+  context: DialogResource,
+  signal: AbortSignal,
+): {
+  baseUrl: string;
+  credentials: DialogTransport['credentials'];
+  scope: AccessScope;
+  scopeRevision: number;
+  signal: AbortSignal;
+} {
+  const { scope, credentials } = context;
+  return {
+    baseUrl: '/api',
+    credentials,
+    scope: scope.accessScope,
+    scopeRevision: scope.scopeRevision,
+    signal,
+  };
+}
+
+export async function readDialogBindTargets(
+  context: DialogResource,
+  query: MessageBoxDialogBindTargetsQuery,
+  signal: AbortSignal,
+): Promise<MessageBoxDialogBindTargetsResponse> {
+  const { conversationId, q, cursor } = MessageBoxDialogBindTargetsQuery.parse(query);
+  const search = new URLSearchParams({ conversationId });
+  if (q) search.set('q', q);
+  if (cursor) search.set('cursor', cursor);
+  const result = await requestJson({
+    ...resourceRequest(context, signal),
+    endpoint: '/v1/dialog-embed/bind-targets?' + search.toString(),
+    schema: MessageBoxDialogBindTargetsResponse,
+  });
+  const { subjectId, scopeRevision } = context.scope;
+  if (result.subjectId !== subjectId || result.scopeRevision !== scopeRevision)
+    throw new HttpFailure('protocol');
+  return result;
+}
+
+export async function bindDialog(
+  context: DialogReadContext,
+  channel: DialogChannel,
+  target: DialogBindTarget,
+  signal: AbortSignal,
+): Promise<DialogScopeChange> {
+  const { scope, data } = context;
+  const { current } = data;
+  const result = await requestJson({
+    ...resourceRequest(context, signal),
+    endpoint: '/v1/dialog-embed/bind',
+    method: 'POST',
+    schema: MessageBoxDialogBindResponse,
+    body: MessageBoxDialogBindRequest.parse({
+      conversationId: channel.conversationId,
+      binding: {
+        source_subject_id: scope.subjectId,
+        account_id: channel.accountId,
+        expected_source_version: current.subject_version,
+        expected_source_assignment_version: current.assignment_version,
+        expected_source_generation: current.dialog_generation,
+        idempotency_key: window.crypto.randomUUID(),
+        target: {
+          kind: 'existing',
+          contact_id: target.contactId,
+          expected_version: target.subjectVersion,
+          expected_assignment_version: target.assignmentVersion,
+          expected_generation: target.dialogGeneration,
+        },
+      },
+    }),
+  });
+  if (result.status === 'bound' && result.subjectId !== target.contactId)
+    throw new HttpFailure('protocol');
+  return result;
+}
+
+export function readDialogCommunity(
+  context: DialogResource,
+  accountId: string,
+  signal: AbortSignal,
+): Promise<MessageBoxDialogCommunityTreeResponse> {
+  const search = new URLSearchParams(MessageBoxDialogCommunityTreeQuery.parse({ accountId }));
+  return requestJson({
+    ...resourceRequest(context, signal),
+    endpoint: '/v1/dialog-embed/community/tree?' + search.toString(),
+    schema: MessageBoxDialogCommunityTreeResponse,
+  });
+}
+
+export function openDialogCommunity(
+  context: DialogResource,
+  selectors: MessageBoxDialogCommunityOpenRequest,
+  signal: AbortSignal,
+): Promise<DialogScopeChange> {
+  return requestJson({
+    ...resourceRequest(context, signal),
+    endpoint: '/v1/dialog-embed/community/open',
+    method: 'POST',
+    schema: MessageBoxDialogCommunityOpenResponse,
+    body: MessageBoxDialogCommunityOpenRequest.parse(selectors),
+  });
 }

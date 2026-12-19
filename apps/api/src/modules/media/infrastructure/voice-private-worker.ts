@@ -14,6 +14,11 @@ const socket = '/voice-ipc/worker.sock';
 // D09 permits these exact synthetic inputs. Release activation needs a separate admission.
 const admittedInputs = new Map([
   [3346, 'ffbbaced59624c4306aac601cf1a6ffbb035c055f0daf37264241c8aea0bb93a'],
+  // MB4-112 finite Chromium MediaRecorder capture of the synthetic 440 Hz tone.
+  [18563, '1782391c8152591eab591d77546b3934b8b5391606a7cbf9c164eac985df0a02'],
+  [1209, '616340a5cdc0b54029de42d40820d9e25aee4456889c119c27b278aea536b5e0'],
+  [2991, '8d357428560ad3c3829d80435e76cab587aa77940c552ef3cf59b5486ba4203e'],
+  [19232044, '38939d43086f94d4def2dfa92fc74a6a52e9a21c5f88e8397c022b94013acf1a'],
   [5146795, '246ea7d6697d561fab422034b72e6a3456d714477b116f53b148a35ad9a3e1e3'],
 ]);
 

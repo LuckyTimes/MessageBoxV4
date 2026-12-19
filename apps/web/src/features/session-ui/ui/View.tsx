@@ -1,27 +1,24 @@
-import { useState, type ReactElement, type ReactNode, type Ref } from 'react';
-import type { MessageBoxSessionStateResponse } from '@app/contracts';
-import { isSessionBusy } from '../api/requests';
+import { useState, type ReactElement } from 'react';
+import type { MessageBoxDeletionPreviewResponse } from '@app/contracts';
 import { Button, Dialog, State } from '#shared/ui';
-import type { SessionAction, SessionContext } from '../api/requests';
-import { confirmedChoice, useSessionControls, useSessionInput } from '../model/use-state';
-import type {
-  SessionConfirmation,
-  SessionInvalidation,
-  SessionReplyContext,
+import type { SessionAction, SessionChoice } from '../api/requests';
+import {
+  confirmedChoice,
+  refreshMessage,
+  usePurgePreview,
+  useSessionControls,
+  type ControlsInput,
+  type SessionConfirmation,
 } from '../model/use-state';
+import type { SessionContext, SessionViewProps } from '../index';
+import type { OutcomeFeedback } from '../model/use-session-attempt';
+import { DeletionOutcome } from './DeletionOutcome';
 import styles from './View.module.css';
-
-export type SessionViewProps = Readonly<{
-  context: SessionContext | null;
-  onInvalidate: (reason: SessionInvalidation) => void;
-  renderActions?: (context: SessionReplyContext | null) => ReactNode;
-  confirmationRef?: Ref<HTMLDivElement>;
-}>;
 
 type Controls = ReturnType<typeof useSessionControls>;
 type Options = NonNullable<Controls['options']>;
 type Group = Readonly<{ id: string; name: string }>;
-interface ConfirmationProps extends Pick<SessionViewProps, 'confirmationRef'> {
+interface ConfirmationProps extends Pick<SessionViewProps, 'confirmationRef' | 'onInvalidate'> {
   modal: SessionConfirmation;
   options: Options;
   controls: Controls;
@@ -37,53 +34,43 @@ const actionLabels: Record<SessionAction, string> = {
 };
 const providerLabels = { telegram: 'Telegram', whatsapp: 'WhatsApp', max: 'MAX' };
 const confirmations = {
-  transfer: [
-    'Передача диалога',
-    'Подтвердить передачу',
+  transfer: ['Передача диалога', 'Подтвердить передачу'],
+  archive: ['Архивирование диалога', 'Подтвердить архивирование'],
+  purge: ['Очистка истории диалога', 'Подтвердить очистку истории'],
+  resume: ['Возобновление диалога', 'Подтвердить возобновление'],
+  consent: ['Подтверждение исходящего канала', 'Подтвердить канал'],
+} as const;
+const consequences = {
+  transfer:
     'Текущая рабочая сессия завершится, если она есть. Группы прежних сессий сохранятся. Перед первым ответом или звонком потребуется подтвердить канал.',
-  ],
-  archive: [
-    'Архивирование диалога',
-    'Подтвердить архивирование',
+  archive:
     'Архивирование завершит рабочую сессию, если она есть. История, вложения и контакт сохранятся. Для отправки понадобится новая сессия. Новое входящее сообщение может открыть новый цикл диалога.',
-  ],
-  resume: [
-    'Возобновление диалога',
-    'Подтвердить возобновление',
+  purge:
+    'Локальная история и вложения будут удалены без возможности восстановления. Рабочая сессия завершится, если она есть. Контакт сохранится. Новое входящее сообщение может открыть новый цикл диалога.',
+  resume:
     'Начнётся новый цикл диалога и рабочая сессия. Сохранённая история останется доступна в пределах ваших прав.',
-  ],
-  consent: [
-    'Подтверждение исходящего канала',
-    'Подтвердить канал',
-    'Подтвердите этот аккаунт для ответа или звонка в текущей сессии.',
-  ],
+  consent: 'Подтвердите этот аккаунт для ответа или звонка в текущей сессии.',
 } as const;
 
-function ownerText(
-  current: MessageBoxSessionStateResponse | null,
-  actorId: string,
-  isArchived: boolean,
-): string {
+type Ownership = Readonly<{ current: Options['current'] | null; isArchived: boolean }>;
+function ownerText(ownership: Ownership | null, actorId: string): string {
+  if (!ownership) return '';
+  const { current, isArchived } = ownership;
   if (isArchived) return 'Диалог в архиве.';
   const owner = current?.responsibility;
-  if (!owner) return 'Владелец сессии недоступен.';
+  if (!owner) return current ? 'Владелец сессии недоступен.' : '';
   if (owner.state === 'none') return 'Нет активной сессии.';
   return 'Владелец сессии: ' + (owner.owner_user_id === actorId ? 'вы' : owner.owner_user_id);
 }
 
-function GroupField({
-  label,
-  groups,
-  value,
-  onChange,
-  disabled,
-}: {
+type GroupFieldProps = Readonly<{
   label: string;
   groups: readonly Group[];
   value: string;
   onChange: (id: string) => void;
   disabled: boolean;
-}): ReactElement {
+}>;
+function GroupField({ label, groups, value, onChange, disabled }: GroupFieldProps): ReactElement {
   if (!groups.length) return <p>Нет доступных групп.</p>;
   return (
     <label className={styles['group']}>
@@ -106,72 +93,67 @@ function GroupField({
   );
 }
 
-function SessionButton({ options, controls, open }: ToolbarProps): ReactElement | null {
-  const [group, setGroup] = useState('');
-  const { sessionAction, claimGroups } = options;
-  if (!sessionAction) return null;
-  const groups = sessionAction === 'resume' ? null : claimGroups;
-  const disabled = !controls.canSubmit;
+type ToolbarProps = Pick<SessionViewProps, 'renderSessionAction'> &
+  Pick<ConfirmationProps, 'options' | 'controls'> & {
+    open: (modal: SessionConfirmation) => void;
+  };
+
+function sessionButton(
+  props: ToolbarProps,
+  action: SessionAction,
+  group: string,
+  allowed: boolean,
+) {
+  const disabled = !props.controls.canSubmit || !allowed;
+  function submit() {
+    if (action === 'resume') props.open('resume');
+    else props.controls.submit({ kind: 'session', action, ...(group ? { groupId: group } : {}) });
+  }
+  const label = actionLabels[action];
+  if (props.renderSessionAction && action !== 'resume')
+    return (
+      <span key={group + action}>{props.renderSessionAction({ label, disabled, submit })}</span>
+    );
   return (
-    <>
-      {groups && (
-        <GroupField
-          label="Группа для захвата"
-          groups={groups}
-          value={group}
-          onChange={setGroup}
-          disabled={disabled}
-        />
-      )}
-      <Button
-        variant="secondary"
-        disabled={disabled || (groups !== null && !groups.some(({ id }) => id === group))}
-        onClick={() => {
-          if (sessionAction === 'resume') open('resume');
-          else
-            controls.submit({
-              kind: 'session',
-              action: sessionAction,
-              ...(groups ? { groupId: group } : {}),
-            });
-        }}
-      >
-        {actionLabels[sessionAction]}
-      </Button>
-    </>
+    <Button variant="secondary" disabled={disabled} onClick={submit}>
+      {label}
+    </Button>
   );
 }
 
-type ToolbarProps = Pick<ConfirmationProps, 'options' | 'controls'> & {
-  open: (modal: SessionConfirmation) => void;
-};
-function Toolbar({ options, controls, open }: ToolbarProps): ReactElement {
+function Toolbar(props: ToolbarProps): ReactElement {
+  const { options, controls, open } = props;
+  const [group, setGroup] = useState('');
+  const { sessionAction: action, claimGroups } = options;
+  const groups = action === 'resume' ? null : claimGroups;
+  const groupField = { value: group, onChange: setGroup, disabled: !controls.canSubmit };
+  const groupAllowed = groups === null || groups.some(({ id }) => id === group);
   const buttons = [
-    { modal: 'transfer', label: 'Перенести в другую группу', visible: options.targets.length > 0 },
-    { modal: 'archive', label: 'Архивировать диалог', visible: options.preview !== null },
-    {
-      modal: 'consent',
-      label: 'Подтвердить исходящий канал',
-      visible: options.requiresConsent && options.candidate && !controls.reply,
-    },
+    ['transfer', 'Перенести в другую группу', options.targets.length > 0],
+    ['archive', 'Архивировать диалог', options.preview !== null],
+    ['purge', 'Очистить историю', options.canPurge],
+    [
+      'consent',
+      'Подтвердить исходящий канал',
+      options.requiresConsent && options.candidate && !controls.reply,
+    ],
   ] as const;
   return (
     <div className={styles['actions']}>
-      <SessionButton options={options} controls={controls} open={open} />
-      {buttons
-        .filter(({ visible }) => visible)
-        .map(({ modal, label }) => (
+      {groups && <GroupField {...groupField} groups={groups} label="Группа для захвата" />}
+      {action && sessionButton(props, action, group, groupAllowed)}
+      {buttons.map(([modal, label, visible]) =>
+        visible ? (
           <Button
             key={modal}
             variant="secondary"
             disabled={!controls.canSubmit}
-            onClick={() => {
-              open(modal);
-            }}
+            onClick={open.bind(null, modal)}
           >
             {label}
           </Button>
-        ))}
+        ) : null,
+      )}
       {options.requiresConsent && !options.candidate && (
         <p>Выберите доступный исходящий канал для подтверждения.</p>
       )}
@@ -179,20 +161,22 @@ function Toolbar({ options, controls, open }: ToolbarProps): ReactElement {
   );
 }
 
-function ConfirmationDetails({ modal, options, context }: ConfirmationProps): ReactElement | null {
-  const { preview, candidate } = options;
-  if (modal === 'consent') {
-    const source = candidate?.is_original ? 'Исходный канал' : 'Новый канал';
-    return (
-      <p>
-        {source}: {context.channel?.label}
-      </p>
-    );
+type ChannelsProps = Readonly<{
+  preview: MessageBoxDeletionPreviewResponse | null;
+  title: string;
+  check: ReturnType<typeof usePurgePreview>;
+}>;
+function Channels({ preview, title, check }: ChannelsProps): ReactElement {
+  if (!preview) {
+    const { isLoading, retry } = check;
+    const message = isLoading
+      ? 'Проверяем затрагиваемые каналы.'
+      : 'Не удалось проверить затрагиваемые каналы.';
+    return <State kind={isLoading ? 'loading' : 'error'} message={message} retry={retry} />;
   }
-  if (modal !== 'archive' || !preview) return null;
   return (
     <>
-      <p>{context.subjectLabel ?? options.current.subject_id}</p>
+      <p>{title}</p>
       <ul aria-label="Затрагиваемые каналы">
         {preview.channels.map(({ conversation_id: id, platform, label, account_id: accountId }) => (
           <li key={id}>
@@ -204,40 +188,39 @@ function ConfirmationDetails({ modal, options, context }: ConfirmationProps): Re
   );
 }
 
+function choiceButton(controls: Controls, choice: SessionChoice | null, validGroup: boolean) {
+  return {
+    busy: controls.isPending,
+    disabled: !controls.canSubmit || !validGroup || choice === null,
+    onClick: choice ? controls.submit.bind(null, choice) : undefined,
+  };
+}
+
 function Confirmation(props: ConfirmationProps): ReactElement | null {
-  const { modal, options, context, controls, close, confirmationRef } = props;
+  const { modal, options, context, controls, close, confirmationRef, onInvalidate } = props;
   const [group, setGroup] = useState('');
-  const choice = confirmedChoice(modal, options, context.channel, group);
-  if (!choice || (modal === 'consent' && controls.reply)) return null;
-  const groups = {
-    transfer: options.targets,
-    resume: options.claimGroups,
-    archive: null,
-    consent: null,
-  }[modal];
-  const canConfirm = controls.canSubmit && (!groups || groups.some(({ id }) => id === group));
-  const [title, button, message] = confirmations[modal];
+  const purge = usePurgePreview(context, modal === 'purge', onInvalidate);
+  if (modal === 'consent' && controls.reply) return null;
+  const [title, button] = confirmations[modal];
+  const preview = modal === 'purge' ? purge.preview : options.preview;
+  const [details, choice, groups] = confirmationFields(props, group, purge, preview);
+  const validGroup = groups === null || groups.some(({ id }) => id === group);
+  const groupField = { value: group, onChange: setGroup, disabled: !controls.canSubmit };
   return (
     <Dialog open title={title} onClose={close} busy={controls.isPending}>
       <div ref={confirmationRef} className={styles['confirmation']}>
-        <ConfirmationDetails {...props} />
-        <p>{message}</p>
+        {details}
+        <p>{consequences[modal]}</p>
         {groups && (
           <GroupField
-            label={modal === 'resume' ? 'Группа новой сессии' : 'Целевая группа'}
+            {...groupField}
             groups={groups}
-            value={group}
-            onChange={setGroup}
-            disabled={!controls.canSubmit}
+            label={modal === 'resume' ? 'Группа новой сессии' : 'Целевая группа'}
           />
         )}
         <Button
-          variant={modal === 'archive' ? 'danger' : 'primary'}
-          busy={controls.isPending}
-          disabled={!canConfirm}
-          onClick={() => {
-            controls.submit(choice);
-          }}
+          {...choiceButton(controls, choice, validGroup)}
+          variant={choice?.kind === 'deletion' ? 'danger' : 'primary'}
         >
           {button}
         </Button>
@@ -246,44 +229,65 @@ function Confirmation(props: ConfirmationProps): ReactElement | null {
   );
 }
 
+function confirmationFields(
+  { modal, context, options }: ConfirmationProps,
+  group: string,
+  check: ChannelsProps['check'],
+  preview: ChannelsProps['preview'],
+): readonly [ReactElement | null, SessionChoice | null, readonly Group[] | null] {
+  if (modal === 'archive' || modal === 'purge') {
+    const title = context.subjectLabel ?? options.current.subject_id;
+    const choice =
+      preview &&
+      ({ kind: 'deletion', operation: modal, deletionVersion: preview.deletion_version } as const);
+    return [<Channels {...{ preview, title, check }} />, choice, null];
+  }
+  const choice = confirmedChoice(modal, options, context.channel, group);
+  if (modal === 'transfer') return [null, choice, options.targets];
+  if (modal === 'resume') return [null, choice, options.claimGroups];
+  const name = options.candidate?.is_original ? 'Исходный канал' : 'Новый канал';
+  return [
+    <p>
+      {name}: {context.channel?.label}
+    </p>,
+    choice,
+    null,
+  ];
+}
+
 const mutationFeedback = {
   changed: 'Действие подтверждено. Обновляем диалог.',
   pending: 'Выполняем команду.',
-  unknown: 'Исход команды неизвестен. Для нового действия нужна серверная сверка.',
-};
-
-const refreshFeedback: Partial<Record<Controls['phase']['kind'], string>> = {
-  rejected: 'Команда отклонена. Обновите состояние.',
-  busy: 'Диалог занят. Перечитайте состояние и подтвердите действие заново.',
-  conflict: 'Диалог изменился. Обновите состояние и подтвердите действие заново.',
 };
 
 function Feedback({
   controls,
   onInvalidate,
-}: {
-  controls: Controls;
-  onInvalidate: SessionViewProps['onInvalidate'];
+  outcome,
+}: Pick<ConfirmationProps, 'controls' | 'onInvalidate'> & {
+  outcome: OutcomeFeedback;
 }): ReactElement | null {
-  const { phase, error, readConflict } = controls;
-  if (controls.isUnknown) return <State kind="uncertain" message={mutationFeedback.unknown} />;
+  const { phase, error, options } = controls;
+  if (controls.isUnknown) return <DeletionOutcome {...outcome} />;
+  if (outcome.confirmation && options) return <p role="status">{outcome.confirmation}</p>;
   if (phase.kind === 'pending' || phase.kind === 'changed')
     return <State kind="loading" message={mutationFeedback[phase.kind]} />;
-  const status = isSessionBusy(error) ? 'busy' : readConflict ? 'conflict' : phase.kind;
-  const message = refreshFeedback[status];
-  if (message) {
-    const retry = onInvalidate.bind(null, 'conflict');
-    return <State kind="error" message={message} retry={retry} />;
-  }
+  const message = refreshMessage(controls);
+  if (message)
+    return <State kind="error" message={message} retry={onInvalidate.bind(null, 'conflict')} />;
   if (controls.isLoading) return <State kind="loading" message="Проверяем состояние диалога." />;
   if (error)
     return <State kind="error" message="Не удалось загрузить диалог." retry={controls.retryRead} />;
   return null;
 }
 
-type ActiveProps = Parameters<typeof useSessionControls>[0] &
-  Pick<SessionViewProps, 'renderActions' | 'confirmationRef'>;
-function ActiveView({ renderActions, confirmationRef, ...input }: ActiveProps): ReactElement {
+type ViewProps = ControlsInput &
+  Pick<SessionViewProps, 'renderActions' | 'confirmationRef' | 'renderSessionAction'> & {
+    outcome: OutcomeFeedback;
+  };
+
+export function View(props: ViewProps): ReactElement {
+  const { renderSessionAction, renderActions, confirmationRef, outcome, ...input } = props;
   const { context, onInvalidate } = input;
   const controls = useSessionControls(input);
   const [modal, setModal] = useState<SessionConfirmation | null>(null);
@@ -292,22 +296,18 @@ function ActiveView({ renderActions, confirmationRef, ...input }: ActiveProps): 
   const interactive = options && (controls.canSubmit || controls.isPending);
   if (controls.isLost) return <State kind="error" message="Доступ к диалогу закрыт." />;
   const ownership = phase.kind === 'changed' ? phase : options;
-  const actorId = context.session.principal.userId;
+  const owner = ownerText(ownership, context.session.principal.userId);
   return (
     <section className={styles['panel']} aria-label="Рабочая сессия диалога">
-      {ownership && <p>{ownerText(ownership.current, actorId, ownership.isArchived)}</p>}
-      <Feedback controls={controls} onInvalidate={onInvalidate} />
-      {interactive && <Toolbar options={options} controls={controls} open={setModal} />}
+      {owner && <p>{owner}</p>}
+      <Feedback controls={controls} onInvalidate={onInvalidate} outcome={outcome} />
+      {interactive && <Toolbar {...{ options, controls, renderSessionAction }} open={setModal} />}
       {interactive && modal && (
-        <Confirmation {...{ modal, options, controls, context, close, confirmationRef }} />
+        <Confirmation
+          {...{ modal, options, controls, context, close, confirmationRef, onInvalidate }}
+        />
       )}
       {renderActions?.(controls.reply)}
     </section>
   );
-}
-
-export function View({ context, onInvalidate, ...composition }: SessionViewProps): ReactElement {
-  const input = useSessionInput(context, onInvalidate);
-  if (!input) return <State kind="empty" message="Выберите доступный диалог." />;
-  return <ActiveView key={input.contextKey} {...input} {...composition} />;
 }

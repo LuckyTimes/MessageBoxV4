@@ -1,0 +1,143 @@
+--- a/adapter.go
++++ b/adapter.go
+@@ -27,6 +27,7 @@
+ 	clock            func() time.Time
+ 	lookupStoryPN    func(context.Context, types.JID) (types.JID, error)
+ 	download         func(context.Context, whatsmeow.DownloadableMessage) ([]byte, error)
++	community        communityState
+ 	hierarchyLookup  hierarchyLookup
+ 	groupLookup      func(context.Context, string) (string, error)
+ 	groupQueue       chan groupRefresh
+@@ -291,6 +292,7 @@
+ 	return v
+ }
+ func (s *realSDK) authEvent(c authConnection, raw any, publish func(obj)) {
++	s.communityEvent(c, raw)
+ 	switch raw.(type) {
+ 	case *events.Disconnected, *events.LoggedOut:
+ 		s.mu.Lock()
+@@ -424,6 +426,38 @@
+ 		s.current().Disconnect()
+ 	}
+ }
++// Keep the routing JID stable across authors and self echoes. A different
++// direct sender must be proven by both directions of this account’s LID store.
++func (s *realSDK) inboundKind(info types.MessageInfo) string {
++	chat := info.Chat
++	switch {
++	case validGroup(chat.String()) && info.IsGroup:
++		return "group"
++	case !info.IsGroup && validStoryIdentity(chat.String()):
++		if info.IsFromMe || chat == info.Sender.ToNonAD() || s.matchesInboundAlias(chat, info.Sender.ToNonAD()) {
++			return "direct"
++		}
++	case !info.IsGroup && !info.IsFromMe && chat.Server == types.NewsletterServer:
++		if chat == info.Sender && chat == chat.ToNonAD() && lookupLID.MatchString(chat.User) && info.ServerID > 0 {
++			return "channel"
++		}
++	}
++	return "unknown"
++}
++
++func (s *realSDK) matchesInboundAlias(chat, sender types.JID) bool {
++	client := s.current()
++	if chat.Server == sender.Server || !validStoryIdentity(sender.String()) ||
++		client == nil || client.Store == nil || client.Store.LIDs == nil {
++		return false
++	}
++	ctx, cancel := context.WithTimeout(context.Background(), 2*time.Second)
++	defer cancel()
++	store := client.Store.LIDs
++	aliases := verifiedCallAliases(ctx, chat, store.GetPNForLID, store.GetLIDForPN)
++	return len(aliases) == 1 && aliases[0] == sender.String() && client == s.current()
++}
++
+ func (s *realSDK) message(ev *events.Message, source string) error {
+ 	if ev == nil || ev.Message == nil || ev.Info.ID == "" {
+ 		return nil
+@@ -433,13 +467,8 @@
+ 		return s.story(ev, source)
+ 	}
+ 	direction := "inbound"
+-	contact := ev.Info.Sender.String()
+ 	if ev.Info.IsFromMe {
+ 		direction = "outbound"
+-		// Personal self echoes identify the conversation peer, while group senders retain their existing semantics.
+-		if ev.Info.Chat.Server == types.DefaultUserServer || ev.Info.Chat.Server == types.HiddenUserServer {
+-			contact = peer
+-		}
+ 	}
+ 
+ 	normalized := normalizeContent(ev)
+@@ -469,7 +498,19 @@
+ 			return e
+ 		}
+ 	}
+-	err := s.a.emitMedia(s.id, "message", "message:"+peer+":"+ev.Info.ID, obj{"external_conversation_id": peer, "external_message_id": ev.Info.ID, "identity": identity(contact), "direction": direction, "source": source, "occurred_at": timestamp.UTC().Format(time.RFC3339Nano), "text": normalized.text, "documents": docs, "unsupported_type": normalized.unsupported, "content": normalized.content, "idempotency_key": key}, mediaID, mediaRaw)
++	kind := s.inboundKind(ev.Info)
++	payload := obj{
++		"external_conversation_id": peer, "external_message_id": ev.Info.ID,
++		"identity": identity(peer), "conversation_kind": kind,
++		"direction": direction, "source": source, "occurred_at": timestamp.UTC().Format(time.RFC3339Nano),
++		"text": normalized.text, "documents": docs, "unsupported_type": normalized.unsupported,
++		"content": normalized.content, "idempotency_key": key,
++	}
++	sender := ev.Info.Sender.ToNonAD().String()
++	if !ev.Info.IsFromMe && validStoryIdentity(sender) && (validGroup(peer) || kind == "direct" && sender != peer) {
++		payload["sender"] = identity(sender)
++	}
++	err := s.a.emitMedia(s.id, "message", "message:"+peer+":"+ev.Info.ID, payload, mediaID, mediaRaw)
+ 	if err == nil && source == "live" {
+ 		s.scheduleGroupMetadata(peer)
+ 	}
+--- a/recovery.go
++++ b/recovery.go
+@@ -19,6 +19,12 @@
+ 	c.AddEventHandler(func(raw any) {
+ 		p := providerConnection{c}
+ 		s.authEvent(p, raw, func(v obj) { s.publishEvent(p, v) })
++		s.mu.Lock()
++		current := s.client == c && s.active == p && s.eventEpoch == s.epoch && s.terminal == ""
++		s.mu.Unlock()
++		if !current {
++			return
++		}
+ 		s.event(raw)
+ 	})
+ }
+@@ -368,6 +374,7 @@
+ func (s *realSDK) disconnect(c authConnection) {
+ 	s.mu.Lock()
+ 	if s.active == c {
++		s.community.change++
+ 		s.invalidateAvatarsLocked()
+ 	}
+ 	var cancel context.CancelFunc
+--- a/service.go
++++ b/service.go
+@@ -276,7 +276,15 @@
+ 	}
+ 	switch {
+ 	case resource == "capabilities" && r.Method == "GET":
+-		reply(w, 200, obj{"qr_auth": true, "resolve_phone": true, "resolve_username": false, "start_conversation": true, "history": true, "documents": true, "voice_messages": true, "delivery_receipts": true, "read_receipts": false, "max_document_bytes": maxDoc, "max_text_chars": 65536, "allowed_mime_types": nil})
++		caps := obj{"qr_auth": true, "resolve_phone": true, "resolve_username": false, "start_conversation": true, "history": true, "documents": true, "voice_messages": true, "delivery_receipts": true, "read_receipts": false, "max_document_bytes": maxDoc, "max_text_chars": 65536, "allowed_mime_types": nil}
++		if native, supported := a.sdk.(*realSDK); supported && native.current() != nil {
++			caps["group_hierarchy"] = true
++			if native.Connected() {
++				caps["avatars"] = true
++				caps["stories"] = true
++			}
++		}
++		reply(w, 200, caps)
+ 	case resource == "auth" && r.Method == "GET":
+ 		a.resumeStoredSession()
+ 		a.mu.Lock()
+@@ -369,7 +377,7 @@
+ 	case resource == "avatar" && r.Method == "POST":
+ 		s.avatar(w, r, a)
+ 	case resource == "conversation-hierarchy" && r.Method == "POST":
+-		s.hierarchy(w, r, a)
++		s.communityHierarchy(w, r, a, id)
+ 	case resource == "conversation-metadata" && r.Method == "POST":
+ 		var in struct {
+ 			Peer string `json:"external_conversation_id"`

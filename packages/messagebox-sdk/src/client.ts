@@ -218,6 +218,7 @@ class Client implements MessageBoxClient {
     frame.title = 'MessageBox';
     frame.referrerPolicy = 'no-referrer';
     frame.setAttribute('sandbox', 'allow-scripts allow-same-origin');
+    frame.setAttribute('allow', 'microphone ' + this.options.origin);
     const listen = (message: MessageEvent<unknown>): void => {
       this.receive(operation, message);
     };

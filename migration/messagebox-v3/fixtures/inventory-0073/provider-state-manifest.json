@@ -1,0 +1,652 @@
+{
+  "card": "MB4-090",
+  "milestone": "B",
+  "revision": "MB4-090-B-static-r1",
+  "formatVersion": 1,
+  "state": "static_inventory_complete_operationally_unverified",
+  "readyForImport": false,
+  "activationAllowed": false,
+  "baseline": {
+    "mappingRevision": "MB4-090-A-static-r2",
+    "mappingFormatVersion": 2,
+    "mappingSha256": "eeae697a83e89c13c9c3d94aeb29a432e95e92e8bd28f3178496f584c82360f4",
+    "inventorySha256": "338c6ba9bd00b3779e9f687b7eaa3724f72059acc15d2787c545fc71c2811393",
+    "sourceCommit": "c5148946340d06c9549ea3a539daab723c88fad5",
+    "targetSnapshot": "apps/api/drizzle/meta/0073_snapshot.json",
+    "targetSnapshotSha256": "f7e5f02281d7dfb3d05ce3127cdde467b768580a7229a74caf22802583079d96",
+    "sourceDdlCoverage": "complete_pinned_chain"
+  },
+  "deployedFacts": {
+    "status": "unknown_pending_owner_verification",
+    "sourceSchema": null,
+    "sdkSchemaAndVersion": null,
+    "workspaceAndOwnerAssignments": null,
+    "accountBindingsAndNativeAuth": null,
+    "storeRootsAndMounts": null,
+    "storeOwnershipAndAcl": null,
+    "storeCountsAndDigests": null,
+    "sourceBoundaryB": null,
+    "activationEpoch": null,
+    "firstNewEffect": null
+  },
+  "scope": {
+    "accountableComponent": "Connections owns account/binding and approved profile. Each connector runtime owns its native registry/SDK/files/ledger. Messaging owns business inbox/outbox/ACK eligibility and Telegram durable call history; Media owns business media/GC and Calls owns live control/leases.",
+    "canonicalDeploymentKey": [
+      "sourceInstallationRef"
+    ],
+    "canonicalAccountKey": [
+      "sourceInstallationRef",
+      "sourceCompanyId",
+      "targetTenantId",
+      "provider",
+      "sourceConnectorId",
+      "sourceAccountId"
+    ],
+    "canonicalStoreKey": [
+      "scopeKind",
+      "scopeIdentity",
+      "storeClassId"
+    ],
+    "keyPolicy": "Canonical lowercase exact UUIDs; provider is telegram/whatsapp/max. Verify target account ID equals source account ID, source company ID equals target tenant ID per D07-r2. No default tenant; an account UUID cannot be reused across slices, including installations. Preserve actual connector/account associations; account hash is a path derivation, not owner evidence. Scope identities are tuples, never ambiguous string concatenations. Shared database unit appears once physically and accounts reference its validated slice. Never mount a shared source tree as tenant-readable data.",
+    "privateAccountMetadataFields": [
+      "sourceReleaseRef",
+      "sourceSchemaRef",
+      "sourceSnapshotRef",
+      "sourceBoundaryRef",
+      "sourceCompanyId",
+      "targetTenantId",
+      "sourceAccountId",
+      "targetAccountId",
+      "sourceConnectorId",
+      "approvedProfileRef",
+      "registryOwnerEvidenceRef",
+      "nativeLineageRef",
+      "targetGenerationApplicability",
+      "nativeGenerationEvidenceRef",
+      "targetAccountGeneration",
+      "generationMappingEvidenceRef",
+      "firstConnectedAt",
+      "acceptMessagesAfter",
+      "acceptMessagesAfterBasis",
+      "enabled",
+      "archivedOrDeleted",
+      "stopped",
+      "eventCheckpointEvidenceRef",
+      "aclProjectionEvidenceRef",
+      "storeUnitRefs"
+    ],
+    "privateStoreMetadataFields": [
+      "storeClassId",
+      "scopeKey",
+      "approvedRootRef",
+      "relativeLocatorRef",
+      "sourceBlobOrSchemaRef",
+      "sdkVersionRef",
+      "snapshotRef",
+      "boundaryRef",
+      "ownerUid",
+      "ownerGid",
+      "mode",
+      "aclEvidenceRef",
+      "byteSize",
+      "checksumEvidenceRef",
+      "journalMode",
+      "snapshotMethod",
+      "companionCompletenessEvidenceRef"
+    ],
+    "provenance": "Bind source installation/release/commit/schema and snapshot B, stable registry/account/native identity lineage, observed SDK/native generation when applicable, checked mapping into current Connections accountGeneration and per-dialog generation, private digest references, schema/SDK compatibility and tenant/account ACL evidence. Native generation/epoch may have a different representation from V4 generation; preserve historical value and map explicitly. Fresh controlled activation generation never refreshes an old lease or credential. Absent source values remain unknown, never inferred from target defaults. For nullable stopped and firstConnectedAt record not-applicable separately from unknown; neither implies enabled or usable. Ссылки на точные V3 blobs, V4 declarations и решения записаны рядом с handoff, в source-code-pins.txt и target-inputs.sha256.",
+    "canonicalTenantKey": [
+      "sourceInstallationRef",
+      "sourceCompanyId",
+      "targetTenantId"
+    ],
+    "bootstrapArtifact": "tenant-bootstrap.md",
+    "privateOwnerMetadataFields": [
+      "sourceBoundaryRef",
+      "sourceCompanyId",
+      "targetTenantId",
+      "ownerSelectionKind",
+      "selectedPrincipalId",
+      "provisioningIntentRef",
+      "authorityBasisRef",
+      "independentConfirmationRef",
+      "eligibilityEvidenceRef"
+    ],
+    "canonicalConnectorKey": [
+      "sourceInstallationRef",
+      "provider",
+      "sourceConnectorId"
+    ],
+    "snapshotReferenceKey": [
+      "sourceInstallationRef",
+      "sourceBoundaryRef",
+      "sourceSnapshotRef"
+    ]
+  },
+  "snapshotPolicies": {
+    "sqlite": "For each SQLite DB record actual journal mode/schema and SDK compatibility privately. All units must share quiesced boundary B. Admit a verified engine-consistent backup (SQLite backup API or proven SDK snapshot) under B, or a verified cold closed snapshot under B. If cold/uncheckpointed WAL, keep matching main and all required WAL companions with matching provenance, including SHM when needed by the capture protocol; independently prove a clean checkpoint/closure before treating main-only as complete. Do not copy hot main alone, discard a required rollback/hot journal or combine sidecars from other snapshots. Unknown mode, unverified clean state or missing required sidecar blocks. Restore/integrity and logical reconciliation run on an isolated copy and are downstream owner evidence.",
+    "tree": "Whole root-relative tree with enumerated children, file type/owner/group/mode ACL and proof of safe root resolution. Reject symlinks/escapes, hard-link aliases, case/path collisions, unexpected stores and unknown ownership until classified. Compare byte sizes and SHA-256 of copied byte-identical units inside closed evidence; for SQLite engine snapshots verify recorded snapshot bytes then compare normalized schema/rows/keys and integrity, not raw equality of live and exported SQLite file.",
+    "privateEvidence": "Store live locators, bindings, owner UID/GID, grants, counts, byte sizes and checksums privately. Manifest publishes only tracked locators, logical ownership/expected modes and evidence field names. Credential, SDK authorization, passwords, session hashes, keys, tokens, payloads and their digests never enter this manifest or logs.",
+    "acl": "Validate effective source and destination UID/GID, mode, effective ACL/default grants, isolated tenant access, ownership remapping by intended runtime UID and generation-specific writer grants. Enforce tracked exact 0700/0600 where stated; unspecified current mode requires private verification and approved least privilege. For business data compare allowed and denied tenant/account/role/group/history/media projections including foreign account, stale generation and disabled user.",
+    "sharedUnits": "A physical shared registry/ledger snapshot carries all included owners at the same B. Verify each registry row and account namespace; isolate the shared artifact from tenant readers. Physical mount sharing between old/new or importing other tenants into a slice blocks activation."
+  },
+  "providers": {
+    "telegram": {
+      "mappingRow": "provider:telegram",
+      "trackedVolume": "telegram:/state",
+      "nativeOwner": "Telegram worker and Telethon SDK",
+      "ownership": {
+        "ownerFields": [
+          "accounts.id",
+          "accounts.company",
+          "accounts.connector"
+        ],
+        "tracked": "solutions/telegram/worker.py:675–704",
+        "operationalProof": "Verify privately against source SQL account, independent connector registry/approved binding, immutable company map, one native identity and generation, and the approved activation scope."
+      },
+      "stores": [
+        {
+          "id": "telegram.registry",
+          "scope": "connector",
+          "kind": "sqlite",
+          "locator": "accounts.sqlite",
+          "snapshot": "sqlite",
+          "sourceRefs": [
+            "solutions/telegram/worker.py:675–704"
+          ],
+          "contents": [
+            "accounts",
+            "registration ownership and allowlist scope"
+          ],
+          "sourceMode": "root 0700; file 0600"
+        },
+        {
+          "id": "telegram.account_tree",
+          "scope": "account",
+          "kind": "tree",
+          "locator": "<sha256-of-canonical-source-account-uuid>",
+          "snapshot": "tree",
+          "sourceRefs": [
+            "solutions/telegram/worker.py:86–102,218–220,411,464–465"
+          ],
+          "contents": [
+            "entire account tree",
+            "SDK companion discovery",
+            "temporary credential artifacts classified privately"
+          ],
+          "sourceMode": "directory 0700"
+        },
+        {
+          "id": "telegram.worker_ledger",
+          "scope": "account",
+          "kind": "sqlite",
+          "locator": "<sha256-of-canonical-source-account-uuid>/worker.sqlite",
+          "snapshot": "sqlite",
+          "sourceRefs": [
+            "solutions/telegram/worker.py:86–195,386–397",
+            "solutions/telegram/calls.py:38–48",
+            "solutions/telegram/calls_history.py:9–55"
+          ],
+          "contents": [
+            "sends",
+            "events",
+            "meta",
+            "imports",
+            "checkpoints",
+            "live_messages",
+            "call_reservations",
+            "call_history_state"
+          ],
+          "sourceMode": "file 0600"
+        },
+        {
+          "id": "telegram.telethon_session",
+          "scope": "account",
+          "kind": "sdk_sqlite_family",
+          "locator": "<sha256-of-canonical-source-account-uuid>/telegram (SDK base)",
+          "snapshot": "sqlite",
+          "sourceRefs": [
+            "solutions/telegram/worker.py:411"
+          ],
+          "contents": [
+            "Telethon authorization/session family",
+            "native schema and sidecars per exact SDK"
+          ],
+          "sourceMode": "verify privately"
+        },
+        {
+          "id": "telegram.credentials",
+          "scope": "account",
+          "kind": "private_file",
+          "locator": "<sha256-of-canonical-source-account-uuid>/credentials.json",
+          "snapshot": "tree",
+          "sourceRefs": [
+            "solutions/telegram/worker.py:218–220,464–465"
+          ],
+          "contents": [
+            "provider_app_credentials"
+          ],
+          "sourceMode": "file 0600"
+        }
+      ],
+      "state": {
+        "firstConnected": "worker.sqlite meta.first_connected_at, original nullable timestamp.",
+        "history": "Bounded 100×100, partial. Preserve imports and live_messages dedup. Call history journal remains tied to original call generation/ID and publication evidence.",
+        "stopped": "Verify observed lifecycle/stopped status from authoritative source, without inventing an SDK column.",
+        "cutoff": "Preserve original SQL accept_messages_after with microsecond precision and exact basis independently of native first connection. Preserve nulls as source facts and block eligibility if an applicable cutoff/basis is unknown. No timestamp synthesized from import or reconnect."
+      },
+      "recovery": "Verify Telethon schema/identity, handler ordering and compatibility before recovery, keep catch-up bounded and deduplicated, preserve terminal/restart evidence and reserve unknown sends. No fallback QR/2FA to hide missing state."
+    },
+    "whatsapp": {
+      "mappingRow": "provider:whatsapp",
+      "trackedVolume": "whatsapp:/state",
+      "nativeOwner": "WhatsApp Go connector and whatsmeow SDK",
+      "ownership": {
+        "ownerFields": [
+          "owners.account",
+          "owners.company",
+          "owners.connector"
+        ],
+        "tracked": "solutions/whatsapp/registry.go:94–105",
+        "operationalProof": "Verify privately against source SQL account, independent connector registry/approved binding, immutable company map, one native identity and generation, and the approved activation scope."
+      },
+      "stores": [
+        {
+          "id": "whatsapp.registry",
+          "scope": "connector",
+          "kind": "sqlite",
+          "locator": "registry.db",
+          "snapshot": "sqlite",
+          "sourceRefs": [
+            "solutions/whatsapp/registry.go:94–105"
+          ],
+          "contents": [
+            "owners",
+            "company/connector registration scope"
+          ],
+          "sourceMode": "root 0700; verify file privately"
+        },
+        {
+          "id": "whatsapp.account_tree",
+          "scope": "account",
+          "kind": "tree",
+          "locator": "<sha256-of-canonical-source-account-uuid>",
+          "snapshot": "tree",
+          "sourceRefs": [
+            "solutions/whatsapp/service.go:148–160,198–200"
+          ],
+          "contents": [
+            "entire account tree",
+            "SQLite and SDK companions"
+          ],
+          "sourceMode": "directory 0700"
+        },
+        {
+          "id": "whatsapp.events_ledger",
+          "scope": "account",
+          "kind": "sqlite",
+          "locator": "<sha256-of-canonical-source-account-uuid>/events.db",
+          "snapshot": "sqlite",
+          "sourceRefs": [
+            "solutions/whatsapp/service.go:149–190,453–462",
+            "solutions/whatsapp/calls.go:436–441",
+            "solutions/whatsapp/recovery.go:236",
+            "solutions/whatsapp/content.go:235,393",
+            "solutions/whatsapp/history_refresh_guard.go:10"
+          ],
+          "contents": [
+            "WAL",
+            "events",
+            "checkpoints",
+            "sends",
+            "media",
+            "story_resources",
+            "story_proofs",
+            "story_events",
+            "story_media",
+            "metadata.ack",
+            "metadata.first_connected_at",
+            "metadata.recovery_terminal",
+            "call_reservations",
+            "privacy and history refresh guards"
+          ],
+          "sourceMode": "verify files and companions privately"
+        },
+        {
+          "id": "whatsapp.sdk_session",
+          "scope": "account",
+          "kind": "sdk_sqlite_family",
+          "locator": "<sha256-of-canonical-source-account-uuid>/session.db",
+          "snapshot": "sqlite",
+          "sourceRefs": [
+            "solutions/whatsapp/adapter.go:59"
+          ],
+          "contents": [
+            "whatsmeow device identity and SDK store",
+            "exact schema and companion files"
+          ],
+          "sourceMode": "verify privately"
+        }
+      ],
+      "state": {
+        "firstConnected": "events.db metadata.first_connected_at persisted as Unix seconds; output is UTC RFC3339, never add precision.",
+        "history": "Only stored SDK HistorySync. Pending stories keep original expiry/revocation/aliases/GC; view-once and privacy guards remain in effect. Call reservations carry no claim of durable call history.",
+        "stopped": "Retain observed stopped/disabled state and durable terminal recovery markers.",
+        "cutoff": "Preserve original SQL accept_messages_after with microsecond precision and exact basis independently of native first connection. Preserve nulls as source facts and block eligibility if an applicable cutoff/basis is unknown. No timestamp synthesized from import or reconnect."
+      },
+      "recovery": "Resume only verified same stored device under fenced single-flight recovery. Preserve logged-out/outdated, ban and stream-replaced classification. No automatic re-pairing or new archive fetch. Compare accepted send by original account/peer/key."
+    },
+    "max": {
+      "mappingRow": "provider:max",
+      "trackedVolume": "max:/state",
+      "nativeOwner": "MAX connector and PyMax SDK",
+      "ownership": {
+        "ownerFields": [
+          "accounts.id",
+          "accounts.company"
+        ],
+        "tracked": "solutions/max/service.py:103–129,214–216; connector identity from separately approved profile/registry configuration",
+        "operationalProof": "Verify privately against source SQL account, independent connector registry/approved binding, immutable company map, one native identity and generation, and the approved activation scope."
+      },
+      "stores": [
+        {
+          "id": "max.connector_ledger",
+          "scope": "connector",
+          "kind": "sqlite",
+          "locator": "connector.sqlite",
+          "snapshot": "sqlite",
+          "sourceRefs": [
+            "solutions/max/service.py:102–129"
+          ],
+          "contents": [
+            "WAL/FULL",
+            "accounts.first_connected_at",
+            "accounts.stopped",
+            "sends",
+            "send_attempts",
+            "events",
+            "acks",
+            "checkpoints",
+            "histories",
+            "media",
+            "media_jobs",
+            "media_cache_contexts",
+            "recovery",
+            "media_message_blocks"
+          ],
+          "sourceMode": "root mkdir 0700; verify existing root/files privately"
+        },
+        {
+          "id": "max.account_tree",
+          "scope": "account",
+          "kind": "tree",
+          "locator": "<sha256-of-canonical-source-account-uuid>",
+          "snapshot": "tree",
+          "sourceRefs": [
+            "solutions/max/service.py:229–232,298"
+          ],
+          "contents": [
+            "entire SDK work_dir",
+            "account DB family and associated SDK files"
+          ],
+          "sourceMode": "directory mkdir 0700; verify existing dir privately"
+        },
+        {
+          "id": "max.sdk_account",
+          "scope": "account",
+          "kind": "sdk_sqlite_family",
+          "locator": "<sha256-of-canonical-source-account-uuid>/account.db",
+          "snapshot": "sqlite",
+          "sourceRefs": [
+            "solutions/max/service.py:298"
+          ],
+          "contents": [
+            "PyMax SDK session and native identity",
+            "verify actual SDK schema and journal format"
+          ],
+          "sourceMode": "verify privately"
+        },
+        {
+          "id": "max.calls_ledger",
+          "scope": "connector",
+          "kind": "sqlite",
+          "locator": "connector-calls.sqlite",
+          "snapshot": "sqlite",
+          "sourceRefs": [
+            "solutions/max/service.py:131–150",
+            "solutions/max/calls.py:39–43"
+          ],
+          "contents": [
+            "outgoing_devices stable device UUID by account",
+            "call_reservations account/key/provider/call/generation/state",
+            "separate call commit boundary"
+          ],
+          "sourceMode": "file 0600, no-follow"
+        }
+      ],
+      "state": {
+        "firstConnected": "connector.sqlite accounts.first_connected_at; native cutoff compared in exact milliseconds where applicable.",
+        "history": "Bounded recent 100 chats ×100, partial. Preserve cached media and privacy block/gap metadata. Separate native device UUID and generation from business call-history identity.",
+        "stopped": "Preserve durable accounts.stopped, independently reconcile SQL enabled/deleted/archive.",
+        "cutoff": "Preserve original SQL accept_messages_after with microsecond precision and exact basis independently of native first connection. Preserve nulls as source facts and block eligibility if an applicable cutoff/basis is unknown. No timestamp synthesized from import or reconnect."
+      },
+      "recovery": "Verify same outgoing device UUID and SDK identity before recovery; retain stopped set and terminal/gap markers. Require healthy approved transport, controller/relays fenced and current generation; no blind retries of send attempts or automatic reconnect for stopped state. Reconcile device UUID at the same account scope separately from the native account identity and call generation."
+    }
+  },
+  "supportingUnits": [
+    {
+      "id": "shared.business_sql",
+      "scope": "deployment",
+      "kind": "postgres",
+      "locator": "tracked postgres volume",
+      "snapshot": "boundaryB",
+      "sourceRefs": [
+        "solutions/messagebox/service/src/Worker.php:22–48,68–87"
+      ],
+      "contents": [
+        "account/profile/cutoff",
+        "event/dedup/checkpoint/business commit",
+        "outbox/attempts/command responses",
+        "ACL revisions/purge/tombstones",
+        "real-time invalidations"
+      ],
+      "sourceMode": "closed backup and approved restore role"
+    },
+    {
+      "id": "shared.documents",
+      "scope": "deployment",
+      "kind": "tree",
+      "locator": "tracked documents volume (tenant binding via SQL owners)",
+      "snapshot": "tree",
+      "sourceRefs": [
+        "solutions/messagebox/service/src/Worker.php:82–83,89–113",
+        "OPS-007/011/012/018"
+      ],
+      "contents": [
+        "attachments and story media",
+        "pending rename/retry",
+        "cleanup/GC descriptors",
+        "transient avatars separately classified",
+        "root-safe mapping and private byte/ACL evidence",
+        "per-tenant ACL and root-safe logical slices within the physical unit"
+      ],
+      "sourceMode": "verify privately"
+    },
+    {
+      "id": "telegram.company_app_settings",
+      "scope": "tenant",
+      "kind": "private_tree",
+      "locator": ".telegram-app or MESSAGEBOX_TELEGRAM_APP_DIR",
+      "snapshot": "tree",
+      "sourceRefs": [
+        "solutions/messagebox/service/src/TelegramAppSettings.php:10,25–36,57–95"
+      ],
+      "contents": [
+        "Telegram application credential category",
+        "per-company path binding",
+        "locks/temporary entries classified under B",
+        "inventory per source company where configured, including pre-enrollment without Telegram accounts; confirm absence privately"
+      ],
+      "sourceMode": "directory 0700; files and lock 0600"
+    },
+    {
+      "id": "shared.private_config",
+      "scope": "deployment",
+      "kind": "private_reference_set",
+      "locator": "tracked Compose secret names",
+      "snapshot": "boundaryB",
+      "sourceRefs": [
+        "compose.yaml:315–335",
+        "OPS-016"
+      ],
+      "contents": [
+        "approved connector profiles",
+        "registry allowlists",
+        "can_register_accounts",
+        "transport credentials",
+        "private secret refs"
+      ],
+      "sourceMode": "closed custodian policy; verify privately"
+    },
+    {
+      "id": "shared.runtime_ipc",
+      "scope": "deployment",
+      "kind": "runtime_recreate",
+      "locator": "max_relay_ipc, max_tunnel_status, max_api, whatsapp_api",
+      "snapshot": "recreate",
+      "sourceRefs": [
+        "compose.yaml:305–314",
+        "OPS-017/018"
+      ],
+      "contents": [
+        "runtime sockets/status/IPC regenerated by authorized runtime after content classification; unknown content quarantined"
+      ],
+      "sourceMode": "owner validated runtime recreation"
+    }
+  ],
+  "privateSecretReferences": [
+    {
+      "scope": "telegram",
+      "category": "provider_app",
+      "name": "telegram_company_application"
+    },
+    {
+      "scope": "telegram",
+      "category": "provider_credentials",
+      "name": "credentials.json"
+    },
+    {
+      "scope": "telegram",
+      "category": "sdk_authorization",
+      "name": "telethon_session"
+    },
+    {
+      "scope": "telegram",
+      "category": "connector_service",
+      "name": "telegram_token"
+    },
+    {
+      "scope": "telegram",
+      "category": "connector_registry",
+      "name": "telegram_registry"
+    },
+    {
+      "scope": "whatsapp",
+      "category": "sdk_authorization",
+      "name": "session.db"
+    },
+    {
+      "scope": "whatsapp",
+      "category": "connector_service",
+      "name": "whatsapp_token"
+    },
+    {
+      "scope": "whatsapp",
+      "category": "connector_registry",
+      "name": "whatsapp_registry"
+    },
+    {
+      "scope": "max",
+      "category": "sdk_authorization",
+      "name": "account.db"
+    },
+    {
+      "scope": "max",
+      "category": "connector_service",
+      "name": "max_token"
+    },
+    {
+      "scope": "max",
+      "category": "connector_registry",
+      "name": "max_registry"
+    },
+    {
+      "scope": "max",
+      "category": "transport_key",
+      "name": "max_tunnel_key"
+    },
+    {
+      "scope": "shared",
+      "category": "database_credential",
+      "name": "database_password"
+    },
+    {
+      "scope": "shared",
+      "category": "realtime_credential",
+      "name": "centrifugo_api_key"
+    },
+    {
+      "scope": "shared",
+      "category": "realtime_credential",
+      "name": "centrifugo_proxy_key"
+    }
+  ],
+  "boundaries": {
+    "boundaryB": "Require one verified frozen Build/DDL/schema/mapping/generation and inventory: close ingress/egress, drain outstanding SQL, SDK, media/retry, purge/cleanup, realtime and call/controller writes; preserve privacy invalidations. Reconcile same-boundary business commits, provider ledgers/inbox dedup, cursor/checkpoint/ACK and all file/secret units. Any source mutation after B invalidates admission.",
+    "checkpoints": "Preserve provider-specific cursor/event namespaces and ordered sequence as exact values. Validate ACK position <= durable committed business position using native checkpoint mapping, never lexical opaque cursor comparison. Preserve dedup/purge/generation before replay. Snapshot with ACK ahead, missing correspondence or unknown schema has no import eligibility.",
+    "unknownSend": "Preserve queued/sending/unknown independently with original command/provider key, attempt and provider/account scope; read/reconcile by same key, pending uncertainty blocks resends, including after rollback.",
+    "release": "F0–F8: restore drill, reconciled identity/ACL and bytes, approved RPO/RTO/downtime/retention, isolated non-egressing target, named incident commander and custodian, evidence of source writer egress/writable mounts/restarts fenced and exactly one future writer, activation epoch and separate owner approval for exact scope. Stop on lost fence; no worker/controller/relay may silently resume.",
+    "recovery": "R0 only with positive evidence no new writes, ingress, ACK or external attempts. Unknown first effect takes late path. After new effects preserve post-B delta and contain/forward by default; reverse only with rehearsed, lossless accepted representation, preserving unresolved effects.",
+    "deliveryOwners": "Before snapshot identify source API, SQL worker ingest/ACK and outbox, SDK/recovery/controller restarts and relays, file/media jobs, privacy cleanup/GC and realtime invalidation. Owners are Workspaces/Identity/Integrations, Messaging, Connections, Media, Calls, Realtime and release coordinator/custodian. Preserve lease/epoch and all in-flight or unresolved work. Controlled V4 dispatch needs owning permit checked at the commit/egress boundary."
+  },
+  "quarantineReasons": [
+    "missing_or_unknown_store",
+    "duplicate_or_foreign_owner",
+    "scope_or_lineage_mismatch",
+    "changed_native_identity_or_max_device",
+    "missing_or_mixed_wal_or_journal",
+    "unknown_schema_or_sdk",
+    "unsafe_path_or_acl",
+    "size_or_checksum_mismatch",
+    "boundary_or_checkpoint_mismatch",
+    "source_changed_after_boundary",
+    "disabled_stopped_or_terminal",
+    "call_or_privacy_evidence_missing",
+    "incomplete_carrier",
+    "writer_fence_or_activation_approval_missing"
+  ],
+  "importReadiness": {
+    "status": "blocked",
+    "deployedSourceSchema": "pending_metadata_check",
+    "gates": [
+      "042",
+      "061",
+      "062",
+      "065",
+      "AUTH",
+      "DELIVERY",
+      "OWNER",
+      "RELEASE",
+      "LEGACY_FIELDS",
+      "REALTIME",
+      "B_PROVIDER"
+    ],
+    "carrierGaps": {
+      "042": "Owning archive/purge/tombstone/suppression/cleanup and late ingress",
+      "061": "Owning durable stories, aliases, expiry/revoke, GC and bytes",
+      "062": "Full hierarchy representation and fresh joined/root proof",
+      "065": "Owning Telegram history persistence/publications/terminal and purge guards"
+    },
+    "providerPreflight": "MB4-091 must complete operational private inventory and recovery admission. MB4-092 must implement closed snapshot import and reconciliation. No live eligibility shown."
+  }
+}

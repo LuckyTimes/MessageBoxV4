@@ -1,0 +1,34 @@
+{
+  "task": "MB4-086",
+  "at": "2026-12-12T15:33:13.825887+00:00",
+  "scope": "Уточнение E02 по квитанции MB4-083. В уже закреплённых путях отправки устранить расхождение хеша команды с восстановленным заданием при лишних consent_id и consent_version, когда requiresAck=false. Сохранить строгую проверку обязательного согласия. Действовать по действующему контракту. Варианты — корректный отказ до записи некорректной команды либо единое представление входа, хеша и журнала без неверного использования согласия. Не ослаблять проверку хеша. Проверить штатные отправку, readback и однократный эффект или отказ без записи на обоих видах каналов, в том числе по исходному ключу. Источник содержит воспроизведение и контрольные случаи.",
+  "source": {
+    "path": "prog/.cache/messagebox-v4/MB4-083/a14-20261212/outgoing-consent-handoff.json",
+    "sha256": "146f47f2fd2c853617da731e778e04d9764b6a1583cf63cd331bfeff805f6bea"
+  },
+  "baseline": [
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/outgoing-command-policy.ts",
+      "sha256": "cfff82ba90c276bb2eecc68c74f5969f519a68b9dfba3a7313c87184ec2bc275"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/outgoing-command-operation.ts",
+      "sha256": "9e6a5ca200c1ba88737fd6e7c5e7afa17c750134853f7a68b02341f33abafeb1"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/domain/outgoing-command.ts",
+      "sha256": "51ffc1c9f0d95fce9f5f8133620870651e68151a1e67e3a7c3c492740804471d"
+    }
+  ],
+  "previousOwner": {
+    "path": "execution-run/results/MB4-040-consent-observation-regression-20261128.json",
+    "sha256": "4abba5978a10ee479bc047146e93ff24bb758797a6eb9f9fe37183d8f9c24ee9"
+  },
+  "writeCandidates": [
+    "prog/apps/api/test/integration/outgoing-dialog-consent.spec.ts",
+    "prog/apps/api/src/modules/messaging/application/outgoing-command-policy.ts",
+    "prog/apps/api/src/modules/messaging/application/outgoing-command-operation.ts",
+    "prog/apps/api/src/modules/messaging/domain/outgoing-command.ts"
+  ],
+  "syntheticOnly": true
+}

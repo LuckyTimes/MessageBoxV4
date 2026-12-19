@@ -8,8 +8,11 @@ import {
   MessageBoxUserGroupPolicyResponse,
   MessageBoxUuid,
 } from '@app/contracts';
-import { requestJson, requestEmpty } from '#shared/api';
+import { requestJson, requestEmpty, type Credentials } from '#shared/api';
 import type { AdminAccess } from '../model/types';
+export function adminCredentials({ scope, csrfToken }: AdminAccess): Credentials {
+  return scope.cabinet?.credentials() ?? { mode: 'local', csrf: csrfToken };
+}
 export type AccessCommand =
   | {
       readonly kind: 'delete-group';
@@ -62,7 +65,7 @@ export function copyAccessCommand(command: AccessCommand): AccessCommand {
 export async function writeAccess(access: AdminAccess, command: AccessCommand): Promise<void> {
   const options = {
     scope: access.scope,
-    credentials: { mode: 'local' as const, csrf: access.csrfToken },
+    credentials: adminCredentials(access),
     body: command.input,
   };
   switch (command.kind) {
@@ -103,7 +106,7 @@ export function readAccountCatalog(
   return requestJson({
     endpoint: '/v1/provider-accounts?' + query.toString(),
     scope: access.scope,
-    credentials: { mode: 'local' },
+    credentials: adminCredentials(access),
     signal,
     schema: MessageBoxProviderAccountCatalogResponse,
   });
@@ -116,7 +119,7 @@ export function readAccountGroups(
   return requestJson({
     endpoint: '/v1/accounts/' + MessageBoxUuid.parse(id) + '/group-policy',
     scope: access.scope,
-    credentials: { mode: 'local' },
+    credentials: adminCredentials(access),
     signal,
     schema: MessageBoxAccountGroupPolicyResponse,
   });

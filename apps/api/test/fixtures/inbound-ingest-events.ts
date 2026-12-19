@@ -1,13 +1,14 @@
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import { eventValues } from './inbound-ingest-event-values.js';
-import type { InboundHttpFixture } from './inbound-ingest-http.js';
+import { openInboundHttpFixture, type InboundHttpFixture } from './inbound-ingest-http.js';
 import {
   inboundCase,
   messageOf,
   pageWith,
   counts,
   successful,
+  failedWithoutACK,
   type InboundCase,
 } from './inbound-ingest-assertions.js';
 async function allEvents(f: InboundHttpFixture, results: string[]): Promise<void> {
@@ -100,4 +101,103 @@ async function startResponsibility(
 export async function inboundEventCases(f: InboundHttpFixture, results: string[]): Promise<void> {
   await allEvents(f, results);
   await responsibility(f, results);
+}
+
+export async function assignedInboundHistory(): Promise<void> {
+  const f = await openInboundHttpFixture();
+  try {
+    const c = await inboundCase(f);
+    const m = messageOf(c);
+    const admin = f.gateway.auth.database.admin;
+    const group = randomUUID();
+    await successful(f, c);
+    const assign = (id: string) =>
+      admin.query('UPDATE messaging.subjects SET current_group_id=$2 WHERE tenant_id=$1', [
+        c.origin.tenantId,
+        id,
+      ]);
+    await assign(group);
+    const live = {
+      ...m,
+      event_id: 'sessionless',
+      payload: { ...m.payload, documents: [], external_message_id: 'live' },
+    };
+    f.state.page = pageWith(
+      c,
+      [
+        live,
+        {
+          ...live,
+          event_id: 'late',
+          payload: { ...live.payload, source: 'history', external_message_id: 'late' },
+        },
+      ],
+      'opaque:assigned',
+    );
+    await successful(f, c);
+    await assign(randomUUID());
+    await successful(f, c);
+    const rows = await admin.query(
+      'SELECT external_id,session_id,history_group_id FROM messaging.messages WHERE tenant_id=$1 ORDER BY external_id',
+      [c.origin.tenantId],
+    );
+    assert.deepEqual(rows.rows, [
+      { external_id: m.payload.external_message_id, session_id: null, history_group_id: null },
+      { external_id: 'late', session_id: null, history_group_id: null },
+      { external_id: 'live', session_id: null, history_group_id: group },
+    ]);
+  } finally {
+    await f.close();
+  }
+}
+
+export async function inboundRouteAuthors(): Promise<void> {
+  const f = await openInboundHttpFixture();
+  try {
+    const c = await inboundCase(f);
+    const m = messageOf(c);
+    const base = { ...m.payload };
+    delete base.conversation_kind;
+    const event = (route: string, id: string) => ({
+      ...m,
+      event_id: id,
+      payload: { ...base, documents: [], external_conversation_id: route, external_message_id: id },
+    });
+    const routes = ['direct', 'group', 'channel', 'unknown'] as const;
+    const seeds = routes.map((kind) => {
+      const first = event(kind, 'seed-' + kind);
+      return { ...first, payload: { ...first.payload, conversation_kind: kind } };
+    });
+    f.state.page = pageWith(c, seeds);
+    await successful(f, c);
+    f.state.page = pageWith(
+      c,
+      routes.map((kind) => event(kind, kind)),
+      'opaque:omitted',
+    );
+    await successful(f, c);
+    const rows = await f.gateway.auth.database.admin.query(
+      'SELECT external_id,author,sender FROM messaging.messages WHERE tenant_id=$1 AND external_id=ANY($2::text[]) ORDER BY external_id',
+      [c.origin.tenantId, routes],
+    );
+    const unknown = { kind: 'unknown', user_id: null, display_name: null };
+    const peer = { kind: 'peer', user_id: null, display_name: base.identity.external_peer_id };
+    assert.deepEqual(rows.rows, [
+      { external_id: 'channel', author: unknown, sender: null },
+      { external_id: 'direct', author: peer, sender: null },
+      { external_id: 'group', author: unknown, sender: null },
+      { external_id: 'unknown', author: unknown, sender: null },
+    ]);
+    const conflict = event('direct', 'conflict');
+    const identity = { ...base.identity, external_peer_id: 'different-peer' };
+    f.state.page = pageWith(
+      c,
+      [{ ...conflict, payload: { ...conflict.payload, identity } }],
+      'opaque:conflict',
+    );
+    await failedWithoutACK(f, c);
+    assert.deepEqual(await counts(f, c), { inbox: 8, messages: 8, media: 0 });
+  } finally {
+    await f.close();
+  }
 }

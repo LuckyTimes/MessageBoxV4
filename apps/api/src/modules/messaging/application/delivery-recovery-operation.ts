@@ -51,6 +51,12 @@ export class DeliveryRecoveryOperation {
       access.selection,
     );
     if (!current) throw new SessionResourceUnavailableError();
+    await this.policy.requireIntegrationOrigin(
+      context.scope,
+      context.proof,
+      current.origin.originalSessionReference,
+    );
+    if (command) await this.requireOriginalMutation(context, current);
     const selected = command ?? currentDeliveryCommand(current, access.resource);
     const authorization = await this.policy.authorize(
       context.scope,
@@ -64,6 +70,9 @@ export class DeliveryRecoveryOperation {
       selection: access.selection,
       readPlan: access.access.readPlan,
     };
+  }
+  requireOriginalMutation(context: DeliveryScopeContext, current: CurrentDelivery): Promise<void> {
+    return this.policy.requireOriginalMutation(context.scope, context.proof, current.origin);
   }
   async replay(
     context: DeliveryScopeContext,

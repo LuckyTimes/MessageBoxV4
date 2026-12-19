@@ -1,0 +1,310 @@
+{
+  "task": "MB4-102",
+  "status": "blocked",
+  "taskDone": false,
+  "recordedAt": "2026-12-03T13:35:46.567387+00:00",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "worker": {
+    "terminal": "term_486afe96-9780-4133-a2a3-3bdadcd91db1",
+    "model": "gpt-6.2-astra",
+    "reasoning": "max",
+    "run": "run_5df35875a275",
+    "transport": "local native Orca terminal API"
+  },
+  "result": "Приватный допуск применён к штатным WhatsApp и MAX. Проверены изоляция, повтор, смена поколения и остановка. Образ Telegram проверен, для полной приёмки нужно запустить закреплённые роли его зашифрованного транспорта и зарегистрировать живой журнал у Connections.",
+  "workerReport": {
+    "path": "prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-controller.W1vzLxsi/MB4-102-receipt.json",
+    "sha256": "3ef2e3b3f0665f358b748dc299b5debf96128e37345066f164c205fa6c536787"
+  },
+  "verification": [
+    {
+      "name": "import-telegram",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-controller.W1vzLxsi/checks/import-telegram.sh'",
+      "steps": [
+        "make -C prog SHELL=/bin/sh -f Makefile -f .cache/messagebox-v4/MB4-102/run_5df35875a275-controller.W1vzLxsi/verify.mk 'TOOLS_COMPOSE=docker compose --env-file /dev/null -p mb4-102-w1vzlxsi -f .cache/messagebox-v4/MB4-102/run_5df35875a275-controller.W1vzLxsi/stand.yaml' import-telegram"
+      ],
+      "exitCode": 0,
+      "script": {
+        "path": "prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-controller.W1vzLxsi/checks/import-telegram.sh",
+        "sha256": "7c6389131f67e644e7d0f5a116396904269f6c08ba582218214d4a2e3be66786"
+      },
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-controller.W1vzLxsi/logs/import-telegram.log",
+        "sha256": "e4c9db3e19c3d6671ae564a7e7cb1b8c8a7cfc49140446636c78e49a8e18b094"
+      }
+    },
+    {
+      "name": "publish-profile",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-controller.W1vzLxsi/checks/publish-profile.sh'",
+      "steps": [
+        "make -C prog SHELL=/bin/sh -f Makefile -f .cache/messagebox-v4/MB4-102/run_5df35875a275-controller.W1vzLxsi/verify.mk 'TOOLS_COMPOSE=docker compose --env-file /dev/null -p mb4-102-w1vzlxsi -f .cache/messagebox-v4/MB4-102/run_5df35875a275-controller.W1vzLxsi/stand.yaml' authority-profile MB4_VERIFY_COMPOSE=.cache/messagebox-v4/MB4-102/run_5df35875a275-controller.W1vzLxsi/candidate/compose.yaml",
+        "python3 prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-controller.W1vzLxsi/stand/review.py publish",
+        "make -C prog SHELL=/bin/sh -f Makefile -f .cache/messagebox-v4/MB4-102/run_5df35875a275-controller.W1vzLxsi/verify.mk 'TOOLS_COMPOSE=docker compose --env-file /dev/null -p mb4-102-w1vzlxsi -f .cache/messagebox-v4/MB4-102/run_5df35875a275-controller.W1vzLxsi/stand.yaml' authority-profile MB4_VERIFY_COMPOSE=compose.yaml",
+        "python3 prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-controller.W1vzLxsi/stand/review.py verify"
+      ],
+      "exitCode": 0,
+      "script": {
+        "path": "prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-controller.W1vzLxsi/checks/publish-profile.sh",
+        "sha256": "570ec720f3277d3fa7fb4822f5d26b800a608040462780bd972714f28b98a1ad"
+      },
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-controller.W1vzLxsi/logs/publish-profile.log",
+        "sha256": "d0de462ffa6f3b628cd2032698bb8be6ecc81c7fad76cb239c0bedff80a8231e"
+      }
+    },
+    {
+      "name": "final-build",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-controller.W1vzLxsi/checks/final-build.sh'",
+      "steps": [
+        "make -C prog SHELL=/bin/sh -f Makefile -f .cache/messagebox-v4/MB4-102/run_5df35875a275-controller.W1vzLxsi/verify.mk 'TOOLS_COMPOSE=docker compose --env-file /dev/null -p mb4-102-w1vzlxsi -f .cache/messagebox-v4/MB4-102/run_5df35875a275-controller.W1vzLxsi/stand.yaml' compile-api"
+      ],
+      "exitCode": 0,
+      "script": {
+        "path": "prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-controller.W1vzLxsi/checks/final-build.sh",
+        "sha256": "d368eed7708fb28fbb9c07910ec667eab53ab1a5821d707caa3e5abd76f6edd0"
+      },
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-controller.W1vzLxsi/logs/final-build.log",
+        "sha256": "eb281c12eb5be60634355366304d131861c7c6b05fd7b66cef5a0e4589b2c3e0"
+      }
+    },
+    {
+      "name": "final-style",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-controller.W1vzLxsi/checks/final-style.sh'",
+      "steps": [
+        "make -C prog SHELL=/bin/sh -f Makefile -f .cache/messagebox-v4/MB4-102/run_5df35875a275-controller.W1vzLxsi/verify.mk 'TOOLS_COMPOSE=docker compose --env-file /dev/null -p mb4-102-w1vzlxsi -f .cache/messagebox-v4/MB4-102/run_5df35875a275-controller.W1vzLxsi/stand.yaml' check-owned"
+      ],
+      "exitCode": 0,
+      "script": {
+        "path": "prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-controller.W1vzLxsi/checks/final-style.sh",
+        "sha256": "7c20eef5390fae83044d700810df31ab83b2ef8521f7316087db64412c1234a3"
+      },
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-controller.W1vzLxsi/logs/final-style.log",
+        "sha256": "a1cd5517d3a294ce34ad6a0592e4e771a5601cba62f3a15b99ac1b91c5a7aca2"
+      }
+    },
+    {
+      "name": "released-quality",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-controller.W1vzLxsi/checks/released-quality.sh'",
+      "steps": [
+        "make -C prog SHELL=/bin/sh -f Makefile -f .cache/messagebox-v4/MB4-102/run_5df35875a275-controller.W1vzLxsi/verify.mk 'TOOLS_COMPOSE=docker compose --env-file /dev/null -p mb4-102-w1vzlxsi -f .cache/messagebox-v4/MB4-102/run_5df35875a275-controller.W1vzLxsi/stand.yaml' check"
+      ],
+      "exitCode": 0,
+      "script": {
+        "path": "prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-controller.W1vzLxsi/checks/released-quality.sh",
+        "sha256": "d0c60b12b9a812b924566181ef70a195394de953e0c6823f2b62b3604d447daa"
+      },
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-controller.W1vzLxsi/logs/released-quality.log",
+        "sha256": "a97d7bb7b9d14a11ae23da8e22a1983bd727f0274d65ec906396ad86a0f5afbd"
+      }
+    },
+    {
+      "name": "released-unit",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-controller.W1vzLxsi/checks/released-unit.sh'",
+      "steps": [
+        "make -C prog SHELL=/bin/sh -f Makefile -f .cache/messagebox-v4/MB4-102/run_5df35875a275-controller.W1vzLxsi/verify.mk 'TOOLS_COMPOSE=docker compose --env-file /dev/null -p mb4-102-w1vzlxsi -f .cache/messagebox-v4/MB4-102/run_5df35875a275-controller.W1vzLxsi/stand.yaml' test F=docker/providers/runtime-controller.spec.ts TASK_ID=MB4-102 RUN_ID=w1vz-final-provider-controller SEED=MB4-D10-1"
+      ],
+      "exitCode": 0,
+      "script": {
+        "path": "prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-controller.W1vzLxsi/checks/released-unit.sh",
+        "sha256": "13077b75424f54e3ba77eee8bd287b787881d5ca2b4efc4adf69b3d1ec9b3e47"
+      },
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-controller.W1vzLxsi/logs/released-unit.log",
+        "sha256": "acd8b580b3cb0301f298688d37b47aac787aa71fd615641bbfa8004ee304bedd"
+      }
+    },
+    {
+      "name": "released-assigned-whatsapp",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-controller.W1vzLxsi/checks/released-assigned-whatsapp.sh'",
+      "steps": [
+        "make -C prog SHELL=/bin/sh -f Makefile -f .cache/messagebox-v4/MB4-102/run_5df35875a275-controller.W1vzLxsi/verify.mk 'TOOLS_COMPOSE=docker compose --env-file /dev/null -p mb4-102-w1vzlxsi -f .cache/messagebox-v4/MB4-102/run_5df35875a275-controller.W1vzLxsi/stand.yaml' assigned-processes PHASE=published3"
+      ],
+      "exitCode": 0,
+      "script": {
+        "path": "prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-controller.W1vzLxsi/checks/released-assigned-whatsapp.sh",
+        "sha256": "f54548f6e2c3c9b95b23a282cde80dc9b58c9e6f865e69b9dec39d4d8d30e557"
+      },
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-controller.W1vzLxsi/logs/released-assigned-whatsapp.log",
+        "sha256": "a19f93a8d1df4d85c513a3d7f75a87c00e8de621012912aa7203ad4e41a06ca2"
+      }
+    },
+    {
+      "name": "published-max-source-build",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-controller.W1vzLxsi/checks/published-max-source-build.sh'",
+      "steps": [
+        "make -C prog SHELL=/bin/sh -f Makefile -f .cache/messagebox-v4/MB4-102/run_5df35875a275-controller.W1vzLxsi/verify.mk 'TOOLS_COMPOSE=docker compose --env-file /dev/null -p mb4-102-w1vzlxsi -f .cache/messagebox-v4/MB4-102/run_5df35875a275-controller.W1vzLxsi/stand.yaml' 'MB4_MAX_RELAY_OUTPUT=/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-controller.W1vzLxsi/stand/max-oci' mb4-max-relay-build",
+        "jq -er '.[\"containerimage.digest\"]' prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-controller.W1vzLxsi/stand/max-oci/relay.json | grep -Fx sha256:bc5ec97f511fdbdc19193b7710d48bb2794c1dbfe20eb4c47c8ad7fc06114392",
+        "cmp -s prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-controller.W1vzLxsi/stand/max-oci/relay.oci.tar prog/.cache/messagebox-v4/MB4-126/run_5df35875a275.nyU8Ql1P/build-published/relay.oci.tar",
+        "sha256sum prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-controller.W1vzLxsi/stand/max-oci/relay.oci.tar"
+      ],
+      "exitCode": 0,
+      "script": {
+        "path": "prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-controller.W1vzLxsi/checks/published-max-source-build.sh",
+        "sha256": "d8f1553b786492b3c45e2123fed35a1d4057b8e064d0ce91704bba116396a9de"
+      },
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-controller.W1vzLxsi/logs/published-max-source-build.log",
+        "sha256": "5d45a5d5af4f47991bf48b4b091df8979b6dc8a0c11a64f7bd0c5f1e8093c08f"
+      }
+    },
+    {
+      "name": "released-assigned-max",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-controller.W1vzLxsi/checks/released-assigned-max.sh'",
+      "steps": [
+        "make -C prog SHELL=/bin/sh -f Makefile -f .cache/messagebox-v4/MB4-102/run_5df35875a275-controller.W1vzLxsi/verify.mk 'TOOLS_COMPOSE=docker compose --env-file /dev/null -p mb4-102-w1vzlxsi -f .cache/messagebox-v4/MB4-102/run_5df35875a275-controller.W1vzLxsi/stand.yaml' assigned-max PHASE=published3"
+      ],
+      "exitCode": 0,
+      "script": {
+        "path": "prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-controller.W1vzLxsi/checks/released-assigned-max.sh",
+        "sha256": "7ad9663cb6aee52ee8d5ff7876f44ee5736ffdcfbca5bc4c667f205632c688d0"
+      },
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-controller.W1vzLxsi/logs/released-assigned-max.log",
+        "sha256": "c6df93468e30ea7113acecb1f171e4eaae478d7d2816976f8ceae3df2ef3238f"
+      }
+    },
+    {
+      "name": "released-native-regression",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-controller.W1vzLxsi/checks/released-native-regression.sh'",
+      "steps": [
+        "make -C prog SHELL=/bin/sh -f Makefile -f .cache/messagebox-v4/MB4-102/run_5df35875a275-controller.W1vzLxsi/verify.mk 'TOOLS_COMPOSE=docker compose --env-file /dev/null -p mb4-102-w1vzlxsi -f .cache/messagebox-v4/MB4-102/run_5df35875a275-controller.W1vzLxsi/stand.yaml' mb4-provider-runtime-verify MB4_PROVIDER_PROBES=.cache/messagebox-v4/MB4-102/run_5df35875a275-controller.W1vzLxsi/stand/probes RUN_ID=102517311"
+      ],
+      "exitCode": 0,
+      "script": {
+        "path": "prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-controller.W1vzLxsi/checks/released-native-regression.sh",
+        "sha256": "b9218805f918a907dd6071bc132d8d889003c7668070d7c854c3324dd2015be5"
+      },
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-controller.W1vzLxsi/logs/released-native-regression.log",
+        "sha256": "ba387383d2618fc65cb054fe3af574463ebb2d501a43a4a331f34c0a62ab494f"
+      }
+    },
+    {
+      "name": "released-upgrade",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-controller.W1vzLxsi/checks/released-upgrade.sh'",
+      "steps": [
+        "test \"$(cat prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-controller.W1vzLxsi/logs/released-native-regression.exit)\" = 0",
+        "make -C prog SHELL=/bin/sh -f Makefile -f .cache/messagebox-v4/MB4-102/run_5df35875a275-controller.W1vzLxsi/verify.mk 'TOOLS_COMPOSE=docker compose --env-file /dev/null -p mb4-102-w1vzlxsi -f .cache/messagebox-v4/MB4-102/run_5df35875a275-controller.W1vzLxsi/stand.yaml' tg-upgrade RUN_ID=102517312"
+      ],
+      "exitCode": 0,
+      "script": {
+        "path": "prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-controller.W1vzLxsi/checks/released-upgrade.sh",
+        "sha256": "d3098ded81b56de96e503fedd6f0c421fb5862632d083aa54670b0600544bbc5"
+      },
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-controller.W1vzLxsi/logs/released-upgrade.log",
+        "sha256": "68f60f63f50191f6ccb4efba9fd10ff742e5feecc4784ff3783219d3c7fc335b"
+      }
+    },
+    {
+      "name": "released-telegram",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-controller.W1vzLxsi/checks/released-telegram.sh'",
+      "steps": [
+        "make -C prog SHELL=/bin/sh -f Makefile -f .cache/messagebox-v4/MB4-102/run_5df35875a275-controller.W1vzLxsi/verify.mk 'TOOLS_COMPOSE=docker compose --env-file /dev/null -p mb4-102-w1vzlxsi -f .cache/messagebox-v4/MB4-102/run_5df35875a275-controller.W1vzLxsi/stand.yaml' tg-input tg-worker"
+      ],
+      "exitCode": 0,
+      "script": {
+        "path": "prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-controller.W1vzLxsi/checks/released-telegram.sh",
+        "sha256": "8178b154ad2a943325e581b4b8fcac4c071367c6267f351ff41ba6fbf49ee827"
+      },
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-controller.W1vzLxsi/logs/released-telegram.log",
+        "sha256": "911b9c688cb4967ccf0ce6f07d165ec0b42a80e9aa56f79eabafde14b37ce4f9"
+      }
+    },
+    {
+      "name": "released-cleanup",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-controller.W1vzLxsi/checks/released-cleanup.sh'",
+      "steps": [
+        "test \"$(cat prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-controller.W1vzLxsi/logs/released-quality.exit)\" = 0",
+        "test \"$(cat prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-controller.W1vzLxsi/logs/released-assigned-whatsapp.exit)\" = 0",
+        "test \"$(cat prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-controller.W1vzLxsi/logs/released-assigned-max.exit)\" = 0",
+        "test \"$(cat prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-controller.W1vzLxsi/logs/released-upgrade.exit)\" = 0",
+        "make -C prog SHELL=/bin/sh -f Makefile -f .cache/messagebox-v4/MB4-102/run_5df35875a275-controller.W1vzLxsi/verify.mk 'TOOLS_COMPOSE=docker compose --env-file /dev/null -p mb4-102-w1vzlxsi -f .cache/messagebox-v4/MB4-102/run_5df35875a275-controller.W1vzLxsi/stand.yaml' stand-down",
+        "make -C prog SHELL=/bin/sh -f Makefile -f .cache/messagebox-v4/MB4-102/run_5df35875a275-controller.W1vzLxsi/verify.mk 'TOOLS_COMPOSE=docker compose --env-file /dev/null -p mb4-102-w1vzlxsi -f .cache/messagebox-v4/MB4-102/run_5df35875a275-controller.W1vzLxsi/stand.yaml' audit-owned-cleanup"
+      ],
+      "exitCode": 0,
+      "script": {
+        "path": "prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-controller.W1vzLxsi/checks/released-cleanup.sh",
+        "sha256": "08d55ab04cc58ef7aa83024bc6de1c9f77104a39f054e10d2c4bd84b40ef7bb2"
+      },
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-controller.W1vzLxsi/logs/released-cleanup.log",
+        "sha256": "67f74fc0ac82e4b7a45f7b30d501c0af2288ecfbc43464501202b7e7c8ab0435"
+      }
+    },
+    {
+      "name": "released-evidence-scan",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-controller.W1vzLxsi/checks/released-evidence-scan.sh'",
+      "steps": [
+        "make -C prog SHELL=/bin/sh -f Makefile -f .cache/messagebox-v4/MB4-102/run_5df35875a275-controller.W1vzLxsi/verify.mk 'TOOLS_COMPOSE=docker compose --env-file /dev/null -p mb4-102-w1vzlxsi -f .cache/messagebox-v4/MB4-102/run_5df35875a275-controller.W1vzLxsi/stand.yaml' evidence-scan",
+        "python3 prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-controller.W1vzLxsi/stand/review.py verify"
+      ],
+      "exitCode": 0,
+      "script": {
+        "path": "prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-controller.W1vzLxsi/checks/released-evidence-scan.sh",
+        "sha256": "81dd5c16e13d474d013f1854ac975dc071729229d239429f27e27e2b0ca99102"
+      },
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-controller.W1vzLxsi/logs/released-evidence-scan.log",
+        "sha256": "371bcd8191c8a2d9131a0658129f6bad76db96e81ec01f21b8f880bbb78bd4e6"
+      }
+    }
+  ],
+  "verifiedPaths": [
+    {
+      "path": "prog/Makefile",
+      "sha256": "acfc8dff92b8d525c301bd121a310563b632f7ce9c6cb169df6427ce33c509d6"
+    },
+    {
+      "path": "prog/compose.yaml",
+      "sha256": "d669486c5e9e86903c34f3af23dcd986e78bfea22fb4213d947d6dce4db657d1"
+    },
+    {
+      "path": "prog/docker/providers/runtime-compose.yaml",
+      "sha256": "db0ead77530d038023033d8c570635d6f4c26f8c6840e07e0ecab3c1b0f4c6e4"
+    },
+    {
+      "path": "prog/docker/providers/runtime-controller.sh",
+      "sha256": "da3494e410b7ea359adf1f9651221e1eef75cc5c1b1c8a31514a84e801011dcb"
+    },
+    {
+      "path": "prog/docker/providers/runtime-controller.spec.ts",
+      "sha256": "358a6166775489706312cf507f4c1994e6173970046f72ed05deea119d882077"
+    },
+    {
+      "path": "prog/apps/api/src/runtime-controller-main.ts",
+      "sha256": "5f8be81f3297bd0cba139063e97708d98db0d9df073b53f70453c1d4e33afc9f"
+    }
+  ],
+  "blockers": [
+    {
+      "id": "telegram-ciphertext-transport",
+      "owner": "Владелец сетевого профиля Telegram MB4-055 и утверждённых входов D09/V3",
+      "criterion": "Фактические независимые Telegram inner/outer relay и TCP-маршрут 8080 до и после старта. Регистрация источника назначенного процесса через ProviderInboundRegistration.registerTelegram и InboundRuntimeRegistrationFacade.register с настоящим bootstrap.",
+      "observation": "runtimeAllocation требует оба реальных ID, отдельные holder, gateway, IPC, status, resolver и TCP. Экспорт исключает solutions/telegram/deploy/tunnel/relay.py. Пины включают Telegram gateway и Compose. MAX на 51884/51885 и /ipc/max112 не соответствует Telegram gateway 127.0.0.1:51827 с listen-port 51829.",
+      "sourceRevision": "c5148946340d06c9549ea3a539daab723c88fad5",
+      "requestedSource": [
+        "solutions/telegram/deploy/tunnel/relay.py",
+        "solutions/telegram/deploy/tunnel/compose.tunnel.yaml"
+      ],
+      "deliverTo": [
+        "prog/.cache/messagebox-v4/MB4-102/source-intake/c5148946340d06c9549ea3a539daab723c88fad5/solutions/telegram/deploy/tunnel/relay.py",
+        "prog/.cache/messagebox-v4/MB4-102/source-intake/c5148946340d06c9549ea3a539daab723c88fad5/solutions/telegram/deploy/tunnel/compose.tunnel.yaml"
+      ],
+      "composeGitBlob": "b36b89b6ae55b598269a0ab64a036e331f74d1c5",
+      "remedy": "Владелец экспортирует git show c5148946340d06c9549ea3a539daab723c88fad5:solutions/telegram/deploy/tunnel/relay.py и compose.tunnel.yaml той же ревизии в указанные пути с git blob и SHA-256, либо передаёт утверждённый OCI по digest с обоими argv, IPC и конфигурацией fixed peer. Изолированный peer для повторной проверки поднимает MB4-102 на своём стенде.",
+      "resume": "В области MB4-102 подключить поставленные роли и проверку их физических ресурсов в docker/providers/runtime-compose.yaml и runtime-controller.sh. Зарегистрировать текущий Telegram backend и источник процесса в разрешённых runtime-controller-main.ts, connections.module.ts и provider-inbound-bootstrap.ts. Использовать текущую серверную привязку credentialRef, проверить подлинный service bootstrap, poll, отзыв и смену поколения на изолированном стенде.",
+      "evidence": {
+        "path": "prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-controller.W1vzLxsi/logs/released-telegram.log",
+        "sha256": "911b9c688cb4967ccf0ce6f07d165ec0b42a80e9aa56f79eabafde14b37ce4f9"
+      }
+    }
+  ],
+  "liveChecks": "owner"
+}

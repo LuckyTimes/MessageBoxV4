@@ -1,4 +1,5 @@
-import { CallQuery } from '../application/call-query.js';
+import { callMediaHeaders } from './call-media.controller.js';
+import { CallQuery, type CallViews } from '../application/call-query.js';
 import type { IncomingMessage } from 'node:http';
 import {
   BadRequestException,
@@ -20,7 +21,7 @@ import {
 import { CallControl } from '../application/call-control.js';
 import type { CallRecord } from '../domain/call-control.js';
 
-export function callResponse(record: CallRecord): MessageBoxCallResponse {
+export function callResponse(record: CallRecord, controlsAvailable = true): MessageBoxCallResponse {
   return MessageBoxCallResponse.parse({
     id: record.id,
     account_id: record.accountId,
@@ -34,15 +35,41 @@ export function callResponse(record: CallRecord): MessageBoxCallResponse {
     lease_expires_at: new Date(record.leaseUntil).toISOString(),
     muted: record.muted,
     controls_available:
-      record.leaseUntil > Date.now() && record.state !== 'ended' && record.state !== 'failed',
+      controlsAvailable &&
+      record.leaseUntil > Date.now() &&
+      record.state !== 'ended' &&
+      record.state !== 'failed',
     recovery:
       record.state === 'prepared'
         ? 'explicit_resume'
-        : record.state === 'unknown'
+        : record.state === 'unknown' && (controlsAvailable || record.pendingEffectId !== null)
           ? 'reconcile'
           : 'none',
   });
 }
+function callViews({ records, incoming }: CallViews) {
+  const calls = records.map(({ call, mine }) => ({
+    id: call.id,
+    provider: call.provider,
+    direction: call.direction,
+    state: call.state,
+    mine,
+    can_claim: false,
+  }));
+  if (!incoming) return calls;
+  return [
+    {
+      id: null,
+      provider: incoming.provider,
+      direction: 'incoming',
+      state: 'ringing',
+      mine: false,
+      can_claim: incoming.canClaim,
+    },
+    ...calls,
+  ];
+}
+
 @Controller({ path: 'calls/control', version: '1' })
 export class CallControlController {
   constructor(
@@ -60,20 +87,13 @@ export class CallControlController {
     const parsed = MessageBoxCallControlRequest.safeParse(body);
     if (
       !parsed.success ||
+      request.url !== '/api/v1/calls/control' ||
       typeof query !== 'object' ||
       query === null ||
       Object.keys(query).length !== 0
     )
       throw new BadRequestException();
-    const record = await this.calls.execute(
-      {
-        cookie: request.headers.cookie,
-        authorization: request.headers.authorization,
-        origin: request.headers.origin,
-        csrfToken: request.headers['x-csrf-token'],
-      },
-      parsed.data,
-    );
+    const record = await this.calls.execute(callMediaHeaders(request), parsed.data);
     return callResponse(record);
   }
   @Post('query')
@@ -84,20 +104,17 @@ export class CallControlController {
     @Body() body: unknown,
   ): Promise<MessageBoxCallListResponse> {
     const parsed = MessageBoxCallListRequest.safeParse(body);
-    if (!parsed.success) throw new BadRequestException();
-    const accounts = await this.query.execute(
-      {
-        cookie: request.headers.cookie,
-        authorization: request.headers.authorization,
-        origin: request.headers.origin,
-        csrfToken: request.headers['x-csrf-token'],
-      },
-      parsed.data,
-    );
+    if (!parsed.success || request.url !== '/api/v1/calls/control/query')
+      throw new BadRequestException();
+    const accounts = await this.query.execute(callMediaHeaders(request), parsed.data);
     return MessageBoxCallListResponse.parse({
       accounts: accounts.map((account) => ({
         account_id: account.accountId,
-        calls: account.calls.map(callResponse),
+        calls: account.calls.map((call) => callResponse(call, account.controlsAvailable)),
+        ...(account.views === undefined ? {} : { call_views: callViews(account.views) }),
+        ...(account.availability === undefined
+          ? {}
+          : { directional_availability: account.availability }),
       })),
     });
   }

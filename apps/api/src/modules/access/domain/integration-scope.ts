@@ -5,9 +5,10 @@ export type IntegrationOperation =
   | 'history_read'
   | 'media_read'
   | 'media_upload'
-  | 'media_attach';
+  | 'media_attach'
+  | 'call_media';
 export interface IntegrationScopeRequest {
-  readonly operation: IntegrationOperation;
+  readonly operation: Exclude<IntegrationOperation, 'call_media'>;
   readonly method: string;
   readonly pathTemplate: string;
   readonly subjectId: string;
@@ -88,7 +89,19 @@ function permitsHistoryEndpoint(request: IntegrationScopeRequest): boolean {
     request.messageIds.length === 0
   );
 }
+export function permitsDialogRichContentEndpoint(method: string, pathTemplate: string): boolean {
+  const base = '/api/v1/dialog-embed';
+  return (
+    (method === 'GET' &&
+      (pathTemplate === base + '/stories/:storyId' || pathTemplate === base + '/stories')) ||
+    ((method === 'GET' || method === 'HEAD') &&
+      (pathTemplate === base + '/stories/:storyId/content' || pathTemplate === base + '/avatar'))
+  );
+}
+
 function permitsMediaReadEndpoint(request: IntegrationScopeRequest): boolean {
+  if (permitsDialogRichContentEndpoint(request.method, request.pathTemplate))
+    return request.messageIds.length === 0;
   if (request.messageIds.length > 1) return false;
   const base = '/api/v1/subjects/:subjectId/attachments/:attachmentId';
   return (
@@ -97,6 +110,38 @@ function permitsMediaReadEndpoint(request: IntegrationScopeRequest): boolean {
       request.pathTemplate === base + '/content')
   );
 }
+export type DialogCallMediaRequest = Readonly<{
+  operation: IntegrationOperation;
+  method: string;
+  pathTemplate: string;
+  origin: string;
+  subjectId: string;
+  scopeRevision: number;
+  callId: string;
+  sessionId: string;
+}>;
+
+export function permitsDialogCallMediaRequest(request: DialogCallMediaRequest): boolean {
+  if (request.operation !== 'call_media') return false;
+  const keys = [
+    'operation',
+    'method',
+    'pathTemplate',
+    'origin',
+    'subjectId',
+    'scopeRevision',
+    'callId',
+    'sessionId',
+  ];
+  if (Object.keys(request).some((key) => !keys.includes(key))) return false;
+  return (
+    (request.method === 'POST' &&
+      (request.pathTemplate === '/api/v1/calls/media/ticket' ||
+        request.pathTemplate === '/api/v1/calls/media/renew')) ||
+    (request.method === 'GET' && request.pathTemplate === '/api/v1/calls/:callId/media/ws')
+  );
+}
+
 function isFiniteOperation(request: IntegrationScopeRequest): boolean {
   switch (request.operation) {
     case 'media_read':
@@ -118,12 +163,12 @@ function isFiniteOperation(request: IntegrationScopeRequest): boolean {
       return false;
   }
 }
-function permitsPurpose(state: IntegrationScopeState, subjectId: string): boolean {
+function permitsPurpose(state: IntegrationScopeState, request: IntegrationScopeRequest): boolean {
   switch (state.purpose) {
     case 'full_iframe':
-      return true;
+      return !permitsDialogRichContentEndpoint(request.method, request.pathTemplate);
     case 'dialog_iframe':
-      return state.subjectId === subjectId;
+      return state.subjectId === request.subjectId;
     default:
       return false;
   }
@@ -137,7 +182,7 @@ export function permitsIntegrationRequest(
   const keys = ['operation', 'method', 'pathTemplate', 'subjectId', 'messageIds'];
   if (Object.keys(request).some((key) => !keys.includes(key))) return false;
   if (!isFiniteOperation(request) || request.subjectId.length === 0) return false;
-  if (!permitsPurpose(state, request.subjectId)) return false;
+  if (!permitsPurpose(state, request)) return false;
   if (new Set(request.messageIds).size !== request.messageIds.length) return false;
   if (request.messageIds.some((id) => id.length === 0)) return false;
   return state.allowedOperations.some(

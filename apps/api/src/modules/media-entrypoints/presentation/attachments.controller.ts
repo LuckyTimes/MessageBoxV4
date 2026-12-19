@@ -1,3 +1,4 @@
+import { CabinetRequestFacade } from '#modules/integrations';
 import type { IncomingMessage } from 'node:http';
 import { Body, Controller, Header, HttpCode, Param, Post, Req } from '@nestjs/common';
 import {
@@ -9,14 +10,6 @@ import { InvalidAttachmentError, type UploadMetadata } from '#modules/media';
 import { AttachmentUseCase } from '../application/attachments.use-case.js';
 import { parseAttachmentMultipart } from './attachment-multipart.js';
 
-function headers(request: IncomingMessage) {
-  return {
-    cookie: request.headers.cookie,
-    authorization: request.headers.authorization,
-    origin: request.headers.origin,
-    csrfToken: request.headers['x-csrf-token'],
-  };
-}
 function response(row: UploadMetadata): AttachmentUploadResponse {
   return AttachmentUploadResponse.parse({
     id: row.id,
@@ -49,7 +42,7 @@ export class AttachmentsController {
     const subject = id(subjectId);
     const { control, content } = await parseAttachmentMultipart(request);
     return response(
-      await this.attachments.upload(headers(request), {
+      await this.attachments.upload(CabinetRequestFacade.headers(request), {
         command: {
           subjectId: subject,
           sessionId: control.session_id,
@@ -74,7 +67,7 @@ export class AttachmentsController {
     if (!parsed.success) throw new InvalidAttachmentError();
     const value = parsed.data;
     return response(
-      await this.attachments.associate(headers(request), {
+      await this.attachments.associate(CabinetRequestFacade.headers(request), {
         command: {
           subjectId: id(params['subjectId']),
           messageId: id(params['messageId']),

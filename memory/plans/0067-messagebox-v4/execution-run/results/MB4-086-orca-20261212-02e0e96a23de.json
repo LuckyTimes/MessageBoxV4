@@ -1,0 +1,2285 @@
+{
+  "schemaVersion": 1,
+  "task": "MB4-086",
+  "stage": "local A13/A14 dialog iframe actions",
+  "status": "BLOCKED",
+  "taskDone": false,
+  "stageOutcome": "PARTIAL_PASS_LOCAL",
+  "recordedAt": "2026-12-12T04:30:24.020389+00:00",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "progCwd": "/home/vladimir/Documents/MessageBoxV4+/prog",
+  "sshHost": "taskstree-local",
+  "shell": "/bin/sh",
+  "login": false,
+  "requestedModel": "gpt-6.2-sol",
+  "requestedReasoning": "max",
+  "runtimeModelAttestation": "not_available",
+  "playbookV31Present": false,
+  "gitHead": "650b7b3c1634d75040f141d16178dd0c9e25e6ac",
+  "publication": {
+    "recordedAt": "2026-12-12T04:29:46.927087+00:00",
+    "mode": "current checkout",
+    "commitCreated": false,
+    "files": [
+      {
+        "path": "apps/web/src/features/dialog-iframe-ui/api/requests.ts",
+        "beforeSha256": "6308e1d3606e08ea08ce7dfb47cfaf5f77cc17af25577d59b581f78eb20f8f84",
+        "afterSha256": "9a348f4db086997802c118606bff2fc52eb6a697e9da751701dfc050038f1a10"
+      },
+      {
+        "path": "apps/web/src/features/dialog-iframe-ui/index.ts",
+        "beforeSha256": "c0aafc0a1b085feb3701fabc8eb2643cac4eb2a74658ab3ab7220b2bfcd743cf",
+        "afterSha256": "39034e653a0476bc100e37b496680abcb8d4406538e2391fe3bc6567a4f3b642"
+      },
+      {
+        "path": "apps/web/src/features/dialog-iframe-ui/model/use-state.ts",
+        "beforeSha256": "2418a0e6a69b9566b47795ff566be35775ccd85fa4d01759baa085529e5762f3",
+        "afterSha256": "f1ffb86d458aae491e7901b266321c56c78e5203e77f8a216fcd2c95cfc8b63e"
+      },
+      {
+        "path": "apps/web/src/features/dialog-iframe-ui/ui/View.module.css",
+        "beforeSha256": "5e8e98254a1110c35cb73a8859c5bf1eaab1f9e7f679631886ebbc53f99cde92",
+        "afterSha256": "5172f364a947bb8e27adec7ade1efa389c4f5508aeebb8971bdc9f1ac66d2c50"
+      },
+      {
+        "path": "apps/web/src/features/dialog-iframe-ui/ui/View.tsx",
+        "beforeSha256": "1c67b332943a6c7db2e0c15340ce8d8db379dc70ef9e2dc31648de7bb5c8bded",
+        "afterSha256": "057e11420bf8c4310a360a52d2f719010b655ff82cd9a8833b821fc029e93d74"
+      },
+      {
+        "path": "apps/web/src/pages/dialog-iframe-ui/Page.tsx",
+        "beforeSha256": "ceccce5b043d954ccf2e0371a90a26e2f6ac8bd8601d07a8007221159905efa4",
+        "afterSha256": "7325f48c31434b6bafd268793d8eb6823f93405082216423d93a337ef729a984"
+      }
+    ]
+  },
+  "commands": [
+    {
+      "name": "SSH system include",
+      "command": "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && hostname && pwd'",
+      "exitCode": 255,
+      "error": "Bad owner or permissions on /etc/ssh/ssh_config.d/20-systemd-ssh-proxy.conf"
+    },
+    {
+      "name": "host and root",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && hostname && pwd'",
+      "exitCode": 0,
+      "artifacts": []
+    },
+    {
+      "name": "scoped source review",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && cd prog && python3 .cache/messagebox-v4/MB4-086/local-actions-20261212/review-and-publish.py review && git apply --check --reverse .cache/messagebox-v4/MB4-086/local-actions-20261212/reviewed.diff'",
+      "exitCode": 0,
+      "artifacts": [
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-086/local-actions-20261212/reviewed.diff",
+          "sha256": "6612cbed43e72cdebc4bf22f2ca71933dbe0a2520d2bafd30e31798afe0fc5cf"
+        },
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-086/local-actions-20261212/reviewed-files.json",
+          "sha256": "5797129ca88db05b67c6ee4ad2d994810289cf7aca4808a7991d7843a26eef03"
+        }
+      ]
+    },
+    {
+      "name": "Chromium HTTPS profile",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && cd prog && make -f .cache/messagebox-v4/MB4-086/local-actions-20261212/verification.mk SHELL=/bin/sh browser-candidate'",
+      "exitCode": 0,
+      "artifacts": [
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-086/local-actions-20261212/mb4-dialog-ingress-b.KGkzWNAF/result.json",
+          "sha256": "bee673d9bf608a1797b3bb6511e0b0fa8b41dee2068a9beae342a2b9ba69e158"
+        },
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-086/local-actions-20261212/mb4-dialog-ingress-b.KGkzWNAF/checks/actions.log",
+          "sha256": "a0f5ac0e98667e5c0e09fa9a54b3bcbff85b8844a87d552b6745b73a6d1e24e4"
+        },
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-086/local-actions-20261212/mb4-dialog-ingress-b.KGkzWNAF/checks/mb4-086-browser.json",
+          "sha256": "008287fab684dbd2a7e772262bf0bb0245398c4afab194a870cf2118f003e623"
+        },
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-086/local-actions-20261212/mb4-dialog-ingress-b.KGkzWNAF/checks/owning-database.json",
+          "sha256": "aee8f15dba83bfaaed48a63942d7dc734726b67821cc332a36329b713aad3aa9"
+        },
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-086/local-actions-20261212/mb4-dialog-ingress-b.KGkzWNAF/checks/mb4-086-inputs.sha256",
+          "sha256": "97f36862181cdeb99aadb7ed2c2bbdb8daa57f011eda0b9a615a5b5fe5774f9e"
+        },
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-086/local-actions-20261212/mb4-dialog-ingress-b.KGkzWNAF/checks/build-source.json",
+          "sha256": "5797129ca88db05b67c6ee4ad2d994810289cf7aca4808a7991d7843a26eef03"
+        },
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-086/local-actions-20261212/mb4-dialog-ingress-b.KGkzWNAF/web-build.sha256",
+          "sha256": "324a536be2d2460c1b9542c85a22bbbc6360f5bf2ee9326243c9e8b7c4f71d9d"
+        },
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-086/local-actions-20261212/mb4-dialog-ingress-b.KGkzWNAF/api-build.sha256",
+          "sha256": "0669da902a7ac625362f343177b9cd0877f049fff21220b3a68db7d70413443a"
+        },
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-086/local-actions-20261212/mb4-dialog-ingress-b.KGkzWNAF/contracts-build.sha256",
+          "sha256": "cddaf68decc610f6f0d86c5123246c0251f22753240e1d09838e3d79fc4bcc2b"
+        }
+      ]
+    },
+    {
+      "name": "PROG make check",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && cd prog && make -f .cache/messagebox-v4/MB4-086/local-actions-20261212/verification.mk SHELL=/bin/sh quality-candidate'",
+      "exitCode": 0,
+      "artifacts": [
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-086/local-actions-20261212/mb4-dialog-ingress-b.OcvVno7W/result.json",
+          "sha256": "33647ba5625ee46123a1a28b5ffa9bf46525314ee0bbf95ed7c71edfe7860e2e"
+        },
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-086/local-actions-20261212/mb4-dialog-ingress-b.OcvVno7W/checks/quality.log",
+          "sha256": "dad1a886c0c147f9d55de5580826397731a3bba2512d9667bc5a4964baa64a27"
+        },
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-086/local-actions-20261212/mb4-dialog-ingress-b.OcvVno7W/checks/quality-source.json",
+          "sha256": "5797129ca88db05b67c6ee4ad2d994810289cf7aca4808a7991d7843a26eef03"
+        }
+      ]
+    },
+    {
+      "name": "AppModule bind, community, rich content and Voice recovery",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && cd prog && env -i PATH=/usr/bin:/bin /bin/sh .cache/messagebox-v4/MB4-086/local-actions-20261212/run-owning-http-original.sh'",
+      "exitCode": 0,
+      "artifacts": [
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-086/local-actions-20261212/http.byraS6Vb/exits.tsv",
+          "sha256": "f998f210a691405d3f3938fb414a8bd21e8a143f8636321cba5092d28a7a8cc8"
+        },
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-086/local-actions-20261212/http.byraS6Vb/out/contract.json",
+          "sha256": "75b5f21f23c439dd54fcf12abf4e30f96b5e46e0e8aa63bfcb203f257401a4e4"
+        },
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-086/local-actions-20261212/http.byraS6Vb/out/community-rich.json",
+          "sha256": "09e8011d42a702e12daeb9a8dfde2ad27d54a3ba6bb6a70e81b77eeec93fb128"
+        },
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-086/local-actions-20261212/http.byraS6Vb/migrations.log",
+          "sha256": "ce678067b339bdf19e0ed36e1f3a8c007439b2135a412cfda3ea1169e32dd1fc"
+        },
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-086/local-actions-20261212/http.byraS6Vb/resources-after.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "name": "Chromium Voice original outcome",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && cd prog && env -i PATH=/usr/bin:/bin MB4086_VOICE=yes /bin/sh .cache/messagebox-v4/MB4-086/local-actions-20261212/run-acceptance.sh'",
+      "exitCode": 0,
+      "artifacts": [
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-086/local-actions-20261212/http.5xzX2AqO/exits.tsv",
+          "sha256": "749d258845822286de0d7f353c782460fd509ccc99764b9fc0cbc358ce01e920"
+        },
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-086/local-actions-20261212/http.5xzX2AqO/out/browser/scoped-iframe.json",
+          "sha256": "ee9ee5c359bd5556a3035fcda784f089e456e4eed4b02c0e5c933acd4f5fabb7"
+        },
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-086/local-actions-20261212/http.5xzX2AqO/resources-after.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "name": "Isolated resource cleanup",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && cd prog && python3 .cache/messagebox-v4/MB4-086/local-actions-20261212/verify-cleanup.py'",
+      "exitCode": 0,
+      "artifacts": [
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-086/local-actions-20261212/cleanup.json",
+          "sha256": "719aee1ccec104abc2bff5c0714485166adce933903fc4191b39f642476a752e"
+        }
+      ]
+    },
+    {
+      "name": "Gateway owning profile and stock rollback",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && cd prog && make -f .cache/messagebox-v4/MB4-086/local-actions-20261212/verification.mk SHELL=/bin/sh gateway-candidate'",
+      "exitCode": 2,
+      "artifacts": [
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-086/local-actions-20261212/mb4-dialog-ingress-b.uflr7ZBs/result.json",
+          "sha256": "26e5e039f1480580984d0408f082850c37ba8ab829923085d4dfc19f241a00d7"
+        },
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-086/local-actions-20261212/mb4-dialog-ingress-b.uflr7ZBs/checks/stock.json",
+          "sha256": "cdfe020f042bef9d3f74d2191d73122c58cd88d69e56fb3f980d14140300dc4b"
+        },
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-086/local-actions-20261212/mb4-dialog-ingress-b.uflr7ZBs/checks/owning.json",
+          "sha256": "744de630e6201e079f2a822be569d91cd041effa5f2300d6a6b757d4f3c049bb"
+        }
+      ]
+    },
+    {
+      "name": "current checkout publication and readback",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && cd prog && python3 .cache/messagebox-v4/MB4-086/local-actions-20261212/review-and-publish.py publish && python3 .cache/messagebox-v4/MB4-086/local-actions-20261212/review-and-publish.py verify'",
+      "exitCode": 0,
+      "artifacts": [
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-086/local-actions-20261212/publication.json",
+          "sha256": "af2bf57de571a15767b1bc02bd4e020c366b735f07f91b3b5061b079d4437acd"
+        },
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-086/local-actions-20261212/publication-verify.log",
+          "sha256": "5797129ca88db05b67c6ee4ad2d994810289cf7aca4808a7991d7843a26eef03"
+        }
+      ]
+    }
+  ],
+  "selfReview": {
+    "approvedScope": [
+      "apps/web/src/features/dialog-iframe-ui/index.ts",
+      "apps/web/src/features/dialog-iframe-ui/ui/View.tsx",
+      "apps/web/src/features/dialog-iframe-ui/ui/View.module.css",
+      "apps/web/src/features/dialog-iframe-ui/model/use-state.ts",
+      "apps/web/src/features/dialog-iframe-ui/api/requests.ts",
+      "apps/web/src/features/dialog-iframe-ui/ui/View.spec.tsx",
+      "apps/web/src/pages/dialog-iframe-ui/index.ts",
+      "apps/web/src/pages/dialog-iframe-ui/Page.tsx",
+      "apps/web/src/app/router.tsx"
+    ],
+    "patch": {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-086/local-actions-20261212/reviewed.diff",
+      "sha256": "6612cbed43e72cdebc4bf22f2ca71933dbe0a2520d2bafd30e31798afe0fc5cf"
+    },
+    "inputPins": {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-086/local-actions-20261212/inputs.json",
+      "sha256": "a2255e3995bd3374da452bb1aee2f49873ba38aee2cde9b0bb98bb7c9bb657ba"
+    }
+  },
+  "verification": {
+    "browser": {
+      "status": "PASS",
+      "chromium": "156.0.8078.80",
+      "failed": null,
+      "cases": [
+        {
+          "id": "A13-E01-two-tenants-sdk",
+          "expected": "Exact SDK peer and one exchange per fresh scope. URL scrubbed before reads, no ambient cookie, tenant-specific history.",
+          "actual": {
+            "chromium": "156.0.8078.80",
+            "snapshots": [
+              {
+                "revision": 1,
+                "subjectVersion": 0,
+                "assignmentVersion": 0,
+                "generation": 1
+              },
+              {
+                "revision": 1,
+                "subjectVersion": 0,
+                "assignmentVersion": 0,
+                "generation": 1
+              }
+            ],
+            "exchanges": 2,
+            "thirdPartyCookiePhaseout": true,
+            "ambientCookie": false,
+            "roles": [
+              "manager",
+              "supervisor"
+            ],
+            "viewport": 320
+          },
+          "status": "PASS"
+        },
+        {
+          "id": "E02-E12-paged-filtered-history",
+          "expected": "Browser loads signed older cursor once and aborts superseded filter response.",
+          "actual": {
+            "olderHttp": 200,
+            "olderAttempts": [
+              200
+            ],
+            "scopeHeader": 1,
+            "oldest": true,
+            "supersededReadAborted": true,
+            "supersededResponse": "delivered",
+            "finalFilter": "telegram"
+          },
+          "status": "PASS"
+        },
+        {
+          "id": "E02-E09-private-attachment",
+          "expected": "Exact authorized bytes in object URL and only scoped content endpoint.",
+          "actual": {
+            "sha256": "fa137cfeddf9be254e60055e23c43d5b8663f5292b3cf1453cd52cd2d7d9fcd7",
+            "bytes": 68,
+            "contentHttp": 200
+          },
+          "status": "PASS"
+        },
+        {
+          "id": "A14-E04-E13-exact-bind",
+          "expected": "Fixture submits exact target versions, one binding committed, old revision denied and mounted UI retires late reads and Blob.",
+          "actual": {
+            "status": 200,
+            "before": {
+              "revision": 1,
+              "subjectVersion": 0,
+              "assignmentVersion": 0,
+              "generation": 1
+            },
+            "after": {
+              "revision": 2,
+              "subjectVersion": 5,
+              "assignmentVersion": 3,
+              "generation": 8
+            },
+            "targetVersion": 4,
+            "targetAssignment": 2,
+            "targetGeneration": 7,
+            "bindTargetsWithoutRevision": 409,
+            "oldHeader": 409,
+            "missingHeader": 409,
+            "issuedWrites": 1,
+            "linkedConversationCount": 1,
+            "retiredBlob": true,
+            "heldResponse": "delivered",
+            "oldReadAborted": true,
+            "mountedUiTransition": true,
+            "requestedFromFixture": true
+          },
+          "status": "PASS"
+        },
+        {
+          "id": "E03-archive-and-foreign-scope",
+          "expected": "Scoped bearer cannot use archive, global auth or attachment from another tenant.",
+          "actual": {
+            "globalHttp": 404,
+            "cabinetArchiveOutcomeHttp": 404,
+            "foreignAttachmentHttp": 404,
+            "mutations": 0
+          },
+          "status": "PASS"
+        },
+        {
+          "id": "E05-transfer-lost-response",
+          "expected": "Discard a successful response, read new scope and commit exactly one transfer.",
+          "actual": {
+            "http": 200,
+            "old": {
+              "revision": 1,
+              "subjectVersion": 0,
+              "assignmentVersion": 0,
+              "generation": 1
+            },
+            "scopeRevision": 2,
+            "responseLost": true,
+            "outcome": "transferred",
+            "posts": 1,
+            "effects": 1,
+            "moved": true,
+            "sessionEnded": true
+          },
+          "status": "PASS"
+        },
+        {
+          "id": "E06-transfer-revoke",
+          "expected": "Exact transfer versions, one persisted effect and terminal SDK revoke.",
+          "actual": {
+            "http": 200,
+            "old": {
+              "revision": 2,
+              "subjectVersion": 5,
+              "assignmentVersion": 3,
+              "generation": 8
+            },
+            "scopeRevision": 3,
+            "responseLost": false,
+            "outcome": "access_revoked",
+            "posts": 1,
+            "effects": 1,
+            "moved": true,
+            "sessionEnded": true
+          },
+          "status": "PASS"
+        },
+        {
+          "id": "E11-server-authorized-standalone",
+          "expected": "Fresh independent server grant opens a tab. Reload without code is denied.",
+          "actual": {
+            "launchHttp": 200,
+            "exchangeHttp": 200,
+            "scrubbedReloadHttp": 404,
+            "serverAuthorized": true
+          },
+          "status": "PASS"
+        },
+        {
+          "id": "E07-E08-watchdog-revoke",
+          "expected": "Watchdog masks after 20s without confirmation. Denial retires the SDK iframe during an older successful read.",
+          "actual": {
+            "heldHttp": 200,
+            "elapsedMsFromArm": 21042,
+            "nextPollHttp": 403,
+            "framesAfter": 0
+          },
+          "status": "PASS"
+        }
+      ]
+    },
+    "quality": {
+      "profile": "dialog-ingress-b",
+      "synthetic": true,
+      "project": "mb4-dialog-b-ocvvno7w",
+      "phase": "verified-quality",
+      "status": "PASS",
+      "cleanup": "PASS"
+    },
+    "units": {
+      "selectedCases": 16,
+      "executedCases": 16,
+      "passedCases": 16,
+      "failedCases": 0,
+      "skippedCases": 0,
+      "rawChildExitCode": 0,
+      "status": "PASS"
+    },
+    "httpExits": {
+      "tls": 0,
+      "db": 0,
+      "role": 0,
+      "empty-bootstrap": 0,
+      "fixture-comment": 0,
+      "migrate": 0,
+      "migrations": 0,
+      "build": 0,
+      "nginx": 0,
+      "gateway": 0,
+      "contract": 0,
+      "community-rich": 0,
+      "teardown": 0
+    },
+    "voiceExits": {
+      "tls": 0,
+      "db": 0,
+      "role": 0,
+      "empty-bootstrap": 0,
+      "fixture-comment": 0,
+      "migrate": 0,
+      "migrations": 0,
+      "build": 0,
+      "nginx": 0,
+      "gateway": 0,
+      "browser-voice": 0,
+      "teardown": 0
+    },
+    "cleanup": {
+      "status": "PASS",
+      "projects": [
+        {
+          "project": "mb4-dialog-b-2tsb6d8y",
+          "containers": 0,
+          "networks": 0,
+          "volumes": 0
+        },
+        {
+          "project": "mb4-dialog-b-a6jvuv4y",
+          "containers": 0,
+          "networks": 0,
+          "volumes": 0
+        },
+        {
+          "project": "mb4-dialog-b-cjpe85yy",
+          "containers": 0,
+          "networks": 0,
+          "volumes": 0
+        },
+        {
+          "project": "mb4-dialog-b-cm2o0xkr",
+          "containers": 0,
+          "networks": 0,
+          "volumes": 0
+        },
+        {
+          "project": "mb4-dialog-b-cqtqqvs8",
+          "containers": 0,
+          "networks": 0,
+          "volumes": 0
+        },
+        {
+          "project": "mb4-dialog-b-dcknfpyd",
+          "containers": 0,
+          "networks": 0,
+          "volumes": 0
+        },
+        {
+          "project": "mb4-dialog-b-jgrjfffv",
+          "containers": 0,
+          "networks": 0,
+          "volumes": 0
+        },
+        {
+          "project": "mb4-dialog-b-kgkzwnaf",
+          "containers": 0,
+          "networks": 0,
+          "volumes": 0
+        },
+        {
+          "project": "mb4-dialog-b-krvwzxyo",
+          "containers": 0,
+          "networks": 0,
+          "volumes": 0
+        },
+        {
+          "project": "mb4-dialog-b-lcudbyat",
+          "containers": 0,
+          "networks": 0,
+          "volumes": 0
+        },
+        {
+          "project": "mb4-dialog-b-my96wj8z",
+          "containers": 0,
+          "networks": 0,
+          "volumes": 0
+        },
+        {
+          "project": "mb4-dialog-b-ocvvno7w",
+          "containers": 0,
+          "networks": 0,
+          "volumes": 0
+        },
+        {
+          "project": "mb4-dialog-b-pjv6ysiz",
+          "containers": 0,
+          "networks": 0,
+          "volumes": 0
+        },
+        {
+          "project": "mb4-dialog-b-qbtgpnkp",
+          "containers": 0,
+          "networks": 0,
+          "volumes": 0
+        },
+        {
+          "project": "mb4-dialog-b-rmbyaufo",
+          "containers": 0,
+          "networks": 0,
+          "volumes": 0
+        },
+        {
+          "project": "mb4-dialog-b-rrznk1hp",
+          "containers": 0,
+          "networks": 0,
+          "volumes": 0
+        },
+        {
+          "project": "mb4-dialog-b-uflr7zbs",
+          "containers": 0,
+          "networks": 0,
+          "volumes": 0
+        },
+        {
+          "project": "mb4-dialog-b-wct3rjv8",
+          "containers": 0,
+          "networks": 0,
+          "volumes": 0
+        },
+        {
+          "project": "mb4-dialog-b-wxyqrvbe",
+          "containers": 0,
+          "networks": 0,
+          "volumes": 0
+        },
+        {
+          "project": "mb4-dialog-b-xc3futdr",
+          "containers": 0,
+          "networks": 0,
+          "volumes": 0
+        },
+        {
+          "project": "mb4-dialog-b-xu38jlm9",
+          "containers": 0,
+          "networks": 0,
+          "volumes": 0
+        },
+        {
+          "project": "mb4086-http-4g3cnjx5",
+          "containers": 0,
+          "networks": 0,
+          "volumes": 0
+        },
+        {
+          "project": "mb4086-http-5xzx2aqo",
+          "containers": 0,
+          "networks": 0,
+          "volumes": 0
+        },
+        {
+          "project": "mb4086-http-byras6vb",
+          "containers": 0,
+          "networks": 0,
+          "volumes": 0
+        },
+        {
+          "project": "mb4086-http-frhcepxp",
+          "containers": 0,
+          "networks": 0,
+          "volumes": 0
+        },
+        {
+          "project": "mb4086-http-ievgulma",
+          "containers": 0,
+          "networks": 0,
+          "volumes": 0
+        },
+        {
+          "project": "mb4086-http-il5mirkl",
+          "containers": 0,
+          "networks": 0,
+          "volumes": 0
+        },
+        {
+          "project": "mb4086-http-j0ltf0ci",
+          "containers": 0,
+          "networks": 0,
+          "volumes": 0
+        },
+        {
+          "project": "mb4086-http-qbfjbthv",
+          "containers": 0,
+          "networks": 0,
+          "volumes": 0
+        }
+      ]
+    },
+    "alternateAdmittedChromium": {
+      "version": "156.0.8078.80",
+      "image": "sha256:0adf5e0599c4f2351ee64949aaebb40e695656f0a15325e19f1277fb2a726548",
+      "chromeSha256": "1bcad71ad1bff85955db13c6d8dd9f32374934d5a5cb079b526c46fb51f9bd97"
+    }
+  },
+  "cases": {
+    "E01": {
+      "expected": "Two tenant-specific SDK launches on HTTPS, one exchange, credentials omitted and URL scrubbed.",
+      "observed": [
+        {
+          "id": "A13-E01-two-tenants-sdk",
+          "expected": "Exact SDK peer and one exchange per fresh scope. URL scrubbed before reads, no ambient cookie, tenant-specific history.",
+          "actual": {
+            "chromium": "156.0.8078.80",
+            "snapshots": [
+              {
+                "revision": 1,
+                "subjectVersion": 0,
+                "assignmentVersion": 0,
+                "generation": 1
+              },
+              {
+                "revision": 1,
+                "subjectVersion": 0,
+                "assignmentVersion": 0,
+                "generation": 1
+              }
+            ],
+            "exchanges": 2,
+            "thirdPartyCookiePhaseout": true,
+            "ambientCookie": false,
+            "roles": [
+              "manager",
+              "supervisor"
+            ],
+            "viewport": 320
+          },
+          "status": "PASS"
+        }
+      ]
+    },
+    "E02": {
+      "expected": "History, contact, reply, media, session, archive, bind/community and Calls at their actual capabilities.",
+      "observed": [
+        {
+          "id": "E02-E12-paged-filtered-history",
+          "expected": "Browser loads signed older cursor once and aborts superseded filter response.",
+          "actual": {
+            "olderHttp": 200,
+            "olderAttempts": [
+              200
+            ],
+            "scopeHeader": 1,
+            "oldest": true,
+            "supersededReadAborted": true,
+            "supersededResponse": "delivered",
+            "finalFilter": "telegram"
+          },
+          "status": "PASS"
+        },
+        {
+          "id": "E02-E09-private-attachment",
+          "expected": "Exact authorized bytes in object URL and only scoped content endpoint.",
+          "actual": {
+            "sha256": "fa137cfeddf9be254e60055e23c43d5b8663f5292b3cf1453cd52cd2d7d9fcd7",
+            "bytes": 68,
+            "contentHttp": 200
+          },
+          "status": "PASS"
+        }
+      ],
+      "remaining": "The scoped routes expose history, authorized media, transfer and Voice. Browser bind discovery, community tree, stories and avatar require the missing shared transport admission. The current snapshot lacks an admitted contact card, text, archive/purge, mark-read and session write projection."
+    },
+    "E03": {
+      "expected": "Cross-tenant resource, global cabinet and unsupported local-authority routes are refused.",
+      "observed": [
+        {
+          "id": "E03-archive-and-foreign-scope",
+          "expected": "Scoped bearer cannot use archive, global auth or attachment from another tenant.",
+          "actual": {
+            "globalHttp": 404,
+            "cabinetArchiveOutcomeHttp": 404,
+            "foreignAttachmentHttp": 404,
+            "mutations": 0
+          },
+          "status": "PASS"
+        }
+      ],
+      "voiceAuthorityDenials": [
+        {
+          "action": "deny invalid Send authority",
+          "staleRevision": 404,
+          "wrongAccount": 404,
+          "notOwnSession": 409,
+          "wrongSubject": 404,
+          "textDenied": 422,
+          "foreignPreparation": 409
+        }
+      ]
+    },
+    "E04": {
+      "expected": "Exact bind target versions and community root revision, authoritative readback and late-request fencing.",
+      "observed": [
+        {
+          "id": "A14-E04-E13-exact-bind",
+          "expected": "Fixture submits exact target versions, one binding committed, old revision denied and mounted UI retires late reads and Blob.",
+          "actual": {
+            "status": 200,
+            "before": {
+              "revision": 1,
+              "subjectVersion": 0,
+              "assignmentVersion": 0,
+              "generation": 1
+            },
+            "after": {
+              "revision": 2,
+              "subjectVersion": 5,
+              "assignmentVersion": 3,
+              "generation": 8
+            },
+            "targetVersion": 4,
+            "targetAssignment": 2,
+            "targetGeneration": 7,
+            "bindTargetsWithoutRevision": 409,
+            "oldHeader": 409,
+            "missingHeader": 409,
+            "issuedWrites": 1,
+            "linkedConversationCount": 1,
+            "retiredBlob": true,
+            "heldResponse": "delivered",
+            "oldReadAborted": true,
+            "mountedUiTransition": true,
+            "requestedFromFixture": true
+          },
+          "status": "PASS"
+        }
+      ],
+      "http": [
+        {
+          "label": "authoritative unassigned child creation",
+          "expectedHttp": 200,
+          "expectedEffects": 1,
+          "http": 200,
+          "effects": 1,
+          "scopeBefore": 3,
+          "scopeAfter": 4,
+          "unassigned": true,
+          "outcome": "PASS"
+        },
+        {
+          "label": "scope revisions root to child to root",
+          "revisions": [
+            1,
+            2,
+            3
+          ],
+          "rootRevision": 7,
+          "sameOpenRoute": true
+        }
+      ],
+      "boundary": "The browser bind command is driven by the synthetic fixture through the real iframe and gateway. The current UI has no admitted discovery control."
+    },
+    "E05": {
+      "expected": "Successful action can be recovered without a second mutation.",
+      "observed": [
+        {
+          "id": "E05-transfer-lost-response",
+          "expected": "Discard a successful response, read new scope and commit exactly one transfer.",
+          "actual": {
+            "http": 200,
+            "old": {
+              "revision": 1,
+              "subjectVersion": 0,
+              "assignmentVersion": 0,
+              "generation": 1
+            },
+            "scopeRevision": 2,
+            "responseLost": true,
+            "outcome": "transferred",
+            "posts": 1,
+            "effects": 1,
+            "moved": true,
+            "sessionEnded": true
+          },
+          "status": "PASS"
+        }
+      ],
+      "voice": [
+        {
+          "action": "lost Send response restored by original key with one durable effect",
+          "submissions": 1,
+          "send": 202,
+          "read": 200,
+          "cacheControl": "no-store",
+          "originalKeySha256": "3548e7e2247bab7fb67c921d34efad6d28d0d4dc42cef5890fd54cadbb839066",
+          "counts": {
+            "commands": 1,
+            "messages": 1,
+            "attempts": 1,
+            "outbox": 1,
+            "voice_associations": 1,
+            "voice_descriptors": 1
+          },
+          "deniedRead": {
+            "wrongKey": 404,
+            "staleRevision": 404,
+            "foreignLineage": 404
+          }
+        }
+      ],
+      "http": [
+        {
+          "label": "snapshot after discarded bind response",
+          "status": 200
+        }
+      ]
+    },
+    "E06": {
+      "expected": "Exact transfer command is committed once, the previous session ends and the SDK receives revocation.",
+      "observed": [
+        {
+          "id": "E06-transfer-revoke",
+          "expected": "Exact transfer versions, one persisted effect and terminal SDK revoke.",
+          "actual": {
+            "http": 200,
+            "old": {
+              "revision": 2,
+              "subjectVersion": 5,
+              "assignmentVersion": 3,
+              "generation": 8
+            },
+            "scopeRevision": 3,
+            "responseLost": false,
+            "outcome": "access_revoked",
+            "posts": 1,
+            "effects": 1,
+            "moved": true,
+            "sessionEnded": true
+          },
+          "status": "PASS"
+        }
+      ]
+    },
+    "E07": {
+      "expected": "Revocation promptly hides the content and fences the older response.",
+      "observed": [
+        {
+          "id": "E07-E08-watchdog-revoke",
+          "expected": "Watchdog masks after 20s without confirmation. Denial retires the SDK iframe during an older successful read.",
+          "actual": {
+            "heldHttp": 200,
+            "elapsedMsFromArm": 21042,
+            "nextPollHttp": 403,
+            "framesAfter": 0
+          },
+          "status": "PASS"
+        }
+      ],
+      "http": [
+        {
+          "label": "mapping revocation closes story list",
+          "status": 403
+        },
+        {
+          "label": "mapping revocation closes scoped avatar",
+          "status": 403
+        },
+        {
+          "label": "mapping revocation closes current scope",
+          "status": 403
+        }
+      ],
+      "remaining": "Full user, membership and workspace revocation matrix remains open."
+    },
+    "E08": {
+      "expected": "Scoped 5-second poll, 20-second watchdog and expiry, with zero mutation replay.",
+      "observed": [
+        {
+          "id": "E07-E08-watchdog-revoke",
+          "expected": "Watchdog masks after 20s without confirmation. Denial retires the SDK iframe during an older successful read.",
+          "actual": {
+            "heldHttp": 200,
+            "elapsedMsFromArm": 21042,
+            "nextPollHttp": 403,
+            "framesAfter": 0
+          },
+          "status": "PASS"
+        }
+      ],
+      "lifecycleUnit": {
+        "selectedCases": 16,
+        "executedCases": 16,
+        "passedCases": 16,
+        "failedCases": 0,
+        "skippedCases": 0,
+        "rawChildExitCode": 0,
+        "status": "PASS"
+      }
+    },
+    "E09": {
+      "expected": "Protected media on the exact browser path and Call Media with current policy.",
+      "observed": [
+        {
+          "id": "E02-E09-private-attachment",
+          "expected": "Exact authorized bytes in object URL and only scoped content endpoint.",
+          "actual": {
+            "sha256": "fa137cfeddf9be254e60055e23c43d5b8663f5292b3cf1453cd52cd2d7d9fcd7",
+            "bytes": 68,
+            "contentHttp": 200
+          },
+          "status": "PASS"
+        },
+        {
+          "id": "A14-E04-E13-exact-bind",
+          "expected": "Fixture submits exact target versions, one binding committed, old revision denied and mounted UI retires late reads and Blob.",
+          "actual": {
+            "status": 200,
+            "before": {
+              "revision": 1,
+              "subjectVersion": 0,
+              "assignmentVersion": 0,
+              "generation": 1
+            },
+            "after": {
+              "revision": 2,
+              "subjectVersion": 5,
+              "assignmentVersion": 3,
+              "generation": 8
+            },
+            "targetVersion": 4,
+            "targetAssignment": 2,
+            "targetGeneration": 7,
+            "bindTargetsWithoutRevision": 409,
+            "oldHeader": 409,
+            "missingHeader": 409,
+            "issuedWrites": 1,
+            "linkedConversationCount": 1,
+            "retiredBlob": true,
+            "heldResponse": "delivered",
+            "oldReadAborted": true,
+            "mountedUiTransition": true,
+            "requestedFromFixture": true
+          },
+          "status": "PASS"
+        }
+      ],
+      "voice": [
+        {
+          "action": "gateway prepared Voice with the mounted frame bearer, and Chromium recovered preparation by its original key",
+          "prepare": 200,
+          "read": 200
+        }
+      ],
+      "remaining": "Call direction availability is absent in the profile. MB4-077 is the owner, with Call Media admissions retained."
+    },
+    "E10": {
+      "expected": "Exact TLS gateway entry and framing refusals.",
+      "observed": [
+        {
+          "id": "A13-E01-two-tenants-sdk",
+          "expected": "Exact SDK peer and one exchange per fresh scope. URL scrubbed before reads, no ambient cookie, tenant-specific history.",
+          "actual": {
+            "chromium": "156.0.8078.80",
+            "snapshots": [
+              {
+                "revision": 1,
+                "subjectVersion": 0,
+                "assignmentVersion": 0,
+                "generation": 1
+              },
+              {
+                "revision": 1,
+                "subjectVersion": 0,
+                "assignmentVersion": 0,
+                "generation": 1
+              }
+            ],
+            "exchanges": 2,
+            "thirdPartyCookiePhaseout": true,
+            "ambientCookie": false,
+            "roles": [
+              "manager",
+              "supervisor"
+            ],
+            "viewport": 320
+          },
+          "status": "PASS"
+        }
+      ],
+      "profileStatus": {
+        "profile": "dialog-ingress-b",
+        "synthetic": true,
+        "project": "mb4-dialog-b-kgkzwnaf",
+        "phase": "verified-actions",
+        "status": "PASS",
+        "cleanup": "PASS"
+      },
+      "gatewayProfile": {
+        "stock": {
+          "status": "PASS",
+          "synthetic": true,
+          "mode": "stock",
+          "cases": [
+            {
+              "id": "stock-tenant-1",
+              "status": "PASS",
+              "get": 200,
+              "head": 200,
+              "exchange": [
+                200,
+                410
+              ],
+              "reads": [
+                404,
+                404,
+                404
+              ],
+              "callback": 404
+            },
+            {
+              "id": "stock-tenant-2",
+              "status": "PASS",
+              "get": 200,
+              "head": 200,
+              "exchange": [
+                200,
+                410
+              ],
+              "reads": [
+                404,
+                404,
+                404
+              ],
+              "callback": 404
+            }
+          ],
+          "chromium": "156.0.8078.80",
+          "cleanup": "PASS"
+        },
+        "owning": {
+          "status": "FAIL",
+          "synthetic": true,
+          "mode": "owning",
+          "cases": [
+            {
+              "id": "frame-gets-heads-no-consumption-and-no-pump",
+              "status": "PASS",
+              "tenants": 2,
+              "get": 200,
+              "head": 200,
+              "headBytes": 0,
+              "launchRowsUnchanged": true,
+              "queueDueAndUnchanged": true,
+              "denied": 15
+            },
+            {
+              "id": "chromium-denies-wrong-parent-and-port",
+              "status": "PASS",
+              "blocked": 3,
+              "exchanges": 0
+            }
+          ],
+          "chromium": "156.0.8078.80",
+          "failure": {
+            "active": "chromium-mounted-page-two-tenants-and-once",
+            "type": "Error",
+            "at": [
+              "probe.mjs:224:29",
+              "probe.mjs:336:22",
+              "probe.mjs:484:30",
+              "browser.mjs:20:14"
+            ]
+          },
+          "cleanup": "PASS"
+        }
+      }
+    },
+    "E11": {
+      "expected": "Fresh standalone tab authenticates with an independently authorized one-use grant.",
+      "observed": [
+        {
+          "id": "E11-server-authorized-standalone",
+          "expected": "Fresh independent server grant opens a tab. Reload without code is denied.",
+          "actual": {
+            "launchHttp": 200,
+            "exchangeHttp": 200,
+            "scrubbedReloadHttp": 404,
+            "serverAuthorized": true
+          },
+          "status": "PASS"
+        }
+      ],
+      "boundary": "Standalone uses the reference integrator's server-authorized launch, the same route as the accepted SDK guide."
+    },
+    "E12": {
+      "expected": "Mounted route, scope affordances and qualified viewport/keyboard interaction.",
+      "observed": [
+        {
+          "id": "A13-E01-two-tenants-sdk",
+          "expected": "Exact SDK peer and one exchange per fresh scope. URL scrubbed before reads, no ambient cookie, tenant-specific history.",
+          "actual": {
+            "chromium": "156.0.8078.80",
+            "snapshots": [
+              {
+                "revision": 1,
+                "subjectVersion": 0,
+                "assignmentVersion": 0,
+                "generation": 1
+              },
+              {
+                "revision": 1,
+                "subjectVersion": 0,
+                "assignmentVersion": 0,
+                "generation": 1
+              }
+            ],
+            "exchanges": 2,
+            "thirdPartyCookiePhaseout": true,
+            "ambientCookie": false,
+            "roles": [
+              "manager",
+              "supervisor"
+            ],
+            "viewport": 320
+          },
+          "status": "PASS"
+        },
+        {
+          "id": "E02-E12-paged-filtered-history",
+          "expected": "Browser loads signed older cursor once and aborts superseded filter response.",
+          "actual": {
+            "olderHttp": 200,
+            "olderAttempts": [
+              200
+            ],
+            "scopeHeader": 1,
+            "oldest": true,
+            "supersededReadAborted": true,
+            "supersededResponse": "delivered",
+            "finalFilter": "telegram"
+          },
+          "status": "PASS"
+        },
+        {
+          "id": "E06-transfer-revoke",
+          "expected": "Exact transfer versions, one persisted effect and terminal SDK revoke.",
+          "actual": {
+            "http": 200,
+            "old": {
+              "revision": 2,
+              "subjectVersion": 5,
+              "assignmentVersion": 3,
+              "generation": 8
+            },
+            "scopeRevision": 3,
+            "responseLost": false,
+            "outcome": "access_revoked",
+            "posts": 1,
+            "effects": 1,
+            "moved": true,
+            "sessionEnded": true
+          },
+          "status": "PASS"
+        }
+      ]
+    },
+    "E13": {
+      "expected": "A scope change releases prior history requests and protected object URLs.",
+      "observed": [
+        {
+          "id": "A14-E04-E13-exact-bind",
+          "expected": "Fixture submits exact target versions, one binding committed, old revision denied and mounted UI retires late reads and Blob.",
+          "actual": {
+            "status": 200,
+            "before": {
+              "revision": 1,
+              "subjectVersion": 0,
+              "assignmentVersion": 0,
+              "generation": 1
+            },
+            "after": {
+              "revision": 2,
+              "subjectVersion": 5,
+              "assignmentVersion": 3,
+              "generation": 8
+            },
+            "targetVersion": 4,
+            "targetAssignment": 2,
+            "targetGeneration": 7,
+            "bindTargetsWithoutRevision": 409,
+            "oldHeader": 409,
+            "missingHeader": 409,
+            "issuedWrites": 1,
+            "linkedConversationCount": 1,
+            "retiredBlob": true,
+            "heldResponse": "delivered",
+            "oldReadAborted": true,
+            "mountedUiTransition": true,
+            "requestedFromFixture": true
+          },
+          "status": "PASS"
+        }
+      ],
+      "http": [
+        {
+          "label": "Voice readback observes an in-flight preparation",
+          "status": 200
+        },
+        {
+          "label": "Voice cancel interrupts in-flight normalization",
+          "status": 200
+        },
+        {
+          "label": "late normalization does not republish a cancelled attempt",
+          "status": 409
+        }
+      ]
+    }
+  },
+  "audits": {
+    "UI-041": [
+      "E01",
+      "E11",
+      "E12"
+    ],
+    "UI-042": [
+      "E02",
+      "E03",
+      "E04",
+      "E06",
+      "E13"
+    ],
+    "BE-040": [
+      "E02",
+      "E03",
+      "E06"
+    ],
+    "INT-009": [
+      "E02",
+      "E04",
+      "E05",
+      "E13"
+    ],
+    "INT-012": [
+      "E07",
+      "E08",
+      "E13"
+    ],
+    "QA-035": [
+      "E04",
+      "E05",
+      "E06",
+      "E13"
+    ],
+    "QA-036": [
+      "E09",
+      "E10"
+    ]
+  },
+  "attempts": [
+    {
+      "name": "candidate-1",
+      "exitCode": 2,
+      "exitEvidence": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-086/local-actions-20261212/candidate-1.exit",
+        "sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3"
+      }
+    },
+    {
+      "name": "candidate-10",
+      "exitCode": 2,
+      "exitEvidence": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-086/local-actions-20261212/candidate-10.exit",
+        "sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3"
+      }
+    },
+    {
+      "name": "candidate-2",
+      "exitCode": 2,
+      "exitEvidence": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-086/local-actions-20261212/candidate-2.exit",
+        "sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3"
+      }
+    },
+    {
+      "name": "candidate-3",
+      "exitCode": 2,
+      "exitEvidence": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-086/local-actions-20261212/candidate-3.exit",
+        "sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3"
+      }
+    },
+    {
+      "name": "candidate-4",
+      "exitCode": 2,
+      "exitEvidence": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-086/local-actions-20261212/candidate-4.exit",
+        "sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3"
+      }
+    },
+    {
+      "name": "candidate-5",
+      "exitCode": 2,
+      "exitEvidence": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-086/local-actions-20261212/candidate-5.exit",
+        "sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3"
+      }
+    },
+    {
+      "name": "candidate-6",
+      "exitCode": 2,
+      "exitEvidence": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-086/local-actions-20261212/candidate-6.exit",
+        "sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3"
+      }
+    },
+    {
+      "name": "candidate-7",
+      "exitCode": 2,
+      "exitEvidence": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-086/local-actions-20261212/candidate-7.exit",
+        "sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3"
+      }
+    },
+    {
+      "name": "candidate-8",
+      "exitCode": 2,
+      "exitEvidence": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-086/local-actions-20261212/candidate-8.exit",
+        "sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3"
+      }
+    },
+    {
+      "name": "candidate-9",
+      "exitCode": 2,
+      "exitEvidence": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-086/local-actions-20261212/candidate-9.exit",
+        "sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3"
+      }
+    },
+    {
+      "name": "candidate-sandbox",
+      "exitCode": 0,
+      "exitEvidence": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-086/local-actions-20261212/candidate-sandbox.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      }
+    },
+    {
+      "name": "format-2",
+      "exitCode": 0,
+      "exitEvidence": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-086/local-actions-20261212/format-2.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      }
+    },
+    {
+      "name": "format-3",
+      "exitCode": 0,
+      "exitEvidence": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-086/local-actions-20261212/format-3.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      }
+    },
+    {
+      "name": "format",
+      "exitCode": 0,
+      "exitEvidence": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-086/local-actions-20261212/format.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      }
+    },
+    {
+      "name": "gateway-final",
+      "exitCode": 2,
+      "exitEvidence": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-086/local-actions-20261212/gateway-final.exit",
+        "sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3"
+      }
+    },
+    {
+      "name": "https-baseline-2",
+      "exitCode": 2,
+      "exitEvidence": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-086/local-actions-20261212/https-baseline-2.exit",
+        "sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3"
+      }
+    },
+    {
+      "name": "https-baseline",
+      "exitCode": 2,
+      "exitEvidence": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-086/local-actions-20261212/https-baseline.exit",
+        "sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3"
+      }
+    },
+    {
+      "name": "owning-http-1",
+      "exitCode": 0,
+      "exitEvidence": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-086/local-actions-20261212/owning-http-1.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      }
+    },
+    {
+      "name": "owning-http-2",
+      "exitCode": 0,
+      "exitEvidence": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-086/local-actions-20261212/owning-http-2.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      }
+    },
+    {
+      "name": "owning-http-3",
+      "exitCode": 0,
+      "exitEvidence": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-086/local-actions-20261212/owning-http-3.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      }
+    },
+    {
+      "name": "owning-http-4",
+      "exitCode": 0,
+      "exitEvidence": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-086/local-actions-20261212/owning-http-4.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      }
+    },
+    {
+      "name": "published-1",
+      "exitCode": 2,
+      "exitEvidence": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-086/local-actions-20261212/published-1.exit",
+        "sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3"
+      }
+    },
+    {
+      "name": "published-2",
+      "exitCode": 2,
+      "exitEvidence": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-086/local-actions-20261212/published-2.exit",
+        "sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3"
+      }
+    },
+    {
+      "name": "published-3",
+      "exitCode": 2,
+      "exitEvidence": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-086/local-actions-20261212/published-3.exit",
+        "sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3"
+      }
+    },
+    {
+      "name": "published-4",
+      "exitCode": 2,
+      "exitEvidence": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-086/local-actions-20261212/published-4.exit",
+        "sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3"
+      }
+    },
+    {
+      "name": "quality-final-1",
+      "exitCode": 2,
+      "exitEvidence": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-086/local-actions-20261212/quality-final-1.exit",
+        "sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3"
+      }
+    },
+    {
+      "name": "quality-final-2",
+      "exitCode": 0,
+      "exitEvidence": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-086/local-actions-20261212/quality-final-2.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      }
+    },
+    {
+      "name": "quality-sandbox",
+      "exitCode": 0,
+      "exitEvidence": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-086/local-actions-20261212/quality-sandbox.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      }
+    },
+    {
+      "name": "voice-browser-1",
+      "exitCode": 0,
+      "exitEvidence": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-086/local-actions-20261212/voice-browser-1.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      }
+    },
+    {
+      "name": "voice-browser-2",
+      "exitCode": 2,
+      "exitEvidence": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-086/local-actions-20261212/voice-browser-2.exit",
+        "sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3"
+      }
+    },
+    {
+      "name": "voice-browser-3",
+      "exitCode": 2,
+      "exitEvidence": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-086/local-actions-20261212/voice-browser-3.exit",
+        "sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3"
+      }
+    },
+    {
+      "name": "voice-browser-4",
+      "exitCode": 0,
+      "exitEvidence": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-086/local-actions-20261212/voice-browser-4.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      }
+    }
+  ],
+  "supportingEvidence": {
+    "communityAndRichContent": [
+      {
+        "label": "private scoped avatar is bound to the current subject and revision",
+        "status": 200,
+        "sha256": "d833487d6f801c73f4d864b38e419b472fc39ea6da5c0a39418602b22289aeca",
+        "unexpectedSubject": 400,
+        "staleRevision": 409
+      },
+      {
+        "label": "cabinet list first page",
+        "status": 200
+      },
+      {
+        "label": "cabinet list second page",
+        "status": 200
+      },
+      {
+        "label": "foreign tenant gets an empty denial envelope",
+        "status": 200
+      },
+      {
+        "label": "cursor cannot move between tenants with the same provider peer",
+        "status": 409
+      },
+      {
+        "label": "scoped list first page",
+        "status": 200
+      },
+      {
+        "label": "scoped list second page",
+        "status": 200
+      },
+      {
+        "label": "cabinet cursor fails across scope",
+        "status": 409
+      },
+      {
+        "label": "scope revision fences stories",
+        "status": 409
+      },
+      {
+        "label": "modified cursor rejected",
+        "status": 409
+      },
+      {
+        "label": "provider failure after first current observation",
+        "status": 200
+      },
+      {
+        "label": "explicit story capability false",
+        "status": 200
+      },
+      {
+        "label": "unknown story capability",
+        "status": 200
+      },
+      {
+        "label": "no arbitrary participant selector",
+        "status": 400
+      },
+      {
+        "label": "expired row is removed on cursor replay",
+        "status": 200
+      },
+      {
+        "label": "generation binds cursor",
+        "status": 409
+      },
+      {
+        "label": "mapping revocation closes story list",
+        "status": 403
+      },
+      {
+        "label": "mapping revocation closes scoped avatar",
+        "status": 403
+      },
+      {
+        "label": "confirmed empty root",
+        "status": 200
+      },
+      {
+        "label": "root initial snapshot",
+        "status": 200
+      },
+      {
+        "label": "strict scoped snapshot has no tree or open pair",
+        "fields": [
+          "candidates",
+          "current",
+          "expiresAt",
+          "history",
+          "requiresAck",
+          "scopeRevision",
+          "subjectId",
+          "targets"
+        ]
+      },
+      {
+        "label": "unknown community child",
+        "status": 404
+      },
+      {
+        "label": "cabinet cookie has no dialog community mutation rights",
+        "status": 403
+      },
+      {
+        "label": "scoped tree projection from root",
+        "status": 200
+      },
+      {
+        "label": "unrelated selector rejected",
+        "status": 404
+      },
+      {
+        "label": "tree denies wrong scope revision",
+        "status": 409
+      },
+      {
+        "label": "community root to child current after discarded response",
+        "status": 200
+      },
+      {
+        "label": "community root to child snapshot",
+        "status": 200
+      },
+      {
+        "label": "community rejects old scope after transition",
+        "status": 409
+      },
+      {
+        "label": "root history revision no longer authorized",
+        "status": 409
+      },
+      {
+        "label": "authorized child history",
+        "status": 200
+      },
+      {
+        "label": "changed root generation cannot authorize return",
+        "status": 404
+      },
+      {
+        "label": "refusal keeps current child and revision",
+        "status": 200
+      },
+      {
+        "label": "selector cannot be reused under the new scope",
+        "status": 404
+      },
+      {
+        "label": "scoped tree projection from child",
+        "status": 200
+      },
+      {
+        "label": "opaque selector returns to exact root",
+        "status": 200
+      },
+      {
+        "label": "snapshot after community return",
+        "status": 200
+      },
+      {
+        "label": "authorized root history after return",
+        "status": 200
+      },
+      {
+        "label": "child history revision no longer authorized",
+        "status": 409
+      },
+      {
+        "label": "current tree after returning to root",
+        "status": 200
+      },
+      {
+        "label": "issued selector is fenced by its native epoch",
+        "status": 404
+      },
+      {
+        "label": "tree snapshot rejects a changed native epoch",
+        "status": 200
+      },
+      {
+        "label": "create missing child under current root revision",
+        "status": 200
+      },
+      {
+        "label": "read created child authoritatively",
+        "status": 200
+      },
+      {
+        "label": "old scope cannot repeat child creation",
+        "status": 409
+      },
+      {
+        "label": "authoritative unassigned child creation",
+        "expectedHttp": 200,
+        "expectedEffects": 1,
+        "http": 200,
+        "effects": 1,
+        "scopeBefore": 3,
+        "scopeAfter": 4,
+        "unassigned": true,
+        "outcome": "PASS"
+      },
+      {
+        "label": "mapping revocation closes current scope",
+        "status": 403
+      },
+      {
+        "label": "scope revisions root to child to root",
+        "revisions": [
+          1,
+          2,
+          3
+        ],
+        "rootRevision": 7,
+        "sameOpenRoute": true
+      }
+    ],
+    "owningContracts": [
+      {
+        "label": "initial snapshot",
+        "status": 200
+      },
+      {
+        "label": "strict published snapshot projection",
+        "keys": [
+          "candidates",
+          "current",
+          "expiresAt",
+          "history",
+          "requiresAck",
+          "scopeRevision",
+          "subjectId",
+          "targets"
+        ],
+        "sourceVersions": {
+          "subject_id": "bf43805d-3d71-41cf-bb4d-1766c19bf115",
+          "subject_version": 4,
+          "assignment_version": 2,
+          "dialog_generation": 7,
+          "current_group_id": "9626a635-ac91-4f94-85db-cb0b9a7bb36a",
+          "claim_group_ids": [],
+          "responsibility": {
+            "state": "none"
+          }
+        }
+      },
+      {
+        "label": "revision 1 history without optional header",
+        "status": 200
+      },
+      {
+        "label": "mismatched history revision at scope 1",
+        "status": 409
+      },
+      {
+        "label": "contacts cabinet credential boundary",
+        "status": 403
+      },
+      {
+        "label": "communities cabinet credential boundary",
+        "status": 403
+      },
+      {
+        "label": "cabinet reads the target versions, dialog bearer gets 403",
+        "cabinet": 200,
+        "dialog": 403,
+        "subjectVersion": 8,
+        "assignmentVersion": 3,
+        "dialogGeneration": 4
+      },
+      {
+        "label": "scoped target and three versions",
+        "status": 200
+      },
+      {
+        "label": "bounded first page of 50 targets",
+        "status": 200
+      },
+      {
+        "label": "authenticated continuation returns the remaining target",
+        "status": 200
+      },
+      {
+        "label": "changed cursor authenticator",
+        "status": 409
+      },
+      {
+        "label": "cursor is bound to the query",
+        "status": 409
+      },
+      {
+        "label": "conversation must belong to current subject",
+        "status": 404
+      },
+      {
+        "label": "search wildcards are literal",
+        "status": 200
+      },
+      {
+        "label": "source cannot be its own target",
+        "status": 200
+      },
+      {
+        "label": "cursor belongs to one D03 lineage",
+        "status": 409
+      },
+      {
+        "label": "cursor is invalid after Access revision change",
+        "status": 409
+      },
+      {
+        "label": "first page can be refreshed after Access revision change",
+        "status": 200
+      },
+      {
+        "label": "bind uses selected target version",
+        "status": 409
+      },
+      {
+        "label": "snapshot after discarded bind response",
+        "status": 200
+      },
+      {
+        "label": "authoritative bind result",
+        "subjectId": "46905ced-2fb7-4b50-bdc7-ca3713b13540",
+        "scopeRevision": 2,
+        "version": 9,
+        "assignmentVersion": 4,
+        "generation": 5
+      },
+      {
+        "label": "current reads new scope with old client revision",
+        "status": 200
+      },
+      {
+        "label": "snapshot reports unavailable transfer projection",
+        "status": 503
+      },
+      {
+        "label": "current recovery independent of transfer projection",
+        "status": 200
+      },
+      {
+        "label": "old history revision after bind",
+        "status": 409
+      },
+      {
+        "label": "missing history revision after bind",
+        "status": 409
+      },
+      {
+        "label": "current subject history with calls",
+        "status": 200
+      },
+      {
+        "label": "old revision cannot replay bind",
+        "status": 409
+      },
+      {
+        "label": "old scope cannot read bind targets",
+        "status": 409
+      },
+      {
+        "label": "old bind cursor cannot cross binding transition",
+        "status": 409
+      },
+      {
+        "label": "voice attachment rejects the previous scope",
+        "status": 409
+      },
+      {
+        "label": "voice attachment rejects raw WebM",
+        "status": 422
+      },
+      {
+        "label": "voice attachment DTO has no provider route selectors",
+        "status": 422
+      },
+      {
+        "label": "published scoped attachment accepts already normalized Ogg",
+        "status": 200
+      },
+      {
+        "label": "same attachment key returns the persisted upload",
+        "status": 200
+      },
+      {
+        "label": "generic Ogg upload did not create a durable preparation",
+        "uploadId": "15aa86e4-9cbf-4cee-8406-040bdf3f307c",
+        "digest": "63d51e4bbaf515399e8a2bf38c05f4ca458b402d060450ef60f1056c7d87becb",
+        "preparations": 0
+      },
+      {
+        "label": "Voice prepare rejects an old scope",
+        "status": 409
+      },
+      {
+        "label": "Voice status recovers a discarded prepare response",
+        "status": 200
+      },
+      {
+        "label": "same Voice prepare key reuses the saved normalized recording",
+        "status": 200
+      },
+      {
+        "label": "Voice readback validates canonical encoded key",
+        "status": 422
+      },
+      {
+        "label": "unknown Voice key does not start normalization",
+        "status": 503
+      },
+      {
+        "label": "Voice readback requires current D03 subject",
+        "status": 409
+      },
+      {
+        "label": "Voice readback refuses previous scope",
+        "status": 409
+      },
+      {
+        "label": "Voice preparation belongs to its original lineage",
+        "status": 409
+      },
+      {
+        "label": "Voice status recovers a discarded cancel response",
+        "status": 200
+      },
+      {
+        "label": "same Voice cancel is idempotent",
+        "status": 200
+      },
+      {
+        "label": "Voice readback observes an in-flight preparation",
+        "status": 200
+      },
+      {
+        "label": "Voice cancel interrupts in-flight normalization",
+        "status": 200
+      },
+      {
+        "label": "late normalization does not republish a cancelled attempt",
+        "status": 409
+      },
+      {
+        "label": "cabinet Voice cookie and CSRF contracts",
+        "valid": 200,
+        "wrongCsrf": 403
+      },
+      {
+        "label": "Voice prepared for Send",
+        "status": 200
+      },
+      {
+        "label": "scoped Voice Send original key readback after discarded response",
+        "expected": {
+          "http": 200,
+          "effects": 1
+        },
+        "mutationRequests": 1,
+        "readbackHttp": 404,
+        "effects": 0,
+        "outcome": "BLOCKED",
+        "error": "RESOURCE_UNAVAILABLE"
+      },
+      {
+        "label": "voice attachment denied after mapping revoke",
+        "status": 403
+      },
+      {
+        "label": "Voice readback denied after mapping revoke",
+        "status": 403
+      },
+      {
+        "label": "bind targets denied after mapping revoke",
+        "status": 403
+      },
+      {
+        "label": "snapshot denied after mapping revoke",
+        "status": 403
+      },
+      {
+        "label": "current denied after mapping revoke",
+        "status": 403
+      }
+    ],
+    "voice": {
+      "chromium": "156.0.8078.80",
+      "sandbox": true,
+      "results": [
+        {
+          "action": "actual gateway launch, D03 exchange and rendered dialogue in cross-origin Chromium frame",
+          "status": 200,
+          "backgroundPolling": "paused in the fixture after the first real snapshot, while explicit actions and readback run"
+        },
+        {
+          "action": "list target, bind and recover snapshot, reject old history",
+          "scopeRevision": 2,
+          "historyStatus": 409
+        },
+        {
+          "action": "gateway prepared Voice with the mounted frame bearer, and Chromium recovered preparation by its original key",
+          "prepare": 200,
+          "read": 200
+        },
+        {
+          "action": "confirm the selected channel through the existing cabinet consent endpoint",
+          "status": 200
+        },
+        {
+          "action": "deny invalid Send authority",
+          "staleRevision": 404,
+          "wrongAccount": 404,
+          "notOwnSession": 409,
+          "wrongSubject": 404,
+          "textDenied": 422,
+          "foreignPreparation": 409
+        },
+        {
+          "action": "lost Send response restored by original key with one durable effect",
+          "submissions": 1,
+          "send": 202,
+          "read": 200,
+          "cacheControl": "no-store",
+          "originalKeySha256": "3548e7e2247bab7fb67c921d34efad6d28d0d4dc42cef5890fd54cadbb839066",
+          "counts": {
+            "commands": 1,
+            "messages": 1,
+            "attempts": 1,
+            "outbox": 1,
+            "voice_associations": 1,
+            "voice_descriptors": 1
+          },
+          "deniedRead": {
+            "wrongKey": 404,
+            "staleRevision": 404,
+            "foreignLineage": 404
+          }
+        },
+        {
+          "action": "one isolated provider effect with exact Ogg bytes, exact replay and revoke",
+          "providerCalls": 1,
+          "providerKeySha256": "a7b8634a59ae40fb3e0ff5fbedeaf0d361b48bc1528daf81e38631e74cd82feb",
+          "normalizedOggSha256": "63d51e4bbaf515399e8a2bf38c05f4ca458b402d060450ef60f1056c7d87becb",
+          "capabilityCalls": 6,
+          "readStatus": "accepted",
+          "exactReplay": 202,
+          "anotherKey": {
+            "status": 503,
+            "error": "DEPENDENCY_UNAVAILABLE"
+          },
+          "noWritePolicy": 404,
+          "revoked": 403
+        }
+      ]
+    },
+    "beforeSandboxFix": {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-086/local-actions-20261212/mb4-dialog-ingress-b.CqtQqvs8/checks/mb4-086-browser.json",
+      "sha256": "d126bb003d4edd79247ef074fd5939321907761f8d35373162df82de5536b199"
+    },
+    "priorPublication": {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-086/local-actions-20261212/before-sandbox-fix-publication.json",
+      "sha256": "5d4a4921e5c892b1819ec0dce40459851dcd0c183e11465f91abe76d5a7960f9"
+    },
+    "transportGuards": [
+      {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/apps/web/src/shared/api/http-dialog-revision.ts",
+        "sha256": "1a337c9fe7d063f90263b3c4b907b44188e5bb88e3c43be46b0ef4b1588d03a8"
+      },
+      {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/apps/web/src/shared/api/http-client.ts",
+        "sha256": "69892dd2d2e8d10874f8b770d1b5a9376f3833aa7abb9344f4fc58f8bc1c9cdd"
+      },
+      {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/docker/gateway/dialog-ingress.conf",
+        "sha256": "edf41eca46bcc9d2f8688419980cea1028f43230d5a0cbf65e94434b54e0ce2d"
+      }
+    ]
+  },
+  "handoff": {
+    "MB4-083": {
+      "cases": [
+        "E04",
+        "E05",
+        "E06",
+        "E07",
+        "E13"
+      ],
+      "evidence": [
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-086/local-actions-20261212/http.byraS6Vb/out/contract.json",
+          "sha256": "75b5f21f23c439dd54fcf12abf4e30f96b5e46e0e8aa63bfcb203f257401a4e4"
+        },
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-086/local-actions-20261212/http.byraS6Vb/out/community-rich.json",
+          "sha256": "09e8011d42a702e12daeb9a8dfde2ad27d54a3ba6bb6a70e81b77eeec93fb128"
+        },
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-086/local-actions-20261212/mb4-dialog-ingress-b.KGkzWNAF/checks/mb4-086-browser.json",
+          "sha256": "008287fab684dbd2a7e772262bf0bb0245398c4afab194a870cf2118f003e623"
+        }
+      ]
+    },
+    "MB4-084": {
+      "cases": [
+        "E01",
+        "E03",
+        "E09",
+        "E10",
+        "E11"
+      ],
+      "evidence": [
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-086/local-actions-20261212/mb4-dialog-ingress-b.KGkzWNAF/checks/mb4-086-browser.json",
+          "sha256": "008287fab684dbd2a7e772262bf0bb0245398c4afab194a870cf2118f003e623"
+        },
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-086/local-actions-20261212/http.5xzX2AqO/out/browser/scoped-iframe.json",
+          "sha256": "ee9ee5c359bd5556a3035fcda784f089e456e4eed4b02c0e5c933acd4f5fabb7"
+        }
+      ]
+    }
+  },
+  "blockers": [
+    {
+      "owner": "MB4-018 Web shared transport, with MB4-119 owning scoped contracts",
+      "paths": [
+        "apps/web/src/shared/api/http-dialog-revision.ts",
+        "apps/web/src/shared/api/http-client.ts"
+      ],
+      "expected": "Approved bearer GETs carry the exact scope revision, and Voice readback carries the original command key.",
+      "actual": "Current allowlist excludes bind-targets, community/tree, stories, story content and avatar, and the original-key helper excludes Voice preparation readback. With missing revision the owning bind discovery endpoint returns 409. Extending the shared transport requires an exact separate write scope."
+    },
+    {
+      "owner": "MB4-083 IntegrationEntrypoints and MB4-084 Gateway, with MB4-072 as archive owner",
+      "paths": [
+        "docker/gateway/dialog-ingress.conf",
+        "apps/api/src/modules/messaging/presentation/dialog-delete.controller.ts"
+      ],
+      "expected": "Archive and other dialog actions get scoped, server-authorized admission when the contract supplies them.",
+      "actual": "Deletion preview, archive/purge and original deletion outcome use cabinet authentication. The scoped HTTPS profile has no archive/session/mark-read route. The scoped outgoing policy accepts Voice with the required channel confirmation and denies text."
+    },
+    {
+      "owner": "MB4-077 Calls, with MB4-064 owning call control",
+      "expected": "Current server-signed incoming and outgoing capability projection and admitted call-control routes.",
+      "actual": "The published stock dialog snapshot does not contain directional availability. The accepted MB4-077 receipt is available for scoped Call Media only."
+    }
+  ],
+  "decisions": [
+    "Chromium uses the locally admitted image/base from MB4-079/136 because the older combined image was absent.",
+    "The transfer confirmation now invokes a button action in the exact SDK sandbox. Both the click and Enter cases prove one command each.",
+    "The attachment preview uses the existing GET metadata and private content plus a scope-bound Blob URL. The page carries no global data-fetch path.",
+    "Script-driven TLS tests have an independently checked fixture boundary. The admitted Voice Send proof requires a channel consent issued via its existing cabinet endpoint."
+  ],
+  "realChecks": "owner_deferred",
+  "registryChanged": false,
+  "reproduction": {
+    "verification.mk": {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-086/local-actions-20261212/verification.mk",
+      "sha256": "cb2c45e7f5fc97d5fb7981f8c6fbe4fe17aa74827cb468104e3ba9f442c9043c"
+    },
+    "https-run.sh": {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-086/local-actions-20261212/https-run.sh",
+      "sha256": "51c96c05a7de4f778f9dbb297eb511f121af19429014ec2e1e045579eb4cc718"
+    },
+    "gateway-run.sh": {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-086/local-actions-20261212/gateway-run.sh",
+      "sha256": "90a51adca397787995b61d8e2993523b393b7f4432263d2a215d2aba35afb7b3"
+    },
+    "quality-run.sh": {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-086/local-actions-20261212/quality-run.sh",
+      "sha256": "227c05ec69a013cb8995e7f63d7a364d4b758391a97a8e1c4f8c2f3ddecce7cb"
+    },
+    "run-acceptance.sh": {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-086/local-actions-20261212/run-acceptance.sh",
+      "sha256": "d863628c8e0b0848172612e0e659842d0e520db952a69bcf9b5efdaa5f26e48f"
+    },
+    "run-owning-http-original.sh": {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-086/local-actions-20261212/run-owning-http-original.sh",
+      "sha256": "62f129ddef8136e2d56491fd66e376fa82e22fe64447ce8f64c4eea9a8a2946e"
+    },
+    "actions-probe.mjs": {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-086/local-actions-20261212/actions-probe.mjs",
+      "sha256": "c566cf70a57397bef9a328626b326cce5c5065bf5a480681cda180e7090b7bb4"
+    },
+    "owning-http.sha256": {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-086/local-actions-20261212/owning-http.sha256",
+      "sha256": "6ea47aa5d919db888d8bfd20f766230b359dc1c3d9e30758aade40ee27d5f6ae"
+    },
+    "owning-voice.sha256": {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-086/local-actions-20261212/owning-voice.sha256",
+      "sha256": "df83c0ee3dba955de8eef840622f09ce04b76e7a1245390a27691760a4f3cd0a"
+    },
+    "review-and-publish.py": {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-086/local-actions-20261212/review-and-publish.py",
+      "sha256": "1989273871f89a2f3c857041238fccc0dd37e6f586dd5ed8bd059bec6616262e"
+    },
+    "verify-cleanup.py": {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-086/local-actions-20261212/verify-cleanup.py",
+      "sha256": "57af0ec20429b747a9913394f2a6a3dfbeddaf51be6c262b5a484d92333dd49f"
+    },
+    "write-receipt.py": {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-086/local-actions-20261212/write-receipt.py",
+      "sha256": "f7a27223754372bc49320d7e52caf76e6af218a053ed650f38ff746c63ef40be"
+    }
+  },
+  "receiptCommand": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && cd prog && python3 .cache/messagebox-v4/MB4-086/local-actions-20261212/write-receipt.py --browser mb4-dialog-ingress-b.KGkzWNAF --browser-attempt candidate-sandbox --quality mb4-dialog-ingress-b.OcvVno7W --quality-attempt quality-sandbox --http http.byraS6Vb --voice http.5xzX2AqO --gateway mb4-dialog-ingress-b.uflr7ZBs'"
+}

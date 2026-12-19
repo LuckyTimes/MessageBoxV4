@@ -72,8 +72,8 @@ export class TransferDialogUseCase extends DialogTransferFacade {
     const command = transfer(input);
     return this.transactions.execute(
       headers,
-      { ...command, operation: 'transfer' },
-      (scope, proof) => this.operation.execute(scope, proof, command),
+      Object.freeze({ ...command, operation: 'transfer' as const }),
+      (scope, principal) => this.operation.execute(scope, principal, command),
     );
   }
 }
@@ -89,8 +89,8 @@ export class ConfirmChannelConsentUseCase extends ConfirmChannelConsentFacade {
     const command = consent(input);
     return this.transactions.execute(
       headers,
-      { ...command, operation: 'channel-consent', accountId: command.accountId },
-      (scope, proof) => this.operation.execute(scope, proof, command),
+      Object.freeze({ ...command, operation: 'channel-consent' as const }),
+      (scope, principal) => this.operation.execute(scope, principal, command),
     );
   }
 }

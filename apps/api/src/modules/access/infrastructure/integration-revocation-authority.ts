@@ -36,20 +36,28 @@ export class IntegrationRevocationAuthority {
       mode: 'shared',
     });
   }
-  async load(scope: TransactionScope): Promise<RevocationLocalState> {
-    const binding = this.binding(scope);
-    const actor = await this.identity.findMembership(scope, { userId: binding.actorId });
-    const workspace = await this.workspaces.requireActive(scope);
+  async dialogAccessVersion(scope: TransactionScope): Promise<number> {
+    // The tenant-wide accessRevision also changes when other users are edited.
+    return (await this.policy(scope, this.binding(scope))).configVersion;
+  }
+  private async policy(scope: TransactionScope, binding: TrustedTenantBinding) {
     const policy = await this.facts.find(scope, { userId: binding.actorId, accountIds: [] });
     this.binding(scope);
-    requireActiveActor(actor, binding);
-    if (workspace.tenantId !== binding.tenantId) throw new RevocationDeniedError();
     if (
       policy.status !== 'found' ||
       policy.facts.tenantId !== binding.tenantId ||
       policy.facts.userId !== binding.actorId
     )
       throw new RevocationDeniedError();
+    return policy.facts;
+  }
+  async load(scope: TransactionScope): Promise<RevocationLocalState> {
+    const binding = this.binding(scope);
+    const actor = await this.identity.findMembership(scope, { userId: binding.actorId });
+    const workspace = await this.workspaces.requireActive(scope);
+    const policy = await this.policy(scope, binding);
+    requireActiveActor(actor, binding);
+    if (workspace.tenantId !== binding.tenantId) throw new RevocationDeniedError();
     return Object.freeze({
       tenantId: binding.tenantId,
       actorUserId: binding.actorId,
@@ -57,8 +65,8 @@ export class IntegrationRevocationAuthority {
       membershipRevision: actor.membershipRevision,
       credentialRevision: actor.credentialRevision,
       authRevision: actor.authRevision,
-      accessRevision: policy.facts.accessRevision,
-      configVersion: policy.facts.configVersion,
+      accessRevision: policy.accessRevision,
+      configVersion: policy.configVersion,
     });
   }
 }

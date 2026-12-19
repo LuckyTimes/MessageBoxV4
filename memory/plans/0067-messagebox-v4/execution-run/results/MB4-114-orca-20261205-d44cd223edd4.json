@@ -1,0 +1,1843 @@
+{
+  "task": "MB4-114",
+  "status": "done",
+  "taskDone": true,
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "recordedAt": "2026-12-05T12:13:40.314848+00:00",
+  "baseCheckoutHead": "650b7b3c1634d75040f141d16178dd0c9e25e6ac",
+  "dependencies": {
+    "MB4-034": "done",
+    "MB4-044": "done",
+    "MB4-049": "done",
+    "MB4-102": "done",
+    "MB4-131": "done",
+    "MB4-134": "done"
+  },
+  "result": "Оба кабинетных маршрута читают привязанное к аккаунту дерево WhatsApp и публикуют полный снимок с нативной ревизией и эпохой в PostgreSQL.",
+  "blockers": [],
+  "acceptance": [
+    {
+      "requirement": "Штатное наблюдение и привязка к аккаунту",
+      "evidence": "MB4-131 positive proof, 39 свежих сценариев API/HTTPS/PostgreSQL с пакетами MB4-131. Проверены строгая схема, серверная сессия администратора, Origin, CSRF, политика аккаунта, ACL корня и детей."
+    },
+    {
+      "requirement": "Нативная ревизия, эпоха и CAS",
+      "evidence": "Снимки использовали 134_001, повтор пакета не продвинул локальное поколение, изменение эпохи/аккаунта и запоздалый результат не заменили новый снимок."
+    },
+    {
+      "requirement": "Членство и отсутствие parent",
+      "evidence": "Отзыв child исключает его из снимка, отзыв root даёт denied. Ошибка отсутствующего parent не меняет снимок. Подтверждённое пустое дерево сохраняет complete и нулевой список."
+    },
+    {
+      "requirement": "Воспроизводимость",
+      "evidence": "Сборка из общего checkout, SHA-256 исходных и собранных файлов, изоляция Make/Docker, отдельный прогон replay.sh."
+    }
+  ],
+  "publicRoutes": [
+    "POST /api/v1/communities/discover",
+    "POST /api/v1/communities/refresh"
+  ],
+  "verification": [
+    {
+      "name": "Проверка SSH и корня",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && hostname && pwd'",
+      "exitCode": 0,
+      "result": "vladimir-CompName; /home/vladimir/Documents/MessageBoxV4+"
+    },
+    {
+      "name": "Отдельный PostgreSQL 18.6 и миграция 134_001",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh prog/.cache/messagebox-v4/MB4-114/bench.sh clean published init-db && /bin/sh prog/.cache/messagebox-v4/MB4-114/bench.sh clean published stage-receipt && /bin/sh prog/.cache/messagebox-v4/MB4-114/bench.sh clean published migrate'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-114/logs/database-init.log",
+        "absolutePath": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-114/logs/database-init.log",
+        "sha256": "8e0281543f6ab32a7ab0432cfa0deb95cda72ec8509243b498bdd14b13a2c0a7"
+      },
+      "result": "Изолированный PostgreSQL и точные права runtime прошли проверку"
+    },
+    {
+      "name": "Закреплённый WhatsApp без подключений",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && set -eu; image=mb4-131-whatsapp:community; id=$(docker image inspect --format '\"'\"'{{.Id}}'\"'\"' \"$image\"); test \"$id\" = sha256:c0af8d3351347ba7af9115dedb2a31d6848de1046fb32ee9e236c81697ea2b6c; printf '\"'\"'%s\\n'\"'\"' \"$id\"; rc=0; output=$(docker run --rm --pull=never --network none --read-only --cap-drop ALL --security-opt no-new-privileges \"$id\" 2>&1) || rc=$?; printf '\"'\"'exit=%s output=%s\\n'\"'\"' \"$rc\" \"$output\"; test \"$rc\" = 78 && test \"$output\" = runtime_unavailable:private_mount'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-114/logs/native-image.log",
+        "absolutePath": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-114/logs/native-image.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "result": "Дочерний процесс штатно вернул 78 и runtime_unavailable:private_mount"
+    },
+    {
+      "name": "Повтор нативной пересборки",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -C prog SHELL=/bin/sh mb4-whatsapp-community-verify MB4_PROVIDER_INPUTS=\"$PWD/prog/.cache/messagebox-v4/MB4-102/orca-bb9c93cf1779/inputs\" MB4_WHATSAPP_VERIFY_OUTPUT=\"$PWD/prog/.cache/messagebox-v4/MB4-114/native\"'",
+      "exitCode": 2,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-114/logs/native-pinned.log",
+        "absolutePath": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-114/logs/native-pinned.log",
+        "sha256": "ebf3459f1a85bc06d3159d61bb527cd27135b4a1c2c2c15fbc8ba3ece7b761bb"
+      },
+      "result": "Отсутствует удалённый при очистке кэша набор исходников. Положительные доказательства принятой MB4-131 и точные пакеты сохранены."
+    },
+    {
+      "name": "Сборка, HTTP/HTTPS, PostgreSQL и локальные гонки",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh prog/.cache/messagebox-v4/MB4-114/bench.sh clean published format && /bin/sh prog/.cache/messagebox-v4/MB4-114/bench.sh clean published gate mb4-api-build && /bin/sh prog/.cache/messagebox-v4/MB4-114/bench.sh clean published db-gate http-snapshot PROBE=\"large gateway\"'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-114/logs/http-release-2.log",
+        "absolutePath": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-114/logs/http-release-2.log",
+        "sha256": "7f4cfcada8733b55c90abe50e8eff4266b5fb3d2e2d1faef39745cbd18b69548"
+      },
+      "result": "39 проверок пройдено, включая 256 видимых детей. PostgreSQL сохранил нативную ревизию 6, локальное поколение 5 и поколение аккаунта 5."
+    },
+    {
+      "name": "Проверка PROG и форматирования",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh prog/.cache/messagebox-v4/MB4-114/bench.sh clean published gate check format-check-card'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-114/logs/prog-final.log",
+        "absolutePath": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-114/logs/prog-final.log",
+        "sha256": "7b3b84890d6847c8d2781d8732e6781e941cc2dd12db5400dfa04639bf0265b2"
+      },
+      "result": "make check и проверка Prettier прошли"
+    },
+    {
+      "name": "Смежный legacy WhatsApp spec",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh prog/.cache/messagebox-v4/MB4-114/bench.sh clean published db-gate test F=apps/api/test/integration/whatsapp-adapter.spec.ts TASK_ID=MB4-114 RUN_ID=mb4114-published-whatsapp SEED=MB4-D10-1 && /bin/sh prog/.cache/messagebox-v4/MB4-114/bench.sh clean published db-gate test F=apps/api/test/integration/communities.spec.ts TASK_ID=MB4-114 RUN_ID=mb4114-published-media SEED=MB4-D10-1 && /bin/sh prog/.cache/messagebox-v4/MB4-114/bench.sh clean published db-gate test F=apps/api/test/integration/communities-postgres.spec.ts TASK_ID=MB4-114 RUN_ID=mb4114-published-postgres SEED=MB4-D10-1 && /bin/sh prog/.cache/messagebox-v4/MB4-114/bench.sh clean published db-gate test F=apps/api/test/integration/community-dialog-reader.spec.ts TASK_ID=MB4-114 RUN_ID=mb4114-published-reader SEED=MB4-D10-1'",
+      "exitCode": 2,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-114/logs/targeted-final.log",
+        "absolutePath": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-114/logs/targeted-final.log",
+        "sha256": "6a9e50eddb1918785d7d1c58e78d604be23aa3ef215c05cf38a554d2da23fa7f"
+      },
+      "result": "0 из 39. Глобальный beforeAll не нашёл удалённый fixture-app.mjs MB4-049. Три остальные схемы запущены отдельно."
+    },
+    {
+      "name": "Community Media",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh prog/.cache/messagebox-v4/MB4-114/bench.sh clean published db-gate test F=apps/api/test/integration/communities.spec.ts TASK_ID=MB4-114 RUN_ID=mb4114-published-media SEED=MB4-D10-1'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-114/logs/unit-media.log",
+        "absolutePath": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-114/logs/unit-media.log",
+        "sha256": "e9384d9da3d059d4e6a3a3140691f0fad24c1395d4733ffade94ffc64b23ee52"
+      },
+      "result": "38 из 38 тестов"
+    },
+    {
+      "name": "Снимки PostgreSQL",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh prog/.cache/messagebox-v4/MB4-114/bench.sh clean published db-gate test F=apps/api/test/integration/communities-postgres.spec.ts TASK_ID=MB4-114 RUN_ID=mb4114-published-postgres SEED=MB4-D10-1'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-114/logs/unit-postgres.log",
+        "absolutePath": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-114/logs/unit-postgres.log",
+        "sha256": "6bbeb2e775eded9abc26dd2479cb30d018e378a7cb5f00be3ddfc44ec4f0fda0"
+      },
+      "result": "13 из 13 тестов"
+    },
+    {
+      "name": "Доступ к дочернему диалогу",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh prog/.cache/messagebox-v4/MB4-114/bench.sh clean published db-gate test F=apps/api/test/integration/community-dialog-reader.spec.ts TASK_ID=MB4-114 RUN_ID=mb4114-published-reader SEED=MB4-D10-1'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-114/logs/unit-reader.log",
+        "absolutePath": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-114/logs/unit-reader.log",
+        "sha256": "733824b12452e0a6264d8e8fa8905e08cbda782021a933e45e4f1e4be0abb445"
+      },
+      "result": "1 из 1 тестов"
+    },
+    {
+      "name": "Снятие изолированного стенда",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh prog/.cache/messagebox-v4/MB4-114/bench.sh clean published down'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-114/logs/cleanup.log",
+        "absolutePath": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-114/logs/cleanup.log",
+        "sha256": "f4d53456082fb7549381bbd97e84664879d475caa0ad680f15b3cc694623ca72"
+      },
+      "result": "Ноль ресурсов Compose-проекта"
+    },
+    {
+      "name": "Независимое воспроизведение на чистом PostgreSQL",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh prog/.cache/messagebox-v4/MB4-114/replay.sh'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-114/logs/replay.log",
+        "absolutePath": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-114/logs/replay.log",
+        "sha256": "15d4f11ecb25796ece7c15c096e448ea1e008ab4441f2885037ea727c011a15d"
+      },
+      "result": "39 проверок пройдено повторно, 256 детей, ревизия 6, поколение 5. TLS использовал опубликованный файл маршрутов, Docker-ресурсы удалены."
+    },
+    {
+      "name": "Саморевью, байты двух сборок и ресурсы",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && set -eu; work=prog/.cache/messagebox-v4/MB4-114; python3 -B \"$work/review.py\" verify; sha256sum --strict -c \"$work/published-binaries.sha256\"; sed '\"'\"'s@/clean-stand/@/replay.xzgKfXUx/clean-stand/@'\"'\"' \"$work/published-binaries.sha256\" | sha256sum --strict -c -; test -z \"$(docker ps -aq --filter label=messagebox.task=MB4-114)\"'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-114/logs/sha-final.log",
+        "absolutePath": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-114/logs/sha-final.log",
+        "sha256": "331bb6b956c0a34e156a7e074f177c8e7e3872f797a72abb2e8b76a6ff6eeac3"
+      },
+      "result": "18 изменённых файлов сверены с исходным состоянием, 20 собранных файлов совпали в двух сборках, контейнеров карточки нет."
+    }
+  ],
+  "httpAndDatabaseProof": {
+    "status": "PASS",
+    "count": 39,
+    "cases": [
+      {
+        "name": "discover foreign Origin",
+        "status": 403
+      },
+      {
+        "name": "discover missing Origin",
+        "status": 403
+      },
+      {
+        "name": "discover bad CSRF",
+        "status": 403
+      },
+      {
+        "name": "discover missing session",
+        "status": 401
+      },
+      {
+        "name": "discover manager session",
+        "status": 403
+      },
+      {
+        "name": "discover dialog bearer",
+        "status": 403
+      },
+      {
+        "name": "discover extra JSON field",
+        "status": 400
+      },
+      {
+        "name": "discover wrong JSON scalar type",
+        "status": 400
+      },
+      {
+        "name": "discover foreign account",
+        "status": 200
+      },
+      {
+        "name": "discover account outside actor group policy",
+        "status": 200
+      },
+      {
+        "name": "discover unknown root",
+        "status": 200
+      },
+      {
+        "name": "refresh foreign Origin",
+        "status": 403
+      },
+      {
+        "name": "refresh missing Origin",
+        "status": 403
+      },
+      {
+        "name": "refresh bad CSRF",
+        "status": 403
+      },
+      {
+        "name": "refresh missing session",
+        "status": 401
+      },
+      {
+        "name": "refresh manager session",
+        "status": 403
+      },
+      {
+        "name": "refresh dialog bearer",
+        "status": 403
+      },
+      {
+        "name": "refresh extra JSON field",
+        "status": 400
+      },
+      {
+        "name": "refresh wrong JSON scalar type",
+        "status": 400
+      },
+      {
+        "name": "refresh foreign account",
+        "status": 200
+      },
+      {
+        "name": "refresh account outside actor group policy",
+        "status": 200
+      },
+      {
+        "name": "refresh unknown root",
+        "status": 200
+      },
+      {
+        "name": "unknown capability",
+        "stored": null
+      },
+      {
+        "name": "explicit unsupported capability",
+        "stored": null
+      },
+      {
+        "name": "joined discover",
+        "nativeRevision": 1,
+        "generation": 1,
+        "runtimeEpoch": "a829bc719cb73d0be7618c814078714b8dc6686af14dcc6a1bd9533a2db4e539",
+        "returnedChildren": 1,
+        "storedChildren": 1
+      },
+      {
+        "name": "unchanged refresh",
+        "nativeRevision": 1,
+        "generation": 1,
+        "runtimeEpoch": "a829bc719cb73d0be7618c814078714b8dc6686af14dcc6a1bd9533a2db4e539",
+        "returnedChildren": 1,
+        "storedChildren": 1
+      },
+      {
+        "name": "missingParent",
+        "response": {
+          "status": "error",
+          "reason": "provider_unavailable"
+        }
+      },
+      {
+        "name": "rootRevoked",
+        "response": {
+          "status": "denied"
+        }
+      },
+      {
+        "name": "revoked refresh",
+        "nativeRevision": 2,
+        "generation": 2,
+        "runtimeEpoch": "a829bc719cb73d0be7618c814078714b8dc6686af14dcc6a1bd9533a2db4e539",
+        "returnedChildren": 0,
+        "storedChildren": 0
+      },
+      {
+        "name": "empty discover",
+        "nativeRevision": 4,
+        "generation": 3,
+        "runtimeEpoch": "a829bc719cb73d0be7618c814078714b8dc6686af14dcc6a1bd9533a2db4e539",
+        "returnedChildren": 0,
+        "storedChildren": 0
+      },
+      {
+        "name": "late older same-epoch result",
+        "nativeRevision": 4,
+        "generation": 3
+      },
+      {
+        "name": "empty refresh",
+        "nativeRevision": 4,
+        "generation": 3,
+        "runtimeEpoch": "a829bc719cb73d0be7618c814078714b8dc6686af14dcc6a1bd9533a2db4e539",
+        "returnedChildren": 0,
+        "storedChildren": 0
+      },
+      {
+        "name": "newSession discover",
+        "nativeRevision": 5,
+        "generation": 4,
+        "runtimeEpoch": "53ee7801842fc2dcb569fb1f422dfa584dbb72b45142b5cb3ee96545e8081cee",
+        "returnedChildren": 1,
+        "storedChildren": 1
+      },
+      {
+        "name": "late packet from previous WhatsApp session"
+      },
+      {
+        "name": "TLS cabinet ingress discover",
+        "status": 200,
+        "csrf": 403,
+        "foreignOrigin": 403,
+        "query": 404,
+        "get": 404
+      },
+      {
+        "name": "TLS cabinet ingress refresh",
+        "status": 200,
+        "csrf": 403,
+        "foreignOrigin": 403,
+        "query": 404,
+        "get": 404
+      },
+      {
+        "name": "late packet after account generation changes",
+        "accountGeneration": 5,
+        "storedGeneration": 4
+      },
+      {
+        "name": "256 allowed children with separate T30 batches"
+      },
+      {
+        "name": "cabinet session revoked while native reply is pending"
+      }
+    ],
+    "lastSnapshot": {
+      "generation": 5,
+      "native_revision": 6,
+      "account_generation": 5,
+      "root_revision": 7,
+      "runtime_epoch": "53ee7801842fc2dcb569fb1f422dfa584dbb72b45142b5cb3ee96545e8081cee",
+      "children": [
+        {
+          "id": "300@g.us",
+          "kind": "group",
+          "title": "Group 300"
+        },
+        {
+          "id": "301@g.us",
+          "kind": "group",
+          "title": "Group 301"
+        },
+        {
+          "id": "302@g.us",
+          "kind": "group",
+          "title": "Group 302"
+        },
+        {
+          "id": "303@g.us",
+          "kind": "group",
+          "title": "Group 303"
+        },
+        {
+          "id": "304@g.us",
+          "kind": "group",
+          "title": "Group 304"
+        },
+        {
+          "id": "305@g.us",
+          "kind": "group",
+          "title": "Group 305"
+        },
+        {
+          "id": "306@g.us",
+          "kind": "group",
+          "title": "Group 306"
+        },
+        {
+          "id": "307@g.us",
+          "kind": "group",
+          "title": "Group 307"
+        },
+        {
+          "id": "308@g.us",
+          "kind": "group",
+          "title": "Group 308"
+        },
+        {
+          "id": "309@g.us",
+          "kind": "group",
+          "title": "Group 309"
+        },
+        {
+          "id": "310@g.us",
+          "kind": "group",
+          "title": "Group 310"
+        },
+        {
+          "id": "311@g.us",
+          "kind": "group",
+          "title": "Group 311"
+        },
+        {
+          "id": "312@g.us",
+          "kind": "group",
+          "title": "Group 312"
+        },
+        {
+          "id": "313@g.us",
+          "kind": "group",
+          "title": "Group 313"
+        },
+        {
+          "id": "314@g.us",
+          "kind": "group",
+          "title": "Group 314"
+        },
+        {
+          "id": "315@g.us",
+          "kind": "group",
+          "title": "Group 315"
+        },
+        {
+          "id": "316@g.us",
+          "kind": "group",
+          "title": "Group 316"
+        },
+        {
+          "id": "317@g.us",
+          "kind": "group",
+          "title": "Group 317"
+        },
+        {
+          "id": "318@g.us",
+          "kind": "group",
+          "title": "Group 318"
+        },
+        {
+          "id": "319@g.us",
+          "kind": "group",
+          "title": "Group 319"
+        },
+        {
+          "id": "320@g.us",
+          "kind": "group",
+          "title": "Group 320"
+        },
+        {
+          "id": "321@g.us",
+          "kind": "group",
+          "title": "Group 321"
+        },
+        {
+          "id": "322@g.us",
+          "kind": "group",
+          "title": "Group 322"
+        },
+        {
+          "id": "323@g.us",
+          "kind": "group",
+          "title": "Group 323"
+        },
+        {
+          "id": "324@g.us",
+          "kind": "group",
+          "title": "Group 324"
+        },
+        {
+          "id": "325@g.us",
+          "kind": "group",
+          "title": "Group 325"
+        },
+        {
+          "id": "326@g.us",
+          "kind": "group",
+          "title": "Group 326"
+        },
+        {
+          "id": "327@g.us",
+          "kind": "group",
+          "title": "Group 327"
+        },
+        {
+          "id": "328@g.us",
+          "kind": "group",
+          "title": "Group 328"
+        },
+        {
+          "id": "329@g.us",
+          "kind": "group",
+          "title": "Group 329"
+        },
+        {
+          "id": "330@g.us",
+          "kind": "group",
+          "title": "Group 330"
+        },
+        {
+          "id": "331@g.us",
+          "kind": "group",
+          "title": "Group 331"
+        },
+        {
+          "id": "332@g.us",
+          "kind": "group",
+          "title": "Group 332"
+        },
+        {
+          "id": "333@g.us",
+          "kind": "group",
+          "title": "Group 333"
+        },
+        {
+          "id": "334@g.us",
+          "kind": "group",
+          "title": "Group 334"
+        },
+        {
+          "id": "335@g.us",
+          "kind": "group",
+          "title": "Group 335"
+        },
+        {
+          "id": "336@g.us",
+          "kind": "group",
+          "title": "Group 336"
+        },
+        {
+          "id": "337@g.us",
+          "kind": "group",
+          "title": "Group 337"
+        },
+        {
+          "id": "338@g.us",
+          "kind": "group",
+          "title": "Group 338"
+        },
+        {
+          "id": "339@g.us",
+          "kind": "group",
+          "title": "Group 339"
+        },
+        {
+          "id": "340@g.us",
+          "kind": "group",
+          "title": "Group 340"
+        },
+        {
+          "id": "341@g.us",
+          "kind": "group",
+          "title": "Group 341"
+        },
+        {
+          "id": "342@g.us",
+          "kind": "group",
+          "title": "Group 342"
+        },
+        {
+          "id": "343@g.us",
+          "kind": "group",
+          "title": "Group 343"
+        },
+        {
+          "id": "344@g.us",
+          "kind": "group",
+          "title": "Group 344"
+        },
+        {
+          "id": "345@g.us",
+          "kind": "group",
+          "title": "Group 345"
+        },
+        {
+          "id": "346@g.us",
+          "kind": "group",
+          "title": "Group 346"
+        },
+        {
+          "id": "347@g.us",
+          "kind": "group",
+          "title": "Group 347"
+        },
+        {
+          "id": "348@g.us",
+          "kind": "group",
+          "title": "Group 348"
+        },
+        {
+          "id": "349@g.us",
+          "kind": "group",
+          "title": "Group 349"
+        },
+        {
+          "id": "350@g.us",
+          "kind": "group",
+          "title": "Group 350"
+        },
+        {
+          "id": "351@g.us",
+          "kind": "group",
+          "title": "Group 351"
+        },
+        {
+          "id": "352@g.us",
+          "kind": "group",
+          "title": "Group 352"
+        },
+        {
+          "id": "353@g.us",
+          "kind": "group",
+          "title": "Group 353"
+        },
+        {
+          "id": "354@g.us",
+          "kind": "group",
+          "title": "Group 354"
+        },
+        {
+          "id": "355@g.us",
+          "kind": "group",
+          "title": "Group 355"
+        },
+        {
+          "id": "356@g.us",
+          "kind": "group",
+          "title": "Group 356"
+        },
+        {
+          "id": "357@g.us",
+          "kind": "group",
+          "title": "Group 357"
+        },
+        {
+          "id": "358@g.us",
+          "kind": "group",
+          "title": "Group 358"
+        },
+        {
+          "id": "359@g.us",
+          "kind": "group",
+          "title": "Group 359"
+        },
+        {
+          "id": "360@g.us",
+          "kind": "group",
+          "title": "Group 360"
+        },
+        {
+          "id": "361@g.us",
+          "kind": "group",
+          "title": "Group 361"
+        },
+        {
+          "id": "362@g.us",
+          "kind": "group",
+          "title": "Group 362"
+        },
+        {
+          "id": "363@g.us",
+          "kind": "group",
+          "title": "Group 363"
+        },
+        {
+          "id": "364@g.us",
+          "kind": "group",
+          "title": "Group 364"
+        },
+        {
+          "id": "365@g.us",
+          "kind": "group",
+          "title": "Group 365"
+        },
+        {
+          "id": "366@g.us",
+          "kind": "group",
+          "title": "Group 366"
+        },
+        {
+          "id": "367@g.us",
+          "kind": "group",
+          "title": "Group 367"
+        },
+        {
+          "id": "368@g.us",
+          "kind": "group",
+          "title": "Group 368"
+        },
+        {
+          "id": "369@g.us",
+          "kind": "group",
+          "title": "Group 369"
+        },
+        {
+          "id": "370@g.us",
+          "kind": "group",
+          "title": "Group 370"
+        },
+        {
+          "id": "371@g.us",
+          "kind": "group",
+          "title": "Group 371"
+        },
+        {
+          "id": "372@g.us",
+          "kind": "group",
+          "title": "Group 372"
+        },
+        {
+          "id": "373@g.us",
+          "kind": "group",
+          "title": "Group 373"
+        },
+        {
+          "id": "374@g.us",
+          "kind": "group",
+          "title": "Group 374"
+        },
+        {
+          "id": "375@g.us",
+          "kind": "group",
+          "title": "Group 375"
+        },
+        {
+          "id": "376@g.us",
+          "kind": "group",
+          "title": "Group 376"
+        },
+        {
+          "id": "377@g.us",
+          "kind": "group",
+          "title": "Group 377"
+        },
+        {
+          "id": "378@g.us",
+          "kind": "group",
+          "title": "Group 378"
+        },
+        {
+          "id": "379@g.us",
+          "kind": "group",
+          "title": "Group 379"
+        },
+        {
+          "id": "380@g.us",
+          "kind": "group",
+          "title": "Group 380"
+        },
+        {
+          "id": "381@g.us",
+          "kind": "group",
+          "title": "Group 381"
+        },
+        {
+          "id": "382@g.us",
+          "kind": "group",
+          "title": "Group 382"
+        },
+        {
+          "id": "383@g.us",
+          "kind": "group",
+          "title": "Group 383"
+        },
+        {
+          "id": "384@g.us",
+          "kind": "group",
+          "title": "Group 384"
+        },
+        {
+          "id": "385@g.us",
+          "kind": "group",
+          "title": "Group 385"
+        },
+        {
+          "id": "386@g.us",
+          "kind": "group",
+          "title": "Group 386"
+        },
+        {
+          "id": "387@g.us",
+          "kind": "group",
+          "title": "Group 387"
+        },
+        {
+          "id": "388@g.us",
+          "kind": "group",
+          "title": "Group 388"
+        },
+        {
+          "id": "389@g.us",
+          "kind": "group",
+          "title": "Group 389"
+        },
+        {
+          "id": "390@g.us",
+          "kind": "group",
+          "title": "Group 390"
+        },
+        {
+          "id": "391@g.us",
+          "kind": "group",
+          "title": "Group 391"
+        },
+        {
+          "id": "392@g.us",
+          "kind": "group",
+          "title": "Group 392"
+        },
+        {
+          "id": "393@g.us",
+          "kind": "group",
+          "title": "Group 393"
+        },
+        {
+          "id": "394@g.us",
+          "kind": "group",
+          "title": "Group 394"
+        },
+        {
+          "id": "395@g.us",
+          "kind": "group",
+          "title": "Group 395"
+        },
+        {
+          "id": "396@g.us",
+          "kind": "group",
+          "title": "Group 396"
+        },
+        {
+          "id": "397@g.us",
+          "kind": "group",
+          "title": "Group 397"
+        },
+        {
+          "id": "398@g.us",
+          "kind": "group",
+          "title": "Group 398"
+        },
+        {
+          "id": "399@g.us",
+          "kind": "group",
+          "title": "Group 399"
+        },
+        {
+          "id": "400@g.us",
+          "kind": "group",
+          "title": "Group 400"
+        },
+        {
+          "id": "401@g.us",
+          "kind": "group",
+          "title": "Group 401"
+        },
+        {
+          "id": "402@g.us",
+          "kind": "group",
+          "title": "Group 402"
+        },
+        {
+          "id": "403@g.us",
+          "kind": "group",
+          "title": "Group 403"
+        },
+        {
+          "id": "404@g.us",
+          "kind": "group",
+          "title": "Group 404"
+        },
+        {
+          "id": "405@g.us",
+          "kind": "group",
+          "title": "Group 405"
+        },
+        {
+          "id": "406@g.us",
+          "kind": "group",
+          "title": "Group 406"
+        },
+        {
+          "id": "407@g.us",
+          "kind": "group",
+          "title": "Group 407"
+        },
+        {
+          "id": "408@g.us",
+          "kind": "group",
+          "title": "Group 408"
+        },
+        {
+          "id": "409@g.us",
+          "kind": "group",
+          "title": "Group 409"
+        },
+        {
+          "id": "410@g.us",
+          "kind": "group",
+          "title": "Group 410"
+        },
+        {
+          "id": "411@g.us",
+          "kind": "group",
+          "title": "Group 411"
+        },
+        {
+          "id": "412@g.us",
+          "kind": "group",
+          "title": "Group 412"
+        },
+        {
+          "id": "413@g.us",
+          "kind": "group",
+          "title": "Group 413"
+        },
+        {
+          "id": "414@g.us",
+          "kind": "group",
+          "title": "Group 414"
+        },
+        {
+          "id": "415@g.us",
+          "kind": "group",
+          "title": "Group 415"
+        },
+        {
+          "id": "416@g.us",
+          "kind": "group",
+          "title": "Group 416"
+        },
+        {
+          "id": "417@g.us",
+          "kind": "group",
+          "title": "Group 417"
+        },
+        {
+          "id": "418@g.us",
+          "kind": "group",
+          "title": "Group 418"
+        },
+        {
+          "id": "419@g.us",
+          "kind": "group",
+          "title": "Group 419"
+        },
+        {
+          "id": "420@g.us",
+          "kind": "group",
+          "title": "Group 420"
+        },
+        {
+          "id": "421@g.us",
+          "kind": "group",
+          "title": "Group 421"
+        },
+        {
+          "id": "422@g.us",
+          "kind": "group",
+          "title": "Group 422"
+        },
+        {
+          "id": "423@g.us",
+          "kind": "group",
+          "title": "Group 423"
+        },
+        {
+          "id": "424@g.us",
+          "kind": "group",
+          "title": "Group 424"
+        },
+        {
+          "id": "425@g.us",
+          "kind": "group",
+          "title": "Group 425"
+        },
+        {
+          "id": "426@g.us",
+          "kind": "group",
+          "title": "Group 426"
+        },
+        {
+          "id": "427@g.us",
+          "kind": "group",
+          "title": "Group 427"
+        },
+        {
+          "id": "428@g.us",
+          "kind": "group",
+          "title": "Group 428"
+        },
+        {
+          "id": "429@g.us",
+          "kind": "group",
+          "title": "Group 429"
+        },
+        {
+          "id": "430@g.us",
+          "kind": "group",
+          "title": "Group 430"
+        },
+        {
+          "id": "431@g.us",
+          "kind": "group",
+          "title": "Group 431"
+        },
+        {
+          "id": "432@g.us",
+          "kind": "group",
+          "title": "Group 432"
+        },
+        {
+          "id": "433@g.us",
+          "kind": "group",
+          "title": "Group 433"
+        },
+        {
+          "id": "434@g.us",
+          "kind": "group",
+          "title": "Group 434"
+        },
+        {
+          "id": "435@g.us",
+          "kind": "group",
+          "title": "Group 435"
+        },
+        {
+          "id": "436@g.us",
+          "kind": "group",
+          "title": "Group 436"
+        },
+        {
+          "id": "437@g.us",
+          "kind": "group",
+          "title": "Group 437"
+        },
+        {
+          "id": "438@g.us",
+          "kind": "group",
+          "title": "Group 438"
+        },
+        {
+          "id": "439@g.us",
+          "kind": "group",
+          "title": "Group 439"
+        },
+        {
+          "id": "440@g.us",
+          "kind": "group",
+          "title": "Group 440"
+        },
+        {
+          "id": "441@g.us",
+          "kind": "group",
+          "title": "Group 441"
+        },
+        {
+          "id": "442@g.us",
+          "kind": "group",
+          "title": "Group 442"
+        },
+        {
+          "id": "443@g.us",
+          "kind": "group",
+          "title": "Group 443"
+        },
+        {
+          "id": "444@g.us",
+          "kind": "group",
+          "title": "Group 444"
+        },
+        {
+          "id": "445@g.us",
+          "kind": "group",
+          "title": "Group 445"
+        },
+        {
+          "id": "446@g.us",
+          "kind": "group",
+          "title": "Group 446"
+        },
+        {
+          "id": "447@g.us",
+          "kind": "group",
+          "title": "Group 447"
+        },
+        {
+          "id": "448@g.us",
+          "kind": "group",
+          "title": "Group 448"
+        },
+        {
+          "id": "449@g.us",
+          "kind": "group",
+          "title": "Group 449"
+        },
+        {
+          "id": "450@g.us",
+          "kind": "group",
+          "title": "Group 450"
+        },
+        {
+          "id": "451@g.us",
+          "kind": "group",
+          "title": "Group 451"
+        },
+        {
+          "id": "452@g.us",
+          "kind": "group",
+          "title": "Group 452"
+        },
+        {
+          "id": "453@g.us",
+          "kind": "group",
+          "title": "Group 453"
+        },
+        {
+          "id": "454@g.us",
+          "kind": "group",
+          "title": "Group 454"
+        },
+        {
+          "id": "455@g.us",
+          "kind": "group",
+          "title": "Group 455"
+        },
+        {
+          "id": "456@g.us",
+          "kind": "group",
+          "title": "Group 456"
+        },
+        {
+          "id": "457@g.us",
+          "kind": "group",
+          "title": "Group 457"
+        },
+        {
+          "id": "458@g.us",
+          "kind": "group",
+          "title": "Group 458"
+        },
+        {
+          "id": "459@g.us",
+          "kind": "group",
+          "title": "Group 459"
+        },
+        {
+          "id": "460@g.us",
+          "kind": "group",
+          "title": "Group 460"
+        },
+        {
+          "id": "461@g.us",
+          "kind": "group",
+          "title": "Group 461"
+        },
+        {
+          "id": "462@g.us",
+          "kind": "group",
+          "title": "Group 462"
+        },
+        {
+          "id": "463@g.us",
+          "kind": "group",
+          "title": "Group 463"
+        },
+        {
+          "id": "464@g.us",
+          "kind": "group",
+          "title": "Group 464"
+        },
+        {
+          "id": "465@g.us",
+          "kind": "group",
+          "title": "Group 465"
+        },
+        {
+          "id": "466@g.us",
+          "kind": "group",
+          "title": "Group 466"
+        },
+        {
+          "id": "467@g.us",
+          "kind": "group",
+          "title": "Group 467"
+        },
+        {
+          "id": "468@g.us",
+          "kind": "group",
+          "title": "Group 468"
+        },
+        {
+          "id": "469@g.us",
+          "kind": "group",
+          "title": "Group 469"
+        },
+        {
+          "id": "470@g.us",
+          "kind": "group",
+          "title": "Group 470"
+        },
+        {
+          "id": "471@g.us",
+          "kind": "group",
+          "title": "Group 471"
+        },
+        {
+          "id": "472@g.us",
+          "kind": "group",
+          "title": "Group 472"
+        },
+        {
+          "id": "473@g.us",
+          "kind": "group",
+          "title": "Group 473"
+        },
+        {
+          "id": "474@g.us",
+          "kind": "group",
+          "title": "Group 474"
+        },
+        {
+          "id": "475@g.us",
+          "kind": "group",
+          "title": "Group 475"
+        },
+        {
+          "id": "476@g.us",
+          "kind": "group",
+          "title": "Group 476"
+        },
+        {
+          "id": "477@g.us",
+          "kind": "group",
+          "title": "Group 477"
+        },
+        {
+          "id": "478@g.us",
+          "kind": "group",
+          "title": "Group 478"
+        },
+        {
+          "id": "479@g.us",
+          "kind": "group",
+          "title": "Group 479"
+        },
+        {
+          "id": "480@g.us",
+          "kind": "group",
+          "title": "Group 480"
+        },
+        {
+          "id": "481@g.us",
+          "kind": "group",
+          "title": "Group 481"
+        },
+        {
+          "id": "482@g.us",
+          "kind": "group",
+          "title": "Group 482"
+        },
+        {
+          "id": "483@g.us",
+          "kind": "group",
+          "title": "Group 483"
+        },
+        {
+          "id": "484@g.us",
+          "kind": "group",
+          "title": "Group 484"
+        },
+        {
+          "id": "485@g.us",
+          "kind": "group",
+          "title": "Group 485"
+        },
+        {
+          "id": "486@g.us",
+          "kind": "group",
+          "title": "Group 486"
+        },
+        {
+          "id": "487@g.us",
+          "kind": "group",
+          "title": "Group 487"
+        },
+        {
+          "id": "488@g.us",
+          "kind": "group",
+          "title": "Group 488"
+        },
+        {
+          "id": "489@g.us",
+          "kind": "group",
+          "title": "Group 489"
+        },
+        {
+          "id": "490@g.us",
+          "kind": "group",
+          "title": "Group 490"
+        },
+        {
+          "id": "491@g.us",
+          "kind": "group",
+          "title": "Group 491"
+        },
+        {
+          "id": "492@g.us",
+          "kind": "group",
+          "title": "Group 492"
+        },
+        {
+          "id": "493@g.us",
+          "kind": "group",
+          "title": "Group 493"
+        },
+        {
+          "id": "494@g.us",
+          "kind": "group",
+          "title": "Group 494"
+        },
+        {
+          "id": "495@g.us",
+          "kind": "group",
+          "title": "Group 495"
+        },
+        {
+          "id": "496@g.us",
+          "kind": "group",
+          "title": "Group 496"
+        },
+        {
+          "id": "497@g.us",
+          "kind": "group",
+          "title": "Group 497"
+        },
+        {
+          "id": "498@g.us",
+          "kind": "group",
+          "title": "Group 498"
+        },
+        {
+          "id": "499@g.us",
+          "kind": "group",
+          "title": "Group 499"
+        },
+        {
+          "id": "500@g.us",
+          "kind": "group",
+          "title": "Group 500"
+        },
+        {
+          "id": "501@g.us",
+          "kind": "group",
+          "title": "Group 501"
+        },
+        {
+          "id": "502@g.us",
+          "kind": "group",
+          "title": "Group 502"
+        },
+        {
+          "id": "503@g.us",
+          "kind": "group",
+          "title": "Group 503"
+        },
+        {
+          "id": "504@g.us",
+          "kind": "group",
+          "title": "Group 504"
+        },
+        {
+          "id": "505@g.us",
+          "kind": "group",
+          "title": "Group 505"
+        },
+        {
+          "id": "506@g.us",
+          "kind": "group",
+          "title": "Group 506"
+        },
+        {
+          "id": "507@g.us",
+          "kind": "group",
+          "title": "Group 507"
+        },
+        {
+          "id": "508@g.us",
+          "kind": "group",
+          "title": "Group 508"
+        },
+        {
+          "id": "509@g.us",
+          "kind": "group",
+          "title": "Group 509"
+        },
+        {
+          "id": "510@g.us",
+          "kind": "group",
+          "title": "Group 510"
+        },
+        {
+          "id": "511@g.us",
+          "kind": "group",
+          "title": "Group 511"
+        },
+        {
+          "id": "512@g.us",
+          "kind": "group",
+          "title": "Group 512"
+        },
+        {
+          "id": "513@g.us",
+          "kind": "group",
+          "title": "Group 513"
+        },
+        {
+          "id": "514@g.us",
+          "kind": "group",
+          "title": "Group 514"
+        },
+        {
+          "id": "515@g.us",
+          "kind": "group",
+          "title": "Group 515"
+        },
+        {
+          "id": "516@g.us",
+          "kind": "group",
+          "title": "Group 516"
+        },
+        {
+          "id": "517@g.us",
+          "kind": "group",
+          "title": "Group 517"
+        },
+        {
+          "id": "518@g.us",
+          "kind": "group",
+          "title": "Group 518"
+        },
+        {
+          "id": "519@g.us",
+          "kind": "group",
+          "title": "Group 519"
+        },
+        {
+          "id": "520@g.us",
+          "kind": "group",
+          "title": "Group 520"
+        },
+        {
+          "id": "521@g.us",
+          "kind": "group",
+          "title": "Group 521"
+        },
+        {
+          "id": "522@g.us",
+          "kind": "group",
+          "title": "Group 522"
+        },
+        {
+          "id": "523@g.us",
+          "kind": "group",
+          "title": "Group 523"
+        },
+        {
+          "id": "524@g.us",
+          "kind": "group",
+          "title": "Group 524"
+        },
+        {
+          "id": "525@g.us",
+          "kind": "group",
+          "title": "Group 525"
+        },
+        {
+          "id": "526@g.us",
+          "kind": "group",
+          "title": "Group 526"
+        },
+        {
+          "id": "527@g.us",
+          "kind": "group",
+          "title": "Group 527"
+        },
+        {
+          "id": "528@g.us",
+          "kind": "group",
+          "title": "Group 528"
+        },
+        {
+          "id": "529@g.us",
+          "kind": "group",
+          "title": "Group 529"
+        },
+        {
+          "id": "530@g.us",
+          "kind": "group",
+          "title": "Group 530"
+        },
+        {
+          "id": "531@g.us",
+          "kind": "group",
+          "title": "Group 531"
+        },
+        {
+          "id": "532@g.us",
+          "kind": "group",
+          "title": "Group 532"
+        },
+        {
+          "id": "533@g.us",
+          "kind": "group",
+          "title": "Group 533"
+        },
+        {
+          "id": "534@g.us",
+          "kind": "group",
+          "title": "Group 534"
+        },
+        {
+          "id": "535@g.us",
+          "kind": "group",
+          "title": "Group 535"
+        },
+        {
+          "id": "536@g.us",
+          "kind": "group",
+          "title": "Group 536"
+        },
+        {
+          "id": "537@g.us",
+          "kind": "group",
+          "title": "Group 537"
+        },
+        {
+          "id": "538@g.us",
+          "kind": "group",
+          "title": "Group 538"
+        },
+        {
+          "id": "539@g.us",
+          "kind": "group",
+          "title": "Group 539"
+        },
+        {
+          "id": "540@g.us",
+          "kind": "group",
+          "title": "Group 540"
+        },
+        {
+          "id": "541@g.us",
+          "kind": "group",
+          "title": "Group 541"
+        },
+        {
+          "id": "542@g.us",
+          "kind": "group",
+          "title": "Group 542"
+        },
+        {
+          "id": "543@g.us",
+          "kind": "group",
+          "title": "Group 543"
+        },
+        {
+          "id": "544@g.us",
+          "kind": "group",
+          "title": "Group 544"
+        },
+        {
+          "id": "545@g.us",
+          "kind": "group",
+          "title": "Group 545"
+        },
+        {
+          "id": "546@g.us",
+          "kind": "group",
+          "title": "Group 546"
+        },
+        {
+          "id": "547@g.us",
+          "kind": "group",
+          "title": "Group 547"
+        },
+        {
+          "id": "548@g.us",
+          "kind": "group",
+          "title": "Group 548"
+        },
+        {
+          "id": "549@g.us",
+          "kind": "group",
+          "title": "Group 549"
+        },
+        {
+          "id": "550@g.us",
+          "kind": "group",
+          "title": "Group 550"
+        },
+        {
+          "id": "551@g.us",
+          "kind": "group",
+          "title": "Group 551"
+        },
+        {
+          "id": "552@g.us",
+          "kind": "group",
+          "title": "Group 552"
+        },
+        {
+          "id": "553@g.us",
+          "kind": "group",
+          "title": "Group 553"
+        },
+        {
+          "id": "554@g.us",
+          "kind": "group",
+          "title": "Group 554"
+        },
+        {
+          "id": "555@g.us",
+          "kind": "group",
+          "title": "Group 555"
+        }
+      ],
+      "title": "Group 100",
+      "xmin": "1133"
+    }
+  },
+  "verifiedPaths": [
+    {
+      "path": "prog/apps/api/src/modules/connections/application/whatsapp-community-observation.facade.ts",
+      "sha256": "b0e65f7ac6eb157d659eab2c2a71a4c1a85fbb55cb3ef0a80ee3aca584b8cc52",
+      "beforeSha256": "1ccfe45d0e421789d97dd70f2ffde27bb3a10309dfda88495d6c236e0937d466"
+    },
+    {
+      "path": "prog/apps/api/src/modules/connections/application/whatsapp-community-observation.ts",
+      "sha256": "6c1523c94d2b79146ad51e8b8e36af1ce6c2f0d72e8ca8c30af5ef2f81b73415",
+      "beforeSha256": "9602bf9f8b9da488b4a7b79414ee40e373a93d2b7d8676748374f089b8b13121"
+    },
+    {
+      "path": "prog/apps/api/src/modules/connections/infrastructure/whatsapp-community-pair.ts",
+      "sha256": "f258fe13e88e8815bfc74964de573353e15b355d44749ff26d891d13a7a11552",
+      "beforeSha256": "249b885cad92c6b5fdd740968d668baa69b4a58685cf86a6ed711c5cf242b354"
+    },
+    {
+      "path": "prog/apps/api/src/modules/connections/infrastructure/whatsapp-community-http.ts",
+      "sha256": "ef2e587db48c068142dce857140f48bfe97d5abfe4fb35bc7db14eda8a8c6f9b",
+      "beforeSha256": null
+    },
+    {
+      "path": "prog/apps/api/src/modules/connections/infrastructure/whatsapp-community-tree.ts",
+      "sha256": "44b5b3eaac1d2d99b1a0c7b858d0cd96049b9e0f33dafcaed88cef1ac03870ba",
+      "beforeSha256": null
+    },
+    {
+      "path": "prog/apps/api/src/modules/connections/whatsapp-community.providers.ts",
+      "sha256": "e6710a77697fd473b1a390c6bd4fb99d5f5922297dcb2d4a3e5e9fe6cf76a7f0",
+      "beforeSha256": "aee645c47069c128f71b1e4fa0fbbb04674e3bb0044980c3449e8a9398b6b466"
+    },
+    {
+      "path": "prog/apps/api/src/modules/connections/index.ts",
+      "sha256": "13a99e5fb92022a4a5465f2e3f9f100a06209f618788f9dcea9f1714caa7b4d0",
+      "beforeSha256": "437e19aa3e2375cbacb5b1ce05926657abc37aef5836caf6fb8ff8c6deb7e957"
+    },
+    {
+      "path": "prog/apps/api/src/modules/media/application/communities.ts",
+      "sha256": "e0d64f076ac717e9cb925ca4be6fbc6df500b98d05f8c230fd7a341fe8bacde7",
+      "beforeSha256": "fdcabd66f64caa69f2172dde0d03c72651e2f42554f70c44885fce344ea8109a"
+    },
+    {
+      "path": "prog/apps/api/src/modules/media/media.module.ts",
+      "sha256": "b93a9289911fc1353f0a38f888333770bf6f704915a9abb6e116460eb23b9966",
+      "beforeSha256": "7d86bebbbe065162ca2df91a821810ca722aec62e37f97dad1388c36d2fe3ea7"
+    },
+    {
+      "path": "prog/apps/api/src/modules/media/index.ts",
+      "sha256": "907e06c6ddcfa22b1127b83b20200128c924f8e1588d405c8203ddd9dd81ffcd",
+      "beforeSha256": "f651964d90aa7012ea2a1873d1478aad69e3995749ca434878951036f1a0fcb9"
+    },
+    {
+      "path": "prog/apps/api/src/modules/media-entrypoints/application/community-metadata-authority.ts",
+      "sha256": "9b43572631727e55900cacdf88822d209b82030cd94ead78a9d6d78827041081",
+      "beforeSha256": null
+    },
+    {
+      "path": "prog/apps/api/src/modules/media-entrypoints/application/community-metadata.use-case.ts",
+      "sha256": "ef97dc08d85e84f68de4cfe7ab187977b917e6473f45a32cf5ae80e4fc77bbf2",
+      "beforeSha256": null
+    },
+    {
+      "path": "prog/apps/api/src/modules/media-entrypoints/application/community-pair-ownership.ts",
+      "sha256": "0263c1629b7c6bfc2808dd21feddac444e6b3f027b9e4d5d5634044451d074e7",
+      "beforeSha256": "fcc2066362f2474dad26174cc4163087c7595928ee3f1a2b0dbb4a4192161f1b"
+    },
+    {
+      "path": "prog/apps/api/src/modules/media-entrypoints/presentation/community-metadata.controller.ts",
+      "sha256": "9438d215d5ea19b2260f3e2e3cbe65db6cb6271b27de006da384a79e663ad46b",
+      "beforeSha256": null
+    },
+    {
+      "path": "prog/apps/api/src/modules/media-entrypoints/media-entrypoints.module.ts",
+      "sha256": "b72d365377ec53e0aab967905990e642f73543835ba274262a57f18bbead3c59",
+      "beforeSha256": "3b7b8d7adb552392d2cb23260b02fdb10dd1d4614246707e688a32ea8fe9328c"
+    },
+    {
+      "path": "prog/packages/contracts/src/index.ts",
+      "sha256": "d42807050d80095d61f41c40e5f480dcc374632219ca263a95c0d3389c71d2ef",
+      "beforeSha256": "1e84112e5126ce47cb3624d9682c40f867f8877f749fd5130c4493f424a78b0f"
+    },
+    {
+      "path": "prog/docker/gateway/cabinet-ingress.conf",
+      "sha256": "bbfb01d0c232efee0a95d48b59d75a16edbe04712e674c8544b471a74433877a",
+      "beforeSha256": "01ad60838f2ff9e493d21f8973b9a98e6ccc3cc0e3f7c0aff5dd890eabc70e5f"
+    },
+    {
+      "path": "prog/apps/api/src/modules/media/application/community-ports.ts",
+      "sha256": "84b4bcecb23222caa2060b05312eff52bfb981fdd67c17a0d6b5ff6ef8d41ccf",
+      "beforeSha256": null
+    }
+  ],
+  "referenceInputs": {
+    "whatsAppImageId": "sha256:c0af8d3351347ba7af9115dedb2a31d6848de1046fb32ee9e236c81697ea2b6c",
+    "nativePositiveEvidence": {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-131-run_5df35875a275-7b05ec15.json",
+      "absolutePath": "/home/vladimir/Documents/MessageBoxV4+/prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-131-run_5df35875a275-7b05ec15.json",
+      "sha256": "70bbc6ca79bea121ea3425f307b1942d5c4c06682b6e82f1a2eef9aa3e489169"
+    },
+    "postgresSnapshotDependency": {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-134-community-snapshot-134_001.json",
+      "absolutePath": "/home/vladimir/Documents/MessageBoxV4+/prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-134-community-snapshot-134_001.json",
+      "sha256": "0a05b24f673738e6e363544c86c87722b2c59c9951ca2b1d9e4cc5b1efc6c802"
+    },
+    "replayedNativePackets": {
+      "path": "prog/.cache/messagebox-v4/MB4-114/probes/packets.json",
+      "absolutePath": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-114/probes/packets.json",
+      "sha256": "743161bd9302c2a632ec02fa08036e82849af990aee535ee940604251c09ac80"
+    },
+    "note": "Штатный положительный прогон MB4-131 ранее принят. Свежий прогон MB4-114 использует сохранённые пакеты MB4-131. При воспроизведении обновляется только observed_at. Закреплённый образ проверен свежим изолированным запуском без приватных подключений. Каталог закреплённых исходников нативной пересборки удалён при очистке кэша."
+  },
+  "selfReview": {
+    "reviewDiff": {
+      "path": "prog/.cache/messagebox-v4/MB4-114/review.diff",
+      "absolutePath": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-114/review.diff",
+      "sha256": "995b769a101a4d485ea9d0dbfbd8febafae62a2d1a26e54f99bef48ee642605e"
+    },
+    "checkoutHashes": {
+      "path": "prog/.cache/messagebox-v4/MB4-114/reviewed-source.json",
+      "absolutePath": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-114/reviewed-source.json",
+      "sha256": "467c207363edc19f1ddc5e546d9331885c61330d751384fc6abd417b946b3e2b"
+    },
+    "verified": "Набор файлов сверен с исходным состоянием общего checkout. Проверены текущая серверная сессия и Origin/CSRF, T10/T20/T30/T40, привязка процесса, независимая проверка эпохи и монотонная публикация CAS. Совместимое поведение чтения и community open сохранено."
+  },
+  "reproduce": {
+    "entrypoint": {
+      "path": "prog/.cache/messagebox-v4/MB4-114/replay.sh",
+      "absolutePath": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-114/replay.sh",
+      "sha256": "211c0772f09318481848a90934a2c9f1d2628f90b6e90a35e7e34a8b121bdae2"
+    },
+    "probes": [
+      {
+        "path": "prog/.cache/messagebox-v4/MB4-114/stand.yaml",
+        "absolutePath": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-114/stand.yaml",
+        "sha256": "12f10d6e351ff62114b43908a992726c37e7f9a5225cdea983d94f81ad03a8bc"
+      },
+      {
+        "path": "prog/.cache/messagebox-v4/MB4-114/bench.sh",
+        "absolutePath": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-114/bench.sh",
+        "sha256": "09d61265e8f2bd79f5b0d7be20d7fa420765e579bc48c036a4fee9ddb9cc84b0"
+      },
+      {
+        "path": "prog/.cache/messagebox-v4/MB4-114/bench.mk",
+        "absolutePath": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-114/bench.mk",
+        "sha256": "52d395cfb5149fc03dccb5c91ec5fb8ff0adb08df8bb6566ec5d0658872822fd"
+      },
+      {
+        "path": "prog/.cache/messagebox-v4/MB4-114/probes/http-snapshot.mjs",
+        "absolutePath": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-114/probes/http-snapshot.mjs",
+        "sha256": "c371ac3162aecbe59466de80eb0f2531e6b58afd54f9558c0442bebc3f703fe5"
+      },
+      {
+        "path": "prog/.cache/messagebox-v4/MB4-114/probes/nginx.conf",
+        "absolutePath": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-114/probes/nginx.conf",
+        "sha256": "e971ffe8751958de61eec0ea6b9fff3ba5c49d0d4489b9693105ab251b20d8a7"
+      },
+      {
+        "path": "prog/.cache/messagebox-v4/MB4-114/probes/gateway-hosts",
+        "absolutePath": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-114/probes/gateway-hosts",
+        "sha256": "6c647c79a5b4cd9c454ff5dd32dcd521895e35cccd0b9e4cddab02ad4616bd30"
+      }
+    ],
+    "publishedBuildHashes": {
+      "path": "prog/.cache/messagebox-v4/MB4-114/published-binaries.sha256",
+      "absolutePath": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-114/published-binaries.sha256",
+      "sha256": "ab0aac0653d01763bcd32a15531a8758e7803da5ca6fb39974d4d35faf17f93b"
+    }
+  },
+  "recording": "Общий реестр и дашборд ведёт координатор. Результат применён в общем checkout.",
+  "liveChecks": {
+    "status": "deferred_to_owner",
+    "usedRealConnections": false
+  }
+}

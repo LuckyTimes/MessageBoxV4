@@ -1,8 +1,15 @@
+import { ReadStoryPage, StoryPageMetadataStore } from './application/story-page.js';
+import { CommunitySnapshots, ScopedCommunitySnapshots } from './application/community-ports.js';
+import { PostgresCommunitySnapshots } from './infrastructure/communities-adapter.js';
+import { DATABASE, type TenantDatabase } from '#platform/database/transaction';
+import { TransactionRunner } from '#platform/database/transaction-runner';
 import { ReadStoryMedia } from './application/story-media.js';
 import { ApplyStoryEvent } from './application/story-ingress.js';
+import { decodeMaxAvatar } from './infrastructure/max-avatar-decoder.js';
 import { CheckAvatarAuthority } from './application/avatar-authority.js';
 import {
   ReadStoryMetadata,
+  RichContentReadRegistration,
   StoryAuthority,
   StoryMetadataStore,
 } from './application/rich-content.js';
@@ -20,6 +27,8 @@ import { MediaDeliveryRepresentation } from './domain/media-delivery.js';
 import { BoundedMediaDeliveryRepresentation } from './infrastructure/media-delivery-adapter.js';
 import { PostgresAttachmentAvailabilityRecovery } from './infrastructure/persistence/attachment-availability-recovery.repository.js';
 import { AttachmentAvailabilityRecovery } from './application/attachment-availability.facade.js';
+import { DialogMediaPurge } from './application/dialog-media-purge.js';
+import { PostgresDialogMediaPurge } from './infrastructure/persistence/dialog-media-purge.js';
 import { AttachmentRecovery } from './application/attachment-recovery.js';
 import { AttachmentAvailabilityFacade } from './application/attachment-availability.facade.js';
 import { PostgresAttachmentAvailability } from './infrastructure/persistence/attachment-availability.repository.js';
@@ -39,7 +48,15 @@ import { PostgresAttachmentReferences } from './infrastructure/attachment-refere
 @Module({
   imports: [DatabaseModule, ConfigModule],
   providers: [
+    {
+      provide: CommunitySnapshots,
+      inject: [DATABASE, TransactionRunner],
+      useFactory: (database: TenantDatabase, transactions: TransactionRunner) =>
+        new PostgresCommunitySnapshots(database, transactions),
+    },
+    { provide: ScopedCommunitySnapshots, useExisting: CommunitySnapshots },
     PostgresRichContentAuthority,
+    { provide: RichContentReadRegistration, useExisting: PostgresRichContentAuthority },
     { provide: StoryAuthority, useExisting: PostgresRichContentAuthority },
     { provide: StoryMetadataStore, useClass: PostgresStoryMetadataStore },
     {
@@ -54,6 +71,13 @@ import { PostgresAttachmentReferences } from './infrastructure/attachment-refere
       useFactory: (authority: StoryAuthority, store: StoryMetadataStore) =>
         new ReadStoryMetadata(authority, store, Date.now),
     },
+    { provide: StoryPageMetadataStore, useExisting: StoryMetadataStore },
+    {
+      provide: ReadStoryPage,
+      inject: [StoryAuthority, StoryPageMetadataStore],
+      useFactory: (authority: StoryAuthority, store: StoryPageMetadataStore) =>
+        new ReadStoryPage(authority, store, Date.now),
+    },
     {
       provide: ReadStoryMedia,
       inject: [PostgresRichContentAuthority, StoryMetadataStore, MediaDeliveryRepresentation],
@@ -66,7 +90,8 @@ import { PostgresAttachmentReferences } from './infrastructure/attachment-refere
     {
       provide: CheckAvatarAuthority,
       inject: [PostgresRichContentAuthority],
-      useFactory: (authority: PostgresRichContentAuthority) => new CheckAvatarAuthority(authority),
+      useFactory: (authority: PostgresRichContentAuthority) =>
+        new CheckAvatarAuthority(authority, decodeMaxAvatar),
     },
     VoicePreparationFiles,
     { provide: VoicePreparationRecords, useClass: PostgresVoicePreparations },
@@ -78,6 +103,7 @@ import { PostgresAttachmentReferences } from './infrastructure/attachment-refere
     VoicePreparationRecovery,
     MediaDelivery,
     { provide: MediaDeliveryRepresentation, useClass: BoundedMediaDeliveryRepresentation },
+    { provide: DialogMediaPurge, useClass: PostgresDialogMediaPurge },
     AttachmentRecovery,
     { provide: AttachmentAvailabilityRecovery, useClass: PostgresAttachmentAvailabilityRecovery },
     { provide: AttachmentAvailabilityFacade, useClass: PostgresAttachmentAvailability },
@@ -88,14 +114,20 @@ import { PostgresAttachmentReferences } from './infrastructure/attachment-refere
     { provide: HistoryAttachmentsFacade, useClass: PostgresHistoryAttachments },
   ],
   exports: [
+    CommunitySnapshots,
+    ScopedCommunitySnapshots,
     ApplyStoryEvent,
     ReadStoryMetadata,
+    ReadStoryPage,
+    ReadStoryMedia,
+    RichContentReadRegistration,
     CheckAvatarAuthority,
     VoicePreparationFiles,
     VoicePreparationRecords,
     VoiceNormalizer,
     VoicePreparationRecovery,
     MediaDelivery,
+    DialogMediaPurge,
     AttachmentRecovery,
     AttachmentAvailabilityFacade,
     AttachmentsFacade,

@@ -5,7 +5,6 @@ import type {
   MessageBoxHistoryEntryWithCalls,
 } from '@app/contracts';
 import type { TransactionScope } from '#platform/database/transaction-scope';
-import { DatabaseUnavailableError } from '#platform/database/transaction-runner';
 import {
   type HistoryContinuation,
   type HistoryPageSelection,
@@ -34,7 +33,7 @@ import {
   type HistoryServiceQuery,
 } from './history-repository.js';
 import type { CallHistoryTimelineReader } from './call-history.repository.js';
-import { HistoryOwners } from './history-owners.js';
+import { HistoryOwners, selectedCutoffs } from './history-owners.js';
 import { serializeCallHistoryLine, serializeHistoryFact } from './history-serialization.js';
 
 interface HistoryFactsInput {
@@ -46,20 +45,6 @@ interface HistoryFactsInput {
 }
 function continuation(selection: HistoryPageSelection): HistoryContinuation {
   return selection.continuation ?? { message: null, event: null, floor: null };
-}
-function selectedCutoffs(
-  accounts: readonly HistoryAccountFacts[],
-  messenger: HistoryReadQuery['messenger'],
-): readonly HistoryCutoffAccount[] {
-  return accounts
-    .filter((account) => messenger === null || account.provider === messenger)
-    .map((account) => {
-      if (account.effectiveCutoff === null) throw new DatabaseUnavailableError();
-      return Object.freeze({
-        accountId: account.accountId,
-        effectiveCutoff: account.effectiveCutoff,
-      });
-    });
 }
 function eventWindow(
   messages: readonly HistoryMessageFact[],
@@ -107,7 +92,9 @@ export class HistoryPage {
     authorization: object,
     query: HistoryReadQuery,
   ): Promise<MessageBoxHistoryResponse> {
-    return this.read(scope, authorization, query, null);
+    return this.owners.withPage(scope, authorization, query.subjectId, (page) =>
+      this.read(scope, page, query, null),
+    );
   }
 
   executeWithCalls(
@@ -116,7 +103,9 @@ export class HistoryPage {
     query: HistoryReadQuery,
     calls: CallHistoryTimelineReader,
   ): Promise<MessageBoxHistoryResponseWithCalls> {
-    return this.read(scope, authorization, query, calls);
+    return this.owners.withPage(scope, authorization, query.subjectId, (page) =>
+      this.read(scope, page, query, calls),
+    );
   }
 
   private read(
@@ -138,8 +127,6 @@ export class HistoryPage {
     calls: CallHistoryTimelineReader | null,
   ): Promise<MessageBoxHistoryResponseWithCalls> {
     const authority = await this.owners.authority(scope, authorization);
-    if (authority.subject.subjectId !== query.subjectId)
-      throw new HistoryResourceUnavailableError();
     const accounts = await this.owners.accounts(
       scope,
       authorization,
@@ -167,7 +154,6 @@ export class HistoryPage {
     });
     const page = selectHistoryPage(facts, selection);
     const items = await this.present(scope, authorization, page.items, accounts);
-    await this.owners.authority(scope, authorization);
     return {
       subject_id: authority.subject.subjectId,
       subject_version: authority.subject.subjectVersion,
@@ -235,7 +221,6 @@ export class HistoryPage {
       input.selection.continuation !== null && state.message === null && !newer
         ? []
         : await this.repository.messages(scope, input.plan, base);
-    await this.owners.authority(scope, authorization);
     const window = eventWindow(messages, input.selection);
     const events = await this.services(scope, authorization, input, {
       ...base,
@@ -243,10 +228,12 @@ export class HistoryPage {
       floor: window.eventFloor,
       limit: 51,
     });
-    await this.owners.authority(scope, authorization);
-    const oldE = oldestServiceBoundary(events, input.selection, window.floor);
+    // A descending stream with no lower bound already contains its lookahead.
+    const needsProbe =
+      messages.length <= 50 && (newer || (window.eventFloor !== null && events.length <= 50));
+    const oldE = needsProbe ? oldestServiceBoundary(events, input.selection, window.floor) : null;
     const probe =
-      messages.length > 50 || oldE === null
+      oldE === null
         ? []
         : await this.services(scope, authorization, input, {
             ...base,
@@ -255,7 +242,6 @@ export class HistoryPage {
             floor: null,
             limit: 1,
           });
-    await this.owners.authority(scope, authorization);
     const extra = probe.filter(
       (fact) =>
         !events.some((event) => compareHistoryOrderKeys(event.orderKey, fact.orderKey) === 0),

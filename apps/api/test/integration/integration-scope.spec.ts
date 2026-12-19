@@ -286,3 +286,16 @@ it.each(['missing', 'foreign', 'other-subject', 'hidden'] as const)(
     expect(await fixture.effects(record)).toBe(0);
   },
 );
+
+it('refuses call media from a generic integration allowlist and mutation proof', async () => {
+  const record = await fixture.seed();
+  const pathTemplate = '/api/v1/calls/media/ticket';
+  const route = { operation: 'call_media', method: 'POST', pathTemplate };
+  await replaceState(record, { allowedOperations: [route] });
+  await fixture.run(record, async (bound) => {
+    const request = Object.assign({ ...bound.request, messageIds: [] }, route);
+    await expect(
+      fixture.gate.authorize(bound.scope, bound.proof, request, bound.authority),
+    ).rejects.toMatchObject({ code: 'ACCESS_DENIED' });
+  });
+});

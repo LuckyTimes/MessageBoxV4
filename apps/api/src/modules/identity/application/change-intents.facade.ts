@@ -4,6 +4,7 @@ export type IdentityChangeIntent = Readonly<{
   tenantId: string;
   actorUserId: string;
   userId: string;
+  sessionId?: string | null;
   reason: string;
   configVersion: bigint;
   membershipRevision: bigint;

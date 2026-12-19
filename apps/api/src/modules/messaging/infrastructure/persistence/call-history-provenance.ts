@@ -43,7 +43,7 @@ function hasCommittedCallReceipt(provenance: SQL, exactRevision: SQL): SQL {
       and ${c.subjectId} = ${h.subjectId} and ${c.accountId} = ${h.accountId}
     where ${r.tenantId} = ${h.tenantId} and ${r.historyId} = ${h.id}
       and ${i.envelope}->>'kind' = 'call'
-      and lower(${i.envelope}->>'account_id') = ${h.accountId}::text
+      and (${r.provenanceSubjectId} is not null or lower(${i.envelope}->>'account_id') = ${h.accountId}::text)
       and lower(${i.envelope}#>>'{payload,call_id}') = ${h.callId}::text
       and lower(${i.envelope}#>>'{payload,generation}') = ${h.nativeGeneration}::text
       and ${i.envelope}#>>'{payload,external_conversation_id}' = ${c.externalId}

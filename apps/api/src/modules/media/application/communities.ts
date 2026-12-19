@@ -1,5 +1,4 @@
 import { isDeepStrictEqual } from 'node:util';
-import type { WhatsAppCommunityObservation } from '#modules/connections';
 import type { TransactionScope } from '#platform/database/transaction-scope';
 import {
   buildCommunitySnapshot,
@@ -9,10 +8,17 @@ import {
   type CommunityChild,
   type CommunityMembership,
   type CommunityMetadataUnavailable,
-  type CommunityObservation,
   type CommunityRootBinding,
   type CommunitySnapshot,
 } from '../domain/communities.js';
+
+import type {
+  CommunityProvider,
+  CommunitySnapshots,
+  ProviderTree,
+  StoredSnapshot,
+} from './community-ports.js';
+export { CommunityProvider, CommunitySnapshots, type StoredSnapshot } from './community-ports.js';
 
 type AccountTarget = Readonly<{ proof: unknown; accountId: string }>;
 type MetadataTarget = AccountTarget & Readonly<{ rootId: string }>;
@@ -63,28 +69,6 @@ export abstract class CommunityAuthority {
     scope: TransactionScope,
     request: ExistingCommunityChildRequest,
   ): Promise<CommunityChildAccess | null>;
-}
-
-type StockTree = Extract<WhatsAppCommunityObservation, { status: 'complete' }>;
-type ProviderTree = CommunityObservation | StockTree;
-type NativeSource = Pick<StockTree['provenance'], 'runtimeEpoch' | 'observationRevision'>;
-export type StoredSnapshot = CommunitySnapshot & Readonly<{ provenance?: NativeSource }>;
-
-export abstract class CommunityProvider {
-  // The owning adapter verifies native provenance and normalizes expected outages.
-  abstract observe(root: CommunityRootBinding, signal: AbortSignal): Promise<ProviderTree>;
-}
-
-type SnapshotPublication = Readonly<{ expectedGeneration: number; snapshot: StoredSnapshot }>;
-
-export abstract class CommunitySnapshots {
-  // Latest complete generation for the stable tenant/account/root key, across revisions.
-  abstract latest(
-    scope: TransactionScope,
-    root: CommunityRootBinding,
-  ): Promise<StoredSnapshot | null>;
-  // True also covers an identical verified replay. latest() then holds the committed generation in this scope.
-  abstract publish(scope: TransactionScope, publication: SnapshotPublication): Promise<boolean>;
 }
 
 export type CommunityDialog = Readonly<{
@@ -142,15 +126,26 @@ function matchesAccount(
   return scope.tenantId === account.tenantId && request.accountId === account.accountId;
 }
 
-function blockedMetadata(access: CommunityMetadataAccess): CommunityMetadataUnavailable | null {
+function blockedMetadata(
+  access: CommunityMetadataAccess,
+  operation: CommunityMetadataRequest['operation'],
+): CommunityMetadataUnavailable | null {
   if (access.capability === false) return { status: 'unsupported' };
   if (access.capability !== true || access.root.account.provider !== 'whatsapp')
     return { status: 'unknown', reason: 'capability' };
+  // A native refresh establishes membership from the bracketed provider observation.
+  if (
+    operation === 'refresh' &&
+    access.membership === 'unknown' &&
+    access.runtimeEpoch !== undefined
+  )
+    return null;
   if (access.membership === 'unknown') return { status: 'unknown', reason: 'membership' };
   return access.membership === 'joined' ? null : denied;
 }
 
 function confirmedTree(access: CommunityMetadataAccess, next: number, observation: ProviderTree) {
+  if (observation.status === 'refused') return observation.result;
   if (!('provenance' in observation)) {
     if (observation.status === 'complete' && access.runtimeEpoch !== undefined) return stale;
     return buildCommunitySnapshot(access.root, next, observation);
@@ -192,7 +187,7 @@ type RefreshBaseline = Readonly<{ access: CommunityMetadataAccess; generation: n
 
 export class CommunityMetadata {
   constructor(
-    private readonly authority: CommunityAuthority,
+    private readonly authority: Pick<CommunityAuthority, 'withScope' | 'metadata'>,
     private readonly snapshots: CommunitySnapshots,
     private readonly dialogs: CommunityDialogs,
     private readonly provider: CommunityProvider,
@@ -243,7 +238,7 @@ export class CommunityMetadata {
         before.runtimeEpoch !== access.runtimeEpoch)
     )
       return stale;
-    return blockedMetadata(access) ?? ({ status: 'ready', access } as const);
+    return blockedMetadata(access, request.operation) ?? ({ status: 'ready', access } as const);
   }
 
   private cached(

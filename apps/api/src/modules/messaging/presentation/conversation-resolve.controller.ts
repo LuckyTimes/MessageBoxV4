@@ -1,3 +1,4 @@
+import { actionHeaders } from '../application/cabinet-credentials.js';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import {
   BadRequestException,
@@ -75,12 +76,7 @@ export class ConversationResolveController {
     signal: AbortSignal,
   ): Promise<MessageBoxConversationResolveResponse> {
     const result = await this.resolve.execute(
-      {
-        cookie: request.headers.cookie,
-        authorization: request.headers.authorization,
-        origin: request.headers.origin,
-        csrfToken: request.headers['x-csrf-token'],
-      },
+      actionHeaders(request),
       input,
       signal,
     );

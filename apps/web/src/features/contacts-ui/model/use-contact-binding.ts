@@ -85,12 +85,20 @@ function failedBinding(error: unknown, recovering: boolean): BindingResult {
 async function resolveBinding(
   send: () => Promise<string | null>,
   recovering: boolean,
+  cabinet: boolean,
 ): Promise<BindingResult> {
   try {
     const subject = await send();
     return subject === null ? { kind: 'revoked', reason: 'subject' } : { kind: 'bound', subject };
   } catch (error: unknown) {
-    return failedBinding(error, recovering);
+    const result = failedBinding(error, recovering);
+    // T2 has no binding outcome reader. Do not retry the POST as a lookup.
+    if (cabinet && result.kind === 'unknown')
+      return {
+        kind: 'conflict',
+        message: 'Исход привязки неизвестен. Обновите диалог и проверьте контакт.',
+      };
+    return result;
   }
 }
 
@@ -123,6 +131,7 @@ export function useContactBinding({ access, source, onBound, onRevoked }: Input)
     const result = await resolveBinding(
       () => mutateAsync({ request, signal: AbortSignal.any([live, AbortSignal.timeout(30_000)]) }),
       recovering,
+      access.scope.cabinet !== undefined,
     );
     if (live.aborted) return;
     reset();

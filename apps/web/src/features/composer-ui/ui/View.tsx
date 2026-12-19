@@ -8,6 +8,7 @@ import {
   type DraftSelectionSource,
 } from '../model/use-draft-selection';
 import { useComposerState } from '../model/use-state';
+import { DocumentField, type DocumentPreview } from './DocumentField';
 import type { ComposerVoiceSlot, EditorInput } from '..';
 import styles from './View.module.css';
 
@@ -16,7 +17,8 @@ type EditorControl = Readonly<{ editor: Editor; disabled: boolean }>;
 type TextControl = EditorControl & { textareaRef: RefObject<HTMLTextAreaElement | null> };
 type FormProps = Readonly<{ editor: Editor; hasReply: boolean }>;
 type VoiceForm = Parameters<ComposerVoiceSlot['render']>[0];
-type SendFormProps = FormProps & { voice: VoiceForm; selection: DraftSelectionSource };
+type SendFormProps = FormProps &
+  DocumentPreview & { voice: VoiceForm; selection: DraftSelectionSource };
 
 const emojis = [
   { value: '🙂', label: 'Улыбка' },
@@ -108,45 +110,6 @@ function EmojiPicker({ textareaRef, editor, disabled }: TextControl): ReactEleme
   );
 }
 
-function DocumentField({ editor, disabled }: EditorControl): ReactElement | null {
-  const errorId = useId();
-  const { file } = editor.draft;
-  if (!editor.documentAccept && !file) return null;
-  return (
-    <div className={styles['document']}>
-      {editor.documentAccept && (
-        <label>
-          Документ
-          <input
-            type="file"
-            accept={editor.documentAccept}
-            disabled={disabled}
-            aria-describedby={editor.fileError ? errorId : undefined}
-            onChange={(event) => {
-              editor.chooseFiles(Array.from(event.currentTarget.files ?? []));
-              event.currentTarget.value = '';
-            }}
-          />
-        </label>
-      )}
-      {file && (
-        <div className={styles['actions']}>
-          <span>{file.name}</span>
-          <span>{`${file.type} · ${file.size} Б`}</span>
-          <Button variant="quiet" disabled={disabled} onClick={editor.chooseFiles.bind(null, [])}>
-            Удалить документ
-          </Button>
-        </div>
-      )}
-      {editor.fileError && (
-        <p id={errorId} role="status" className={styles['error']}>
-          {editor.fileError}
-        </p>
-      )}
-    </div>
-  );
-}
-
 function TextField({
   editor,
   disabled,
@@ -195,7 +158,13 @@ function TextField({
   );
 }
 
-function SendForm({ editor, hasReply, voice, selection }: SendFormProps): ReactElement {
+function SendForm({
+  editor,
+  hasReply,
+  voice,
+  selection,
+  renderPreview,
+}: SendFormProps): ReactElement {
   const field = useDraftSelection(selection);
   const composingRef = useRef(false);
   const { active, controls, send } = voice ?? {};
@@ -216,7 +185,11 @@ function SendForm({ editor, hasReply, voice, selection }: SendFormProps): ReactE
       {hasReply && editor.textLimit === 0 && (
         <p className={styles['muted']}>Отправка текста недоступна.</p>
       )}
-      <DocumentField editor={editor} disabled={disabled} />
+      <DocumentField
+        editor={editor}
+        disabled={disabled}
+        renderPreview={disabled ? undefined : renderPreview}
+      />
       {controls}
       <div className={styles['actions']}>
         <EmojiPicker
@@ -297,8 +270,16 @@ export function View(input: EditorInput): ReactElement {
   const editor = useComposerState(input);
   const hasReply = !!input.reply;
   const savedRef = useRef<DraftSelection | null>(null);
+  const { documentPreview: Preview, writeKey, access } = input;
+  const renderPreview =
+    Preview && writeKey
+      ? (file: File) => <Preview key={writeKey} file={file} signal={access.scope.signal} />
+      : undefined;
   const render = (voice?: VoiceForm) => (
-    <SendForm {...{ editor, hasReply, voice }} selection={{ draft: input.draft, savedRef }} />
+    <SendForm
+      {...{ editor, hasReply, voice, renderPreview }}
+      selection={{ draft: input.draft, savedRef: input.draft?.selection ?? savedRef }}
+    />
   );
   const form =
     input.renderVoice && hasReply

@@ -13,6 +13,7 @@ import {
 } from './application/original-session-reconciliation.facade.js';
 import { IntegrationsModule } from '#modules/integrations';
 import { AccessAuthentication } from './application/access-authentication.js';
+import { SubscriptionAuthorityReader } from './application/revocation.js';
 import { IntegrationRevocationAuthority } from './infrastructure/integration-revocation-authority.js';
 import { CurrentIntegrationRevocation } from './infrastructure/integration-revocation-adapter.js';
 import {
@@ -63,7 +64,11 @@ import {
 import { PlatformPermissionFacade } from './application/platform-permission.js';
 import { CurrentPlatformPermissionFacade } from './infrastructure/platform-permission.adapter.js';
 import { AccessPolicyController } from './presentation/access-policy.controller.js';
-import { CurrentAccessUseCase, CurrentAccessQuery } from './application/current-access.use-case.js';
+import {
+  CurrentAccessUseCase,
+  CurrentAccessQuery,
+  ResolveAccountsProjection,
+} from './application/current-access.use-case.js';
 import { AccessInitializationFacade } from './application/access-initialization.facade.js';
 import { CurrentAccessInitializationFacade } from './application/current-access-initialization.facade.js';
 import { InitialAccountAccessWriter } from './application/initial-account-access-writer.js';
@@ -78,6 +83,7 @@ import { CurrentAccessReadFacade } from './infrastructure/access-read-plan.adapt
 import { DrizzleCurrentReadAccessFacts } from './infrastructure/current-read-access-facts.js';
 import { Module } from '@nestjs/common';
 import { DatabaseModule } from '#platform/database/database.module';
+import { DeliverySessionOrigin } from './application/delivery-session-origin.js';
 import { IdentityModule } from '#modules/identity';
 import { WorkspacesModule } from '#modules/workspaces';
 import { AccessFacade, CurrentAccessFactsPort } from './application/access-policy.js';
@@ -91,10 +97,14 @@ import { AccessRecordIds, GroupCatalogRepository } from './application/groups-po
 import { DrizzleGroupCatalogRepository } from './infrastructure/persistence/drizzle-groups.repository.js';
 import { CryptoAccessRecordIds } from './infrastructure/persistence/drizzle-grants.repository.js';
 
+import { AccessPrivacyIntents } from './application/privacy-intents.facade.js';
+import { PostgresAccessPrivacyIntents } from './infrastructure/privacy-intents.adapter.js';
 @Module({
   imports: [IntegrationsModule, DatabaseModule, IdentityModule, WorkspacesModule],
   controllers: [AccessPolicyController],
   providers: [
+    DeliverySessionOrigin,
+    { provide: AccessPrivacyIntents, useClass: PostgresAccessPrivacyIntents },
     { provide: NativeInboundServiceFacade, useClass: CurrentNativeInboundService },
     AccessAuthentication,
     { provide: OriginalSessionSendFacade, useClass: CurrentOriginalSessionSend },
@@ -119,6 +129,7 @@ import { CryptoAccessRecordIds } from './infrastructure/persistence/drizzle-gran
     { provide: TenantInfrastructureFacade, useExisting: CurrentTenantInfrastructure },
     { provide: TenantInfrastructureRegistration, useExisting: CurrentTenantInfrastructure },
     IntegrationRevocationAuthority,
+    { provide: SubscriptionAuthorityReader, useExisting: IntegrationRevocationAuthority },
     CurrentIntegrationRevocation,
     { provide: IntegrationRevocationFacade, useExisting: CurrentIntegrationRevocation },
     { provide: IntegrationRevocationRegistration, useExisting: CurrentIntegrationRevocation },
@@ -141,6 +152,7 @@ import { CryptoAccessRecordIds } from './infrastructure/persistence/drizzle-gran
     { provide: PlatformPermissionFacade, useExisting: CurrentPlatformPermissionFacade },
     CurrentAccessUseCase,
     CurrentAccessQuery,
+    ResolveAccountsProjection,
     AccessContextResolver,
     InitialUserAccessWriter,
     InitialAccountAccessWriter,
@@ -159,6 +171,10 @@ import { CryptoAccessRecordIds } from './infrastructure/persistence/drizzle-gran
     { provide: AccessFacade, useExisting: CurrentAccessFacade },
   ],
   exports: [
+    ResolveAccountsProjection,
+    DeliverySessionOrigin,
+    SubscriptionAuthorityReader,
+    AccessPrivacyIntents,
     NativeInboundServiceFacade,
     OriginalSessionSendFacade,
     OriginalSessionReconciliationFacade,

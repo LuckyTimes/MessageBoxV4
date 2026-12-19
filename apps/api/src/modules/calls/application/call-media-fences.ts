@@ -12,7 +12,12 @@ import {
   type CurrentCallMedia,
 } from '../domain/call-media.js';
 import type { CallMediaAccess, CallMediaTransportAuthority } from './call-media-ports.js';
-import type { CallAuthority, CallClock, CallStore } from './call-control-ports.js';
+import {
+  requirePinnedCallPeer,
+  type CallAuthority,
+  type CallClock,
+  type CallStore,
+} from './call-control-ports.js';
 
 export type ControlPorts = Readonly<{
   authority: CallAuthority;
@@ -106,6 +111,8 @@ export class CallMediaFences {
       !matchesMediaOwner(call.owner, authority.owner, access, access.context)
     )
       throw new CallDeniedError();
+    await this.requireDialog(scope, access, authority, call);
+    await requirePinnedCallPeer(authority, call);
     if (call.leaseUntil <= this.calls.clock.now()) throw new CallDeniedError();
     const currentTarget = ingress
       ? Object.freeze({ ...target, transportEpoch: 'call:' + String(call.leaseGeneration) })
@@ -121,6 +128,7 @@ export class CallMediaFences {
     try {
       return await this.calls.authority.require(scope, access.proof, {
         loginSessionHash: access.loginSessionHash,
+        authKind: access.authKind,
         command: {
           ...access.context,
           action: 'renew',
@@ -139,6 +147,18 @@ export class CallMediaFences {
         throw new CallDeniedError();
       throw error;
     }
+  }
+
+  private async requireDialog(
+    scope: TransactionScope,
+    access: CallMediaAccess,
+    authority: Awaited<ReturnType<CallAuthority['require']>>,
+    call: CurrentCallMedia['call'],
+  ): Promise<void> {
+    if (access.authKind !== 'dialog_iframe') return;
+    if (access.authorizeDialog === undefined || authority.readPlan === undefined)
+      throw new CallDeniedError();
+    await access.authorizeDialog(scope, { call, readPlan: authority.readPlan });
   }
 
   private async requireTransportCapability(

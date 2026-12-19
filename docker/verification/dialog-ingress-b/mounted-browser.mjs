@@ -249,3 +249,51 @@ export async function accepted(h, code, owner, otherLabel) {
   await ready(h, owner.label, otherLabel);
   return exchange;
 }
+
+export async function inspectCabinetReads(page, cabinet, subjectId, navigate) {
+  const waitFor = (action) =>
+    page.waitForResponse(
+      (response) => response.url() === cabinet + '/api/v1/cabinet-sso/' + action,
+    );
+  const [exchange, current] = await Promise.all([
+    waitFor('exchange'),
+    waitFor('current'),
+    navigate(),
+  ]);
+  await page.frameLocator('iframe').getByRole('button', { name: 'Выйти' }).waitFor();
+  assert.deepEqual([exchange.status(), current.status()], [200, 200]);
+  const { bearer } = await exchange.json();
+  const results = await exchange.frame().evaluate(
+    async ({ bearer, subjectId }) => {
+      const base = '/api/v1/subjects';
+      const reads = [];
+      for (const suffix of ['?mode=all', '/session', '/history', '?mode=invalid']) {
+        const path = suffix.startsWith('?') ? base : base + '/' + subjectId;
+        const response = await fetch(path + suffix, {
+          credentials: 'omit',
+          headers: { authorization: 'Bearer ' + bearer },
+        });
+        const data = await response.json();
+        reads.push({
+          status: response.status,
+          own:
+            suffix === '?mode=all'
+              ? data.items.some((item) => item.id === subjectId)
+              : data.subject_id === subjectId,
+          cache: response.headers.get('cache-control'),
+          referrer: response.headers.get('referrer-policy'),
+        });
+      }
+      return reads;
+    },
+    { bearer, subjectId },
+  );
+  for (const row of results) {
+    assert.equal(row.cache, 'no-store');
+    assert.equal(row.referrer, 'no-referrer');
+    assert.equal(row.own, row.status === 200);
+  }
+  const statuses = results.map((row) => row.status);
+  assert.deepEqual(statuses, [200, 200, 200, 400]);
+  return statuses;
+}

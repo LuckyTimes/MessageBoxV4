@@ -87,6 +87,8 @@ const noInitiation = z.strictObject({
   accountGeneration: revision,
   runtimeEpoch: opaque,
   sourceBranch: opaque,
+  attemptId: uuid.optional(),
+  nativeTargetFingerprint: digest.optional(),
 });
 const backendResult = z.discriminatedUnion('kind', [
   z.strictObject({ kind: z.literal('accepted'), providerKey: uuid, externalId: opaque }),
@@ -222,7 +224,6 @@ function sameEvidence(
   );
 }
 
-/** No native negative source profile is admitted in A1. */
 export function captureBackendOutcome(
   origin: DispatchReadbackRecord,
   runtimeEpoch: string,
@@ -235,8 +236,25 @@ export function captureBackendOutcome(
     return unknown('invalid_response');
   if (result.kind === 'accepted') return Object.freeze(result);
   if (result.kind === 'unknown') return Object.freeze({ ...result, reason: 'provider_exception' });
-  return unknown(
-    sameEvidence(result, origin, runtimeEpoch) ? 'unqualified_negative' : 'invalid_response',
+  if (!sameEvidence(result, origin, runtimeEpoch)) return unknown('invalid_response');
+  if (!qualifiedMaxNegative(origin, result)) return unknown('unqualified_negative');
+  const { evidence } = result;
+  return Object.freeze({ ...result, evidence: Object.freeze(evidence) });
+}
+
+function qualifiedMaxNegative(
+  origin: DispatchReadbackRecord,
+  result: Extract<BackendSendResult, { kind: 'proven_not_accepted' }>,
+): boolean {
+  const { evidence } = result;
+  return (
+    origin.provider === 'max' &&
+    result.reason === 'transient' &&
+    evidence.attemptId === origin.attemptId &&
+    evidence.nativeTargetFingerprint === origin.nativeTargetFingerprint &&
+    ['max.outbound.v1.network_unavailable', 'max.outbound.v1.media_upload_unavailable'].includes(
+      evidence.sourceBranch,
+    )
   );
 }
 

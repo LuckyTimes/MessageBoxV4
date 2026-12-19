@@ -1,15 +1,14 @@
 import {
   AttachmentUploadControl,
   AttachmentUploadResponse,
-  MediaDeliveryParams,
-  MediaDeliveryQuery,
-  MediaDeliveryStateResponse,
   MessageBoxUuid,
   VoiceRecordingCancelRequest,
   VoiceRecordingParams,
   VoiceRecordingResponse,
 } from '@app/contracts';
-import type { MessageBoxHistoryAttachment } from '@app/contracts';
+import { bind, type BinaryRequest } from './bind';
+import { maxDocumentBytes, documentTypes } from './delivery';
+export { loadMedia, type MediaContent } from './delivery';
 import { HttpFailure, requestJson, requestMultipartJson, requestPrivateBlob } from '#shared/api';
 import type { PrivateBlob, PrivateBlobLimits } from '#shared/api';
 import type {
@@ -28,12 +27,6 @@ export function documentError(file: File, maximum: number): string | undefined {
   return undefined;
 }
 
-type MediaAccess = Pick<MediaContext, 'scope' | 'credentials'>;
-type BinaryRequest = MediaAccess & {
-  endpoint: string;
-  signal: AbortSignal;
-};
-
 export type MediaBinaryTransport = Readonly<{
   upload: (
     input: BinaryRequest & { kind: 'document' | 'voice'; body: FormData },
@@ -50,23 +43,9 @@ export const mediaHttpTransport: MediaBinaryTransport = {
   download: requestPrivateBlob,
 };
 
-const maxDocumentBytes = 52_428_800;
 const maxVoiceBytes = 20_971_520;
 const maxWhatsAppVoiceBytes = 16_777_216;
-const imageTypes = ['image/png', 'image/jpeg', 'image/webp', 'image/gif'];
-const audioTypes = ['audio/ogg', 'audio/wav'];
-const videoTypes = ['video/mp4', 'video/webm'];
-const documentTypes = ['application/octet-stream', 'application/pdf', 'text/plain'];
 const uploadTypes = [...documentTypes, 'image/png', 'image/jpeg'];
-const deliveryTypes: Record<MessageBoxHistoryAttachment['kind'], readonly string[]> = {
-  document: [...documentTypes, ...imageTypes, ...audioTypes, ...videoTypes],
-  image: imageTypes,
-  audio: audioTypes,
-  voice: ['audio/ogg'],
-  video: videoTypes,
-  sticker: ['image/png', 'image/webp', 'video/webm'],
-  unsupported: [],
-};
 export const documentAccept = uploadTypes.join(',');
 
 export function outgoingLimit(policy: OutgoingMediaPolicy, maximum = maxVoiceBytes): number {
@@ -92,23 +71,16 @@ export function mediaContextKey(context: MediaContext): string {
   ]);
 }
 
-export function mediaSendKey(context: MediaSendContext): string {
+export function mediaSendKey(context: VoiceComposeContext | MediaSendContext): string {
   return JSON.stringify([
     mediaContextKey(context),
     context.accountId,
-    context.accountGeneration,
+    'accountGeneration' in context ? context.accountGeneration : null,
     context.conversationId,
     context.sessionId,
     context.assignmentVersion,
-    context.provider,
+    'provider' in context ? context.provider : null,
   ]);
-}
-
-function bind(context: MediaAccess, endpoint: string, signal: AbortSignal): BinaryRequest {
-  const { scope, credentials } = context;
-  const current = AbortSignal.any([scope.signal, signal]);
-  current.throwIfAborted();
-  return { endpoint, scope, credentials, signal: current };
 }
 
 function voiceEndpoint(context: VoiceComposeContext): string {
@@ -165,76 +137,6 @@ export async function prepareDocumentUpload(
   )
     throw new HttpFailure('protocol');
   return { control, upload: upload.data };
-}
-
-interface MediaDelivery {
-  context: MediaContext;
-  attachment: MessageBoxHistoryAttachment;
-  messageId: string;
-  signal: AbortSignal;
-}
-
-function mediaEndpoint(input: MediaDelivery, suffix: string): string {
-  const { subjectId, attachmentId } = MediaDeliveryParams.parse({
-    subjectId: input.context.subjectId,
-    attachmentId: input.attachment.id,
-  });
-  const query = {
-    dialog_generation: String(input.context.generation),
-    message_id: input.messageId,
-  };
-  MediaDeliveryQuery.parse(query);
-  return `/v1/subjects/${subjectId}/attachments/${attachmentId}${suffix}?${new URLSearchParams(query).toString()}`;
-}
-
-export type MediaContent =
-  | { phase: 'ready'; blob: Blob; filename: string }
-  | {
-      phase: 'pending' | 'failed' | 'unsupported' | 'unavailable';
-      retryAt?: string | null;
-      terminal?: boolean;
-    };
-
-function safeDelivery(
-  contentTypes: readonly string[],
-  { blob, filename }: PrivateBlob,
-): MediaContent {
-  if (!blob.size || blob.size > maxDocumentBytes || !contentTypes.includes(blob.type))
-    return { phase: 'unsupported' };
-  const safeName = filename
-    ?.replace(/[\\/\p{Cc}]/gu, '_')
-    .trim()
-    .slice(0, 255);
-  return { phase: 'ready', blob, filename: safeName?.length ? safeName : 'Вложение' };
-}
-
-export async function loadMedia(
-  input: MediaDelivery,
-  transport: MediaBinaryTransport | null,
-): Promise<MediaContent> {
-  try {
-    const status = await requestJson({
-      ...bind(input.context, mediaEndpoint(input, ''), input.signal),
-      schema: MediaDeliveryStateResponse,
-    });
-    if (status.id !== input.attachment.id) throw new HttpFailure('protocol');
-    if (status.state !== 'available') return { phase: status.state, retryAt: status.retry_at };
-    if (!transport) return { phase: 'unavailable', terminal: true };
-    const contentTypes = deliveryTypes[input.attachment.kind];
-    if (!contentTypes.length) return { phase: 'unsupported' };
-    const request = bind(input.context, mediaEndpoint(input, '/content'), input.signal);
-    const content = await transport.download({
-      ...request,
-      contentTypes,
-      maxBytes: maxDocumentBytes,
-    });
-    request.signal.throwIfAborted();
-    return safeDelivery(contentTypes, content);
-  } catch (error) {
-    if (error instanceof HttpFailure && [401, 403, 404].includes(error.status ?? 0))
-      return { phase: 'unavailable', terminal: true };
-    return { phase: 'unavailable' };
-  }
 }
 
 export type Submission = Readonly<{

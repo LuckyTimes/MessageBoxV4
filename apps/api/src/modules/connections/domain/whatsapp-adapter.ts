@@ -148,7 +148,11 @@ export function whatsappMessageId(providerKey: string): string {
 
 export const maxWhatsAppCommunityChildren = 256;
 
-export function isWhatsAppCommunityId(id: unknown): id is string {
+export function isWhatsAppCommunityId(
+  id: unknown,
+  kind: 'group' | 'channel' = 'group',
+): id is string {
+  if (kind === 'channel') return typeof id === 'string' && /^[0-9]{1,22}@newsletter$/u.test(id);
   return typeof id === 'string' && id.length <= 128 && id.endsWith('@g.us') && groupJid.test(id);
 }
 
@@ -198,7 +202,7 @@ export type WhatsAppCommunityRoot = Readonly<{
 
 export type WhatsAppCommunityJoinedChild = Readonly<{
   id: string;
-  kind: 'group';
+  kind: 'group' | 'channel';
   title: string | null;
   link: Readonly<{ root: WhatsAppCommunityRoot; childId: string; membership: 'joined' }>;
 }>;

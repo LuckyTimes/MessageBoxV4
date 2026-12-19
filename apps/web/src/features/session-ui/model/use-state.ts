@@ -1,5 +1,5 @@
 import { useMutation, useQuery } from '@tanstack/react-query';
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useEffectEvent, useLayoutEffect, useRef, useState } from 'react';
 import type {
   MessageBoxChannelConsentResponse,
   MessageBoxSessionStateResponse,
@@ -10,37 +10,28 @@ import {
   isAccessDenied,
   isSessionBusy,
   isSessionConflict,
+  readDeletionPreview,
   readSessionOptions,
-  sendSessionIntent,
-  sessionContextKey,
-  sessionSubjectKey,
+  type DeletionOperation,
+  type SessionAction,
+  type SessionCommand,
+  type SessionChoice,
+  type SessionOptions,
+  type Completed,
 } from '../api/requests';
-import type {
-  SessionAction,
-  SessionChoice,
-  SessionContext,
-  SessionOptions,
-  Completed,
-} from '../api/requests';
+import type { SessionContext, SessionInvalidation, SessionReplyContext } from '../index';
 
-export type SessionInvalidation = 'changed' | 'conflict' | 'unknown' | 'access-lost';
-export type SessionReplyContext = Readonly<{
-  subjectId: string;
-  subjectVersion: number;
-  assignmentVersion: number;
-  dialogGeneration: number;
-  sessionId: string;
-  accountId: string;
-  conversationId: string;
-  consent: MessageBoxChannelConsentResponse | null;
-}>;
+import { useLifetime } from './use-session-attempt';
 
 type Invalidate = (reason: SessionInvalidation) => void;
 type Phase = Exclude<Completed, { kind: 'consent' }> | Readonly<{ kind: 'idle' | 'pending' }>;
-type ControlsInput = Readonly<{
+export type ControlsInput = Readonly<{
   context: SessionContext;
   contextKey: string;
   isLocked: boolean;
+  canExecute: boolean;
+  isRevoked: boolean;
+  execute: (command: SessionCommand) => Promise<Completed>;
   setLocked: (isLocked: boolean) => void;
   onInvalidate: Invalidate;
 }>;
@@ -54,12 +45,14 @@ type Controls = Readonly<{
   isUnknown: boolean;
   isLoading: boolean;
   error: unknown;
-  readConflict: boolean;
   retryRead: () => void;
   submit: (choice: SessionChoice) => void;
 }>;
-
-const commandTimeoutMs = 30_000;
+type PurgePreview = Readonly<{
+  preview: SessionOptions['deletion'];
+  isLoading: boolean;
+  retry: () => void;
+}>;
 const invalidationReasons: Partial<Record<Phase['kind'], SessionInvalidation>> = {
   changed: 'changed',
   conflict: 'conflict',
@@ -67,34 +60,31 @@ const invalidationReasons: Partial<Record<Phase['kind'], SessionInvalidation>> =
   unknown: 'unknown',
 };
 
-function useLifetime(scope: AbortSignal, isUnavailable: boolean) {
-  const lifetime = useRef<AbortSignal | null>(null);
-  const [isAborted, setAborted] = useState(scope.aborted);
-  useLayoutEffect(() => {
-    const controller = new AbortController();
-    const abort = () => {
-      controller.abort();
-      setAborted(true);
-    };
-    if (isUnavailable || scope.aborted) controller.abort();
-    lifetime.current = controller.signal;
-    scope.addEventListener('abort', abort, { once: true });
-    return () => {
-      controller.abort();
-      scope.removeEventListener('abort', abort);
-    };
-  }, [scope, isUnavailable]);
-  return { lifetime, isAborted };
+const refreshFeedback: Partial<Record<Controls['phase']['kind'], string>> = {
+  rejected: 'Команда отклонена. Обновите состояние.',
+  busy: 'Диалог занят. Перечитайте состояние и подтвердите действие заново.',
+  conflict: 'Диалог изменился. Обновите состояние и подтвердите действие заново.',
+};
+
+export function refreshMessage({
+  phase,
+  error,
+}: Pick<Controls, 'phase' | 'error'>): string | undefined {
+  const status = isSessionBusy(error) ? 'busy' : isSessionConflict(error) ? 'conflict' : phase.kind;
+  return refreshFeedback[status];
 }
 
-function useAttempt({ context, setLocked, onInvalidate }: ControlsInput, isUnavailable: boolean) {
+function useAttempt(
+  { context, execute, setLocked, onInvalidate }: ControlsInput,
+  isUnavailable: boolean,
+) {
   const { lifetime, isAborted } = useLifetime(context.scope.signal, isUnavailable);
   const [phase, setPhase] = useState<Phase>({ kind: 'idle' });
   const [consent, setConsent] = useState<MessageBoxChannelConsentResponse | null>(null);
   const submitted = useRef(false);
   const hasConsent = useRef(false);
-  const { mutateAsync, reset } = useMutation({
-    mutationFn: sendSessionIntent,
+  const { mutateAsync } = useMutation({
+    mutationFn: execute,
     retry: false,
     networkMode: 'always',
     gcTime: 0,
@@ -115,11 +105,10 @@ function useAttempt({ context, setLocked, onInvalidate }: ControlsInput, isUnava
       mutateAsync({
         context: { ...context, current },
         intent: freezeIntent(current, choice),
-        signal: AbortSignal.any([signal, AbortSignal.timeout(commandTimeoutMs)]),
+        signal: AbortSignal.any([signal, AbortSignal.timeout(30_000)]),
       }),
     );
     if (!isCurrent()) return;
-    reset();
     if (result.kind !== 'unknown') setLocked(false);
     if (result.kind === 'consent') {
       setConsent(result.consent);
@@ -137,13 +126,12 @@ function useAttempt({ context, setLocked, onInvalidate }: ControlsInput, isUnava
 }
 
 function useAccessLoss(lost: boolean, onInvalidate: Invalidate): void {
-  const notified = useRef(false);
+  const announce = useEffectEvent(() => {
+    onInvalidate('access-lost');
+  });
   useLayoutEffect(() => {
-    if (lost && !notified.current) {
-      notified.current = true;
-      onInvalidate('access-lost');
-    }
-  }, [lost, onInvalidate]);
+    if (lost) announce();
+  }, [lost]);
 }
 
 function selectAction(
@@ -161,7 +149,7 @@ function selectAction(
 
 function claimGroups(
   { current, targets }: SessionOptions['transfer'],
-  action: SessionAction | null,
+  action: ReturnType<typeof selectAction>,
 ) {
   if (current.current_group_id !== null || (action !== 'claim' && action !== 'resume')) return null;
   return current.claim_group_ids.map((id) => ({
@@ -195,7 +183,8 @@ function selectOptions(options: SessionOptions | null, context: SessionContext) 
     claimGroups: claimGroups(transfer, sessionAction),
     targets,
     candidate,
-    preview: deletion?.available_operations.includes('archive') && !isArchived ? deletion : null,
+    canPurge: deletion !== null,
+    preview: isArchived ? null : deletion,
     requiresConsent: sessionAction === 'end' && transfer.requires_ack,
   };
 }
@@ -221,29 +210,49 @@ function replyContext(
   };
 }
 
-function useOptions({ context, contextKey }: ControlsInput) {
-  return useQuery({
-    queryKey: ['session-controls', contextKey],
-    queryFn: ({ signal }) => readSessionOptions(context, signal),
-    enabled: !context.isStale && !context.scope.signal.aborted,
-    retry: (failureCount, error) => failureCount < 1 && isSessionBusy(error),
-    gcTime: 0,
-    networkMode: 'always',
-    refetchOnReconnect: false,
-    refetchOnWindowFocus: false,
-    refetchOnMount: 'always',
+const readPolicy = {
+  retry: (failureCount: number, error: unknown) => failureCount < 1 && isSessionBusy(error),
+  gcTime: 0,
+  networkMode: 'always',
+  refetchOnReconnect: false,
+  refetchOnWindowFocus: false,
+  refetchOnMount: 'always',
+} as const;
+
+export function usePurgePreview(
+  context: SessionContext,
+  enabled: boolean,
+  onInvalidate: Invalidate,
+): PurgePreview {
+  const query = useQuery({
+    ...readPolicy,
+    queryKey: [context.scope.identity, 'purge-preview', context.current, context.refreshVersion],
+    queryFn: ({ signal }) => readDeletionPreview(context, signal, 'purge'),
+    enabled,
   });
+  useAccessLoss(isAccessDenied(query.error), onInvalidate);
+  const stale = isSessionConflict(query.error) && !isSessionBusy(query.error);
+  return {
+    preview: enabled && query.isSuccess && !query.isFetching ? query.data : null,
+    isLoading: query.isFetching,
+    retry: stale ? onInvalidate.bind(null, 'conflict') : () => void query.refetch(),
+  };
 }
 
 export function useSessionControls(input: ControlsInput): Controls {
-  const { context, onInvalidate, isLocked } = input;
-  const query = useOptions(input);
-  const deniedRead = isAccessDenied(query.error);
+  const { context, contextKey, onInvalidate, isLocked, canExecute, isRevoked } = input;
+  const query = useQuery({
+    ...readPolicy,
+    queryKey: [context.scope.identity, 'session-controls', contextKey],
+    queryFn: ({ signal }) => readSessionOptions(context, signal),
+    enabled: !context.isStale,
+  });
+  const deniedRead = isRevoked || isAccessDenied(query.error);
   const { phase, consent, submit, isAborted } = useAttempt(input, deniedRead);
-  const isLost = isAborted || phase.kind === 'revoked' || deniedRead;
+  const isLost = isAborted || deniedRead || phase.kind === 'revoked';
   useAccessLoss(isLost, onInvalidate);
   const options = selectOptions(query.isSuccess && !query.isFetching ? query.data : null, context);
-  const canSubmit = options !== null && phase.kind === 'idle' && !isLocked;
+  const canSubmit = options !== null && phase.kind === 'idle' && canExecute;
   return {
     phase,
     options,
@@ -254,64 +263,26 @@ export function useSessionControls(input: ControlsInput): Controls {
     isUnknown: isLocked && phase.kind !== 'pending',
     isLoading: query.isFetching,
     error: query.error,
-    readConflict: context.isStale || isSessionConflict(query.error),
     retryRead: () => void query.refetch(),
-    submit: (choice) => {
-      if (canSubmit) void submit(options.current, choice);
+    submit: (choice: SessionChoice) => {
+      if (canSubmit && context.scope.canMutate?.() !== false) void submit(options.current, choice);
     },
   };
 }
 
-export type SessionConfirmation = 'transfer' | 'archive' | 'resume' | 'consent';
-
-function consentChoice(
-  current: MessageBoxSessionStateResponse,
-  channel: SessionContext['channel'],
-): SessionChoice | null {
-  const active = current.responsibility;
-  if (!channel || active?.state !== 'active') return null;
-  return { kind: 'consent', channel, sessionId: active.session_id };
-}
+export type SessionConfirmation = 'transfer' | DeletionOperation | 'resume' | 'consent';
 
 export function confirmedChoice(
-  modal: SessionConfirmation,
-  options: NonNullable<Controls['options']>,
+  modal: Exclude<SessionConfirmation, DeletionOperation>,
+  options: NonNullable<ReturnType<typeof selectOptions>>,
   channel: SessionContext['channel'],
   groupId: string,
 ): SessionChoice | null {
-  switch (modal) {
-    case 'transfer':
-      return { kind: 'transfer', groupId };
-    case 'resume':
-      return { kind: 'session', action: 'resume', ...(options.claimGroups ? { groupId } : {}) };
-    case 'archive':
-      return (
-        options.preview && { kind: 'archive', deletionVersion: options.preview.deletion_version }
-      );
-    case 'consent':
-      return options.candidate ? consentChoice(options.current, channel) : null;
-  }
-}
-
-export function useSessionInput(
-  context: SessionContext | null,
-  onInvalidate: Invalidate,
-): ControlsInput | null {
-  const [locked, setLocked] = useState<ReadonlySet<string>>(() => new Set());
-  if (!context) return null;
-  const key = sessionSubjectKey(context);
-  return {
-    context,
-    onInvalidate,
-    contextKey: sessionContextKey(context),
-    isLocked: locked.has(key),
-    setLocked: (value) => {
-      setLocked((previous) => {
-        const next = new Set(previous);
-        if (value) next.add(key);
-        else next.delete(key);
-        return next;
-      });
-    },
-  };
+  if (modal === 'transfer') return { kind: 'transfer', groupId };
+  if (modal === 'resume')
+    return { kind: 'session', action: 'resume', ...(options.claimGroups ? { groupId } : {}) };
+  const active = options.current.responsibility;
+  return options.candidate && channel && active?.state === 'active'
+    ? { kind: 'consent', channel, sessionId: active.session_id }
+    : null;
 }

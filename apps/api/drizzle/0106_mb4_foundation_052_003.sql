@@ -1,0 +1,1 @@
+ALTER TABLE "messaging"."inbound_streams" ADD COLUMN "history_observation" jsonb;

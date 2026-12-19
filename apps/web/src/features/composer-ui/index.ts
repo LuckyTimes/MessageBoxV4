@@ -1,4 +1,3 @@
-import { MessageBoxUuid } from '@app/contracts';
 import type {
   AttachmentUploadControl,
   AttachmentUploadResponse,
@@ -10,13 +9,25 @@ import type {
   MessageBoxSessionStateResponse,
 } from '@app/contracts';
 import { createElement, useState, useSyncExternalStore } from 'react';
-import type { ReactElement, ReactNode } from 'react';
+import type { ComponentType, ReactElement, ReactNode } from 'react';
 import type { AccessScope } from '#shared/api';
 import { State } from '#shared/ui';
 import type { DocumentPolicy, ConfirmedCommand, CommandLock, OriginalSend } from './api/requests';
-import { currentReply, useDrafts, type DraftBinding } from './model/scoped-state';
+import {
+  ownSession,
+  retryTarget,
+  currentReply,
+  useDrafts,
+  type useCabinetDrafts,
+  type DraftBinding,
+} from './model/scoped-state';
 import { View } from './ui/View';
-export { isOriginalSelection, sessionFence, useSendRecovery } from './model/scoped-state';
+export {
+  useCabinetDrafts,
+  isOriginalSelection,
+  sessionFence,
+  useSendRecovery,
+} from './model/scoped-state';
 type SubmitVoice = (voice: PreparedVoice) => Promise<boolean | undefined> | undefined;
 export type ComposerVoiceSlot = Readonly<{
   enabled: boolean;
@@ -36,6 +47,12 @@ export type ComposerAccess = Readonly<{
   session: Extract<MessageBoxLocalSessionResponse, { state: 'authenticated' }>;
 }>;
 
+export type ComposerWorkspaceAccess =
+  | ComposerAccess
+  | Readonly<{
+      scope: AccessScope & Required<Pick<AccessScope, 'cabinet'>>;
+      session: { principal: NonNullable<AccessScope['cabinet']>['principal']; csrfToken?: never };
+    }>;
 export type ComposerReplyContext = Readonly<{
   subjectId: string;
   subjectVersion: number;
@@ -79,7 +96,7 @@ export type ComposerRetryMessage = Pick<
 
 export type PrepareDocument = (
   input: Readonly<{
-    access: ComposerAccess;
+    access: ComposerWorkspaceAccess;
     reply: ComposerReplyContext;
     file: File;
     control: Readonly<AttachmentUploadControl>;
@@ -108,12 +125,14 @@ export type PreparedVoice = Readonly<{
   signal: AbortSignal;
 }>;
 export type ComposerViewProps = Readonly<{
-  access: ComposerAccess | null;
+  access: ComposerWorkspaceAccess | null;
   context: ComposerContext | null | undefined;
   subjectId?: string | null;
+  memory?: ReturnType<typeof useCabinetDrafts>;
   retryMessage?: ComposerRetryMessage | null;
   prepareDocument?: PrepareDocument;
   renderVoice?: (slot: ComposerVoiceSlot) => ReactElement;
+  documentPreview?: ComponentType<{ file: File; signal: AbortSignal }>;
   recovery: SendRecovery;
   canReadOriginal?: boolean;
   onConfirmed?: (command: ConfirmedCommand) => void;
@@ -124,6 +143,7 @@ export type EditorInput = Pick<
   ComposerViewProps,
   | 'prepareDocument'
   | 'renderVoice'
+  | 'documentPreview'
   | 'onConfirmed'
   | 'onInvalidate'
   | 'recovery'
@@ -131,7 +151,7 @@ export type EditorInput = Pick<
 > &
   DraftBinding &
   Readonly<{
-    access: ComposerAccess;
+    access: ComposerWorkspaceAccess;
     reply: ComposerContext['reply'];
     writeKey: string | null;
     sender: string;
@@ -145,35 +165,6 @@ export type EditorInput = Pick<
 
 function unavailable(): ReactElement {
   return createElement(State, { kind: 'empty', message: 'Ответ в этом диалоге недоступен.' });
-}
-
-function retryTarget(
-  access: ComposerAccess,
-  retryMessage: ComposerViewProps['retryMessage'],
-  reply: ComposerReplyContext | null,
-) {
-  if (!reply || !retryMessage || !MessageBoxUuid.safeParse(retryMessage.id).success) return null;
-  const {
-    id,
-    account,
-    author,
-    direction,
-    conversation_id: conversationId,
-    session_id: sessionId,
-    status,
-  } = retryMessage;
-  const sameChannel = account.id === reply.accountId && conversationId === reply.conversationId;
-  const sameActor = author.kind === 'user' && author.user_id === access.session.principal.userId;
-  return sameChannel && sameActor && direction === 'outbound' && sessionId === reply.sessionId
-    ? { id, status }
-    : null;
-}
-
-function ownSession(current: MessageBoxSessionStateResponse, access: ComposerAccess) {
-  const owner = current.responsibility;
-  return owner?.state === 'active' && owner.owner_user_id === access.session.principal.userId
-    ? owner
-    : null;
 }
 
 type Channel = NonNullable<ComposerContext['channel']>;
@@ -251,12 +242,13 @@ function ScopedComposer({
   retryMessage,
   subjectId,
   ...props
-}: Omit<ComposerViewProps, 'access'> & { access: ComposerAccess }): ReactElement {
+}: Omit<ComposerViewProps, 'access'> & { access: ComposerWorkspaceAccess }): ReactElement {
   const [lost, setLost] = useState(false);
-  const [locks] = useState(() => new Map<string, CommandLock>());
+  const memory = props.memory?.signal === access.scope.signal ? props.memory : undefined;
+  const [locks] = useState(() => memory?.locks ?? new Map<string, CommandLock>());
   const owner = context && ownSession(context.current, access);
   const reply = owner ? currentReply(context, owner.session_id) : null;
-  const draft = useDrafts({ context, subjectId, lost, reply });
+  const draft = useDrafts({ context, subjectId, lost, reply, memory });
   if (lost || !owner || !context.channel || (!reply && !context.isStale)) return unavailable();
   const { current, channel, refreshVersion } = context;
   const limits = outgoingLimits(channel, !!props.prepareDocument);

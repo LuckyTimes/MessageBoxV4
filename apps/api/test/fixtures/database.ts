@@ -41,7 +41,7 @@ export function createTestAdmissionRegistry(): TenantAdmissionRegistry {
   return admission;
 }
 
-import { admittedPolicyReceipt, isSuccessorPolicyBatch } from './user-policy-runtime-admission.mjs';
+import { admittedPolicyReceipt } from './user-policy-runtime-admission.mjs';
 
 const manifestSchema = z.object({
   marker: z.literal('messagebox-synthetic-database-v1'),
@@ -99,14 +99,18 @@ export async function openDatabaseFixture(
   schema: 'fixture_transaction' | 'fixture_tenant' | 'fixture_lifecycle' | 'generated',
 ): Promise<DatabaseFixture> {
   const { manifest, adminUrl, runtimeUrl } = await readManifest();
-  if (schema === 'generated' || isSuccessorPolicyBatch(manifest.generatedBatch))
-    await verifySuccessorManifest(manifest);
+  if (
+    schema === 'generated' ||
+    manifest.generatedBatch !== undefined ||
+    manifest.generatedReceiptSha256 !== undefined
+  )
+    await verifyGeneratedManifest(manifest);
   const admin = new Client({ connectionString: adminUrl.href });
   await admin.connect();
   const identity = await admin.query<{ name: string }>('SELECT current_database() AS name');
   if (identity.rows[0]?.name !== manifest.database) throw new Error('Fixture identity mismatch');
   if (schema === 'generated') {
-    await verifyGenerated(admin, manifest.generatedReceiptSha256);
+    await verifyGenerated(admin);
   } else {
     await prepareTables(admin, schema);
   }
@@ -177,7 +181,9 @@ async function readManifest(): Promise<{
   return { manifest, adminUrl, runtimeUrl };
 }
 
-async function verifySuccessorManifest(manifest: z.infer<typeof manifestSchema>): Promise<void> {
+async function verifyGeneratedManifest(manifest: z.infer<typeof manifestSchema>): Promise<void> {
+  if (!manifest.generatedBatch || !manifest.generatedReceiptSha256)
+    throw new Error('Generated migrations not admitted');
   const inventory = z
     .object({ batch: z.string() })
     .parse(
@@ -188,10 +194,8 @@ async function verifySuccessorManifest(manifest: z.infer<typeof manifestSchema>)
         ),
       ),
     );
-  if (!isSuccessorPolicyBatch(inventory.batch) && !isSuccessorPolicyBatch(manifest.generatedBatch))
-    return;
   if (manifest.generatedBatch !== inventory.batch)
-    throw new Error('Successor database requires an exact generated fixture');
+    throw new Error('Generated fixture batch does not match the inventory');
   const { manifest: admitted } = await admittedPolicyReceipt();
   if (
     admitted.generatedBatch !== manifest.generatedBatch ||
@@ -200,11 +204,10 @@ async function verifySuccessorManifest(manifest: z.infer<typeof manifestSchema>)
     admitted.runId !== manifest.runId ||
     admitted.generatedReceiptSha256 !== manifest.generatedReceiptSha256
   )
-    throw new Error('Successor database manifest changed during admission');
+    throw new Error('Generated database manifest changed during admission');
 }
 
-async function verifyGenerated(admin: Client, receipt: string | undefined): Promise<void> {
-  if (!receipt) throw new Error('Generated migrations not admitted');
+async function verifyGenerated(admin: Client): Promise<void> {
   const applied = await admin.query<{ installed: string | null }>(
     "SELECT to_regclass('drizzle.__drizzle_migrations')::text AS installed",
   );

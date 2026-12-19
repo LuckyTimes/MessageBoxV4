@@ -1,3 +1,4 @@
+import type { IntegrationMapping } from './integration-admin.js';
 import { DomainError } from '#shared/domain/domain-error';
 import type { CabinetLocalAuthority } from './cabinet-sso.js';
 export class DialogDenied extends DomainError {
@@ -52,6 +53,7 @@ export type DialogState = Readonly<{
   parentOrigin: string;
   subjectId: string;
   scopeRevision: number;
+  callMediaRevision?: number;
   codeHash: string;
   tokenHash: string | null;
   expiresAt: string;
@@ -59,6 +61,8 @@ export type DialogState = Readonly<{
   consumed: boolean;
   revoked: boolean;
   local: CabinetLocalAuthority;
+  // Absent before admission and on older grants, which must be relaunched.
+  accessConfigVersion?: number;
   sdkGrant?: DialogSdkGrant;
 }>;
 
@@ -71,7 +75,32 @@ export function assertDialogLive(
   if (kind !== 'launch' && state.consumed !== (kind !== 'code')) throw new DialogUnavailable();
 }
 
+/** Only a bearer for the same issued scope can use its server-side D05 grant. */
+export function assertDialogCallMedia(issued: DialogState, current: DialogState): void {
+  if (
+    !current.tokenHash ||
+    issued.tokenHash !== current.tokenHash ||
+    issued.callMediaRevision !== issued.scopeRevision ||
+    issued.id !== current.id ||
+    issued.subjectId !== current.subjectId ||
+    issued.scopeRevision !== current.scopeRevision ||
+    current.callMediaRevision !== current.scopeRevision
+  )
+    throw new DialogDenied();
+}
+
 export function assertDialogSdkBindingLive(grant: DialogSdkGrant | undefined): void {
   if (grant && (!grant.binding || Date.parse(grant.binding.expiresAt) <= Date.now()))
     throw new DialogUnavailable();
+}
+
+export function requireDialogMapping(mapping: IntegrationMapping | null, state: DialogState): void {
+  if (
+    !mapping?.enabled ||
+    mapping.deleted ||
+    mapping.revision !== state.mappingRevision ||
+    mapping.userId !== state.userId ||
+    mapping.subject !== state.subject
+  )
+    throw new DialogDenied();
 }

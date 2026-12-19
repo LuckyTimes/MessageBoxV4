@@ -61,21 +61,36 @@ const appModuleOutcomes = {
   appModuleDisabled: { health: 200, refused: 3, unchanged: true },
 } as const;
 const suite = z
-  .enum(['appmodule', 'control', 'delivery', 'owners'])
+  .enum(['appmodule', 'control', 'delivery', 'owners', 'cabinet'])
   .default('appmodule')
   .parse(process.env['MB4_053_REALTIME_SUITE']);
-const fixture =
-  suite === 'appmodule'
-    ? new URL(
-        '../../../../.cache/messagebox-v4/MB4-053/appmodule-http-control-wiring-20261128/appmodule-fixture.mjs',
-        import.meta.url,
-      )
-    : isolatedFixture;
+const fixture = {
+  appmodule: new URL(
+    '../../../../.cache/messagebox-v4/MB4-053/appmodule-http-control-wiring-20261128/appmodule-fixture.mjs',
+    import.meta.url,
+  ),
+  cabinet: new URL(
+    '../../../../.cache/messagebox-v4/MB4-053/cabinet-stock-http.mjs',
+    import.meta.url,
+  ),
+  control: isolatedFixture,
+  delivery: isolatedFixture,
+  owners: isolatedFixture,
+}[suite];
 const outcomes = {
   appmodule: appModuleOutcomes,
   control: controlOutcomes,
   delivery: deliveryOutcomes,
   owners: ownerOutcomes,
+  cabinet: {
+    stockCabinet: {
+      bound: true,
+      spentDenied: true,
+      drained: true,
+      oldTicketDenied: true,
+      resynced: true,
+    },
+  },
 }[suite];
 let cases: z.infer<typeof resultSchema>['cases'];
 

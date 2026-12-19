@@ -2,13 +2,20 @@ import { Injectable } from '@nestjs/common';
 import type { TransactionScope } from '#platform/database/transaction-scope';
 import { AttachmentsFacade } from './attachments.facade.js';
 import { AttachmentRepository } from './attachment-repository.js';
-import { AttachmentAvailabilityFacade } from './attachment-availability.facade.js';
-import { blocksAttachment } from '../domain/attachment-availability.js';
+import {
+  AttachmentAvailabilityFacade,
+  type AttachmentAvailabilityTarget,
+} from './attachment-availability.facade.js';
+import {
+  blocksAttachment,
+  type AttachmentAvailabilityMetadata,
+} from '../domain/attachment-availability.js';
 import {
   assertAttachmentRead,
   AttachmentUnavailableError,
   AttachmentStorageUnavailableError,
   type AttachmentReadAuthority,
+  type NativeStickerSource,
   type PrivateAttachmentBytes,
 } from '../domain/attachments.js';
 import {
@@ -51,15 +58,29 @@ export class MediaDelivery {
     }
     if (!authority.messageId || !authority.attachmentIds.includes(id))
       throw new AttachmentUnavailableError();
-    const value = await this.availability.describe(scope, {
+    const target = {
       id,
       subjectId: authority.subjectId,
       messageId: authority.messageId,
       generation: authority.generation,
-    });
-    if (blocksAttachment(value.provenance, authority.generation))
+    };
+    return this.describeAvailable(scope, target, authority.messageBinding?.sticker);
+  }
+
+  private async describeAvailable(
+    scope: TransactionScope,
+    target: AttachmentAvailabilityTarget,
+    source: NativeStickerSource | null | undefined,
+  ): Promise<MediaDeliveryState> {
+    const value = await this.availability.describe(scope, target);
+    if (blocksAttachment(value.provenance, target.generation))
       throw new AttachmentUnavailableError();
-    return { id, state: value.state, retry_at: value.retryAt };
+    const state = { id: target.id, state: value.state, retry_at: value.retryAt };
+    if (!source || !matchesSticker(source, value)) return state;
+    const content = await this.availability.read(scope, target);
+    if (content.sha256 !== value.sha256 || content.bytes.length !== source.bytes) return state;
+    const sticker = await this.representation.sticker(source.format, content);
+    return sticker ? { ...state, sticker } : state;
   }
   private async readContent(
     scope: TransactionScope,
@@ -85,6 +106,21 @@ export class MediaDelivery {
     assertDeliverySize(metadata.bytes ?? undefined);
     return this.availability.read(scope, target);
   }
+}
+
+function matchesSticker(
+  source: NativeStickerSource,
+  stored: AttachmentAvailabilityMetadata,
+): boolean {
+  const maxBytes = source.format === 'tgs' ? 65_536 : 1_048_576;
+  return (
+    stored.state === 'available' &&
+    source.attachmentId === stored.id &&
+    source.jobId === stored.jobId &&
+    source.bytes === stored.bytes &&
+    source.bytes > 0 &&
+    source.bytes <= maxBytes
+  );
 }
 
 function assertDeliverySize(bytes: number | undefined): void {

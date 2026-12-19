@@ -3,8 +3,9 @@ import type { QueryClient, QueryKey } from '@tanstack/react-query';
 import { useId, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
 import type { MessageBoxCurrentAccessResponse, MessageBoxDialogResponse } from '@app/contracts';
 import { HttpFailure } from '#shared/api';
-import { getInboxCatalog, getInboxClassification, listDialogs } from '../api/requests';
+import { getInboxClassification } from '../api/requests';
 import type { InboxAccess, InboxFilters } from '../api/requests';
+import { readDialogPage, readInboxCatalog } from './read-recovery';
 import { useSelection } from './use-selection';
 import type { InboxNavigation, SelectionChange } from './use-selection';
 
@@ -186,7 +187,7 @@ async function readPage(input: PageInput, cursor: string | null, signal: AbortSi
   const { lifetime } = input;
   try {
     return await guardedRead(lifetime, signal, () =>
-      listDialogs(lifetime.scope, input.filters, cursor, signal),
+      readDialogPage(lifetime.scope, input.filters, cursor, signal),
     );
   } catch (error) {
     if (isExpiredCursor(error) && !signal.aborted && !lifetime.scope.signal.aborted) {
@@ -246,7 +247,7 @@ function useCatalog(lifetime: Lifetime, prefix: QueryKey, classification: Classi
     queryKey: [...prefix, 'catalog'],
     enabled: classification.role === 'tenant_admin',
     queryFn: ({ signal }) =>
-      guardedRead(lifetime, signal, () => getInboxCatalog(lifetime.scope, signal)),
+      guardedRead(lifetime, signal, () => readInboxCatalog(lifetime.scope, signal)),
   });
   return {
     data: query.data,

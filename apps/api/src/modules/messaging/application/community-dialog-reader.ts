@@ -1,10 +1,19 @@
+import {
+  accountMatches,
+  communityPeerId,
+  communityPeerKind,
+  hasSubjectLock,
+  matchesState,
+  subjectLock,
+  validLookup,
+} from './community-dialog-binding.js';
+import { isDeepStrictEqual } from 'node:util';
 import { Injectable } from '@nestjs/common';
-import { MessageBoxUuid } from '@app/contracts';
 import { AccessReadFacade, type CheckedAccessReadPlan } from '#modules/access';
-import { ConnectionFacade, type ProviderAccount } from '#modules/connections';
+import { ConnectionFacade } from '#modules/connections';
 import { DomainError } from '#shared/domain/domain-error';
 import type { LockKey, LockMode, TransactionScope } from '#platform/database/transaction-scope';
-import { SessionStateReader, type SessionState } from './session-state.facade.js';
+import { SessionResourceUnavailableError, SessionStateReader } from './session-state.facade.js';
 
 type CommunityAccount = Readonly<{
   tenantId: string;
@@ -26,10 +35,15 @@ export type CommunityDialogLookup = Readonly<{
   readPlan: unknown;
   subjectScope: CommunitySubjectScope;
 }>;
+type ScopedCommunityLookup = Omit<CommunityDialogLookup, 'childId' | 'subjectScope'> &
+  Readonly<{ subjectScope: Extract<CommunitySubjectScope, { kind: 'dialog_iframe' }> }>;
+
 export type CommunityOpenTarget = Readonly<{
   account: CommunityAccount;
   sourceSubjectId: string;
-  childId: string;
+  destination: Readonly<
+    { kind: 'child'; peerId: string } | { kind: 'root'; peerId: string; generation: number }
+  >;
   readPlan: object;
 }>;
 
@@ -37,10 +51,19 @@ export interface CommunityOpenTargetAuthority {
   authorizeOpenTarget(
     scope: TransactionScope,
     evidence: object,
+    intent?: 'create_unassigned',
   ): Promise<CommunityOpenTarget | null>;
 }
 
-type CommunityLookup = CommunityDialogLookup | CommunityOpenTarget;
+export type CommunityOpenProjection = Pick<
+  CommunityOpenTarget,
+  'account' | 'readPlan' | 'sourceSubjectId'
+> &
+  Readonly<{ peers: readonly string[]; rootRevision: number | null }>;
+
+export type CommunityLookup = CommunityDialogLookup | CommunityOpenTarget;
+
+export { communityPeerId, communityPeerKind } from './community-dialog-binding.js';
 
 export type CommunityDialogRead = Readonly<{
   account: CommunityAccount;
@@ -48,18 +71,31 @@ export type CommunityDialogRead = Readonly<{
   subjectId: string;
   conversationId: string;
   dialogGeneration: number;
-  kind: 'group';
+  kind: 'group' | 'channel';
   archived: false;
 }>;
 
-/** Internal projection for an existing child. The workflow owns live root/joined authority. */
+/** Only the registered workflow can authorize an exact target outside the current subject. */
 export abstract class CommunityDialogReader {
+  abstract findScopedGroup(
+    scope: TransactionScope,
+    input: ScopedCommunityLookup,
+  ): Promise<CommunityDialogRead | null>;
+  abstract projectOpenTargets(
+    scope: TransactionScope,
+    input: CommunityOpenProjection,
+  ): Promise<readonly string[]>;
   abstract registerOpenTargetAuthority(authority: CommunityOpenTargetAuthority): void;
   abstract discoverOpenTargetLock(
     scope: TransactionScope,
     evidence: object,
   ): Promise<LockKey | null>;
   abstract findOpenTarget(
+    scope: TransactionScope,
+    evidence: object,
+  ): Promise<CommunityDialogRead | null>;
+
+  abstract openTarget(
     scope: TransactionScope,
     evidence: object,
   ): Promise<CommunityDialogRead | null>;
@@ -86,6 +122,18 @@ export type CommunityDialogCandidate = Readonly<{
 }>;
 
 export abstract class CommunityDialogQuery {
+  abstract findScopedGroupId(
+    scope: TransactionScope,
+    input: ScopedCommunityLookup,
+    facts: CheckedAccessReadPlan,
+  ): Promise<string | null>;
+  abstract findOpenPeers(
+    scope: TransactionScope,
+    input: CommunityOpenProjection,
+    facts: CheckedAccessReadPlan,
+  ): Promise<readonly string[]>;
+  abstract newSubjectId(input: CommunityOpenTarget): string;
+  abstract createUnassigned(scope: TransactionScope, input: CommunityOpenTarget): Promise<boolean>;
   abstract find(
     scope: TransactionScope,
     input: CommunityLookup,
@@ -111,68 +159,6 @@ function capture(input: CommunityDialogLookup): CommunityDialogLookup {
   };
 }
 
-function validLookup(scope: TransactionScope, input: CommunityLookup): boolean {
-  return (
-    input.account.tenantId === scope.tenantId &&
-    input.account.provider === 'whatsapp' &&
-    MessageBoxUuid.safeParse(input.account.accountId).success &&
-    input.childId.length <= 128 &&
-    input.childId.endsWith('@g.us') &&
-    /^[0-9]+(?:-[0-9]+)?@g\.us$/u.test(input.childId) &&
-    ('sourceSubjectId' in input
-      ? MessageBoxUuid.safeParse(input.sourceSubjectId).success
-      : input.subjectScope.kind !== 'dialog_iframe' ||
-        MessageBoxUuid.safeParse(input.subjectScope.subjectId).success)
-  );
-}
-
-function accountMatches(
-  expected: CommunityDialogLookup['account'],
-  current: ProviderAccount | null,
-): boolean {
-  return (
-    current?.id === expected.accountId &&
-    current.tenantId === expected.tenantId &&
-    current.provider === expected.provider &&
-    !current.archived &&
-    current.configVersion === expected.configVersion &&
-    current.resourceRevision === expected.resourceRevision &&
-    current.accountGeneration === expected.accountGeneration
-  );
-}
-
-function sameAuthority(before: CheckedAccessReadPlan, current: CheckedAccessReadPlan): boolean {
-  return (
-    before.actorUserId === current.actorUserId &&
-    before.isTenantAdmin === current.isTenantAdmin &&
-    before.lifecycleRevision === current.lifecycleRevision &&
-    before.authRevision === current.authRevision &&
-    before.membershipRevision === current.membershipRevision &&
-    before.credentialRevision === current.credentialRevision &&
-    before.accessRevision === current.accessRevision &&
-    before.configVersion === current.configVersion
-  );
-}
-
-function subjectLock(tenantId: string, subjectId: string): LockKey {
-  return {
-    rank: 30,
-    namespace: 'messaging-subject',
-    tenantId,
-    resourceId: subjectId,
-    mode: 'shared',
-  };
-}
-
-function matchesState(candidate: CommunityDialogCandidate, state: SessionState | null): boolean {
-  return (
-    state?.subject_id === candidate.subjectId &&
-    state.dialog_generation === candidate.generation &&
-    state.subject_version === candidate.version &&
-    state.assignment_version === candidate.assignmentVersion
-  );
-}
-
 @Injectable()
 export class CurrentCommunityDialogReader extends CommunityDialogReader {
   private openAuthority?: CommunityOpenTargetAuthority;
@@ -184,6 +170,36 @@ export class CurrentCommunityDialogReader extends CommunityDialogReader {
     private readonly dialogs: CommunityDialogQuery,
   ) {
     super();
+  }
+
+  async findScopedGroup(
+    scope: TransactionScope,
+    input: ScopedCommunityLookup,
+  ): Promise<CommunityDialogRead | null> {
+    const { subjectId } = input.subjectScope;
+    if (!hasSubjectLock(scope, subjectId, 'shared')) return null;
+    const before = await this.access.revalidate(scope, input.readPlan);
+    if (before.tenantId !== scope.tenantId || input.account.tenantId !== scope.tenantId)
+      return null;
+    if (!before.isTenantAdmin && !before.permittedAccountIds.includes(input.account.accountId))
+      return null;
+
+    const childId = await this.dialogs.findScopedGroupId(scope, input, before);
+    if (!childId) return null;
+    const dialog = await this.findAllowed(scope, { ...input, childId });
+    const after = await this.access.revalidate(scope, input.readPlan);
+    return dialog?.subjectId === subjectId && isDeepStrictEqual(before, after) ? dialog : null;
+  }
+
+  async projectOpenTargets(
+    scope: TransactionScope,
+    input: CommunityOpenProjection,
+  ): Promise<readonly string[]> {
+    const before = await this.authority(scope, input);
+    if (!before || input.peers.length === 0) return [];
+    const peers = await this.dialogs.findOpenPeers(scope, input, before);
+    const current = await this.authority(scope, input);
+    return isDeepStrictEqual(before, current) ? peers : [];
   }
 
   registerOpenTargetAuthority(authority: CommunityOpenTargetAuthority): void {
@@ -208,6 +224,24 @@ export class CurrentCommunityDialogReader extends CommunityDialogReader {
     return candidate;
   }
 
+  async openTarget(scope: TransactionScope, evidence: object): Promise<CommunityDialogRead | null> {
+    const existing = await this.findOpenTarget(scope, evidence);
+    if (existing) return existing;
+    const input = await this.openAuthority?.authorizeOpenTarget(
+      scope,
+      evidence,
+      'create_unassigned',
+    );
+    if (input?.destination.kind !== 'child' || !validLookup(scope, input)) return null;
+    if (!hasSubjectLock(scope, this.dialogs.newSubjectId(input), 'exclusive')) return null;
+    if (!(await this.dialogs.createUnassigned(scope, input))) return null;
+
+    // A failed post-write check must abort the creation even if the caller accepts an empty result.
+    const created = await this.findOpenTarget(scope, evidence);
+    if (!created) throw new SessionResourceUnavailableError();
+    return created;
+  }
+
   discoverSubjectLock(
     scope: TransactionScope,
     lookup: CommunityDialogLookup,
@@ -228,8 +262,11 @@ export class CurrentCommunityDialogReader extends CommunityDialogReader {
     if (!before) return null;
     const candidate = await this.dialogs.find(scope, input, before);
     const current = await this.authority(scope, input);
-    if (!candidate || !current || !sameAuthority(before, current)) return null;
-    return Object.freeze(subjectLock(scope.tenantId, candidate.subjectId));
+    if (!current || !isDeepStrictEqual(before, current)) return null;
+    if (candidate) return subjectLock(scope.tenantId, candidate.subjectId);
+    return 'destination' in input && input.destination.kind === 'child'
+      ? subjectLock(scope.tenantId, this.dialogs.newSubjectId(input))
+      : null;
   }
 
   private async find(
@@ -241,18 +278,18 @@ export class CurrentCommunityDialogReader extends CommunityDialogReader {
     const before = await this.authority(scope, input);
     if (!before) return null;
     const candidate = await this.dialogs.find(scope, input, before);
-    if (!candidate || !this.hasSubjectLock(scope, candidate.subjectId, mode)) return null;
+    if (!candidate || !hasSubjectLock(scope, candidate.subjectId, mode)) return null;
 
     try {
       const confirmed = await this.confirm(scope, input, candidate, before);
       if (!confirmed) return null;
       return Object.freeze({
         account: input.account,
-        childId: input.childId,
+        childId: communityPeerId(input),
         subjectId: candidate.subjectId,
         conversationId: candidate.conversationId,
         dialogGeneration: candidate.generation,
-        kind: 'group',
+        kind: communityPeerKind(communityPeerId(input)),
         archived: false,
       });
     } catch (error) {
@@ -275,24 +312,13 @@ export class CurrentCommunityDialogReader extends CommunityDialogReader {
       result?.conversationId === candidate.conversationId &&
       matchesState(result, state) &&
       current !== null &&
-      sameAuthority(before, current)
-    );
-  }
-
-  private hasSubjectLock(scope: TransactionScope, id: string, mode: LockMode): boolean {
-    return scope.locks.some(
-      (lock) =>
-        lock.rank === 30 &&
-        lock.namespace === 'messaging-subject' &&
-        lock.tenantId === scope.tenantId &&
-        lock.resourceId === id &&
-        (mode === 'shared' || lock.mode === 'exclusive'),
+      isDeepStrictEqual(before, current)
     );
   }
 
   private async authority(
     scope: TransactionScope,
-    input: CommunityLookup,
+    input: Pick<CommunityLookup, 'account' | 'readPlan'>,
   ): Promise<CheckedAccessReadPlan | null> {
     try {
       const account = await this.accounts.findCurrent(scope, input.account.accountId);

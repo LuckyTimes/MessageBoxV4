@@ -1,5 +1,8 @@
+import { CabinetSsoFacade } from '#modules/integrations';
+import { AppConfig } from '#platform/config/app-config';
+import { adminRead } from './cabinet-credentials.js';
 import { randomUUID } from 'node:crypto';
-import { Injectable } from '@nestjs/common';
+import { Inject, Injectable } from '@nestjs/common';
 import {
   LocalAuthenticationFacade,
   LocalCookieAuthenticationFacade,
@@ -14,6 +17,8 @@ import {
 
 @Injectable()
 export class ListTenantAuditUseCase {
+  @Inject(CabinetSsoFacade) private readonly cabinet: CabinetSsoFacade | null = null;
+  @Inject(AppConfig) private readonly config: AppConfig | null = null;
   constructor(
     private readonly cookies: LocalCookieAuthenticationFacade,
     private readonly authentication: LocalAuthenticationFacade,
@@ -22,8 +27,11 @@ export class ListTenantAuditUseCase {
   ) {}
   async execute(headers: LocalCookieHeaders, query: TenantAuditQuery): Promise<TenantAuditResult> {
     const input = Object.freeze({ ...query });
-    const proof = await this.cookies.verify(headers);
-    const binding = this.authentication.resolve(proof);
+    const full = headers.authorization === undefined
+      ? null
+      : await adminRead(headers, this.cabinet, this.config);
+    const proof = full?.proof ?? (await this.cookies.verify(headers));
+    const binding = full?.binding ?? this.authentication.resolve(proof);
     const result = await this.runner.run(
       {
         admission: proof,
@@ -38,7 +46,7 @@ export class ListTenantAuditUseCase {
           },
         ],
       },
-      (scope) => this.operation.execute(scope, proof, input),
+      (scope) => this.operation.execute(scope, full ?? proof, input),
     );
     return result;
   }

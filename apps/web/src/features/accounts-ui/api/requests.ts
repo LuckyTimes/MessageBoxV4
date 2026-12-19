@@ -3,7 +3,7 @@ import {
   MessageBoxConnectorLogQuery,
   MessageBoxCreateProviderAccountRequest,
   MessageBoxProviderAccountCatalogResponse,
-  MessageBoxProviderAccountHealthResponse,
+  MessageBoxProviderAccountHealthWithHistoryResponse,
   MessageBoxProviderAccountLifecycleRequest,
   MessageBoxProviderAccountResponse,
   MessageBoxProviderCapabilitiesResponse,
@@ -18,18 +18,16 @@ import {
   SubmitProviderAuthCodeRequest,
   SubmitProviderAuthPasswordRequest,
 } from '@app/contracts';
-import type {
-  MessageBoxCapabilityOperation,
-  MessageBoxLocalSessionResponse,
-  MessageBoxProvider,
-} from '@app/contracts';
+import type { MessageBoxLocalSessionResponse, MessageBoxProvider } from '@app/contracts';
 import { HttpFailure, requestJson } from '#shared/api';
 import type { AccessScope } from '#shared/api';
-import type { z } from 'zod';
+import { z } from 'zod';
 
 export type AccountsAccess = Readonly<{
   scope: AccessScope;
-  session: Extract<MessageBoxLocalSessionResponse, { state: 'authenticated' }>;
+  session:
+    | Extract<MessageBoxLocalSessionResponse, { state: 'authenticated' }>
+    | Readonly<{ principal: NonNullable<AccessScope['cabinet']>['principal']; csrfToken?: never }>;
 }>;
 
 export type AccountEdit =
@@ -65,7 +63,10 @@ function send<T>(
   return requestJson({
     scope: access.scope,
     signal: AbortSignal.any([signal, AbortSignal.timeout(15_000)]),
-    credentials: { mode: 'local', csrf: access.session.csrfToken },
+    credentials: access.scope.cabinet?.credentials() ?? {
+      mode: 'local',
+      csrf: access.session.csrfToken,
+    },
     endpoint,
     schema,
     ...write,
@@ -89,12 +90,23 @@ export async function readCatalog(
   return page;
 }
 
+const stopOutcome = z.strictObject({
+  state: z.enum(['unknown', 'unsupported', 'completed', 'no_pending', 'superseded']),
+});
+export async function retryStop(request: Request, id: string): Promise<boolean> {
+  const result = await send(request, accountPath(id) + '/stop-retry', stopOutcome, {
+    method: 'POST',
+    body: {},
+  });
+  return result.state === 'completed' || result.state === 'no_pending';
+}
+
 export async function readHealth(
   request: Request,
   { id, provider }: MessageBoxProviderAccountResponse,
-): Promise<MessageBoxProviderAccountHealthResponse> {
-  const path = accountPath(id) + '/health';
-  const health = await send(request, path, MessageBoxProviderAccountHealthResponse);
+): Promise<MessageBoxProviderAccountHealthWithHistoryResponse> {
+  const path = accountPath(id) + '/health?include=history';
+  const health = await send(request, path, MessageBoxProviderAccountHealthWithHistoryResponse);
   if (health.accountId !== id || health.provider !== provider) throw new HttpFailure('protocol');
   return health;
 }
@@ -258,69 +270,4 @@ export async function changeAuthorization(
   });
   if (!currentAttempt(result.state, state, action.kind)) throw new HttpFailure('protocol');
   return result;
-}
-
-function supportsAuth(
-  caps: MessageBoxProviderCapabilitiesResponse,
-  operation: MessageBoxCapabilityOperation,
-): boolean {
-  const fact = caps.facts.find(
-    (entry) =>
-      entry.operation === operation &&
-      entry.direction === 'not_applicable' &&
-      entry.chatKind === 'not_applicable',
-  );
-  if (fact?.support === true) return fact.readiness !== 'unavailable';
-  // The server cannot observe live support before the first connection.
-  const preConnection = caps.availability === 'unknown' || caps.availability === 'disconnected';
-  return (
-    preConnection &&
-    fact?.support === null &&
-    fact.presence === 'unobserved' &&
-    fact.preservationSupport === true
-  );
-}
-
-function credentialAction(
-  provider: MessageBoxProvider,
-  state: ProviderAuthStateResponse,
-  expired: boolean,
-): AuthAction['kind'] | null {
-  if (provider === 'whatsapp') return null;
-  if (!expired && state.attemptId) {
-    if (state.phase === 'waiting_code') return 'code';
-    if (state.phase === 'waiting_password') return 'password';
-  }
-  const canConfigure = ['credentials_required', 'idle', 'connected', 'error', 'expired'].includes(
-    state.phase,
-  );
-  return provider === 'telegram' && canConfigure ? 'credentials' : null;
-}
-
-function qrAction(state: ProviderAuthStateResponse, expired: boolean): AuthAction['kind'] | null {
-  if (state.phase === 'waiting_qr') return 'refresh';
-  if (['idle', 'credentials_required', 'error', 'expired'].includes(state.phase)) return 'start';
-  if (expired && ['waiting_code', 'waiting_password'].includes(state.phase)) return 'start';
-  return null;
-}
-
-export function allowedActions(
-  { account, auth: state, capabilities }: AccountDetails,
-  expired: boolean,
-): readonly AuthAction['kind'][] {
-  if (!state || !capabilities) return [];
-  const qr =
-    account.connected !== true && supportsAuth(capabilities, 'auth.qr')
-      ? qrAction(state, expired)
-      : null;
-  const credential = supportsAuth(capabilities, 'auth.credentials')
-    ? credentialAction(account.provider, state, expired)
-    : null;
-  const disconnected = state.phase === 'connected' && account.connected === false;
-  const recover = disconnected || ['uncertain', 'confirming', 'error'].includes(state.phase);
-  const recovery =
-    recover && supportsAuth(capabilities, 'account.saved_session_recovery')
-      ? ('recover' as const)
-      : null;
-  return [qr, credential, recovery].filter((action) => action !== null);
 }

@@ -1,45 +1,49 @@
 import { useLayoutEffect, useMemo, useSyncExternalStore } from 'react';
-import { HttpFailure } from '#shared/api';
 import {
-  canUseMicrophone,
-  allowsCallAction,
+  canOperate,
+  afterCommand,
+  emptyProjection,
+  allowsAction,
   needsMicrophone,
-  microphoneFailure,
+  nextCallRenewalAt,
   sameLease,
   sendCallCommand,
   requireCurrentRevision,
   isValidCallContext,
-  openCallMicrophone,
-  selectCall,
+  lostCallAccess,
+  readCalls,
+  type CallProjection,
   type Action,
   type CallBinding,
   type CallRecord,
   type Direction,
 } from '../api/requests';
 
-export type Snapshot = Readonly<{
-  call: CallRecord | null;
-  ready: boolean;
-  closed: boolean;
-  busy: 'mic' | 'command' | null;
-  uncertain: boolean;
-  notice: string;
-}>;
-interface Capture {
-  life: AbortController;
-  call: CallRecord;
-  setMuted?: (muted: boolean) => void;
-  renewAt?: number;
-}
+import {
+  canUseMicrophone,
+  openCallMicrophone,
+  microphoneFailure,
+  watchBrowser,
+  type Capture,
+} from './browser-call-audio';
+export type Snapshot = CallProjection &
+  Readonly<{
+    ready: boolean;
+    micMuted: boolean;
+    closed: boolean;
+    busy: 'mic' | 'command' | null;
+    uncertain: boolean;
+    notice: string;
+  }>;
 const initial: Snapshot = {
-  call: null,
+  ...emptyProjection,
   ready: false,
+  micMuted: false,
   closed: false,
   busy: null,
   uncertain: false,
   notice: '',
 };
-const pollMs = 2000;
 const renewMs = 5000;
 class CallConsole {
   private snapshot = initial;
@@ -48,11 +52,11 @@ class CallConsole {
   private pending: { controller: AbortController; mediaCall: CallRecord | undefined } | null = null;
   private capture: Capture | null = null;
   private uncertainRequest: { call: CallRecord | null } | null = null;
+  private restartPoll?: () => void;
   private cutoff: ReturnType<typeof setTimeout> | undefined;
   private renewal: ReturnType<typeof setTimeout> | undefined;
 
   private readonly binding: CallBinding;
-
   constructor(binding: CallBinding) {
     this.binding = binding;
   }
@@ -71,9 +75,7 @@ class CallConsole {
     this.uncertainRequest = null;
     this.publish(initial);
     const { scope, signal, context } = this.binding;
-    const close = () => {
-      this.close();
-    };
+    const close = this.close;
     scope.signal.addEventListener('abort', close, { signal: life.signal });
     signal.addEventListener('abort', close, { signal: life.signal });
     if (scope.signal.aborted || signal.aborted || !isValidCallContext(context)) close();
@@ -82,16 +84,7 @@ class CallConsole {
   }
 
   private watch(life: AbortController): void {
-    const poll = setInterval(this.refresh, pollMs);
-    life.signal.addEventListener(
-      'abort',
-      () => {
-        clearInterval(poll);
-      },
-      { once: true },
-    );
-    document.addEventListener('visibilitychange', this.checkCapture, { signal: life.signal });
-    window.addEventListener('focus', this.checkCapture, { signal: life.signal });
+    this.restartPoll = watchBrowser(life.signal, this.checkCapture, this.close, this.refresh);
     this.refresh();
   }
 
@@ -100,40 +93,38 @@ class CallConsole {
     for (const notify of this.listeners) notify();
   }
 
-  private close(): void {
+  private readonly close = (): void => {
     this.life?.abort();
+    this.uncertainRequest = null;
     this.pending = null;
     this.stopCapture();
     this.publish({ ...initial, closed: true });
-  }
+  };
 
   private isCurrent(): boolean {
-    return (
-      !!this.life &&
-      !this.life.signal.aborted &&
-      !this.binding.signal.aborted &&
-      !this.binding.scope.signal.aborted
-    );
+    const { scope, signal } = this.binding;
+    return this.life?.signal.aborted === false && !signal.aborted && !scope.signal.aborted;
   }
 
   private permits(direction: Direction): boolean {
-    return (
-      this.isCurrent() &&
-      this.binding.direct &&
-      this.binding.capabilities[direction] === 'supported' &&
-      this.binding.canControl()
-    );
+    return this.isCurrent() && canOperate(this.binding, this.snapshot, direction);
   }
 
   allows(action: Action, direction: Direction): boolean {
-    const { ready, busy, call, uncertain } = this.snapshot;
+    const { ready, busy, uncertain } = this.snapshot;
     if (!ready || busy || uncertain || !this.permits(direction)) return false;
     if (needsMicrophone(action) && !canUseMicrophone(this.binding.port)) return false;
-    return allowsCallAction(action, direction, call, this.binding.canAcquire);
+    if (action === 'mute' && this.binding.port.kind === 'local' && !this.capture) return false;
+    return allowsAction(this.binding, this.snapshot, action, direction);
   }
 
   run(expected: Snapshot, action: Action, direction: Direction): void {
     if (expected !== this.snapshot || !this.allows(action, direction)) return;
+    if (action === 'mute' && this.binding.port.kind === 'local') {
+      this.publish({ micMuted: !expected.micMuted });
+      this.checkCapture();
+      return;
+    }
     const call = action === 'prepare' ? null : expected.call;
     if (needsMicrophone(action) && call) {
       void this.requestMicrophone(action, call);
@@ -155,16 +146,20 @@ class CallConsole {
     this.publish({ busy: 'mic', notice: '' });
     this.checkCapture();
     try {
-      capture.setMuted = await openCallMicrophone({
+      capture.microphone = await openCallMicrophone({
         port,
         context,
         call,
         signal: capture.life.signal,
-        checkCurrent: this.checkCapture,
+        onGranted: () => {
+          capture.negotiating = port.kind === 'local';
+          this.checkCapture();
+        },
         onLost: () => {
           if (this.capture === capture) this.stopCapture('Микрофон или аудиоканал отключён.');
         },
       });
+      capture.negotiating = false;
       this.checkCapture();
       if (this.capture === capture) this.beginCommand(action, call.direction, call);
     } catch (error) {
@@ -186,7 +181,7 @@ class CallConsole {
       this.publish({ busy: null, uncertain: true });
     }
     if (this.snapshot.busy === 'mic') this.publish({ busy: null });
-    if (notice) this.publish({ notice });
+    this.publish({ micMuted: false, ...(notice && { notice }) });
   }
 
   private readonly checkCapture = (): void => {
@@ -211,7 +206,7 @@ class CallConsole {
       this.stopCapture('Доступ к микрофону закрыт.');
       return;
     }
-    capture.setMuted?.(!streaming || call.muted);
+    capture.microphone?.update(streaming, call.muted || this.snapshot.micMuted);
     clearTimeout(this.cutoff);
     this.cutoff = setTimeout(this.checkCapture, Date.parse(call.lease_expires_at) - Date.now());
     clearTimeout(this.renewal);
@@ -227,11 +222,10 @@ class CallConsole {
 
   readonly refresh = (): void => {
     this.checkCapture();
-    if (!this.isCurrent() || this.pending || !this.binding.direct) return;
-    const { context, port } = this.binding;
-    void this.exchange(async (signal) =>
-      selectCall(await port.read(context, signal), context, this.snapshot.call),
-    );
+    // Ticket and upgrade revalidate the session under the same lock as the list query.
+    if (!this.isCurrent() || this.pending || this.capture?.negotiating || !this.binding.direct)
+      return;
+    void this.exchange((signal) => readCalls(this.binding, this.snapshot.call, signal));
   };
 
   private beginCommand(
@@ -248,16 +242,19 @@ class CallConsole {
     void this.exchange(
       async (signal) => {
         const result = await sendCallCommand(port, context, { action, direction, call }, signal);
-        if (capture && this.capture === capture && mediaAction)
-          capture.renewAt = Date.now() + renewMs;
-        return result;
+        if (capture && this.capture === capture && mediaAction) {
+          if (action === 'renew') await capture.microphone?.renew?.(result, signal);
+          signal.throwIfAborted();
+          capture.renewAt = nextCallRenewalAt(result, renewMs);
+        }
+        return afterCommand(this.snapshot, result);
       },
       { call, mediaCall: mediaAction ? (call ?? undefined) : undefined },
     );
   }
 
   private async exchange(
-    request: (signal: AbortSignal) => Promise<CallRecord | null>,
+    request: (signal: AbortSignal) => Promise<CallProjection>,
     command?: { call: CallRecord | null; mediaCall: CallRecord | undefined },
   ): Promise<void> {
     const life = this.life;
@@ -272,37 +269,44 @@ class CallConsole {
       return !signal.aborted && this.isCurrent();
     };
     try {
-      const call = await request(signal);
-      requireCurrentRevision(call, this.snapshot.call);
-      if (complete()) this.accept(call, command !== undefined);
+      const result = await request(signal);
+      requireCurrentRevision(result.call, this.snapshot.call);
+      if (complete()) this.accept(result, command !== undefined);
     } catch (error) {
       if (complete()) this.failRequest(error, command);
     }
   }
 
-  private accept(call: CallRecord | null, wasCommand: boolean): void {
+  private accept(result: CallProjection, wasCommand: boolean): void {
+    const { call } = result;
     const before = this.uncertainRequest?.call;
     if (call && (call.id !== before?.id || call.revision > before.revision))
       this.uncertainRequest = null;
     this.publish({
-      call,
+      ...result,
       ready: true,
       uncertain: !!this.uncertainRequest || call?.state === 'unknown',
       ...(wasCommand ? { busy: null } : {}),
       ...(!this.snapshot.ready ? { notice: '' } : {}),
     });
     this.checkCapture();
+    this.scheduleList(result, wasCommand);
+  }
+
+  private scheduleList(result: CallProjection, wasCommand: boolean): void {
+    if (wasCommand && !result.views && this.binding.port.kind === 'local') this.restartPoll?.();
   }
 
   private failRequest(error: unknown, command: { call: CallRecord | null } | undefined): void {
-    const failure = error instanceof HttpFailure ? error : undefined;
-    if ([401, 403, 404].includes(failure?.status ?? 0) || failure?.code === 'SCOPE_CHANGED') {
+    if (lostCallAccess(error)) {
       this.close();
       return;
     }
     this.stopCapture();
     if (command) this.uncertainRequest = command;
     this.publish({
+      ...emptyProjection,
+      call: command?.call ?? null,
       ready: false,
       uncertain: !!this.uncertainRequest,
       busy: null,
@@ -311,13 +315,9 @@ class CallConsole {
   }
 }
 
-export function useCallConsole(binding: CallBinding): {
-  state: Snapshot;
-  controller: CallConsole;
-  canUseMicrophone: boolean;
-} {
+export function useCallConsole(binding: CallBinding): readonly [Snapshot, CallConsole] {
   const controller = useMemo(() => new CallConsole(binding), [binding]);
   useLayoutEffect(() => controller.mount(), [controller]);
   const state = useSyncExternalStore(controller.subscribe, controller.getSnapshot);
-  return { state, controller, canUseMicrophone: canUseMicrophone(binding.port) };
+  return [state, controller];
 }

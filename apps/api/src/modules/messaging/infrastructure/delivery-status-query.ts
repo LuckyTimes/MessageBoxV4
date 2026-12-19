@@ -20,6 +20,7 @@ import {
 } from './persistence/outgoing-command.table.js';
 import { subjects } from './persistence/subjects.table.js';
 import { messages } from './persistence/messages.table.js';
+import { deliveryDispatchOrigin } from './delivery-dispatch-origin.js';
 import { outgoingOutcomeStatement } from './outgoing-outcome-query.js';
 import {
   eligibleDeliveryRoute,
@@ -46,6 +47,8 @@ const attemptSchema = z.object({
   deliveryNote: z.enum(['delivery_unsupported', 'delivery_unverified']).nullable(),
 });
 const originSchema = z.object({
+  outboxId: z.uuid(),
+  originalSessionReference: z.string().nullable(),
   tenantId: z.uuid(),
   intentId: z.uuid(),
   messageId: z.uuid(),
@@ -67,11 +70,14 @@ const originSchema = z.object({
 });
 const deliverySchema = z.object({
   workerBudgetAvailable: z.boolean(),
+  initiationCount: counter,
+  preparedDispatch: z.unknown(),
   origin: originSchema,
   attempts: z.array(attemptSchema).min(1),
 });
 function originProjection(): SQL {
   return sql`jsonb_build_object(
+    'outboxId', ${outbox.id}, 'originalSessionReference', ${outbox.originalSessionReference},
     'tenantId', ${outbox.tenantId}, 'intentId', ${outbox.intentId},
     'messageId', ${outbox.messageId}, 'subjectId', ${outbox.subjectId},
     'accountId', ${outbox.accountId}, 'conversationId', ${outbox.conversationId},
@@ -103,7 +109,8 @@ export function deliveryStatusStatement(
     boundary: null,
     direction: 'older',
   });
-  return sql`select ${outbox.initiationCount}<5 AS "workerBudgetAvailable", ${originProjection()} as origin, ${attemptProjection()} as attempts
+  return sql`select ${outbox.initiationCount}<5 AS "workerBudgetAvailable", ${originProjection()} as origin, ${attemptProjection()} as attempts,
+    ${outbox.initiationCount}::float8 as "initiationCount", ${outbox.preparedDispatch} as "preparedDispatch"
     from ${outbox} inner join ${subjects}
       on ${subjects.tenantId} = ${outbox.tenantId} and ${subjects.id} = ${outbox.subjectId}
     where ${outbox.tenantId} = ${plan.tenantId}::uuid
@@ -121,14 +128,14 @@ export function originalDeliveryOutcomeStatement(
   plan: CheckedAccessReadPlan,
   query: OriginalDeliveryOutcomeQuery,
 ): SQL {
-  return sql`${outgoingOutcomeStatement(plan, query)}
+  return sql`${outgoingOutcomeStatement(plan, query, true)}
     and ${outbox.sessionId} = ${query.sessionId}::uuid
     and ${outbox.originalGroupId} = ${query.groupId}::uuid
     and ${outbox.subjectVersion} = ${query.origin.subjectVersion}
     and ${outbox.assignmentVersion} = ${query.assignmentVersion}
     and ${outbox.dialogGeneration} = ${query.dialogGeneration}
     and ${outbox.accountGeneration} = ${query.accountGeneration}
-    and (${outbox.originalCommandKey} is null or ${outbox.originalCommandKey} = ${query.clientKey})
+    and ${outbox.originalCommandKey} = ${query.clientKey}
     and ${messages.sessionId} = ${outbox.sessionId}
     and ${messages.historyGroupId} = ${outbox.originalGroupId}
     and ${messages.source} = 'local' and ${messages.direction} = 'outbound'`;
@@ -144,7 +151,7 @@ export function restoreDelivery(rows: readonly unknown[]): CurrentDelivery | nul
   if (rows.length !== 1) throw new DatabaseUnavailableError();
   const parsed = deliverySchema.safeParse(rows[0]);
   if (!parsed.success) throw new DatabaseUnavailableError();
-  const { origin, attempts: loaded } = parsed.data;
+  const { origin, attempts: loaded, preparedDispatch, initiationCount } = parsed.data;
   const initial = loaded.filter((attempt) => attempt.providerKey === origin.messageId);
   if (initial.length !== 1 || !initial[0]) throw new DatabaseUnavailableError();
   const projection = projectDelivery(
@@ -157,6 +164,12 @@ export function restoreDelivery(rows: readonly unknown[]): CurrentDelivery | nul
   );
   return Object.freeze({
     origin: Object.freeze(origin),
+    dispatchOrigin: deliveryDispatchOrigin({
+      origin,
+      attempts: loaded,
+      preparedDispatch,
+      initiationCount,
+    }),
     initialAttemptId: initial[0].id,
     attempts: Object.freeze(loaded.map((attempt) => Object.freeze(attempt))),
     projection: Object.freeze({

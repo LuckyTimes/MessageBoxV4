@@ -1,4 +1,7 @@
-import { Injectable } from '@nestjs/common';
+import { CabinetSsoFacade } from '#modules/integrations';
+import { AppConfig } from '#platform/config/app-config';
+import { adminRead, CabinetAdminDenied, type CabinetAdminSession } from './cabinet-credentials.js';
+import { Inject, Injectable } from '@nestjs/common';
 import type {
   MessageBoxCreateMembershipRequest,
   MessageBoxUpdateMembershipRequest,
@@ -20,6 +23,7 @@ type Route =
   | Readonly<{
       kind: 'ordinary';
       proof: object;
+      full?: CabinetAdminSession;
       binding: TrustedTenantBinding;
       command: MembershipHttpCommand;
     }>;
@@ -42,6 +46,8 @@ function snapshot(command: MembershipHttpCommand): MembershipHttpCommand {
 }
 @Injectable()
 export class MembershipMutationRouting {
+  @Inject(CabinetSsoFacade) private readonly cabinet: CabinetSsoFacade | null = null;
+  @Inject(AppConfig) private readonly config: AppConfig | null = null;
   constructor(
     private readonly cookies: LocalCookieAuthenticationFacade,
     private readonly authentication: LocalAuthenticationFacade,
@@ -54,6 +60,12 @@ export class MembershipMutationRouting {
   ): Promise<Route> {
     const command = snapshot(input);
     const transport = Object.freeze({ ...headers });
+    if (transport.authorization !== undefined) {
+      const full = await adminRead(transport, this.cabinet, this.config, true);
+      if (command.kind === 'update' && command.userId.toLowerCase() === full.binding.actorId)
+        throw new CabinetAdminDenied();
+      return { kind: 'ordinary', proof: full.proof, binding: full.binding, full, command };
+    }
     const proof = await this.cookies.verifyMutation(transport);
     const binding = this.authentication.resolve(proof);
     if (command.kind === 'update' && command.userId === binding.actorId) {

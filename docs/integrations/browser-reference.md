@@ -8,13 +8,12 @@ Use an HTTPS parent and a distinct exact HTTPS MessageBox origin, with any admit
 
 ## First-party UI example
 
-Point `launchUrl` at a fixed, same-origin SDK adapter on your backend. This example's host action `launch-dialog` must call MessageBox `sdk-launch` and retain the grant for `sdk-confirm`. The PHP sample in the server reference illustrates the separate standalone dialog and cabinet flows. Pass a CSRF token from the first-party page. `show` updates host UI from safe states, for example via `textContent`. Pass a confirmation adapter only after owning admission. Omit it until then to exercise the SDK's closed state without calling the loader.
+Point `launchUrl` at the fixed first-party POST endpoint running the PHP reference. Pass the session's CSRF token from the host page. The two host actions share this endpoint and session. The host chooses the dialog and signs the assertions. `show` updates the host UI from safe states, for example via `textContent`. [Server reference](server-reference.md#php-example)
 
 ```ts
 import {
   createMessageBox,
   type MessageBoxMountResult,
-  type MessageBoxOptions,
 } from '@messagebox/browser-sdk';
 
 export function dialogReference(options: {
@@ -22,20 +21,36 @@ export function dialogReference(options: {
   messageBoxOrigin: string;
   launchUrl: URL;
   csrf: string;
-  confirmDialogPeer?: MessageBoxOptions['confirmDialogPeer'];
   show: (state: 'loading' | 'closed' | MessageBoxMountResult['status']) => void;
 }) {
-  const { container, messageBoxOrigin, launchUrl, csrf, show, confirmDialogPeer } = options;
+  const { container, messageBoxOrigin, launchUrl, csrf, show } = options;
   if (launchUrl.origin !== window.location.origin || launchUrl.username || launchUrl.password) {
     throw new TypeError('A first-party launch endpoint is required');
   }
   const endpoint = launchUrl.href;
+  function post(body: Record<string, unknown>, signal: AbortSignal) {
+    return fetch(endpoint, {
+      method: 'POST',
+      credentials: 'same-origin',
+      cache: 'no-store',
+      redirect: 'error',
+      referrerPolicy: 'no-referrer',
+      signal,
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ...body, csrf }),
+    });
+  }
   let generation = 0;
   let disposed = false;
   const client = createMessageBox({
     container,
     origin: messageBoxOrigin,
-    ...(confirmDialogPeer ? { confirmDialogPeer } : {}),
+    async confirmDialogPeer(reference, correlation, signal) {
+      const response = await post({ action: 'confirm-sdk-dialog', reference, correlation }, signal);
+      if (response.status === 204) return true;
+      if ([400, 401, 403, 404, 409, 410].includes(response.status)) return false;
+      throw new Error('Confirmation outcome unknown');
+    },
     onEvent(event) {
       if (disposed || event.type === 'ready') return;
       show(event.type === 'error' ? 'frame_error' : event.type);
@@ -56,16 +71,7 @@ export function dialogReference(options: {
     openDialog: (dialog: string) =>
       run(() =>
         client.openDialog(async (signal) => {
-          const response = await fetch(endpoint, {
-            method: 'POST',
-            credentials: 'same-origin',
-            cache: 'no-store',
-            redirect: 'error',
-            referrerPolicy: 'no-referrer',
-            signal,
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ action: 'launch-dialog', csrf, dialog }),
-          });
+          const response = await post({ action: 'launch-sdk-dialog', dialog }, signal);
           if ([400, 401, 403].includes(response.status)) return undefined;
           if (response.status !== 201) throw new Error('Launch outcome unknown');
           const bootstrap: unknown = await response.json();
@@ -98,7 +104,7 @@ Catch construction errors in the host UI and show a configuration or environment
 
 ## Current runtime boundary
 
-The synthetic protocol peer exercises the package in Chromium with third-party cookies restricted and unrestricted. A separate synthetic run with the SDK 1.0.0 archive, HTTP v1 and event schema v1 verified the published dialog renderer and Page on Chromium 156.0.8078.80. A first-party fixture authorized issuance and bound the reference to the SDK instance, generation and request nonce. The published renderer and Page handled the one-use exchange and lifecycle events. The trusted host backend can issue the SDK grant and confirm the exact frame correlation with HTTP v1. Connect the application-supplied adapter to these routes through the authenticated host backend. Until an adapter is configured the SDK reports `peer_unavailable`. The cabinet frame and two-proof renewal remain outside the SDK 1.0.0 dialog profile. The ordinary first-party cabinet login stays available through its own entry point. In an unsupported browser, show the unavailable state without substituting an ambient credential. [Dialog SDK HTTP v1](server-reference.md#dialog-sdk-http-v1)
+The synthetic protocol peer exercises the package in Chromium with third-party cookies restricted and unrestricted. A separate synthetic run with the SDK 1.0.0 archive, HTTP v1 and event schema v1 verified the published dialog renderer and Page on Chromium 156.0.8078.80. The host issues through HTTP v1 `sdk-launch` and binds the reference, SDK instance, generation and nonce through `sdk-confirm`. The published renderer and Page handled the one-use exchange and lifecycle events. The trusted host backend can issue the SDK grant and confirm the exact frame correlation with HTTP v1. Connect the application-supplied adapter to these routes through the authenticated host backend. Until an adapter is configured the SDK reports `peer_unavailable`. The cabinet frame and two-proof renewal remain outside the SDK 1.0.0 dialog profile. The ordinary first-party cabinet login stays available through its own entry point. In an unsupported browser, show the unavailable state without substituting an ambient credential. [Dialog SDK HTTP v1](server-reference.md#dialog-sdk-http-v1)
 
 The launch code is carried by the existing one-use dialog navigation. Keep that URL out of telemetry. The renderer clears it before exchange. The SDK attaches no launch URL to the parent element and accepts no tokens, assertions or message data in lifecycle events.
 

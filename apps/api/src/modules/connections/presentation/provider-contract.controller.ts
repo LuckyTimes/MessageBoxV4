@@ -1,3 +1,4 @@
+import { CabinetRequestFacade } from '#modules/integrations';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import {
   BadRequestException,
@@ -50,10 +51,7 @@ export class ProviderContractController {
     if ((request.destroyed && !request.complete) || response.destroyed) abort();
     try {
       return await this.read.execute(
-        {
-          cookie: request.headers.cookie,
-          authorization: request.headers.authorization,
-        },
+        CabinetRequestFacade.headers(request),
         accountId,
         controller.signal,
       );

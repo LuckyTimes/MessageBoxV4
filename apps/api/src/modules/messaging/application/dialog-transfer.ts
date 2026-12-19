@@ -68,6 +68,17 @@ export abstract class TransferStateFacade {
 
   abstract execute(proof: unknown, subjectId: string): Promise<TransferState>;
 }
+export type DirectCallPeer = Readonly<{ kind: 'direct'; externalId: string }>;
+export type CallPeerRequest = ChannelSelection &
+  Partial<ConsentReference> &
+  (
+    | Readonly<{ direction: 'outgoing' }>
+    | Readonly<{
+        direction: 'incoming';
+        /** External conversation ID reported by the selected native account. */
+        observed: Readonly<{ tenantId: string; accountId: string; externalId: string }>;
+      }>
+  );
 /** Requires the caller's genuine T10 shared/T20 selected-account shared/T30 exclusive scope; never issues a dispatch permit. */
 export abstract class ChannelConsentFacade {
   abstract requireCurrent(
@@ -75,6 +86,17 @@ export abstract class ChannelConsentFacade {
     context: unknown,
     input: ChannelSelection & Partial<ConsentReference>,
   ): Promise<void>;
+  /** Read-only route, bound to an opaque Messaging reference in this scope. */
+  abstract requireCallReadTarget(
+    scope: TransactionScope,
+    reference: object,
+    selection: ChannelSelection,
+  ): Promise<DirectCallPeer>;
+  abstract requireCurrentCallPeer(
+    scope: TransactionScope,
+    context: unknown,
+    input: CallPeerRequest,
+  ): Promise<DirectCallPeer>;
 }
 export interface TransferRoute {
   readonly conversationId: string;
@@ -92,6 +114,10 @@ export abstract class DialogTransferRepository {
     subjectId: string,
     assignmentVersion: number,
   ): Promise<LoadedTransferData>;
+  abstract findDirectCallPeer(
+    scope: TransactionScope,
+    selection: ChannelSelection,
+  ): Promise<DirectCallPeer | null>;
   abstract stage(scope: TransactionScope, transition: SessionTransition): Promise<void>;
   abstract consent(
     scope: TransactionScope,

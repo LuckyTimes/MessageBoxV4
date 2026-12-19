@@ -12,7 +12,11 @@ import { AppConfig } from '#platform/config/app-config';
 import { CallDeniedError, CallUnavailableError } from '../domain/call-control.js';
 import type { CallMediaAccess } from './call-media.js';
 
-export type CallMediaHeaders = LocalMutationHeaders & Readonly<{ origin: string | undefined }>;
+export type CallMediaHeaders = LocalMutationHeaders &
+  Readonly<{
+    origin: string | undefined;
+    scopeRevision?: string | readonly string[] | undefined;
+  }>;
 
 @Injectable()
 export class CallMediaCabinetAdmission {
@@ -60,7 +64,8 @@ export class CallMediaCabinetAdmission {
   }
 
   requireOrigin(headers: CallMediaHeaders): string {
-    if (headers.authorization !== undefined) throw new UnauthorizedException();
+    if (headers.authorization !== undefined || headers.scopeRevision !== undefined)
+      throw new UnauthorizedException();
     const expected = this.config.localAuthPublicOrigin;
     if (!expected?.startsWith('https://')) throw new CallUnavailableError();
     if (headers.origin !== expected) throw new ForbiddenException();

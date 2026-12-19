@@ -1,7 +1,9 @@
-import type { ComponentProps } from 'react';
+import { useState, type ComponentProps } from 'react';
+import { useNavigate } from 'react-router';
 import { ContactBinding, ContactsView } from '#features/contacts-ui';
 import type { AuthenticatedLocalSession } from '#features/login-workspace-ui';
 import type { AccessScope } from '#shared/api';
+import { Button, Dialog } from '#shared/ui';
 
 interface PageProps {
   readonly session: AuthenticatedLocalSession;
@@ -49,12 +51,48 @@ function BindingSlot(props: BindingPageProps): React.JSX.Element | null {
   );
 }
 
-export function Page(props: PageProps | BindingPageProps): React.JSX.Element | null {
-  if ('mode' in props) return <BindingSlot {...props} />;
-  const { session, scope, onAccessLost } = props;
+function ContactsPage({ session, scope, onAccessLost }: PageProps): React.JSX.Element {
+  const navigate = useNavigate();
+  const [newTalk, setNewTalk] = useState(false);
+  const access = {
+    scope,
+    credentials: { mode: 'local', csrf: session.csrfToken } as const,
+    onAccessLost,
+  };
+  function openSubject(subjectId: string): void {
+    if (!scope.signal.aborted) void navigate('/messages/' + encodeURIComponent(subjectId));
+  }
   return (
     <ContactsView
-      access={{ scope, credentials: { mode: 'local', csrf: session.csrfToken }, onAccessLost }}
+      access={access}
+      onOpenSubject={openSubject}
+      newTalk={
+        <>
+          <Button
+            onClick={() => {
+              setNewTalk(true);
+            }}
+          >
+            Новый разговор
+          </Button>
+          <Dialog
+            open={newTalk}
+            title="Новый разговор"
+            onClose={() => {
+              setNewTalk(false);
+            }}
+          >
+            {newTalk && (
+              <ContactsView mode="new-talk" access={access} onOpenSubject={openSubject} />
+            )}
+          </Dialog>
+        </>
+      }
     />
   );
+}
+
+export function Page(props: PageProps | BindingPageProps): React.JSX.Element | null {
+  if ('mode' in props) return <BindingSlot {...props} />;
+  return <ContactsPage {...props} />;
 }

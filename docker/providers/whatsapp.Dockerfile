@@ -6,8 +6,10 @@ ENV GOOS=linux GOARCH=amd64 GOAMD64=v1 CGO_ENABLED=0 GOTOOLCHAIN=local \
     GOENV=off GOWORK=off GOPROXY=file:///proxy GOSUMDB=off GOVCS=*:off \
     GOFLAGS=-mod=readonly GOMAXPROCS=2 HOME=/tmp GOCACHE=/tmp/build-cache GOPATH=/tmp/go
 WORKDIR /src
-RUN --network=none install -d -m 0755 /runtime-dirs && \
+RUN --network=none chown 65532:65532 /src && install -d -m 0755 /runtime-dirs && \
     install -d -m 0700 -o 65532 -g 65532 /out /runtime-dirs/state /runtime-dirs/api
+COPY --chown=65532:65532 source/ /src/
+COPY --from=provider-files whatsapp-community/gateway.patch whatsapp-community/lookup.patch whatsapp-community/community_*.go whatsapp-community/resolve_current.go /community/
 COPY <<'GO' /tmp/whatsapp-entrypoint.go
 package main
 
@@ -73,15 +75,26 @@ func main() {
 	} {
 		os.Setenv(name, value)
 	}
+	// The inherited descriptor fences the writer even if the controller dies during startup.
+	if len(os.Args) == 1 {
+		fd, err := syscall.Open(state, syscall.O_RDONLY|syscall.O_DIRECTORY|syscall.O_NOFOLLOW, 0)
+		if err != nil || syscall.Flock(fd, syscall.LOCK_EX|syscall.LOCK_NB) != nil {
+			deny("state_busy")
+		}
+	}
 	if err := syscall.Exec("/whatsapp", append([]string{"/whatsapp"}, os.Args[1:]...), os.Environ()); err != nil {
 		deny("exec")
 	}
 }
 GO
 USER 65532:65532
-RUN --network=none --mount=type=bind,source=source,target=/src \
+RUN --network=none --mount=type=tmpfs,target=/tmp/compile \
     --mount=type=bind,source=proxy,target=/proxy \
     set -eu; \
+    export GOPATH=/tmp/compile/go GOCACHE=/tmp/compile/cache GOTMPDIR=/tmp/compile; \
+    git apply --whitespace=error /community/gateway.patch; \
+    git apply --whitespace=error /community/lookup.patch; \
+    cp /community/community_*.go /community/resolve_current.go .; \
     test "$(go env GOVERSION)" = go1.26.5; \
     echo 'MB4-102 build environment'; \
     go env -json GOVERSION GOOS GOARCH GOAMD64 CGO_ENABLED GOTOOLCHAIN GOENV GOWORK GOPROXY GOSUMDB GOFLAGS; \
@@ -104,12 +117,14 @@ RUN --network=none --mount=type=bind,source=source,target=/src \
 FROM scratch
 ARG SOURCE_DATE_EPOCH
 LABEL org.opencontainers.image.title="MessageBox WhatsApp runtime" \
+      org.opencontainers.image.version="MB4-131-cap108" \
       org.opencontainers.image.revision="c5148946340d06c9549ea3a539daab723c88fad5"
 COPY --from=build /out/whatsapp /out/whatsapp-entrypoint /
 COPY --from=build /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/ca-certificates.crt
 COPY --from=build /usr/local/go/LICENSE /usr/local/go/PATENTS /usr/share/doc/messagebox-whatsapp/go/
 COPY --from=build /usr/share/doc/ca-certificates/copyright /usr/share/doc/messagebox-whatsapp/ca-certificates/copyright
 COPY notices/ /usr/share/doc/messagebox-whatsapp/
+COPY --from=provider-files THIRD_PARTY_NOTICES.md /usr/share/doc/messagebox-whatsapp/runtime-notices.md
 COPY --from=build /runtime-dirs/ /
 USER 65532:65532
 STOPSIGNAL SIGTERM

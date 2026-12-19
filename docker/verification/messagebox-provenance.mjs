@@ -29,8 +29,14 @@ function imports(text, path) {
 }
 
 function sourceTarget(root, importer, name) {
-  if (name.startsWith('.')) return resolve(dirname(importer), name);
-  if (relative(root, importer).startsWith('apps/web/')) {
+  const webImporter = relative(root, importer).startsWith('apps/web/');
+  if (name.startsWith('.')) {
+    const workerUrl = '?worker&url';
+    const source =
+      webImporter && name.endsWith(workerUrl) ? name.slice(0, -workerUrl.length) : name;
+    return resolve(dirname(importer), source);
+  }
+  if (webImporter) {
     if (name.startsWith('/src/')) return resolve(root, 'apps/web', name.slice(1));
     if (/^#(shared|features|pages)\//.test(name))
       return resolve(root, 'apps/web/src', name.slice(1), 'index.ts');
@@ -132,6 +138,14 @@ export function provenanceSelfcheck() {
   assert.equal(
     sourceTarget('/workspace', '/workspace/apps/api/src/view.ts', '#shared/domain/error'),
     '/workspace/apps/api/src/shared/domain/error',
+  );
+  assert.equal(
+    sourceTarget('/workspace', '/workspace/apps/web/src/audio.ts', './pcm-worklet.ts?worker&url'),
+    '/workspace/apps/web/src/pcm-worklet.ts',
+  );
+  assert.equal(
+    sourceTarget('/workspace', '/workspace/apps/api/src/audio.ts', './pcm-worklet.ts?worker&url'),
+    '/workspace/apps/api/src/pcm-worklet.ts?worker&url',
   );
   assert.deepEqual(
     sourceImports('<script>import x from "/src/main.tsx";</script>', 'x.html').literals,

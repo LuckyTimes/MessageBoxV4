@@ -1,4 +1,15 @@
-import { Fragment, useState, type ReactElement, type ReactNode } from 'react';
+import type { MessageBoxHistoryAttachment } from '@app/contracts';
+import {
+  Fragment,
+  useCallback,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type ReactElement,
+  type ReactNode,
+} from 'react';
+import { HttpFailure } from '#shared/api';
+import { readDialogAttachment, retryBusyRead } from '../index';
 import type { DialogIframeModel, DialogProjection } from '../model/use-state';
 import styles from './View.module.css';
 
@@ -29,7 +40,7 @@ function statusMessage({ status, projection, transferNotice }: DialogIframeModel
 
 const transferMessages: Record<NonNullable<DialogIframeModel['transferNotice']>, string> = {
   pending: 'Передаём диалог…',
-  uncertain: 'Результат передачи пока не подтверждён. Проверяем состояние диалога.',
+  uncertain: 'Результат действия пока не подтверждён. Проверяем состояние диалога.',
   rejected: 'Сервер отклонил передачу.',
   transferred: 'Диалог передан.',
   revoked: 'Диалог передан. Ваш доступ к нему завершён.',
@@ -44,18 +55,15 @@ function TransferForm({
   const [readInProgress, setReadInProgress] = useState(false);
   const target = projection.transferTargets.find(({ id }) => id === selected);
 
+  function confirm() {
+    if (!target || disabled) return;
+    const started = projection.transfer(target.id);
+    setReadInProgress(!started);
+    if (started) setSelected('');
+  }
+
   return (
-    <form
-      className={styles['transfer']}
-      aria-label="Передача диалога"
-      onSubmit={(event) => {
-        event.preventDefault();
-        if (!target || disabled) return;
-        const started = projection.transfer(target.id);
-        setReadInProgress(!started);
-        if (started) setSelected('');
-      }}
-    >
+    <section className={styles['transfer']} aria-label="Передача диалога">
       <label className={styles['group']}>
         Группа для передачи
         <select
@@ -80,11 +88,11 @@ function TransferForm({
           завершиться.
         </p>
       )}
-      <button type="submit" disabled={!target || disabled}>
+      <button type="button" disabled={!target || disabled} onClick={confirm}>
         Подтвердить передачу
       </button>
       {readInProgress && <p role="status">Дождитесь проверки доступа и подтвердите передачу.</p>}
-    </form>
+    </section>
   );
 }
 
@@ -98,14 +106,14 @@ export function View({ model, renderDialog }: ViewProps): ReactElement {
       <p className={styles['status']} role="status">
         {transferNotice && transferNotice !== 'revoked' && transferMessages[transferNotice]}
       </p>
-      {status === 'stale' && (
+      {status === 'stale' && transferNotice !== 'pending' && (
         <button type="button" onClick={refresh}>
           Проверить доступ
         </button>
       )}
       {projection && (
         <Fragment key={projection.scope.accessScope.identity}>
-          {renderDialog(projection)}
+          {transferNotice !== 'pending' && renderDialog(projection)}
           {projection.transferTargets.length > 0 && (
             <TransferForm
               projection={projection}
@@ -115,5 +123,189 @@ export function View({ model, renderDialog }: ViewProps): ReactElement {
         </Fragment>
       )}
     </main>
+  );
+}
+
+export type DialogAttachmentProps = Readonly<{
+  projection: DialogProjection;
+  messageId: string;
+  attachment: MessageBoxHistoryAttachment;
+  recheck: (denied: boolean) => void;
+}>;
+
+type AttachmentState =
+  { kind: 'busy' | 'failed' } | { kind: 'ready'; url: string; name: string; mime: string };
+
+function useAttachmentLifetime(signal: AbortSignal) {
+  const request = useRef<AbortController | null>(null);
+  const objectUrl = useRef<string | null>(null);
+  const release = useCallback(() => {
+    request.current?.abort();
+    if (objectUrl.current) URL.revokeObjectURL(objectUrl.current);
+    request.current = null;
+    objectUrl.current = null;
+  }, []);
+  useLayoutEffect(() => {
+    signal.addEventListener('abort', release, { once: true });
+    return () => {
+      signal.removeEventListener('abort', release);
+      release();
+    };
+  }, [signal, release]);
+  return { request, objectUrl, release };
+}
+
+type AttachmentReader = Readonly<{
+  view: AttachmentState | null;
+  open: () => Promise<void>;
+  close: () => void;
+}>;
+
+export function useDialogAttachment({
+  projection,
+  messageId,
+  attachment,
+  recheck,
+}: DialogAttachmentProps): AttachmentReader {
+  const scopeSignal = projection.scope.accessScope.signal;
+  const [view, setView] = useState<AttachmentState | null>(null);
+  const { request: pendingRef, objectUrl: urlRef, release } = useAttachmentLifetime(scopeSignal);
+
+  async function open() {
+    if (pendingRef.current || scopeSignal.aborted) return;
+    const controller = new AbortController();
+    pendingRef.current = controller;
+    const signal = AbortSignal.any([controller.signal, scopeSignal]);
+    setView({ kind: 'busy' });
+    try {
+      const file = await retryBusyRead(
+        () => readDialogAttachment(projection, { messageId, attachment }, signal),
+        signal,
+      );
+      signal.throwIfAborted();
+      urlRef.current = URL.createObjectURL(file.blob);
+      setView({
+        kind: 'ready',
+        url: urlRef.current,
+        name: file.filename ?? 'Вложение',
+        mime: file.blob.type,
+      });
+    } catch (error) {
+      if (signal.aborted) return;
+      setView({ kind: 'failed' });
+      if (error instanceof HttpFailure && [401, 403, 409, 410].includes(error.status ?? 0))
+        recheck(error.status !== 409);
+    } finally {
+      if (pendingRef.current === controller) pendingRef.current = null;
+    }
+  }
+
+  return {
+    view,
+    open,
+    close: () => {
+      release();
+      setView(null);
+    },
+  };
+}
+
+function AttachmentPreview({ url, name, mime }: { url: string; name: string; mime: string }) {
+  if (mime.startsWith('image/')) return <img src={url} alt={name} />;
+  if (mime.startsWith('audio/'))
+    return <audio aria-label={name} src={url} controls preload="metadata" />;
+  if (mime.startsWith('video/'))
+    return <video aria-label={name} src={url} controls playsInline preload="metadata" />;
+  return null;
+}
+
+export function DialogAttachment(props: DialogAttachmentProps): ReactElement {
+  const { view, open, close } = useDialogAttachment(props);
+  return (
+    <div data-dialog-attachment="">
+      {view?.kind === 'ready' ? (
+        <>
+          <AttachmentPreview {...view} />
+          <a href={view.url} download={view.name}>
+            Скачать вложение
+          </a>
+          <button type="button" onClick={close}>
+            Закрыть вложение
+          </button>
+        </>
+      ) : (
+        <>
+          <button type="button" onClick={() => void open()} disabled={view?.kind === 'busy'}>
+            {view?.kind === 'busy' ? 'Загружаем вложение…' : 'Открыть вложение'}
+          </button>
+          {view?.kind === 'failed' && <p role="status">Вложение недоступно.</p>}
+        </>
+      )}
+    </div>
+  );
+}
+
+type BindControls = Readonly<{
+  query: string | null;
+  search: (text: string) => void;
+  disabled: boolean;
+  status: string;
+  selected: string;
+  select: (id: string) => void;
+  targets: readonly { contactId: string; displayName: string }[];
+  loadMore?: () => void;
+  bind: () => void;
+}>;
+
+function TargetPicker({ targets, selected, select, bind, loadMore }: BindControls) {
+  function choose(event: React.ChangeEvent<HTMLSelectElement>) {
+    select(event.currentTarget.value);
+  }
+  return (
+    <>
+      <select aria-label="Целевой контакт" value={selected} onChange={choose}>
+        <option value="">Выберите контакт</option>
+        {targets.map(({ contactId, displayName }) => (
+          <option key={contactId} value={contactId}>
+            {displayName}
+          </option>
+        ))}
+      </select>
+      {loadMore && (
+        <button type="button" onClick={loadMore}>
+          Загрузить ещё контакты
+        </button>
+      )}
+      <button type="button" disabled={!selected} onClick={bind}>
+        Привязать выбранный контакт
+      </button>
+    </>
+  );
+}
+
+export function ScopedBind(props: BindControls): ReactElement {
+  const [text, setText] = useState('');
+  function update(event: React.ChangeEvent<HTMLInputElement>) {
+    setText(event.currentTarget.value);
+    props.select('');
+  }
+  function search() {
+    props.search(text);
+  }
+  return (
+    <fieldset disabled={props.disabled} aria-label="Привязка диалога">
+      <input
+        aria-label="Поиск контактов"
+        type="search"
+        value={text}
+        maxLength={128}
+        onChange={update}
+      />
+      <button type="button" onClick={search}>
+        Найти контакты
+      </button>
+      {props.status && <p role="status">{props.status}</p>}
+      {props.query === text && props.targets.length > 0 && <TargetPicker {...props} />}
+    </fieldset>
   );
 }

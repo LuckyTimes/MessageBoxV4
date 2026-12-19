@@ -1,0 +1,175 @@
+{
+  "producer": "MB4-080",
+  "consumer": "MB4-074",
+  "status": "ACCEPTED_REPRODUCTION",
+  "recordedAt": "2026-12-12T05:01:16.897500+00:00",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "producerReceipt": {
+    "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-080-orca-20261212-7faa64eebe34.json",
+    "sha256": "7faa64eebe340dea8c13231b2fd261124a141f62011d9bfbff97731c5040bb3f"
+  },
+  "priorTaskAcceptance": {
+    "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-074-scoped-draft-and-document-metadata-correction-20261129.json",
+    "sha256": "bddec5bf6d21ebb56123c27537e602bff21578ae7bb1bfc6e9d2103720e2fb97"
+  },
+  "exactSourceBaseline": [
+    {
+      "path": "prog/apps/web/src/features/composer-ui/model/scoped-state.ts",
+      "sha256": "363ae0c25e69b670754d9583bd22d141b91ab1c0711b1a00cf1b0df2be128ad5"
+    },
+    {
+      "path": "prog/apps/web/src/features/composer-ui/model/scoped-state.spec.tsx",
+      "sha256": "776a2560c1df803f3a9798d261e76cf2750d172a5a13ee752886d9f3a7e47542"
+    },
+    {
+      "path": "prog/apps/web/src/features/composer-ui/model/use-draft-selection.ts",
+      "sha256": "2714fff4a941d914eef104fc35821da3dbb398b0dafcefcb4c4dd6d8cfce5603"
+    },
+    {
+      "path": "prog/apps/web/src/pages/composer-ui/outbound-policy.ts",
+      "sha256": "bb951a0c7cd3ab57ecbb9fdcdf9e58f6e025ec1d2a189896de91e2fc8fdcc279"
+    }
+  ],
+  "reproductions": [
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-080/d05/narrow3/browser/cases.json",
+      "sha256": "07cc228e13908004c9febe41d9e40ad21fc375243518b3959ec3c7a517364e19"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-080/d05/final320/browser/cases.json",
+      "sha256": "4e0d2343b6caeb4b283afcd09a27e76fa6707d44b8a75f79a9eeb81a73b681c7"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-080/d05/scoped320/browser/cases.json",
+      "sha256": "ad2a974b68a5b41aaacc0915ee397056c89ad13234bd36329362daab42fc9198"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-080/d05/d05-cabinet.spec.ts",
+      "sha256": "5f9983b45089b1bcc1030fbda05557b4dcca34261721f9f0cdcfc07560e9cabf"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-080/replay.sh",
+      "sha256": "23a67df6fc1d3bfb96e746c0b58419d88b5499b09ad613f96339cecd6d5610fb"
+    }
+  ],
+  "observations": {
+    "lostDraft": {
+      "case": "K80-2-d05",
+      "route": "/messages/:subject?channel=:account",
+      "role": "tenant_admin",
+      "tenant": "A",
+      "provider": "telegram",
+      "chatKind": "direct",
+      "viewport": [
+        320,
+        900
+      ],
+      "sessionState": "own active",
+      "transport": "serialized loopback HTTP; actual broker WSS",
+      "before": {
+        "draft": {
+          "matchingText": true,
+          "selection": [
+            0,
+            2
+          ]
+        },
+        "scroll": 2624,
+        "maxScroll": 17233,
+        "offset": -135
+      },
+      "after": {
+        "draft": {
+          "matchingText": false,
+          "selection": [
+            0,
+            0
+          ]
+        },
+        "scroll": 2270,
+        "maxScroll": 17023,
+        "offset": -136,
+        "sameAnchor": true,
+        "sameScope": true,
+        "snapshotReads": 1,
+        "hints": 1,
+        "historyHttp": 200,
+        "mutationPosts": 0
+      },
+      "status": "FAIL",
+      "policyStatuses": [
+        200,
+        200
+      ]
+    },
+    "safeManual": {
+      "case": "K80-2-manual",
+      "route": "/messages/:subject?channel=:account",
+      "role": "tenant_admin",
+      "tenant": "A",
+      "provider": "telegram",
+      "chatKind": "direct",
+      "viewport": [
+        320,
+        900
+      ],
+      "sessionState": "own active",
+      "transport": "serialized loopback HTTP; actual broker WSS",
+      "before": {
+        "draft": {
+          "matchingText": true,
+          "selection": [
+            0,
+            2
+          ]
+        },
+        "scroll": 2624,
+        "maxScroll": 17233,
+        "offset": -135,
+        "accessRevision": 1
+      },
+      "after": {
+        "draft": {
+          "matchingText": true,
+          "selection": [
+            0,
+            2
+          ]
+        },
+        "scroll": 2624,
+        "maxScroll": 17233,
+        "offset": -135,
+        "sameAnchor": true,
+        "sameScope": true,
+        "snapshotReads": 1,
+        "hints": 0,
+        "historyHttp": 200,
+        "accessRevision": 1,
+        "editorReady": true,
+        "mutationPosts": 0
+      },
+      "status": "PASS"
+    },
+    "logout": {
+      "case": "K80-2-scope",
+      "route": "/messages/:subject?channel=:account",
+      "role": "tenant_admin",
+      "tenant": "B",
+      "provider": "telegram",
+      "chatKind": "direct",
+      "viewport": [
+        320,
+        900
+      ],
+      "logoutHttp": 200,
+      "oldHistoryHttp": 401,
+      "masked": true,
+      "reentryManualRefresh": true,
+      "status": "PASS",
+      "differentCabinetSession": true,
+      "emptyAfterLogin": true
+    }
+  },
+  "caveat": "Повтор scoped320 получил outbound-policy 409. Для причинного вывода отдельно фиксируются доступность редактора и current scope до и после."
+}

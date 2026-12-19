@@ -29,8 +29,9 @@ export class CreateContactOperation {
     scope: TransactionScope,
     proof: unknown,
     input: StagedContactInput,
+    kind: 'local_cookie' | 'full_iframe' = 'local_cookie',
   ): Promise<ContactSnapshot> {
-    const context = await this.access.resolveCurrentContext(scope, { kind: 'local_cookie', proof });
+    const context = await this.access.resolveCurrentContext(scope, { kind, proof });
     const grant = await this.groups.authorize(scope, context, input);
     return this.save(scope, input, grant);
   }

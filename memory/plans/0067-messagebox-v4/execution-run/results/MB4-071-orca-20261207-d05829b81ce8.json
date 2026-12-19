@@ -1,0 +1,368 @@
+{
+  "task": "MB4-071",
+  "attempt": "operator-discovery-recheck",
+  "status": "BLOCKED",
+  "executorOutcome": "BLOCKED",
+  "taskDone": false,
+  "recordedAt": "2026-12-07T11:44:04.170864+00:00",
+  "host": "vladimir-CompName",
+  "sshHost": "taskstree-local",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "progCwd": "/home/vladimir/Documents/MessageBoxV4+/prog",
+  "shell": "/bin/sh",
+  "login": false,
+  "revision": "650b7b3c1634d75040f141d16178dd0c9e25e6ac",
+  "receiptPath": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-071/retry-operator-discovery-20261207/MB4-071-final.json",
+  "previousReceipt": {
+    "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-071/closeout-20261207/MB4-071-final.json",
+    "bytes": 38784,
+    "sha256": "4bdaeb8c862c4835310473098e56ccc365b9954116130358350b02a1e1b22030"
+  },
+  "productPathsWrittenThisAttempt": [],
+  "existingProductChangesVerified": [
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/apps/web/src/features/contacts-ui/api/requests.ts",
+      "sha256": "a2ff3b98da17f970e80d73ae34238cefc4b49f1ebd849bc67e93dbddd8e4b6b8",
+      "bytes": 11243
+    },
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/apps/web/src/features/contacts-ui/model/use-state.ts",
+      "sha256": "a9b0a7fe4b71c2e185ba05e44b2b25c8c0daf3a2ee498c51d72f445c061e23be",
+      "bytes": 8839
+    },
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/apps/web/src/features/contacts-ui/ui/View.tsx",
+      "sha256": "998e452e92d41aa9643b2ddb19f224da7033286f7ca863afad228c8fa1485232",
+      "bytes": 9446
+    },
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/apps/web/src/features/contacts-ui/ui/View.module.css",
+      "sha256": "a7f1b583dddd55dc6ff9a949d9d9712c84805a12c57b6a089c41335a44066ebb",
+      "bytes": 1426
+    },
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/apps/web/src/pages/contacts-ui/Page.tsx",
+      "sha256": "3a835a852d14687cad654bf4b7264edb88efe45fb47121174461dbf2ac95bb1f",
+      "bytes": 3374
+    }
+  ],
+  "existingPatch": {
+    "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-071/closeout-20261207/published.patch",
+    "bytes": 21501,
+    "sha256": "0a232c470ae7b7dd26584ab52eef68ef4d8ed738930612dd27f9e0b1945ce0f6"
+  },
+  "sharedCoordinationFilesUpdated": false,
+  "result": "В опубликованном наборе API PROG нет безопасной операторской проекции аккаунтов и способов поиска для New Talk. Принимаемые сервером полномочия Resolve не расширяют административные маршруты чтения.",
+  "surfaceAudit": [
+    {
+      "read": "GET /api/v1/access/current; GET /api/v1/cabinet-sso/current",
+      "finding": "Один строгий DTO: роль, группы, sendPolicy и ревизии. inherit не перечисляет аккаунты. selected содержит настройку выбора до пересечения с account groups, состоянием аккаунта и возможностями текущего коннектора. Сопоставление этих данных в браузере неполно.",
+      "sources": [
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/packages/contracts/src/messagebox/access-policy.ts",
+          "bytes": 612,
+          "sha256": "5638d6da87fe01dd35cf55cdb68e5a4745fb95867224b6d884ec46e372826b44"
+        },
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/apps/api/src/modules/access/infrastructure/access-policy-adapter.ts",
+          "bytes": 7024,
+          "sha256": "cc5de93ec20b21a5d731261b80bca63680b62280427b26ad4eb1ebdb8e9f5382"
+        },
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/apps/api/src/modules/access/infrastructure/groups-policy-adapter.ts",
+          "bytes": 6188,
+          "sha256": "dc1e346ad0742e4e54724401811397f570424ee9ab31a1cdc8b6900b1f251272"
+        },
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/apps/api/src/modules/integration-entrypoints/presentation/cabinet-sso.controller.ts",
+          "bytes": 3462,
+          "sha256": "6248cc778a92cf46b174269a82f60d15cb25609685c5b45cbc55b3a69d7c5191"
+        }
+      ]
+    },
+    {
+      "read": "GET /api/v1/provider-accounts; GET /api/v1/provider-accounts/:accountId/capabilities",
+      "finding": "Оба чтения ограничены tenant_admin. Реальный manager получил 403 по каждому маршруту в предыдущем прогоне, а общий предикат роли исключает supervisor. Прямой вызов по ID из selected не даёт прав.",
+      "sources": [
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/apps/api/src/modules/connections/infrastructure/provider-accounts-adapter.ts",
+          "bytes": 6656,
+          "sha256": "1b339cd528170f502544e44aa199c66763f76275e433230e4ebed0d68da3a818"
+        },
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/apps/api/src/modules/connections/infrastructure/provider-capabilities.facade.ts",
+          "bytes": 6092,
+          "sha256": "a80865b540723b592ce6033cd1711b83be06bcdbd6d596887b8561dcc3df4cb7"
+        }
+      ],
+      "runtimeEvidence": [
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-071/closeout-20261207/api-proof/cache/messagebox-v4/MB4-071/roles-provider-account-administration/results.json",
+          "sha256": "bb9ccf60d954fcf0a3aee675b5f86bcdb1b974b0b3793ff1e986a2d0a15cc848",
+          "bytes": 4174
+        },
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-071/closeout-20261207/api-proof/cache/messagebox-v4/MB4-071/roles-provider-capabilities-http/results.json",
+          "sha256": "3f171992d019bd48965fe7a3227869b31498710a7eb2c7a0dc44ef3a8e3193ab",
+          "bytes": 10021
+        }
+      ]
+    },
+    {
+      "read": "GET /api/v1/subjects; GET /api/v1/contacts/:id; dialog-embed",
+      "finding": "Идентификаторы аккаунтов и мессенджеры относятся к уже видимым conversations. В ответах отсутствуют текущие connected/readiness и resolve address kinds. Разрешённый новый аккаунт может ещё не иметь видимого разговора. Вывод аккаунтов Inbox выставляет connected:null.",
+      "sources": [
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/packages/contracts/src/messagebox/dialog-list.ts",
+          "bytes": 2018,
+          "sha256": "e9557f31b82165d1e47f0bc734147c2aca6ba312eeefd3a7d632ba1730c1ccc0"
+        },
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/packages/contracts/src/messagebox/contact-details.ts",
+          "bytes": 2076,
+          "sha256": "af37a897eced9734fa5bfa1d07e40d17e3f87dc704635bb4ff02f98c1a8f6023"
+        },
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/apps/web/src/features/inbox-ui/api/requests.ts",
+          "bytes": 4403,
+          "sha256": "35bf6f167ae2f127b8e7d17ced6cfe53b95cbf30826d721a0c076c03ea4a8081"
+        }
+      ]
+    },
+    {
+      "read": "GET /api/v1/subjects/:id/transfer-state; GET /api/v1/messages/outbound-policy; GET /api/v1/accounts/:accountId/group-policy",
+      "finding": "Transfer-state выбирает каналы конкретного существующего subject, outbound-policy описывает отправку для выбранного диалога, group-policy требует адресного административного чтения и содержит только группы. Они не подтверждают возможность New Talk.",
+      "sources": [
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/apps/api/src/modules/messaging/application/get-transfer-state.ts",
+          "bytes": 5526,
+          "sha256": "70ed5adfad3214cfd82725d115d7ca145c5c7fddba93ed8db8f107b944220dde"
+        },
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/apps/api/src/modules/messaging/presentation/outgoing-command.controller.ts",
+          "bytes": 3892,
+          "sha256": "988f39a32a144ae56b5b8db40dc46551749caad0c3c51e665f7029b0dc5e8f62"
+        },
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/apps/api/src/modules/access/application/current-account-group-policy.facade.ts",
+          "bytes": 6608,
+          "sha256": "5dd6d965f58bafc88e507a901e3efa5fe59c978a72393128a5b10fcebf29f231"
+        },
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/packages/contracts/src/messagebox/dialog-transfer.ts",
+          "bytes": 2502,
+          "sha256": "e5705a284a160105800e60232d76366decaf63b11576f23e5f1afeecea290184"
+        },
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/packages/contracts/src/messagebox/groups-policy.ts",
+          "bytes": 3527,
+          "sha256": "f860c2e07698746a90541df3115446544ff51c2096423ac71e6a200aed70f0e2"
+        }
+      ]
+    },
+    {
+      "read": "POST /api/v1/conversations/resolve",
+      "finding": "Это команда для точных accountId и address. Может создать разговор и требует CSRF. Возвращает IDs conversation и subject после повторной проверки полномочий. Для чтения вариантов аккаунта и типов адреса не подходит.",
+      "sources": [
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/packages/contracts/src/messagebox/conversation-resolve.ts",
+          "bytes": 1182,
+          "sha256": "2303259618f61e949ed5c379acbe5d40a817b05446a4187bc972c8ccf02febac"
+        },
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/apps/api/src/modules/messaging/application/conversation-resolve.ts",
+          "bytes": 11945,
+          "sha256": "c751eb3cad9012ffb81ff673eef4346ff827abf4f73fe1abea99d9f869ed2f4c"
+        }
+      ]
+    }
+  ],
+  "remainingCardCriteria": [
+    {
+      "id": "UI-007",
+      "case": "Оператор с действующим правом Resolve может выбрать разрешённый аккаунт и поддерживаемый адрес в New Talk.",
+      "status": "BLOCKED",
+      "owner": "Владелец API Access/Connections/Messaging"
+    }
+  ],
+  "apiOwnerRequest": {
+    "status": "RECORDED_FOR_HANDOFF",
+    "existingPath": "GET /api/v1/access/current",
+    "request": "Предоставить отдельную опциональную read-only проекцию на действующем GET /api/v1/access/current, например с явным projection=resolve-accounts. Ответ обычного запроса остаётся тем же строгим DTO. Использовать текущую локальную сессию и авторитет CurrentAccessUseCase, серверный список кандидатов своего tenant и ту же проверку, что в CurrentConversationResolveChannel.find. Действующие права Resolve и admin diagnostics сохраняются.",
+    "authorization": [
+      "CurrentAccessUseCase / CurrentAccessQuery получает tenant из локальной сессии, проверяет активную membership и revoke.",
+      "CurrentConversationResolveChannel.find и SendEligibilityFacade.candidates применяют доступ к группам для manager/supervisor, selected/inherit и ограничения текущего аккаунта. Кандидатов определяет сервер. selected=[] даёт пустой результат.",
+      "Включать тип адреса только при положительном результате той же проверки, что использует ResolveConversationUseCase.admitProvider через CurrentConversationResolveProvider / ProviderDirectResolve. Для каждого типа требуются текущие account generation/revision, readiness ready, разрешения resolve и startConversation. Username только для Telegram. Повторить проверку актуальности после ожидания коннектора."
+    ],
+    "minimumWireShape": {
+      "accessRevision": "current access revision",
+      "accounts": [
+        {
+          "id": "internal UUID used as accountId in Resolve",
+          "name": "safe account display label",
+          "provider": "telegram | whatsapp | max",
+          "addressKinds": "nonempty list from phone | username that passed current resolve admission"
+        }
+      ],
+      "nextCursor": "opaque tenant/actor/revision scoped cursor or null if paginated"
+    },
+    "excluded": [
+      "Чужие, отключённые, архивные, недоступные и неготовые аккаунты, а также типы с unknown/false.",
+      "Connector IDs, tenant-private credentials, native identity and epoch, diagnostics and raw provider payloads.",
+      "Provider address lookup, conversation creation, Start/claim and Send during a read."
+    ],
+    "whyCurrentInputIsUnavailable": "GET provider-accounts и GET capabilities имеют административные проверки. CurrentAccess содержит политику, а не эффективную выдачу Resolve. Список subjects не является каталогом аккаунтов.",
+    "sourceEvidence": [
+      {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/apps/api/src/modules/access/application/current-access.use-case.ts",
+        "bytes": 2248,
+        "sha256": "ad7d84cce5504a34e378d74e0863849aa51ec53a34b8ab498c4ced5cf18f3e1f"
+      },
+      {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/apps/api/src/modules/access/application/current-send-eligibility.facade.ts",
+        "bytes": 3734,
+        "sha256": "25c3ac7b9f5d644677ccd15931f046e3d65cd94ce78b18b85e5eb9e6cf521ef1"
+      },
+      {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/apps/api/src/modules/messaging/infrastructure/conversation-resolve-adapter.ts",
+        "bytes": 10145,
+        "sha256": "a3638d4c7d068c45741bdb6ea1a00a32b3e6a2a4b96e7a6d1795612f8c9732e4"
+      },
+      {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/apps/api/src/modules/messaging/infrastructure/current-conversation-resolve-provider.ts",
+        "bytes": 1272,
+        "sha256": "44ba966f00da1f8888188586c2978b7e933353856a8fed20260938503b15a9d0"
+      }
+    ]
+  },
+  "verification": [
+    {
+      "command": "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && hostname && pwd'",
+      "exitCode": 255,
+      "result": "Bad owner or permissions on /etc/ssh/ssh_config.d/20-systemd-ssh-proxy.conf"
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && hostname && pwd'",
+      "exitCode": 0,
+      "result": "vladimir-CompName\n/home/vladimir/Documents/MessageBoxV4+"
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh \"/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-071/retry-operator-discovery-20261207/audit-sources.sh\" > \"/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-071/retry-operator-discovery-20261207/source-audit.log\"'",
+      "exitCode": 0,
+      "result": "Controller and DTO inventory, exact source hashes and reverse check of the prior UI patch.",
+      "evidence": [
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-071/retry-operator-discovery-20261207/audit-sources.sh",
+          "bytes": 2583,
+          "sha256": "b3e857e4373be700509703d11cb201854a777bd9a644392e5269ccce642e81c1"
+        },
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-071/retry-operator-discovery-20261207/source-audit.log",
+          "bytes": 12220,
+          "sha256": "ed18f28e545a6318b8599969006db7438b34069282308e671af45c3f9fb312f5"
+        }
+      ]
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh \"/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-071/retry-operator-discovery-20261207/verify-http.sh\" > \"/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-071/retry-operator-discovery-20261207/http.log\" 2>&1'",
+      "exitCode": 0,
+      "result": "Fresh local PostgreSQL 18.6, migration batch 120_001 and compiled API. access-current.spec.ts: 7/7 PASS, dialog-list-http.spec.ts: 23/23 PASS. Fixture container, network and volumes removed.",
+      "evidence": [
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-071/retry-operator-discovery-20261207/http.log",
+          "bytes": 430,
+          "sha256": "e253807391280aaba998a00168a009b85e27e38417f6b67b0568d027cc02b870"
+        },
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-071/retry-operator-discovery-20261207/verify-http.sh",
+          "bytes": 3372,
+          "sha256": "6bf1652fd41c0a123db15a30234ffa7bf819ec07c3a5815abb855c094afcbf7d"
+        },
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-071/retry-operator-discovery-20261207/api.yaml",
+          "bytes": 1810,
+          "sha256": "02baf6b6bdc28f1f8a279ae0b6b853ea0b7c7d28000b49c2af96e4c0083652fc"
+        },
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-071/retry-operator-discovery-20261207/api-proof/migrate.log",
+          "bytes": 421,
+          "sha256": "713cf537df554878c03774e23302dab664699ce841a12d828c8fc2318cd9ff5a"
+        },
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-071/retry-operator-discovery-20261207/api-proof/build.log",
+          "bytes": 284,
+          "sha256": "5c83b63730c46bcb8268ccbae3199f001ea020cec8bf22429f85b6b4636d596c"
+        },
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-071/retry-operator-discovery-20261207/api-proof/down.log",
+          "bytes": 198,
+          "sha256": "b97d2631f451cb45c3fe641377bce27a6b91239baac1b51d0d289a6b40046345"
+        }
+      ]
+    }
+  ],
+  "tests": [
+    {
+      "spec": "apps/api/test/integration/access-current.spec.ts",
+      "status": "PASS",
+      "selected": 7,
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0,
+      "rawChildExitCode": 0,
+      "summary": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-071/retry-operator-discovery-20261207/api-proof/cache/messagebox-v4/MB4-071/operator-recheck-access-current/summary.json",
+        "bytes": 75559,
+        "sha256": "2c9767ece345a17df20100d65f314681c92cb0343cad57b894c035b06cb34f1e"
+      },
+      "results": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-071/retry-operator-discovery-20261207/api-proof/cache/messagebox-v4/MB4-071/operator-recheck-access-current/results.json",
+        "bytes": 2570,
+        "sha256": "96683695c832f720e879a8c26b106619442711eb223f6cc9f8b6d963ee1e6883"
+      },
+      "roleCases": [
+        {
+          "name": "boots actual compiled AccessModule and returns only safe current own projection",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "spec": "apps/api/test/integration/dialog-list-http.spec.ts",
+      "status": "PASS",
+      "selected": 23,
+      "passed": 23,
+      "failed": 0,
+      "skipped": 0,
+      "rawChildExitCode": 0,
+      "summary": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-071/retry-operator-discovery-20261207/api-proof/cache/messagebox-v4/MB4-071/operator-recheck-dialog-list-http/summary.json",
+        "bytes": 98640,
+        "sha256": "aab70705e6d598b2a39c18b5e5935cef7d8ebd111e8aad7f55d4fc7c37e7976f"
+      },
+      "results": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-071/retry-operator-discovery-20261207/api-proof/cache/messagebox-v4/MB4-071/operator-recheck-dialog-list-http/results.json",
+        "bytes": 7090,
+        "sha256": "b01366989e621dfd7350096b515cd85ec943a491d3f99bb2f5ab84c9d50a7f28"
+      },
+      "roleCases": [
+        {
+          "name": "uses current real manager membership, not browser role claims",
+          "status": "passed"
+        },
+        {
+          "name": "uses current real supervisor membership, not browser role claims",
+          "status": "passed"
+        }
+      ]
+    }
+  ],
+  "playbookV31": "missing in the project root and PROG",
+  "externalOperations": {
+    "send": 0,
+    "startOrClaim": 0,
+    "realAccounts": 0,
+    "providerEgress": 0,
+    "production": 0
+  }
+}

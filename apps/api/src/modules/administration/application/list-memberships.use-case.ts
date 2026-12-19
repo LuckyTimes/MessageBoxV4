@@ -1,6 +1,9 @@
+import { CabinetSsoFacade } from '#modules/integrations';
+import { AppConfig } from '#platform/config/app-config';
+import { adminRead, adminPrincipal } from './cabinet-credentials.js';
 import { DomainError } from '#shared/domain/domain-error';
 import { randomUUID } from 'node:crypto';
-import { Injectable } from '@nestjs/common';
+import { Inject, Injectable } from '@nestjs/common';
 import { AccessFacade } from '#modules/access';
 import {
   LocalCookieAuthenticationFacade,
@@ -33,7 +36,7 @@ export class ListMembershipsQuery {
     query: MembershipDirectoryQuery,
   ): Promise<MembershipDirectoryPage> {
     const input = Object.freeze({ ...query });
-    const context = await this.access.resolveCurrentContext(scope, { kind: 'local_cookie', proof });
+    const context = await this.access.resolveCurrentContext(scope, adminPrincipal(proof));
     const permission = await this.access.authorizeAdministration(scope, context, {
       operation: 'membership_list',
       targetUserIds: [],
@@ -55,6 +58,8 @@ export class ListMembershipsQuery {
 }
 @Injectable()
 export class ListMembershipsUseCase {
+  @Inject(CabinetSsoFacade) private readonly cabinet: CabinetSsoFacade | null = null;
+  @Inject(AppConfig) private readonly config: AppConfig | null = null;
   constructor(
     private readonly cookies: LocalCookieAuthenticationFacade,
     private readonly authentication: LocalAuthenticationFacade,
@@ -66,8 +71,11 @@ export class ListMembershipsUseCase {
     query: MembershipDirectoryQuery,
   ): Promise<MembershipDirectoryPage> {
     const input = Object.freeze({ ...query });
-    const proof = await this.cookies.verify(headers);
-    const binding = this.authentication.resolve(proof);
+    const full = headers.authorization === undefined
+      ? null
+      : await adminRead(headers, this.cabinet, this.config);
+    const proof = full?.proof ?? (await this.cookies.verify(headers));
+    const binding = full?.binding ?? this.authentication.resolve(proof);
     return this.runner.run(
       {
         admission: proof,
@@ -82,7 +90,7 @@ export class ListMembershipsUseCase {
           },
         ],
       },
-      (scope) => this.query.execute(scope, proof, input),
+      (scope) => this.query.execute(scope, full ?? proof, input),
     );
   }
 }

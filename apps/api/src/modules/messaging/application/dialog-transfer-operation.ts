@@ -1,3 +1,4 @@
+import type { DialogActionPrincipal } from './private-delivery-credentials.js';
 import { Injectable } from '@nestjs/common';
 import type { TransactionScope } from '#platform/database/transaction-scope';
 import { DialogSessionRepository } from './dialog-session.repository.js';
@@ -59,10 +60,10 @@ export class DialogTransferOperation {
   ) {}
   async execute(
     scope: TransactionScope,
-    proof: unknown,
+    principal: DialogActionPrincipal,
     command: StagedTransferCommand,
   ): Promise<TransferResponse> {
-    const context = await this.policy.context(scope, proof);
+    const context = await this.policy.context(scope, principal.proof, principal.kind);
     return this.executeInContext(scope, context, command);
   }
   async executeInContext(

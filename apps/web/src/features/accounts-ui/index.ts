@@ -7,7 +7,7 @@ import { HttpFailure } from '#shared/api';
 import { Button, State } from '#shared/ui';
 import type { AccountsAccess } from './api/requests';
 import { useAccountHealth, useAccountLogs } from './model/use-state';
-import { capabilityAvailabilityLabel, readiness } from './ui/diagnostic-labels';
+import * as labels from './ui/diagnostic-labels';
 import { View } from './ui/View';
 import type { AccountSelection, DiagnosticsProps } from './ui/View';
 import styles from './ui/View.module.css';
@@ -31,12 +31,9 @@ function useLifetime(access: AccountsAccess, onAccessLost: () => void) {
   const { signal } = access.scope;
   const client = useQueryClient();
   const instance = useId();
-  const [prefix] = useState(() => [
-    'provider-accounts',
-    access.scope.identity,
-    access.session.principal,
-    instance,
-  ]);
+  const { identity } = access.scope;
+  const { principal } = access.session;
+  const [prefix] = useState(() => ['provider-accounts', identity, principal, instance]);
   const denied = useRef(false);
   const [closed, setClosed] = useState(signal.aborted);
   useLayoutEffect(() => {
@@ -78,11 +75,6 @@ function useLifetime(access: AccountsAccess, onAccessLost: () => void) {
   return { access, client, prefix, closed: closed || signal.aborted, active, guard };
 }
 
-function connectionLabel(connected: boolean | null): string {
-  if (connected === null) return 'Неизвестно';
-  return connected ? 'Подключён' : 'Не подключён';
-}
-
 function accountUnavailable(error: unknown): boolean {
   return error instanceof HttpFailure && error.status === 404;
 }
@@ -96,22 +88,18 @@ function Health({
   const refresh = (): void => {
     void health.refetch({ cancelRefetch: false });
   };
-  if (health.isPending || (health.isFetching && !health.data)) {
+  if (health.isPending)
     return createElement(State, { kind: 'loading', message: 'Загружаем состояние коннектора.' });
-  }
-  if (accountUnavailable(health.error)) {
-    return createElement(State, {
-      kind: 'error',
-      message: 'Состояние коннектора для аккаунта недоступно.',
-    });
-  }
   if (health.isError) {
+    const missing = accountUnavailable(health.error);
     return createElement(State, {
       kind: 'error',
-      message: 'Не удалось прочитать состояние коннектора.',
-      retry: isBusy ? undefined : refresh,
+      message: labels.healthError[missing ? 'missing' : 'unavailable'],
+      retry: missing || isBusy ? undefined : refresh,
     });
   }
+  const history = health.isFetching || isBusy ? null : health.data.history;
+  const time = history?.observedAt;
   return createElement(
     'div',
     { className: styles['diagnostics'] },
@@ -119,9 +107,16 @@ function Health({
       'dl',
       { className: styles['health'], 'aria-live': 'polite' },
       createElement('dt', null, 'Подключение аккаунта'),
-      createElement('dd', null, connectionLabel(health.data.connected)),
+      createElement('dd', null, labels.connectionLabel(health.data.connected)),
       createElement('dt', null, 'Готовность коннектора'),
-      createElement('dd', null, readiness[health.data.runtimeReadiness]),
+      createElement('dd', null, labels.readiness[health.data.runtimeReadiness]),
+      createElement('dt', null, 'Восстановление истории'),
+      createElement(
+        'dd',
+        null,
+        labels.historyLabel(history),
+        time && createElement('time', { dateTime: time }, labels.observationTimeLabel(time)),
+      ),
     ),
     createElement(
       Button,
@@ -132,7 +127,8 @@ function Health({
 }
 
 function Capabilities({ capabilities }: Pick<DiagnosticsProps, 'capabilities'>): ReactElement {
-  const availability = capabilities && capabilityAvailabilityLabel(capabilities.availability);
+  const availability =
+    capabilities && labels.capabilityAvailabilityLabel(capabilities.availability);
   const fallback = capabilities
     ? 'Нет данных о поддержке операций.'
     : 'Возможности аккаунта недоступны.';
@@ -143,7 +139,7 @@ function Capabilities({ capabilities }: Pick<DiagnosticsProps, 'capabilities'>):
         .join(' · ');
       const label =
         support === null ? 'Неизвестно' : support ? 'Поддерживается' : 'Не поддерживается';
-      return [name, label, 'Готовность операции · ' + readiness[status]].join(' — ');
+      return [name, label, 'Готовность операции · ' + labels.readiness[status]].join(' — ');
     },
   );
   return createElement(
@@ -259,6 +255,7 @@ function DiagnosticDetails({
   isBusy,
 }: Omit<DiagnosticsProps, 'isCurrent'>): ReactElement {
   const [level, setLevel] = useState<LogLevel>('all');
+  const [showLogs, enableLogs] = useState(!lifetime.access.scope.cabinet);
   function selectLevel({ currentTarget }: ChangeEvent<HTMLSelectElement>): void {
     const value = MessageBoxConnectorLogQuery.shape.level.safeParse(currentTarget.value);
     if (value.success) setLevel(value.data);
@@ -267,6 +264,8 @@ function DiagnosticDetails({
   const options = Object.entries(levels).map(([value, label]) =>
     createElement('option', { key: value, value }, label),
   );
+  const openLogs = enableLogs.bind(null, true);
+  const load = createElement(Button, { onClick: openLogs }, 'Открыть журнал аудита');
   return createElement(
     'div',
     { className: styles['section'] },
@@ -276,17 +275,19 @@ function DiagnosticDetails({
       null,
       createElement('summary', null, 'Диагностика'),
       createElement(Capabilities, { capabilities }),
-      createElement(
-        'section',
-        { className: styles['section'], 'aria-label': 'Журнал аккаунта' },
-        createElement(
-          'label',
-          { className: styles['logFilter'] },
-          'Уровень журнала',
-          createElement('select', filter, options),
-        ),
-        createElement(Journal, { key: level, level, accountId: account.id, lifetime, isBusy }),
-      ),
+      !showLogs
+        ? load
+        : createElement(
+            'section',
+            { className: styles['section'], 'aria-label': 'Журнал аккаунта' },
+            createElement(
+              'label',
+              { className: styles['logFilter'] },
+              'Уровень журнала',
+              createElement('select', filter, options),
+            ),
+            createElement(Journal, { key: level, level, accountId: account.id, lifetime, isBusy }),
+          ),
     ),
   );
 }
@@ -294,9 +295,8 @@ function DiagnosticDetails({
 function Diagnostics({ isCurrent, ...props }: DiagnosticsProps): ReactElement | null {
   const { account } = props;
   if (!isCurrent || account.archived) return null;
-  const key = [account.accountGeneration, account.configVersion, account.resourceRevision].join(
-    '/',
-  );
+  const { accountGeneration, configVersion, resourceRevision } = account;
+  const key = [accountGeneration, configVersion, resourceRevision].join('/');
   return createElement(DiagnosticDetails, { key, ...props });
 }
 
@@ -310,8 +310,7 @@ function ScopedAccounts({ access, onAccessLost, ...selection }: ScopedProps): Re
 
 export function AccountsView({ access, ...props }: AccountsViewProps): ReactElement {
   const key = useScopeKey(access);
-  if (access?.session.principal.role !== 'tenant_admin') {
+  if (access?.session.principal.role !== 'tenant_admin')
     return createElement(State, { kind: 'error', message: deniedMessage });
-  }
   return createElement(ScopedAccounts, { ...props, key, access });
 }

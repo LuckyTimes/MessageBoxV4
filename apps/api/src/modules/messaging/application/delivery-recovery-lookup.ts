@@ -1,3 +1,4 @@
+import { PrivateDeliveryCredentials } from './private-delivery-credentials.js';
 import { Injectable } from '@nestjs/common';
 import { DeliveryObservationFacade, type DeliveryAttemptSnapshot } from '#modules/connections';
 import { LocalMutationSessionFacade, type LocalMutationHeaders } from '#modules/identity';
@@ -15,6 +16,7 @@ export class DeliveryRecoveryLookup {
     private readonly mutations: LocalMutationSessionFacade,
     private readonly observations: DeliveryObservationFacade,
     private readonly owner: DeliveryAttemptOwner,
+    private readonly credentials: PrivateDeliveryCredentials,
   ) {}
   async observe(
     headers: LocalMutationHeaders,
@@ -22,11 +24,15 @@ export class DeliveryRecoveryLookup {
     command: DeliveryRetryCommand | null,
     signal: AbortSignal,
   ): Promise<object> {
-    const intent = await this.mutations.prepare(headers, signal);
+    const session =
+      typeof headers.authorization === 'string' && headers.authorization.startsWith('Bearer mbs1.')
+        ? await this.credentials.integration(headers, true)
+        : undefined;
+    const intent = session ? null : await this.mutations.prepare(headers, signal);
     let prepared: object;
     try {
-      const binding = this.mutations.resolve(intent),
-        proof = this.mutations.proof(intent);
+      const binding = session?.binding ?? this.mutations.resolve(intent);
+      const proof = session?.proof ?? this.mutations.proof(intent);
       if (binding.tenantId !== expected.tenantId || binding.actorId !== expected.actorId)
         throw new DeliveryEvidenceUnavailableError();
       const authorization = this.owner.authorization({
@@ -48,7 +54,7 @@ export class DeliveryRecoveryLookup {
         authorization,
       );
     } finally {
-      this.mutations.finish(intent);
+      if (intent) this.mutations.finish(intent);
     }
     // prepare resolves only after COMMIT and scope closure; external I/O is never inside run().
     return this.observations.observe(prepared, signal);

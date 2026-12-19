@@ -1,4 +1,10 @@
 export { CallsModule } from './calls.module.js';
+export {
+  CallMediaDialogRegistration,
+  type DialogMediaOperation,
+} from './application/call-media-dialog.js';
+export type { CallMediaHeaders } from './application/call-media-cabinet.js';
+export type { CallMediaAccess } from './application/call-media-ports.js';
 export { CallControl } from './application/call-control.js';
 export { CallProvider, CallMediaReadiness } from './application/call-control-ports.js';
 export type {

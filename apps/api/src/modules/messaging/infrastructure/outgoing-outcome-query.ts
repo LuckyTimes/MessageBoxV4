@@ -24,6 +24,7 @@ const outcomeSchema = z.strictObject({
 export function outgoingOutcomeStatement(
   plan: CheckedAccessReadPlan,
   query: OutgoingOutcomeQuery,
+  includeOriginalSession = false,
 ): SQL {
   const origin = query.origin;
   const eligibility = historyMessageEligibility(plan, {
@@ -35,6 +36,7 @@ export function outgoingOutcomeStatement(
   return sql`select ${outbox.intentId} as "intentId", ${messages.id} as "messageId",
     ${origin.initialAttemptId}::uuid as "initialAttemptId",
     ${outbox.currentAttemptId} as "currentAttemptId", ${messages.status} as status
+    ${includeOriginalSession ? sql`, ${outbox.originalSessionReference} as "originalSessionReference"` : sql.empty()}
     from ${outbox}
     inner join ${messages} on ${messages.tenantId} = ${outbox.tenantId}
       and ${messages.id} = ${outbox.messageId}
@@ -45,6 +47,13 @@ export function outgoingOutcomeStatement(
       and ${outbox.subjectId} = ${origin.subjectId}::uuid
       and ${outbox.accountId} = ${query.accountId}::uuid
       and ${outbox.conversationId} = ${query.conversationId}::uuid
+      ${
+        query.presentedOrigin === undefined
+          ? sql.empty()
+          : query.presentedOrigin.purpose === 'original_local_session'
+            ? sql`and (${outbox.originalSessionReference} is null or ${outbox.originalSessionReference}::jsonb ->> 'purpose' = 'original_local_session')`
+            : sql`and ${outbox.originalSessionReference}::jsonb = ${JSON.stringify(query.presentedOrigin)}::jsonb`
+      }
       and exists (select 1 from ${attempts} where ${attempts.tenantId} = ${outbox.tenantId}
         and ${attempts.messageId} = ${outbox.messageId} and ${attempts.id} = ${origin.initialAttemptId}::uuid)
       and exists (select 1 ${eligibility}
@@ -52,6 +61,20 @@ export function outgoingOutcomeStatement(
         and ${historyMessages.accountId} = ${query.accountId}::uuid
         and ${historyMessages.conversationId} = ${query.conversationId}::uuid)`;
 }
+const originalOutcomeSchema = outcomeSchema.extend({
+  originalSessionReference: z.string().nullable(),
+});
+export function restoreOriginalOutgoingOutcome(
+  rows: readonly unknown[],
+): Readonly<{ originalSessionReference: string | null; outcome: CurrentOutgoingOutcome }> | null {
+  if (rows.length === 0) return null;
+  if (rows.length !== 1) throw new DatabaseUnavailableError();
+  const parsed = originalOutcomeSchema.safeParse(rows[0]);
+  if (!parsed.success) throw new DatabaseUnavailableError();
+  const { originalSessionReference, ...outcome } = parsed.data;
+  return { originalSessionReference, outcome: Object.freeze(outcome) };
+}
+
 export function restoreOutgoingOutcome(rows: readonly unknown[]): CurrentOutgoingOutcome | null {
   if (rows.length === 0) return null;
   if (rows.length !== 1) throw new DatabaseUnavailableError();

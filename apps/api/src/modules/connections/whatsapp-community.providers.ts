@@ -10,10 +10,13 @@ import {
   StockWhatsAppCommunityObservation,
 } from './infrastructure/whatsapp-community-pair.js';
 
+import { PrivateWhatsAppCommunityTree } from './infrastructure/whatsapp-community-tree.js';
+
 export const whatsAppCommunityProviders: readonly Provider[] = [
   { provide: HistoryAccountsFacade, useClass: PostgresHistoryAccounts },
   { provide: ProviderAccountRepository, useClass: DrizzleProviderAccountRepository },
   { provide: ConnectionFacade, useClass: CurrentConnectionFacade },
   PrivateWhatsAppCommunityPair,
+  PrivateWhatsAppCommunityTree,
   { provide: WhatsAppCommunityObservationFacade, useClass: StockWhatsAppCommunityObservation },
 ];

@@ -1,10 +1,10 @@
+import { mediaKind } from './cabinet-credentials.js';
 import { createHash } from 'node:crypto';
-import { Injectable } from '@nestjs/common';
-import { AccessFacade, AccessReadFacade, SessionResourceAuthorityFacade } from '#modules/access';
-import {
-  MessageResourceReferencesFacade,
-  type OutgoingAttachmentAuthority,
-} from '#modules/messaging';
+import { Inject, Injectable } from '@nestjs/common';
+import { AccessFacade, AccessReadFacade } from '#modules/access';
+import { CabinetSsoFacade, DialogEmbedFacade } from '#modules/integrations';
+import type { OutgoingAttachmentAuthority } from '#modules/messaging';
+import { AttachmentAuthority } from './attachment-authority.js';
 import { VoicePreparationConflictError, type VoicePreparationRecord } from '#modules/media';
 import type { TransactionScope } from '#platform/database/transaction-scope';
 
@@ -12,11 +12,12 @@ import type { TransactionScope } from '#platform/database/transaction-scope';
  * This independently rechecks060's original preparation/session/credential and authority revisions. */
 @Injectable()
 export class VoiceInitialAuthority {
+  @Inject(CabinetSsoFacade) private readonly cabinet: CabinetSsoFacade | null = null;
   constructor(
     private readonly access: AccessFacade,
     private readonly reads: AccessReadFacade,
-    private readonly references: MessageResourceReferencesFacade,
-    private readonly resources: SessionResourceAuthorityFacade,
+    private readonly dialog: DialogEmbedFacade,
+    private readonly attachments: AttachmentAuthority,
   ) {}
   async authorize(
     scope: TransactionScope,
@@ -27,24 +28,21 @@ export class VoiceInitialAuthority {
     if (authority.credentialBindingHash !== row.authBindingHash)
       throw new VoicePreparationConflictError();
     const context = await this.access.resolveCurrentContext(scope, {
-      kind: 'local_cookie',
+      kind: mediaKind(authority.proof, this.cabinet, this.dialog),
       proof: authority.proof,
     });
-    const plan = await this.reads.create(scope, context);
-    const reference = await this.references.load(scope, plan, {
+    const authorization = await this.attachments.authorizeContext(scope, context, {
       subjectId: command.subjectId,
       messageId: null,
-      expectedGeneration: command.dialogGeneration,
+      generation: command.dialogGeneration,
+      sessionId: command.sessionId,
+      assignmentVersion: command.expectedAssignmentVersion,
     });
-    const current = await this.references.revalidate(scope, reference);
-    const permission = await this.resources.authorize(scope, context, current.sessionResource, {
-      action: 'media_upload',
-      expectedSessionId: command.sessionId,
-      expectedGeneration: command.dialogGeneration,
-      expectedAssignmentVersion: command.expectedAssignmentVersion,
-    });
-    const checked = await this.resources.revalidate(scope, permission);
-    const facts = await this.reads.revalidate(scope, plan);
+    const { reference: current, permission: checked } = await this.attachments.revalidate(
+      scope,
+      authorization,
+    );
+    const facts = await this.reads.revalidate(scope, authorization.plan);
     const stamp = createHash('sha256')
       .update(
         JSON.stringify([

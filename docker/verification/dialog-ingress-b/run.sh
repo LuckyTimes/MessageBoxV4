@@ -6,13 +6,19 @@ fail() {
   printf 'dialog-ingress-b: %s\n' "$1" >&2
   exit 1
 }
-test "$#" = 1 && test -z "$1" || fail 'this selector does not accept F or a spec path'
+mode=${2:-dialog}
+case "$mode" in dialog|verify|serve) ;; *) fail "unknown ingress mode" ;; esac
+test "$#" -le 2 && test -z "$1" || fail 'this selector does not accept F or a spec path'
 test "$(id -u)" != 0 || fail 'run as the unprivileged project user'
 
 root=$(pwd -P)
 cache="$root/.cache"
 test "$(realpath -m "$cache")" = "$cache" || fail 'unsafe runtime directory'
 mkdir -p "$cache"
+if test "$mode" != dialog; then
+  cache="$cache/messagebox-v4/MB4-109/runs"
+  mkdir -p "$cache"
+fi
 run=$(mktemp -d "$cache/mb4-dialog-ingress-b.XXXXXXXX")
 project=mb4-dialog-b-$(basename "$run" | cut -d. -f2 | tr '[:upper:]' '[:lower:]')
 work="$run/work"
@@ -72,7 +78,7 @@ empty_project || fail 'Docker project is unavailable or already occupied'
 
 phase=snapshot
 for input in compose.yaml Makefile package.json pnpm-lock.yaml pnpm-workspace.yaml \
-  apps packages scripts docker node_modules tsconfig.base.json tsconfig.json; do
+  apps packages scripts docker node_modules tsconfig.base.json tsconfig.json vitest.config.ts; do
   path="$root/$input"
   test -e "$path" && test "$(realpath "$path")" = "$path" || fail "missing or linked source: $input"
 done
@@ -80,15 +86,17 @@ rsync -a \
   --exclude='.env*' --exclude=.cache --exclude=.git --exclude=.pnpm-store \
   --exclude='*.tsbuildinfo' --exclude='/apps/*/dist' --exclude='/packages/*/dist' \
   compose.yaml Makefile package.json pnpm-lock.yaml pnpm-workspace.yaml apps packages scripts docker \
-  node_modules tsconfig.base.json tsconfig.json "$work/"
+  node_modules tsconfig.base.json tsconfig.json vitest.config.ts eslint.config.js migration "$work/"
 cd -- "$work"
 
 # Resolve the published profile and browser recipe once. Keep runtime models free of
 # default services and check every bind before giving the model to the daemon.
 phase=compose
+set -- -f "$runner/compose.yaml"
+if test "$mode" != dialog; then set -- "$@" -f "$runner/local-gateway.compose.yaml"; fi
 docker compose --project-name "$project" --project-directory "$work" --env-file /dev/null \
   --profile dialog-ingress-b --profile dialog-fixture-fault -f compose.yaml -f docker/verification/compose.browser.yaml \
-  -f "$runner/compose.yaml" config --format json > "$work/.cache/resolved.json"
+  "$@" config --format json > "$work/.cache/resolved.json"
 config="$work/.cache/resolved.json"
 octet=$(od -An -N1 -tu1 /dev/urandom | tr -d ' ')
 save_model() {
@@ -124,7 +132,7 @@ save_model() {
       (.services | keys)==($services | sort) and
       all(.networks[]; .internal and (.external // false)==false) and
       all(.services[]; .ports==null and .build==null and .env_file==null and .secrets==null and
-        .extra_hosts==null and (.network_mode==null or .network_mode=="none" or .network_mode=="service:dialog-db") and
+        .extra_hosts==null and (.network_mode==null or .network_mode=="none" or .network_mode=="service:dialog-db" or .network_mode=="service:cabinet-api") and
         .pull_policy=="never" and .platform=="linux/amd64")
     ) then . else error("unsafe resolved dialog profile") end
   ' "$config" > "$model.next" || fail 'resolved Compose model rejected'
@@ -151,9 +159,11 @@ for part in packages/contracts apps/api apps/web; do
 done
 
 phase=inputs
+dns=DNS:gateway084.test,DNS:parent-a084.test,DNS:parent-b084.test,DNS:foreign084.test
+if test "$mode" != dialog; then dns="$dns,DNS:cabinet109.test"; fi
 compose run --rm --no-deps cert openssl req -x509 -newkey rsa:2048 -nodes -days 1 \
   -subj /CN=gateway084.test \
-  -addext subjectAltName=DNS:gateway084.test,DNS:parent-a084.test,DNS:parent-b084.test,DNS:foreign084.test \
+  -addext "subjectAltName=$dns" \
   -keyout fixture.key -out fixture.crt > /dev/null 2>&1 || fail 'temporary TLS generation failed'
 chmod 600 "$run/input/fixture.key"
 chmod 644 "$run/input/fixture.crt"
@@ -190,7 +200,7 @@ bootstrap() {
     -e MB4_RUNTIME_PASSWORD=mb4_fixture_runtime_only -e MB4_MIGRATION_PASSWORD=mb4_fixture_migrator_only \
     migrate node scripts/database/bootstrap-roles.mjs > /dev/null 2>&1 ||
     fail 'MB4-020 role bootstrap rejected the synthetic database'
-  db_sql 'DROP SCHEMA identity, media RESTRICT' > /dev/null
+  db_sql 'DROP SCHEMA IF EXISTS identity, media, realtime RESTRICT' > /dev/null
   compose run --rm --no-deps -e "DATABASE_MIGRATION_URL=$migrator" \
     migrate node scripts/database/migrate.mjs > /dev/null 2>&1 ||
     fail 'MB4-020 migration or privilege verification failed'
@@ -255,7 +265,10 @@ probe_assets() {
       --output /dev/null --write-out '%{http_code}' "https://gateway084.test:8443$1"
   }
   assets="$run/input/assets.json"
-  script=$(jq -er '.[] | select(endswith(".js"))' "$assets")
+  script=$(jq -er '[.[] | select(test("^/assets/index-[A-Za-z0-9_-]+[.]js$"))] | select(length == 1) | .[0]' "$assets")
+  pcm=$(jq -er '[.[] | select(test("^/assets/pcm-worklet-[A-Za-z0-9_-]+[.]js$"))] | select(length == 1) | .[0]' "$assets")
+  test "$(fetch "$pcm")" = 200
+  test "$(fetch "$pcm?unexpected")" = 404
   font=$(jq -er '[.[] | select(endswith(".woff2"))][0]' "$assets")
   test "$(fetch "$script")" = 200 && test "$(fetch "$font")" = 200
   test "$(fetch "$script?unexpected")" = 404
@@ -277,6 +290,12 @@ ready() {
       .catch(() => { process.exitCode=1; });
   '
 }
+
+if test "$mode" != dialog; then
+  . "$runner/local-gateway.sh"
+  complete=true
+  exit 0
+fi
 
 for variant in stock owning rollback; do
   phase="$variant-model"

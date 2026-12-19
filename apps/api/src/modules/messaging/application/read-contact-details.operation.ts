@@ -1,3 +1,4 @@
+import { workspaceRead } from './cabinet-credentials.js';
 import { Injectable } from '@nestjs/common';
 import { AccessFacade, AccessReadFacade } from '#modules/access';
 import type { TransactionScope } from '#platform/database/transaction-scope';
@@ -20,8 +21,14 @@ export class ReadContactDetailsOperation {
     contactId: string,
   ): Promise<ContactDetailsSnapshot | null> {
     const id = canonicalContactDetailsId(contactId);
-    const context = await this.access.resolveCurrentContext(scope, { kind: 'local_cookie', proof });
+    const read = workspaceRead(proof);
+    const context = await this.access.resolveCurrentContext(scope, {
+      kind: read.kind,
+      proof: read.proof,
+    });
     const plan = await this.reads.create(scope, context);
-    return this.details.find(scope, plan, id);
+    const result = await this.details.find(scope, plan, id);
+    if (read.kind === 'full_iframe') await read.current(scope);
+    return result;
   }
 }

@@ -1,3 +1,4 @@
+import { CallSessions } from '../../src/modules/calls/application/call-iframe-context.js';
 import 'reflect-metadata';
 import { randomUUID } from 'node:crypto';
 import { writeFile } from 'node:fs/promises';
@@ -173,8 +174,9 @@ export class CallHttpFixture {
         clock: this.clock,
       },
     };
-    const control = new CallControl(this.mutations, this.database.runner, dependencies);
-    const query = new CallQuery(this.mutations, this.database.runner, dependencies);
+    const sessions = new CallSessions(this.mutations);
+    const control = new CallControl(sessions, this.database.runner, dependencies);
+    const query = new CallQuery(sessions, this.database.runner, dependencies);
     @Module({
       controllers: [CallControlController],
       providers: [

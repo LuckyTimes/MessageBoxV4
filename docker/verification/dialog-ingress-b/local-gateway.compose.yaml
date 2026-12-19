@@ -1,0 +1,61 @@
+services:
+  dialog-gateway:
+    volumes:
+      - ./docker/gateway/cabinet-ingress.conf:/fixture/local-gateway/cabinet.conf:ro
+      - ./docker/gateway/cabinet-entry.js:/fixture/cabinet-entry.js:ro
+      - ${DIALOG_INGRESS_INPUT_DIR}/cabinet-entry.html:/fixture/cabinet-entry.html:ro
+    networks:
+      dialog-edge:
+        aliases: [cabinet109.test]
+      cabinet-hop:
+        aliases: [cabinet109.test]
+      broker-hop: {}
+    depends_on:
+      cabinet-current:
+        condition: service_started
+      cabinet-broker:
+        condition: service_started
+
+  cabinet-api:
+    extends: { file: compose.yaml, service: dialog-api }
+    command: [node, --env-file=/fixture/cabinet-realtime.env, dist/main.js]
+    volumes:
+      - ./.cache/cabinet-realtime.env:/fixture/cabinet-realtime.env:ro
+    environment:
+      LOCAL_AUTH_PUBLIC_ORIGIN: https://cabinet109.test:8443
+      # Synthetic cabinet list cursors only. Separate from history and cookie credentials.
+      LIST_CURSOR_KEY: hAOV1u2lmJF_f3HuJqW0Dex7mVD-TQGbYxtaaBdTaQg
+    networks: !override [cabinet-hop, dialog-api-db, broker-hop]
+
+  cabinet-current:
+    image: registry-1.docker.io/library/nginx@sha256:583b7f2fce1cdb8da5ad5c39ebd3c33b98b87d493190e548bdee1fa8c619c311
+    platform: linux/amd64
+    pull_policy: never
+    network_mode: service:cabinet-api
+    depends_on:
+      cabinet-api:
+        condition: service_healthy
+    entrypoint: [nginx, -c, /fixture/nginx.conf]
+    command: ['-g', 'daemon off;']
+    read_only: true
+    tmpfs: [/var/run, /var/cache/nginx]
+    volumes: [./docker/gateway/cabinet-current.conf:/fixture/nginx.conf:ro]
+    logging: { driver: none }
+
+  cabinet-broker:
+    image: centrifugo/centrifugo:v6.9.6@sha256:1e61f05cc5515c15198173b6a2f49c0df255a42d793b3c0563a96119c37213df
+    platform: linux/amd64
+    pull_policy: never
+    user: '${HOST_UID}:${HOST_GID}'
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    networks: [broker-hop]
+    entrypoint: [centrifugo]
+    command: [-c, /fixture/broker.json]
+    volumes: ['${DIALOG_INGRESS_INPUT_DIR}/broker.json:/fixture/broker.json:ro']
+    logging: { driver: none }
+
+networks:
+  cabinet-hop: { internal: true }
+  broker-hop: { internal: true }

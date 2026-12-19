@@ -1,7 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { Injectable } from '@nestjs/common';
-import type { MediaDeliveryQuery } from '@app/contracts';
-import { DialogEmbedFacade } from '#modules/integrations';
+import { CabinetSsoFacade, DialogEmbedFacade } from '#modules/integrations';
 import {
   AttachmentReads,
   MediaDeliverySessions,
@@ -20,17 +19,26 @@ import type { LockKey, TransactionScope } from '#platform/database/transaction-s
 import { DomainError } from '#shared/domain/domain-error';
 import { DialogOwners, dialogCredential, type DialogHeaders } from './dialog-embed-api.js';
 
-export type DialogAttachmentInput = Readonly<{
+type MediaTarget = IntegratedMediaRequest['target'];
+/** The cabinet route supplies a subject ID. The dialog route takes it only from the scoped session. */
+export type IframeMediaTarget = Omit<MediaTarget, 'subjectId'> &
+  Readonly<{ subjectId: string | null }>;
+type IframeAttachmentInput = Readonly<{
   headers: DialogHeaders;
-  attachmentId: string;
-  query: MediaDeliveryQuery;
+  target: IframeMediaTarget;
   signal: AbortSignal;
 }>;
 
-type Selection = Readonly<{
+type Admission = Readonly<{
   proof: object;
-  revision: number;
-  target: IntegratedMediaRequest['target'];
+  tenantId: string;
+  subjectId: string;
+}> &
+  (Readonly<{ kind: 'full_iframe' }> | Readonly<{ kind: 'dialog_iframe'; revision: number }>);
+
+type Selection = Readonly<{
+  admission: Admission;
+  target: MediaTarget;
   accounts: readonly string[];
   signal: AbortSignal;
 }>;
@@ -56,18 +64,23 @@ function tenantLock(tenantId: string): LockKey {
 }
 
 @Injectable()
-export class DialogAttachmentAdmission {
+export class IframeAttachmentCredentials {
   constructor(
     private readonly dialog: DialogEmbedFacade,
+    private readonly cabinet: CabinetSsoFacade,
     private readonly runner: TransactionRunner,
-    private readonly owners: DialogOwners,
-    private readonly reads: AttachmentReads,
   ) {}
 
-  async select(input: DialogAttachmentInput): Promise<Selection> {
-    const { headers, query, attachmentId, signal } = input;
+  async read(input: IframeAttachmentInput): Promise<Admission> {
+    const { headers, target, signal } = input;
     signal.throwIfAborted();
-    const proof = await this.dialog.bearer(dialogCredential(headers, 'Bearer'), 'read');
+    const credential = dialogCredential(headers, 'Bearer');
+    if (target.subjectId !== null) {
+      const proof = await this.cabinet.bearerProof(credential);
+      const { tenantId } = this.cabinet.resolve(proof);
+      return { kind: 'full_iframe', proof, tenantId, subjectId: target.subjectId };
+    }
+    const proof = await this.dialog.bearer(credential, 'read');
     const { tenantId } = this.dialog.resolve(proof);
     const state = await this.runner.run(
       {
@@ -80,13 +93,36 @@ export class DialogAttachmentAdmission {
     );
     if (state.scopeRevision > 1 && headers.revision !== String(state.scopeRevision))
       throw new AttachmentScopeConflict();
-    const target = {
+    return {
+      kind: 'dialog_iframe',
+      proof,
+      tenantId,
       subjectId: state.subjectId,
-      attachmentId,
-      expectedGeneration: query.dialog_generation,
-      messageId: query.message_id?.toLowerCase() ?? null,
+      revision: state.scopeRevision,
     };
-    const selection = { proof, target, revision: state.scopeRevision, signal, accounts: [] };
+  }
+
+  async checkDialogBinding(scope: TransactionScope, admission: Admission): Promise<void> {
+    if (admission.kind !== 'dialog_iframe') return;
+    const current = await this.dialog.current(scope, admission.proof);
+    if (current.subjectId !== admission.subjectId || current.scopeRevision !== admission.revision)
+      throw new AttachmentScopeConflict();
+  }
+}
+
+@Injectable()
+export class IframeAttachmentAdmission {
+  constructor(
+    private readonly credentials: IframeAttachmentCredentials,
+    private readonly runner: TransactionRunner,
+    private readonly owners: DialogOwners,
+    private readonly reads: AttachmentReads,
+  ) {}
+
+  async select(input: IframeAttachmentInput): Promise<Selection> {
+    const admission = await this.credentials.read(input);
+    const target = { ...input.target, subjectId: admission.subjectId };
+    const selection = { admission, target, signal: input.signal, accounts: [] };
     const discovery = { ...selection, target: { ...target, messageId: null } };
     const accounts = await this.run(discovery, async (scope) =>
       this.reads.discover(scope, await this.context(scope, discovery), discovery.target),
@@ -95,10 +131,10 @@ export class DialogAttachmentAdmission {
   }
 
   run<T>(selection: Selection, work: (scope: TransactionScope) => Promise<T>): Promise<T> {
-    const { proof, target, accounts, signal } = selection;
-    const { tenantId } = this.dialog.resolve(proof);
+    const { admission, target, accounts, signal } = selection;
+    const { tenantId, proof } = admission;
     const locks = mediaDeliveryLocks(tenantId, target, accounts).map((lock) =>
-      lock.rank === 10 ? tenantLock(tenantId) : lock,
+      lock.rank === 10 && admission.kind === 'dialog_iframe' ? tenantLock(tenantId) : lock,
     );
     return this.runner.run(
       {
@@ -112,21 +148,22 @@ export class DialogAttachmentAdmission {
   }
 
   private async context(scope: TransactionScope, selection: Selection): Promise<unknown> {
-    const { proof, target, revision } = selection;
-    const current = await this.dialog.current(scope, proof);
-    if (current.subjectId !== target.subjectId || current.scopeRevision !== revision)
-      throw new AttachmentScopeConflict();
-    return this.owners.access.resolveCurrentContext(scope, { kind: 'dialog_iframe', proof });
+    await this.credentials.checkDialogBinding(scope, selection.admission);
+    return this.owners.access.resolveCurrentContext(scope, selection.admission);
   }
 
   async principal(
     scope: TransactionScope,
     selection: Selection,
   ): Promise<IntegratedMediaPrincipal> {
+    const { kind, proof } = selection.admission;
     return {
       context: await this.context(scope, selection),
-      integrationProof: await this.owners.scopes.issue(scope, selection.proof, 'media'),
-      revocationContext: selection.proof,
+      integrationProof:
+        kind === 'full_iframe'
+          ? await this.owners.scopes.issueCabinetMedia(scope, proof)
+          : await this.owners.scopes.issue(scope, proof, 'media'),
+      revocationContext: proof,
     };
   }
 }
@@ -141,14 +178,14 @@ type ContentResponse = Readonly<{
 }>;
 
 @Injectable()
-export class DialogAttachmentDelivery {
+export class IframeAttachmentDelivery {
   constructor(
-    private readonly admission: DialogAttachmentAdmission,
+    private readonly admission: IframeAttachmentAdmission,
     private readonly media: MediaDeliverySessions,
   ) {}
 
   async describe(
-    input: DialogAttachmentInput,
+    input: IframeAttachmentInput,
     write: (state: MediaDeliveryState) => void,
   ): Promise<void> {
     const selected = await this.admission.select(input);
@@ -165,7 +202,7 @@ export class DialogAttachmentDelivery {
   }
 
   async content(
-    input: DialogAttachmentInput,
+    input: IframeAttachmentInput,
     request: ContentRequest,
     response: ContentResponse,
   ): Promise<void> {

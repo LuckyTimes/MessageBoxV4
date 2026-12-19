@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { isDeepStrictEqual } from 'node:util';
-import { and, eq, sql } from 'drizzle-orm';
+import { and, eq, or, sql } from 'drizzle-orm';
 import { z } from 'zod';
 import type { TenantDatabase } from '#platform/database/transaction';
 import {
@@ -8,7 +8,11 @@ import {
   type TransactionRunner,
 } from '#platform/database/transaction-runner';
 import type { TransactionScope } from '#platform/database/transaction-scope';
-import { CommunitySnapshots, type StoredSnapshot } from '../application/communities.js';
+import {
+  CommunitySnapshots,
+  type ScopedCommunitySnapshots,
+  type StoredSnapshot,
+} from '../application/community-ports.js';
 import { maxCommunityChildren, type CommunityRootBinding } from '../domain/communities.js';
 import { communitySnapshots } from './persistence/communities.table.js';
 
@@ -139,12 +143,40 @@ function checkGeneration(expectedGeneration: number, snapshot: StoredSnapshot): 
     throw new DatabaseUnavailableError();
 }
 
-export class PostgresCommunitySnapshots extends CommunitySnapshots {
+export class PostgresCommunitySnapshots
+  extends CommunitySnapshots
+  implements ScopedCommunitySnapshots
+{
   constructor(
     private readonly database: TenantDatabase,
     private readonly transactions: TransactionRunner,
   ) {
     super();
+  }
+
+  async forMember(
+    scope: TransactionScope,
+    account: CommunityRootBinding['account'],
+    memberId: string,
+  ): Promise<readonly StoredSnapshot[]> {
+    const database = this.database.resolve(scope, this.binding(scope, { account }));
+    const rows = await database
+      .select()
+      .from(communitySnapshots)
+      .where(
+        and(
+          eq(communitySnapshots.tenantId, account.tenantId),
+          eq(communitySnapshots.accountId, account.accountId),
+          eq(communitySnapshots.accountGeneration, account.accountGeneration),
+          or(
+            eq(communitySnapshots.rootId, memberId),
+            sql`${communitySnapshots.children} @> ${JSON.stringify([{ id: memberId }])}::jsonb`,
+          ),
+        ),
+      )
+      .limit(2);
+    this.binding(scope, { account });
+    return rows.map(restore);
   }
 
   override async latest(
@@ -201,7 +233,7 @@ export class PostgresCommunitySnapshots extends CommunitySnapshots {
     return updated.length === 1;
   }
 
-  private binding(scope: TransactionScope, { account }: CommunityRootBinding) {
+  private binding(scope: TransactionScope, { account }: Pick<CommunityRootBinding, 'account'>) {
     const binding = this.transactions.assertActive(scope, {
       rank: 10,
       namespace: 'tenant-authority',

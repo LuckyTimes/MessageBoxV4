@@ -11,7 +11,10 @@ import type {
 import { InboundStore } from './inbound-store.js';
 import { sameInbound } from './inbound-identity.js';
 import { InboundTargets } from './inbound-target-adapter.js';
-import { InboundConversations } from './inbound-conversation-adapter.js';
+import {
+  InboundConversations,
+  type InboundConversationKind,
+} from './inbound-conversation-adapter.js';
 import { messagingChangeIntents } from './persistence/change-intents.table.js';
 import { subjects } from './persistence/subjects.table.js';
 import { messages } from './persistence/messages.table.js';
@@ -40,7 +43,7 @@ export class InboundMessages {
     const db = this.store.target(scope, target);
     const current = await this.targets.plan(scope, origin, message);
     if (!sameInbound(current, target)) throw new InboundIdentityConflictError();
-    await this.conversations.adopt(scope, input);
+    const kind = await this.conversations.adopt(scope, input);
     const [existing] = await db
       .select()
       .from(messages)
@@ -50,7 +53,7 @@ export class InboundMessages {
       await this.targets.current(scope, target);
       return false;
     }
-    await this.insert(scope, input);
+    await this.insert(scope, input, kind);
     return true;
   }
   async recordChange(scope: TransactionScope, target: InboundTarget): Promise<void> {
@@ -77,12 +80,15 @@ export class InboundMessages {
       reason: 'native_inbound',
     });
   }
-  private author(input: AcceptedInboundEvent): MessageBoxHistoryAuthor {
+  private author(
+    input: AcceptedInboundEvent,
+    kind: InboundConversationKind,
+  ): MessageBoxHistoryAuthor {
     if (input.envelope.kind !== 'message') throw new InboundIdentityConflictError();
     const m = input.envelope.payload;
     if (m.direction === 'outbound')
       return { kind: 'external_account', user_id: null, display_name: null };
-    const peer = m.sender ?? (m.conversation_kind === 'direct' ? m.identity : null);
+    const peer = m.sender ?? (kind === 'direct' ? m.identity : null);
     return {
       kind: peer === null ? 'unknown' : 'peer',
       user_id: null,
@@ -99,29 +105,55 @@ export class InboundMessages {
   ): string | null {
     return peer?.username ?? peer?.phone ?? peer?.external_peer_id ?? null;
   }
-  private async responsibility(scope: TransactionScope, input: AcceptedInboundEvent) {
+  private async historyAssignment(scope: TransactionScope, input: AcceptedInboundEvent) {
     if (input.envelope.kind !== 'message') throw new InboundIdentityConflictError();
     const message = input.envelope.payload;
     if (message.direction !== 'inbound' || message.source !== 'live') return null;
-    const [active] = await this.store
+    const [assignment] = await this.store
       .target(scope, input.target)
-      .select()
-      .from(responsibilities)
-      .where(
+      .select({
+        sessionId: responsibilities.id,
+        sessionGroupId: responsibilities.groupId,
+        currentGroupId: subjects.currentGroupId,
+      })
+      .from(subjects)
+      .leftJoin(
+        responsibilities,
         and(
-          eq(responsibilities.tenantId, scope.tenantId),
-          eq(responsibilities.subjectId, input.target.subjectId),
+          eq(responsibilities.tenantId, subjects.tenantId),
+          eq(responsibilities.subjectId, subjects.id),
           isNull(responsibilities.endedAt),
         ),
+      )
+      .where(
+        and(
+          eq(subjects.tenantId, scope.tenantId),
+          eq(subjects.id, input.target.subjectId),
+          eq(subjects.dialogGeneration, input.target.generation),
+        ),
       );
-    // Live inbound inherits the responsibility at acceptance (QA-044).
-    return active ?? null;
+    if (!assignment) throw new InboundIdentityConflictError();
+    // Transfer closes the old session before the recipient starts a new one.
+    return {
+      sessionId: assignment.sessionId,
+      historyGroupId: assignment.sessionGroupId ?? assignment.currentGroupId,
+    };
   }
-  private async insert(scope: TransactionScope, input: AcceptedInboundEvent): Promise<void> {
+  private async insert(
+    scope: TransactionScope,
+    input: AcceptedInboundEvent,
+    kind: InboundConversationKind,
+  ): Promise<void> {
     if (input.envelope.kind !== 'message') throw new InboundIdentityConflictError();
     const m = input.envelope.payload,
       t = input.target;
-    const active = await this.responsibility(scope, input);
+    const assignment = await this.historyAssignment(scope, input);
+    if (input.creation)
+      await this.store
+        .target(scope, t)
+        .execute(
+          sql`select set_config('messagebox.creation_event',${input.envelope.event_id},true)`,
+        );
     await this.store
       .target(scope, t)
       .insert(messages)
@@ -132,17 +164,18 @@ export class InboundMessages {
         conversationId: t.conversationId,
         accountId: input.origin.accountId,
         externalId: m.external_message_id,
+        creationEvidence: input.creation,
         direction: m.direction,
         source: m.source,
-        author: this.author(input),
+        author: this.author(input, kind),
         sender: m.sender ?? null,
         content:
           m.content ??
           (m.unsupported_type ? { kind: 'unsupported', type: m.unsupported_type } : null),
         text: m.text,
         occurredAt: m.occurred_at,
-        sessionId: active?.id ?? null,
-        historyGroupId: active?.groupId ?? null,
+        sessionId: assignment?.sessionId ?? null,
+        historyGroupId: assignment?.historyGroupId ?? null,
       });
   }
 }

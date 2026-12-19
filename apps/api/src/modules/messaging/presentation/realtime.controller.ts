@@ -11,22 +11,29 @@ import {
   Post,
   Req,
 } from '@nestjs/common';
+import { AccessFacade, IntegrationRevocationFacade } from '#modules/access';
+import { PrivateDeliveryCredentials } from '../application/private-delivery-credentials.js';
+import { FullSubscription } from '../application/cabinet-realtime-subscriptions.js';
 import type { LocalMutationHeaders } from '#modules/identity';
 import type { RealtimeControlGrant } from '../domain/realtime.js';
 import { RealtimeControl } from '../application/realtime.js';
+import type { CabinetConnectionTicket } from '../application/cabinet-realtime-subscriptions.js';
 
 type RecoveryResponse = Readonly<{ recovery: 'resync' }>;
 type SubscriptionResponse = RecoveryResponse &
   Readonly<{
     subscription_proof: string;
+    broker?: CabinetConnectionTicket;
     channel: string;
     access_revision: string;
   }>;
-type RefreshRequest = Readonly<{ subscription_proof: string }>;
+type RefreshRequest = Readonly<{ subscription_proof: string; tab_proof?: string | undefined }>;
 
 /** Composition supplies the owned contract schemas. */
 export abstract class RealtimeControlSchemas {
-  abstract readonly subscribe: ZodType<Readonly<{ subject_id: string | null }>>;
+  abstract readonly subscribe: ZodType<
+    Readonly<{ subject_id: string | null; tab_proof?: string | undefined }>
+  >;
   abstract readonly refresh: ZodType<RefreshRequest>;
   abstract readonly recovery: ZodType<RefreshRequest & Readonly<{ cursor: string | null }>>;
   abstract readonly subscriptionResponse: ZodType<SubscriptionResponse>;
@@ -61,6 +68,19 @@ export class RealtimeControlController {
     private readonly schemas: RealtimeControlSchemas,
   ) {}
 
+  @Inject(PrivateDeliveryCredentials)
+  private readonly credentials: PrivateDeliveryCredentials | null = null;
+  @Inject(AccessFacade) private readonly access: AccessFacade | null = null;
+  @Inject(IntegrationRevocationFacade)
+  private readonly revocation: IntegrationRevocationFacade | null = null;
+  private async transport(request: IncomingMessage, headers: LocalMutationHeaders, tab?: string) {
+    if (headers.authorization === undefined) return headers;
+    if (!tab || !this.credentials || !this.access || !this.revocation)
+      throw new BadRequestException();
+    const read = await this.credentials.verifyCabinetPost(request);
+    return { ...headers, cabinet: new FullSubscription(read, this.revocation, this.access) };
+  }
+
   @Post()
   @HttpCode(200)
   @Header('Cache-Control', 'no-store')
@@ -70,8 +90,13 @@ export class RealtimeControlController {
   ): Promise<SubscriptionResponse> {
     const control = this.requireControl();
     const { headers, data } = controlInput(request, this.schemas.subscribe, body);
-    const result = await control.subscribe(headers, data.subject_id?.toLowerCase() ?? null);
-    return this.subscription(result);
+    return this.subscription(
+      await control.cabinet.open(
+        await this.transport(request, headers, data.tab_proof),
+        { subjectId: data.subject_id?.toLowerCase() ?? null },
+        data.tab_proof,
+      ),
+    );
   }
 
   @Post('refresh')
@@ -83,7 +108,13 @@ export class RealtimeControlController {
   ): Promise<SubscriptionResponse> {
     const control = this.requireControl();
     const { headers, data } = controlInput(request, this.schemas.refresh, body);
-    return this.subscription(await control.resume(headers, data.subscription_proof));
+    return this.subscription(
+      await control.cabinet.open(
+        await this.transport(request, headers, data.tab_proof),
+        { proof: data.subscription_proof },
+        data.tab_proof,
+      ),
+    );
   }
 
   @Post('recovery')
@@ -93,7 +124,11 @@ export class RealtimeControlController {
     const control = this.requireControl();
     const { headers, data } = controlInput(request, this.schemas.recovery, body);
     // Every cursor requires an authoritative REST refetch until an admitted replay owner exists.
-    const { recovery } = await control.resume(headers, data.subscription_proof);
+    const { recovery } = await control.resume(
+      await this.transport(request, headers, data.tab_proof),
+      data.subscription_proof,
+      data.tab_proof ? { tabProof: data.tab_proof } : undefined,
+    );
     return this.schemas.recoveryResponse.parse({ recovery });
   }
 
@@ -102,8 +137,15 @@ export class RealtimeControlController {
     return this.control;
   }
 
-  private subscription(grant: RealtimeControlGrant): SubscriptionResponse {
+  private subscription({
+    grant,
+    broker,
+  }: Readonly<{
+    grant: RealtimeControlGrant;
+    broker?: CabinetConnectionTicket;
+  }>): SubscriptionResponse {
     return this.schemas.subscriptionResponse.parse({
+      ...(broker ? { broker } : {}),
       subscription_proof: grant.subscriptionProof,
       channel: grant.channel,
       access_revision: grant.accessRevision,

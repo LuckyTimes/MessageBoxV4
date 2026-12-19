@@ -6,6 +6,8 @@ import {
   type ConsentCommand,
   type ConsentResponse,
 } from './dialog-transfer.js';
+import type { DialogActionPrincipal } from './private-delivery-credentials.js';
+import { SessionResourceUnavailableError } from './session-state.facade.js';
 import { ChannelConsentPolicy } from './channel-consent-policy.js';
 import { ChannelConsentError, nextTransferVersion } from '../domain/dialog-transfer.js';
 import type { ChannelConsent } from '../domain/dialog-transfer.js';
@@ -91,16 +93,18 @@ export class ChannelConsentOperation {
   ) {}
   async execute(
     scope: TransactionScope,
-    proof: unknown,
+    principal: DialogActionPrincipal,
     command: StagedConsentCommand,
   ): Promise<ConsentResponse> {
-    const context = await this.policy.context(scope, proof);
+    const context = await this.policy.context(scope, principal.proof, principal.kind);
     const bound = await this.policy.load(scope, context, command);
     const data = await this.transfers.load(
       scope,
       command.subjectId,
       bound.loaded.subject.assignmentVersion,
     );
+    if (principal.kind === 'dialog_iframe' && !data.requiresAck)
+      throw new SessionResourceUnavailableError();
     const checked = await this.policy.channel(scope, bound, { selection: command, data });
     const identity = {
       tenantId: scope.tenantId,

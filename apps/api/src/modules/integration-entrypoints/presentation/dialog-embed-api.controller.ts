@@ -3,7 +3,11 @@ import type { IncomingMessage, ServerResponse } from 'node:http';
 import { readDialogBindingRequestPhones } from '#modules/messaging';
 import { MessageBoxDialogCurrentResponse } from '@app/contracts';
 import { Query } from '@nestjs/common';
-import { MessageBoxHistoryQuery, MessageBoxHistoryResponse } from '@app/contracts';
+import {
+  MessageBoxHistoryQuery,
+  MessageBoxHistoryResponse,
+  MessageBoxHistoryResponseWithCalls,
+} from '@app/contracts';
 import { z } from 'zod';
 import { DialogTransfer } from '../application/dialog-transfer.js';
 import { MessageBoxDialogTransferRequest, MessageBoxDialogTransferResponse } from '@app/contracts';
@@ -25,6 +29,8 @@ import {
 import {
   MessageBoxDialogLaunchRequest,
   MessageBoxDialogCommunityOpenRequest,
+  MessageBoxDialogCommunityTreeQuery,
+  MessageBoxDialogCommunityTreeResponse,
   MessageBoxDialogCommunityOpenResponse,
   MessageBoxDialogSdkConfirmRequestV1,
   MessageBoxDialogExchangeRequest,
@@ -48,7 +54,10 @@ export class DialogEmbedController {
   @Header('Cache-Control', 'no-store')
   async launch(@Req() request: IncomingMessage, @Body() raw: unknown): Promise<unknown> {
     return MessageBoxDialogLaunchResponse.parse(
-      await this.useCase.launch(this.s2sHeaders(request), parse(MessageBoxDialogLaunchRequest, raw)),
+      await this.useCase.launch(
+        this.s2sHeaders(request),
+        parse(MessageBoxDialogLaunchRequest, raw),
+      ),
     );
   }
   @Post('sdk-launch')
@@ -127,23 +136,19 @@ export class DialogEmbedController {
   @Get('history')
   async history(@Req() request: IncomingMessage, @Query() raw: unknown): Promise<unknown> {
     this.browser.requireDialogRead(request);
-    return MessageBoxHistoryResponse.parse(
-      await this.useCase.history(this.headers(request.headers), parse(MessageBoxHistoryQuery, raw)),
-    );
+    const query = parse(MessageBoxHistoryQuery, raw);
+    const history = await this.useCase.history(this.headers(request.headers), query);
+    return query.include_calls === '1'
+      ? MessageBoxHistoryResponseWithCalls.parse(history)
+      : MessageBoxHistoryResponse.parse(history);
   }
   @Get('current')
   async current(@Req() request: IncomingMessage, @Query() raw: unknown): Promise<unknown> {
     this.browser.requireDialogRead(request);
     parse(z.strictObject({}), raw);
-    const state = MessageBoxDialogSnapshotResponse.parse(
-      await this.useCase.snapshot(this.headers(request.headers)),
+    return MessageBoxDialogCurrentResponse.parse(
+      await this.useCase.current(this.headers(request.headers)),
     );
-    return MessageBoxDialogCurrentResponse.parse({
-      purpose: 'dialog',
-      subjectId: state.subjectId,
-      scopeRevision: state.scopeRevision,
-      expiresAt: state.expiresAt,
-    });
   }
   private s2sHeaders(request: IncomingMessage): DialogHeaders {
     const headers = this.headers(request.headers);
@@ -168,6 +173,37 @@ export class DialogCommunityOpenController {
     private readonly browser: CabinetBrowserPolicy,
     private readonly community: DialogCommunityOpen,
   ) {}
+
+  @Get('community/tree')
+  async readCommunity(
+    @Req() request: IncomingMessage,
+    @Res({ passthrough: true }) response: ServerResponse,
+    @Query() raw: unknown,
+  ): Promise<MessageBoxDialogCommunityTreeResponse> {
+    this.browser.requireDialogRead(request);
+    const input = parse(MessageBoxDialogCommunityTreeQuery, raw);
+    const abort = new AbortController();
+    const close = () => {
+      abort.abort();
+    };
+    response.once('close', close);
+    if (response.destroyed) abort.abort();
+    try {
+      return MessageBoxDialogCommunityTreeResponse.parse(
+        await this.community.projection(
+          {
+            authorization: request.headers.authorization,
+            cookie: request.headers.cookie,
+            revision: request.headers['x-messagebox-scope-revision'],
+          },
+          input,
+          abort.signal,
+        ),
+      );
+    } finally {
+      response.off('close', close);
+    }
+  }
 
   @Post('community/open')
   @HttpCode(200)

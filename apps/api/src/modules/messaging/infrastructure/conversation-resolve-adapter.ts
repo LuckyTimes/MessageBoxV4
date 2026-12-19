@@ -1,14 +1,5 @@
 import { Inject, Injectable, type Provider } from '@nestjs/common';
 import { and, eq, inArray, isNull, or, sql } from 'drizzle-orm';
-import { AccessFacade, SendEligibilityFacade } from '#modules/access';
-import {
-  ConnectionFacade,
-  ProviderDirectResolve,
-  type NativeAccountBinding,
-  type ProviderAccount,
-  type ProviderDirectResolveRoute,
-} from '#modules/connections';
-import { LocalAuthenticationFacade } from '#modules/identity';
 import { DATABASE, TenantDatabase } from '#platform/database/transaction';
 import { TransactionRunner } from '#platform/database/transaction-runner';
 import type { TransactionScope } from '#platform/database/transaction-scope';
@@ -16,19 +7,18 @@ import {
   ConversationResolveChannel,
   ConversationResolveStore,
   ResolveConversationUseCase,
-  type ResolveChannel,
 } from '../application/conversation-resolve.js';
+import { ConversationResolveAccounts } from '../application/conversation-resolve-accounts.js';
 import { ResolveConversationMutation } from '../application/conversation-resolve-mutation.js';
 import { SessionStateReader } from '../application/session-state.facade.js';
 import {
   ConversationResolveCreationDenied,
   ConversationResolveProvider,
   type CanonicalDirectIdentity,
-  type ConversationResolveAddress,
   type ConversationResolveCandidate,
-  type ConversationResolveCapabilities,
-  type ConversationResolveLookup,
 } from '../domain/conversation-resolve.js';
+import { CurrentConversationResolveChannel } from './current-conversation-resolve-channel.js';
+import { CurrentConversationResolveProvider } from './current-conversation-resolve-provider.js';
 import { inboundId } from './inbound-identity.js';
 import { conversations } from './persistence/conversations.table.js';
 import { subjects } from './persistence/subjects.table.js';
@@ -220,94 +210,11 @@ export class PostgresConversationResolveStore extends ConversationResolveStore {
   }
 }
 
-function isCurrentAccount(
-  account: ProviderAccount | null,
-  scope: TransactionScope,
-  accountId: string,
-): account is ProviderAccount & { nativeBinding: NativeAccountBinding } {
-  return (
-    account !== null &&
-    account.tenantId === scope.tenantId &&
-    account.id === accountId &&
-    account.enabled &&
-    !account.archived &&
-    account.nativeConnected === true &&
-    account.nativeBinding !== null
-  );
-}
-
-@Injectable()
-export class CurrentConversationResolveChannel extends ConversationResolveChannel {
-  constructor(
-    private readonly access: AccessFacade,
-    private readonly sendEligibility: SendEligibilityFacade,
-    private readonly connections: ConnectionFacade,
-    private readonly authentication: LocalAuthenticationFacade,
-  ) {
-    super();
-  }
-
-  tenantId(proof: unknown): string {
-    return this.authentication.resolve(proof).tenantId;
-  }
-
-  async find(
-    scope: TransactionScope,
-    proof: unknown,
-    accountId: string,
-  ): Promise<ResolveChannel | null> {
-    const context = await this.access.resolveCurrentContext(scope, { kind: 'local_cookie', proof });
-    const account = await this.connections.findCurrent(scope, accountId);
-    if (!isCurrentAccount(account, scope, accountId)) return null;
-    const eligible = await this.sendEligibility.candidates(scope, context, {
-      accountIds: [accountId],
-    });
-    if (!eligible.accountIds.includes(accountId)) return null;
-    const { connectorId, companyId, nativeAccountId, profile } = account.nativeBinding;
-    const route: ProviderDirectResolveRoute = Object.freeze({
-      account: Object.freeze({
-        tenantId: scope.tenantId,
-        accountId,
-        provider: account.provider,
-        accountGeneration: account.accountGeneration,
-        configVersion: account.configVersion,
-        resourceRevision: account.resourceRevision,
-      }),
-      connectorId,
-      companyId,
-      nativeAccountId,
-      profile,
-    });
-    return Object.freeze({
-      account: route.account,
-      route,
-      accessRevision: eligible.accessRevision,
-      accessConfigVersion: eligible.accessConfigVersion,
-    });
-  }
-}
-
-@Injectable()
-export class CurrentConversationResolveProvider extends ConversationResolveProvider {
-  constructor(private readonly runtime: ProviderDirectResolve) {
-    super();
-  }
-
-  capabilities(
-    _account: ProviderDirectResolveRoute['account'],
-    kind: ConversationResolveAddress['kind'],
-    route: ProviderDirectResolveRoute,
-  ): ConversationResolveCapabilities | null {
-    return this.runtime.current(route, kind);
-  }
-
-  lookup(input: ConversationResolveLookup): Promise<unknown> {
-    return this.runtime.lookup(input.route, input.address, input.runtimeEpoch, input.signal);
-  }
-}
+export { CurrentConversationResolveChannel };
 
 export const conversationResolveProviders: readonly Provider[] = [
   ResolveConversationUseCase,
+  ConversationResolveAccounts,
   ResolveConversationMutation,
   { provide: ConversationResolveChannel, useClass: CurrentConversationResolveChannel },
   { provide: ConversationResolveProvider, useClass: CurrentConversationResolveProvider },

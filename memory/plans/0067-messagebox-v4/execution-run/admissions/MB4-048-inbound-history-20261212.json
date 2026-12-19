@@ -1,0 +1,231 @@
+{
+  "task": "MB4-048",
+  "stage": "Исправление двух расхождений DR-09 при записи входящего сообщения",
+  "recordedAt": "2026-12-12T14:00:24.752836+00:00",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "author": "Координатор, техническое решение в делегированной области",
+  "authority": {
+    "path": "prog/memory/plans/0067-messagebox-v4/execution-run/admissions/owner-astra-five-synthetic-20261212.json",
+    "sha256": "b55e713590fba0d4b1fb7f2ae2672161c3941a85d49cb29cd813743ab0a69f2d"
+  },
+  "status": "SYNTHETIC_HANDOFF",
+  "scope": "По парным проверкам V3/V4 MB4-043 выявлены два расхождения. Исправить текущий входящий путь в details.restrictedCorrectionScope. При обычном входящем событии после transfer на назначенный диалог без активной сессии должна сохраняться группа получателя. Подтвердить видимость сообщения для G2 до и после start и недоступность для G1. Не ослаблять ACL-002, неизменность группы по ACL-003 и правила доступа администратора. Для подтверждённого direct без sender и conversation_kind в событии обеспечить корректное авторство по подтверждённому маршруту и непротиворечивой идентичности. Не угадывать отправителя групп, каналов или неизвестной цели. Сопоставить парные данные MB4-043, подтверждённый новый вход MB4-102 и контроль отсутствующего from_id. Сохранить последовательность persist, checkpoint, ACK, отзыв, повтор, повторить обе затронутые парные проверки DR-09 с V3 и проверить гонки и восстановление после удаления. Применяется текущий допуск реализации на синтетике. Исполнитель сам закрывает критерии, передаёт точные версии и результаты по обоим расхождениям MB4-043.",
+  "priorTask": {
+    "path": "prog/memory/plans/0067-messagebox-v4/tasks/MB4-048.md",
+    "sha256": "8fbee9b1c1cd3fee10e3d52c837ccc90a8ff8324be7a81ea3292072fd23848c0"
+  },
+  "receiptInputs": [
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/admissions/MB4-048-current-ingress-before-dr09-20261212.json",
+      "sha256": "c21cdc152e8aee714031a824fdb22ffe6acc3b4c0e9b039561926fb8d9aeafae"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-043-orca-20261212-96bb5ef21af7.json",
+      "sha256": "96bb5ef21af75a4a8c6013da01c1d9e8ed9c6e75c1b375120834bcc5a3d188d1"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-102-orca-20261212-208bbcd32244.json",
+      "sha256": "208bbcd32244fda0785c4b2d79d41b6ba953928d17372b9794969f27c60e5436"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-036-transfer-state-read-authority-correction-20261129.json",
+      "sha256": "de2b80f14e8a756bda7195599dd3e5ee9d83f0645f6bc1cea84435fb74785359"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-038-archive-http-fixture-20261127.json",
+      "sha256": "127710708681af6f5f3957465b4b9efdacff567a9d4cd31ebe9ab73dc6fd1d8f"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-125-orca-20261212-93e490bc578f.json",
+      "sha256": "93e490bc578fc86e76cfea4fe240a3f50cf8f929cf164e9630163802ebbeccf4"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-127-run_5df35875a275-b60b1b79.json",
+      "sha256": "3a8e94ba9da945013d9d5587e68742fbcab6e6b9114fac6560c6800650de2dc4"
+    }
+  ],
+  "currentInputs": [
+    {
+      "path": "prog/apps/api/src/modules/messaging/domain/inbound-ingest.ts",
+      "sha256": "9a1810e0a64dca175df3fcd713fcd175fe438c51a140d0c6f38dfef9750f4726"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/inbound-ingest.ts",
+      "sha256": "2c5934dcf1ea1499f014c3cc71a937cd138f248a59fc07320a4e3554e08e9469"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/infrastructure/inbound-ingest-adapter.ts",
+      "sha256": "7c934a4476ef154e8b6876aa500e80396ea8cc4d3cbf9852cd1667e4d07be43e"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/presentation/inbound-ingest.controller.ts",
+      "sha256": "9db53d7c3bbac2c48676a5f27c8217c1539f7e969d268020082b5cbe4c2b4c29"
+    },
+    {
+      "path": "prog/apps/api/test/integration/inbound-ingest.spec.ts",
+      "sha256": "8fc84a412e4edac195191ff766ef99f62d3576d967b5b495884b8f7673b7ad51"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/infrastructure/inbound-message-adapter.ts",
+      "sha256": "a7eeab5a7a0cb20f924fef436a5d9cc7ebbcd283cff2d02ee1454951bf1f3685"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/infrastructure/inbound-event-adapter.ts",
+      "sha256": "26a33655067af4f58354495e1bfc5a6ce208bd8cf11c79ab42ae20f6eb122aa0"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/infrastructure/inbound-identity.ts",
+      "sha256": "aec27ab373015aa2b5204b2438c86485e17c80230337dc98f1949de946e60736"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/infrastructure/inbound-conversation-adapter.ts",
+      "sha256": "ab015481173896c4b2160a1653844b0881002b9540495ba8a41a7f507d2e85b7"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/infrastructure/inbound-target-adapter.ts",
+      "sha256": "ea4483935febaafd0a66ef090dd1a121749898d71e640e0acbe04cb0f10ed994"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/infrastructure/inbound-store.ts",
+      "sha256": "3845dfebc9ea7984c4a6caaca7f0e0229010e73bca0b34c41f195c02460ecee2"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/inbound-ingest-policy.ts",
+      "sha256": "4db76b5551c9c37a48ef7108946c629e52f58cdfdcde8571632cdc2704954bcb"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/inbound-ingest.repository.ts",
+      "sha256": "8a0c3512986c9f1060c5045c2ef30a6bb02d9347f9e60d7a1d4124111d391876"
+    },
+    {
+      "path": "prog/apps/api/test/fixtures/inbound-ingest-races.ts",
+      "sha256": "70d5c167e76b0aa0349f99014fa38545768f1db70b66924488768887982a2e6a"
+    },
+    {
+      "path": "prog/apps/api/test/fixtures/inbound-ingest-assertions.ts",
+      "sha256": "eb42421f68f6e434f1698445b642a5a06d9746eabd6d1aac9dbeb115b8f37b34"
+    },
+    {
+      "path": "prog/apps/api/test/fixtures/inbound-ingest-cases.ts",
+      "sha256": "29fc7c99ae408a66ec94ce70068cac44050e725ac241ddb9503d8212fcaba1c6"
+    },
+    {
+      "path": "prog/apps/api/test/fixtures/inbound-ingest-existing-canonical.ts",
+      "sha256": "1f7c31320dbb8f6bf8b90e9d539b7b1e9504f415c60dfead9f0f2d14a2ef6b40"
+    },
+    {
+      "path": "prog/apps/api/test/fixtures/inbound-ingest-events.ts",
+      "sha256": "3dc8387c8e03ebc22dc8bb9512b347ca72ad7df84403f141ad86fa953a00c66e"
+    },
+    {
+      "path": "prog/apps/api/test/fixtures/inbound-ingest-provider-cases.ts",
+      "sha256": "b90347ae20340d1abcda51580e8a5a3641b90d7fb44cebd53a7bb5ebb82e3529"
+    },
+    {
+      "path": "prog/apps/api/test/fixtures/inbound-ingest-boundaries.ts",
+      "sha256": "e154fff4e0076645cf7db71f44a4d32665b3c5c6f0171a945d2364af38d5a31a"
+    },
+    {
+      "path": "prog/apps/api/test/fixtures/inbound-ingest-basic.ts",
+      "sha256": "b0b1ae3309429f61026655fc60d5eaf85100cfe6c9c4017ad7016d9d4165ce67"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/infrastructure/persistence/pending-session-attachment.adapter.ts",
+      "sha256": "adbd623297e1c9b1c054a3f588539468c7b0d31809cc6f04daa8d23da289f25b"
+    },
+    {
+      "path": "prog/packages/contracts/src/messagebox/history.ts",
+      "sha256": "e9a642b35dee73caea49fc86ef7e8ba439da53bb6ebe19e669e638f108582035"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/decision-records/parity-decisions.md",
+      "sha256": "c85fb6bef15e108877e4064d01846e1378a76c50e6a590dfd90b10f0c88849a3"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-102/native-20261212/handoff.json",
+      "sha256": "cabb19d4c992b1c8a5ce36af4c091c51829dfa1457287d21b2dcd355ba544fcc"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-043/dr09-confirm-20261212/operations.md",
+      "sha256": "b54ca3caafc0177fb8899dc568c36ed49d4d65c88500540de0f9f49f7a30670d"
+    },
+    {
+      "path": "prog/docs/acceptance/domain-regressions.md",
+      "sha256": "a154cd62944a840d0c68baee1b382c7e1769c07604a0e2e33d1c4ff8d52b04cc"
+    },
+    {
+      "path": "prog/docs/acceptance/domain-regressions-evidence.json",
+      "sha256": "b455f9f45e22713a6a267e81a7c136dc7eaef94b671cc75e26ad06a7b547d482"
+    }
+  ],
+  "waitingFor": [],
+  "live": false,
+  "details": {
+    "originalWriteScope": [
+      "apps/api/src/modules/messaging/domain/inbound-ingest.ts",
+      "apps/api/src/modules/messaging/application/inbound-ingest.ts",
+      "apps/api/src/modules/messaging/infrastructure/inbound-ingest-adapter.ts",
+      "apps/api/src/modules/messaging/presentation/inbound-ingest.controller.ts",
+      "apps/api/test/integration/inbound-ingest.spec.ts",
+      "apps/api/src/modules/messaging/index.ts",
+      "apps/api/src/modules/messaging/messaging.module.ts",
+      "apps/api/src/modules/messaging/infrastructure/persistence/inbound-ingest.table.ts",
+      "packages/contracts/src/messagebox/inbound-ingest.ts",
+      "packages/contracts/src/index.ts",
+      "apps/api/src/app.module.ts",
+      "apps/api/drizzle/<tool-generated-SQL-for-MB4-048>",
+      "apps/api/drizzle/meta/<tool-generated-snapshot-for-MB4-048>",
+      "apps/api/drizzle/meta/_journal.json"
+    ],
+    "restrictedCorrectionScope": [
+      "apps/api/src/modules/messaging/domain/inbound-ingest.ts",
+      "apps/api/src/modules/messaging/application/inbound-ingest.ts",
+      "apps/api/src/modules/messaging/infrastructure/inbound-ingest-adapter.ts",
+      "apps/api/src/modules/messaging/presentation/inbound-ingest.controller.ts",
+      "apps/api/test/integration/inbound-ingest.spec.ts",
+      "apps/api/src/modules/messaging/infrastructure/inbound-message-adapter.ts",
+      "apps/api/src/modules/messaging/infrastructure/inbound-event-adapter.ts",
+      "apps/api/src/modules/messaging/infrastructure/inbound-identity.ts",
+      "apps/api/src/modules/messaging/infrastructure/inbound-conversation-adapter.ts",
+      "apps/api/src/modules/messaging/infrastructure/inbound-target-adapter.ts",
+      "apps/api/src/modules/messaging/infrastructure/inbound-store.ts",
+      "apps/api/src/modules/messaging/application/inbound-ingest-policy.ts",
+      "apps/api/src/modules/messaging/application/inbound-ingest.repository.ts",
+      "apps/api/test/fixtures/inbound-ingest-races.ts",
+      "apps/api/test/fixtures/inbound-ingest-assertions.ts",
+      "apps/api/test/fixtures/inbound-ingest-cases.ts",
+      "apps/api/test/fixtures/inbound-ingest-existing-canonical.ts",
+      "apps/api/test/fixtures/inbound-ingest-events.ts",
+      "apps/api/test/fixtures/inbound-ingest-provider-cases.ts",
+      "apps/api/test/fixtures/inbound-ingest-boundaries.ts",
+      "apps/api/test/fixtures/inbound-ingest-basic.ts"
+    ],
+    "writeCandidates": [
+      "prog/apps/api/src/modules/messaging/infrastructure/inbound-message-adapter.ts",
+      "prog/apps/api/src/modules/messaging/infrastructure/inbound-event-adapter.ts",
+      "prog/apps/api/src/modules/messaging/infrastructure/inbound-identity.ts",
+      "prog/apps/api/src/modules/messaging/infrastructure/inbound-conversation-adapter.ts",
+      "prog/apps/api/src/modules/messaging/infrastructure/inbound-target-adapter.ts",
+      "prog/apps/api/src/modules/messaging/infrastructure/inbound-store.ts",
+      "prog/apps/api/src/modules/messaging/application/inbound-ingest-policy.ts",
+      "prog/apps/api/src/modules/messaging/application/inbound-ingest.repository.ts",
+      "prog/apps/api/test/fixtures/inbound-ingest-races.ts",
+      "prog/apps/api/test/fixtures/inbound-ingest-assertions.ts",
+      "prog/apps/api/test/fixtures/inbound-ingest-cases.ts",
+      "prog/apps/api/test/fixtures/inbound-ingest-existing-canonical.ts",
+      "prog/apps/api/test/fixtures/inbound-ingest-events.ts",
+      "prog/apps/api/test/fixtures/inbound-ingest-provider-cases.ts",
+      "prog/apps/api/test/fixtures/inbound-ingest-boundaries.ts",
+      "prog/apps/api/test/fixtures/inbound-ingest-basic.ts"
+    ],
+    "previouslyAccepted": {
+      "path": "execution-run/admissions/MB4-048-current-ingress-before-dr09-20261212.json",
+      "sha256": "c21cdc152e8aee714031a824fdb22ffe6acc3b4c0e9b039561926fb8d9aeafae"
+    },
+    "observations": [
+      "DR-09 transfer → inbound без открытой сессии, NULL history_group_id у назначенного диалога",
+      "DR-09 direct с подтверждённым маршрутом при отсутствии полей sender и conversation_kind"
+    ]
+  }
+}

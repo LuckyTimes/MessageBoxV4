@@ -1,6 +1,15 @@
+import { CallProvider } from '../../src/modules/calls/application/call-control-ports.js';
+import { saveResolveDialog, seedResolve } from '../fixtures/conversation-resolve.js';
+import {
+  bootResolveHttp,
+  publicOrigin,
+  resolveHttpHeaders,
+} from '../fixtures/conversation-resolve-http.js';
+import { openProviderAccountsFixture } from '../fixtures/provider-accounts.js';
+import { SessionFixtureState } from '../fixtures/session-state.js';
 import { randomUUID } from 'node:crypto';
 import { Client } from 'pg';
-import { describe, expect, it, beforeAll, beforeEach, afterAll } from 'vitest';
+import { describe, expect, it, beforeAll, beforeEach, afterAll, vi } from 'vitest';
 import {
   MessageBoxCallResponse,
   MessageBoxCallControlRequest,
@@ -206,3 +215,91 @@ describe('MB4-063 real HTTP and generated PostgreSQL with synthetic authority/pr
     expect(list.accounts[0]?.calls).toHaveLength(100);
   });
 });
+
+it('retains the same MAX call for its owner during connector and native readiness loss', async () => {
+  const accounts = await openProviderAccountsFixture();
+  const { admin, runtimeUrl } = accounts.access.database;
+  const sessions = new SessionFixtureState(admin);
+  let http: Awaited<ReturnType<typeof bootResolveHttp>> | undefined;
+  try {
+    const s = await seedResolve(accounts, 'max');
+    const { actor, accountId, group } = s;
+    const { subjectId, conversationId } = await saveResolveDialog(accounts, s, '389001');
+    const sessionId = await sessions.responsibility(
+      { ...actor, csrf: '', groupIds: [group], accountIds: [accountId] },
+      { id: subjectId, tenantId: actor.tenantId, groupId: group, accountId, conversationId },
+    );
+    vi.stubEnv('DATABASE_URL', runtimeUrl);
+    vi.stubEnv('LOCAL_AUTH_PUBLIC_ORIGIN', publicOrigin);
+    http = await bootResolveHttp();
+    const provider = http.app.get(CallProvider);
+    vi.spyOn(provider, 'reserve').mockImplementation((_scope, record) =>
+      Promise.resolve({
+        ...record,
+        state: 'ringing',
+        providerCallId: randomUUID(),
+        native: { accountId, externalId: '389001', generation: 'fixture', selectionVersion: 0 },
+      }),
+    );
+    const effect = vi.fn(() => Promise.reject(new Error('Synthetic connector lost its reply')));
+    vi.spyOn(provider, 'bind').mockResolvedValue({ control: effect, reconcile: effect });
+
+    const headers = await resolveHttpHeaders(accounts, s);
+    const post = http.post.bind(http);
+    const route = '/api/v1/calls/control';
+    const context = {
+      account_id: accountId,
+      subject_id: subjectId,
+      conversation_id: conversationId,
+      session_id: sessionId,
+      client_instance_id: randomUUID(),
+      expected_assignment_version: 0,
+      dialog_generation: 0,
+    };
+    const list = async (stage: string) => {
+      const response = await post(route + '/query', headers, { contexts: [context] });
+      expect(response.status, stage).toBe(200);
+      return MessageBoxCallListResponse.parse(response.body).accounts[0]?.calls;
+    };
+    const command = {
+      ...context,
+      direction: 'incoming',
+      expected_revision: 0,
+      idempotency_key: randomUUID(),
+    };
+    const prepared = MessageBoxCallResponse.parse(
+      (await post(route, headers, { ...command, action: 'prepare' })).body,
+    );
+    expect(prepared).toMatchObject({ provider: 'max', state: 'ringing' });
+    expect(await list('ready')).toEqual([prepared]);
+
+    const reject = {
+      ...command,
+      call_id: prepared.id,
+      action: 'reject',
+      expected_revision: prepared.revision,
+      idempotency_key: randomUUID(),
+    };
+    const unknown = MessageBoxCallResponse.parse((await post(route, headers, reject)).body);
+    expect(unknown).toMatchObject({ id: prepared.id, state: 'unknown' });
+    expect(await list('connector offline')).toEqual([unknown]);
+
+    await admin.query(
+      'UPDATE connections.accounts SET native_connected=false WHERE tenant_id=$1 AND id=$2',
+      [actor.tenantId, accountId],
+    );
+    expect(await list('native disconnected')).toEqual([{ ...unknown, controls_available: false }]);
+    expect((await post(route, headers, reject)).status).toBe(404);
+    expect(effect).toHaveBeenCalledTimes(1);
+  } finally {
+    await http?.app.close();
+    vi.unstubAllEnvs();
+    const tenants = accounts.access.trackedTenantIds;
+    await admin.query('DELETE FROM calls.control_commands WHERE tenant_id=ANY($1::uuid[])', [
+      tenants,
+    ]);
+    await admin.query('DELETE FROM calls.live_calls WHERE tenant_id=ANY($1::uuid[])', [tenants]);
+    await sessions.cleanup(tenants);
+    await accounts.close();
+  }
+}, 30_000);

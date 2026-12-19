@@ -85,6 +85,7 @@ export class CurrentOutboundAccounts {
         companyId: native.companyId,
         nativeAccountId: native.nativeAccountId,
         profile: native.profile,
+        privateCredentialRef: native.credentialRef,
         nativeIdentityFingerprint: history.nativeIdentityFingerprint,
         accountGeneration: account.accountGeneration,
         configVersion: account.configVersion,

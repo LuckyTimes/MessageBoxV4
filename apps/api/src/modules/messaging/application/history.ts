@@ -1,5 +1,5 @@
 import type { IntegrationScopeState, CheckedAccessReadPlan } from '#modules/access';
-import type { MessageBoxHistoryResponse } from '@app/contracts';
+import type { MessageBoxHistoryResponse, MessageBoxHistoryResponseWithCalls } from '@app/contracts';
 import type { TransactionScope } from '#platform/database/transaction-scope';
 import type { HistorySubjectSnapshot } from './history-repository.js';
 import { DomainError } from '#shared/domain/domain-error';
@@ -116,6 +116,11 @@ export abstract class HistoryFacade {
     context: unknown,
     input: HistoryIntegratedRead,
   ): Promise<MessageBoxHistoryResponse>;
+  abstract executeWithCallsInScope(
+    scope: TransactionScope,
+    context: unknown,
+    input: HistoryIntegratedRead,
+  ): Promise<MessageBoxHistoryResponseWithCalls>;
   /** Discovery is data only; the caller replans a fresh scope and obtains fresh scope-bound proofs. */
   abstract discoverInScope(
     scope: TransactionScope,

@@ -19,11 +19,13 @@ import type { CallMediaHeaders } from '../application/call-media-cabinet.js';
 
 export function callMediaHeaders(request: IncomingMessage): CallMediaHeaders {
   const { origin, authorization, cookie, 'x-csrf-token': csrfToken } = request.headersDistinct;
+  const scopeRevision = request.headersDistinct['x-messagebox-scope-revision'];
   return {
     origin: origin?.length === 1 ? origin[0] : undefined,
     authorization,
-    cookie: cookie?.length === 1 ? cookie[0] : undefined,
-    csrfToken: csrfToken?.length === 1 ? csrfToken[0] : undefined,
+    scopeRevision: scopeRevision?.length === 1 ? scopeRevision[0] : scopeRevision,
+    cookie: cookie?.join('; '),
+    csrfToken: csrfToken?.join(', '),
   };
 }
 

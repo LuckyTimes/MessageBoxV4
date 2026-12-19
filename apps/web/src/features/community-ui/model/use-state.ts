@@ -1,19 +1,24 @@
+import { readStoryContent } from '../api/story-requests';
 import {
-  MessageBoxCommunityMetadataResponse,
+  type MessageBoxCommunityMetadataResponse,
   MessageBoxStoryMetadataResponse,
   type MessageBoxStoryListResponse,
+  type MessageBoxStoryPageResponse,
 } from '@app/contracts';
-import { HttpFailure, type AccessScope } from '#shared/api';
-import { useCallback, useLayoutEffect, useRef, useState, type RefObject } from 'react';
+import type { AccessScope } from '#shared/api';
+import { useCallback, useLayoutEffect, useRef, useState } from 'react';
 import type {
   CommunityBranch,
   CommunityReadback,
   CommunityTransition,
   StoriesInput,
 } from '../index';
+import { isDenied, verifiedBranch } from '../api/requests';
 
-type Branch = Extract<MessageBoxCommunityMetadataResponse, { status: 'complete' }>;
-type StoryList = Extract<MessageBoxStoryListResponse, { status: 'complete' }>;
+type StoryList = Extract<
+  MessageBoxStoryListResponse | MessageBoxStoryPageResponse,
+  { stories: readonly unknown[] }
+>;
 type Story = StoryList['stories'][number];
 
 type BranchState = MessageBoxCommunityMetadataResponse | 'idle' | 'loading' | 'failed';
@@ -38,38 +43,9 @@ function useFlight(scope: AccessScope) {
   return { cancel, run, pending: () => current.current !== null };
 }
 
-function denied(error: unknown): boolean {
-  return error instanceof HttpFailure && [401, 403, 404].includes(error.status ?? 0);
-}
-
-function verifiedBranch(
-  data: MessageBoxCommunityMetadataResponse,
-  accountId: string,
-  rootId: string,
-): BranchState {
-  const parsed = MessageBoxCommunityMetadataResponse.safeParse(data);
-  if (!parsed.success) return 'failed';
-  const result = parsed.data;
-  if (result.status !== 'complete') return result;
-  if (result.account_id !== accountId || result.root.id !== rootId) return 'failed';
-
-  const unique = new Map<string, Branch['children'][number]>();
-  for (const child of result.children) {
-    if (child.id === rootId) return 'failed';
-    const previous = unique.get(child.id);
-    if (previous && !sameChild(previous, child)) return 'failed';
-    unique.set(child.id, child);
-  }
-  return { ...result, children: [...unique.values()] };
-}
-
-function sameChild(a: Branch['children'][number], b: Branch['children'][number]) {
-  return a.kind === b.kind && a.can_open === b.can_open && a.title === b.title;
-}
-
 function shouldRead(state: BranchState) {
-  if (typeof state === 'string') return state === 'idle' || state === 'failed';
-  return ['error', 'stale', 'unknown', 'partial'].includes(state.status);
+  const status = typeof state === 'string' ? state : state.status;
+  return ['idle', 'failed', 'error', 'stale', 'unknown', 'partial'].includes(status);
 }
 
 function useBranchRead(scope: AccessScope, accountId: string, branch: CommunityBranch | undefined) {
@@ -84,7 +60,7 @@ function useBranchRead(scope: AccessScope, accountId: string, branch: CommunityB
         if (!signal.aborted && branch)
           setProjection(verifiedBranch(data, accountId, branch.rootId));
       } catch (error) {
-        if (!signal.aborted) setProjection(denied(error) ? { status: 'denied' } : 'failed');
+        if (!signal.aborted) setProjection(isDenied(error) ? { status: 'denied' } : 'failed');
       }
     });
   }
@@ -165,12 +141,18 @@ async function attempt<T extends CommunityReadback>(work: () => Promise<T>) {
   try {
     return await work();
   } catch (error) {
-    return { kind: denied(error) ? 'denied' : 'unconfirmed' } as const;
+    return { kind: isDenied(error) ? 'denied' : 'unconfirmed' } as const;
   }
 }
 
 type Metadata = MessageBoxStoryMetadataResponse | 'loading' | 'failed';
-type Selection = Readonly<{ list: StoryList; id: string; metadata: Metadata }>;
+type StoryMedia = Blob | 'loading' | 'failed';
+type Selection = Readonly<{
+  list: StoryList;
+  id: string;
+  metadata: Metadata;
+  media?: StoryMedia;
+}>;
 
 function active(story: Story, now: number) {
   return Date.parse(story.published_at) <= now && now < Date.parse(story.expires_at);
@@ -217,12 +199,8 @@ interface StoryModel {
 }
 
 function useActiveStories(list: StoryList | undefined, selected: Selection | null) {
-  const current = selected?.list === list ? selected : null;
-  const metadata = current?.metadata;
-  const deadline =
-    typeof metadata === 'object' && metadata.status === 'available'
-      ? Date.parse(metadata.story.expires_at)
-      : Infinity;
+  const current = visibleSelection(list, selected);
+  const deadline = storyDeadline(current?.metadata);
   const now = useStoryClock(list, deadline);
   const available = list?.stories.filter((story) => active(story, now)) ?? [];
   const index = available.findIndex((story) => story.id === current?.id);
@@ -230,18 +208,29 @@ function useActiveStories(list: StoryList | undefined, selected: Selection | nul
   return { available, index, current, elapsed };
 }
 
+function visibleSelection(list: StoryList | undefined, selected: Selection | null) {
+  return list && selected?.list.author?.id === list.author?.id ? selected : null;
+}
+
+function storyDeadline(metadata: Metadata | undefined) {
+  return typeof metadata === 'object' && metadata.status === 'available'
+    ? Date.parse(metadata.story.expires_at)
+    : Infinity;
+}
+
 function useSelection(list: StoryList | undefined, cancel: () => void) {
   const [selection, setSelection] = useState<Selection | null>(null);
-  const [priorList, setPriorList] = useState(list);
+  const authorId = list?.author?.id;
+  const [priorAuthor, setPriorAuthor] = useState(authorId);
   const [notice, setNotice] = useState<StoryModel['notice']>(null);
   const model = useActiveStories(list, selection);
-  useLayoutEffect(() => cancel, [cancel, list]);
+  useLayoutEffect(() => cancel, [cancel, authorId]);
   useLayoutEffect(() => {
     if (notice === 'expired') cancel();
   }, [cancel, notice]);
 
-  if (list !== priorList) {
-    setPriorList(list);
+  if (authorId !== priorAuthor) {
+    setPriorAuthor(authorId);
     setSelection(null);
     setNotice(null);
   } else if (model.elapsed) {
@@ -253,7 +242,7 @@ function useSelection(list: StoryList | undefined, cancel: () => void) {
 
 export function useStories(scope: AccessScope, input: StoriesInput): StoryModel {
   const { list } = input;
-  const complete = typeof list === 'object' && list?.status === 'complete' ? list : undefined;
+  const complete = list && typeof list === 'object' && 'stories' in list ? list : undefined;
   const { run, cancel } = useFlight(scope);
   const { setSelection, setNotice, ...model } = useSelection(complete, cancel);
 
@@ -268,11 +257,18 @@ export function useStories(scope: AccessScope, input: StoriesInput): StoryModel 
     setNotice(null);
     run(async (signal) => {
       setSelection({ list: complete, id: story.id, metadata: 'loading' });
-      const result = await readMetadata(input, { list: complete, story, signal });
+      const metadata = await readMetadata(input, { list: complete, story, signal });
       if (signal.aborted) return;
-      const notice = storyNotice(result, story);
+      const selected = { list: complete, id: story.id, metadata };
+      const notice = storyNotice(metadata, story);
       setNotice(notice);
-      setSelection(notice ? null : { list: complete, id: story.id, metadata: result });
+      setSelection(notice ? null : selected);
+      if (notice) return;
+      const media = await fetchMedia(input.readContent, selected, signal, setSelection);
+      if (!currentResult(signal, media)) return;
+      const afterContent = media === 'denied' ? 'denied' : storyNotice(metadata, story);
+      setNotice(afterContent);
+      setSelection(media === 'denied' || afterContent ? null : { ...selected, media });
     });
   }
 
@@ -284,22 +280,35 @@ export function useStories(scope: AccessScope, input: StoriesInput): StoryModel 
   };
 }
 
+function currentResult<T>(signal: AbortSignal, value: T | undefined): value is T {
+  return !signal.aborted && value !== undefined;
+}
+
+async function fetchMedia(
+  read: StoriesInput['readContent'],
+  selected: Selection,
+  signal: AbortSignal,
+  display: (value: Selection) => void,
+): Promise<Blob | 'failed' | 'denied' | undefined> {
+  const { metadata } = selected;
+  if (!read || typeof metadata === 'string' || metadata.status !== 'available') return;
+  if (metadata.story.kind === 'text') return;
+  display({ ...selected, media: 'loading' });
+  return readStoryContent(read, metadata.story, signal);
+}
+
 async function readMetadata(
   input: StoriesInput,
   { list, story, signal }: { list: StoryList; story: Story; signal: AbortSignal },
 ): Promise<Metadata> {
   try {
-    const parsed = MessageBoxStoryMetadataResponse.safeParse(
-      await input.readMetadata(story.id, signal),
-    );
-    if (!parsed.success) return 'failed';
-    const result = parsed.data;
+    const received = await input.readMetadata(story.id, signal);
+    const result = MessageBoxStoryMetadataResponse.parse(received);
     if (result.status !== 'available') return result;
-    if (result.author.id !== list.author?.id) return 'failed';
-    if (result.story.id !== story.id || result.story.kind !== story.kind) return 'failed';
-    return result;
+    const sameStory = result.story.id === story.id && result.story.kind === story.kind;
+    return sameStory && result.author.id === list.author?.id ? result : 'failed';
   } catch (error) {
-    return denied(error) ? { status: 'denied' } : 'failed';
+    return isDenied(error) ? { status: 'denied' } : 'failed';
   }
 }
 
@@ -308,22 +317,4 @@ function storyNotice(data: Metadata, story: Story): StoryModel['notice'] {
   if (typeof data === 'string') return null;
   if (data.status === 'available' && !active(data.story, Date.now())) return 'expired';
   return data.status === 'denied' ? 'denied' : null;
-}
-
-export function useStoryFocus(
-  heading: RefObject<HTMLHeadingElement | null>,
-): RefObject<HTMLDivElement | null> {
-  const ref = useRef<HTMLDivElement>(null);
-  useLayoutEffect(() => {
-    const dialog = ref.current?.closest('dialog');
-    const trigger = document.activeElement;
-    const target = heading.current;
-    return () => {
-      if (!dialog?.contains(document.activeElement)) return;
-      if (trigger instanceof HTMLElement && trigger.isConnected) return;
-      dialog.close();
-      target?.focus();
-    };
-  }, [heading]);
-  return ref;
 }

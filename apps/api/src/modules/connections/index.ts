@@ -16,6 +16,10 @@ export {
 
 export { ConnectionsModule } from './connections.module.js';
 export { ConnectionFacade } from './application/provider-accounts.js';
+export {
+  AccountHistoryDiagnosticsRegistration,
+  type AccountHistoryDiagnosticAccount,
+} from './application/connector-operations.js';
 export type { CreateProviderAccount } from './application/provider-accounts.js';
 export type {
   ProviderAccount,
@@ -48,7 +52,14 @@ export {
   WhatsAppCommunityObservationFacade,
   type WhatsAppCommunitySelection,
 } from './application/whatsapp-community-observation.js';
-export type { WhatsAppCommunityObservation } from './domain/whatsapp-adapter.js';
+export {
+  isWhatsAppCommunityId,
+  type WhatsAppCommunityObservation,
+} from './domain/whatsapp-adapter.js';
+export type {
+  WhatsAppCommunityTreeAccount,
+  WhatsAppCommunityTreePreparation,
+} from './application/whatsapp-community-observation.facade.js';
 
 export { ProviderAccountLifecycleFacade } from './application/provider-account-lifecycle.js';
 export {
@@ -178,3 +189,21 @@ export const scopedOutboundPolicyProvider: FactoryProvider<ReadScopedOutboundPol
     ),
   inject: [ScopedOutboundPolicyAuthority, ProviderCapabilityTransport],
 };
+
+export {
+  NativeCallConnector,
+  type AccountCallConnector,
+  type NativePersonalCall,
+  type NativeCallOwner,
+} from './application/native-call-connector.js';
+export {
+  PrivateRichContentFacade,
+  PrivateRichContentUnavailable,
+  type PrivateContentPermit,
+} from './application/private-rich-content.facade.js';
+
+export { maintenanceConnections } from './infrastructure/messagebox-maintenance-adapter.js';
+export type {
+  MaintenanceAccount,
+  MaintenanceConnections,
+} from './application/messagebox-maintenance.js';

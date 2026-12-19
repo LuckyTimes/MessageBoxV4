@@ -24,6 +24,7 @@ import {
   OutgoingCommandUseCase,
   ReadOutgoingPolicyUseCase,
 } from '../application/outgoing-command.js';
+import { privateDeliveryHeaders } from './private-delivery-headers.js';
 import { assertTransferGetPayload } from './dialog-transfer-mapper.js';
 
 function command(body: unknown, query: unknown): OutgoingCommand {
@@ -78,7 +79,7 @@ export class OutgoingCommandController {
     if ((request.destroyed && !request.complete) || response.destroyed) abort();
     try {
       const result = await this.policy.execute(
-        { cookie: request.headers.cookie, authorization: request.headers.authorization },
+        privateDeliveryHeaders(request),
         parsed.data,
         controller.signal,
       );
@@ -101,8 +102,7 @@ export class OutgoingCommandController {
     const input = command(body, query);
     const result = await this.commands.execute(
       {
-        cookie: request.headers.cookie,
-        authorization: request.headers.authorization,
+        ...privateDeliveryHeaders(request),
         origin: request.headers.origin,
         csrfToken: request.headers['x-csrf-token'],
       },

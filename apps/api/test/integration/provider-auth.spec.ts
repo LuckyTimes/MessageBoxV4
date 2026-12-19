@@ -90,7 +90,7 @@ it('keeps code and password attempts distinct and never echoes secret inputs', a
   expect(password.state.firstConnectedAt !== null).toBe(true);
 }, 30000);
 it('rejects stale or wrong secret phase before provider calls', async () => {
-  const a = await authAccount(current());
+  const a = await authAccount(current(), 'max');
   const state = await startAuth(current(), a, 'code');
   const before = await calls(current());
   const body = {
@@ -124,6 +124,19 @@ it('keeps Telegram credentials write-only with credentials-required distinction'
   expect(response.status).toBe(201);
   expect(text.includes(value)).toBe(false);
   expect((await current().state(a)).credentialsConfigured).toBe(true);
+}, 30000);
+it('rejects app credentials without changing WhatsApp QR state or exposing the hash', async () => {
+  const account = await authAccount(current(), 'whatsapp');
+  const { state } = await startAuth(current(), account);
+  const before = await calls(current());
+  const appHash = randomBytes(24).toString('hex');
+  const body = { expectedRevision: state.revision, appId: 1234, appHash };
+  const response = await current().request(account, 'credentials', body);
+  expect(response.status).toBe(409);
+  expect((await response.text()).includes(appHash)).toBe(false);
+  expect(await current().current().logContains(appHash)).toBe(false);
+  expect(await current().state(account)).toEqual(state);
+  expect(await calls(current())).toBe(before);
 }, 30000);
 it('denies foreign and unknown account selectors without writes or provider effects', async () => {
   const a = await authAccount(current());
@@ -170,7 +183,7 @@ it('rejects late callback generation without publishing QR or connected', async 
   expect(await calls(current())).toBe(before);
 }, 30000);
 it('journals a safe provider auth failure and throttles a repeat for the same tenant account', async () => {
-  const a = await authAccount(current());
+  const a = await authAccount(current(), 'max');
   const b = await authAccount(current());
   const waiting = await startAuth(current(), a, 'code');
   await current().mode(a, 'throw');

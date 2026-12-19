@@ -242,7 +242,7 @@ function bindControlProvider(app) {
       effectId,
     });
   };
-  Object.assign(provider, { observe, control });
+  Object.assign(provider, { reserve: undefined, bind: undefined, observe, control });
 }
 
 async function start(root) {

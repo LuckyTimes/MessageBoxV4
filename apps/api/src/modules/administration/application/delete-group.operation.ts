@@ -1,3 +1,4 @@
+import { adminPrincipal } from './cabinet-credentials.js';
 import { randomUUID } from 'node:crypto';
 import { Injectable } from '@nestjs/common';
 import { AccessFacade, GroupsCatalogFacade, type DeleteCatalogGroup } from '#modules/access';
@@ -22,7 +23,7 @@ export class DeleteGroupOperation {
     }>,
   ): Promise<void> {
     const command = Object.freeze({ ...input.command });
-    const context = await this.access.resolveCurrentContext(scope, { kind: 'local_cookie', proof });
+    const context = await this.access.resolveCurrentContext(scope, adminPrincipal(proof));
     const permission = await this.access.authorizeAdministration(scope, context, {
       operation: 'group_delete',
       targetUserIds: [],

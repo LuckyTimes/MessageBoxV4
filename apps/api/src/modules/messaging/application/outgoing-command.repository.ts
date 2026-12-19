@@ -1,4 +1,4 @@
-import type { LocalOriginalSessionReference } from '#modules/identity';
+import type { DeliverySessionReference } from '#modules/access';
 import { DatabaseUnavailableError } from '#platform/database/transaction-runner';
 import type { TransactionScope } from '#platform/database/transaction-scope';
 import type { DialogCommandIdentity } from '../domain/dialog-command.js';
@@ -28,7 +28,7 @@ export interface OutgoingServerContext {
   readonly consentAuthorityStamp: string | null;
 }
 export interface AcceptedOutgoingIntent {
-  readonly originalSessionReference: LocalOriginalSessionReference;
+  readonly originalSessionReference: DeliverySessionReference;
   readonly identity: DialogCommandIdentity;
   readonly command: OutgoingCommand;
   readonly requestHash: string;
@@ -38,6 +38,7 @@ export interface AcceptedOutgoingIntent {
   readonly context: OutgoingServerContext;
 }
 export interface OutgoingOutcomeQuery {
+  readonly presentedOrigin?: DeliverySessionReference;
   readonly origin: OutgoingCommandResult;
   readonly accountId: string;
   readonly conversationId: string;

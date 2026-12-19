@@ -1,0 +1,582 @@
+{
+  "schemaVersion": 1,
+  "task": "MB4-083",
+  "stage": "Серверная приёмка по актуальным входам A06/A08/A13",
+  "status": "DONE",
+  "stageDone": true,
+  "taskDone": true,
+  "fullA14Status": "OPEN",
+  "recordedAt": "2026-12-12T06:40:25.854711+00:00",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "progCwd": "/home/vladimir/Documents/MessageBoxV4+/prog",
+  "gitHead": "650b7b3c1634d75040f141d16178dd0c9e25e6ac",
+  "sshHost": "taskstree-local",
+  "shell": "/bin/sh",
+  "login": false,
+  "requestedModel": "gpt-6.2-sol",
+  "requestedReasoning": "max",
+  "actualModelAttestation": "not_available",
+  "playbookV31Present": false,
+  "description": {
+    "path": "/home/vladimir/Documents/MessageBoxV4+/prog/memory/plans/0067-messagebox-v4/tasks/MB4-083.md",
+    "sha256": "8b81d545b47090fed0af4634458754010ab2bb27f84a0b7a989fbe9124d441e3"
+  },
+  "publication": {
+    "location": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-083/server-acceptance-20261212",
+    "productSourceWrites": 0,
+    "mode": "Фикстуры и результаты в каталоге карточки текущего checkout",
+    "coordinationRegistryChanged": false,
+    "fixturePatch": {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-083/server-acceptance-20261212/probe-reviewed.diff",
+      "sha256": "6675138e9adb5e5efa0f5d25347e6f1a5603335b3e81354f4e5565de8ae73be8"
+    },
+    "fixtureOwner": [
+      "MB4-084",
+      "MB4-109"
+    ]
+  },
+  "inputs": {
+    "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-083/server-acceptance-20261212/inputs.json",
+    "sha256": "db126cdf30e6be41e04a9875c5db17d06d6ef7980f916be3afdb8730eecbab5b"
+  },
+  "sourceReadback": {
+    "sourcePins": {
+      "path": "prog/.cache/messagebox-v4/MB4-083/server-acceptance-20261212/source-snapshot.json",
+      "sha256": "e463dd8e62edda08340e7d53875e8143a8aaf121db25ff342239a53b413e10e2"
+    },
+    "matched": 1547,
+    "drift": []
+  },
+  "commands": [
+    {
+      "name": "Проверка SSH со штатной конфигурацией",
+      "command": "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && hostname && pwd'",
+      "exitCode": 255,
+      "status": "BLOCKED_SSH_INCLUDE",
+      "error": "Bad owner or permissions on /etc/ssh/ssh_config.d/20-systemd-ssh-proxy.conf"
+    },
+    {
+      "name": "Проверка хоста и корня через профиль PROG",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && hostname && pwd'",
+      "exitCode": 0,
+      "status": "PASS"
+    },
+    {
+      "name": "PROG make check",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -C prog --no-print-directory SHELL=/bin/sh check > prog/.cache/messagebox-v4/MB4-083/server-acceptance-20261212/make-check.log 2>&1'",
+      "exitCode": 0,
+      "status": "PASS",
+      "evidence": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-083/server-acceptance-20261212/make-check.log",
+        "sha256": "c0fbd044821d2406d15b69d3d71d8a8859aac841894b392f436e4cd49d374cad"
+      }
+    },
+    {
+      "name": "Chromium и исходное ожидание проверки шлюза",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -C prog --no-print-directory SHELL=/bin/sh -f .cache/messagebox-v4/MB4-083/server-acceptance-20261212/verification.mk browser > prog/.cache/messagebox-v4/MB4-083/server-acceptance-20261212/browser.log 2>&1'",
+      "exitCode": 2,
+      "status": "PASS_ACTIONS_STALE_FIXTURE",
+      "evidence": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-083/server-acceptance-20261212/browser.log",
+        "sha256": "f73104b051356eafd7b0bb0253bdbdf97474c9accfea9290bcb6ba7d172ab748"
+      }
+    },
+    {
+      "name": "HTTP bind и private rich/community плюс первая попытка проверки полномочий",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -C prog --no-print-directory SHELL=/bin/sh -f .cache/messagebox-v4/MB4-083/server-acceptance-20261212/verification.mk http BUILD_RUN=mb4-dialog-ingress-b.A1I9vff2 > prog/.cache/messagebox-v4/MB4-083/server-acceptance-20261212/http.log 2>&1'",
+      "exitCode": 2,
+      "status": "PASS_CONTRACT_AND_RICH_AUTHORITY_SETUP_FAILED",
+      "evidence": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-083/server-acceptance-20261212/http.log",
+        "sha256": "b71565e59ca8f141adab721746f9cb164021e03605f5b953949a9fbf4eea39e6"
+      }
+    },
+    {
+      "name": "Telegram Call History",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -C prog --no-print-directory SHELL=/bin/sh -f .cache/messagebox-v4/MB4-083/server-acceptance-20261212/verification.mk call-history BUILD_RUN=mb4-dialog-ingress-b.A1I9vff2 > prog/.cache/messagebox-v4/MB4-083/server-acceptance-20261212/call-history.log 2>&1'",
+      "exitCode": 0,
+      "status": "PASS",
+      "evidence": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-083/server-acceptance-20261212/call-history.log",
+        "sha256": "2aeccb9658bd53fcc08cabd837ba93345fa4c6e2f13ca6f6eecb2752d91189fb"
+      }
+    },
+    {
+      "name": "Chromium и текущий контракт HTTPS",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -C prog --no-print-directory SHELL=/bin/sh -f .cache/messagebox-v4/MB4-083/server-acceptance-20261212/verification.mk browser > prog/.cache/messagebox-v4/MB4-083/server-acceptance-20261212/browser-current.log 2>&1'",
+      "exitCode": 0,
+      "status": "PASS",
+      "evidence": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-083/server-acceptance-20261212/browser-current.log",
+        "sha256": "b9347c33796d1aed753bfe63bca9c85f98a2e434afb2ae04336466e049f9231e"
+      }
+    },
+    {
+      "name": "Полномочия без middleware корреляции в синтетической копии",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -C prog --no-print-directory SHELL=/bin/sh -f .cache/messagebox-v4/MB4-083/server-acceptance-20261212/verification.mk authority BUILD_RUN=mb4-dialog-ingress-b.A1I9vff2 > prog/.cache/messagebox-v4/MB4-083/server-acceptance-20261212/authority.log 2>&1'",
+      "exitCode": 2,
+      "status": "FIXTURE_SETUP_FAILED",
+      "evidence": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-083/server-acceptance-20261212/authority.log",
+        "sha256": "b90e1caef26ab0d5fd7d20a8ce53af0807284e687d1403e7200c65494c75f816"
+      }
+    },
+    {
+      "name": "Replay, expiry, членство, workspace и границы кабинета",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -C prog --no-print-directory SHELL=/bin/sh -f .cache/messagebox-v4/MB4-083/server-acceptance-20261212/verification.mk authority BUILD_RUN=mb4-dialog-ingress-b.A1I9vff2 > prog/.cache/messagebox-v4/MB4-083/server-acceptance-20261212/authority-current.log 2>&1'",
+      "exitCode": 0,
+      "status": "PASS",
+      "evidence": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-083/server-acceptance-20261212/authority-current.log",
+        "sha256": "3e2c11ddce6aea81701f7a7df9dd8b52c7d36436c8a0e36085c9dc1d0a1f9803"
+      }
+    },
+    {
+      "name": "Текущий HTTP bind и private rich/community",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -C prog --no-print-directory SHELL=/bin/sh -f .cache/messagebox-v4/MB4-083/server-acceptance-20261212/verification.mk http BUILD_RUN=mb4-dialog-ingress-b.YcmNk6Ky > prog/.cache/messagebox-v4/MB4-083/server-acceptance-20261212/http-current.log 2>&1'",
+      "exitCode": 0,
+      "status": "PASS",
+      "evidence": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-083/server-acceptance-20261212/http-current.log",
+        "sha256": "950a1a60d091d7f91f033da8b93cdcb10ee226738fddca60451b72746fa0ebdb"
+      }
+    },
+    {
+      "name": "Сверка хешей и удаление ресурсов синтетических стендов",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && python3 - '\\''prog/.cache/messagebox-v4/MB4-083/server-acceptance-20261212'\\'' <<'\\''PY'\\''\nimport json\nfrom pathlib import Path\nimport subprocess\nimport sys\n\nout = Path(sys.argv[1])\nprojects = {\n    json.loads(p.read_text())[\"project\"] for p in out.glob(\"mb4-dialog-ingress-b.*/result.json\")\n}\nprojects.update(\"mb4083-http-\" + p.name.split(\".\", 1)[1].lower() for p in out.glob(\"http.*\") if p.is_dir())\nobserved = {}\nfor project in sorted(projects):\n    resources = {}\n    for kind in (\"container\", \"network\", \"volume\"):\n        command = [\"docker\", kind, \"ls\", \"-q\", \"--filter\", \"label=com.docker.compose.project=\" + project]\n        if kind == \"container\":\n            command.append(\"-a\")\n        resources[kind] = subprocess.check_output(command, text=True).splitlines()\n    observed[project] = resources\ncall_containers = subprocess.check_output([\n    \"docker\", \"container\", \"ls\", \"-aq\", \"--filter\", \"label=messagebox.task=MB4-083-call-history\",\n], text=True).splitlines()\nassert not call_containers and not any(items for p in observed.values() for items in p.values())\n(out / \"cleanup.json\").write_text(json.dumps({\n    \"status\": \"PASS\", \"composeProjects\": observed, \"callHistoryContainers\": call_containers,\n}, indent=2) + \"\\n\")\nprint(\"Project cleanup PASS\", len(observed), \"Compose projects; Call History containers:\", len(call_containers))\nPY\npython3 '\\''prog/.cache/messagebox-v4/MB4-083/server-acceptance-20261212/verify-inputs.py'\\'' &&\ngit -C prog rev-parse HEAD &&\ngit -C prog check-ignore .cache/messagebox-v4/MB4-083/server-acceptance-20261212/inputs.json'",
+      "exitCode": 0,
+      "status": "PASS"
+    }
+  ],
+  "verification": {
+    "database": {
+      "details": {
+        "status": "PASS",
+        "receiptSha256": "33dc86dd28383fb6d34fcf07c35e0a475f919e23e9ce41bedff43191190820e8",
+        "tables": 83,
+        "migrations": 108
+      },
+      "evidence": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-083/server-acceptance-20261212/mb4-dialog-ingress-b.YcmNk6Ky/checks/owning-database.json",
+        "sha256": "aee8f15dba83bfaaed48a63942d7dc734726b67821cc332a36329b713aad3aa9"
+      },
+      "journal": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/apps/api/drizzle/meta/_journal.json",
+        "sha256": "d870c0098e652523ad06f75755e8475b200093f2966855f83f2e6e07e3aee9f7"
+      }
+    },
+    "chromium": {
+      "version": "156.0.8078.80",
+      "sdkAndActions": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-083/server-acceptance-20261212/mb4-dialog-ingress-b.YcmNk6Ky/checks/mb4-086-browser.json",
+        "sha256": "19b60f6c04ca91f8ef15c8eccf99fac6729108497dba8133ee7e7d87e6111f70"
+      },
+      "sdkCases": 9,
+      "httpsLifecycle": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-083/server-acceptance-20261212/mb4-dialog-ingress-b.YcmNk6Ky/checks/owning.json",
+        "sha256": "b4a690e51a58047f7797c204c2f7aa19069ff22dea81459b5f58a26abdb31aef"
+      },
+      "httpsCaseGroups": 6,
+      "result": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-083/server-acceptance-20261212/mb4-dialog-ingress-b.YcmNk6Ky/result.json",
+        "sha256": "954ed3bac44f865ab2a2fb7bad7e400316afbbeb5fdc1a9feb189490bfa5f177"
+      }
+    },
+    "web": {
+      "passedCases": 16,
+      "skippedCases": 0,
+      "rawChildExitCode": 0,
+      "evidence": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-083/server-acceptance-20261212/mb4-dialog-ingress-b.YcmNk6Ky/checks/unit.log",
+        "sha256": "bcc062aed0ddb4d5a5696a7cbe991c64ae24849a9443a7b195bf2ff0dab8f242"
+      }
+    },
+    "http": {
+      "contract": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-083/server-acceptance-20261212/http.H1MgLzwX/out/contract.json",
+        "sha256": "5e6c5ea967161a2a5da8ebc486e1289c3fbbbba8827a15c645bd9ed02670acc4"
+      },
+      "contractObservations": 57,
+      "communityRich": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-083/server-acceptance-20261212/http.H1MgLzwX/out/community-rich.json",
+        "sha256": "09e8011d42a702e12daeb9a8dfde2ad27d54a3ba6bb6a70e81b77eeec93fb128"
+      },
+      "communityRichObservations": 48,
+      "voiceSendBoundary": {
+        "label": "scoped Voice Send original key readback after discarded response",
+        "expected": {
+          "http": 200,
+          "effects": 1
+        },
+        "mutationRequests": 1,
+        "readbackHttp": 404,
+        "effects": 0,
+        "outcome": "BLOCKED",
+        "error": "RESOURCE_UNAVAILABLE"
+      },
+      "exits": {
+        "tls": 0,
+        "db": 0,
+        "role": 0,
+        "empty-bootstrap": 0,
+        "fixture-comment": 0,
+        "migrate": 0,
+        "migrations": 0,
+        "candidate-build-sha256": 0,
+        "assets": 0,
+        "nginx": 0,
+        "gateway": 0,
+        "contract": 0,
+        "community-rich": 0,
+        "teardown": 0
+      },
+      "exitsFile": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-083/server-acceptance-20261212/http.H1MgLzwX/exits.tsv",
+        "sha256": "e5cd29dd8c6282f96cdf6d644bea7c43b49ecce5ce180cec8f307c96a2313e03"
+      }
+    },
+    "authority": {
+      "evidence": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-083/server-acceptance-20261212/http.rn7SFiAe/out/authority.json",
+        "sha256": "4dbd5bee34eb1154ce5958993dd1d0df337adffd3192b92cffc90b90180dc6b6"
+      },
+      "scenarios": 4,
+      "exits": {
+        "tls": 0,
+        "db": 0,
+        "role": 0,
+        "empty-bootstrap": 0,
+        "fixture-comment": 0,
+        "migrate": 0,
+        "migrations": 0,
+        "candidate-build-sha256": 0,
+        "assets": 0,
+        "nginx": 0,
+        "gateway": 0,
+        "authority": 0,
+        "teardown": 0
+      },
+      "exitsFile": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-083/server-acceptance-20261212/http.rn7SFiAe/exits.tsv",
+        "sha256": "de450863ec24c8b18353dc519c0364eadedf5ba8979486b2d39ac0a05488d20b"
+      }
+    },
+    "telegramCallHistory": {
+      "passed": 9,
+      "scenarioNames": [
+        "inbound start/end, committed before ACK, lost ACK and process restart",
+        "terminal-first, independent generation, stale replay and exact duplicate",
+        "dialog history opt-in, ordinary response, foreign scope/cursor, mixed credentials, revision and revoke",
+        "foreign tenant denied, conflict with superseded revision rolls back whole page",
+        "unknown peer, preparation-only, never-started, false completion and WA/MAX history exclusion",
+        "mixed 50+50 and late refresh after future-dated message floor, cursor revoked",
+        "concurrent polls serialize one durable terminal revision",
+        "Start attaches pending history and transfer/bind preserve session/group on a late terminal revision",
+        "archive retains history and HTTP purge suppresses late revision and prior inbox replay"
+      ],
+      "evidence": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-083/server-acceptance-20261212/http-db.w22QxwFL/http.log",
+        "sha256": "396cb78550f1d3f511b791b6b3a9e674cdcf706c5b41955868a85c732a7757e7"
+      },
+      "schema": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-083/server-acceptance-20261212/http-db.w22QxwFL/schema.log",
+        "sha256": "cb85a59e75a887d87db929fe93a5796ac443452aa9f2bbd4c8d3b8d7fcd2fb88"
+      }
+    },
+    "makeCheck": {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-083/server-acceptance-20261212/make-check.log",
+      "sha256": "c0fbd044821d2406d15b69d3d71d8a8859aac841894b392f436e4cd49d374cad"
+    },
+    "cleanup": {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-083/server-acceptance-20261212/cleanup.json",
+      "sha256": "7084c0724c3fc2e6bd36b2a088c761774fd6f88dac9ea276940252e65b2d759f"
+    }
+  },
+  "selfReview": {
+    "protectedProductSnapshot": {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-083/server-acceptance-20261212/source-snapshot.json",
+      "sha256": "e463dd8e62edda08340e7d53875e8143a8aaf121db25ff342239a53b413e10e2"
+    },
+    "secondSnapshot": {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-083/server-acceptance-20261212/second-source-snapshot.json",
+      "sha256": "8f25fd68455b080be9def8ac60b1ebfd6a65faffd94830108c5b395b2349ccce"
+    },
+    "compiledManifests": [
+      {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-083/server-acceptance-20261212/mb4-dialog-ingress-b.YcmNk6Ky/api-build.sha256",
+        "sha256": "0669da902a7ac625362f343177b9cd0877f049fff21220b3a68db7d70413443a"
+      },
+      {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-083/server-acceptance-20261212/mb4-dialog-ingress-b.YcmNk6Ky/web-build.sha256",
+        "sha256": "b359507e78e7c3556a62641e70084c3e0a6f332c9c7318f58d00dc4728f9a8cb"
+      },
+      {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-083/server-acceptance-20261212/mb4-dialog-ingress-b.YcmNk6Ky/contracts-build.sha256",
+        "sha256": "cddaf68decc610f6f0d86c5123246c0251f22753240e1d09838e3d79fc4bcc2b"
+      }
+    ],
+    "scopeFenceReadback": {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/apps/api/src/modules/integration-entrypoints/application/dialog-embed-api.ts",
+      "sha256": "d1945c16dac81225b24a95ad0c86e729c4724f81591eff5679ef5c15e595bd57"
+    },
+    "fixtureOnlyChanges": "Устаревшее ожидание 503 заменено проверкой HTTP 200 и DTO в копии probe. Для signed lifecycle в копии fixture подключён middleware корреляции из штатного bootstrap.",
+    "preexistingCheckout": "Ветка feat/ui-functional-reaudit-2026-11-03, 1368 ранее изменённых tracked файлов.",
+    "historicalDrift": "Статус старых MB4-087/109/119 и snapshot fence зафиксирован в inputs.json. Свежая приёмка использует текущие исходники и два совпадающих build manifest."
+  },
+  "cases": [
+    {
+      "id": "A01",
+      "status": "PASS",
+      "evidence": "Два tenant, роли manager/supervisor, согласованные current/snapshot/history и собственные видимые сообщения."
+    },
+    {
+      "id": "A02",
+      "status": "PASS",
+      "evidence": "GET/HEAD сохраняют code. Code ≤60 с по БД; session ограничена exp. Просроченный code и bearer возвращают 410."
+    },
+    {
+      "id": "A03",
+      "status": "PASS",
+      "evidence": "Два параллельных HTTP exchange дают 200/410. Один сохранённый bearer, replay 410. Инъекция до COMMIT относится к предыдущей матрице."
+    },
+    {
+      "id": "A04",
+      "status": "PARTIAL",
+      "evidence": "Успешный RS256, точный origin, отказ другому parent и порту. Сохранена ссылка на исходную расширенную матрицу; MB4-081/087 владеют полным набором crypto-проверок."
+    },
+    {
+      "id": "A05",
+      "status": "PARTIAL",
+      "evidence": "Восемь HTTP комбинаций AppModule с bearer и с bearer+admin cookie дали 403; cabinet control 200. Граница private route подтверждена HTTPS. Исчерпывающий перебор отдельно."
+    },
+    {
+      "id": "A06",
+      "status": "PASS",
+      "evidence": "В принятом объёме A/B, private media/story/avatar и Telegram Call History. Foreign scope и cursor закрыты; base probe проверяет отсутствие изменения 84 таблиц. Полный набор active Calls отдельно."
+    },
+    {
+      "id": "A07",
+      "status": "PASS",
+      "evidence": "Актуальные версии цели, bind через UI; scope 1→2, одно связанное обращение, потерянный успешный ответ без повтора."
+    },
+    {
+      "id": "A08",
+      "status": "PASS",
+      "evidence": "Community root→child→root, ревизии 1→2→3. Отказ постороннему узлу 404, прежней области 409; create unassigned child 3→4 с одним эффектом."
+    },
+    {
+      "id": "A09",
+      "status": "PARTIAL",
+      "evidence": "Свежая проверка current/snapshot и cleanup после потерянных bind/community/transfer; guard сравнивает subject и revision перед discovery и финальным чтением. Прежний controlled race сохранён как историческое доказательство."
+    },
+    {
+      "id": "A10",
+      "status": "PASS",
+      "evidence": "Transfer lost response с одним эффектом; transfer с потерей прав возвращает access_revoked, scope отозван."
+    },
+    {
+      "id": "A11",
+      "status": "PASS",
+      "evidence": "Проверены интеграция, mapping, членство и workspace. После восстановления старые code/bearer остаются закрыты, второй tenant сохраняет 200. Полная матрица гонок историческая."
+    },
+    {
+      "id": "A12",
+      "status": "PASS",
+      "evidence": "Текущая композиция AppModule и Zod-контракты. PostgreSQL 18.6, 108 миграций, receipt MB4-020 и свежие role/RLS проверки; новой схемы на этапе нет."
+    },
+    {
+      "id": "A13",
+      "status": "PASS",
+      "evidence": "Точный SDK в двух tenant с third-party cookie restriction, scrub URL до запросов, одна выдача на запуск; самостоятельная вкладка от отдельного серверного grant."
+    },
+    {
+      "id": "A14",
+      "status": "PARTIAL",
+      "evidence": "Свежие SDK/bind/transfer/read/revoke и принятый Chromium rich/Voice preparation. Открытые потребители указаны в remaining."
+    }
+  ],
+  "audits": [
+    {
+      "id": "BE-040",
+      "status": "PASS",
+      "scope": "Текущий ACL ролей, current/snapshot/history, разрешённые цели bind, успешные bind/community/transfer и смена области."
+    },
+    {
+      "id": "INT-006",
+      "status": "PASS",
+      "scope": "Launch, проверка входа GET/HEAD, обмен 200/410, expiry, раздельные полномочия и новый grant для standalone."
+    },
+    {
+      "id": "INT-007",
+      "status": "PARTIAL",
+      "scope": "В A06 подтверждены принятые private media/story/avatar, history/cursor и Call History, а также именованные отказы кабинета. Полный перебор первоначального объёма маршрутов и методов отдельно."
+    },
+    {
+      "id": "INT-009",
+      "status": "PARTIAL",
+      "scope": "Переходы bind/community и оба исхода transfer. Полный набор A14 включает отдельные входы Calls/Archive/Messaging и gateway."
+    },
+    {
+      "id": "QA-033",
+      "status": "PARTIAL",
+      "scope": "Текущий RS256/SDK, origin, TTL, параллельный обмен и replay. Полный отрицательный набор crypto остался в предыдущей приёмке D03; её временные файлы отсутствуют."
+    },
+    {
+      "id": "QA-034",
+      "status": "PARTIAL",
+      "scope": "Свежие scope/cookie deny, A/B, выключение интеграции/mapping, disable/enable membership, suspend/resume workspace. Исторический полный перебор endpoints+verbs и все барьеры revocation не запускались заново."
+    },
+    {
+      "id": "QA-035",
+      "status": "PARTIAL",
+      "scope": "Сопоставлены текущий snapshot, отказ 409, потерянный ответ, один эффект и очистка Blob/чтения/Voice в принятых сценариях. Тест lease/mic и прежний барьер планирования snapshot остаются отдельными проверками."
+    },
+    {
+      "id": "UI-041",
+      "status": "PASS",
+      "scope": "Свежий Chromium с ограничением third-party cookies, очистка URL до запросов, credentials omit, bearer в памяти и отдельный серверный grant в новой вкладке."
+    }
+  ],
+  "remaining": [
+    {
+      "cases": [
+        "A14",
+        "E02",
+        "E03"
+      ],
+      "owners": [
+        "MB4-083",
+        "MB4-119",
+        "MB4-072"
+      ],
+      "status": "OUTSIDE_STAGE",
+      "reason": "Положительная штатная scoped проекция archive/purge/session/mark-read. Кабинетные GET/POST отклоняются 403 у AppModule; браузерный HTTP archive outcome 404. Точные маршруты в authority evidence."
+    },
+    {
+      "cases": [
+        "A14",
+        "E02",
+        "E09"
+      ],
+      "owners": [
+        "MB4-077",
+        "MB4-064"
+      ],
+      "status": "OUTSIDE_STAGE",
+      "reason": "Активная доступность и входы Calls/Call Media. Текущий результат Telegram Call History покрывает чтение сохранённых звонков."
+    },
+    {
+      "cases": [
+        "A14",
+        "E09",
+        "E10"
+      ],
+      "owners": [
+        "MB4-084",
+        "MB4-064"
+      ],
+      "status": "OUTSIDE_STAGE",
+      "reason": "Полный владеющий gateway, scoped tickets/lease, микрофон и Call Media; HTTPS-прогон этого этапа покрывает указанную границу launch/read."
+    },
+    {
+      "cases": [
+        "A14",
+        "QA-035"
+      ],
+      "owners": [
+        "MB4-060",
+        "MB4-119"
+      ],
+      "status": "FIXTURE_BOUNDARY",
+      "reason": "В отдельном HTTP-профиле Voice Send GET /api/v1/messages/outgoing-outcome вернул 404 и effect=0. Вход для положительного Send требует согласия канала через кабинет; принятый Voice по исходному ключу относится к подготовке."
+    },
+    {
+      "cases": [
+        "E09"
+      ],
+      "owners": [
+        "владелец"
+      ],
+      "status": "DEFERRED",
+      "reason": "Реальные провайдеры, аккаунты, данные и двусторонний звук."
+    }
+  ],
+  "attempts": [
+    {
+      "issue": "Системный Include SSH имеет неверные права. Согласованный профиль подтвердил хост и cwd.",
+      "initialExitCode": 255
+    },
+    {
+      "issue": "В штатном fixture probe.mjs:224–235 для GET /api/v1/dialog-embed/history?messenger=telegram&include_calls=1 ожидался 503. В текущей сборке 200 по опубликованному DTO.",
+      "exitCode": 2,
+      "evidence": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-083/server-acceptance-20261212/mb4-dialog-ingress-b.A1I9vff2/checks/owning.json",
+        "sha256": "744de630e6201e079f2a822be569d91cd041effa5f2300d6a6b757d4f3c049bb"
+      },
+      "owner": [
+        "MB4-084",
+        "MB4-109"
+      ]
+    },
+    {
+      "issue": "Первый дополнительный fixture дважды регистрировал один контрольный provider.",
+      "exitCode": 2,
+      "evidence": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-083/server-acceptance-20261212/http.AI33li8C/out/authority.json",
+        "sha256": "9b91b780a44fba5732c22f951c2702232bc901a8a8ff7cfd966a6ee0639d081e"
+      }
+    },
+    {
+      "issue": "Во второй попытке предварительная настройка членства получила 500, потому что копия fixture не назначала корреляцию HTTP. В итоговой копии подключён тот же middleware, что в bootstrap.",
+      "exitCode": 2,
+      "evidence": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-083/server-acceptance-20261212/http.JbqE8NCr/out/authority.json",
+        "sha256": "8c9db1a192c9ce163b2eb8e85d004f487decae5e3914399f261570db567a2431"
+      }
+    }
+  ],
+  "reproduction": {
+    "inputsCheck": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && python3 prog/.cache/messagebox-v4/MB4-083/server-acceptance-20261212/verify-inputs.py'",
+    "browser": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -C prog --no-print-directory SHELL=/bin/sh -f .cache/messagebox-v4/MB4-083/server-acceptance-20261212/verification.mk browser'",
+    "followingTargets": [
+      "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -C prog --no-print-directory SHELL=/bin/sh -f .cache/messagebox-v4/MB4-083/server-acceptance-20261212/verification.mk http BUILD_RUN=mb4-dialog-ingress-b.YcmNk6Ky'",
+      "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -C prog --no-print-directory SHELL=/bin/sh -f .cache/messagebox-v4/MB4-083/server-acceptance-20261212/verification.mk authority BUILD_RUN=mb4-dialog-ingress-b.YcmNk6Ky'",
+      "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -C prog --no-print-directory SHELL=/bin/sh -f .cache/messagebox-v4/MB4-083/server-acceptance-20261212/verification.mk call-history BUILD_RUN=mb4-dialog-ingress-b.YcmNk6Ky'"
+    ],
+    "scripts": [
+      {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-083/server-acceptance-20261212/verification.mk",
+        "sha256": "a42d5de3d0930f42a2d4ae1469bbb5f02c3e8209d9f93255bec97b8b54ae2f13"
+      },
+      {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-083/server-acceptance-20261212/browser.sh",
+        "sha256": "40ba9221b2e2bbf003d393ec561cabdb07b8f568c795730678e3f805e93e5ec4"
+      },
+      {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-083/server-acceptance-20261212/probe-current.mjs",
+        "sha256": "136a78cc6f8f95f5d326b6ecff33a1dda2dc147452468a47c4617c6f013ac565"
+      },
+      {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-083/server-acceptance-20261212/http.sh",
+        "sha256": "bad2cd211dd063d39af8ef2d7c4596113217a04e927b8c7d4a00d1f0571a5e26"
+      },
+      {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-083/server-acceptance-20261212/authority-probe.mjs",
+        "sha256": "ed96cc259aeffe7e4d8442c05ddfc7c56e393abf3793cb1e7e25520533a8958c"
+      },
+      {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-083/server-acceptance-20261212/call-history.sh",
+        "sha256": "5997673fa4a52c47785d38bf0fa815461ca7b0ef8d1a9e373ddcd5c2766d32bd"
+      },
+      {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-083/server-acceptance-20261212/verify-inputs.py",
+        "sha256": "fd5b113a3c03d722fc69f9026213ad256512925ca31c06785cfbe59f6f90f54a"
+      },
+      {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-083/server-acceptance-20261212/write-receipt.py",
+        "sha256": "8c7544556a5c5d7bcd3fa688ced90e4af35f90b67eb20cdc387342cb7841f8fc"
+      }
+    ]
+  }
+}

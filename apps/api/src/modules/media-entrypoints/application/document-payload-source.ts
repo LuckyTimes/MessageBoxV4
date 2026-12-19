@@ -1,4 +1,7 @@
-import { Injectable } from '@nestjs/common';
+import { mediaKind } from './cabinet-credentials.js';
+import { Inject, Injectable } from '@nestjs/common';
+import { AccessFacade } from '#modules/access';
+import { CabinetSsoFacade, DialogEmbedFacade } from '#modules/integrations';
 import type { TransactionScope } from '#platform/database/transaction-scope';
 import {
   AttachmentsFacade,
@@ -20,6 +23,13 @@ import { VoiceAttachedAuthority } from './voice-recording-attached.js';
 /** Only the Media owner resolves upload IDs and reads private bytes. */
 @Injectable()
 export class DocumentPayloadSource {
+  @Inject(CabinetSsoFacade) private readonly cabinet: CabinetSsoFacade | null = null;
+  @Inject(AccessFacade)
+  private readonly access!: AccessFacade;
+
+  @Inject(DialogEmbedFacade)
+  private readonly dialog!: DialogEmbedFacade;
+
   constructor(
     private readonly media: AttachmentsFacade,
     private readonly authority: AttachmentAuthority,
@@ -163,14 +173,17 @@ export class DocumentPayloadSource {
     if (authority.messageId === null) {
       if (row.messageId !== null || row.attachmentId !== null)
         throw new AttachmentUnavailableError();
-      const authorization = await this.authority.authorize(scope, authority.proof, {
+      const principal = await this.access.resolveCurrentContext(scope, {
+        kind: mediaKind(authority.proof, this.cabinet, this.dialog),
+        proof: authority.proof,
+      });
+      return this.authority.authorizeContext(scope, principal, {
         subjectId: context.subjectId,
         sessionId: authority.command.sessionId,
         generation: context.dialogGeneration,
         assignmentVersion: authority.command.expectedAssignmentVersion,
         messageId: null,
       });
-      return authorization;
     }
     await this.authorizeAttached(scope, context, authority, row);
     return undefined;

@@ -29,6 +29,7 @@ import {
 } from '../application/delivery-recovery.js';
 import type { CurrentDelivery } from '../application/delivery-recovery.repository.js';
 import type { DeliveryRetryCommand } from '../domain/delivery-recovery.js';
+import { privateDeliveryHeaders } from './private-delivery-headers.js';
 import { assertTransferGetPayload } from './dialog-transfer-mapper.js';
 
 function originalClientKey(request: IncomingMessage): string {
@@ -121,19 +122,16 @@ export class DeliveryRecoveryController {
     const parsed = MessageBoxDeliveryOriginalOutcomeQuery.safeParse(query);
     if (!parsed.success) throw new BadRequestException();
     const data = parsed.data;
-    const result = await this.originalOutcomes.execute(
-      { cookie: request.headers.cookie, authorization: request.headers.authorization },
-      {
-        subjectId: data.subject_id,
-        accountId: data.account_id,
-        conversationId: data.conversation_id,
-        sessionId: data.session_id,
-        expectedVersion: data.expected_version,
-        expectedAssignmentVersion: data.expected_assignment_version,
-        dialogGeneration: data.dialog_generation,
-        clientKey: originalClientKey(request),
-      },
-    );
+    const result = await this.originalOutcomes.execute(privateDeliveryHeaders(request), {
+      subjectId: data.subject_id,
+      accountId: data.account_id,
+      conversationId: data.conversation_id,
+      sessionId: data.session_id,
+      expectedVersion: data.expected_version,
+      expectedAssignmentVersion: data.expected_assignment_version,
+      dialogGeneration: data.dialog_generation,
+      clientKey: originalClientKey(request),
+    });
     return MessageBoxOutgoingCommandResponse.parse({
       intent_id: result.intentId,
       message_id: result.messageId,
@@ -155,10 +153,7 @@ export class DeliveryRecoveryController {
     )
       throw new BadRequestException();
     const result = await this.statuses.execute(
-      {
-        cookie: request.headers.cookie,
-        authorization: request.headers.authorization,
-      },
+      privateDeliveryHeaders(request),
       messageId(params, query),
     );
     return response(result);
@@ -176,8 +171,7 @@ export class DeliveryRecoveryController {
     try {
       const result = await this.retries.execute(
         {
-          cookie: request.headers.cookie,
-          authorization: request.headers.authorization,
+          ...privateDeliveryHeaders(request),
           origin: request.headers.origin,
           csrfToken: request.headers['x-csrf-token'],
         },

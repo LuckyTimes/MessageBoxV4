@@ -1,3 +1,4 @@
+import { CabinetSsoFacade } from '#modules/integrations';
 import { Inject, Injectable } from '@nestjs/common';
 import { and, eq, sql } from 'drizzle-orm';
 import { z } from 'zod';
@@ -69,6 +70,7 @@ function restore(value: unknown, facts: CheckedAccessReadPlan): SessionState {
 }
 @Injectable()
 export class PostgresSessionStateReader extends SessionStateReader {
+  @Inject(CabinetSsoFacade) private readonly cabinet: CabinetSsoFacade | null = null;
   constructor(
     private readonly transactions: TransactionRunner,
     @Inject(DATABASE) private readonly database: TenantDatabase,
@@ -95,7 +97,10 @@ export class PostgresSessionStateReader extends SessionStateReader {
     proof: unknown,
     subjectId: string,
   ): Promise<SessionState | null> {
-    const context = await this.access.resolveCurrentContext(scope, { kind: 'local_cookie', proof });
+    const context = await this.access.resolveCurrentContext(scope, {
+      kind: this.cabinet?.owns(proof) ? 'full_iframe' : 'local_cookie',
+      proof,
+    });
     return this.find(scope, await this.reads.create(scope, context), subjectId);
   }
   findInContext(

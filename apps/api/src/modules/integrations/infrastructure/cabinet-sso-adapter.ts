@@ -1,5 +1,5 @@
 import { CabinetBootstrapReader } from './cabinet-bootstrap-reader.js';
-import { integrationChangeIntents } from './persistence/integration-admin.table.js';
+import { stageCabinetRevocation } from './cabinet-revocation-intent.js';
 import { randomUUID, createHash } from 'node:crypto';
 import { Injectable, Inject } from '@nestjs/common';
 import { and, eq, sql } from 'drizzle-orm';
@@ -96,8 +96,12 @@ export class DrizzleCabinetSso extends CabinetSsoRepository {
   ) {
     super();
   }
-  bootstrap(reference: string): Promise<unknown> {
-    return this.bootstrapReader.read(reference);
+  async lookupReference(reference: string): Promise<CabinetState> {
+    const row = await this.bootstrapReader.read(reference);
+    const state = this.parseLookup(row);
+    if (state.id !== reference.toLowerCase() || state.tenantId !== row['tenantId'])
+      throw new CabinetLaunchUnavailable();
+    return state;
   }
   async candidate(
     credential: string,
@@ -244,14 +248,12 @@ export class DrizzleCabinetSso extends CabinetSsoRepository {
         ),
       );
   }
-  async invalidate(scope: TransactionScope, state: CabinetState): Promise<void> {
-    await this.db(scope, 'exclusive').insert(integrationChangeIntents).values({
-      id: randomUUID(),
-      tenantId: scope.tenantId,
-      integrationId: state.integrationId,
-      actorId: state.userId,
-      revision: state.integrationRevision,
-    });
+  async invalidate(
+    scope: TransactionScope,
+    state: CabinetState,
+    target: Readonly<{ kind: 'session' | 'lineage' | 'external'; key: string }>,
+  ): Promise<void> {
+    await stageCabinetRevocation(this.db(scope, 'exclusive'), state, target);
   }
   async revokeLineage(scope: TransactionScope, lineageId: string): Promise<void> {
     await this.db(scope, 'exclusive')

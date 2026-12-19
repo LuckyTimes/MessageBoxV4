@@ -33,6 +33,12 @@ export interface CallRecord {
   readonly muted: boolean;
   readonly pendingEffectId: string | null;
   readonly providerCallId: string | null;
+  readonly native?: Readonly<{
+    accountId: string;
+    externalId: string;
+    generation: string;
+    selectionVersion: number;
+  }>;
   readonly lastEvidenceSequence: number;
 }
 export interface CallEvidence {
@@ -90,6 +96,34 @@ const ownerFields = [
 ] as const;
 export function sameCallOwner(before: CallOwner, after: CallOwner): boolean {
   return ownerFields.every((field) => before[field] === after[field]);
+}
+export function currentCallRoute(
+  row: CallRecord,
+  owner: CallOwner,
+  target: Readonly<{ account_id: string; conversation_id: string; subject_id: string }>,
+): boolean {
+  return (
+    row.tenantId === owner.tenantId &&
+    row.owner.tenantId === owner.tenantId &&
+    row.accountId === target.account_id &&
+    row.subjectId === target.subject_id &&
+    row.conversationId === target.conversation_id &&
+    row.owner.accountGeneration === owner.accountGeneration &&
+    row.owner.dialogGeneration === owner.dialogGeneration &&
+    row.owner.assignmentVersion === owner.assignmentVersion &&
+    row.owner.sessionId === owner.sessionId
+  );
+}
+
+export function isMyCall(row: CallRecord, owner: CallOwner, now: number): boolean {
+  if (sameCallOwner(row.owner, owner)) return true;
+  // A prepared reservation can be explicitly resumed in a replacement tab after expiry.
+  return (
+    row.state === 'prepared' &&
+    row.pendingEffectId === null &&
+    row.leaseUntil <= now &&
+    sameCallOwner(row.owner, { ...owner, clientInstanceId: row.owner.clientInstanceId })
+  );
 }
 export function requireCallOwner(record: CallRecord, owner: CallOwner, now: number): void {
   if (record.tenantId !== owner.tenantId) throw new CallDeniedError();
@@ -162,6 +196,8 @@ function claimCall(input: {
   if (record.pendingEffectId !== null) throw new CallConflictError('CALL_BUSY');
   if (record.leaseUntil > now && !sameCallOwner(record.owner, owner))
     throw new CallConflictError('CALL_BUSY');
+  // Expiry allows explicit prepared recovery in another tab of this login only.
+  if (!isMyCall(record, owner, now)) throw new CallConflictError('CALL_OWNER_CHANGED');
   return changed(
     record,
     {

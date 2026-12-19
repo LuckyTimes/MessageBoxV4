@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useEffectEvent, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { RefObject } from 'react';
-import type { MessageBoxHistoryEntry } from '@app/contracts';
+import type { MessageBoxHistoryMessage } from '@app/contracts';
 import {
   bindHistoryLifetime,
   historyControls,
@@ -16,8 +16,8 @@ import type {
   HistoryProjection,
   HistoryState,
 } from '../api/requests';
-import type { TimelineViewProps } from '../index';
-import type { TimelineScrollRef } from './use-scroll-anchor';
+import type { TimelineReplyHistory, TimelineViewProps } from '../index';
+import { onScreen, activeViewport, type TimelineScrollRef } from './use-scroll-anchor';
 
 interface TimelineHistory extends HistoryControls {
   state: HistoryState | undefined;
@@ -73,20 +73,63 @@ export function useTimelineHistory(
   return { ...controls, state: data, projection: projectionOf(data), busy: query.isFetching };
 }
 
+export function useTimelineReplyHistory(
+  state: HistoryState | undefined,
+  ready: HistoryProjection | null,
+): TimelineReplyHistory {
+  const phase = state?.phase;
+  return useMemo(() => {
+    if (phase === 'denied') return 'denied';
+    if (!ready) return null;
+    const items = ready.items.filter(
+      (row) => row.kind !== 'call_started' && row.kind !== 'call_ended',
+    );
+    return { head: ready.head, items };
+  }, [phase, ready]);
+}
+
+type TimelineEntry = HistoryProjection['items'][number];
+export type TimelineServiceEvent = Exclude<TimelineEntry, MessageBoxHistoryMessage>;
+
+const callOutcomes = {
+  completed: null,
+  local_ended: 'Завершён с нашей стороны',
+  rejected: 'Отклонён',
+  error: 'Ошибка звонка',
+  unknown: 'Причина завершения неизвестна',
+  interrupted: 'Прерван',
+};
+
+interface TimelineEventLabel {
+  label: string;
+  detail: string | undefined;
+}
+
+export function describeHistoryEvent(event: TimelineServiceEvent): TimelineEventLabel {
+  if (event.kind === 'call_started' || event.kind === 'call_ended') {
+    const direction = event.direction === 'inbound' ? 'Входящий' : 'Исходящий';
+    const outcome = event.kind === 'call_ended' ? callOutcomes[event.outcome] : null;
+    const label = 'Звонок Telegram ' + (event.kind === 'call_started' ? 'начат' : 'завершён');
+    return { label, detail: outcome ? direction + ' · ' + outcome : direction };
+  }
+  return {
+    label: event.kind === 'session_started' ? 'Рабочая сессия начата' : 'Рабочая сессия завершена',
+    detail: event.actor?.display_name,
+  };
+}
+
+export function rowsForAccount(
+  items: HistoryProjection['items'],
+  accountId: TimelineViewProps['accountId'],
+): HistoryProjection['items'] {
+  if (!accountId) return items;
+  return items.filter((row) => row.kind !== 'message' || row.account.id === accountId);
+}
+
 interface ReadObservation {
   viewport: HTMLElement;
   ids: ReadonlySet<string>;
   send: (ids: readonly string[]) => void;
-}
-
-function onScreen(node: Element, viewport: HTMLElement): boolean {
-  const row = node.getBoundingClientRect();
-  const clip = viewport.getBoundingClientRect();
-  return (
-    Math.max(row.top, clip.top, 0) < Math.min(row.bottom, clip.bottom, window.innerHeight) &&
-    Math.max(row.left, clip.left, 0) < Math.min(row.right, clip.right, window.innerWidth) &&
-    getComputedStyle(node).visibility === 'visible'
-  );
 }
 
 function observeReadCandidates({ viewport, ids, send }: ReadObservation): () => void {
@@ -95,7 +138,7 @@ function observeReadCandidates({ viewport, ids, send }: ReadObservation): () => 
   let timer: number | undefined;
   let scheduled = '';
   function measure(): string[] {
-    if (document.visibilityState !== 'visible' || !document.hasFocus()) return [];
+    if (!activeViewport()) return [];
     return [...visible].flatMap(([node, id]) => (onScreen(node, viewport) ? [id] : []));
   }
   function schedule(): void {
@@ -139,7 +182,7 @@ function observeReadCandidates({ viewport, ids, send }: ReadObservation): () => 
 
 interface ReadInput {
   readonly props: TimelineViewProps;
-  readonly rows: readonly MessageBoxHistoryEntry[];
+  readonly rows: HistoryProjection['items'];
   readonly viewport: RefObject<HTMLDivElement | null>;
   readonly authorized: boolean;
   readonly onDenied: (error: unknown) => void;
@@ -230,7 +273,8 @@ export function useTimelineReads(input: ReadInput): TimelineReads {
   const owned =
     session?.state === 'active' && session.owner_user_id === props.access.principal.userId;
   const sessionId = owned ? session.session_id : null;
-  const permit = authorized && Boolean(props.csrfToken) && !props.modalOpen;
+  const credential = props.access.scope.cabinet ?? props.csrfToken;
+  const permit = authorized && Boolean(credential) && !props.modalOpen;
   const post = useEffectEvent(send);
   useLayoutEffect(() => {
     if (!permit || !sessionId || isPending || failed || !viewport.current) return;

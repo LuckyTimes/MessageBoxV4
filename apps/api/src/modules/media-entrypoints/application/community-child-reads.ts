@@ -5,6 +5,7 @@ import { AccessFacade, AccessReadFacade } from '#modules/access';
 import {
   ConnectionFacade,
   HistoryAccountsFacade,
+  isWhatsAppCommunityId,
   type WhatsAppCommunityObservation,
 } from '#modules/connections';
 import {
@@ -77,18 +78,13 @@ export function communityRootLock(
   };
 }
 
-const jid = /^[0-9]+(?:-[0-9]+)?@g\.us$/u;
 const digest = /^[a-f0-9]{64}$/u;
-
-function validGroup(id: string): boolean {
-  return id.length <= 128 && id.endsWith('@g.us') && jid.test(id);
-}
 
 export function validCommunityChild(target: CommunityChildSelection): boolean {
   return (
     MessageBoxUuid.safeParse(target.accountId).success &&
-    validGroup(target.rootId) &&
-    validGroup(target.childId) &&
+    isWhatsAppCommunityId(target.rootId) &&
+    (isWhatsAppCommunityId(target.childId) || isWhatsAppCommunityId(target.childId, 'channel')) &&
     target.rootId !== target.childId &&
     Number.isSafeInteger(target.rootRevision) &&
     target.rootRevision >= 0

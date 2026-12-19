@@ -1,5 +1,13 @@
+import {
+  attachmentStage,
+  mediaSession,
+  type CabinetMediaSession,
+  type AttachmentStage,
+} from './cabinet-credentials.js';
+import { AppConfig } from '#platform/config/app-config';
+import { CabinetSsoFacade } from '#modules/integrations';
 import { DomainError } from '#shared/domain/domain-error';
-import { Injectable } from '@nestjs/common';
+import { Inject, Injectable } from '@nestjs/common';
 import { LocalMutationSessionFacade, type LocalMutationHeaders } from '#modules/identity';
 import type { UploadContent, UploadMetadata } from '#modules/media';
 import { TransactionRunner, DatabaseUnavailableError } from '#platform/database/transaction-runner';
@@ -23,10 +31,13 @@ interface AttachmentScopeInput {
   readonly command: AttachmentCommand;
   readonly accounts: readonly string[];
   readonly handle?: SessionLockHandle;
-  readonly intent?: object;
+  readonly full: CabinetMediaSession | null;
+  readonly intent?: AttachmentStage;
 }
 @Injectable()
 export class AttachmentUseCase {
+  @Inject(CabinetSsoFacade) private readonly cabinet: CabinetSsoFacade | null = null;
+  @Inject(AppConfig) private readonly config: AppConfig | null = null;
   constructor(
     private readonly mutations: LocalMutationSessionFacade,
     private readonly transactions: TransactionRunner,
@@ -37,21 +48,22 @@ export class AttachmentUseCase {
     input: UploadAttachmentInput,
   ): Promise<UploadMetadata> {
     const captured = Object.freeze({ ...headers });
-    const intents: object[] = [];
+    const full = await mediaSession(captured, this.cabinet, this.config, true);
+    const intents: AttachmentStage[] = [];
     try {
-      for (let index = 0; index < 5; index++) intents.push(await this.mutations.prepare(captured));
+      for (let index = 0; index < 5; index++)
+        intents.push(await attachmentStage(captured, this.mutations, full));
       const [intent, prepareIntent, finalizeIntent, cleanupIntent, recoveryIntent] = intents;
       if (!intent || !prepareIntent || !finalizeIntent || !cleanupIntent || !recoveryIntent)
         throw new DatabaseUnavailableError();
-      const binding = this.mutations.resolve(intent);
       return await this.transactions.withSessionLocks(
         {
-          admission: this.mutations.proof(intent),
+          admission: intent.proof,
           operationId: 'attachment:upload',
-          locks: attachmentLocks(binding.tenantId, input.command, []),
+          locks: attachmentLocks(intent.tenantId, input.command, []),
         },
         async (handle) => {
-          const request = { headers: captured, command: input.command, accounts: [], handle };
+          const request = { headers: captured, command: input.command, accounts: [], handle, full };
           const row = await this.scoped({ ...request, intent: prepareIntent }, (scope, proof) =>
             this.operation.prepare(scope, proof, input),
           );
@@ -63,14 +75,14 @@ export class AttachmentUseCase {
         },
       );
     } finally {
-      for (const intent of intents) this.mutations.finish(intent);
+      for (const intent of intents) intent.finish();
     }
   }
   private async completeUpload(
     request: AttachmentScopeInput,
     input: UploadAttachmentInput,
     row: UploadMetadata,
-    intents: Readonly<{ finalize: object; cleanup: object; recovery: object }>,
+    intents: Readonly<{ finalize: AttachmentStage; cleanup: AttachmentStage; recovery: AttachmentStage }>,
   ): Promise<UploadMetadata> {
     try {
       await this.operation.write(row, input.content);
@@ -92,15 +104,17 @@ export class AttachmentUseCase {
     input: AssociateAttachmentInput,
   ): Promise<UploadMetadata> {
     const captured = Object.freeze({ ...headers });
+    const full = await mediaSession(captured, this.cabinet, this.config, true);
     const accounts = await this.scoped(
       {
         headers: captured,
+        full,
         command: { ...input.command, messageId: null },
         accounts: [],
       },
       (scope, proof) => this.operation.discover(scope, proof, input.command),
     );
-    return this.scoped({ headers: captured, command: input.command, accounts }, (scope, proof) =>
+    return this.scoped({ headers: captured, command: input.command, accounts, full }, (scope, proof) =>
       this.operation.associate(scope, proof, input),
     );
   }
@@ -108,25 +122,24 @@ export class AttachmentUseCase {
     input: AttachmentScopeInput,
     work: (scope: TransactionScope, proof: object) => Promise<T>,
   ): Promise<T> {
-    const intent = input.intent ?? (await this.mutations.prepare(input.headers));
+    const intent = input.intent ?? (await attachmentStage(input.headers, this.mutations, input.full));
     try {
-      const binding = this.mutations.resolve(intent);
-      const proof = this.mutations.proof(intent);
+      const { proof } = intent;
       const request = {
         admission: proof,
         operationId: 'attachment:write',
-        locks: attachmentLocks(binding.tenantId, input.command, input.accounts),
+        locks: attachmentLocks(intent.tenantId, input.command, input.accounts),
       };
       const execute = async (scope: TransactionScope): Promise<T> => {
         const result = await work(scope, proof);
-        await this.mutations.revalidate(scope, intent);
+        await intent.revalidate(scope);
         return result;
       };
       return input.handle
         ? await this.transactions.runWithSessionLocks(input.handle, request, execute)
         : await this.transactions.run(request, execute);
     } finally {
-      this.mutations.finish(intent);
+      intent.finish();
     }
   }
 }

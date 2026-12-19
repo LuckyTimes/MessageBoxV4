@@ -1,0 +1,112 @@
+--- a/service.py
++++ b/service.py
+@@ -10,6 +10,7 @@
+ import random
+ import time
+ import network
++from outbound_delivery import OutboundDelivery
+ import media as media_download
+ import schema_diagnostics
+ from calls import CallRegistry, CallError
+@@ -124,6 +125,7 @@
+             self.db.execute("ALTER TABLE accounts ADD COLUMN first_connected_at TEXT")
+         if "stopped" not in {row[1] for row in self.db.execute("PRAGMA table_info(accounts)")}:
+             self.db.execute("ALTER TABLE accounts ADD COLUMN stopped INTEGER NOT NULL DEFAULT 0")
++        OutboundDelivery.migrate(self.db)
+         self.migrate_media_contexts()
+         # A process may have stopped after a network send. Never automatically retry.
+         self.db.commit()
+@@ -428,6 +430,8 @@
+                 candidates[key]=result
+         if len(candidates)!=1:return None
+         key,result=next(iter(candidates.items()))
++        if not OutboundDelivery.observe_echo(self, key, message, str(chat)):
++            return None
+         if result["status"]=="unknown":
+             result.update(external_message_id=str(message.id),status="accepted",error=None)
+             with self.store.db:
+@@ -906,7 +910,7 @@
+         peer=await asyncio.wait_for(client.search_by_phone(phone),20)
+         ident=identity(peer.id);ident["phone"]=phone
+         return {"external_conversation_id":str(client.get_chat_id(client.me.contact.id,peer.id)),"identity":ident}
+-    async def send(self, data):
++    async def send(self, data, dispatch=None):
+         if not isinstance(data,dict) or set(data)!={"idempotency_key","external_conversation_id","text","documents"}:raise Failure("invalid_send")
+         key=data.get("idempotency_key"); chat=data.get("external_conversation_id"); text=data.get("text"); docs=data.get("documents")
+         if not isinstance(key,str) or not 8<=len(key)<=128 or not re.fullmatch(r"-?[0-9]{1,22}",str(chat)):raise Failure("invalid_send")
+@@ -930,26 +934,46 @@
+             previous=self.store.db.execute("SELECT fingerprint,result FROM sends WHERE account=? AND key=?",(self.account,key)).fetchone()
+             if previous:
+                 if previous[0]!=fingerprint:raise Failure("idempotency_conflict",409)
+-                return json.loads(previous[1])
+-            client=self.connected(); epoch=self.epoch
++                return dispatch.read(key) if dispatch else json.loads(previous[1])
++            if dispatch:
++                saved = dispatch.previous_negative()
++                if saved is not None:
++                    return saved
++                client = dispatch.require_current()
++            else:
++                client = self.connected()
++            epoch=self.epoch
+             try:
+                 self.require_network()
+                 attaches=await asyncio.wait_for(client._app.api.messages._upload_attachments(attachments),60)
++                if dispatch:
++                    dispatch.require_current()
+                 if epoch!=self.epoch: raise Failure("account_disconnected",409)
+                 self.require_network()
+-            except Failure: raise
+-            except Exception: raise Failure("media_upload_unavailable",503)
++            except Failure as exc:
++                if dispatch and exc.code == "network_unavailable":
++                    return dispatch.record_negative(exc.code)
++                raise
++            except Exception:
++                if dispatch:
++                    return dispatch.record_negative("media_upload_unavailable")
++                raise Failure("media_upload_unavailable",503) from None
+             result={"idempotency_key":key,"external_conversation_id":str(chat),"external_message_id":None,"status":"unknown","error":error("send_unconfirmed")}
+-            self.store.db.execute("INSERT INTO sends VALUES(?,?,?,?)",(self.account,key,fingerprint,json.dumps(result)));self.store.db.commit()
++            # A process can die at any point after the atomic reservation.
++            last=self.store.db.execute("SELECT MAX(cid) FROM send_attempts").fetchone()[0] or 0
++            cid=max(client._app.api.messages._next_cid(),last+1)
++            payload=SendMessagePayload(chat_id=int(chat),notify=True,message=SendMessagePayloadMessage(text=text or "",cid=cid,elements=[],attaches=attaches))
++            with self.store.db:
++                self.store.db.execute("INSERT INTO sends VALUES(?,?,?,?)",(self.account,key,fingerprint,json.dumps(result)))
++                self.store.db.execute("INSERT INTO send_attempts VALUES(?,?,?,?)",(self.account,key,str(chat),cid))
++                if dispatch:
++                    dispatch.reserve(cid)
+             try:
+                 # Exact text, no Markdown interpretation and no SDK attachment retry.
+-                # Preserve SDK CID semantics across process restarts and accounts.
+-                last=self.store.db.execute("SELECT MAX(cid) FROM send_attempts").fetchone()[0] or 0
+-                cid=max(client._app.api.messages._next_cid(),last+1)
+-                self.store.db.execute("INSERT INTO send_attempts VALUES(?,?,?,?)",(self.account,key,str(chat),cid));self.store.db.commit()
+-                payload=SendMessagePayload(chat_id=int(chat),notify=True,message=SendMessagePayloadMessage(text=text or "",cid=cid,elements=[],attaches=attaches))
+                 response=await asyncio.wait_for(client._app.invoke(Opcode.MSG_SEND,payload.to_payload()),60)
+                 message=require_payload_model(response,Message)
++                if dispatch:
++                    dispatch.observe_response(message, cid)
+                 result.update(external_message_id=str(message.id),status="accepted",error=None)
+             except Exception:pass  # Ambiguous network result remains unknown, never blind resend.
+             # A live echo may have proven acceptance while invoke was awaiting.
+@@ -959,7 +983,7 @@
+             with self.store.db:
+                 self.store.db.execute("UPDATE sends SET result=? WHERE account=? AND key=?",(json.dumps(result),self.account,key))
+                 self.store.db.execute("INSERT INTO events(account,kind,payload,stamp,dedupe) VALUES(?,?,?,?,?)",(self.account,"status",json.dumps(status),now(),"send:"+key))
+-            return result
++            return dispatch.read(key) if dispatch else result
+ 
+ CAPABILITIES={"lifecycle_stop":True,"incoming":{"text":True,"document":True,"voice":None,"image":True,"video":True,"audio":True,"sticker":True,"contacts":True,"location":None,"poll":True},"outgoing":{"text":True,"document":True,"voice":True},"avatars":True,"stories":None,"group_metadata":True,"group_hierarchy":None,"qr_auth":True,"resolve_phone":True,"resolve_username":False,"start_conversation":True,"history":True,"documents":True,"voice_messages":True,"delivery_receipts":False,"read_receipts":False,"max_document_bytes":MAX_BYTES,"max_text_chars":4096,"allowed_mime_types":None}
+ 
+@@ -1005,6 +1029,9 @@
+                 raise Failure("provider_unavailable", 503)
+             return web.json_response(await active.resolve_current(data))
+         adapter=self.adapter(account)
++        if route.startswith("outbound/v1/"):
++            operation = OutboundDelivery(adapter, Failure)
++            return web.json_response(await operation.handle(route[12:], request.method, data))
+         if route=="capabilities" and request.method=="GET":return web.json_response(CAPABILITIES)
+         if route=="calls" or route.startswith("calls/"):
+             if not network.ready() or not adapter.client or not adapter.client.is_connected:

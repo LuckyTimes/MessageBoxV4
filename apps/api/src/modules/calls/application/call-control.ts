@@ -1,6 +1,7 @@
 import { createHash, randomUUID } from 'node:crypto';
 import { Injectable } from '@nestjs/common';
-import { LocalMutationSessionFacade, type LocalMutationHeaders } from '#modules/identity';
+import { CallSessions, type CallSession } from './call-iframe-context.js';
+import type { CallMediaHeaders } from './call-media-cabinet.js';
 import { TransactionRunner } from '#platform/database/transaction-runner';
 import type { TransactionScope } from '#platform/database/transaction-scope';
 import {
@@ -22,52 +23,44 @@ import {
   CallExecutionDependencies,
   boundedCall,
   callLocks,
+  dbOnlyCallAction,
+  observeDirectCall,
+  requirePinnedCallPeer,
   type CallExecutionPorts,
   type CallCommand,
   type CurrentCallAuthority,
+  type BoundCallDispatch,
 } from './call-control-ports.js';
 interface StagedCall extends CallTransition {
   readonly reconcile?: boolean;
+  readonly dispatch?: BoundCallDispatch | undefined;
 }
-interface Execution {
-  readonly command: CallCommand;
-  readonly proof: object;
-  readonly intent: object;
-  readonly loginSessionHash: string;
-  readonly fingerprint: string;
-  readonly effectId: string;
-  readonly tenantId: string;
-  readonly actorId: string;
-}
+type Execution = CallSession &
+  Readonly<{
+    command: CallCommand;
+    fingerprint: string;
+    effectId: string;
+  }>;
 @Injectable()
 export class CallControl {
   constructor(
-    private readonly mutations: LocalMutationSessionFacade,
+    private readonly sessions: CallSessions,
     private readonly transactions: TransactionRunner,
     private readonly dependencies: CallExecutionDependencies,
   ) {}
   private get ports(): CallExecutionPorts {
     return this.dependencies.ports;
   }
-  async execute(headers: LocalMutationHeaders, input: CallCommand): Promise<CallRecord> {
+  async execute(headers: CallMediaHeaders, input: CallCommand): Promise<CallRecord> {
     const command = Object.freeze({ ...input });
-    const intent = await this.mutations.prepare(Object.freeze({ ...headers }));
-    try {
-      const binding = this.mutations.resolve(intent);
-      if (typeof headers.cookie !== 'string') throw new CallDeniedError();
-      const e: Execution = {
+    return this.sessions.run(Object.freeze({ ...headers }), this.dbOnly(command), (session) =>
+      this.run({
+        ...session,
         command,
-        intent,
-        proof: this.mutations.proof(intent),
-        ...binding,
-        loginSessionHash: createHash('sha256').update(headers.cookie).digest('hex'),
         fingerprint: createHash('sha256').update(JSON.stringify(command)).digest('hex'),
         effectId: randomUUID(),
-      };
-      return await this.run(e);
-    } finally {
-      this.mutations.finish(intent);
-    }
+      }),
+    );
   }
   private async run(e: Execution): Promise<CallRecord> {
     const request = {
@@ -76,7 +69,7 @@ export class CallControl {
       locks: callLocks(e.tenantId, e.actorId, e.command),
       dbOnlyAttempts: 1 as const,
     };
-    if (dbOnlyCallAction(e.command.action)) {
+    if (this.dbOnly(e.command)) {
       // These actions have no dispatch phase. Keep the mutation proof in one transaction scope.
       return this.transactions.run(request, async (scope) => (await this.stage(scope, e)).record);
     }
@@ -91,7 +84,7 @@ export class CallControl {
         const signal = AbortSignal.any([handle.signal, AbortSignal.timeout(2000)]);
         evidence = await boundedCall(
           stage.reconcile
-            ? this.ports.provider.reconcile(stage.record, signal)
+            ? (stage.dispatch ?? this.ports.provider).reconcile(stage.record, signal)
             : this.control(stage, e.effectId, signal),
           signal,
         );
@@ -115,17 +108,21 @@ export class CallControl {
       });
     });
   }
+  private dbOnly(command: CallCommand): boolean {
+    return dbOnlyCallAction(command.action, this.ports.provider.bind !== undefined);
+  }
+
   private async current(scope: TransactionScope, e: Execution): Promise<CurrentCallAuthority> {
-    await this.mutations.revalidate(scope, e.intent);
     const authority = await this.ports.authority.require(scope, e.proof, {
       command: e.command,
-      loginSessionHash: e.loginSessionHash,
+      ...(await e.current(scope, e.command.subject_id)),
     });
     if (authority.owner.tenantId !== e.tenantId || authority.owner.actorId !== e.actorId)
       throw new CallDeniedError();
     return authority;
   }
   private async stage(scope: TransactionScope, e: Execution): Promise<StagedCall> {
+    await e.revalidateMutation?.(scope);
     const authority = await this.current(scope, e);
     const previous = await this.ports.store.receipt(scope, e.actorId, e.command.idempotency_key);
     if (previous !== null) {
@@ -139,26 +136,10 @@ export class CallControl {
       e.command.action === 'prepare'
         ? await this.prepare(scope, e, authority)
         : await this.load(scope, e.command.call_id ?? '', e);
-    await this.capability(record);
-    const transition: StagedCall =
-      e.command.action === 'prepare'
-        ? { record, effect: null }
-        : e.command.action === 'reconcile'
-          ? this.reconciliation(record, authority, e.command.expected_revision)
-          : transitionCall({
-              record,
-              owner: authority.owner,
-              action: e.command.action,
-              expectedRevision: e.command.expected_revision,
-              now: this.ports.clock.now(),
-              effectId: e.effectId,
-              muted: e.command.muted,
-              mediaReady:
-                e.command.action === 'start' || e.command.action === 'answer'
-                  ? await this.ports.media.require(record, authority.owner, scope)
-                  : false,
-            });
-    await this.current(scope, e);
+    if (e.command.action !== 'prepare') await requirePinnedCallPeer(authority, record);
+    const transition = await this.transition(scope, e, authority, record);
+    const dispatch = await this.dispatch(scope, transition);
+    await this.confirm(scope, e, authority, dispatch);
     const durable =
       transition.effect === null
         ? transition.record
@@ -170,8 +151,62 @@ export class CallControl {
       fingerprint: e.fingerprint,
       callId: record.id,
     });
-    return { ...transition, record: durable };
+    return { ...transition, record: durable, dispatch };
   }
+  private async confirm(
+    scope: TransactionScope,
+    e: Execution,
+    authority: CurrentCallAuthority,
+    dispatch?: BoundCallDispatch,
+  ): Promise<void> {
+    // Binding a native dispatch only selects the connector in this transaction.
+    // Preparation and unbound providers may perform I/O and require a new selection.
+    if (!dispatch || !authority.confirmBound) {
+      await this.current(scope, e);
+      return;
+    }
+    const login = await e.current(scope, e.command.subject_id);
+    if (
+      login.authKind !== authority.owner.authKind ||
+      login.loginSessionHash !== authority.owner.loginSessionHash
+    )
+      throw new CallDeniedError();
+    await authority.confirmBound();
+  }
+
+  private async transition(
+    scope: TransactionScope,
+    e: Execution,
+    authority: CurrentCallAuthority,
+    record: CallRecord,
+  ): Promise<StagedCall> {
+    const { action, expected_revision: expectedRevision, muted } = e.command;
+    if (action === 'prepare') return { record, effect: null };
+    if (action === 'reconcile') return this.reconciliation(record, authority, expectedRevision);
+    if (action === 'mute' && record.native !== undefined) throw new CallUnavailableError();
+    const transition = transitionCall({
+      record,
+      owner: authority.owner,
+      action,
+      expectedRevision,
+      muted,
+      now: this.ports.clock.now(),
+      effectId: e.effectId,
+      mediaReady:
+        action === 'start' || action === 'answer'
+          ? await this.ports.media.require(record, authority.owner, scope)
+          : false,
+    });
+    if (action === 'cancel' && record.native !== undefined) {
+      // Preserve the nonterminal state until the connector confirms release.
+      return {
+        effect: 'hangup',
+        record: { ...record, revision: transition.record.revision, pendingEffectId: e.effectId },
+      };
+    }
+    return transition;
+  }
+
   private async prepare(
     scope: TransactionScope,
     e: Execution,
@@ -189,8 +224,25 @@ export class CallControl {
       conversationId: e.command.conversation_id,
       now: this.ports.clock.now(),
     });
-    if (e.command.direction === 'outgoing') return record;
-    const observed = await this.observe({ ...record, direction: 'incoming' });
+    if (this.ports.provider.reserve !== undefined) {
+      const reservation = { ...record, direction: e.command.direction };
+      const key = createHash('sha256')
+        .update(JSON.stringify([e.tenantId, e.actorId, e.command.idempotency_key]))
+        .digest('hex');
+      const signal = AbortSignal.timeout(2000);
+      return boundedCall(
+        this.ports.provider.reserve(scope, reservation, { authority, key }, signal),
+        signal,
+      );
+    }
+    if (e.command.direction === 'outgoing') {
+      await observeDirectCall(this.ports.provider, record);
+      return record;
+    }
+    const observed = await observeDirectCall(this.ports.provider, {
+      ...record,
+      direction: 'incoming',
+    });
     if (!observed.incomingCall) throw new CallUnavailableError();
     return {
       ...record,
@@ -213,7 +265,7 @@ export class CallControl {
   }
   private control(stage: StagedCall, effectId: string, signal: AbortSignal): Promise<CallEvidence> {
     if (stage.effect === null) throw new CallUnavailableError();
-    return this.ports.provider.control(
+    return (stage.dispatch ?? this.ports.provider).control(
       { record: stage.record, effect: stage.effect, effectId },
       signal,
     );
@@ -228,39 +280,18 @@ export class CallControl {
       throw new CallDeniedError();
     return record;
   }
-  private async capability(record: CallRecord): Promise<void> {
-    if (!terminalCall(record)) await this.observe(record);
-  }
-  private async observe(record: CallRecord) {
-    const context = Object.freeze({
-      tenantId: record.tenantId,
-      accountId: record.accountId,
-      conversationId: record.conversationId,
-      provider: record.provider,
-      direction: record.direction,
-      accountGeneration: record.owner.accountGeneration,
-    });
+  private async dispatch(
+    scope: TransactionScope,
+    stage: StagedCall,
+  ): Promise<BoundCallDispatch | undefined> {
+    const { record } = stage;
+    if (terminalCall(record)) return undefined;
+    if (this.ports.provider.bind === undefined) {
+      await observeDirectCall(this.ports.provider, record);
+      return undefined;
+    }
+    if (stage.effect === null && !stage.reconcile) return undefined;
     const signal = AbortSignal.timeout(2000);
-    const observed = await boundedCall(this.ports.provider.observe(context, signal), signal);
-    if (
-      Object.keys(context).some(
-        (key) => Reflect.get(context, key) !== Reflect.get(observed.context, key),
-      ) ||
-      observed.chatKind !== 'direct' ||
-      observed.support !== true ||
-      !observed.connected
-    )
-      throw new CallUnavailableError();
-    return observed;
+    return boundedCall(this.ports.provider.bind(scope, record, signal), signal);
   }
-}
-
-function dbOnlyCallAction(action: CallCommand['action']): boolean {
-  return (
-    action === 'prepare' ||
-    action === 'renew' ||
-    action === 'resume' ||
-    action === 'claim' ||
-    action === 'cancel'
-  );
 }

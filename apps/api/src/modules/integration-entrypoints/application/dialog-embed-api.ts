@@ -1,8 +1,9 @@
-import { randomUUID } from 'node:crypto';
 import { Injectable } from '@nestjs/common';
+import type { z } from 'zod';
 import {
   MessageBoxDialogExchangeRequest,
   MessageBoxIntegrationOrigin,
+  type MessageBoxDialogCurrentResponse,
   type MessageBoxDialogLaunchRequest,
   type MessageBoxDialogSdkConfirmRequestV1,
   type MessageBoxDialogSdkFrameMetadataV1,
@@ -16,9 +17,10 @@ import {
   TransactionBusyError,
   TransactionRunner,
 } from '#platform/database/transaction-runner';
-import type { TransactionScope, LockPlan } from '#platform/database/transaction-scope';
+import type { TransactionScope } from '#platform/database/transaction-scope';
 import { DomainError } from '#shared/domain/domain-error';
 import { DialogScopeProducer } from './dialog-scope.js';
+import { runDialogTransaction } from './dialog-transaction.js';
 const exchangeTransactionBudgetMs = 5000;
 
 class DialogHttpDenied extends DomainError {
@@ -164,6 +166,25 @@ export class DialogEmbedUseCase {
     }
     throw busy;
   }
+  async current(h: DialogHeaders): Promise<z.infer<typeof MessageBoxDialogCurrentResponse>> {
+    const proof = await this.dialog.bearer(dialogCredential(h, 'Bearer'), 'read');
+    const planned = await this.run(proof, {}, (scope) => this.dialog.current(scope, proof));
+    return this.run(proof, { subjectId: planned.subjectId }, async (scope) => {
+      const current = await this.dialog.current(scope, proof);
+      assertDialogReadScope(current, planned);
+      const context = await this.owners.access.resolveCurrentContext(scope, {
+        kind: 'dialog_iframe',
+        proof,
+      });
+      await this.discoverHistoryAccounts(scope, proof, current.subjectId, context);
+      return {
+        purpose: 'dialog',
+        subjectId: current.subjectId,
+        scopeRevision: current.scopeRevision,
+        expiresAt: current.expiresAt,
+      };
+    });
+  }
   snapshot(h: DialogHeaders): Promise<unknown> {
     return this.read(h);
   }
@@ -173,7 +194,11 @@ export class DialogEmbedUseCase {
   private async read(h: DialogHeaders, query?: MessageBoxHistoryQuery): Promise<unknown> {
     const proof = await this.dialog.bearer(dialogCredential(h, 'Bearer'), 'read');
     const state = await this.run(proof, {}, (scope) => this.dialog.current(scope, proof));
-    if (query && state.scopeRevision > 1 && String(state.scopeRevision) !== h.revision)
+    if (
+      query &&
+      (state.scopeRevision > 1 || h.revision !== undefined) &&
+      String(state.scopeRevision) !== h.revision
+    )
       throw new DialogRevisionConflict();
     const accounts = await this.run(proof, { subjectId: state.subjectId }, (scope) =>
       this.discover(scope, proof, state),
@@ -194,10 +219,13 @@ export class DialogEmbedUseCase {
             direction: query.direction ?? null,
           }
         : this.query(s.subjectId);
-      const history = await this.owners.history.executeInScope(scope, context, {
+      const input = {
         query: selection,
         integrationProof: await this.owners.scopes.issue(scope, proof),
-      });
+      };
+      if (selection.includeCalls)
+        return this.owners.history.executeWithCallsInScope(scope, context, input);
+      const history = await this.owners.history.executeInScope(scope, context, input);
       if (query) return history;
       return this.snapshotResult(scope, proof, { state: s, context, history, accounts });
     });
@@ -240,16 +268,24 @@ export class DialogEmbedUseCase {
       kind: 'dialog_iframe',
       proof,
     });
-    const historyAccounts = await this.owners.history.discoverInScope(scope, context, {
-      query: this.query(s.subjectId),
-      integrationProof: await this.owners.scopes.issue(scope, proof),
-    });
+    const historyAccounts = await this.discoverHistoryAccounts(scope, proof, s.subjectId, context);
     const transferAccounts = await this.owners.transfers.discoverInScope(
       scope,
       context,
       s.subjectId,
     );
     return [...new Set([...historyAccounts, ...transferAccounts])].sort();
+  }
+  private async discoverHistoryAccounts(
+    scope: TransactionScope,
+    proof: unknown,
+    subjectId: string,
+    context: object,
+  ): Promise<readonly string[]> {
+    return this.owners.history.discoverInScope(scope, context, {
+      query: this.query(subjectId),
+      integrationProof: await this.owners.scopes.issue(scope, proof),
+    });
   }
   private query(subjectId: string): HistoryReadQuery {
     return { subjectId, messenger: null, includeCalls: false, cursor: null, direction: null };
@@ -259,37 +295,7 @@ export class DialogEmbedUseCase {
     plan: Readonly<{ subjectId?: string; accounts?: readonly string[]; deadline?: number }>,
     work: (scope: TransactionScope) => Promise<T>,
   ): Promise<T> {
-    const { subjectId, accounts = [], deadline } = plan;
-    const b = this.dialog.resolve(proof);
-    const locks: LockPlan = [
-      {
-        rank: 10,
-        namespace: 'tenant-authority',
-        tenantId: b.tenantId,
-        resourceId: b.tenantId,
-        mode: 'exclusive',
-      },
-      ...[...new Set(accounts)].sort().map((id) => ({
-        rank: 20 as const,
-        namespace: 'connections-account',
-        tenantId: b.tenantId,
-        resourceId: id,
-        mode: 'shared' as const,
-      })),
-      ...(subjectId
-        ? [
-            {
-              rank: 30 as const,
-              namespace: 'messaging-subject',
-              tenantId: b.tenantId,
-              resourceId: subjectId,
-              mode: 'exclusive' as const,
-            },
-          ]
-        : []),
-    ];
-    const timeoutMs = deadline === undefined ? undefined : deadline - performance.now();
-    if (timeoutMs !== undefined && timeoutMs <= 0) throw new DatabaseUnavailableError();
-    return this.runner.run({ admission: proof, operationId: randomUUID(), locks, timeoutMs }, work);
+    const { tenantId } = this.dialog.resolve(proof);
+    return runDialogTransaction(this.runner, { ...plan, tenantId, proof }, work);
   }
 }

@@ -1,0 +1,172 @@
+{
+  "task": "MB4-090",
+  "status": "DONE",
+  "taskDone": true,
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "recordedAt": "2026-12-12T01:12:09.839442+00:00",
+  "stage": "Offline mapping and older pinned metadata compatibility",
+  "receiptInputs": [
+    {
+      "path": "execution-run/results/MB4-090-orca-20261212-ae621d4a1c2d.json",
+      "sha256": "ae621d4a1c2db231cca439cde77180702c897ecc69202aff521a91e6a66ba4ef"
+    },
+    {
+      "path": "execution-run/results/MB4-090-orca-20261212-a407711c8e97.json",
+      "sha256": "a407711c8e97d400413731e7ed7fabf4c6ef78feeb9b471a106898522af013d9"
+    }
+  ],
+  "decision": "Документная матрица и совместимость входов приняты. Повтор полной репетиции импортера относится к MB4-091/092; для него отсутствуют прежние синтетические принятые входы. Прежний частичный результат сохранён дословно.",
+  "published": [
+    {
+      "path": "prog/migration/messagebox-v3/mapping.json",
+      "sha256": "b8d25c0b9b49175432d2d0de7f20ef724a29b3aa273c7a06f0daae8cd729197f",
+      "bytes": 1188193
+    },
+    {
+      "path": "prog/migration/messagebox-v3/data-inventory.md",
+      "sha256": "aed785a01fd9dd272aa54bcd3b9bd66f7290f241dd3804a744c453d5724fabac",
+      "bytes": 36454
+    },
+    {
+      "path": "prog/migration/messagebox-v3/tenant-bootstrap.md",
+      "sha256": "26158a794bd11da378fccd1d2d451e50c5169cda2de2ba69acd349937742fd5c",
+      "bytes": 22211
+    },
+    {
+      "path": "prog/migration/messagebox-v3/provider-state-manifest.json",
+      "sha256": "ee97b4a380fc6bb132cbef8a3a06360b51cf4339e7736400c1491a6e84b219a1",
+      "bytes": 62441
+    }
+  ],
+  "historicalVersion": {
+    "prog/migration/messagebox-v3/fixtures/inventory-0073/mapping.json": {
+      "sha256": "eeae697a83e89c13c9c3d94aeb29a432e95e92e8bd28f3178496f584c82360f4",
+      "bytes": 1025113
+    },
+    "prog/migration/messagebox-v3/fixtures/inventory-0073/data-inventory.md": {
+      "sha256": "338c6ba9bd00b3779e9f687b7eaa3724f72059acc15d2787c545fc71c2811393",
+      "bytes": 32880
+    },
+    "prog/migration/messagebox-v3/fixtures/inventory-0073/tenant-bootstrap.md": {
+      "sha256": "fa3ae165b521436e43a61ac3fe677acca6872c9466ba76a41efb09dab1654b06",
+      "bytes": 19416
+    },
+    "prog/migration/messagebox-v3/fixtures/inventory-0073/provider-state-manifest.json": {
+      "sha256": "6a898864a397cc978c1604fb1bfdbd48394e617f80a6d8e8c0d760c4156e1fa5",
+      "bytes": 28826
+    },
+    "prog/migration/messagebox-v3/backup.spec.ts": {
+      "sha256": "f3c0062a4a9dd5142e106d2363eb196337b4bec21500dff223d9061f5a91ec57",
+      "bytes": 10123
+    },
+    "prog/migration/messagebox-v3/import.spec.ts": {
+      "sha256": "dee6dafed4e6ef5444274a84242df3bc16178f794eb2589fecb7c4e4b9e41748",
+      "bytes": 11265
+    }
+  },
+  "checks": {
+    "offlineAssertions": 77,
+    "auditEvidence": 23,
+    "backupTests": 31,
+    "makeCheckExit": 0,
+    "metadataGate": {
+      "control": {
+        "readyForImport": false,
+        "activationAllowed": false,
+        "status": "FAIL",
+        "diagnostics": [
+          {
+            "code": "snapshot_drift"
+          }
+        ]
+      },
+      "rejected": [
+        {
+          "field": "mapping",
+          "path": "migration/messagebox-v3/mapping.json",
+          "readyForImport": false,
+          "activationAllowed": false,
+          "status": "FAIL",
+          "diagnostics": [
+            {
+              "code": "mapping_drift"
+            }
+          ]
+        },
+        {
+          "field": "providerState",
+          "path": "migration/messagebox-v3/provider-state-manifest.json",
+          "readyForImport": false,
+          "activationAllowed": false,
+          "status": "FAIL",
+          "diagnostics": [
+            {
+              "code": "provider_manifest_drift"
+            }
+          ]
+        },
+        {
+          "field": "targetSchema",
+          "path": "apps/api/drizzle/meta/0107_snapshot.json",
+          "readyForImport": false,
+          "activationAllowed": false,
+          "status": "FAIL",
+          "diagnostics": [
+            {
+              "code": "target_schema_drift"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "historicalDryRun": {
+    "status": "BLOCKED",
+    "executed": 0,
+    "vitestExitCode": 1,
+    "makeAndSshExitCode": 2,
+    "missingInputs": [
+      {
+        "sourceReceipt": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-091-offline-snapshot-preflight-milestone-a-20261129.json",
+        "absentOnLocal": "prog/.cache/messagebox-v4/MB4-091/offline-snapshot-preflight-milestone-a-20261128"
+      },
+      {
+        "sourceReceipt": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-091-admitted-restore-runbook-and-capacity-20261129.json",
+        "absentOnLocal": "prog/.cache/messagebox-v4/MB4-091/admitted-restore-runbook-and-capacity-20261128"
+      },
+      {
+        "sourceReceipt": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-092-offline-dry-run-import-plan-20261129.json",
+        "absentOnLocal": "prog/.cache/messagebox-v4/MB4-092/offline-dry-run-import-plan-20261128"
+      },
+      {
+        "requiredBy": "prog/docker/verification/restore-rehearsal/restore-profile.sh",
+        "absentOnLocal": "prog/.cache/messagebox-v4/MB4-091/offline-snapshot-preflight-milestone-a-20261128/deliverables.sha256"
+      },
+      {
+        "requiredBy": "prog/docker/verification/restore-rehearsal/restore-profile.sh",
+        "absentOnLocal": "prog/.cache/messagebox-v4/MB4-091/admitted-restore-runbook-and-capacity-20261128/accepted-a/backup.spec.ts"
+      }
+    ],
+    "required": {
+      "MB4_FIXTURE": [
+        "admitted.json",
+        "graph.json"
+      ],
+      "MB4_ACCEPTED": [
+        "backup/manifest.json",
+        "backup/schema.sql",
+        "backup/files",
+        "dest-a",
+        "dest-b"
+      ]
+    },
+    "responsibleInputTasks": [
+      "MB4-091",
+      "MB4-092"
+    ]
+  },
+  "readyForImport": false,
+  "activationAllowed": false,
+  "realChecks": "direct_owner"
+}

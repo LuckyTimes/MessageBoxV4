@@ -172,7 +172,7 @@ function readLocalEntry(archive: Buffer, entry: Entry, directoryOffset: number) 
         headerSizesMatch(archive, dataEnd + 4, entry, false),
     );
   }
-  return { packed: archive.subarray(dataOffset, dataEnd), next };
+  return { packed: archive.subarray(dataOffset, dataEnd), dataOffset, next };
 }
 
 async function unpack(packed: Buffer, entry: Entry): Promise<Buffer> {
@@ -187,23 +187,34 @@ async function unpack(packed: Buffer, entry: Entry): Promise<Buffer> {
   return bytes;
 }
 
-async function readAnimation(archive: Buffer): Promise<Buffer> {
+type AnimationEntry = Readonly<{
+  offset: number;
+  length: number;
+  compression: 'stored' | 'deflate-raw';
+}>;
+async function readAnimation(archive: Buffer): Promise<AnimationEntry | null> {
   const directory = findDirectory(archive);
   const entries = readEntries(archive, directory);
   const selected = selectAnimation(entries);
   let localEnd = 0;
   let total = 0;
-  let animation: Buffer | undefined;
+  let animation: AnimationEntry | null = null;
   for (const entry of entries) {
     total += entry.size;
     requireArchive(entry.offset === localEnd && total <= maxUnpackedBytes);
     requireArchive(entry !== selected || entry.size <= maxJsonBytes);
-    const { packed, next } = readLocalEntry(archive, entry, directory.offset);
+    const { packed, dataOffset, next } = readLocalEntry(archive, entry, directory.offset);
     const bytes = await unpack(packed, entry);
-    if (entry === selected) animation = bytes;
+    if (entry === selected && isValidAnimation(bytes)) {
+      animation = {
+        offset: dataOffset,
+        length: packed.length,
+        compression: entry.method === 0 ? 'stored' : 'deflate-raw',
+      };
+    }
     localEnd = next;
   }
-  requireArchive(localEnd === directory.offset && animation);
+  requireArchive(localEnd === directory.offset);
   return animation;
 }
 
@@ -230,13 +241,16 @@ function isInvalidArchive(error: unknown): boolean {
   );
 }
 
-// Validation carries no authority to publish archive bytes or a parsed animation.
-export async function validateWasSticker(bytes: Uint8Array): Promise<boolean> {
-  if (bytes.length < endRecordSize || bytes.length > maxArchiveBytes) return false;
+export async function inspectWasSticker(bytes: Uint8Array): Promise<AnimationEntry | null> {
+  if (bytes.length < endRecordSize || bytes.length > maxArchiveBytes) return null;
   try {
-    return isValidAnimation(await readAnimation(Buffer.from(bytes)));
+    return await readAnimation(Buffer.from(bytes));
   } catch (error) {
-    if (isInvalidArchive(error)) return false;
+    if (isInvalidArchive(error)) return null;
     throw error;
   }
+}
+
+export async function validateWasSticker(bytes: Uint8Array): Promise<boolean> {
+  return (await inspectWasSticker(bytes)) !== null;
 }

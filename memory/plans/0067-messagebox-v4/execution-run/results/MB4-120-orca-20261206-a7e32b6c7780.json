@@ -1,0 +1,442 @@
+{
+  "taskId": "MB4-120",
+  "status": "DONE",
+  "taskDone": true,
+  "recordedAt": "2026-12-06T08:51:31.711386+00:00",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "progCwd": "/home/vladimir/Documents/MessageBoxV4+/prog",
+  "receiptPath": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-120/receipt-mb4-120-j-v3-120_001-20261206.json",
+  "playbookV31": "absent at project root",
+  "verification": {
+    "host": {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && hostname && pwd'",
+      "exitCode": 0,
+      "stdout": "vladimir-CompName\n/home/vladimir/Documents/MessageBoxV4+\n"
+    },
+    "initialSsh": {
+      "command": "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && hostname && pwd'",
+      "exitCode": 255,
+      "stderr": "Bad owner or permissions on /etc/ssh/ssh_config.d/20-systemd-ssh-proxy.conf"
+    },
+    "prepare": {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && cd prog && make --no-print-directory -f .cache/messagebox-v4/MB4-120/j-v3-120_001-20261206/prepare.mk prepare > .cache/messagebox-v4/MB4-120/j-v3-120_001-20261206/prepare.log 2>&1'",
+      "exitCode": 0,
+      "result": "Saved fresh V3 snapshot, MB4-090 projection and D13 admission",
+      "log": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-120/j-v3-120_001-20261206/prepare.log",
+        "sha256": "ae1873b8522c15ba98704fe3df152903430a6b4bee265be94c27e86f92935e4b",
+        "bytes": 981
+      }
+    },
+    "reproject": {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && cd prog && make --no-print-directory -f .cache/messagebox-v4/MB4-120/j-v3-120_001-20261206/prepare.mk reproject REPRO=.cache/messagebox-v4/MB4-120/j-v3-120_001-20261206/reproject-01 > .cache/messagebox-v4/MB4-120/j-v3-120_001-20261206/reproject.log 2>&1'",
+      "exitCode": 0,
+      "result": "All three generated files byte-identical",
+      "log": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-120/j-v3-120_001-20261206/reproject.log",
+        "sha256": "adf820606cb3d2834261d52c08b1d8abc858d48b7cbdf26d534e21e7300f2423",
+        "bytes": 1579
+      }
+    },
+    "prog": {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && cd prog && make --no-print-directory check > .cache/messagebox-v4/MB4-120/j-v3-120_001-20261206/make-check-final.log 2>&1'",
+      "exitCode": 0,
+      "result": "Migration tooling and workspace typecheck plus ESLint passed",
+      "log": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-120/j-v3-120_001-20261206/make-check-final.log",
+        "sha256": "69f3f07d61ae1d69ca429f4670fcb30c541cb29c35bf95b3f3d37f4264de74c2",
+        "bytes": 1437
+      }
+    },
+    "jInitial": {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && cd prog && make --no-print-directory -f .cache/messagebox-v4/MB4-120/j-v3-120_001-20261206/accept.mk accept RUN_ID=accept-01 > .cache/messagebox-v4/MB4-120/j-v3-120_001-20261206/accept-01.log 2>&1'",
+      "exitCode": 2,
+      "result": "Stopped before import. Migration project emit needed explicit rootDir. Acceptance now compiles only the journal and its dependency.",
+      "log": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-120/j-v3-120_001-20261206/accept-01.log",
+        "sha256": "f7ffcec3519c2fd3805f20f86c34e21ebc5adab53f9578dec5632876ccd2870e",
+        "bytes": 3278
+      }
+    },
+    "jFinal": {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && cd prog && make --no-print-directory -f .cache/messagebox-v4/MB4-120/j-v3-120_001-20261206/accept.mk accept RUN_ID=accept-02 > .cache/messagebox-v4/MB4-120/j-v3-120_001-20261206/accept-02.log 2>&1'",
+      "exitCode": 0,
+      "result": "Seven separate fixture processes completed. PostgreSQL and tools used an isolated network namespace with no published ports. Zero remaining resources.",
+      "log": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-120/j-v3-120_001-20261206/accept-02.log",
+        "sha256": "f8df5539ef5adf685fa6931fa2525f21cfbae017f6ba77b244261d44746c73e3",
+        "bytes": 14864
+      }
+    },
+    "publishedJ": {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && cd prog && sha256sum -c .cache/messagebox-v4/MB4-120/j-v3-120_001-20261206/published-j.sha256 > .cache/messagebox-v4/MB4-120/j-v3-120_001-20261206/published-j-check.log'",
+      "exitCode": 0,
+      "result": "37 source, input, and compiled files matched",
+      "log": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-120/j-v3-120_001-20261206/published-j-check.log",
+        "sha256": "6d951d61a22f70e6e95102c8002d88656010dfe09bd094d98f9adbbba7ad3460",
+        "bytes": 2522
+      }
+    },
+    "publishedGH": {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && cd prog && sha256sum -c .cache/messagebox-v4/MB4-120/current-published.sha256 > .cache/messagebox-v4/MB4-120/j-v3-120_001-20261206/gh-byte-preservation.log'",
+      "exitCode": 1,
+      "result": "60 files matched. Two shared provider configuration files differ; effective MAX pins revalidated.",
+      "log": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-120/j-v3-120_001-20261206/gh-byte-preservation.log",
+        "sha256": "9a98b923d97a9ca18095b06855e0a583548fa36088ed72a17ed990c1feac8165",
+        "bytes": 4106
+      }
+    },
+    "maxPins": {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && cd prog && make --no-print-directory -f Makefile -f .cache/messagebox-v4/MB4-120/current.mk mb4120-pins > .cache/messagebox-v4/MB4-120/j-v3-120_001-20261206/max-pins.log 2>&1'",
+      "exitCode": 0,
+      "result": "MAX, MAX local and controller resolve to the checked image digest",
+      "log": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-120/j-v3-120_001-20261206/max-pins.log",
+        "sha256": "79dba8c75a28dee3ef10e8569176cf818305edbdec021a84a1f05b694e69f9e6",
+        "bytes": 265
+      }
+    }
+  },
+  "revision": {
+    "head": "650b7b3c1634d75040f141d16178dd0c9e25e6ac",
+    "branch": "feat/ui-functional-reaudit-2026-11-03",
+    "publication": "Integrated in shared local checkout. Exact source and compiled bytes pinned below.",
+    "changedProductFiles": [
+      {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/apps/api/src/modules/messaging/application/historical-outbox-import.ts",
+        "sha256": "6db4a3bddb7aa1dc2f07f017e92d14fe54fdfc74f8913e65013fb4f1ed7f422c",
+        "bytes": 9562
+      },
+      {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/apps/api/src/modules/messaging/infrastructure/historical-outbox-import.adapter.ts",
+        "sha256": "dd3ab055e17abdb6214ee81e79891cf6557eb6871363aa0df8efa5915bb80204",
+        "bytes": 9283
+      }
+    ],
+    "sourceManifest": {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-120/j-v3-120_001-20261206/published-j.sha256",
+      "sha256": "ff6ccb4f9b60bd3047e8cfc1c03f1026101ac4b85ecdcd3686176e662bdc6acf",
+      "bytes": 4816
+    },
+    "selfReview": {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-120/j-v3-120_001-20261206/self-review.diff",
+      "sha256": "3da7c10ec00c9e5a51ff28dd663ad789a9da65f8f916731ef4b88f48065f4732",
+      "bytes": 9898
+    }
+  },
+  "criteria": {
+    "G": {
+      "status": "PASS_LOCAL_TEXT",
+      "traceability": [
+        "FR-006",
+        "FR-027",
+        "BE-016"
+      ],
+      "result": "Cabinet and dialog Send, original outcome, replacement session rejection, stale scope/other subject rejection, Retry checks, unknown to accepted via original key, revoke or scope change denial.",
+      "evidence": {
+        "evidence": {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-120/current-db/acceptance-final.log",
+          "sha256": "ab22c17bf09fe2daf1d849ce70d4e5d2dc997502393d2dade8ab3e90f77d55b5",
+          "bytes": 68213
+        },
+        "summary": {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-120/current-stock-final/cache/messagebox-v4/MB4-120/mb4120-current-stock-final/summary.json",
+          "sha256": "7c9471e316084bf24c06228cdc50607af3f7049d4a52adfa04b8098cdb3e147e",
+          "bytes": 155852
+        },
+        "transitions": {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-120/current-stock-final/cache/messagebox-v4/MB4-047/worker-implementation-20261116/transport-6435f790-275b-42ef-903f-08c16ec73013.json",
+          "sha256": "c9876739962cf9a31b43d759e171499b87d03bc43af06df8a889f89a8a13d312",
+          "bytes": 10655
+        },
+        "migration": {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-120/current-stock-final/cache/messagebox-v4/MB4-020/migration-verification-120_001.json",
+          "sha256": "4e1193f12896c243d28986f34c507bf82b87b03bb8fbe1a5fe4e5f6347750e2d",
+          "bytes": 80115
+        }
+      },
+      "reuse": "Previous stock HTTP/worker run. The G source manifest entries and the MAX image used by this run still match."
+    },
+    "H": {
+      "status": "PASS_LOCAL",
+      "traceability": [
+        "BE-016",
+        "CH-013"
+      ],
+      "manifest": "sha256:20133e93c014e604e59a683af0c470400a94c8378032484f70933e7ca0216d4f",
+      "result": [
+        "An initial qualified pre-upload failure returned queued and the native counter stayed zero.",
+        "On resumed execution SQLite exposed the committed unknown attempt, dispatch admission, provider key, CID and runtime epoch before synthetic MSG_SEND.",
+        "After acknowledgement loss by-key recovered the same attempt from the own echo, and native invocations stayed at one.",
+        "The connector also proved account isolation, stale epoch denial, qualified pre-network and pre-media faults, reopen/replay and preserved the public by-key response shape."
+      ],
+      "evidence": {
+        "evidence": {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-120/current-max/acceptance-final.log",
+          "sha256": "f1b045fae267f1a610eb487d1537eebcb11d20e3be5de12ea7894851a9bf4470",
+          "bytes": 549
+        },
+        "harness": {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-120/current-max/acceptance.py",
+          "sha256": "530c41b3b455c6e6e0a488fed239100c1df67a8fd78ef38fe0cf8362249065a5",
+          "bytes": 7437
+        },
+        "imageArchive": {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-120/current-max/final/primary/max.oci.tar",
+          "sha256": "3b8346cd734b889da42a516ea60b4c6a186af6915618465ec5e91c5640449ff4",
+          "bytes": 103024128
+        },
+        "ancestry": {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-120/current-max/ancestry.json",
+          "sha256": "c30c94d21996427080cd9d040701d6138c3e9cd0ddfe0a503fb666ae02a6ec90",
+          "bytes": 1513
+        }
+      },
+      "changedSharedFiles": [
+        {
+          "priorSha256": "fe5c72e52fb583debd47303956e27ec19befde2886607f84fdd17e6dc2741cca",
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/docker/providers/runtime-compose.yaml",
+          "sha256": "df0b9ec9ecf9f81a04385fff42527819e43e0ad072c944badd3beca597ef231a",
+          "bytes": 7289
+        },
+        {
+          "priorSha256": "7edf80ff742ea9a5d0ffabe3b22f9fab51f2836432977286bfc1e7193a8b236e",
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/docker/providers/runtime-controller.sh",
+          "sha256": "249bd15bbe55f8aeaf66b08ae37d328a0f8325f2cf526cd0753de8f068b931b7",
+          "bytes": 41969
+        }
+      ],
+      "reuse": "Previous direct isolated native run used the same immutable MAX image and harness. Current effective MAX pins checked separately."
+    },
+    "J": {
+      "status": "PASS_LOCAL",
+      "traceability": [
+        "FR-023",
+        "OPS-005",
+        "D13"
+      ],
+      "source": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-120/j-v3-120_001-20261206/v3-snapshot.json",
+        "sha256": "a49770d1a87de49ce93d15f669cf1882afacf2ff0cf7cefbce00944974cd09a0",
+        "bytes": 15029
+      },
+      "projectionMB4090": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-120/j-v3-120_001-20261206/mb4-090-projection.json",
+        "sha256": "0d4775270ad8c3aa3a9fb9d2f9eb0c6cb704b5d5b8ee56db19585f6b079ee6ed",
+        "bytes": 11276
+      },
+      "admissionD13": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-120/j-v3-120_001-20261206/d13-admission.json",
+        "sha256": "4cd653cf192c228bb02677ffa523d8630613ad95005a2834ce617f2b9bd2ca74",
+        "bytes": 1286
+      },
+      "v3Basis": {
+        "sourceCommit": "c5148946340d06c9549ea3a539daab723c88fad5",
+        "contracts": {
+          "solutions/messagebox/service/migrations/001.sql": "35484ef7f02d5e403e24d067b053a3fe0cbad892",
+          "solutions/messagebox/service/migrations/005.sql": "761d35a928360bb76345165c735ed15aa322beda",
+          "solutions/messagebox/service/src/Store.php": "8ea3969de9cadfcd2e997cf29e6ca4dbad88dada",
+          "solutions/messagebox/service/src/Api.php": "4e2222caa205799a208b665e25ee4bb30d9e7d65",
+          "solutions/messagebox/service/src/Worker.php": "e54c9fe162c1ffa3fb40c5097af55bc4a1b7f2ef",
+          "solutions/messagebox/service/tests/outgoing-fixture.php": "ad14ccacca17f8611f7ae2dc4f4610da57e88d0d",
+          "solutions/messagebox/service/tests/worker-outgoing.php": "599fbc8c198e0fc20124c50f8ddf34f5125995f0"
+        },
+        "cwd": "/home/vladimir/Documents/MessageBox/worktrees/v3",
+        "hostCommand": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBox/worktrees/v3 && hostname && pwd'",
+        "qualification": "Fresh synthetic sample based on read-only V3 schema, command, worker and saved outgoing fixture code. No V3 runtime or data stores accessed."
+      },
+      "migration": {
+        "lastMigrations": [
+          {
+            "id": 105,
+            "hash": "253d0ebe9a3aa32c61effad583b3da9a88644626f7d7f42190ef9e193eb6e3e9",
+            "created_at": "1796509005571"
+          },
+          {
+            "id": 106,
+            "hash": "5a5ff26bbfbfc8b708e921eb6309ddbac2dc5847b267d2af17b2a3247cde463e",
+            "created_at": "1796509007045"
+          }
+        ],
+        "migrationCount": 106,
+        "tables": 83,
+        "batch": "120_001",
+        "verification": {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-120/j-v3-120_001-20261206/accept-02/cache/messagebox-v4/MB4-020/migration-verification-120_001.json",
+          "sha256": "4e1193f12896c243d28986f34c507bf82b87b03bb8fbe1a5fe4e5f6347750e2d",
+          "bytes": 80115
+        }
+      },
+      "rollback": {
+        "status": "aborted",
+        "batch": {
+          "bindingSha256": "4cd653cf192c228bb02677ffa523d8630613ad95005a2834ce617f2b9bd2ca74",
+          "cursor": 0,
+          "writerFence": 1,
+          "attempt": 1,
+          "batchSha256": "eefc996ba1aca99abd156bcd49ea980f1b16d67e9bb7b1e915857a872fd2bf22",
+          "reconciliationSha256": "a25aeadea3df01baaa2585432a67ab55ac341618c53a80abdbd45b4763afe78a"
+        },
+        "recoveryWriterFence": 2,
+        "evidence": {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-120/j-v3-120_001-20261206/accept-02/cache/j/xid-1.json",
+          "sha256": "aa9fffbef46fe544c1c635b87990a29280d0b41e2aeb3fdeb2b2576303795d90",
+          "bytes": 389
+        }
+      },
+      "ambiguousCommit": {
+        "status": "committed",
+        "batch": {
+          "bindingSha256": "4cd653cf192c228bb02677ffa523d8630613ad95005a2834ce617f2b9bd2ca74",
+          "cursor": 0,
+          "writerFence": 3,
+          "attempt": 3,
+          "batchSha256": "eefc996ba1aca99abd156bcd49ea980f1b16d67e9bb7b1e915857a872fd2bf22",
+          "reconciliationSha256": "a25aeadea3df01baaa2585432a67ab55ac341618c53a80abdbd45b4763afe78a"
+        },
+        "recoveryWriterFence": 4,
+        "evidence": {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-120/j-v3-120_001-20261206/accept-02/cache/j/xid-3.json",
+          "sha256": "195d686339783182927d857801c8a74bf90cc6da773e5d4ec916acac92856a5e",
+          "bytes": 387
+        },
+        "readback": {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-120/j-v3-120_001-20261206/accept-02/cache/j/recover-commit-result.json",
+          "sha256": "e3a217dfa4b7091605431a054a04bd7b49de5bad58f4b12a7b372ea6c43183fa",
+          "bytes": 7547
+        }
+      },
+      "counts": {
+        "messages": 3,
+        "outbox": 3,
+        "attempts": 4,
+        "commands": 3
+      },
+      "retainedKeysAndStates": [
+        {
+          "state": "queued",
+          "sessionId": "12070000-0000-4000-8000-000000000106",
+          "sourceClaim": {
+            "attempts": 0,
+            "claimedAt": null
+          },
+          "commandKey": "synthetic-v3-send-queued",
+          "requestHash": "90d472c1fb651259c5cec3a44d6cee906c1c5913cab7f2db30e4030c45861568",
+          "originalKey": "12070000-0000-4000-8000-000000000107",
+          "currentKey": "12070000-0000-4000-8000-000000000107",
+          "attempts": 1,
+          "lookup": "absent"
+        },
+        {
+          "state": "sending",
+          "sessionId": "12070000-0000-4000-8000-000000000206",
+          "sourceClaim": {
+            "attempts": 2,
+            "claimedAt": "2025-01-15T08:00:08.000000Z"
+          },
+          "commandKey": "synthetic-v3-send-sending",
+          "requestHash": "3eb83e9edea69469b1b36006820d05fbcd9bee70ea19550934ffba1492c1130e",
+          "originalKey": "12070000-0000-4000-8000-000000000207",
+          "currentKey": "12070000-0000-4000-8000-000000000207",
+          "attempts": 1,
+          "lookup": "held_missing_dispatch_proof"
+        },
+        {
+          "state": "unknown",
+          "sessionId": "12070000-0000-4000-8000-000000000306",
+          "sourceClaim": {
+            "attempts": 4,
+            "claimedAt": "2025-01-15T08:00:08.000000Z"
+          },
+          "commandKey": "synthetic-v3-send-unknown",
+          "requestHash": "3c632fe8fd7ee37fe6fc9cd5aaa6b997ddbe846f7de3dd32808721a9ac1ecaea",
+          "originalKey": "12070000-0000-4000-8000-000000000307",
+          "currentKey": "12070000-0000-4000-8000-000000000309",
+          "attempts": 2,
+          "lookup": "held_missing_dispatch_proof"
+        }
+      ],
+      "repeat": {
+        "ownerReadbacks": 2,
+        "ownerReapplies": 2,
+        "rejectedTamperedRequests": 10,
+        "before": {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-120/j-v3-120_001-20261206/accept-02/cache/j/sql-before-repeat.json",
+          "sha256": "124e82c869fc94d43dd9515f26897ddb84ff4a8b3fcfdfc7e06f0ed84ac5ac1f",
+          "bytes": 21886
+        },
+        "after": {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-120/j-v3-120_001-20261206/accept-02/cache/j/sql-after-repeat.json",
+          "sha256": "124e82c869fc94d43dd9515f26897ddb84ff4a8b3fcfdfc7e06f0ed84ac5ac1f",
+          "bytes": 21886
+        },
+        "checkpoint": {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-120/j-v3-120_001-20261206/accept-02/cache/j/journal/checkpoint.json",
+          "sha256": "c09a4de7c46667f3c27539fb1b6f80da05ab5237fa52fb503f79f998f29ec245",
+          "bytes": 619
+        },
+        "result": {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-120/j-v3-120_001-20261206/accept-02/cache/j/verify-repeat.json",
+          "sha256": "bcd291cf2c1285da8bfeeb0a3bdf56aab63b23ef7f11baa4760e220028de22ea",
+          "bytes": 11036
+        },
+        "routedJobs": 0,
+        "providerSendCalls": 0,
+        "providerLookupCalls": 0
+      },
+      "qualification": "V3 claim timestamp/count are recorded as historical evidence. With no verified V4 dispatch origin, sending and unknown remain held; no V4 lease was fabricated."
+    }
+  },
+  "previousReceipts": [
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-120/receipt-mb4-120-local-20261206.json",
+      "sha256": "2d3c745a8b1ee9f7600f7ba32352689cb86a42d45c9a094a5edfcfd69cc2946b",
+      "bytes": 33408
+    },
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-120/receipt-mb4-120-j-admission-20261206.json",
+      "sha256": "697189ba7c0ed633ffa75cb914cf701ff94eb21c0317488be98faffa1efe473b",
+      "bytes": 16690
+    },
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-120-orca-20261206-697189ba7c0e.json",
+      "sha256": "697189ba7c0ed633ffa75cb914cf701ff94eb21c0317488be98faffa1efe473b",
+      "bytes": 16690
+    },
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-047-owner-synthetic-closeout-20261202.json",
+      "sha256": "48345ba3920ed560762284393771a013105fa193b8106947f364852c5cc87fb1",
+      "bytes": 13950
+    },
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-047-historical-outbox-writer-078-20261202.json",
+      "sha256": "89d3a8c4fa5a11d1f1d3dccf14c0586529d0e8e51e49abd74086f82dd8d9608e",
+      "bytes": 19832
+    },
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-047-historical-outbox-owning-readback-078-20261202.json",
+      "sha256": "849fa1cd966a166c8aaeae697830507345270491a7aec08813296cb5ade723f8",
+      "bytes": 31378
+    },
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-090-outbox-j-projection-078-20261202.json",
+      "sha256": "2709e02404e0ea18749b20d0ed80307e7c7c5b0b85c62df1ed8cbe9cdf2199a1",
+      "bytes": 14406
+    },
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-092-outbox-j-import-078-20261202.json",
+      "sha256": "14dc6f3be2a83158802b830c95f8c6bc1a31fe5f647b49ddf824409dc96cd854",
+      "bytes": 9260
+    }
+  ],
+  "realChecks": {
+    "accounts": 0,
+    "providerEgress": 0,
+    "production": false,
+    "cutover": false,
+    "ownerOnly": true
+  }
+}

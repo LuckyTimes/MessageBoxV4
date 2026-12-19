@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { createHash } from 'node:crypto';
+import { createHash, X509Certificate } from 'node:crypto';
 import { mkdir, readFile, realpath, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 
@@ -70,7 +70,7 @@ async function inputs() {
   };
 }
 
-async function assets() {
+async function webAssets() {
   const dist = 'apps/web/dist';
   const index = (await read(dist + '/index.html')).toString();
   const paths = Array.from(
@@ -84,9 +84,45 @@ async function assets() {
     ...new Set(css.toString().match(/\/fonts\/onest-[a-z-]+-wght-normal\.woff2/g)),
   ].sort();
   assert.ok(fonts.length > 0);
-  paths.push(...fonts);
+  const script = await read(dist + paths.find((path) => path.endsWith('.js')));
+  const workers = new Set(
+    Array.from(
+      script.toString().matchAll(/(["'\x60])(\/assets\/pcm-worklet-[A-Za-z0-9_-]+\.js)\1/g),
+      (match) => match[2],
+    ),
+  );
+  assert.equal(workers.size, 1, 'Expected exactly one PCM worklet in this Web entry');
+  const [worklet] = workers;
+  paths.push(worklet, ...fonts);
+  return { dist, paths, worklet };
+}
+
+async function assets() {
+  const { dist, paths } = await webAssets();
   for (const path of paths) console.log(sha256(await read(dist + path)) + '  ' + path);
   await writeFile('/tls/assets.json', JSON.stringify(paths, null, 2) + '\n', { flag: 'wx' });
+}
+
+export async function inspectWorklet(send, certificate, origins) {
+  const cert = new X509Certificate(certificate);
+  assert.ok(Date.parse(cert.validFrom) <= Date.now() && Date.now() < Date.parse(cert.validTo));
+  assert.equal(cert.checkHost('unlisted084.test'), undefined);
+  for (const origin of origins) {
+    const { hostname } = new URL(origin);
+    assert.equal(cert.checkHost(hostname, { subject: 'never', wildcards: false }), hostname);
+  }
+  const { dist, worklet } = await webAssets();
+  const expected = sha256(await read(dist + worklet));
+  const result = await send('GET', worklet);
+  assert.equal(result.status, 200);
+  assert.match(result.headers['content-type'], /^(application|text)\/javascript\b/);
+  assert.equal(sha256(result.body), expected);
+  const head = await send('HEAD', worklet);
+  assert.equal(head.status, 200);
+  assert.equal(head.body.length, 0);
+  for (const path of [worklet + '?v=other', worklet.replace('.js', '-other.js')])
+    assert.equal((await send('GET', path)).status, 404);
+  return { worklet, sha256: expected, tlsNames: origins.length, query: 404, unlisted: 404 };
 }
 
 async function receipt(mode) {
@@ -122,17 +158,19 @@ async function receipt(mode) {
   );
 }
 
-const mode = process.argv[2];
-try {
+async function main() {
+  const mode = process.argv[2];
   if (mode === 'assets') await assets();
   else {
     assert.ok(mode === 'prepare' || mode === 'verify');
     await receipt(mode);
   }
-} catch (error) {
-  const reason = error.code ?? error.name;
-  console.error(
-    'Invalid ' + (mode === 'assets' ? 'Web assets' : 'migration fixture') + ': ' + reason,
-  );
-  process.exitCode = 1;
+}
+
+if (import.meta.main) {
+  await main().catch((error) => {
+    const input = process.argv[2] === 'assets' ? 'Web assets' : 'migration fixture';
+    console.error('Invalid ' + input + ': ' + (error.code ?? error.name));
+    process.exitCode = 1;
+  });
 }

@@ -1,0 +1,133 @@
+{
+  "task": "MB4-105",
+  "stage": "Восстановление закреплённых входов D09 для локальной сборки и smoke",
+  "recordedAt": "2026-12-12T16:25:26.182620+00:00",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "author": "Координатор, техническое решение в делегированной области",
+  "authority": {
+    "path": "prog/memory/plans/0067-messagebox-v4/execution-run/admissions/owner-astra-five-synthetic-20261212.json",
+    "sha256": "b55e713590fba0d4b1fb7f2ae2672161c3941a85d49cb29cd813743ab0a69f2d"
+  },
+  "status": "SYNTHETIC_HANDOFF",
+  "scope": "Исходный переход на Node принят. При сверке входов MB4-121 отсутствуют proof MB4-104, архивы MB4-105 и три закреплённых образа D09. Восстановить в новом каталоге своей карточки воспроизводимый локальный комплект для сборки актуального API с Node 26.13.1 и его проверок с Web и PostgreSQL 18.7 по итоговым пинам D09 от 3 декабря. Дать MB4-121 точные команды повторной сборки API на будущих байтах, сверяемые локальные входы и пригодные для повторного smoke Web/PG. Учесть выбранные исправления базовых слоёв. Исходники и конфигурацию продукта не править. Старые свидетельства сохранить в истории. Для отсутствующих архивов разрешён отдельный предсборочный шаг установки зависимостей согласно Constraints MB4-105. Использовать на local только проверенные первичные зависимости по подписанным версиям и точным SHA/SRI через штатные кэши или официальные публичные репозитории пакетов. Внешние подключения к проектным серверам и мессенджерам, облачные операции, публикация, утечка данных, подмена версий, mutable fallback и исходящий трафик в build и тестах запрещены. Если старый рецепт отсутствует, восстановить воспроизводимую сборку по исходникам, D09, квитанциям и действующим правилам PROG в своём каталоге. Версия 18.6 не заменяет 18.7. Отдельно проверить отрицательный случай с нарушенным хешем, воспроизводимость и синтетический smoke на фактических байтах. Не вмешиваться в работающие стенды. Итоговый ID после изменений шлюза присваивает MB4-121. Снимок приложения для этого вспомогательного smoke фиксировать один раз, изменения соседних модулей сверить и передать команду пересборки. Ваша задача заканчивается передачей проверенного комплекта для повторного запуска. Действующая область — только .cache/messagebox-v4/MB4-105/ в prog. Все проверки Make/Docker на local без настоящих данных.",
+  "priorTask": {
+    "path": "prog/memory/plans/0067-messagebox-v4/tasks/MB4-105.md",
+    "sha256": "51262305ebda75195650b36271c19346392ae8455a72ead684baac0847ef78fb"
+  },
+  "receiptInputs": [
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-105-node-26-13-1-api-oci-pinned-verified-20261130.json",
+      "sha256": "f68d5d4e37d42110596450334c8466f4d859add258dbf8b31e7c7b96f2636ea6"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-104-reproducible-local-api-web-oci-proof-published-20261130.json",
+      "sha256": "096a8a29fb9b290f69bb9e676380fd554525d392933ce40d403246e46911cd40"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-009-d09-local-development-done-20261203.json",
+      "sha256": "fbbc09d3b751dade24531be7e2e271131b8b2c3e6c40cae3a1abfde311fa64c3"
+    }
+  ],
+  "currentInputs": [
+    {
+      "path": "prog/apps/api/Dockerfile",
+      "sha256": "d20e815a1bb35c5117f94c3aaedf6cef2db68cb19b46793c9f362197f1e00dd7"
+    },
+    {
+      "path": "prog/apps/web/Dockerfile",
+      "sha256": "acfc8ae6b7cfdeb0f8a68423743805411dbf993d952e4fdd2706a7b75f70fed7"
+    },
+    {
+      "path": "prog/compose.yaml",
+      "sha256": "b4b9e74be66e652beb4bcccc9c755f06cde91daa14ae557f3a9b2c10a4fd6271"
+    },
+    {
+      "path": "prog/docker/install-trixie-security.sh",
+      "sha256": "1b4dae4385c9e3f135fefc0a03a0b24c5d43d8f3df243fad1ec1ff794b6c78c4"
+    },
+    {
+      "path": "prog/docker/postgres.Dockerfile",
+      "sha256": "1780a97f30f4e6e97ec80fa3fbad4f00f1094e81e48d4fe4801b7edb2b7b985c"
+    },
+    {
+      "path": "prog/docker/tools.Dockerfile",
+      "sha256": "ce9b1c81f0da989d387c1af37d02ea0cf68ca4e91c15d92c983bed1122152487"
+    },
+    {
+      "path": "prog/package.json",
+      "sha256": "9341fdf7d31da9fb69d9d76a5146db8e6f1b9c31e27f27e9bb23a677e51f5553"
+    },
+    {
+      "path": "prog/pnpm-lock.yaml",
+      "sha256": "0528227ef696008bbe40a466ec9d1adce0ce625c0de88833ccd6a7b660a5ea0c"
+    },
+    {
+      "path": "prog/pnpm-workspace.yaml",
+      "sha256": "76746b828205f94627431631a3079230cb53e50a655cc9998ba56c203d841949"
+    },
+    {
+      "path": "prog/memory/decisions/0067-messagebox-dependency-versions.md",
+      "sha256": "0ed8b0e21200ef48132ab95b16d1f9b733bdd34375181eb8be15e2b2604c8afd"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/decision-records/dependency-versions.md",
+      "sha256": "a137f1b147987533838cbf602728df1ce286d5092fb8fbe2ff0478a0991d5628"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/decision-records/parity-decisions.md",
+      "sha256": "c85fb6bef15e108877e4064d01846e1378a76c50e6a590dfd90b10f0c88849a3"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/decision-records/provider-support.md",
+      "sha256": "bf26ab5ff4f4e8089a25288078176fba055e65bc507935cd2e72614a8856e8e9"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-009-core-security-readiness-native-provenance-20261201.json",
+      "sha256": "b4563be9cbf2c55d6bd91da656fac4d9c8ece03838ad9304e5262328b6846875"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/tasks/MB4-121.md",
+      "sha256": "4603bd0c5cb7b99442ca395b01f1f12c940c52c7322c7ec7af60b3358910e2fc"
+    }
+  ],
+  "waitingFor": [],
+  "live": false,
+  "details": {
+    "originalWriteScope": [
+      "apps/api/Dockerfile",
+      "package.json",
+      ".cache/messagebox-v4/MB4-105/"
+    ],
+    "writeCandidates": [],
+    "previouslyAccepted": {
+      "path": "execution-run/results/MB4-105-node-26-13-1-api-oci-pinned-verified-20261130.json",
+      "sha256": "f68d5d4e37d42110596450334c8466f4d859add258dbf8b31e7c7b96f2636ea6"
+    },
+    "verificationWindow": {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/admissions/owner-done-local-timing-20261212.json",
+      "sha256": "08b3247b5a908f0166eadc13dc89eefd953880d7d880979fcc882e0569206dff"
+    },
+    "missing": [
+      {
+        "path": "prog/.cache/messagebox-v4/MB4-104/offline-deploy/proof.json",
+        "sha256": "5e1b399804b110acc68f43d78702a4c97797f565bcdc5dc9258f3db7b4579b55"
+      },
+      {
+        "path": "prog/.cache/messagebox-v4/MB4-105/report.md",
+        "sha256": "85b2146dd8987602879e9a488af4a953af73290756eab22b79281b099f014d25"
+      }
+    ],
+    "approvedVersions": "D09 для разработки от 03.12.2026",
+    "missingLocalImages": [
+      "messageboxv4-postgres:18.7-trixie-security",
+      "postgres@sha256:32f5fdbf4d27ebe0d4552313126a593400f40b21bff207e43617b2305838bce3",
+      "node@sha256:73c2e404ecdc6a8a8d7febe36ac62fab221fb61627659334a8855a2c198da7a0",
+      "nginx@sha256:2ffee964b2052318d42de4243ea2a4eca5d2260049f872a95f115987e80cc81e"
+    ],
+    "dockerImageInspectExit": 1,
+    "prebuildOnly": true,
+    "live": false,
+    "releaseCandidateOwner": "MB4-121"
+  }
+}

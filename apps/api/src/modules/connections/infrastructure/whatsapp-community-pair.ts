@@ -13,6 +13,7 @@ import {
   type WhatsAppCommunityPairRequest,
   type WhatsAppCommunityPairResult,
   type WhatsAppCommunitySelection,
+  type WhatsAppCommunityTreeAccount,
 } from '../application/whatsapp-community-observation.facade.js';
 import type { ProviderAccount } from '../domain/provider-accounts.js';
 import type { ServerBoundAccount } from '../domain/provider-contract.js';
@@ -26,13 +27,17 @@ import {
   type BoundPlatformConnector,
 } from './platform-connector-runtime.js';
 import { parseServerBinding } from './provider-contract-adapter.js';
+import {
+  epochSchema,
+  hierarchyUrl,
+  HierarchyTransportUnavailable,
+  postHierarchy,
+  readEpoch,
+  type PrivateEndpoint,
+} from './whatsapp-community-http.js';
+import { PrivateWhatsAppCommunityTree } from './whatsapp-community-tree.js';
 
 const digest = z.string().regex(/^[a-f0-9]{64}$/u);
-const epochSchema = z.strictObject({
-  schema_version: z.literal(1),
-  account_id: z.string(),
-  runtime_epoch: digest,
-});
 const pairSchema = epochSchema.extend({
   root_external_id: z.string(),
   child_external_id: z.string(),
@@ -42,85 +47,11 @@ const pairSchema = epochSchema.extend({
   generation: z.int().positive(),
   observed_at: z.iso.datetime({ offset: false }),
 });
-type NativeOperation =
-  | { operation: 'epoch' }
-  | {
-      operation: 'joined_pair';
-      external_conversation_id: string;
-      child_external_id: string;
-      runtime_epoch: string;
-    };
-type PrivateEndpoint = Readonly<{ url: URL; credential: string }>;
-
-function hierarchyUrl(origin: string, nativeId: string): URL | undefined {
-  const path = '/v1/accounts/' + encodeURIComponent(nativeId) + '/conversation-hierarchy';
-  const url = new URL(path, origin);
-  return url.origin === origin && url.pathname === path ? url : undefined;
-}
-
-async function nativeResponse(response: Response): Promise<unknown> {
-  const body = response.body;
-  if (!body) return null;
-  if (!/^application\/json(?:\s*;|$)/iu.test(response.headers.get('content-type') ?? '')) {
-    await body.cancel().catch(() => undefined);
-    return null;
-  }
-  const reader = body.getReader();
-  const chunks: Uint8Array[] = [];
-  let size = 0;
-  try {
-    for (;;) {
-      const chunk = await reader.read();
-      if (chunk.done) break;
-      const value: unknown = chunk.value;
-      if (!(value instanceof Uint8Array)) return null;
-      size += value.byteLength;
-      if (size > 4096) return null;
-      chunks.push(value);
-    }
-    try {
-      const result: unknown = JSON.parse(
-        new TextDecoder('utf-8', { fatal: true }).decode(Buffer.concat(chunks)),
-      );
-      return result;
-    } catch {
-      return null;
-    }
-  } finally {
-    await reader.cancel().catch(() => undefined);
-    reader.releaseLock();
-  }
-}
-
-class PairTransportUnavailable extends Error {}
-
-async function post(endpoint: PrivateEndpoint, request: NativeOperation, signal: AbortSignal) {
-  const response = await fetch(endpoint.url, {
-    method: 'POST',
-    headers: {
-      authorization: 'Bearer ' + endpoint.credential,
-      'content-type': 'application/json',
-    },
-    body: JSON.stringify(request),
-    cache: 'no-store',
-    redirect: 'manual',
-    signal,
-  }).catch(() => {
-    throw new PairTransportUnavailable();
-  });
-  if (response.status !== 200) {
-    await response.body?.cancel().catch(() => undefined);
-    if (response.status === 429 || response.status >= 500) throw new PairTransportUnavailable();
-    return null;
-  }
-  return nativeResponse(response).catch(() => {
-    throw new PairTransportUnavailable();
-  });
-}
-
-async function readEpoch(endpoint: PrivateEndpoint, nativeId: string, signal: AbortSignal) {
-  const epoch = epochSchema.safeParse(await post(endpoint, { operation: 'epoch' }, signal));
-  return epoch.success && epoch.data.account_id === nativeId ? epoch.data.runtime_epoch : null;
+async function readPairEpoch(endpoint: PrivateEndpoint, nativeId: string, signal: AbortSignal) {
+  const result = await readEpoch(endpoint, nativeId, signal);
+  if (result === null) return null;
+  if (typeof result === 'number') throw new HierarchyTransportUnavailable();
+  return result;
 }
 
 async function readPair(
@@ -130,18 +61,18 @@ async function readPair(
   input: WhatsAppCommunityPairRequest,
 ) {
   const startedAt = Date.now();
-  const pair = pairSchema.safeParse(
-    await post(
-      endpoint,
-      {
-        operation: 'joined_pair',
-        external_conversation_id: input.rootId,
-        child_external_id: input.childId,
-        runtime_epoch: runtimeEpoch,
-      },
-      input.signal,
-    ),
+  const { status, body } = await postHierarchy(
+    endpoint,
+    {
+      operation: 'joined_pair',
+      external_conversation_id: input.rootId,
+      child_external_id: input.childId,
+      runtime_epoch: runtimeEpoch,
+    },
+    input.signal,
   );
+  if (status === 429 || status >= 500) throw new HierarchyTransportUnavailable();
+  const pair = pairSchema.safeParse(body);
   if (!pair.success) return null;
   const observed = pair.data;
   const observedAt = Date.parse(observed.observed_at);
@@ -165,7 +96,8 @@ export class PrivateWhatsAppCommunityPair {
   ): Promise<WhatsAppCommunityPairResult> {
     if (
       !isWhatsAppCommunityId(request.rootId) ||
-      !isWhatsAppCommunityId(request.childId) ||
+      (!isWhatsAppCommunityId(request.childId) &&
+        !isWhatsAppCommunityId(request.childId, 'channel')) ||
       request.rootId === request.childId
     )
       return { status: 'denied' };
@@ -173,7 +105,7 @@ export class PrivateWhatsAppCommunityPair {
       const provenance = await this.observe(binding, request);
       return provenance ? { status: 'joined', provenance } : { status: 'denied' };
     } catch (error) {
-      if (error instanceof PairTransportUnavailable) return { status: 'unavailable' };
+      if (error instanceof HierarchyTransportUnavailable) return { status: 'unavailable' };
       throw error;
     }
   }
@@ -186,11 +118,11 @@ export class PrivateWhatsAppCommunityPair {
     const url = hierarchyUrl(selected.connector.origin, nativeAccountId);
     if (!url || !(await stillAllowed())) return null;
     const endpoint = { url, credential: selected.connector.serviceCredential };
-    const runtimeEpoch = await readEpoch(endpoint, nativeAccountId, signal);
+    const runtimeEpoch = await readPairEpoch(endpoint, nativeAccountId, signal);
     if (!runtimeEpoch || !(await stillAllowed())) return null;
     const pair = await readPair(endpoint, nativeAccountId, runtimeEpoch, request);
     if (!pair || !(await stillAllowed())) return null;
-    if ((await readEpoch(endpoint, nativeAccountId, signal)) !== runtimeEpoch) return null;
+    if ((await readPairEpoch(endpoint, nativeAccountId, signal)) !== runtimeEpoch) return null;
     if (!(await this.confirm(binding, selected, request))) return null;
     return Object.freeze({
       observerId: 'whatsapp-private-joined-pair-v1',
@@ -264,6 +196,7 @@ export class StockWhatsAppCommunityObservation extends WhatsAppCommunityObservat
     private readonly accounts: ConnectionFacade,
     private readonly histories: HistoryAccountsFacade,
     private readonly transport: PrivateWhatsAppCommunityPair,
+    private readonly tree: PrivateWhatsAppCommunityTree,
   ) {
     super();
   }
@@ -282,8 +215,50 @@ export class StockWhatsAppCommunityObservation extends WhatsAppCommunityObservat
     scope: TransactionScope,
     accountId: string,
   ): Promise<WhatsAppCommunityPairAccount | null> {
-    const binding = boundAccount(await this.accounts.findCurrent(scope, accountId));
-    if (binding?.provider !== 'whatsapp' || binding.accountId !== accountId) return null;
+    const account = await this.captureAccount(
+      scope,
+      await this.accounts.findCurrent(scope, accountId),
+    );
+    if (account?.resource.accountId !== accountId) return null;
+    const { binding, resource, fingerprint, revision } = account;
+    const readForOpen = (request: WhatsAppCommunityPairRequest) =>
+      this.transport.readForOpen(binding, request);
+    return Object.freeze({
+      resource,
+      fingerprint,
+      revision,
+      prepareRoot: (signal: AbortSignal) => this.tree.prepare(binding, fingerprint, signal),
+      readForOpen,
+      read: async (request: WhatsAppCommunityPairRequest) => {
+        const result = await readForOpen(request);
+        return result.status === 'joined' ? result.provenance : null;
+      },
+    });
+  }
+
+  override async captureTreeAccount(
+    scope: TransactionScope,
+    proof: unknown,
+    accountId: string,
+  ): Promise<WhatsAppCommunityTreeAccount | null> {
+    const selected = await this.accounts.findAdministration(scope, proof, accountId);
+    if (!selected?.enabled || selected.archived) return null;
+    if (selected.provider !== 'whatsapp') return { status: 'unsupported' } as const;
+    const account = await this.captureAccount(scope, selected);
+    if (!account) return { status: 'unavailable' } as const;
+    const { binding, resource, fingerprint, revision } = account;
+    return Object.freeze({
+      status: 'ready' as const,
+      resource,
+      revision,
+      prepare: (signal: AbortSignal) => this.tree.prepare(binding, fingerprint, signal),
+    });
+  }
+
+  private async captureAccount(scope: TransactionScope, account: ProviderAccount | null) {
+    const binding = boundAccount(account);
+    const accountId = account?.id;
+    if (binding?.provider !== 'whatsapp' || accountId === undefined) return null;
     const { tenantId, provider, accountGeneration, configVersion, resourceRevision } = binding;
     const resource = Object.freeze({
       tenantId,
@@ -299,17 +274,6 @@ export class StockWhatsAppCommunityObservation extends WhatsAppCommunityObservat
     const revision = createHash('sha256')
       .update(JSON.stringify([binding, fingerprint]))
       .digest('hex');
-    const readForOpen = (request: WhatsAppCommunityPairRequest) =>
-      this.transport.readForOpen(binding, request);
-    return Object.freeze({
-      resource,
-      fingerprint,
-      revision,
-      readForOpen,
-      read: async (request: WhatsAppCommunityPairRequest) => {
-        const result = await readForOpen(request);
-        return result.status === 'joined' ? result.provenance : null;
-      },
-    });
+    return { binding, resource, fingerprint, revision };
   }
 }

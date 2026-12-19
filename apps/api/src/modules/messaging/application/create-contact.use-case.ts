@@ -1,5 +1,7 @@
+import { DialogActionMutations } from './dialog-sessions.js';
+import { workspaceKind } from './cabinet-credentials.js';
 import { randomUUID } from 'node:crypto';
-import { Injectable } from '@nestjs/common';
+import { Inject, Injectable } from '@nestjs/common';
 import { LocalMutationSessionFacade, type LocalMutationHeaders } from '#modules/identity';
 import { TransactionRunner } from '#platform/database/transaction-runner';
 import type { TrustedTenantBinding } from '#platform/database/transaction-scope';
@@ -45,7 +47,7 @@ function stage(binding: TrustedTenantBinding, captured: ReturnType<typeof captur
 @Injectable()
 export class CreateContactUseCase {
   constructor(
-    private readonly mutations: LocalMutationSessionFacade,
+    @Inject(DialogActionMutations) private readonly mutations: LocalMutationSessionFacade,
     private readonly transactions: TransactionRunner,
     private readonly operation: CreateContactOperation,
   ) {}
@@ -56,17 +58,22 @@ export class CreateContactUseCase {
     correlationId: string,
   ): Promise<ContactSnapshot> {
     const originalHeaders = Object.freeze({ ...headers });
+    const kind = workspaceKind(originalHeaders);
     const captured = capture(command, correlationId);
     const intent = await this.mutations.prepare(originalHeaders);
     try {
       const binding = this.mutations.resolve(intent);
-      return await this.run(intent, stage(binding, captured));
+      return await this.run(intent, stage(binding, captured), kind);
     } finally {
       this.mutations.finish(intent);
     }
   }
 
-  private run(intent: object, input: StagedContactInput): Promise<ContactSnapshot> {
+  private run(
+    intent: object,
+    input: StagedContactInput,
+    kind: ReturnType<typeof workspaceKind>,
+  ): Promise<ContactSnapshot> {
     const proof = this.mutations.proof(intent);
     const tenantId = input.binding.tenantId;
     return this.transactions.run(
@@ -91,7 +98,7 @@ export class CreateContactUseCase {
         ],
       },
       async (scope) => {
-        const contact = await this.operation.execute(scope, proof, input);
+        const contact = await this.operation.execute(scope, proof, input, kind);
         await this.mutations.revalidate(scope, intent);
         return contact;
       },

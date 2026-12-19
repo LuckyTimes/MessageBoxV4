@@ -120,6 +120,7 @@ export type NativeRoute = Readonly<{
   companyId: string;
   nativeAccountId: string;
   profile: string;
+  privateCredentialRef?: string;
   nativeIdentityFingerprint: string;
   accountGeneration: number;
   configVersion: number;
@@ -141,6 +142,8 @@ export type BackendNoInitiationEvidence = Readonly<{
   accountGeneration: number;
   runtimeEpoch: string;
   sourceBranch: string;
+  attemptId?: string;
+  nativeTargetFingerprint?: string;
 }>;
 
 export type BackendSendResult =

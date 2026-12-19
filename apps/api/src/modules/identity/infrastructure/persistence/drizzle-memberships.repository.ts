@@ -246,6 +246,7 @@ export class DrizzleIdentityChangeIntents extends IdentityChangeIntentsFacade {
       tenantId: intent.tenantId,
       actorUserId: intent.actorUserId,
       userId: intent.userId,
+      sessionId: intent.sessionId,
       reason: intent.reason,
       configVersion: intent.configVersion,
       membershipRevision: intent.membershipRevision,

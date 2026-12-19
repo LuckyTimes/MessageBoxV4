@@ -1,3 +1,4 @@
+import { adminPrincipal } from './cabinet-credentials.js';
 import { Injectable } from '@nestjs/common';
 import { AccessFacade, type CheckedAdministrationFacts } from '#modules/access';
 import { AuditReadFacade, type AuditEvent } from '#modules/audit';
@@ -32,7 +33,7 @@ export class ListTenantAuditOperation {
     query: TenantAuditQuery,
   ): Promise<TenantAuditResult> {
     const input = Object.freeze({ ...query });
-    const context = await this.access.resolveCurrentContext(scope, { kind: 'local_cookie', proof });
+    const context = await this.access.resolveCurrentContext(scope, adminPrincipal(proof));
     const permission = await this.access.authorizeAdministration(scope, context, {
       operation: 'audit_read',
       targetUserIds: [],

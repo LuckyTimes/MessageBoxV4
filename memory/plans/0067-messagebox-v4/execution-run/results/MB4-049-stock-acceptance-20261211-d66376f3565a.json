@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "mb4-task-receipt-v1",
+  "task": "MB4-049",
+  "status": "DONE",
+  "taskDone": true,
+  "recordedAt": "2026-12-11T20:51:53.148038+00:00",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "stage": "Приёмка CAP-096 по совмещённому доказательству адаптера и штатного процесса",
+  "inputs": {
+    "core": {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-049-synthetic-closeout-20261128.json",
+      "sha256": "f5a7c6a8a21940acd76cdc85c092f23877c4b826c85b5e00f749c1d6d4291227"
+    },
+    "adapter": {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-049-orca-20261211-46ab9b2161ab.json",
+      "sha256": "46ab9b2161ab1b02864b8c25a176462c019e34780edad478b52ae1665bdf273d"
+    },
+    "stockRuntime": {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-102-orca-20261211-8b1db9ea0553.json",
+      "sha256": "8b1db9ea0553c5acaf658d43180525b3fcfc73e2dee1ce013e69a732e565dbaf"
+    }
+  },
+  "acceptanceEvidence": {
+    "path": "prog/.cache/messagebox-v4/MB4-102/inbound-journals-20261211/post01-acceptance/observations.json",
+    "sha256": "a0217f099dd21fa692a43da35caa74eb4bafbafafe63ce4696480d4790bf725d"
+  },
+  "acceptanceCaseReport": {
+    "path": "prog/.cache/messagebox-v4/MB4-102/inbound-journals-20261211/post01-acceptance/vitest.json",
+    "sha256": "2f1356683fa4cd11344cbf316432d83f9b7d36cc48eeedc7bb3ac8227954922f"
+  },
+  "criteria": {
+    "providerRefresh": {
+      "status": "PASS",
+      "observed": "Закреплённый SDK вызвал HistorySync. Refresh и перезапуск не вызвали BuildHistorySyncRequest или SendPeerMessage."
+    },
+    "cutoff": {
+      "status": "PASS",
+      "observed": "Штатный процесс сохранил историю ровно на границе и после, старый элемент получил disposition ignored_before_cutoff."
+    },
+    "commitAck": {
+      "status": "PASS",
+      "observed": "Первый ACK намеренно задержан после PostgreSQL commit. Перезапуск вернул тот же результат и догнал нативный ACK без повторного сообщения."
+    },
+    "nativeRegistration": {
+      "status": "PASS",
+      "observed": "Единственный назначенный процесс сам зарегистрировал источник. AppModule показал partial history; незарегистрированный poll закрыт."
+    }
+  },
+  "matrixHandoff": {
+    "capability": "CAP-096",
+    "status": "PASS_SYNTHETIC",
+    "owner": "MB4-057"
+  },
+  "providerCreationOrder": "Отдельное обязательство MB4-125 остаётся открытым.",
+  "liveChecks": "deferred_to_owner"
+}

@@ -56,3 +56,28 @@ export const MessageBoxStoryMetadataResponse = z.discriminatedUnion('status', [
   ...unavailable,
 ]);
 export type MessageBoxStoryMetadataResponse = z.infer<typeof MessageBoxStoryMetadataResponse>;
+
+export const MessageBoxStoryCursor = z.string().regex(/^sc1\.[A-Za-z0-9_-]{1,384}$/u);
+
+export const MessageBoxStoryPageResponse = z.discriminatedUnion('status', [
+  z
+    .strictObject({
+      status: z.literal('complete'),
+      author: author.nullable(),
+      stories: z.array(story).max(100).readonly(),
+      next_cursor: MessageBoxStoryCursor.nullable(),
+    })
+    .refine((result) => result.author !== null || result.stories.length === 0),
+  z.strictObject({
+    status: z.literal('partial'),
+    author,
+    stories: z.array(story).max(100).readonly(),
+    next_cursor: MessageBoxStoryCursor.nullable(),
+  }),
+  z.strictObject({ status: z.literal('denied') }),
+  z.strictObject({ status: z.literal('unsupported') }),
+  z.strictObject({ status: z.literal('unknown') }),
+]);
+export type MessageBoxStoryPageResponse = z.infer<typeof MessageBoxStoryPageResponse>;
+
+export const messageBoxAvatarMaxBytes = 2 * 1024 * 1024;

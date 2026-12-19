@@ -1,5 +1,11 @@
+import { workspaceKind } from './cabinet-credentials.js';
 import { Injectable } from '@nestjs/common';
 import { LocalMutationSessionFacade, type LocalMutationHeaders } from '#modules/identity';
+import {
+  DialogActionCredentials,
+  type DialogActionPrincipal,
+  type PrivateDeliveryMutationHeaders,
+} from './private-delivery-credentials.js';
 import { TransactionRunner } from '#platform/database/transaction-runner';
 import type {
   TransactionScope,
@@ -50,8 +56,34 @@ export class DialogTransferTransaction {
   constructor(
     private readonly mutations: LocalMutationSessionFacade,
     private readonly transactions: TransactionRunner,
+    private readonly credentials: DialogActionCredentials,
   ) {}
   async execute<Result>(
+    headers: PrivateDeliveryMutationHeaders,
+    command: CommandIdentity,
+    operation: (scope: TransactionScope, principal: DialogActionPrincipal) => Promise<Result>,
+  ): Promise<Result> {
+    if (headers.authorization === undefined && headers.revision === undefined)
+      return this.local(headers, command, (scope, proof) =>
+        operation(scope, { kind: 'local_cookie', proof }),
+      );
+    if (command.operation === 'transfer') workspaceKind(headers);
+    const proof = await this.credentials.prepare(Object.freeze({ ...headers }));
+    return this.transactions.run(
+      {
+        admission: proof,
+        operationId: command.operation + ':' + command.subjectId,
+        locks: commandLocks(this.credentials.resolve(proof), command),
+      },
+      async (scope) => {
+        const principal = await this.credentials.principal(scope, proof, command.subjectId);
+        const result = await operation(scope, principal);
+        await this.credentials.revalidate(scope, proof, command.subjectId);
+        return result;
+      },
+    );
+  }
+  private async local<Result>(
     headers: LocalMutationHeaders,
     input: CommandIdentity,
     operation: (scope: TransactionScope, proof: unknown) => Promise<Result>,

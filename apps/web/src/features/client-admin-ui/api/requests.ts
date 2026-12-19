@@ -1,4 +1,4 @@
-import { copyAccessCommand, writeAccess } from './access-requests';
+import { adminCredentials, copyAccessCommand, writeAccess } from './access-requests';
 import {
   MessageBoxTenantAdminOverviewResponse,
   MessageBoxTenantAuditResponse,
@@ -23,7 +23,7 @@ export function readOverview(
   return requestJson({
     endpoint: '/v1/tenant-admin/overview?' + query.toString(),
     scope: access.scope,
-    credentials: { mode: 'local' },
+    credentials: adminCredentials(access),
     signal,
     schema: MessageBoxTenantAdminOverviewResponse,
   });
@@ -38,7 +38,7 @@ export function readAudit(
   return requestJson({
     endpoint: '/v1/tenant-admin/events?' + query.toString(),
     scope: access.scope,
-    credentials: { mode: 'local' },
+    credentials: adminCredentials(access),
     signal,
     schema: MessageBoxTenantAuditResponse,
   });
@@ -71,7 +71,7 @@ export function copyCommand(command: AdminCommand): AdminCommand {
 export async function writeAdmin(access: AdminAccess, command: AdminCommand): Promise<void> {
   const options = {
     scope: access.scope,
-    credentials: { mode: 'local' as const, csrf: access.csrfToken },
+    credentials: adminCredentials(access),
     body: command.input,
   };
   switch (command.kind) {

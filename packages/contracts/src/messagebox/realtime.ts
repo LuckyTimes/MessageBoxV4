@@ -5,11 +5,13 @@ const opaque = z.string().regex(/^[A-Za-z0-9_-]{43}$/u);
 
 export const MessageBoxRealtimeSubscribeRequest = z.strictObject({
   subject_id: MessageBoxUuid.nullable(),
+  tab_proof: opaque.optional(),
 });
 export type MessageBoxRealtimeSubscribeRequest = z.infer<typeof MessageBoxRealtimeSubscribeRequest>;
 
 export const MessageBoxRealtimeRefreshRequest = z.strictObject({
   subscription_proof: opaque,
+  tab_proof: opaque.optional(),
 });
 export type MessageBoxRealtimeRefreshRequest = z.infer<typeof MessageBoxRealtimeRefreshRequest>;
 
@@ -30,6 +32,7 @@ export type MessageBoxRealtimeRecoveryResponse = z.infer<typeof MessageBoxRealti
 
 export const MessageBoxRealtimeSubscriptionResponse = MessageBoxRealtimeRecoveryResponse.extend({
   subscription_proof: opaque,
+  broker: z.strictObject({ ticket: opaque, expires_at: z.int().positive() }).optional(),
   channel: opaque,
   access_revision: opaque,
 });

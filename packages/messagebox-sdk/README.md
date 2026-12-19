@@ -1,8 +1,12 @@
 # MessageBox Browser SDK
 
-Local 1.0.0 candidate for the approved dialog iframe profile. Import
+Local version 1.0.0 for the dialog iframe profile. Import
 `createMessageBox` from `@messagebox/browser-sdk`. The package root exports
-ESM and TypeScript declarations. The artifact is for local evaluation.
+ESM and TypeScript declarations. Use the local archive
+`messagebox-browser-sdk-1.0.0.tgz` with SHA-256
+`1e0ef72a527f3e2a95ed41b035218c4acc4d0a3adba5a7a499f095be29445ab2`.
+The release manifest identifies the exact contracts and companion reference guides.
+This edition of the guide documents the published HTTP adapter for the existing archive.
 
 ## Dialog lifecycle
 
@@ -30,15 +34,12 @@ once for a freshly authorized response from the integrator's trusted backend.
 A known denial can return no DTO. A rejected request reports `outcome_unknown`.
 The caller owns the binding between user selection and its backend authorization.
 
-`confirmDialogPeer(reference, correlation, signal)` is a trusted integration
-adapter. It resolves `true` only after the approved renderer has bound the
-reference to the supplied SDK instance, generation and request nonce. The
-adapter gets only the opaque reference and lifecycle correlation. Its rejection
-or timeout can leave the outcome unknown. The mounted dialog ingress currently
-needs an owning correlation contract and renderer integration. The candidate's
-local test sets up the binding through synthetic infrastructure. Without this
-adapter the SDK returns `peer_unavailable` before it requests a launch or
-navigates.
+`confirmDialogPeer(reference, correlation, signal)` calls the integrator's
+authenticated first-party backend. The backend retrieves the saved grant from
+that session, checks current dialog permission and signs the correlation for
+`sdk-confirm`. Resolve `true` only on HTTP 204. Return `false` for a
+known refusal and throw on an unknown outcome. Without a confirmation adapter
+the SDK returns `peer_unavailable` before it requests a launch or navigates.
 
 Each client owns a single credentialless iframe. One operation replaces the
 previous operation and removes its iframe immediately. The SDK cancels pending
@@ -78,19 +79,23 @@ Integration credentials and assertion signing remain on that backend. Per D03,
 issuer, audience, current mapping, membership, role, integration and dialog ACL
 are enforced server-side. The host's selection conveys no such authority.
 
-The current legacy-compatible dialog profile uses
-`POST /api/v1/dialog-embed/launch` with
-`Authorization: Integration <service-credential>` and
-`MessageBoxDialogLaunchRequest` (`assertion`, `parentOrigin`, `subjectId`).
-`MessageBoxDialogAssertion` is RS256-signed and has `iss`, `aud`, `sub`, `iat`,
-`exp`, and optional `nbf`. D03 bounds the assertion to 300 seconds from
-issuance and the code to the earlier of 60 seconds or assertion expiry. The backend can return only the approved dialog launch response
-(`reference`, `code`, `expiresAt`, `purpose`, `parentOrigin`) for browser
-bootstrap. The renderer/iframe owns the one-use
-`POST /api/v1/dialog-embed/exchange` using its exact reference and code.
-Scoped authority is memory-only inside the iframe. The server caps its
-deadline at the earlier of 900 seconds after exchange or assertion expiry. A consumed or uncertain exchange requires D03 recovery.
-Report unknown revocation as pending until the owning backend confirms it.
+The backend sends a signed `dialog_sdk_launch_v1` assertion with the
+authorized subject UUID and parent origin to `POST /api/v1/dialog-embed/sdk-launch`.
+HTTP 201 returns the one-use bootstrap. The backend saves the grant in the host
+session and sends the bootstrap to the SDK. It confirms the frame correlation
+through `POST /api/v1/dialog-embed/sdk-confirm` with the stored code and
+a signed `dialog_sdk_confirm_v1` assertion. Both routes require Integration
+authorization and a distinct assertion/jti for each new operation. Only an
+explicit recovery of the same confirmation reuses its signed request.
+
+The frame exchanges the code once at `POST /api/v1/dialog-embed/exchange`.
+The code expires within 60 seconds. The bearer stays in frame memory and
+expires by the earlier of assertion expiry or 900 seconds after exchange.
+For a separate tab, a user action starts a fresh legacy `dialog-embed/launch`
+from the authorized backend. To withdraw dialog access, an authorized tenant
+administrator disables the mapping and reads back the new revision. This
+withdraws all sessions for that mapping. A lost exchange response closes
+the view pending reconciliation or hard expiry.
 
 The separate D03 cabinet API accepts `POST /api/v1/cabinet-sso/launch` and
 `POST /api/v1/cabinet-sso/revoke` from the trusted backend with the Integration
@@ -100,24 +105,30 @@ and external-session lineage are checked on the server. Cabinet mount and two-pr
 
 ## Compatibility and change history
 
-| Surface                   | Candidate tuple                                                                                                                       |
+| Surface                   | Verified tuple                                                                                                                       |
 | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
 | SDK package               | 1.0.0, ESM root entry with declarations                                                                                               |
-| Dialog HTTP               | v1, legacy-compatible selected dialog profile                                                                                         |
+| Dialog HTTP               | v1, SDK launch/confirmation and one-use dialog exchange                                                                                         |
 | Lifecycle events          | v1 strict `MessageBoxFrameEvent`                                                                                                      |
 | Browser                   | Headless Chromium 156.0.8078.80, secure context, credentialless iframe, with third-party-cookie restriction both enabled and disabled |
 | Build and consumer checks | Node 26.13.0, TypeScript 6.0.3, pnpm 12.16.1, Vite 8.3.5                                                                              |
 
-Firefox, Safari, previous browser releases, PHP versions, and external SSO
-interop await owning evidence. An environment without credentialless frames
+The first-party PHP reference was exercised on PHP 8.5.12 with OpenSSL.
+Firefox, Safari, earlier browser releases and external SSO await acceptance. An environment without credentialless frames
 fails closed. Server-side runtime support is governed by its own integration
 and API contract.
 
-1.0.0 candidate adds the scoped dialog mount, replacement, cancellation and
+1.0.0 provides the scoped dialog mount, replacement, cancellation and
 safe lifecycle events. Migration from the V3 internal client requires a trusted
 backend, exact launch response, and admitted renderer correlation. Versions
 follow D04. A change to the public signature or lifecycle contract requires
 a major SDK version. HTTP and frame protocol versions are tracked independently.
-MB4-088 owns the setup flow and MB4-089 owns actual iframe interoperability.
-MB4-087 milestone B owns the browser and server reference docs, including the
-PHP reference. Local archives require separate publication approval.
+Pin the SDK, HTTP major, contracts digest and frame-event major together.
+Compatible additions use a minor SDK version. Compatible fixes use a patch.
+A breaking HTTP or frame change requires a new major or an approved HTTP
+migration. The local release manifest records the tested tuple. Registry
+distribution is a separate release decision.
+
+The server and browser reference guides accompany the archive under
+`docs/integrations/`. They include the PHP first-party endpoint, the browser
+adapter and the recovery rules for an uncertain response.

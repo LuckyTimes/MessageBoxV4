@@ -13,6 +13,43 @@ export type MessageBoxProviderAccountHealthResponse = z.infer<
   typeof MessageBoxProviderAccountHealthResponse
 >;
 
+export const MessageBoxProviderAccountHealthQuery = z.strictObject({
+  include: z.literal('history').optional(),
+});
+export type MessageBoxProviderAccountHealthQuery = z.infer<
+  typeof MessageBoxProviderAccountHealthQuery
+>;
+
+export const MessageBoxProviderAccountHistoryState = z.enum([
+  'not_requested',
+  'loading',
+  'partial',
+  'complete',
+  'failed',
+  'unsupported',
+  'unknown',
+]);
+
+export const MessageBoxProviderAccountHistory = z.discriminatedUnion('freshness', [
+  z.strictObject({
+    freshness: z.literal('current'),
+    state: MessageBoxProviderAccountHistoryState,
+    observedAt: z.iso.datetime({ offset: true }),
+  }),
+  z.strictObject({
+    freshness: z.enum(['unknown', 'stale']),
+    state: z.null(),
+    observedAt: z.null(),
+  }),
+]);
+export type MessageBoxProviderAccountHistory = z.infer<typeof MessageBoxProviderAccountHistory>;
+
+export const MessageBoxProviderAccountHealthWithHistoryResponse =
+  MessageBoxProviderAccountHealthResponse.extend({ history: MessageBoxProviderAccountHistory });
+export type MessageBoxProviderAccountHealthWithHistoryResponse = z.infer<
+  typeof MessageBoxProviderAccountHealthWithHistoryResponse
+>;
+
 export const MessageBoxConnectorHealthResponse = MessageBoxProviderAccountHealthResponse.extend({
   capabilities: MessageBoxProviderCapabilitiesResponse,
 });

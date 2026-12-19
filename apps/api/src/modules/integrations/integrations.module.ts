@@ -1,4 +1,6 @@
 import {
+  DialogAccessAuthority,
+  DialogAccessRegistration,
   DialogEmbedFacade,
   DialogSdkConfirmationFacade,
   DialogRepository,
@@ -20,6 +22,7 @@ import { DrizzleCabinetSso } from './infrastructure/cabinet-sso-adapter.js';
 import { RsaCabinetAssertionVerifier } from './infrastructure/cabinet-assertion-verifier.js';
 import { CurrentIntegrationAdmin } from './application/integration-admin.js';
 import { IntegrationChangesFacade } from './application/integration-admin.port.js';
+import { IntegrationDeliveryOrigin } from './application/integration-delivery-origin.js';
 import { Module } from '@nestjs/common';
 import { AuditModule } from '#modules/audit';
 import { DatabaseModule } from '#platform/database/database.module';
@@ -34,14 +37,19 @@ import { DrizzleIntegrationAdmin } from './infrastructure/integration-admin-adap
   imports: [DatabaseModule, AuditModule],
   providers: [
     DialogRuntime,
-    { provide: DialogEmbedFacade, useClass: CurrentDialogEmbed },
+    DialogAccessAuthority,
+    { provide: DialogAccessRegistration, useExisting: DialogAccessAuthority },
+    CurrentDialogEmbed,
+    { provide: DialogEmbedFacade, useExisting: CurrentDialogEmbed },
     { provide: DialogSdkConfirmationFacade, useExisting: DialogEmbedFacade },
     { provide: DialogRepository, useClass: DrizzleDialogEmbed },
     { provide: DialogAssertionVerifier, useClass: RsaDialogAssertionVerifier },
     CabinetRuntime,
     CabinetBootstrapReader,
     { provide: CabinetLocalRegistration, useExisting: CabinetRuntime },
-    { provide: CabinetSsoFacade, useClass: CurrentCabinetSso },
+    CurrentCabinetSso,
+    { provide: CabinetSsoFacade, useExisting: CurrentCabinetSso },
+    IntegrationDeliveryOrigin,
     { provide: CabinetSsoRepository, useClass: DrizzleCabinetSso },
     { provide: CabinetAssertionVerifier, useClass: RsaCabinetAssertionVerifier },
     IntegrationAuthority,
@@ -52,6 +60,8 @@ import { DrizzleIntegrationAdmin } from './infrastructure/integration-admin-adap
     { provide: IntegrationAdminFacade, useClass: CurrentIntegrationAdmin },
   ],
   exports: [
+    IntegrationDeliveryOrigin,
+    DialogAccessRegistration,
     DialogEmbedFacade,
     DialogSdkConfirmationFacade,
     CabinetSsoFacade,

@@ -6,7 +6,7 @@ import type {
   CabinetCandidate,
 } from '../domain/cabinet-sso.js';
 export abstract class CabinetSsoRepository {
-  abstract bootstrap(reference: string): Promise<unknown>;
+  abstract lookupReference(reference: string): Promise<CabinetState>;
   abstract candidate(
     credential: string,
     subject: string,
@@ -27,7 +27,11 @@ export abstract class CabinetSsoRepository {
     revision: number,
   ): Promise<void>;
   abstract revokeLineage(scope: TransactionScope, lineageId: string): Promise<void>;
-  abstract invalidate(scope: TransactionScope, state: CabinetState): Promise<void>;
+  abstract invalidate(
+    scope: TransactionScope,
+    state: CabinetState,
+    target: Readonly<{ kind: 'session' | 'lineage' | 'external'; key: string }>,
+  ): Promise<void>;
   abstract retire(scope: TransactionScope, id: string): Promise<void>;
   abstract isRevoked(scope: TransactionScope, state: CabinetState): Promise<boolean>;
 }

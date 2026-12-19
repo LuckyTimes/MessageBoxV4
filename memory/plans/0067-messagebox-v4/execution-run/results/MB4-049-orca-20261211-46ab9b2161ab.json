@@ -1,0 +1,620 @@
+{
+  "task": "MB4-049",
+  "stage": "Локальная приёмка HistorySync для MB4-057",
+  "status": "BLOCKED",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "terminalShell": "/bin/sh",
+  "login": false,
+  "recordedAt": "2026-12-11T18:51:24.297103+00:00",
+  "requestedModel": "gpt-6.2-sol",
+  "requestedReasoning": "max",
+  "actualModelAttestation": "unavailable",
+  "checkout": {
+    "path": "/home/vladimir/Documents/MessageBoxV4+/prog",
+    "head": "650b7b3c1634d75040f141d16178dd0c9e25e6ac",
+    "branch": "feat/ui-functional-reaudit-2026-11-03",
+    "baseIncludesExistingWorkingTreeChanges": true,
+    "workTreeSourcesVerified": 2390,
+    "productPathsChanged": []
+  },
+  "inputs": {
+    "filesVerified": 442,
+    "sourceCommit": "c5148946340d06c9549ea3a539daab723c88fad5",
+    "hypermeow": "v0.0.0-20260906031440-90f9e4ec2c88",
+    "goImage": "golang:1.26.5-bookworm@sha256:0d327c83532d3cdeeeebab56ce85962bf09cb89545355b10207c7771b0c3713f",
+    "goBuild": "Current product overlay over MB4-135 pinned inputs. Separate fixture main, source handlers and private socket listener reused. Atomic coverage of entry points in the pinned SDK.",
+    "postgres": "18.6 (Debian 18.6-1.pgdg13+2)",
+    "schemaBatch": "052_003",
+    "migrationCount": 108,
+    "isolation": "PostgreSQL container network_mode=none and zero published ports. Node and the Go child share its loopback namespace. Native transport uses a Unix socket.",
+    "fixtureChoices": [
+      "The companion injects a compressed inline SDK notification through HandleProtocolMessage. The SDK worker decodes it and calls the existing callback.",
+      "The SDK media transport counts attempted requests and rejects them. Receipt, deletion and SDK blob storage are disabled for the synthetic notification without a paired device.",
+      "The test seeds the same synthetic connection timestamp into PostgreSQL as the immutable cutoff and registers the native source and WhatsApp adapter in the test AppModule only.",
+      "The test holds the first ACK at the fixture transport after an independent PostgreSQL read confirms commit. It relaunches the Go process and recreates the Nest AppModule."
+    ]
+  },
+  "verification": [
+    {
+      "step": "initial-ssh",
+      "command": "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && hostname && pwd'",
+      "exitCode": 255,
+      "observation": "Bad owner or permissions on /etc/ssh/ssh_config.d/20-systemd-ssh-proxy.conf"
+    },
+    {
+      "step": "verified-ssh",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && hostname && pwd'",
+      "exitCode": 0,
+      "observation": [
+        "vladimir-CompName",
+        "/home/vladimir/Documents/MessageBoxV4+"
+      ]
+    },
+    {
+      "step": "native-build",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make --no-print-directory -C prog -f ../prog/.cache/messagebox-v4/MB4-049/history-sync-20261211/inputs/history.mk SHELL=/bin/sh MB4049_CARD=/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-049/history-sync-20261211 mb4049-go-build > prog/.cache/messagebox-v4/MB4-049/history-sync-20261211/go-build-a03.log 2>&1'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-049/history-sync-20261211/go-build-a03.log",
+        "sha256": "161dfaa971c084dabfa1904cf3d56157addffff379ee75466c475bd773ef7a42",
+        "bytes": 3435
+      }
+    },
+    {
+      "step": "isolated-history-acceptance",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh prog/.cache/messagebox-v4/MB4-049/history-sync-20261211/inputs/run.sh a05'",
+      "exitCode": 0,
+      "steps": [
+        {
+          "step": "make-check",
+          "command": "make --no-print-directory -C /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-049/history-sync-20261211/snapshot SHELL=/bin/sh 'TOOLS_COMPOSE=docker compose --env-file /dev/null --project-name mb4049-history-a05-quality -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-049/history-sync-20261211/inputs/offline.yaml' -f Makefile -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-049/history-sync-20261211/inputs/history.mk MB4049_CARD=/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-049/history-sync-20261211 MB4049_RUN=/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-049/history-sync-20261211/a05 check",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-049/history-sync-20261211/a05/make-check.log",
+            "sha256": "5c9a1a33f1d6cb975f9cb4d3553a75a53e85b8e1f843b29fd874af7729be0f24",
+            "bytes": 1035
+          }
+        },
+        {
+          "step": "contracts",
+          "command": "make --no-print-directory -C /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-049/history-sync-20261211/snapshot SHELL=/bin/sh 'TOOLS_COMPOSE=docker compose --env-file /dev/null --project-name mb4049-history-a05-quality -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-049/history-sync-20261211/inputs/offline.yaml' -f Makefile -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-049/history-sync-20261211/inputs/history.mk MB4049_CARD=/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-049/history-sync-20261211 MB4049_RUN=/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-049/history-sync-20261211/a05 mb4-contracts-build",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-049/history-sync-20261211/a05/contracts.log",
+            "sha256": "7610c1271f7b9ac602d181fe4902ae8881ae209f253e66c4832aae303fd199b2",
+            "bytes": 288
+          }
+        },
+        {
+          "step": "db-up",
+          "command": "docker compose --env-file /dev/null --project-name mb4049-history-a05 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-049/history-sync-20261211/inputs/offline.yaml -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-049/history-sync-20261211/inputs/isolated-db.yaml up --wait -d --wait-timeout 60 db",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-049/history-sync-20261211/a05/db-up.log",
+            "sha256": "1e8c7bd107a3880699f3a87ddcbe1bbf222995875bec8913e27b113dbde4532b",
+            "bytes": 266
+          }
+        },
+        {
+          "step": "db-topology",
+          "command": "docker inspect --format '{{.HostConfig.NetworkMode}}/{{len .HostConfig.PortBindings}}' 422809def55b8f0bb86c85086a8d37f73acc2f649277a5f413ca6b57a0b38e5b",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-049/history-sync-20261211/a05/db-topology.log",
+            "sha256": "c5eddf4f36318a9b8b5674c4b9f9805429160b154e6054c625bc47789a2f40b5",
+            "bytes": 7
+          }
+        },
+        {
+          "step": "tools-loopback",
+          "command": "make --no-print-directory -C /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-049/history-sync-20261211/snapshot SHELL=/bin/sh 'TOOLS_COMPOSE=docker compose --env-file /dev/null --project-name mb4049-history-a05 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-049/history-sync-20261211/inputs/offline.yaml -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-049/history-sync-20261211/inputs/isolated-db.yaml' -f Makefile -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-049/history-sync-20261211/inputs/history.mk MB4049_CARD=/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-049/history-sync-20261211 MB4049_RUN=/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-049/history-sync-20261211/a05 mb4049-tools-loopback",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-049/history-sync-20261211/a05/tools-loopback.log",
+            "sha256": "5a0f68551c09789ae4b7f5797eda7a2b1f32e24cc87cefcbdcc3c09dafa99016",
+            "bytes": 512
+          }
+        },
+        {
+          "step": "postgres-version",
+          "command": "docker compose --env-file /dev/null --project-name mb4049-history-a05 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-049/history-sync-20261211/inputs/offline.yaml -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-049/history-sync-20261211/inputs/isolated-db.yaml exec -T db psql -X -p 15433 -U mb4_fixture_admin -d mb4_synthetic_verify -v ON_ERROR_STOP=1 -Atc 'SHOW server_version'",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-049/history-sync-20261211/a05/postgres-version.log",
+            "sha256": "01491b0db046beeef789de329e17e4ab4d177033a0e0813371416c493a4613b0",
+            "bytes": 30
+          }
+        },
+        {
+          "step": "bootstrap",
+          "command": "make --no-print-directory -C /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-049/history-sync-20261211/snapshot SHELL=/bin/sh 'TOOLS_COMPOSE=docker compose --env-file /dev/null --project-name mb4049-history-a05 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-049/history-sync-20261211/inputs/offline.yaml -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-049/history-sync-20261211/inputs/isolated-db.yaml' -f Makefile -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-049/history-sync-20261211/inputs/history.mk MB4049_CARD=/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-049/history-sync-20261211 MB4049_RUN=/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-049/history-sync-20261211/a05 mb4-db-fixture-bootstrap",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-049/history-sync-20261211/a05/bootstrap.log",
+            "sha256": "12e8e7e0a096d5a4fdb1ce54e563b3e20b528da6350f7ea504f0431401595305",
+            "bytes": 593
+          }
+        },
+        {
+          "step": "bootstrap-schemas",
+          "command": "docker compose --env-file /dev/null --project-name mb4049-history-a05 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-049/history-sync-20261211/inputs/offline.yaml -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-049/history-sync-20261211/inputs/isolated-db.yaml exec -T db psql -X -p 15433 -U mb4_fixture_admin -d mb4_synthetic_verify -v ON_ERROR_STOP=1 -c 'DROP SCHEMA identity,media,realtime RESTRICT'",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-049/history-sync-20261211/a05/bootstrap-schemas.log",
+            "sha256": "5fd4dd983ae182329483d342c600c771914d0dccac3ac4e65f1978d5f8ab0a35",
+            "bytes": 12
+          }
+        },
+        {
+          "step": "migrate",
+          "command": "make --no-print-directory -C /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-049/history-sync-20261211/snapshot SHELL=/bin/sh 'TOOLS_COMPOSE=docker compose --env-file /dev/null --project-name mb4049-history-a05 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-049/history-sync-20261211/inputs/offline.yaml -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-049/history-sync-20261211/inputs/isolated-db.yaml' -f Makefile -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-049/history-sync-20261211/inputs/history.mk MB4049_CARD=/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-049/history-sync-20261211 MB4049_RUN=/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-049/history-sync-20261211/a05 mb4-call-db-migrate",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-049/history-sync-20261211/a05/migrate.log",
+            "sha256": "38a82be3242ddd43864a405a9580471d4a7a42fd16871ba6c39038a7001e4873",
+            "bytes": 537
+          }
+        },
+        {
+          "step": "migration-count",
+          "command": "docker compose --env-file /dev/null --project-name mb4049-history-a05 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-049/history-sync-20261211/inputs/offline.yaml -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-049/history-sync-20261211/inputs/isolated-db.yaml exec -T db psql -X -p 15433 -U mb4_fixture_admin -d mb4_synthetic_verify -v ON_ERROR_STOP=1 -Atc 'SELECT count(*) FROM drizzle.__drizzle_migrations'",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-049/history-sync-20261211/a05/migration-count.log",
+            "sha256": "ce678067b339bdf19e0ed36e1f3a8c007439b2135a412cfda3ea1169e32dd1fc",
+            "bytes": 4
+          }
+        },
+        {
+          "step": "migration-ledger",
+          "command": "docker compose --env-file /dev/null --project-name mb4049-history-a05 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-049/history-sync-20261211/inputs/offline.yaml -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-049/history-sync-20261211/inputs/isolated-db.yaml exec -T db psql -X -p 15433 -U mb4_fixture_admin -d mb4_synthetic_verify -v ON_ERROR_STOP=1 -Atc 'SELECT id,hash,created_at FROM drizzle.__drizzle_migrations ORDER BY id'",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-049/history-sync-20261211/a05/migration-ledger.log",
+            "sha256": "2fff7eca3dc3ef11c255b89e327c1951d07533be4774136c6d2dd744704680f1",
+            "bytes": 8856
+          }
+        },
+        {
+          "step": "history-http",
+          "command": "make --no-print-directory -C /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-049/history-sync-20261211/snapshot SHELL=/bin/sh 'TOOLS_COMPOSE=docker compose --env-file /dev/null --project-name mb4049-history-a05 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-049/history-sync-20261211/inputs/offline.yaml -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-049/history-sync-20261211/inputs/isolated-db.yaml' -f Makefile -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-049/history-sync-20261211/inputs/history.mk MB4049_CARD=/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-049/history-sync-20261211 MB4049_RUN=/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-049/history-sync-20261211/a05 mb4049-http",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-049/history-sync-20261211/a05/history-http.log",
+            "sha256": "0691c76f092fa469b64efd5b1c6e87ca9f492783ac825a7863794b4b7e37fe0c",
+            "bytes": 1215
+          }
+        },
+        {
+          "step": "sdk-coverage",
+          "command": "make --no-print-directory -C /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-049/history-sync-20261211/snapshot SHELL=/bin/sh 'TOOLS_COMPOSE=docker compose --env-file /dev/null --project-name mb4049-history-a05-quality -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-049/history-sync-20261211/inputs/offline.yaml' -f Makefile -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-049/history-sync-20261211/inputs/history.mk MB4049_CARD=/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-049/history-sync-20261211 MB4049_RUN=/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-049/history-sync-20261211/a05 mb4049-go-counters",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-049/history-sync-20261211/a05/sdk-coverage.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        },
+        {
+          "step": "sdk-counts",
+          "command": "python3 /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-049/history-sync-20261211/inputs/counters.py /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-049/history-sync-20261211/go-work /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-049/history-sync-20261211/a05/coverage",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-049/history-sync-20261211/a05/sdk-counts.log",
+            "sha256": "8ea3da6f1a2cb46096919eb19ccfe3c29cce7dbb927da93d4c588c72a799e97d",
+            "bytes": 1616
+          }
+        }
+      ]
+    },
+    {
+      "step": "self-review",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh prog/.cache/messagebox-v4/MB4-049/history-sync-20261211/inputs/review.sh > prog/.cache/messagebox-v4/MB4-049/history-sync-20261211/self-review.log 2>&1 && test ! -s prog/.cache/messagebox-v4/MB4-049/history-sync-20261211/a05/remaining-resources.txt && cmp prog/.cache/messagebox-v4/MB4-049/history-sync-20261211/inputs/history-acceptance.spec.ts prog/.cache/messagebox-v4/MB4-049/history-sync-20261211/snapshot/apps/api/test/integration/mb4049-history-acceptance.spec.ts'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-049/history-sync-20261211/self-review.log",
+        "sha256": "6e4c29a16a868611cc5628800276b174a7e2ad786da2462ed2ee0429755865e4",
+        "bytes": 638
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "run": "a01",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh prog/.cache/messagebox-v4/MB4-049/history-sync-20261211/inputs/run.sh a01'",
+      "exitCode": 2,
+      "reason": "Fixture snapshot dependency copy excluded package dist directories. Restored a complete copy of the installed dependencies.",
+      "exits": {
+        "path": "prog/.cache/messagebox-v4/MB4-049/history-sync-20261211/a01/exits.tsv",
+        "sha256": "e3d4a0231560da9c50f2939b9f37a41e960279474135043d1d1438e39b72a799",
+        "bytes": 95
+      },
+      "commands": {
+        "path": "prog/.cache/messagebox-v4/MB4-049/history-sync-20261211/a01/commands.jsonl",
+        "sha256": "e7e9a9ab32d6a0483471548c6da2091084538ec6c99fc6dd9105ef9fbc7b786d",
+        "bytes": 4305
+      }
+    },
+    {
+      "run": "a02",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh prog/.cache/messagebox-v4/MB4-049/history-sync-20261211/inputs/run.sh a02'",
+      "exitCode": 1,
+      "reason": "The Go fixture main was outside the instrumented package list. Rebuilt with coverage for both main and HyperMeow.",
+      "exits": {
+        "path": "prog/.cache/messagebox-v4/MB4-049/history-sync-20261211/a02/exits.tsv",
+        "sha256": "f073e8b80304c144dd0e105fb5095452e8d018bf7ab126a39b07a8531077aaeb",
+        "bytes": 177
+      },
+      "commands": {
+        "path": "prog/.cache/messagebox-v4/MB4-049/history-sync-20261211/a02/commands.jsonl",
+        "sha256": "69d594e1b74a04ad3eae03a8391763b139e567d5c9eeb2cb3b3aa3a4a51e1646",
+        "bytes": 7567
+      }
+    },
+    {
+      "run": "a03",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh prog/.cache/messagebox-v4/MB4-049/history-sync-20261211/inputs/run.sh a03'",
+      "exitCode": 1,
+      "reason": "The synthetic cursor key failed AppConfig validation. Replaced it with a base64url encoding of exactly 32 synthetic bytes.",
+      "exits": {
+        "path": "prog/.cache/messagebox-v4/MB4-049/history-sync-20261211/a03/exits.tsv",
+        "sha256": "f073e8b80304c144dd0e105fb5095452e8d018bf7ab126a39b07a8531077aaeb",
+        "bytes": 177
+      },
+      "commands": {
+        "path": "prog/.cache/messagebox-v4/MB4-049/history-sync-20261211/a03/commands.jsonl",
+        "sha256": "b843c8adce35d11a41ec749b617137df7dab8fcec801f795e5aad05f37451a27",
+        "bytes": 7567
+      }
+    },
+    {
+      "run": "a04",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh prog/.cache/messagebox-v4/MB4-049/history-sync-20261211/inputs/run.sh a04'",
+      "exitCode": 1,
+      "reason": "The stock HTTP probe expected a domain error code. Adjusted the test according to the existing HTTP mapper and added a separate assertion for the domain code.",
+      "exits": {
+        "path": "prog/.cache/messagebox-v4/MB4-049/history-sync-20261211/a04/exits.tsv",
+        "sha256": "b5bf121c2403a220d76525e02da3d563efc4d1422e536439890d90bcf7df5b93",
+        "bytes": 205
+      },
+      "commands": {
+        "path": "prog/.cache/messagebox-v4/MB4-049/history-sync-20261211/a04/commands.jsonl",
+        "sha256": "7f0398d8b7718df23e6a2127aafdf8c07280ea92a1ec3a2b85211f3fe5ef988e",
+        "bytes": 8699
+      }
+    }
+  ],
+  "cases": {
+    "sdkHistoryCallbackAndRefresh": {
+      "status": "PASS",
+      "sdkMessagesInitial": 3,
+      "sdkMessagesOnReplay": 4,
+      "progressInNotification": 100,
+      "refreshHttpStatus": 202,
+      "refreshState": "partial",
+      "mediaHttpRequests": 0,
+      "methods": {
+        "DownloadHistorySync": [
+          "message.go",
+          828
+        ],
+        "handleProtocolMessage": [
+          "message.go",
+          990
+        ],
+        "BuildHistorySyncRequest": [
+          "send.go",
+          568
+        ],
+        "SendPeerMessage": [
+          "send.go",
+          471
+        ]
+      },
+      "counts": {
+        "initial-start": {
+          "DownloadHistorySync": 0,
+          "handleProtocolMessage": 0,
+          "BuildHistorySyncRequest": 0,
+          "SendPeerMessage": 0
+        },
+        "initial-refreshed": {
+          "DownloadHistorySync": 0,
+          "handleProtocolMessage": 0,
+          "BuildHistorySyncRequest": 0,
+          "SendPeerMessage": 0
+        },
+        "initial-callback": {
+          "DownloadHistorySync": 1,
+          "handleProtocolMessage": 1,
+          "BuildHistorySyncRequest": 0,
+          "SendPeerMessage": 0
+        },
+        "initial-postcallback-refresh": {
+          "DownloadHistorySync": 1,
+          "handleProtocolMessage": 1,
+          "BuildHistorySyncRequest": 0,
+          "SendPeerMessage": 0
+        },
+        "restart-start": {
+          "DownloadHistorySync": 0,
+          "handleProtocolMessage": 0,
+          "BuildHistorySyncRequest": 0,
+          "SendPeerMessage": 0
+        },
+        "restart-refreshed": {
+          "DownloadHistorySync": 0,
+          "handleProtocolMessage": 0,
+          "BuildHistorySyncRequest": 0,
+          "SendPeerMessage": 0
+        },
+        "restart-callback": {
+          "DownloadHistorySync": 1,
+          "handleProtocolMessage": 1,
+          "BuildHistorySyncRequest": 0,
+          "SendPeerMessage": 0
+        },
+        "restart-postcallback-refresh": {
+          "DownloadHistorySync": 1,
+          "handleProtocolMessage": 1,
+          "BuildHistorySyncRequest": 0,
+          "SendPeerMessage": 0
+        }
+      }
+    },
+    "initialCutoffAndCommit": {
+      "status": "PASS",
+      "layer": "production Go journal, WhatsApp adapter, AppModule HTTP and PostgreSQL with test-only registration",
+      "origin": {
+        "profile": "mb4049-history",
+        "provider": "whatsapp",
+        "tenantId": "1c2c0377-0d2d-4bb6-b75e-b453e5d53c74",
+        "accountId": "35c1e80e-0e56-459b-b4e7-d317473a6708",
+        "companyId": "mb4049-fixture",
+        "connectorId": "whatsapp",
+        "configVersion": 1,
+        "effectiveCutoff": "2026-12-11T18:49:41.000000+00:00",
+        "nativeAccountId": "04900000-0000-4000-8000-000000000001",
+        "resourceRevision": 1,
+        "accountGeneration": 1,
+        "nativeIdentityFingerprint": "e957517d4946718ed312b9b1243588827a0bad07e1241974a022b113347f406f"
+      },
+      "before": "ignored_before_cutoff/non-projected inbox marker",
+      "at": "persisted as source=history",
+      "after": "persisted as source=history",
+      "inboxRowsAfterFirstPoll": 4,
+      "pollWithheldAck": {
+        "status": 201,
+        "body": {
+          "status": "unknown",
+          "events": 4
+        }
+      },
+      "nativeAckSequenceAtFirstCommit": 0,
+      "healthAfterReopen": {
+        "freshness": "current",
+        "state": "partial",
+        "observedAt": "2026-12-11T18:49:46.791992034Z"
+      }
+    },
+    "replayAndAck": {
+      "status": "PASS",
+      "initialAndRestartedGoPids": {
+        "initial": 109,
+        "restarted": 119
+      },
+      "initialCutoff": "2026-12-11T18:49:41.000000+00:00",
+      "finalCutoff": "2026-12-11T18:49:41.000000+00:00",
+      "resumed": {
+        "status": 201,
+        "body": {
+          "status": "acknowledged",
+          "events": 0
+        }
+      },
+      "replayed": {
+        "status": 201,
+        "body": {
+          "status": "acknowledged",
+          "events": 2
+        }
+      },
+      "canonicalMessages": [
+        "at",
+        "after",
+        "new-after"
+      ],
+      "inboxRowsAfterReplay": 6,
+      "nativeAckSequence": [
+        0,
+        4,
+        9
+      ],
+      "olderAckWasMonotonic": true,
+      "unknownCursorHttpStatus": 409
+    },
+    "stockWhatsAppInbound": {
+      "status": "BLOCKED",
+      "route": "POST /api/v1/service/inbound/poll",
+      "registered": "fixture source only",
+      "internalCode": "PROVIDER_INBOUND_UNAVAILABLE",
+      "result": {
+        "status": 503,
+        "body": {
+          "error": {
+            "message": "Dependency unavailable.",
+            "correlationId": "e70b6e7a-df82-4a01-b81b-118fc6125871",
+            "code": "DEPENDENCY_UNAVAILABLE"
+          }
+        }
+      },
+      "providerJournalUnchanged": true,
+      "persistedDataAndCheckpointUnchanged": true
+    }
+  },
+  "matrixHandoff": {
+    "consumer": "MB4-057",
+    "cell": "CAP-096:whatsapp:not_applicable:not_applicable:history.bounded_recovery",
+    "status": "OPEN_LOCAL",
+    "code": "PROVIDER_HISTORY_SOURCE_WINDOW",
+    "blocker": "In the current stock composition the assigned controller opens a Telegram journal only. CurrentProviderInboundRegistration in a stock AppModule lacks a WhatsApp backend, so owning HTTP rejects the poll with 503 DEPENDENCY_UNAVAILABLE.",
+    "owners": [
+      {
+        "task": "MB4-102",
+        "files": [
+          "prog/apps/api/src/runtime-controller-main.ts:22",
+          "prog/apps/api/src/runtime-controller-main.ts:62",
+          "prog/docker/providers/runtime-controller.sh:666"
+        ],
+        "requiredInput": "Assigned WhatsApp runtime journal and poll scheduling through the current private Unix socket and account generation permit."
+      },
+      {
+        "task": "MB4-048",
+        "files": [
+          "prog/apps/api/src/modules/connections/infrastructure/provider-inbound-bootstrap.ts:219",
+          "prog/apps/api/src/modules/connections/infrastructure/provider-inbound-registration.ts:65",
+          "prog/apps/api/src/modules/connections/infrastructure/provider-inbound-gateway.ts:64"
+        ],
+        "requiredInput": "Owning source and WhatsApp adapter registration from that assignment, with the current source proof and commit-before-ACK guards."
+      }
+    ],
+    "readyEvidence": [
+      "sdkHistoryCallbackAndRefresh",
+      "initialCutoffAndCommit",
+      "replayAndAck"
+    ],
+    "ownerLiveStatus": "NOT_RUN_OWNER"
+  },
+  "artifacts": {
+    "checkoutSource": {
+      "path": "prog/.cache/messagebox-v4/MB4-049/history-sync-20261211/checkout-source.sha256",
+      "sha256": "2f2b56ff13f25cb45084d99fe294c895191d7308f30e7d2cc4d22bdbc78279df",
+      "bytes": 302587
+    },
+    "inputDescriptions": {
+      "path": "prog/.cache/messagebox-v4/MB4-049/history-sync-20261211/card-inputs.sha256",
+      "sha256": "0495e5466b2269ff729903dd66a395564fb51215db5e1ac41c9908cf00f9bda9",
+      "bytes": 450
+    },
+    "sdkManifest": {
+      "path": "prog/.cache/messagebox-v4/MB4-135/whatsapp-v3-01/inputs/whatsapp/INPUTS.sha256",
+      "sha256": "af1101cfa5c21e9bfbc7b8e6782ca08e5e3cbda821be3d7b604779a637bbb2e9",
+      "bytes": 50933
+    },
+    "fixture": {
+      "path": "prog/.cache/messagebox-v4/MB4-049/history-sync-20261211/inputs/history-acceptance.spec.ts",
+      "sha256": "f4179aec69e729dbb6f18a3d4ee1be199f46744fc8c918073d62c0dfc5010e4b",
+      "bytes": 22811
+    },
+    "goDriver": {
+      "path": "prog/.cache/messagebox-v4/MB4-049/history-sync-20261211/inputs/history-driver.go",
+      "sha256": "08383da39fc64337fa78563245106c98c36eb41f55b489254f97bf6dd868a912",
+      "bytes": 7768
+    },
+    "goBinary": {
+      "path": "prog/.cache/messagebox-v4/MB4-049/history-sync-20261211/go-work/history-driver",
+      "sha256": "2e59bd2d9e0e4a9e9617dd5852ab2db5a2e43b285e1502e97dbb3e70df234ea6",
+      "bytes": 37893442
+    },
+    "goBuild": {
+      "path": "prog/.cache/messagebox-v4/MB4-049/history-sync-20261211/go-build-a03.log",
+      "sha256": "161dfaa971c084dabfa1904cf3d56157addffff379ee75466c475bd773ef7a42",
+      "bytes": 3435
+    },
+    "sdkCounts": {
+      "path": "prog/.cache/messagebox-v4/MB4-049/history-sync-20261211/a05/sdk-counts.log",
+      "sha256": "8ea3da6f1a2cb46096919eb19ccfe3c29cce7dbb927da93d4c588c72a799e97d",
+      "bytes": 1616
+    },
+    "observations": {
+      "path": "prog/.cache/messagebox-v4/MB4-049/history-sync-20261211/a05/observations.json",
+      "sha256": "aa412905b2b94ab62ee3af8d857bbbfb579b99c57b778f1fbde3857f77473540",
+      "bytes": 17904
+    },
+    "vitest": {
+      "path": "prog/.cache/messagebox-v4/MB4-049/history-sync-20261211/a05/vitest.json",
+      "sha256": "42ee2a7caebac01bc80da920caf8f8966faa1d2f67ce90b68899ea86e60a54a3",
+      "bytes": 1059
+    },
+    "migrationLedger": {
+      "path": "prog/.cache/messagebox-v4/MB4-049/history-sync-20261211/a05/migration-ledger.log",
+      "sha256": "2fff7eca3dc3ef11c255b89e327c1951d07533be4774136c6d2dd744704680f1",
+      "bytes": 8856
+    },
+    "selfReview": {
+      "path": "prog/.cache/messagebox-v4/MB4-049/history-sync-20261211/self-review.log",
+      "sha256": "6e4c29a16a868611cc5628800276b174a7e2ad786da2462ed2ee0429755865e4",
+      "bytes": 638
+    },
+    "cleanup": {
+      "path": "prog/.cache/messagebox-v4/MB4-049/history-sync-20261211/a05/cleanup.log",
+      "sha256": "34c9ff1866f29a2e68d6e2432f176074478b5af078f22dde854d37d089a47ecb",
+      "bytes": 312
+    },
+    "remainingResources": {
+      "path": "prog/.cache/messagebox-v4/MB4-049/history-sync-20261211/a05/remaining-resources.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  },
+  "fixtureInputs": [
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-049/history-sync-20261211/inputs/copy-deps.sh",
+      "sha256": "817f138ffe1af583ed77f95603071041f82e2fca3471c4c8cc50ed35a72e3728",
+      "bytes": 364
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-049/history-sync-20261211/inputs/counters.py",
+      "sha256": "6e1416e391fdc58d2bbb1da08141393f86c7b9bcae84b128310e43eaa69af604",
+      "bytes": 2545
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-049/history-sync-20261211/inputs/history-acceptance.spec.ts",
+      "sha256": "f4179aec69e729dbb6f18a3d4ee1be199f46744fc8c918073d62c0dfc5010e4b",
+      "bytes": 22811
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-049/history-sync-20261211/inputs/history-driver.go",
+      "sha256": "08383da39fc64337fa78563245106c98c36eb41f55b489254f97bf6dd868a912",
+      "bytes": 7768
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-049/history-sync-20261211/inputs/history.mk",
+      "sha256": "d1d17c10b6096773fd312f7cd0832ad80a62d6433c7a9056604e72a88fe8a18c",
+      "bytes": 3115
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-049/history-sync-20261211/inputs/isolated-db.yaml",
+      "sha256": "6e45b1a3cba1cd0aa854180bf3fabe9fef645ae00f5c2db550ebbff3c0acd068",
+      "bytes": 48
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-049/history-sync-20261211/inputs/offline.yaml",
+      "sha256": "4c00571a3d2ac9916a6bea9b0330631cd0a5aeaacaaf3b92a202f26948185bca",
+      "bytes": 1270
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-049/history-sync-20261211/inputs/prepare.sh",
+      "sha256": "91b1af54b637b66897a5b162fa080d0f57938eec0abbdd3a816d686a04865eba",
+      "bytes": 2604
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-049/history-sync-20261211/inputs/review.sh",
+      "sha256": "a7034b9e7e221c0d8454115258dc293b9f6e554bfeb7980e75a0e1368264c39b",
+      "bytes": 1886
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-049/history-sync-20261211/inputs/run.sh",
+      "sha256": "20884088aabc0c0fc864ff4bfbf4f42423851a7ab3a85c13616278a2d18d8e73",
+      "bytes": 4711
+    }
+  ],
+  "replay": {
+    "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh prog/.cache/messagebox-v4/MB4-049/history-sync-20261211/inputs/run.sh replay01'",
+    "uses": "The preserved checkout snapshot identified in artifacts.checkoutSource. Use an unused run identifier.",
+    "freshSnapshot": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh prog/.cache/messagebox-v4/MB4-049/history-sync-20261211/inputs/prepare.sh'",
+    "rebuildDriver": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make --no-print-directory -C prog -f ../prog/.cache/messagebox-v4/MB4-049/history-sync-20261211/inputs/history.mk SHELL=/bin/sh MB4049_CARD=/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-049/history-sync-20261211 mb4049-go-build'"
+  },
+  "receiptPath": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-049/history-sync-20261211/MB4-049-cap-096-20261211.json"
+}

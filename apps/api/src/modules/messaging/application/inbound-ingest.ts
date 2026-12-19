@@ -1,10 +1,6 @@
 import { Injectable } from '@nestjs/common';
-import {
-  ProviderInboundFacade,
-  ProviderInboundRegistration,
-  type MessagingInboxIssuer,
-  type InboundBatch,
-} from '#modules/connections';
+import { ProviderInboundFacade, type InboundBatch } from '#modules/connections';
+import { InboundCreationOrder } from './inbound-creation-order.js';
 import { InboundIngestPolicy } from './inbound-ingest-policy.js';
 import {
   InboundIngestRepository,
@@ -13,15 +9,12 @@ import {
 } from './inbound-ingest.repository.js';
 @Injectable()
 export class InboundIngest {
-  private readonly issuer: MessagingInboxIssuer;
   constructor(
     private readonly policy: InboundIngestPolicy,
     private readonly repository: InboundIngestRepository,
     private readonly provider: ProviderInboundFacade,
-    registration: ProviderInboundRegistration,
-  ) {
-    this.issuer = registration.registerMessaging048();
-  }
+    private readonly order: InboundCreationOrder,
+  ) {}
   async execute(
     proof: unknown,
     signal: AbortSignal,
@@ -34,7 +27,7 @@ export class InboundIngest {
       await check();
       return {
         claim,
-        authorization: this.issuer.authorizePoll(scope, {
+        authorization: this.order.issuer.authorizePoll(scope, {
           origin: principal.origin,
           claimId: claim.claimId,
           claimRevision: claim.revision,
@@ -42,10 +35,11 @@ export class InboundIngest {
         }),
       };
     });
+    await this.order.capture(proof, signal);
     const resume =
       polling.claim.cursor === null
         ? null
-        : this.issuer.resume(principal.origin, polling.claim.cursor);
+        : this.order.issuer.resume(principal.origin, polling.claim.cursor);
     const batch = await this.provider.poll(
       { ...request, signal },
       polling.authorization,
@@ -53,12 +47,18 @@ export class InboundIngest {
       signal,
     );
     const work = await this.plan(proof, batch, polling.claim);
-    await this.policy.transactions.run(this.policy.request(proof, work.locks), async (scope) => {
-      const check = await this.policy.guard(scope, proof, 'ingest');
-      await this.repository.persist(scope, work, check);
-      await check();
-    });
-    return this.acknowledge(proof, batch, work, signal);
+    const witnesses = await this.order.verify(proof, batch, work, signal);
+    const stored = await this.policy.transactions.run(
+      this.policy.request(proof, work.locks),
+      async (scope) => {
+        const check = await this.policy.guard(scope, proof, 'ingest');
+        const admitted = await this.order.admit(scope, proof, batch, { work, witnesses });
+        await this.repository.persist(scope, admitted, check);
+        await check();
+        return admitted;
+      },
+    );
+    return this.acknowledge(proof, batch, stored, signal);
   }
   private async plan(
     proof: unknown,
@@ -67,9 +67,14 @@ export class InboundIngest {
   ): Promise<InboundWork> {
     return this.policy.transactions.run(this.policy.request(proof), async (scope) => {
       const check = await this.policy.guard(scope, proof, 'ingest');
-      const work = await this.repository.plan(scope, this.provider.describe(batch), claim);
+      const work = await this.repository.plan(
+        scope,
+        this.provider.describe(batch),
+        claim,
+        this.policy.principal(proof),
+      );
       await check();
-      return work;
+      return { ...work, batch };
     });
   }
   private async acknowledge(
@@ -89,7 +94,7 @@ export class InboundIngest {
           await check();
           const ack = await this.policy.guard(scope, proof, 'ack');
           await ack();
-          return this.issuer.authorizeAcknowledgement(scope, batch, rows);
+          return this.order.issuer.authorizeAcknowledgement(scope, batch, rows);
         },
       );
       const outcome = await this.provider.acknowledgeWithSession(
@@ -100,11 +105,17 @@ export class InboundIngest {
       );
       await this.policy.transactions.runWithSessionLocks(handle, request, async (scope) => {
         const check = await this.policy.guard(scope, proof, 'committed_readback');
-        await this.repository.release(scope, work);
+        await this.repository.release(scope, work, outcome.status === 'acknowledged');
         await check();
       });
       return outcome;
     });
-    return Object.freeze({ status: result.status, events: work.view.page.items.length });
+    return Object.freeze({
+      status: result.status,
+      events:
+        work.view.page.items.length === 0 && work.recovery
+          ? work.recovery.eventIds.length
+          : work.view.page.items.length,
+    });
   }
 }

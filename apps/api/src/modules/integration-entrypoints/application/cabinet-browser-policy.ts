@@ -43,10 +43,19 @@ export class CabinetBrowserPolicy {
     this.requireOriginlessCurrent(request);
   }
 
+  requireAttachmentRead(request: IncomingMessage): void {
+    const headers = request.headersDistinct;
+    if (headers['authorization']?.length !== 1 || headers['cookie'])
+      throw new CabinetOriginDenied();
+    this.requireReadOrigin(headers);
+  }
+
   requireDialogRead(request: IncomingMessage): void {
     if (
       request.method !== 'GET' ||
-      !/^\/api\/v1\/dialog-embed\/(current|snapshot|history)(\?[^#]*)?$/.test(request.url ?? '')
+      !/^\/api\/v1\/dialog-embed\/(current|snapshot|history|bind-targets|stories|community\/tree)(\?[^#]*)?$/.test(
+        request.url ?? '',
+      )
     ) {
       throw new CabinetOriginDenied();
     }
@@ -65,13 +74,18 @@ export class CabinetBrowserPolicy {
       throw new CabinetOriginDenied();
     }
 
+    this.requireReadOrigin(headers);
+  }
+
+  private requireReadOrigin(headers: IncomingMessage['headersDistinct']): void {
     const origins = headers['origin'];
     if (origins !== undefined) {
+      if (hasAmbiguousField(origins)) throw new CabinetOriginDenied();
       this.require(origins[0]);
       return;
     }
 
-    // The dialog gateway connects over an isolated network and fixes Host after TLS authority validation.
+    // The gateway connects over an isolated network and fixes Host after TLS authority validation.
     this.requireSameOriginRead(headers, ['cors', 'same-origin']);
   }
 

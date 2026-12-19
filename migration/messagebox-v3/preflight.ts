@@ -1,27 +1,12 @@
 import type { Buffer } from 'node:buffer';
-import { isDeepStrictEqual } from 'node:util';
+import { isDeepStrictEqual as equal } from 'node:util';
 
-import {
-  decodeManifest,
-  hasCanonicalScopes,
-  hasUniquePaths,
-  inventoryPins,
-  isClosedSqlite,
-  isRecord,
-  isWalSnapshot,
-  requiredStoreKeys,
-  sha256,
-  supportedMethod,
-} from './backup-manifest.js';
+import * as backup from './backup-manifest.js';
 import type { Account, SnapshotBody, SnapshotUnit, StoreKey } from './backup-manifest.js';
 
-export interface ObservedFile {
-  readonly path: string;
+export interface ObservedFile extends Pick<backup.SnapshotFile, 'path' | 'uid' | 'gid' | 'mode'> {
   readonly kind: 'regular' | 'symlink';
   readonly links: number;
-  readonly uid: number;
-  readonly gid: number;
-  readonly mode: number;
   readonly bytes: Buffer;
 }
 
@@ -93,7 +78,7 @@ function hasBoundary(body: SnapshotBody): boolean {
 
 function hasRegistryOwner(account: Account): boolean {
   return (
-    isDeepStrictEqual(account.tenant, account.registryTenant) &&
+    equal(account.tenant, account.registryTenant) &&
     account.connector === account.registryConnector &&
     account.nativeLineage.length > 0
   );
@@ -112,7 +97,7 @@ function hasCheckpoint(account: Account, boundary: SnapshotBody['boundary']): bo
     ack <= checkpoint &&
     checkpoint <= durable &&
     cursor.length > 0 &&
-    isDeepStrictEqual(sql, providerState)
+    equal(sql, providerState)
   );
 }
 
@@ -124,8 +109,8 @@ function checkAccounts(
   const { accounts, tenants, boundary } = expected;
   const observed = body['accounts'];
   if (
-    !hasCanonicalScopes(expected) ||
-    !isDeepStrictEqual(body['tenants'], tenants) ||
+    !backup.hasCanonicalScopes(expected) ||
+    !equal(body['tenants'], tenants) ||
     !Array.isArray(observed) ||
     observed.length !== accounts.length
   ) {
@@ -143,17 +128,15 @@ function accountIssues(
   account: Account,
   boundary: SnapshotBody['boundary'],
 ): Code[] {
-  if (!isRecord(actual)) return ['canonical_scope_or_registry'];
+  if (!backup.isRecord(actual)) return ['canonical_scope_or_registry'];
   const { sql, providerState, ...identity } = account;
   const { sql: actualSql, providerState: actualProvider, ...actualIdentity } = actual;
   const issues: Code[] = [];
-  if (!hasRegistryOwner(account) || !isDeepStrictEqual(actualIdentity, identity)) {
+  if (!hasRegistryOwner(account) || !equal(actualIdentity, identity)) {
     issues.push('canonical_scope_or_registry');
   }
-  if (
-    !hasCheckpoint(account, boundary) ||
-    !isDeepStrictEqual([actualSql, actualProvider], [sql, providerState])
-  ) {
+  const linked = equal([actualSql, actualProvider], [sql, providerState]);
+  if (!hasCheckpoint(account, boundary) || !linked) {
     issues.push('account_checkpoint');
   }
   return issues;
@@ -175,13 +158,13 @@ function checkFile(
   if (!safePath(file.path) || !ownership || file.mode !== 0o600) return 'unsafe_file';
   if (!observed) return 'missing_file';
   if (
-    !isDeepStrictEqual(
+    !equal(
       [observed.kind, observed.links, observed.uid, observed.gid, observed.mode],
       ['regular', 1, file.uid, file.gid, file.mode],
     )
   )
     return 'unsafe_file';
-  if (observed.bytes.length !== file.size || sha256(observed.bytes) !== file.sha256) {
+  if (observed.bytes.length !== file.size || backup.sha256(observed.bytes) !== file.sha256) {
     return 'source_checksum';
   }
   return undefined;
@@ -192,11 +175,13 @@ function checkSqlite(unit: SnapshotUnit, files: ReadonlyMap<string, ObservedFile
   if (!main) return false;
   const mainFile = files.get(main.path);
   if (!mainFile) return false;
-  if (unit.method === 'closed') return unit.files.length === 1 && isClosedSqlite(mainFile.bytes);
+  if (unit.method === 'closed') {
+    return unit.files.length === 1 && backup.isClosedSqlite(mainFile.bytes);
+  }
 
   if (!wal || unit.files.length !== 2 || wal.path !== main.path + '-wal') return false;
   const walFile = files.get(wal.path);
-  return walFile !== undefined && isWalSnapshot(mainFile.bytes, walFile.bytes);
+  return walFile !== undefined && backup.isWalSnapshot(mainFile.bytes, walFile.bytes);
 }
 
 interface UnitContext {
@@ -207,16 +192,16 @@ interface UnitContext {
 }
 
 function checkUnit(unit: SnapshotUnit, actual: unknown, context: UnitContext): Code | undefined {
-  if (!isRecord(actual) || !isDeepStrictEqual(actual['key'], unit.key)) return 'required_units';
+  if (!backup.isRecord(actual) || !equal(actual['key'], unit.key)) return 'required_units';
   const boundary = [context.boundary.id, context.boundary.snapshot];
   if (
-    !isDeepStrictEqual([unit.boundary, unit.snapshot], boundary) ||
-    !isDeepStrictEqual([actual['boundary'], actual['snapshot']], boundary)
+    !equal([unit.boundary, unit.snapshot], boundary) ||
+    !equal([actual['boundary'], actual['snapshot']], boundary)
   ) {
     return 'snapshot_boundary';
   }
-  if (!supportedMethod(unit) || actual['method'] !== unit.method) return 'sqlite_protocol';
-  if (!isDeepStrictEqual(actual, unit)) return 'unit_evidence';
+  if (!backup.supportedMethod(unit) || actual['method'] !== unit.method) return 'sqlite_protocol';
+  if (!equal(actual, unit)) return 'unit_evidence';
   return checkUnitFiles(unit, context);
 }
 
@@ -234,13 +219,9 @@ function checkUnitFiles(unit: SnapshotUnit, context: UnitContext): Code | undefi
 }
 
 function hasRequiredUnits(expected: SnapshotBody): boolean {
-  const keys = requiredStoreKeys(expected);
+  const keys = backup.requiredStoreKeys(expected);
   const actual = new Set(expected.units.map(({ key }) => JSON.stringify(key)));
-  return (
-    actual.size === expected.units.length &&
-    actual.size === keys.size &&
-    [...actual].every((key) => keys.has(key))
-  );
+  return actual.size === expected.units.length && equal(actual, new Set(keys.keys()));
 }
 
 function checkUnits(
@@ -257,8 +238,8 @@ function checkUnits(
   const paths = units.flatMap((unit) => unit.files.map(({ path }) => path));
   const inputPaths = files.map(({ path }) => path);
   if (
-    !hasUniquePaths(paths) ||
-    !hasUniquePaths(inputPaths) ||
+    !backup.hasUniquePaths(paths) ||
+    !backup.hasUniquePaths(inputPaths) ||
     inputPaths.some((path) => !paths.includes(path))
   ) {
     diagnostics.push({ code: 'unsafe_file' });
@@ -292,33 +273,54 @@ function checkMetadata(
   if (body['scope'] !== expected.scope || Object.keys(body).length !== 6) {
     diagnostics.push({ code: 'manifest_format' });
   }
-  if (!isDeepStrictEqual(pins, inventoryPins)) diagnostics.push({ code: 'inventory_revision' });
-  if (!hasSourceEvidence(expected) || !isDeepStrictEqual(body['source'], expected.source)) {
+  if (!equal(pins, backup.inventoryPins)) diagnostics.push({ code: 'inventory_revision' });
+  if (!hasSourceEvidence(expected) || !equal(body['source'], expected.source)) {
     diagnostics.push({ code: 'source_schema_or_version' });
   }
-  if (!hasBoundary(expected) || !isDeepStrictEqual(body['boundary'], expected.boundary)) {
+  if (!hasBoundary(expected) || !equal(body['boundary'], expected.boundary)) {
     diagnostics.push({ code: 'snapshot_boundary' });
   }
   return diagnostics;
 }
 
-function result(
-  status: PreflightResult['status'],
-  checkedUnits: number,
-  diagnostics: readonly Diagnostic[],
-): PreflightResult {
-  return { status, checkedUnits, diagnostics, gates: externalGates };
-}
-
 export function preflight(input: PreflightInput): PreflightResult {
-  if (input.kind === 'real-source') return result('BLOCKED', 0, []);
+  const empty = { checkedUnits: 0, diagnostics: [], gates: externalGates };
+  if (input.kind === 'real-source') return { ...empty, status: 'BLOCKED' };
   const { expected, files, manifest } = input;
-  const decoded = decodeManifest(manifest);
-  if (decoded.status === 'invalid') return result('FAIL', 0, [{ code: decoded.code }]);
-
+  const decoded = backup.decodeManifest(manifest);
+  if (decoded.status === 'invalid') {
+    return { ...empty, status: 'FAIL', diagnostics: [{ code: decoded.code }] };
+  }
   const { pins, body } = decoded;
   const diagnostics = checkMetadata(pins, body, expected);
   checkAccounts(body, expected, diagnostics);
   const checkedUnits = checkUnits(body['units'], expected, files, diagnostics);
-  return result(diagnostics.length === 0 ? 'PASS' : 'FAIL', checkedUnits, diagnostics);
+  const status = diagnostics.length === 0 ? 'PASS' : 'FAIL';
+  return { status, checkedUnits, diagnostics, gates: externalGates };
+}
+
+// Compare the independently read S0 with R02 and the published R07, never a draft alone.
+export function preflightRecovery(
+  candidateId: string,
+  baseline: backup.RecoveryState,
+  observed: Readonly<Record<'S0' | 'S1' | 'recovered' | 'repeat', backup.RecoveryState>> | null,
+  proof: Readonly<Record<string, unknown>> | null,
+): 'BLOCKED' | 'MISMATCH' | 'MATCH' {
+  if (!observed || !proof) return 'BLOCKED';
+  const { S0, S1, recovered, repeat } = observed;
+  const states = [S0, S1, recovered, repeat];
+  const valid = (s: backup.RecoveryState) => backup.isRecord(s) && backup.isRecord(s.target);
+  if (!states.every(valid)) return 'BLOCKED';
+  const ids = [candidateId, S0.quarantine, S0.storage, S1.storage, S0.journal, S1.journal];
+  if (!ids.every((id) => /^(?!0{64}$)[a-f0-9]{64}$/u.test(id))) return 'MISMATCH';
+  if (!equal([S0, recovered, repeat], [baseline, S1, S1])) return 'MISMATCH';
+  const frozen = (s: typeof S0) => [s.streams, s.quarantine, Object.keys(s.target).sort()];
+  if (!equal(frozen(S0), frozen(S1))) return 'MISMATCH';
+  if (S0.storage === S1.storage || S0.journal === S1.journal) return 'MISMATCH';
+
+  const before = { candidateId, status: 'PASS', ...backup.recoveryHashes(baseline) };
+  const after = { ...before, ...backup.recoveryHashes(S1) };
+  const actual = ['candidateId', 'copies', 'S0', 'S1', 'recovered'].map((key) => proof[key]);
+  const expected = [candidateId, [before, before], before, after, after];
+  return equal(actual, expected) ? 'MATCH' : 'MISMATCH';
 }

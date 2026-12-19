@@ -6,6 +6,7 @@ import { Page as CommunityPage } from '#pages/community-ui';
 import { Page as ComposerPage } from '#pages/composer-ui';
 import { Page as ContactsPage } from '#pages/contacts-ui';
 import { Page as DialogIframePage } from '#pages/dialog-iframe-ui';
+import { Page as FullIframePage } from '#pages/full-iframe-ui';
 import { Page as FreshnessPage } from '#pages/freshness-ui';
 import { Page as InboxPage, type InboxPageFilters } from '#pages/inbox-ui';
 import { Page as IntegrationPage } from '#pages/integration-ui';
@@ -119,15 +120,10 @@ export function parseRoute(pathname: string, search: string): ParsedRoute {
 }
 
 function wasCorrected(state: unknown): boolean {
-  return (
-    state !== null &&
-    typeof state === 'object' &&
-    'invalidRoute' in state &&
-    state.invalidRoute === true
-  );
+  if (!state || typeof state !== 'object') return false;
+  return 'invalidRoute' in state && state.invalidRoute === true;
 }
 
-type InboxEntries = Map<string, AbortSignal>;
 type CabinetHistory = ComponentProps<typeof AccountsPage>['history'] & {
   deniedIntegrationSessions: Set<string>;
 };
@@ -142,23 +138,20 @@ function inboxFilters(route: MessageBoxRoute): InboxPageFilters {
   };
 }
 
-function withInboxFilters(route: MessageBoxRoute, filters: InboxPageFilters): MessageBoxRoute {
-  return {
-    ...route,
-    filter: filters.mode,
-    channel: filters.accountId || 'all',
-    groupIds: filters.groupIds,
-    searchMode: filters.searchMode,
-    search: filters.search,
-  };
+function withInboxFilters(
+  route: MessageBoxRoute,
+  { mode: filter, accountId, ...criteria }: InboxPageFilters,
+): MessageBoxRoute {
+  return { ...route, ...criteria, filter, channel: accountId || 'all' };
 }
 
 function renderInboxSelection(
   scope: AccessScope,
   session: AuthenticatedLocalSession,
-  accountFilter: string,
   subjectId: string | null,
+  cabinet: NonNullable<ComponentProps<typeof CommunityPage>['cabinet']>,
 ): NonNullable<ComponentProps<typeof InboxPage>['renderSelection']> {
+  const accountFilter = cabinet.filters.accountId;
   const access = { scope, principal: session.principal };
   return ({ refreshList, ...selection }) => (
     <ComposerPage
@@ -186,7 +179,7 @@ function renderInboxSelection(
               renderSession={(onModalChange) => (
                 <CommunityPage
                   {...selection}
-                  {...{ access, accountId: accountFilter, onModalChange }}
+                  {...{ access, accountId: accountFilter, onModalChange, cabinet }}
                   renderSession={(onModalChange) => (
                     <SessionPage
                       {...selection}
@@ -207,7 +200,7 @@ interface InboxRouteProps {
   session: AuthenticatedLocalSession;
   scope: AccessScope;
   route: MessageBoxRoute;
-  entries: InboxEntries;
+  entries: Map<string, AbortSignal>;
 }
 
 function InboxRoute({ session, scope, route, entries }: InboxRouteProps): ReactElement {
@@ -238,6 +231,10 @@ function InboxRoute({ session, scope, route, entries }: InboxRouteProps): ReactE
       void navigate(target, { replace });
     }
   }
+  function select(selection: string | null, replace?: boolean) {
+    change({ ...route, selection: selection ?? '' }, replace);
+  }
+  const cabinet = { filters, csrf: session.csrfToken, onOpenChild: select };
   return (
     <FreshnessPage scope={scope} session={session}>
       {(projection, refreshVersion, onInboxAccessLost) => (
@@ -247,14 +244,12 @@ function InboxRoute({ session, scope, route, entries }: InboxRouteProps): ReactE
           onInboxAccessLost={onInboxAccessLost}
           filters={filters}
           subjectId={route.selection || null}
-          onSubjectChange={(subjectId, replace) => {
-            change({ ...route, selection: subjectId ?? '' }, replace);
-          }}
+          onSubjectChange={select}
           onFiltersChange={(next) => {
             change(withInboxFilters(route, next), next.search !== filters.search);
           }}
           renderDialog={(dialog) => <ContactsPage mode="binding" session={session} {...dialog} />}
-          renderSelection={renderInboxSelection(projection, session, filters.accountId, subject)}
+          renderSelection={renderInboxSelection(projection, session, subject, cabinet)}
         />
       )}
     </FreshnessPage>
@@ -278,22 +273,25 @@ function CabinetPages({ session, route, history }: CabinetPagesProps): ReactElem
 
 export function MessageBoxRouter(): ReactElement {
   const location = useLocation();
-  const [dialogDocument] = useState(() => location.pathname === '/embed/launch');
+  const [entry] = useState(location.pathname);
   const [history] = useState<CabinetHistory>(() => ({
     entries: new Map(),
     deniedAccountSessions: new Set(),
     deniedIntegrationSessions: new Set(),
   }));
-  if (dialogDocument || location.pathname === '/embed/launch')
+  const path = ['/embed/launch', '/embed/cabinet/launch'].includes(entry)
+    ? entry
+    : location.pathname;
+  if (path === '/embed/cabinet/launch') {
+    const frame = <Shell navigation={null} children={<FullIframePage />} />;
+    return <Providers context={null} appearanceMode="full-frame" children={frame} />;
+  }
+  if (path === '/embed/launch')
     return <Providers context={null} appearanceMode="dialog" children={<DialogIframePage />} />;
-  if (location.pathname === '/platform/workspaces') {
-    return (
-      <Providers context={null}>
-        <Shell navigation={<Link to="/messages">Кабинет</Link>}>
-          <ClientAdminPage mode="platform" />
-        </Shell>
-      </Providers>
-    );
+  if (path === '/platform/workspaces') {
+    const back = <Link to="/messages">Кабинет</Link>;
+    const platform = <Shell navigation={back} children={<ClientAdminPage mode="platform" />} />;
+    return <Providers context={null} children={platform} />;
   }
   return <CabinetRoute history={history} />;
 }

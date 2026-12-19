@@ -24,6 +24,7 @@ function statusMessage<T>({ status, hasError, isRefreshing }: FreshnessModel<T>)
 export function View<T>({ model, children }: ViewProps<T>): ReactElement {
   const heading = useRef<HTMLHeadingElement>(null);
   const titleId = useId();
+  const isStale = model.status === 'stale';
   const isClosed = model.status === 'denied' || model.status === 'expired';
 
   const restoreFocusOnRemoval = useCallback((element: HTMLElement | null) => {
@@ -38,20 +39,25 @@ export function View<T>({ model, children }: ViewProps<T>): ReactElement {
       <h2 id={titleId} ref={heading} tabIndex={-1} className={styles['heading']}>
         Доступ к рабочей области
       </h2>
-      <p role="status">{statusMessage(model)}</p>
       {!isClosed && (
         <button
           ref={restoreFocusOnRemoval}
           type="button"
           className={styles['refresh']}
           aria-disabled={model.isRefreshing}
-          onClick={model.refresh}
+          onClick={model.isRefreshing ? undefined : model.refresh}
         >
           Обновить данные
         </button>
       )}
+      <p role="status">{statusMessage(model)}</p>
       {model.snapshot && (
-        <div className={styles['protected']} ref={restoreFocusOnRemoval}>
+        <div
+          className={styles['protected']}
+          ref={restoreFocusOnRemoval}
+          inert={isStale}
+          hidden={isStale && !model.isRefreshing}
+        >
           {children(model.snapshot)}
         </div>
       )}

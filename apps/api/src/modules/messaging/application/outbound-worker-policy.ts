@@ -5,7 +5,7 @@ import {
   OriginalSessionReconciliationFacade,
   OriginalSessionSendFacade,
 } from '#modules/access';
-import { LocalOriginalSessionFacade } from '#modules/identity';
+import { DeliverySessionOrigin } from '#modules/access';
 import type { TransactionScope } from '#platform/database/transaction-scope';
 import { DatabaseUnavailableError } from '#platform/database/transaction-runner';
 import { DialogSessionRepository } from './dialog-session.repository.js';
@@ -28,7 +28,7 @@ export type OutboundWorkerPermission =
 class OutboundWorkerOriginalSession {
   private readonly references = new WeakMap<object, string>();
   constructor(
-    private readonly origins: LocalOriginalSessionFacade,
+    private readonly origins: DeliverySessionOrigin,
     private readonly access: AccessFacade,
   ) {}
   recover(seed: OutboundWorkerSeed): object {

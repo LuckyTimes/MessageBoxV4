@@ -3,8 +3,9 @@ import { DATABASE, TenantDatabase, type DatabaseConnection } from '#platform/dat
 import { TransactionRunner } from '#platform/database/transaction-runner';
 import type { TransactionScope } from '#platform/database/transaction-scope';
 import type { NativeInboundEnvelope } from '#modules/connections';
+import { ignored } from './inbound-identity.js';
 import { DialogPurgeFence } from './dialog-purge-fence.js';
-import type { InboundTarget } from '../application/inbound-ingest.repository.js';
+import type { InboundTarget, InboundWork } from '../application/inbound-ingest.repository.js';
 @Injectable()
 export class InboundStore {
   constructor(
@@ -14,10 +15,13 @@ export class InboundStore {
   ) {}
   async requirePurgeIngress(
     scope: TransactionScope,
-    accountId: string,
+    work: InboundWork,
     event: NativeInboundEnvelope,
   ): Promise<void> {
-    await this.purgeFence?.requireIngress(scope, accountId, event);
+    await this.purgeFence?.requireIngress(scope, work.view.origin.accountId, event, {
+      ignored: ignored(event, work.view.origin),
+      creation: work.creations?.get(event.event_id),
+    });
   }
 
   connection(scope: TransactionScope, accountId: string): DatabaseConnection {

@@ -58,6 +58,9 @@ export class AccessContextResolver {
     return this.load(entry, 'shared');
   }
 
+  requireSubject(scope: TransactionScope, context: unknown, subjectId: string): Promise<void> {
+    return this.authentication.requireSubject(scope, this.entry(scope, context).proof, subjectId);
+  }
   async targets(
     scope: TransactionScope,
     context: unknown,

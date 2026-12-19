@@ -1,0 +1,195 @@
+{
+  "task": "MB4-083",
+  "status": "BLOCKED",
+  "stageDone": true,
+  "taskDone": false,
+  "recordedAt": "2026-12-12T06:41:54.218112+00:00",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "workerResult": {
+    "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-083-orca-20261212-9e91c5a0b0d9.json",
+    "sha256": "9e91c5a0b0d98f7181fb1e9793fdbbe0464c3d44c028d5e1748b9dda7ee94c0b"
+  },
+  "sdkCases": 9,
+  "httpsCaseGroups": 6,
+  "contractObservations": 57,
+  "cases": [
+    {
+      "id": "A01",
+      "status": "PASS",
+      "evidence": "Два tenant, роли manager/supervisor, согласованные current/snapshot/history и собственные видимые сообщения."
+    },
+    {
+      "id": "A02",
+      "status": "PASS",
+      "evidence": "GET/HEAD сохраняют code. Code ≤60 с по БД; session ограничена exp. Просроченный code и bearer возвращают 410."
+    },
+    {
+      "id": "A03",
+      "status": "PASS",
+      "evidence": "Два параллельных HTTP exchange дают 200/410. Один сохранённый bearer, replay 410. Инъекция до COMMIT относится к предыдущей матрице."
+    },
+    {
+      "id": "A04",
+      "status": "PARTIAL",
+      "evidence": "Успешный RS256, точный origin, отказ другому parent и порту. Сохранена ссылка на исходную расширенную матрицу; MB4-081/087 владеют полным набором crypto-проверок."
+    },
+    {
+      "id": "A05",
+      "status": "PARTIAL",
+      "evidence": "Восемь HTTP комбинаций AppModule с bearer и с bearer+admin cookie дали 403; cabinet control 200. Граница private route подтверждена HTTPS. Исчерпывающий перебор отдельно."
+    },
+    {
+      "id": "A06",
+      "status": "PASS",
+      "evidence": "В принятом объёме A/B, private media/story/avatar и Telegram Call History. Foreign scope и cursor закрыты; base probe проверяет отсутствие изменения 84 таблиц. Полный набор active Calls отдельно."
+    },
+    {
+      "id": "A07",
+      "status": "PASS",
+      "evidence": "Актуальные версии цели, bind через UI; scope 1→2, одно связанное обращение, потерянный успешный ответ без повтора."
+    },
+    {
+      "id": "A08",
+      "status": "PASS",
+      "evidence": "Community root→child→root, ревизии 1→2→3. Отказ постороннему узлу 404, прежней области 409; create unassigned child 3→4 с одним эффектом."
+    },
+    {
+      "id": "A09",
+      "status": "PARTIAL",
+      "evidence": "Свежая проверка current/snapshot и cleanup после потерянных bind/community/transfer; guard сравнивает subject и revision перед discovery и финальным чтением. Прежний controlled race сохранён как историческое доказательство."
+    },
+    {
+      "id": "A10",
+      "status": "PASS",
+      "evidence": "Transfer lost response с одним эффектом; transfer с потерей прав возвращает access_revoked, scope отозван."
+    },
+    {
+      "id": "A11",
+      "status": "PASS",
+      "evidence": "Проверены интеграция, mapping, членство и workspace. После восстановления старые code/bearer остаются закрыты, второй tenant сохраняет 200. Полная матрица гонок историческая."
+    },
+    {
+      "id": "A12",
+      "status": "PASS",
+      "evidence": "Текущая композиция AppModule и Zod-контракты. PostgreSQL 18.6, 108 миграций, receipt MB4-020 и свежие role/RLS проверки; новой схемы на этапе нет."
+    },
+    {
+      "id": "A13",
+      "status": "PASS",
+      "evidence": "Точный SDK в двух tenant с third-party cookie restriction, scrub URL до запросов, одна выдача на запуск; самостоятельная вкладка от отдельного серверного grant."
+    },
+    {
+      "id": "A14",
+      "status": "PARTIAL",
+      "evidence": "Свежие SDK/bind/transfer/read/revoke и принятый Chromium rich/Voice preparation. Открытые потребители указаны в remaining."
+    }
+  ],
+  "audits": [
+    {
+      "id": "BE-040",
+      "status": "PASS",
+      "scope": "Текущий ACL ролей, current/snapshot/history, разрешённые цели bind, успешные bind/community/transfer и смена области."
+    },
+    {
+      "id": "INT-006",
+      "status": "PASS",
+      "scope": "Launch, проверка входа GET/HEAD, обмен 200/410, expiry, раздельные полномочия и новый grant для standalone."
+    },
+    {
+      "id": "INT-007",
+      "status": "PARTIAL",
+      "scope": "В A06 подтверждены принятые private media/story/avatar, history/cursor и Call History, а также именованные отказы кабинета. Полный перебор первоначального объёма маршрутов и методов отдельно."
+    },
+    {
+      "id": "INT-009",
+      "status": "PARTIAL",
+      "scope": "Переходы bind/community и оба исхода transfer. Полный набор A14 включает отдельные входы Calls/Archive/Messaging и gateway."
+    },
+    {
+      "id": "QA-033",
+      "status": "PARTIAL",
+      "scope": "Текущий RS256/SDK, origin, TTL, параллельный обмен и replay. Полный отрицательный набор crypto остался в предыдущей приёмке D03; её временные файлы отсутствуют."
+    },
+    {
+      "id": "QA-034",
+      "status": "PARTIAL",
+      "scope": "Свежие scope/cookie deny, A/B, выключение интеграции/mapping, disable/enable membership, suspend/resume workspace. Исторический полный перебор endpoints+verbs и все барьеры revocation не запускались заново."
+    },
+    {
+      "id": "QA-035",
+      "status": "PARTIAL",
+      "scope": "Сопоставлены текущий snapshot, отказ 409, потерянный ответ, один эффект и очистка Blob/чтения/Voice в принятых сценариях. Тест lease/mic и прежний барьер планирования snapshot остаются отдельными проверками."
+    },
+    {
+      "id": "UI-041",
+      "status": "PASS",
+      "scope": "Свежий Chromium с ограничением third-party cookies, очистка URL до запросов, credentials omit, bearer в памяти и отдельный серверный grant в новой вкладке."
+    }
+  ],
+  "remaining": [
+    {
+      "cases": [
+        "A14",
+        "E02",
+        "E03"
+      ],
+      "owners": [
+        "MB4-083",
+        "MB4-119",
+        "MB4-072"
+      ],
+      "status": "OUTSIDE_STAGE",
+      "reason": "Положительная штатная scoped проекция archive/purge/session/mark-read. Кабинетные GET/POST отклоняются 403 у AppModule; браузерный HTTP archive outcome 404. Точные маршруты в authority evidence."
+    },
+    {
+      "cases": [
+        "A14",
+        "E02",
+        "E09"
+      ],
+      "owners": [
+        "MB4-077",
+        "MB4-064"
+      ],
+      "status": "OUTSIDE_STAGE",
+      "reason": "Активная доступность и входы Calls/Call Media. Текущий результат Telegram Call History покрывает чтение сохранённых звонков."
+    },
+    {
+      "cases": [
+        "A14",
+        "E09",
+        "E10"
+      ],
+      "owners": [
+        "MB4-084",
+        "MB4-064"
+      ],
+      "status": "OUTSIDE_STAGE",
+      "reason": "Полный владеющий gateway, scoped tickets/lease, микрофон и Call Media; HTTPS-прогон этого этапа покрывает указанную границу launch/read."
+    },
+    {
+      "cases": [
+        "A14",
+        "QA-035"
+      ],
+      "owners": [
+        "MB4-060",
+        "MB4-119"
+      ],
+      "status": "FIXTURE_BOUNDARY",
+      "reason": "В отдельном HTTP-профиле Voice Send GET /api/v1/messages/outgoing-outcome вернул 404 и effect=0. Вход для положительного Send требует согласия канала через кабинет; принятый Voice по исходному ключу относится к подготовке."
+    },
+    {
+      "cases": [
+        "E09"
+      ],
+      "owners": [
+        "владелец"
+      ],
+      "status": "DEFERRED",
+      "reason": "Реальные провайдеры, аккаунты, данные и двусторонний звук."
+    }
+  ],
+  "acceptance": "Серверный этап по действующим маршрутам принят. Полная карточка сохраняет A14 и перечисленные открытые критерии из Done when."
+}

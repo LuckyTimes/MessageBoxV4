@@ -10,6 +10,7 @@ import {
 import type { TransactionRunner } from '#platform/database/transaction-runner';
 import type { TransactionScope } from '#platform/database/transaction-scope';
 import type { TenantDatabase } from '#platform/database/transaction';
+import { FullSubscription } from '../application/cabinet-realtime-subscriptions.js';
 import { RealtimeControlSessions, type RealtimeSubscriptions } from '../application/realtime.js';
 import {
   MessagingRealtimeJournal,
@@ -90,6 +91,8 @@ export class LocalRealtimeControlSessions extends RealtimeControlSessions {
   }
 
   async verify(headers: LocalMutationHeaders): Promise<RealtimeCabinetSession> {
+    if ('cabinet' in headers && headers.cabinet instanceof FullSubscription)
+      return headers.cabinet.verify(this.transactions);
     const transport = Object.freeze({ ...headers });
     const intent = await this.mutations.prepare(transport);
     try {
@@ -186,24 +189,35 @@ export class ProcessRealtimeWorkerSource
   ): RealtimeWorkerGrant {
     const withCurrent = <T>(work: CurrentWork<T>) =>
       this.withCurrent({ handle, proof }, work, { requireLive, retire });
-    const confirmCurrent = () => withCurrent(() => Promise.resolve());
+    const checkpoint = () => withCurrent(() => Promise.resolve());
     return Object.freeze({
       handle,
       expiresAt,
-      confirmCurrent,
+      // Observation validates history. Fence the live scope around broker I/O without
+      // holding a second page read against the cabinet snapshot triggered by the hint.
+      checkpoint,
       withCurrent,
       observe: async () => {
-        await confirmCurrent();
+        await checkpoint();
         try {
-          const observation = await this.subscriptions.observe(handle);
-          await confirmCurrent();
+          const observation = await this.subscriptions.observe(handle, 'require');
+          await checkpoint();
           return workerObservation(observation);
         } catch (error: unknown) {
           if (isRealtimeDenial(error)) retire();
           throw error;
         }
       },
-      checkpoint: confirmCurrent,
+      confirmCurrent: async () => {
+        requireLive();
+        try {
+          await this.subscriptions.confirm(handle, proof, this.states, requireLive);
+          requireLive();
+        } catch (error: unknown) {
+          if (isRealtimeDenial(error)) retire();
+          throw error;
+        }
+      },
     });
   }
   private async withCurrent<T>(

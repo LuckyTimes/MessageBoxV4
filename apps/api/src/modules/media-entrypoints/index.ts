@@ -30,5 +30,31 @@ export {
 } from './application/community-open-authority.js';
 
 export { mediaDeliveryLocks } from './application/media-delivery.js';
-export { setMediaDeliveryPrivacyHeaders } from './presentation/media-delivery.controller.js';
+export {
+  CabinetMediaDeliveryHttp,
+  MediaDeliveryController,
+  setMediaDeliveryPrivacyHeaders,
+} from './presentation/media-delivery.controller.js';
 export { sendMediaDelivery } from './presentation/media-delivery-response.js';
+
+export {
+  ScopedVoiceRecordings,
+  type ScopedVoiceSelection,
+} from './application/scoped-voice-recordings.js';
+export { PrivateRichContent } from './application/private-rich-content.js';
+export type {
+  CurrentRichContentAdmission,
+  PrivateResource,
+  PrivateResourceMethod,
+} from './application/private-rich-content-admission.js';
+export {
+  privateResourceInput,
+  canonicalPrivateResource,
+  servePrivateResource,
+} from './presentation/private-rich-content.controller.js';
+export { ScopedCommunityTree } from './application/scoped-community-tree.js';
+export {
+  DurablePrepareVoiceRecording,
+  type VoiceDurableInput,
+} from './application/voice-recording-durable.js';
+export { voiceRecordingResponse } from './application/voice-recording-response.js';

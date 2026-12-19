@@ -1,0 +1,97 @@
+{
+  "task": "MB4-070",
+  "stage": "Восстановление двух чтений Inbox после временного конфликта",
+  "recordedAt": "2026-12-12T18:56:45.789383+00:00",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "author": "Координатор, техническое решение в делегированной области",
+  "authority": {
+    "path": "prog/memory/plans/0067-messagebox-v4/execution-run/admissions/owner-astra-five-synthetic-20261212.json",
+    "sha256": "b55e713590fba0d4b1fb7f2ae2672161c3941a85d49cb29cd813743ab0a69f2d"
+  },
+  "status": "SYNTHETIC_HANDOFF",
+  "scope": "В итоговом профиле published04 из MB4-038 при входе в кабинет произошли 21 отказ HTTP 409 на GET /subjects и 13 на GET /provider-accounts. Все отказы приходятся на эти два чтения. По существующим материалам и коду установить, как именно клиент обрабатывает подтверждённый TRANSACTION_BUSY в этих чтениях, и устранить потерю списка или каталога при кратком конфликте. Сохранить ограничения сервера. Предпочтителен ограниченный по времени и числу попыток механизм восстановления только безопасных чтений при точном временном отказе, с отменой и остановкой при смене scope, поколения, запроса, отзыве и размонтировании. Не делать лишних повторов там, где уже есть соответствующее восстановление. Не повторять мутации, прочие ошибки и конфликты ревизии или курсора. Не скрывать окончательный отказ. Не менять полномочия, ручное обновление, контракты, фильтры, порядок или busy-индикацию. Сохранена прежняя приёмка остального Inbox. Писать только в model/use-state.ts, ui/View.spec.tsx и перечисленные в details.writeCandidates дополнительные файлы восстановления, если они нужны. Файлы запросов и роутер у MB4-085. Без изменения общих модулей, сервера и файлов MB4-085. Подготовить сценарии восстановления и остановки. Запустить только проверку типов и линтер фронтенда через Make/Docker. Новые runtime и UI проверки запрещены. Указать ограничения устранения 409 на стороне клиента. Передать MB4-080 актуальные материалы.",
+  "priorTask": {
+    "path": "prog/memory/plans/0067-messagebox-v4/tasks/MB4-070.md",
+    "sha256": "e4d9b9d054ca0955cdb2a3c3541563627947284acb93552ca4d14fca24c1d91b"
+  },
+  "receiptInputs": [
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-070-synthetic-acceptance-current-20261128.json",
+      "sha256": "7a14a967c934dc8eb3b9485ef18cfe09b89ea8d8bed581dbcf37227965ad2782"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-053-orca-20261212-cb1ed96ccf72.json",
+      "sha256": "cb1ed96ccf72de4f3815c6ef4203881722060a3f997e0db772d86eecd7cfbf5e"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-079-orca-20261212-4d28b56d594f.json",
+      "sha256": "4d28b56d594f1b4375ce305adeb0179965875b4a03c431a0d4090887cacfc2a6"
+    }
+  ],
+  "currentInputs": [
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-038/lock-1212/published04-summary.json",
+      "sha256": "cb80a34b18f2195781242d8aeca3022573f3112c0a761134f6a673899480054a"
+    },
+    {
+      "path": "prog/apps/web/src/features/inbox-ui/api/requests.ts",
+      "sha256": "35bf6f167ae2f127b8e7d17ced6cfe53b95cbf30826d721a0c076c03ea4a8081"
+    },
+    {
+      "path": "prog/apps/web/src/features/inbox-ui/model/use-state.ts",
+      "sha256": "4f517aafd0def82213f9900a7e5f811404351e222f539208358747d2f0ca5474"
+    },
+    {
+      "path": "prog/apps/web/src/features/inbox-ui/ui/View.spec.tsx",
+      "sha256": "d7a2e01a2b931b6131e9c90b0a1e0c7672d416a6f9dc9fda81b38738f86eaeed"
+    },
+    {
+      "path": "prog/apps/web/src/shared/api/http-client.ts",
+      "sha256": "938bdea47bb91ea3c081330677f0f1bfb8e8d296f9c4a3de07b42bc792a3f674"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/decision-records/parity-decisions.md",
+      "sha256": "c85fb6bef15e108877e4064d01846e1378a76c50e6a590dfd90b10f0c88849a3"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/decision-records/provider-support.md",
+      "sha256": "bf26ab5ff4f4e8089a25288078176fba055e65bc507935cd2e72614a8856e8e9"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/admissions/owner-front-code-20261212.json",
+      "sha256": "a0817e7463932e013627f33769ac31a52cb47107f815eb08bca6dffb942e3e44"
+    }
+  ],
+  "waitingFor": [],
+  "live": false,
+  "details": {
+    "originalWriteScope": [
+      "apps/web/src/features/inbox-ui/index.ts",
+      "apps/web/src/features/inbox-ui/ui/View.tsx",
+      "apps/web/src/features/inbox-ui/ui/View.module.css",
+      "apps/web/src/features/inbox-ui/model/use-state.ts",
+      "apps/web/src/features/inbox-ui/api/requests.ts",
+      "apps/web/src/features/inbox-ui/ui/View.spec.tsx",
+      "apps/web/src/pages/inbox-ui/index.ts",
+      "apps/web/src/pages/inbox-ui/Page.tsx",
+      "apps/web/src/app/router.tsx"
+    ],
+    "writeCandidates": [
+      "prog/apps/web/src/features/inbox-ui/model/read-recovery.spec.ts",
+      "prog/apps/web/src/features/inbox-ui/model/read-recovery.ts"
+    ],
+    "previouslyAccepted": {
+      "path": "execution-run/results/MB4-070-synthetic-acceptance-current-20261128.json",
+      "sha256": "7a14a967c934dc8eb3b9485ef18cfe09b89ea8d8bed581dbcf37227965ad2782"
+    },
+    "verificationWindow": {
+      "path": "execution-run/admissions/owner-front-code-20261212.json",
+      "sha256": "a0817e7463932e013627f33769ac31a52cb47107f815eb08bca6dffb942e3e44"
+    },
+    "previousInputFor085": {
+      "path": "execution-run/results/MB4-070-inbox-page-stage-b-20261128.json",
+      "sha256": "02ce44e64d786724bccd6eae244aebb1c95d2e5e96860cbc71adbcb2921e2410"
+    }
+  }
+}

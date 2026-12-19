@@ -3,6 +3,30 @@ import { DatabaseUnavailableError, TransactionRunner } from './transaction-runne
 import type { LockPlan, TransactionScope, TrustedTenantBinding } from './transaction-scope.js';
 import { ScopeRegistry } from './transaction.js';
 
+export type RuntimeControllerOperation = 'native-runtime:open' | 'native-runtime:require';
+export type RuntimeControllerBinding = TrustedTenantBinding &
+  Readonly<{
+    accountId: string;
+    operationId: RuntimeControllerOperation;
+  }>;
+export interface RuntimeControllerVerifier {
+  binding(proof: unknown): RuntimeControllerBinding | undefined;
+  revalidate(proof: unknown): Promise<void>;
+}
+export function runtimeControllerLocks(binding: RuntimeControllerBinding): LockPlan {
+  const { tenantId, accountId } = binding;
+  return [
+    { rank: 10, namespace: 'tenant-authority', tenantId, resourceId: tenantId, mode: 'exclusive' },
+    {
+      rank: 20,
+      namespace: 'connections-account',
+      tenantId,
+      resourceId: accountId,
+      mode: 'exclusive',
+    },
+  ];
+}
+
 export type NativeAccountServicePrincipal = Readonly<{
   kind: 'native_account_service';
   purpose: 'native_account_inbound';

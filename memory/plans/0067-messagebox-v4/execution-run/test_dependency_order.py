@@ -2,7 +2,7 @@
 import unittest
 from argparse import Namespace
 
-from coordinator import dispatch_order, transition
+from coordinator import dispatch_order, start_blocker, transition
 
 
 class DispatchOrderTest(unittest.TestCase):
@@ -25,6 +25,26 @@ class DispatchOrderTest(unittest.TestCase):
         tasks["producer"]["status"] = "done"
         self.assertEqual(dispatch_order(registry, queue, tasks)["next"], ["consumer", "independent"])
 
+
+    def test_accepted_artifact_releases_only_the_consumer_with_that_gate(self):
+        execution = {"authorized": True, "implementationAuthorized": True}
+        rows = [
+            {"id": "producer", "status": "blocked", "dependencies": [],
+             "execution": {**execution, "artifactReadyForDownstream": True,
+                           "artifactReadinessEvidence": {"path": "admissions/proof.json", "sha256": "a" * 64}}},
+            {"id": "ui", "status": "planned", "dependencies": ["producer"],
+             "execution": {**execution, "dependencyGates": {"producer": "artifact_ready"}}},
+            {"id": "release", "status": "planned", "dependencies": ["producer"],
+             "execution": execution},
+        ]
+        tasks = {row["id"]: row for row in rows}
+        registry = {"meta": {"implementationAuthorized": True}, "tasks": rows}
+        queue = {"maxConcurrent": 1, "tasks": [{"id": row["id"]} for row in rows]}
+
+        self.assertEqual(dispatch_order(registry, queue, tasks)["next"], ["ui"])
+        self.assertIsNone(start_blocker(tasks["ui"], registry, queue, tasks))
+        self.assertEqual(start_blocker(tasks["release"], registry, queue, tasks),
+                         "Unresolved dependencies: producer")
 
     def test_pair_that_releases_a_whole_card_precedes_a_high_fanout_branch(self):
         def task(key, deps=(), status="planned", authorized=True):

@@ -1,5 +1,5 @@
 import { NativeAccountServiceAdmission } from '#platform/database/native-account-service';
-import { prepareInboundBootstrap } from './provider-inbound-bootstrap.js';
+import { AssignedProviderJournals, prepareInboundBootstrap } from './provider-inbound-bootstrap.js';
 import { randomUUID } from 'node:crypto';
 import { Injectable } from '@nestjs/common';
 import { TransactionRunner } from '#platform/database/transaction-runner';
@@ -8,6 +8,7 @@ import { WorkspaceFacade } from '#modules/workspaces';
 import {
   InboundServiceProof,
   ProviderInboundSourceFacade,
+  ProviderInboundSourceRegistration,
   type InboundServicePrincipal,
   type NativeInboundSource,
   type NativeInboundSourceIssuer,
@@ -53,7 +54,7 @@ export class CurrentProviderInboundSource extends ProviderInboundSourceFacade {
       {
         prepare: (reference: object) => {
           this.sealed = true;
-          const route = captureSourceSnapshot(owner.source.resolve(reference));
+          const route = owner.source.resolve(reference);
           return prepareInboundBootstrap({
             route,
             current: (scope) => this.current(scope, owner, reference),
@@ -188,3 +189,10 @@ export class CurrentProviderInboundSource extends ProviderInboundSourceFacade {
     return proof;
   }
 }
+
+export const inboundSourceProviders = [
+  AssignedProviderJournals,
+  CurrentProviderInboundSource,
+  { provide: ProviderInboundSourceFacade, useExisting: CurrentProviderInboundSource },
+  { provide: ProviderInboundSourceRegistration, useExisting: CurrentProviderInboundSource },
+];

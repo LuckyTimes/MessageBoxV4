@@ -1,0 +1,323 @@
+{
+  "task": "MB4-118",
+  "status": "done",
+  "executorOutcome": "DONE",
+  "taskDone": true,
+  "recordedAt": "2026-12-05T10:47:13.719453+00:00",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "progCwd": "/home/vladimir/Documents/MessageBoxV4+/prog",
+  "receiptPath": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-118/receipt.json",
+  "gitHead": "650b7b3c1634d75040f141d16178dd0c9e25e6ac",
+  "gitBranch": "feat/ui-functional-reaudit-2026-11-03",
+  "publication": "Applied in the shared local PROG checkout. The five source files are untracked at this Git HEAD, so the exact tested bytes are identified by their SHA-256 values and the reverse-checked patch.",
+  "terminal": "term_9ebe1c6e-9e3d-401f-9b06-c17561e94970",
+  "playbookV31": "Absent in the project root and in prog.",
+  "card": {
+    "path": "prog/memory/plans/0067-messagebox-v4/tasks/MB4-118.md",
+    "absolutePath": "/home/vladimir/Documents/MessageBoxV4+/prog/memory/plans/0067-messagebox-v4/tasks/MB4-118.md",
+    "sha256": "c3a00194c1e2f103fd19596de0855263121cee78e0a53f881ab013fbca7828ba"
+  },
+  "dependencies": {
+    "MB4-052": {
+      "status": "done",
+      "evidence": {
+        "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-052-audit-legacy-fields-published-20261201.json",
+        "absolutePath": "/home/vladimir/Documents/MessageBoxV4+/prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-052-audit-legacy-fields-published-20261201.json",
+        "sha256": "1c3a8509a596ee172bb27d2f4dcf15e1813d7f5bfca039161183e956f714a09f"
+      }
+    },
+    "MB4-102": {
+      "status": "done",
+      "evidence": {
+        "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-102-run_5df35875a275-5fd0225b.json",
+        "absolutePath": "/home/vladimir/Documents/MessageBoxV4+/prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-102-run_5df35875a275-5fd0225b.json",
+        "sha256": "47e99f2e73dcf6a5a55ffea9e56d73b139a84bd2be55a1c55c2c93b614655c36"
+      }
+    }
+  },
+  "inputMB4078": {
+    "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-078-full-account-auth-diagnostics-20261202.json",
+    "absolutePath": "/home/vladimir/Documents/MessageBoxV4+/prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-078-full-account-auth-diagnostics-20261202.json",
+    "sha256": "1bcfa62e42645b755f606c0e9dad615c429cd20871de4d979df82d47007bbbad"
+  },
+  "traceability": [
+    "FR-004",
+    "FR-022",
+    "QA-025",
+    "UI-036"
+  ],
+  "criteria": {
+    "healthReadback": {
+      "status": "PASS",
+      "request": "GET /api/v1/provider-accounts/:accountId/health",
+      "providers": [
+        "telegram",
+        "whatsapp",
+        "max"
+      ],
+      "observations": 41,
+      "readinessCounts": {
+        "ready": 9,
+        "unavailable": 6,
+        "unknown": 26
+      },
+      "connectedValues": [
+        false,
+        true
+      ],
+      "cacheControl": "no-store"
+    },
+    "bindingAndStaleReports": {
+      "status": "PASS",
+      "binding": [
+        "tenantId",
+        "accountId",
+        "provider",
+        "connectorId",
+        "companyId",
+        "nativeAccountId",
+        "profile",
+        "accountGeneration",
+        "configVersion",
+        "resourceRevision",
+        "connectorSelectionVersion",
+        "runtimeEpoch"
+      ],
+      "runtimeEpochAuthority": "SHA-256 of the entire runtime-authority allocation as its canonical parsed JSON line, verified against the current owner inventory before and after the sample read.",
+      "freshnessMsExclusive": 15000,
+      "verified": [
+        "same-account epoch rotation rejects the old sample",
+        "same-account generation advance rejects the old sample",
+        "renewed allocation restores ready",
+        "expired and future samples return unknown",
+        "revoked and foreign assignments return unknown",
+        "invalid JSON shape, unsafe permissions and symlink samples return unknown"
+      ]
+    },
+    "publishedBytes": {
+      "status": "PASS",
+      "manifest": {
+        "path": "prog/.cache/messagebox-v4/MB4-118/published.sha256",
+        "absolutePath": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-118/published.sha256",
+        "sha256": "68ff665249b8829c54b80a15b97f0c9f10a921b479ae7468f572d75674e3b0f9"
+      },
+      "patch": {
+        "path": "prog/.cache/messagebox-v4/MB4-118/MB4-118.patch",
+        "absolutePath": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-118/MB4-118.patch",
+        "sha256": "b37774e4a5795731d2bbe5186e32e1e4e0660c41b31c742ec90ac1b6bcadff2f"
+      }
+    }
+  },
+  "verifiedPaths": [
+    {
+      "path": "prog/apps/api/src/modules/connections/infrastructure/connector-operations-adapter.ts",
+      "absolutePath": "/home/vladimir/Documents/MessageBoxV4+/prog/apps/api/src/modules/connections/infrastructure/connector-operations-adapter.ts",
+      "sha256": "7640d25b7d99abd7f2744b389b8e0f390aa99e06f8d1257ee58f722cfab3ab30"
+    },
+    {
+      "path": "prog/apps/api/src/modules/connections/infrastructure/connector-runtime-health-source.ts",
+      "absolutePath": "/home/vladimir/Documents/MessageBoxV4+/prog/apps/api/src/modules/connections/infrastructure/connector-runtime-health-source.ts",
+      "sha256": "7b890ca59c82ead4c3a8a08827eb867602542a2ee3650823f4b7921a94f2c939"
+    },
+    {
+      "path": "prog/apps/api/src/modules/connections/infrastructure/platform-connector.providers.ts",
+      "absolutePath": "/home/vladimir/Documents/MessageBoxV4+/prog/apps/api/src/modules/connections/infrastructure/platform-connector.providers.ts",
+      "sha256": "d5aac01fa408030eaf8684cc5c0dc612ac9fb82957b19bfe3b1cf1765bafcff9"
+    },
+    {
+      "path": "prog/apps/api/src/modules/connections/infrastructure/platform-runtime-inventory.ts",
+      "absolutePath": "/home/vladimir/Documents/MessageBoxV4+/prog/apps/api/src/modules/connections/infrastructure/platform-runtime-inventory.ts",
+      "sha256": "9bf70556c68b0ee3ca1a1f06fc39e117c16245c1bd9a7305aabf37614a50d5ba"
+    },
+    {
+      "path": "prog/docker/providers/runtime-controller.sh",
+      "absolutePath": "/home/vladimir/Documents/MessageBoxV4+/prog/docker/providers/runtime-controller.sh",
+      "sha256": "c8fa973c22828476f6cd626837e59399c289191c716fdd9b0979ffda8fcbb071"
+    }
+  ],
+  "verification": [
+    {
+      "command": "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && hostname && pwd'",
+      "exitCode": 255,
+      "result": "Bad owner or permissions on /etc/ssh/ssh_config.d/20-systemd-ssh-proxy.conf"
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && hostname && pwd'",
+      "exitCode": 0,
+      "result": [
+        "vladimir-CompName",
+        "/home/vladimir/Documents/MessageBoxV4+"
+      ]
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && cd prog && make SHELL=/bin/sh check > .cache/messagebox-v4/MB4-118/make-check.log 2>&1'",
+      "exitCode": 2,
+      "result": "First lint flagged matcher complexity. Split the exact identity and revision checks.",
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-118/make-check.log",
+        "absolutePath": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-118/make-check.log",
+        "sha256": "2ff4194fede8b8b3eb88df0a48328dccda99154888d1d88db72257f72224f7c2"
+      },
+      "evidence": []
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh prog/.cache/messagebox-v4/MB4-118/verify-http.sh http-01 > prog/.cache/messagebox-v4/MB4-118/http-01.log 2>&1'",
+      "exitCode": 2,
+      "result": "Initial 3/3 behavioral suites discarded by the provenance gate because source was edited during the run.",
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-118/http-01.log",
+        "absolutePath": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-118/http-01.log",
+        "sha256": "fcc4b148c2495c7b89c164bdf9071884655468a963b38418900182a545e6cee3"
+      },
+      "evidence": [
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-118/http-01/cache/messagebox-v4/MB4-118/mb4118-http-01/summary.json",
+          "absolutePath": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-118/http-01/cache/messagebox-v4/MB4-118/mb4118-http-01/summary.json",
+          "sha256": "26c6629ed1888ea61fbd941157b1533e1fee4d38a1e633605eb8c02f7617039f"
+        }
+      ]
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && cd prog && make SHELL=/bin/sh check > .cache/messagebox-v4/MB4-118/make-check-final.log 2>&1'",
+      "exitCode": 0,
+      "result": "Migration typecheck, workspace typecheck and lint passed. Compose reported pre-existing orphan fixture containers in its shared project.",
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-118/make-check-final.log",
+        "absolutePath": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-118/make-check-final.log",
+        "sha256": "4aea3c244107a6923f1fff7020e2c1841df73819b5eda416823e76d8584dfea4"
+      },
+      "evidence": []
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && cd prog && make SHELL=/bin/sh test F=docker/providers/runtime-controller.spec.ts TASK_ID=MB4-118 RUN_ID=mb4118-controller-02 SEED=MB4-D10-1 > .cache/messagebox-v4/MB4-118/controller-02.log 2>&1'",
+      "exitCode": 0,
+      "result": "12/12 existing controller subprocess cases, source hashes stable.",
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-118/controller-02.log",
+        "absolutePath": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-118/controller-02.log",
+        "sha256": "c86fbb2314a33608cc647d039d2cf204177457847b10227bd442a11c5817251f"
+      },
+      "evidence": [
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-118/mb4118-controller-02/summary.json",
+          "absolutePath": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-118/mb4118-controller-02/summary.json",
+          "sha256": "f86b9e15f5094c87ae9f4e0100ce400e988d05fad762a96ca7656bedb2477c07"
+        }
+      ]
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh prog/.cache/messagebox-v4/MB4-118/verify-http.sh http-02 > prog/.cache/messagebox-v4/MB4-118/http-02.log 2>&1'",
+      "exitCode": 0,
+      "result": "Isolated PostgreSQL 18.6, migration batch 134_001. Stock application DI and real routes on synthetic data. 3/3 new suites with 41 HTTP observations, 15/15 existing connector diagnostics tests, source hashes stable, isolated resources removed.",
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-118/http-02.log",
+        "absolutePath": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-118/http-02.log",
+        "sha256": "c9a34ad06b6d0735ddbe0b8969beee1ed5c696ea380a84cefadfe5afde3182fb"
+      },
+      "evidence": [
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-118/http-02/cache/messagebox-v4/MB4-118/mb4118-http-02/summary.json",
+          "absolutePath": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-118/http-02/cache/messagebox-v4/MB4-118/mb4118-http-02/summary.json",
+          "sha256": "500a6d65aafc42fabcae4fc6d6cdbf061af006791b4d84d05c8732e55f9114bc"
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-118/http-02/cache/messagebox-v4/MB4-118/mb4118-http-02-existing/summary.json",
+          "absolutePath": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-118/http-02/cache/messagebox-v4/MB4-118/mb4118-http-02-existing/summary.json",
+          "sha256": "13babc927f8e6aafde57d0d9a595058d9fc1ec8d26dbbe6a566d40cbebd55328"
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-118/http-02/owner/http-results.json",
+          "absolutePath": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-118/http-02/owner/http-results.json",
+          "sha256": "8117590fbb6a39cbd02a6a5662fe32dd1b5b00e234163d0dabf255f3271211ab"
+        }
+      ]
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -f prog/.cache/messagebox-v4/MB4-118/native.mk SHELL=/bin/sh verify RUN_ID=native-05 > prog/.cache/messagebox-v4/MB4-118/native-05.log 2>&1'",
+      "exitCode": 0,
+      "result": "Pinned WhatsApp SDK with no network or mapped ports. Real Docker inspect produced healthy and the stock assigned fence confirmed stopped. Published readiness ready and unavailable for the same fixture binding. All fixture containers and volumes removed.",
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-118/native-05.log",
+        "absolutePath": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-118/native-05.log",
+        "sha256": "e78f8aab67c4cdd1b539842368e41b15272b10ae4f471128e32a0833a19839a6"
+      },
+      "evidence": [
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-118/native-05/ready.json",
+          "absolutePath": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-118/native-05/ready.json",
+          "sha256": "0a1ff2f1cf2a97037331cb5ae9ca96d8685a816487a186f673c2d3848e1dee82"
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-118/native-05/unavailable.json",
+          "absolutePath": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-118/native-05/unavailable.json",
+          "sha256": "5c171202676710ce84dc7017a5400c53ff4c2a08e713e63a5f2f78619cda29bc"
+        }
+      ]
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && cd prog && d=.cache/messagebox-v4/MB4-118 && ( git apply --reverse --check \"$d/MB4-118.patch\" && sha256sum -c \"$d/published.sha256\" && /bin/sh -n docker/providers/runtime-controller.sh ) > \"$d/self-review.log\" 2>&1'",
+      "exitCode": 0,
+      "result": "Five exact scoped files, valid POSIX shell and a reversible patch tested against the published bytes.",
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-118/self-review.log",
+        "absolutePath": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-118/self-review.log",
+        "sha256": "c68dc056435edf54211863a2f51a884dace91faa43af4bd213db8d897b1e7233"
+      },
+      "evidence": [
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-118/MB4-118.patch",
+          "absolutePath": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-118/MB4-118.patch",
+          "sha256": "b37774e4a5795731d2bbe5186e32e1e4e0660c41b31c742ec90ac1b6bcadff2f"
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-118/published.sha256",
+          "absolutePath": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-118/published.sha256",
+          "sha256": "68ff665249b8829c54b80a15b97f0c9f10a921b479ae7468f572d75674e3b0f9"
+        }
+      ]
+    }
+  ],
+  "verificationInputs": [
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-118/stand.yaml",
+      "absolutePath": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-118/stand.yaml",
+      "sha256": "ae6b68a55acc1d37193edcca6a3c6ab43c0bddf5029297bd02f5afad56bb1a92"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-118/verify-http.sh",
+      "absolutePath": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-118/verify-http.sh",
+      "sha256": "3dbf27fb81de2a8e6cb2f5fd4aac71ce863c8df80e76ba74c458b7fce89a7224"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-118/runtime-health-http.spec.ts",
+      "absolutePath": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-118/runtime-health-http.spec.ts",
+      "sha256": "d298e8b6fb863c911055774ed2ab1b1105c51da3021811c71ecb066634020ce0"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-118/native.mk",
+      "absolutePath": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-118/native.mk",
+      "sha256": "affa934832ac373bc02f502dd55017159971469e92a4f9938ee1cc023c43ea04"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-118/verify-native.sh",
+      "absolutePath": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-118/verify-native.sh",
+      "sha256": "0ed124a328bdbd33cb48d1c9ca02ed3ae34dc79e39808ad4c2ef2a58053bfb27"
+    }
+  ],
+  "reproduce": [
+    "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh prog/.cache/messagebox-v4/MB4-118/verify-http.sh http-repro-01'",
+    "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -f prog/.cache/messagebox-v4/MB4-118/native.mk SHELL=/bin/sh verify RUN_ID=native-repro-01'",
+    "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && cd prog && sha256sum -c .cache/messagebox-v4/MB4-118/published.sha256 && make SHELL=/bin/sh check'"
+  ],
+  "deploymentBinding": {
+    "setting": "MESSAGEBOX_RUNTIME_INVENTORY_FILE",
+    "controller": "Existing assigned runtime controller publishes private adjacent samples in the owner inventory directory. Start, restart, reconcile and stop should share the configured path.",
+    "api": "Set the existing variable to the same inventory as seen by the API. In a separate API container bind-mount the owner directory read-only so atomic replacements are visible.",
+    "lossOfObservability": "With an absent inventory, unknown state, or lost writer the last sample expires after 15 seconds. A configured successful assigned stop replaces ready with a fresh unavailable observation."
+  },
+  "verificationBoundary": "The stock HTTP matrix uses synthetic Docker-state fixtures for all three providers and the published shell writer. The pinned WhatsApp SDK additionally exercises real Docker health and the stock assigned stop fence on an isolated network-none fixture. Telegram and MAX use synthetic runtime observations in this card.",
+  "ownerChecks": "Real credentials, live provider connections, production and cutover are deferred to the owner under the execution brief.",
+  "blockers": [],
+  "artifactReadyForDownstream": true
+}

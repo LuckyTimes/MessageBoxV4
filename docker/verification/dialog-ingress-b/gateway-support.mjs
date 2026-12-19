@@ -109,14 +109,22 @@ export async function seed(f, parentOrigin) {
   };
 }
 
-export async function launch(f, integration) {
+export async function launch(f, integration, purpose = 'dialog') {
   const now = Math.floor(Date.now() / 1000);
   const claims = {
     iss: config.issuer,
-    aud: config.dialogAudience,
+    aud: purpose === 'cabinet' ? config.cabinetAudience : config.dialogAudience,
     sub: 'opaque084',
     iat: now,
     exp: now + 240,
+    ...(purpose === 'cabinet'
+      ? {
+          purpose,
+          jti: randomUUID(),
+          external_session: randomUUID(),
+          integration_generation: integration.revision,
+        }
+      : {}),
   };
   const header = Buffer.from(JSON.stringify({ alg: 'RS256', kid: 'gateway', typ: 'JWT' })).toString(
     'base64url',
@@ -127,11 +135,11 @@ export async function launch(f, integration) {
   const response = await f.http(
     null,
     'POST',
-    'dialog-embed/launch',
+    purpose === 'cabinet' ? 'cabinet-sso/launch' : 'dialog-embed/launch',
     {
       assertion,
       parentOrigin: integration.parentOrigin,
-      subjectId: integration.subjectId,
+      ...(purpose === 'dialog' ? { subjectId: integration.subjectId } : {}),
     },
     { authorization: integration.authorization },
   );

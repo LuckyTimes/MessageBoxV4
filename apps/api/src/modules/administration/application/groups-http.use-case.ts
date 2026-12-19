@@ -1,5 +1,8 @@
+import { CabinetSsoFacade } from '#modules/integrations';
+import { AppConfig } from '#platform/config/app-config';
+import { adminRead, type AdminReadHeaders } from './tenant-admin-overview.use-case.js';
 import { randomUUID } from 'node:crypto';
-import { Injectable } from '@nestjs/common';
+import { Inject, Injectable } from '@nestjs/common';
 import { AccessFacade } from '#modules/access';
 import { AuditFacade } from '#modules/audit';
 import {
@@ -26,12 +29,16 @@ export class GroupsHttpCommands {
     scope: TransactionScope,
     proof: unknown,
     input: Readonly<{
+      kind?: 'full_iframe';
       command: ManageGroupsCommand;
       binding: TrustedTenantBinding;
       correlationId: string;
     }>,
   ): Promise<ManageGroupsResult> {
-    const context = await this.access.resolveCurrentContext(scope, { kind: 'local_cookie', proof });
+    const context = await this.access.resolveCurrentContext(scope, {
+      kind: input.kind ?? 'local_cookie',
+      proof,
+    });
     const result = await this.management.execute(scope, context, input.command);
     if (
       result.operation !== 'group_list' &&
@@ -62,17 +69,23 @@ export class GroupsHttpUseCase {
     private readonly runner: TransactionRunner,
     private readonly commands: GroupsHttpCommands,
   ) {}
+  @Inject(CabinetSsoFacade) private readonly cabinet: CabinetSsoFacade | null = null;
+  @Inject(AppConfig) private readonly config: AppConfig | null = null;
   async execute(
-    headers: LocalMutationHeaders,
+    headers: LocalMutationHeaders & AdminReadHeaders,
     command: ManageGroupsCommand,
     correlationId: string,
   ): Promise<ManageGroupsResult> {
     const snapshot = Object.freeze({ ...command });
     const read = snapshot.operation === 'group_list';
-    const proof = read
-      ? await this.cookies.verify(headers)
-      : await this.cookies.verifyMutation(headers);
-    const binding = this.authentication.resolve(proof);
+    const full =
+      headers.authorization !== undefined
+        ? await adminRead(headers, this.cabinet, this.config, !read)
+        : null;
+    const proof =
+      full?.proof ??
+      (read ? await this.cookies.verify(headers) : await this.cookies.verifyMutation(headers));
+    const binding = full?.binding ?? this.authentication.resolve(proof);
     return this.runner.run(
       {
         admission: proof,
@@ -87,7 +100,16 @@ export class GroupsHttpUseCase {
           },
         ],
       },
-      (scope) => this.commands.execute(scope, proof, { command: snapshot, binding, correlationId }),
+      async (scope) => {
+        const result = await this.commands.execute(scope, proof, {
+          command: snapshot,
+          binding,
+          correlationId,
+          ...(full && { kind: full.kind }),
+        });
+        await full?.revalidate(scope);
+        return result;
+      },
     );
   }
 }

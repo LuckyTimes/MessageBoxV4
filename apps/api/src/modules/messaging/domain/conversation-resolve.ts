@@ -29,6 +29,10 @@ export type ConversationResolveCapabilities = Readonly<{
   startConversation: boolean | null;
 }>;
 
+export type ObserveResolveCapabilities = (
+  signal: AbortSignal,
+) => Promise<ConversationResolveCapabilities | null>;
+
 export type ConversationResolveLookup = Readonly<{
   account: ConversationResolveAccount;
   route: ProviderDirectResolveRoute;
@@ -66,6 +70,11 @@ export abstract class ConversationResolveProvider {
     addressKind: ConversationResolveAddress['kind'],
     route: ProviderDirectResolveRoute,
   ): ConversationResolveCapabilities | null;
+  nativeAdmission?(
+    route: ProviderDirectResolveRoute,
+    kind: ConversationResolveAddress['kind'],
+  ): ObserveResolveCapabilities | undefined;
+
   /** A found observation carries direct identity and the account/epoch that produced it. */
   abstract lookup(input: ConversationResolveLookup): Promise<unknown>;
 }

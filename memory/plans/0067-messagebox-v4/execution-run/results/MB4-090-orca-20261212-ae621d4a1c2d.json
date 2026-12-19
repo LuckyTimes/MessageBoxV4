@@ -1,0 +1,1392 @@
+{
+  "task": "MB4-090",
+  "stage": "offline_source_to_target_document_matrix",
+  "status": "DONE",
+  "taskDone": true,
+  "stageOutcome": "PASS_LOCAL",
+  "recordedAt": "2026-12-12T00:43:58.931717+00:00",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "gitCwd": "/home/vladimir/Documents/MessageBoxV4+/prog",
+  "gitHead": "650b7b3c1634d75040f141d16178dd0c9e25e6ac",
+  "gitBranch": "feat/ui-functional-reaudit-2026-11-03",
+  "shell": "/bin/sh",
+  "login": false,
+  "requestedProfile": {
+    "model": "gpt-6.2-sol",
+    "reasoning": "max",
+    "actualAttestation": "not_available"
+  },
+  "playbookV31": {
+    "root": "absent",
+    "prog": "absent",
+    "applied": "prog/AGENTS.md and task-scoped PROG rules"
+  },
+  "sshHostProof": [
+    {
+      "command": "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && hostname && pwd'",
+      "exitCode": 255,
+      "stderr": "Bad owner or permissions on /etc/ssh/ssh_config.d/20-systemd-ssh-proxy.conf"
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && hostname && pwd'",
+      "exitCode": 0,
+      "stdout": "vladimir-CompName\n/home/vladimir/Documents/MessageBoxV4+\n"
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBox/worktrees/v3 && hostname && pwd'",
+      "exitCode": 0,
+      "stdout": "vladimir-CompName\n/home/vladimir/Documents/MessageBox/worktrees/v3\n"
+    }
+  ],
+  "acceptance": {
+    "authority": {
+      "path": "memory/plans/0067-messagebox-v4/execution-run/admissions/MB4-107-to-MB4-090-20261212.json",
+      "sha256": "b9a399d61122aceca5ac11a10db4e1b6ef47fd43bf8e67db6b8425a7d1939e71"
+    },
+    "documentMatrix": "complete_with_explicit_preserve_transform_or_quarantine",
+    "sourceCommit": "c5148946340d06c9549ea3a539daab723c88fad5",
+    "sourceMigrations": [
+      {
+        "number": "001",
+        "filename": "001.sql",
+        "path": "solutions/messagebox/service/migrations/001.sql",
+        "gitBlobSha1": "35484ef7f02d5e403e24d067b053a3fe0cbad892",
+        "sha256": "10860f98b425cac27bcf3720486896c707e13f007b7c5ca0730a7d6fc820b554",
+        "bytes": 8686,
+        "coverage": "pinned_ddl",
+        "observed": "Core schema, historical key replacement, send-attempt seed, cutoff and diagnostic backfill.",
+        "operationCount": 45
+      },
+      {
+        "number": "002",
+        "filename": "002_voice_messages.sql",
+        "path": "solutions/messagebox/service/migrations/002_voice_messages.sql",
+        "gitBlobSha1": "f889420e736fdd6187c40e60bd201179fb63763a",
+        "sha256": "41b6a46c043afb93c8035b0994441aa00f30c3ca159e5723ae9ebecf9243d86c",
+        "bytes": 223,
+        "coverage": "pinned_ddl",
+        "observed": "Attachment kind and nonnegative voice duration.",
+        "operationCount": 2
+      },
+      {
+        "number": "003",
+        "filename": "003_dialog_deletion.sql",
+        "path": "solutions/messagebox/service/migrations/003_dialog_deletion.sql",
+        "gitBlobSha1": "df1536c956806a6ec1856c9b64ee11fb2ee4c082",
+        "sha256": "58013dbd34c927f27fb7a6bf071b200927d5ba9c247dd3c736cbc8f7c51ec751",
+        "bytes": 1548,
+        "coverage": "pinned_ddl",
+        "observed": "Archive/generation, purge identities and cleanup; widen account-log operation CHECK.",
+        "operationCount": 7
+      },
+      {
+        "number": "004",
+        "filename": "004_session_events.sql",
+        "path": "solutions/messagebox/service/migrations/004_session_events.sql",
+        "gitBlobSha1": "d6072dd9f9629c4b7857df09f36a9d0a6ec3ccb1",
+        "sha256": "65912c85dfba20b1024aaa82086f9910f2db19af82f0f1093878c5b4915101a3",
+        "bytes": 625,
+        "coverage": "pinned_ddl",
+        "observed": "Nullable start/end initiators and session-event suppression; timeline indexes.",
+        "operationCount": 5
+      },
+      {
+        "number": "005",
+        "filename": "005.sql",
+        "path": "solutions/messagebox/service/migrations/005.sql",
+        "gitBlobSha1": "761d35a928360bb76345165c735ed15aa322beda",
+        "sha256": "34cd5861a2935d43fa5d6a1a1a0fc028aeeeeb9b7ca748ca8e1613748eaafb16",
+        "bytes": 6709,
+        "coverage": "pinned_ddl",
+        "observed": "Conditional group bootstrap, tenant keys, final non-null responsibility group, ACL functions and guards.",
+        "operationCount": 42
+      },
+      {
+        "number": "006",
+        "filename": "006_realtime.sql",
+        "path": "solutions/messagebox/service/migrations/006_realtime.sql",
+        "gitBlobSha1": "4c5dfb9d15f40b947a2dad897a92f0405a9548be",
+        "sha256": "08d33fe0162058abe140f052ad77022b41ad8c00ab55a54b3b95bb3685b0d85d",
+        "bytes": 4989,
+        "coverage": "pinned_ddl",
+        "observed": "Transactional invalidation queue, material-change/delete triggers and logout disconnect.",
+        "operationCount": 13
+      },
+      {
+        "number": "007",
+        "filename": "007_community.sql",
+        "path": "solutions/messagebox/service/migrations/007_community.sql",
+        "gitBlobSha1": "590ddc140897680fcd8c2e97fe4a682c095d6fc4",
+        "sha256": "b9d0d56729e2456d27342eece22522f4ed6b0d6fcb8d5b993888f7b4fde4a68a",
+        "bytes": 690,
+        "coverage": "pinned_ddl",
+        "observed": "Community hierarchy and one generation row per root.",
+        "operationCount": 2
+      },
+      {
+        "number": "008",
+        "filename": "008_wa_content.sql",
+        "path": "solutions/messagebox/service/migrations/008_wa_content.sql",
+        "gitBlobSha1": "299e910c1247ec324c170589bbede05f89827b1e",
+        "sha256": "8e5f77b3ca6f141b95421e27ad07002f0f3681d233a00f24cb9dc05d5396ba40",
+        "bytes": 1892,
+        "coverage": "pinned_ddl",
+        "observed": "Rich message content, expanded attachment kinds, story aliases/TTL/media/GC and upgrade guards.",
+        "operationCount": 14
+      },
+      {
+        "number": "009",
+        "filename": "009_max_parity.sql",
+        "path": "solutions/messagebox/service/migrations/009_max_parity.sql",
+        "gitBlobSha1": "b4c5ad803578fcc60c79d552dbd7a9f2b3101126",
+        "sha256": "5d6341bcd19861de509bb11a02bae5bd80ef6ca0a0255ebf826679103694bf83",
+        "bytes": 730,
+        "coverage": "pinned_ddl",
+        "observed": "MAX-compatible transport, stop retry, conversation kind, sender and media retry metadata.",
+        "operationCount": 10
+      },
+      {
+        "number": "010",
+        "filename": "010_calls.sql",
+        "path": "solutions/messagebox/service/migrations/010_calls.sql",
+        "gitBlobSha1": "597fb6b69e53fce97ee2e46dfe94c69778c34754",
+        "sha256": "ea23efe8331fbb418fb6b6610bf9ed0d589e0c6f73c63e7472934fe70739f343",
+        "bytes": 1056,
+        "coverage": "pinned_ddl",
+        "observed": "Live call authority, ticket metadata and active-session lookup.",
+        "operationCount": 2
+      },
+      {
+        "number": "011",
+        "filename": "011_embedded_dialog.sql",
+        "path": "solutions/messagebox/service/migrations/011_embedded_dialog.sql",
+        "gitBlobSha1": "e83f4f9ded6a7ab8938e5bb32e65d0d7da1388b1",
+        "sha256": "5ce22bbd1b66108e7beac18067ab5a82a4cabbd3736a86a09475e534e8ccba1e",
+        "bytes": 1751,
+        "coverage": "pinned_ddl",
+        "observed": "Integration configuration, identity mapping, launch origin and embedded bearer session.",
+        "operationCount": 4
+      },
+      {
+        "number": "012",
+        "filename": "012_embed_scope.sql",
+        "path": "solutions/messagebox/service/migrations/012_embed_scope.sql",
+        "gitBlobSha1": "5f9f075f9826b967ef47d2d9e2398f7f4e9348b9",
+        "sha256": "d7a15c4a7db1970abeac1ceb3252f75c8ac734c9d0ae87bfb25556c10ccfc01b",
+        "bytes": 126,
+        "coverage": "pinned_ddl",
+        "observed": "Positive embedded session scope revision.",
+        "operationCount": 1
+      },
+      {
+        "number": "013",
+        "filename": "013_embed_call_media.sql",
+        "path": "solutions/messagebox/service/migrations/013_embed_call_media.sql",
+        "gitBlobSha1": "6a7d700c8497e6fe8d6f798b340a26ec5428ca53",
+        "sha256": "7b296be40ba991658506b65b3e678b87515ac1e7f79b9b311bea9f66aed68f28",
+        "bytes": 444,
+        "coverage": "pinned_ddl",
+        "observed": "Cabinet/embed call discriminator, scope revision and media-ticket consumption.",
+        "operationCount": 3
+      },
+      {
+        "number": "014",
+        "filename": "014_message_reads.sql",
+        "path": "solutions/messagebox/service/migrations/014_message_reads.sql",
+        "gitBlobSha1": "c616f4f440f3c1f49996fa9ef70b47c9d7272be9",
+        "sha256": "6851fe993d0094f985a13b28521dbccc63e0ddfcd8ac421fc4fcce0882a9566e",
+        "bytes": 496,
+        "coverage": "pinned_ddl",
+        "observed": "Exact local read tuples and message lookup.",
+        "operationCount": 2
+      },
+      {
+        "number": "015",
+        "filename": "015_provider_receipts.sql",
+        "path": "solutions/messagebox/service/migrations/015_provider_receipts.sql",
+        "gitBlobSha1": "5c027840141c1db049b88c902d1406278bc7c299",
+        "sha256": "803797dcc7bfcb080f585d8410e2bc57c6696b824cf93aebb17840b82873eb3e",
+        "bytes": 348,
+        "coverage": "pinned_ddl",
+        "observed": "Bounded provider read watermark by account and external conversation.",
+        "operationCount": 1
+      },
+      {
+        "number": "016",
+        "filename": "016_call_history.sql",
+        "path": "solutions/messagebox/service/migrations/016_call_history.sql",
+        "gitBlobSha1": "89a646e7746a710491d6bd08d2d6480f846f5b15",
+        "sha256": "74f43db1cd5d413f37315257feeafc7f66638019994960460cf97509b2fc81a4",
+        "bytes": 5185,
+        "coverage": "pinned_ddl",
+        "observed": "Telegram call history, start/end stamps, tombstones, ACL and terminal guards.",
+        "operationCount": 13
+      }
+    ],
+    "sourceObjects": {
+      "columns": 339,
+      "constraints": 195,
+      "indexes": 15,
+      "triggers": 38,
+      "tables": 49,
+      "functions": 9,
+      "sequences": 2,
+      "operations": 166
+    },
+    "sourceSqlite": {
+      "rule": "Each listed source column, key and table remains with the owning unit as exact compatible SQLite state; SDK-private schema and actual journal mode are checked under separate preflight. Do not copy individual rows into business SQL or discard unknown stored state.",
+      "tables": 34,
+      "columns": 109,
+      "runtimeSdkStatus": "unknown_owner_preflight"
+    },
+    "targetSnapshot": {
+      "path": "apps/api/drizzle/meta/0107_snapshot.json",
+      "sha256": "1568883f21634ac12af608cb3eab10a761e76f520a15db1da152ee575a2996d8"
+    },
+    "targetJournal": {
+      "path": "apps/api/drizzle/meta/_journal.json",
+      "sha256": "d870c0098e652523ad06f75755e8475b200093f2966855f83f2e6e07e3aee9f7"
+    },
+    "targetMigrationCount": 108,
+    "targetMigrationTail": "0107_mb4_security_052_003",
+    "targetOriginAndReadback": {
+      "version": "120_001",
+      "snapshot": {
+        "path": "apps/api/drizzle/meta/0105_snapshot.json",
+        "sha256": "cc148fdd4ea2b4283e96a695a525cad50b94dc2b2f76d5fba7ec44532ef5cb6c"
+      },
+      "acceptance": "ORIGIN_120"
+    },
+    "fieldDispositions": {
+      "preserve": 157,
+      "preserve_evidence": 13,
+      "quarantine": 52,
+      "reject_authority": 62,
+      "transform": 55
+    },
+    "priorGatesRevisited": {
+      "SOURCE": {
+        "offlineResolution": "pinned_static_verified",
+        "owner": "MB4-091 and owner",
+        "rule": "Exact V3 001–016 Git blobs and audited first-party files are readable. The physical schema/search_path/owners/SDK internals and data remain release-preflight facts.",
+        "refs": [
+          "SOURCE_CATALOG"
+        ],
+        "originallyAffectedRows": [
+          "company",
+          "company:access_revision",
+          "app_user",
+          "auth_session",
+          "subject",
+          "contact",
+          "conversation",
+          "responsibility",
+          "message",
+          "attachment",
+          "work_group",
+          "user_group",
+          "account_group",
+          "user_send_account",
+          "subject_reply_account",
+          "group_transfer",
+          "account",
+          "connector_config",
+          "command",
+          "outbox",
+          "send_attempt",
+          "connector_event",
+          "connector_cursor",
+          "audit",
+          "account_log",
+          "login_attempt",
+          "api_cursor",
+          "account_log_cursor",
+          "schema_migration",
+          "subject:archive_generation",
+          "dialog_purge_boundary",
+          "purged_message_identity",
+          "document_cleanup",
+          "session_event_suppression",
+          "purged_call_identity",
+          "realtime_invalidation",
+          "realtime_client",
+          "realtime_observation",
+          "community_node",
+          "community_snapshot",
+          "contact_story",
+          "story_media",
+          "story_media_gc",
+          "dialog_integration",
+          "dialog_integration_mapping",
+          "dialog_embed_launch",
+          "dialog_embed_session",
+          "message_read",
+          "provider_read_watermark",
+          "call_session",
+          "call_history",
+          "files:documents",
+          "files:stories_avatars",
+          "files:secrets",
+          "provider:telegram",
+          "provider:whatsapp",
+          "provider:max",
+          "files:ipc"
+        ]
+      },
+      "042": {
+        "offlineResolution": "admitted_archive_and_purge_projection",
+        "owner": "Messaging / MB4-042/107/127, Media / MB4-058 and MB4-092",
+        "rule": "Current archive/generation, purge routes and identities, separate dispatch suppression, command and scoped Media cleanup accepted. Legacy standalone cleanup and per-session suppression require quarantine/equivalence; unknown MAX/WA creation order denies reopen.",
+        "refs": [
+          "ADMISSION_107",
+          "PURGE_042",
+          "REPLAY_127",
+          "CREATION_125"
+        ],
+        "originallyAffectedRows": [
+          "subject:archive_generation",
+          "dialog_purge_boundary",
+          "purged_message_identity",
+          "document_cleanup",
+          "session_event_suppression",
+          "purged_call_identity"
+        ]
+      },
+      "061": {
+        "offlineResolution": "admitted_story_projection",
+        "owner": "Media / MB4-061 and MB4-092",
+        "rule": "Current metadata, receipts and cleanup jobs support exact offline story facts. Unresolved auth/alias, unavailable bytes or path-only GC stay closed.",
+        "refs": [
+          "STORIES_061"
+        ],
+        "originallyAffectedRows": [
+          "contact_story",
+          "story_media",
+          "story_media_gc",
+          "files:stories_avatars"
+        ]
+      },
+      "062": {
+        "offlineResolution": "admitted_community_projection",
+        "owner": "Media / MB4-062/134, MB4-114 and owner",
+        "rule": "Current WA snapshot carries bounded topology, local generation and optional proved runtime epoch/native revision. A preserved V3 tree alone does not grant fresh joined access.",
+        "refs": [
+          "COMMUNITIES_062",
+          "COMMUNITIES_134"
+        ],
+        "originallyAffectedRows": [
+          "community_node",
+          "community_snapshot"
+        ]
+      },
+      "065": {
+        "offlineResolution": "admitted_telegram_history_projection",
+        "owner": "Messaging / MB4-065/106, MB4-092 and owner",
+        "rule": "Owning Telegram revision/snapshot/stamp/session/ACL carrier accepted, distinct from Calls authority. Unbound tombstones and missing historical revisions require closed evidence, with no manufactured WA/MAX history.",
+        "refs": [
+          "CALL_HISTORY_065",
+          "ADMISSION_107"
+        ],
+        "originallyAffectedRows": [
+          "purged_call_identity",
+          "call_history"
+        ]
+      },
+      "AUTH": {
+        "offlineResolution": "policy_resolved_default_fresh",
+        "owner": "Identity / MB4-025, Integrations / MB4-081 and owner",
+        "rule": "D03/D07: fresh controlled login and fresh launch by default. Same-origin compatibility has separate opt-in proof; new origin always reauthenticates, old browser sessions never establish embedding or live-call authority.",
+        "refs": [
+          "IDENTITY_025",
+          "INTEGRATIONS_081"
+        ],
+        "originallyAffectedRows": [
+          "auth_session",
+          "api_cursor",
+          "dialog_integration",
+          "dialog_embed_launch",
+          "dialog_embed_session",
+          "call_session"
+        ]
+      },
+      "DELIVERY": {
+        "offlineResolution": "admitted_j_projection_and_readback",
+        "owner": "Messaging / MB4-047/048/120, Connections and MB4-092",
+        "rule": "Current 120_001 pair and prior-key readback accepted; prior J apply/readback is synthetic on 078_001. Native dispatch provenance and full graph apply/replay, unsupported fields and exact old fixture repin remain downstream.",
+        "refs": [
+          "OUTBOX_047",
+          "INGEST_048",
+          "J_PROJECTION",
+          "J_APPLY",
+          "J_READBACK",
+          "ORIGIN_120"
+        ],
+        "originallyAffectedRows": [
+          "command",
+          "outbox",
+          "send_attempt",
+          "connector_event",
+          "connector_cursor",
+          "provider_read_watermark"
+        ]
+      },
+      "OWNER": {
+        "offlineResolution": "policy_resolved_no_implicit_owner",
+        "owner": "Workspaces / MB4-023, Identity / MB4-025 and owner",
+        "rule": "Company ID equality, tenant isolation, independent owner proof and role mapping are defined. Real identities and owner choice remain closed input.",
+        "refs": [
+          "WORKSPACE_023",
+          "IDENTITY_025"
+        ],
+        "originallyAffectedRows": [
+          "company",
+          "app_user"
+        ]
+      },
+      "RELEASE": {
+        "offlineResolution": "deferred_owner",
+        "owner": "Owner with MB4-012/091/092/093/094/103",
+        "rule": "Actual snapshot B, approved budgets and retention, writer fence, activation epoch, effect-free rollback proof, or post-effect reverse delta/forward recovery remain open.",
+        "refs": [
+          "MIGRATION_010"
+        ],
+        "originallyAffectedRows": [
+          "company",
+          "company:access_revision",
+          "app_user",
+          "auth_session",
+          "subject",
+          "contact",
+          "conversation",
+          "responsibility",
+          "message",
+          "attachment",
+          "work_group",
+          "user_group",
+          "account_group",
+          "user_send_account",
+          "subject_reply_account",
+          "group_transfer",
+          "account",
+          "connector_config",
+          "command",
+          "outbox",
+          "send_attempt",
+          "connector_event",
+          "connector_cursor",
+          "audit",
+          "account_log",
+          "login_attempt",
+          "api_cursor",
+          "account_log_cursor",
+          "schema_migration",
+          "subject:archive_generation",
+          "dialog_purge_boundary",
+          "purged_message_identity",
+          "document_cleanup",
+          "session_event_suppression",
+          "purged_call_identity",
+          "realtime_invalidation",
+          "realtime_client",
+          "realtime_observation",
+          "community_node",
+          "community_snapshot",
+          "contact_story",
+          "story_media",
+          "story_media_gc",
+          "dialog_integration",
+          "dialog_integration_mapping",
+          "dialog_embed_launch",
+          "dialog_embed_session",
+          "message_read",
+          "provider_read_watermark",
+          "call_session",
+          "call_history",
+          "files:documents",
+          "files:stories_avatars",
+          "files:secrets",
+          "provider:telegram",
+          "provider:whatsapp",
+          "provider:max",
+          "files:ipc"
+        ]
+      },
+      "LEGACY_FIELDS": {
+        "offlineResolution": "explicit_compatibility_and_quarantine",
+        "owner": "Identity, Access, Audit, Connections, Media, Messaging and MB4-092",
+        "rule": "Current diagnostic carrier accepts compatible account log rows. General audit, unsupported attachment/provider fields, exact source throttle, historical transfers and unproven native account facts have named closed routes and owners.",
+        "refs": [
+          "DIAGNOSTICS_052",
+          "ACCESS_028"
+        ],
+        "originallyAffectedRows": [
+          "app_user",
+          "subject",
+          "attachment",
+          "work_group",
+          "user_send_account",
+          "subject_reply_account",
+          "group_transfer",
+          "account",
+          "connector_config",
+          "audit",
+          "account_log",
+          "login_attempt",
+          "account_log_cursor"
+        ]
+      },
+      "REALTIME": {
+        "offlineResolution": "current_carriers_with_pending_obligation",
+        "owner": "Realtime / MB4-053 and producer owners",
+        "rule": "V4 subscriptions, observations and receipts exist. Reconnect under current authorization and preserve pending privacy changes in private evidence until a verified durable equivalent.",
+        "refs": [
+          "REALTIME_053"
+        ],
+        "originallyAffectedRows": [
+          "realtime_invalidation",
+          "realtime_client",
+          "realtime_observation"
+        ]
+      },
+      "B_PROVIDER": {
+        "offlineResolution": "static_inventory_verified_owner_preflight_deferred",
+        "owner": "Connections / MB4-045/049/050/051, MB4-091 and owner",
+        "rule": "First-party inventory is pinned; exact SDK schema and companions, source store ownership, native identity and compatible real activation remain private owner checks.",
+        "refs": [
+          "ACCOUNTS_045",
+          "WA_HISTORY_049",
+          "TG_HISTORY_050",
+          "MAX_HISTORY_051"
+        ],
+        "originallyAffectedRows": [
+          "files:secrets",
+          "provider:telegram",
+          "provider:whatsapp",
+          "provider:max",
+          "files:ipc"
+        ]
+      }
+    },
+    "auditEvidence": {
+      "CH-004": {
+        "auditReference": {
+          "path": "memory/plans/0067-messagebox-v4/audit/03-connectors.md",
+          "line": 29,
+          "anchor": "| CH-004 |"
+        },
+        "mappingRows": [
+          "account",
+          "provider:telegram",
+          "provider:whatsapp",
+          "provider:max"
+        ],
+        "status": "offline_rule_verified",
+        "oracle": "S06",
+        "expectedOutcome": "Original registry owner/account and full native session family remain associated; removed SDK file or changed device identity fails preflight."
+      },
+      "CH-011": {
+        "auditReference": {
+          "path": "memory/plans/0067-messagebox-v4/audit/03-connectors.md",
+          "line": 36,
+          "anchor": "| CH-011 |"
+        },
+        "mappingRows": [
+          "provider:telegram",
+          "provider:whatsapp",
+          "provider:max",
+          "account"
+        ],
+        "status": "offline_rule_verified",
+        "oracle": "S08",
+        "expectedOutcome": "Keep local facts; Telegram and MAX 100×100 and WA stored HistorySync remain partial, with original first-connect/cutoff and recorded gaps."
+      },
+      "CH-026": {
+        "auditReference": {
+          "path": "memory/plans/0067-messagebox-v4/audit/03-connectors.md",
+          "line": 51,
+          "anchor": "| CH-026 |"
+        },
+        "mappingRows": [
+          "message",
+          "attachment",
+          "dialog_purge_boundary",
+          "purged_message_identity",
+          "session_event_suppression",
+          "story_media",
+          "files:documents",
+          "files:stories_avatars",
+          "provider:whatsapp",
+          "provider:max"
+        ],
+        "status": "offline_rule_verified",
+        "oracle": "S07",
+        "expectedOutcome": "Protected/view-once/control and content-free purge/cutoff tombstones stay non-downloadable across replay, including delayed media."
+      },
+      "INT-001": {
+        "auditReference": {
+          "path": "memory/plans/0067-messagebox-v4/audit/04-integration-security.md",
+          "line": 27,
+          "anchor": "| INT-001 |"
+        },
+        "mappingRows": [
+          "company",
+          "app_user",
+          "subject",
+          "user_group",
+          "account_group"
+        ],
+        "status": "offline_rule_verified",
+        "oracle": "S01",
+        "expectedOutcome": "Companies A and B have separate owners, scopes and ID sets. New C starts empty. Subject/contact never receives authentication or platform privilege."
+      },
+      "OPS-001": {
+        "auditReference": {
+          "path": "memory/plans/0067-messagebox-v4/audit/05-data-operations.md",
+          "line": 23,
+          "anchor": "| OPS-001 |"
+        },
+        "mappingRows": [
+          "audit",
+          "account_log",
+          "api_cursor",
+          "account_log_cursor",
+          "schema_migration"
+        ],
+        "status": "offline_rule_verified",
+        "oracle": "S02",
+        "expectedOutcome": "V3 UUIDs, bigint/sequence state, UTC microseconds and SQL NULL/JSON null/missing remain distinct; verify grants, indexes, functions and guards by behavior."
+      },
+      "OPS-002": {
+        "auditReference": {
+          "path": "memory/plans/0067-messagebox-v4/audit/05-data-operations.md",
+          "line": 24,
+          "anchor": "| OPS-002 |"
+        },
+        "mappingRows": [
+          "company",
+          "app_user",
+          "auth_session",
+          "subject",
+          "contact",
+          "conversation",
+          "responsibility",
+          "message",
+          "attachment",
+          "account",
+          "connector_config",
+          "command",
+          "outbox",
+          "connector_event",
+          "connector_cursor",
+          "audit",
+          "account_log",
+          "login_attempt"
+        ],
+        "status": "offline_rule_verified",
+        "oracle": "S01",
+        "expectedOutcome": "Compare same stable tenant graph including company/user, account, messages, settings and ledger; retained originals and every nonrepresentable edge are counted."
+      },
+      "OPS-003": {
+        "auditReference": {
+          "path": "memory/plans/0067-messagebox-v4/audit/05-data-operations.md",
+          "line": 25,
+          "anchor": "| OPS-003 |"
+        },
+        "mappingRows": [
+          "company:access_revision",
+          "app_user",
+          "subject",
+          "responsibility",
+          "message",
+          "work_group",
+          "user_group",
+          "account_group",
+          "user_send_account",
+          "subject_reply_account",
+          "group_transfer"
+        ],
+        "status": "offline_rule_verified",
+        "oracle": "S03",
+        "expectedOutcome": "Current/history groups and revisions stay independent. Disabled denies, selected empty denies send, legacy admin never becomes platform admin."
+      },
+      "OPS-004": {
+        "auditReference": {
+          "path": "memory/plans/0067-messagebox-v4/audit/05-data-operations.md",
+          "line": 26,
+          "anchor": "| OPS-004 |"
+        },
+        "mappingRows": [
+          "subject",
+          "contact",
+          "conversation",
+          "message",
+          "call_history"
+        ],
+        "status": "offline_rule_verified",
+        "oracle": "S01",
+        "expectedOutcome": "Same external IDs at two accounts/chats survive separately; stable binding and historical provenance survive bind with no phone/name merge."
+      },
+      "OPS-005": {
+        "auditReference": {
+          "path": "memory/plans/0067-messagebox-v4/audit/05-data-operations.md",
+          "line": 27,
+          "anchor": "| OPS-005 |"
+        },
+        "mappingRows": [
+          "command",
+          "outbox",
+          "send_attempt"
+        ],
+        "status": "offline_rule_verified",
+        "oracle": "S05",
+        "expectedOutcome": "Same key/fingerprint and former attempt yield exactly the original outcome; unknown keeps unknown, absent dispatch proof yields zero lookup/send."
+      },
+      "OPS-006": {
+        "auditReference": {
+          "path": "memory/plans/0067-messagebox-v4/audit/05-data-operations.md",
+          "line": 28,
+          "anchor": "| OPS-006 |"
+        },
+        "mappingRows": [
+          "connector_event",
+          "connector_cursor"
+        ],
+        "status": "offline_rule_verified",
+        "oracle": "S06",
+        "expectedOutcome": "Event and cursor/ACK match one B; tolerate commit-before-ACK replay only with original dedup/purge; reject ACK ahead."
+      },
+      "OPS-007": {
+        "auditReference": {
+          "path": "memory/plans/0067-messagebox-v4/audit/05-data-operations.md",
+          "line": 29,
+          "anchor": "| OPS-007 |"
+        },
+        "mappingRows": [
+          "attachment",
+          "document_cleanup",
+          "files:documents",
+          "files:secrets"
+        ],
+        "status": "offline_rule_verified",
+        "oracle": "S07",
+        "expectedOutcome": "Pair UUID descriptor with verified private bytes and .pending at B. Root escape or secret path is denied, retry/cleanup facts preserved."
+      },
+      "OPS-008": {
+        "auditReference": {
+          "path": "memory/plans/0067-messagebox-v4/audit/05-data-operations.md",
+          "line": 30,
+          "anchor": "| OPS-008 |"
+        },
+        "mappingRows": [
+          "provider:telegram"
+        ],
+        "status": "offline_rule_verified",
+        "oracle": "S06",
+        "expectedOutcome": "Telegram registry, worker SQLite, Telethon family, private credentials, call reservations/history and all companions must agree."
+      },
+      "OPS-009": {
+        "auditReference": {
+          "path": "memory/plans/0067-messagebox-v4/audit/05-data-operations.md",
+          "line": 31,
+          "anchor": "| OPS-009 |"
+        },
+        "mappingRows": [
+          "provider:whatsapp"
+        ],
+        "status": "offline_rule_verified",
+        "oracle": "S06",
+        "expectedOutcome": "WA owners, events.db consistent WAL, SDK session, privacy/recovery and reservations must agree; missing committed WAL blocks."
+      },
+      "OPS-010": {
+        "auditReference": {
+          "path": "memory/plans/0067-messagebox-v4/audit/05-data-operations.md",
+          "line": 32,
+          "anchor": "| OPS-010 |"
+        },
+        "mappingRows": [
+          "provider:max",
+          "outbox",
+          "send_attempt"
+        ],
+        "status": "offline_rule_verified",
+        "oracle": "S05",
+        "expectedOutcome": "MAX connector.sqlite, calls device/reservation ledger and SDK files bind to one account; changed device or ambiguous send disallows automatic effect."
+      },
+      "OPS-011": {
+        "auditReference": {
+          "path": "memory/plans/0067-messagebox-v4/audit/05-data-operations.md",
+          "line": 33,
+          "anchor": "| OPS-011 |"
+        },
+        "mappingRows": [
+          "subject:archive_generation",
+          "dialog_purge_boundary",
+          "purged_message_identity",
+          "document_cleanup",
+          "session_event_suppression",
+          "purged_call_identity",
+          "command",
+          "connector_event"
+        ],
+        "status": "offline_rule_verified",
+        "oracle": "S04",
+        "expectedOutcome": "Preserve archive/generation, per-kind tombstones, redacted command/receipt, suppression and cleanup; missing proof holds replay or publication closed."
+      },
+      "OPS-012": {
+        "auditReference": {
+          "path": "memory/plans/0067-messagebox-v4/audit/05-data-operations.md",
+          "line": 34,
+          "anchor": "| OPS-012 |"
+        },
+        "mappingRows": [
+          "contact_story",
+          "story_media",
+          "story_media_gc",
+          "files:stories_avatars"
+        ],
+        "status": "offline_rule_verified",
+        "oracle": "S08",
+        "expectedOutcome": "Aliases, bytes and GC are scoped; expired/revoked story is terminal with exact original TTL, avatar cache is transient."
+      },
+      "OPS-013": {
+        "auditReference": {
+          "path": "memory/plans/0067-messagebox-v4/audit/05-data-operations.md",
+          "line": 35,
+          "anchor": "| OPS-013 |"
+        },
+        "mappingRows": [
+          "community_node",
+          "community_snapshot",
+          "message_read",
+          "provider_read_watermark"
+        ],
+        "status": "offline_rule_verified",
+        "oracle": "S09",
+        "expectedOutcome": "Preserve separate local read tuple and Telegram-only provider watermark, bounded same-account hierarchy and original generation."
+      },
+      "OPS-014": {
+        "auditReference": {
+          "path": "memory/plans/0067-messagebox-v4/audit/05-data-operations.md",
+          "line": 36,
+          "anchor": "| OPS-014 |"
+        },
+        "mappingRows": [
+          "app_user",
+          "auth_session",
+          "login_attempt",
+          "dialog_integration",
+          "dialog_integration_mapping",
+          "dialog_embed_launch",
+          "dialog_embed_session"
+        ],
+        "status": "offline_rule_verified",
+        "oracle": "S12",
+        "expectedOutcome": "Private password hash and mapping/revision remain checked; fresh login by default; a different origin, expired authority or old embed credentials is denied."
+      },
+      "OPS-015": {
+        "auditReference": {
+          "path": "memory/plans/0067-messagebox-v4/audit/05-data-operations.md",
+          "line": 37,
+          "anchor": "| OPS-015 |"
+        },
+        "mappingRows": [
+          "purged_call_identity",
+          "call_session",
+          "call_history"
+        ],
+        "status": "offline_rule_verified",
+        "oracle": "S11",
+        "expectedOutcome": "Telegram keeps stable call identity, original terminal state/evidence and independent start/end publication stamps. Live authority and tickets never transfer."
+      },
+      "OPS-016": {
+        "auditReference": {
+          "path": "memory/plans/0067-messagebox-v4/audit/05-data-operations.md",
+          "line": 38,
+          "anchor": "| OPS-016 |"
+        },
+        "mappingRows": [
+          "connector_config",
+          "files:documents",
+          "files:secrets",
+          "files:ipc"
+        ],
+        "status": "offline_rule_verified",
+        "oracle": "S07",
+        "expectedOutcome": "Only private store and credential references, metadata and authorized owner proof; account allowlists/revisions conserved, no rotation or disclosure."
+      },
+      "OPS-018": {
+        "auditReference": {
+          "path": "memory/plans/0067-messagebox-v4/audit/05-data-operations.md",
+          "line": 40,
+          "anchor": "| OPS-018 |"
+        },
+        "mappingRows": [
+          "realtime_invalidation",
+          "realtime_client",
+          "realtime_observation",
+          "files:ipc",
+          "connector_cursor"
+        ],
+        "status": "offline_rule_verified",
+        "oracle": "S14",
+        "expectedOutcome": "All writers frozen; pending privacy survives reconnect with current authorization, and no existing receipt is inferred from an unknown observation."
+      },
+      "OPS-019": {
+        "auditReference": {
+          "path": "memory/plans/0067-messagebox-v4/audit/05-data-operations.md",
+          "line": 41,
+          "anchor": "| OPS-019 |"
+        },
+        "mappingRows": [
+          "account",
+          "connector_event",
+          "files:documents"
+        ],
+        "status": "offline_rule_verified",
+        "oracle": "S15",
+        "expectedOutcome": "Retain original cutoff+source basis/first-connect, reject pre-floor history/media and preserve inclusive equality where proved; never run history cleanup."
+      },
+      "QA-040": {
+        "auditReference": {
+          "path": "memory/plans/0067-messagebox-v4/audit/07-acceptance.md",
+          "line": 78,
+          "anchor": "| QA-040 |"
+        },
+        "mappingRows": [
+          "company",
+          "message",
+          "message_read",
+          "outbox",
+          "connector_cursor",
+          "attachment",
+          "call_history"
+        ],
+        "status": "offline_rule_verified",
+        "oracle": "S13",
+        "expectedOutcome": "Repeat/resume specified under pinned B with stable IDs/digests, unequal scope rejected, and post-effect rollback only with full reverse delta. Full importer rehearsal remains downstream."
+      }
+    },
+    "synthesis": {
+      "cases": "S01–S15",
+      "assertionsPassed": 77,
+      "documentLinksChecked": 77,
+      "verifiedNativeStorageUnits": 0,
+      "documentedStorageUnits": 18,
+      "fullImportAppliedByThisRun": false
+    }
+  },
+  "publication": {
+    "scope": "current local checkout",
+    "files": [
+      {
+        "path": "prog/migration/messagebox-v3/mapping.json",
+        "sha256": "b8d25c0b9b49175432d2d0de7f20ef724a29b3aa273c7a06f0daae8cd729197f",
+        "bytes": 1188193
+      },
+      {
+        "path": "prog/migration/messagebox-v3/data-inventory.md",
+        "sha256": "aed785a01fd9dd272aa54bcd3b9bd66f7290f241dd3804a744c453d5724fabac",
+        "bytes": 36454
+      },
+      {
+        "path": "prog/migration/messagebox-v3/tenant-bootstrap.md",
+        "sha256": "26158a794bd11da378fccd1d2d451e50c5169cda2de2ba69acd349937742fd5c",
+        "bytes": 22211
+      },
+      {
+        "path": "prog/migration/messagebox-v3/provider-state-manifest.json",
+        "sha256": "ee97b4a380fc6bb132cbef8a3a06360b51cf4339e7736400c1491a6e84b219a1",
+        "bytes": 62441
+      }
+    ],
+    "publicationLog": {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-090/offline-0107-20261212/logs/publication.json",
+      "sha256": "b9739a36c547f87ddb4f2d17097da2981f1bb3c6649c6a983e76d9ec643d9f38",
+      "bytes": 3142
+    },
+    "reviewLog": {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-090/offline-0107-20261212/logs/diff-review.out",
+      "sha256": "58f7d12bb6e07926450e14fab68797ebb4f132bdbfcf1c6a7f66f0467d44396e",
+      "bytes": 1246
+    },
+    "neighboringFilesVerifiedUnchanged": 21,
+    "historicalBundle": {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-090/offline-0107-20261212/historical-0073/SHA256SUMS",
+      "sha256": "15e5142deebf8d242516877e61936ebe29e1dc0fc031ea756854aefb897763bf",
+      "bytes": 344
+    }
+  },
+  "selfReview": [
+    "Verified exact original source column definitions, constraints, indexes, functions, triggers and sequence metadata, current target field existence and typed/scoped rules for every source field.",
+    "Checked per-field owner, named quarantine outcomes and preflight gates for authority and unrepresentable source facts. Standalone document cleanup and per-session suppression remain fail-closed with scoped evidence.",
+    "Verified controlling purge inputs, historical J lineage, previous accepted results and 120_001 original command/attempt/claim evidence. Scoped offline oracles and no live behavior claims.",
+    "Verified every final link, referenced hash, JSON syntax, candidate/published equality, normal and untracked whitespace delta. For no-index diffs the child 1 with empty diagnostics means the files differ and have no whitespace errors.",
+    "Reviewed for source metadata only, public locators, approved synthetic evidence and closed references. No runtime store, auth/session bytes, deployment data or secret fields in artifacts."
+  ],
+  "verification": {
+    "replayCommand": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && python3 -B /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-090/offline-0107-20261212/verify-published.py'",
+    "replayExitCode": 0,
+    "commands": [
+      {
+        "key": "host",
+        "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && hostname'",
+        "exitCode": 0,
+        "stdout": {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-090/offline-0107-20261212/logs/host.out",
+          "sha256": "cb60f4fdd3d8f865fb2a74feb488405d106ed8126d186caea1004c8481e2a514"
+        },
+        "stderr": {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-090/offline-0107-20261212/logs/host.err",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "key": "cwd",
+        "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && pwd'",
+        "exitCode": 0,
+        "stdout": {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-090/offline-0107-20261212/logs/cwd.out",
+          "sha256": "b14512d890b76915b5aefe2074e703b4c25022947b255617ca3d06e47b1d2b2c"
+        },
+        "stderr": {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-090/offline-0107-20261212/logs/cwd.err",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "key": "head",
+        "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && git -C prog rev-parse HEAD'",
+        "exitCode": 0,
+        "stdout": {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-090/offline-0107-20261212/logs/head.out",
+          "sha256": "aa1e01bd2a02e9d6823f2076ad97647ee04f9cfc67e1dcbb99ededddba7c19bf"
+        },
+        "stderr": {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-090/offline-0107-20261212/logs/head.err",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "key": "static-synthetic",
+        "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && python3 -B /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-090/offline-0107-20261212/verify.py published'",
+        "exitCode": 0,
+        "stdout": {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-090/offline-0107-20261212/logs/static-synthetic.out",
+          "sha256": "7d2de3995f9ccb1477c0a295c7aae9328cbcdd8197756ed030c41b7fd6a1202d"
+        },
+        "stderr": {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-090/offline-0107-20261212/logs/static-synthetic.err",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "key": "diff-review",
+        "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && python3 -B /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-090/offline-0107-20261212/review.py published'",
+        "exitCode": 0,
+        "stdout": {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-090/offline-0107-20261212/logs/diff-review.out",
+          "sha256": "58f7d12bb6e07926450e14fab68797ebb4f132bdbfcf1c6a7f66f0467d44396e"
+        },
+        "stderr": {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-090/offline-0107-20261212/logs/diff-review.err",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "key": "git-diff-check",
+        "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && git -C prog diff --check -- migration/messagebox-v3/mapping.json migration/messagebox-v3/data-inventory.md migration/messagebox-v3/tenant-bootstrap.md migration/messagebox-v3/provider-state-manifest.json'",
+        "exitCode": 0,
+        "stdout": {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-090/offline-0107-20261212/logs/git-diff-check.out",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-090/offline-0107-20261212/logs/git-diff-check.err",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "key": "published-hashes",
+        "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && sha256sum prog/migration/messagebox-v3/mapping.json prog/migration/messagebox-v3/data-inventory.md prog/migration/messagebox-v3/tenant-bootstrap.md prog/migration/messagebox-v3/provider-state-manifest.json'",
+        "exitCode": 0,
+        "stdout": {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-090/offline-0107-20261212/logs/published-hashes.out",
+          "sha256": "f6e52aa9fdeb6766f9952e0599d13e1d1e221d7fdc6e5a37f542bf9b18937eef"
+        },
+        "stderr": {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-090/offline-0107-20261212/logs/published-hashes.err",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "key": "cmp-mapping.json",
+        "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && cmp /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-090/offline-0107-20261212/candidate/mapping.json prog/migration/messagebox-v3/mapping.json'",
+        "exitCode": 0,
+        "stdout": {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-090/offline-0107-20261212/logs/cmp-mapping.json.out",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-090/offline-0107-20261212/logs/cmp-mapping.json.err",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "key": "json-tool-mapping.json",
+        "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && python3 -m json.tool prog/migration/messagebox-v3/mapping.json'",
+        "exitCode": 0,
+        "stdout": {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-090/offline-0107-20261212/logs/json-tool-mapping.json.out",
+          "sha256": "ae9002eba7e2b482f14c5cfd14938e669af5cb8636f67d07ef19d63a690d1187"
+        },
+        "stderr": {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-090/offline-0107-20261212/logs/json-tool-mapping.json.err",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "key": "cmp-data-inventory.md",
+        "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && cmp /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-090/offline-0107-20261212/candidate/data-inventory.md prog/migration/messagebox-v3/data-inventory.md'",
+        "exitCode": 0,
+        "stdout": {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-090/offline-0107-20261212/logs/cmp-data-inventory.md.out",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-090/offline-0107-20261212/logs/cmp-data-inventory.md.err",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "key": "cmp-tenant-bootstrap.md",
+        "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && cmp /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-090/offline-0107-20261212/candidate/tenant-bootstrap.md prog/migration/messagebox-v3/tenant-bootstrap.md'",
+        "exitCode": 0,
+        "stdout": {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-090/offline-0107-20261212/logs/cmp-tenant-bootstrap.md.out",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-090/offline-0107-20261212/logs/cmp-tenant-bootstrap.md.err",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "key": "cmp-provider-state-manifest.json",
+        "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && cmp /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-090/offline-0107-20261212/candidate/provider-state-manifest.json prog/migration/messagebox-v3/provider-state-manifest.json'",
+        "exitCode": 0,
+        "stdout": {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-090/offline-0107-20261212/logs/cmp-provider-state-manifest.json.out",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-090/offline-0107-20261212/logs/cmp-provider-state-manifest.json.err",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "key": "json-tool-provider-state-manifest.json",
+        "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && python3 -m json.tool prog/migration/messagebox-v3/provider-state-manifest.json'",
+        "exitCode": 0,
+        "stdout": {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-090/offline-0107-20261212/logs/json-tool-provider-state-manifest.json.out",
+          "sha256": "fc325ca83db7bbe5e8fd743e03cb82eb1ea38683f7e2ede0bb9239a42c0e953f"
+        },
+        "stderr": {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-090/offline-0107-20261212/logs/json-tool-provider-state-manifest.json.err",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "key": "historical-checksum",
+        "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && cd -- /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-090/offline-0107-20261212/historical-0073 && sha256sum --check SHA256SUMS'",
+        "exitCode": 0,
+        "stdout": {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-090/offline-0107-20261212/logs/historical-checksum.out",
+          "sha256": "2d5e81be13cd3f9a4e7b8ecc059e48e83d30ab3656c6045809804d284ce8f770"
+        },
+        "stderr": {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-090/offline-0107-20261212/logs/historical-checksum.err",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    ],
+    "aggregate": {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-090/offline-0107-20261212/logs/published-commands.json",
+      "sha256": "8fe93d98634d9c29ba9d2d08efcd384443cf1e02a3e466406e7f454b2358d03a",
+      "bytes": 11693
+    },
+    "syntheticResult": {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-090/offline-0107-20261212/logs/static-synthetic.out",
+      "sha256": "7d2de3995f9ccb1477c0a295c7aae9328cbcdd8197756ed030c41b7fd6a1202d",
+      "bytes": 3436
+    },
+    "runnerFiles": [
+      {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-090/offline-0107-20261212/build-mapping.py",
+        "sha256": "21d63b4f9478cb88acfa6f422f68147c0819b1f31a5144342018b8c3b7d87b0d",
+        "bytes": 30019
+      },
+      {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-090/offline-0107-20261212/field-rules.py",
+        "sha256": "66e95b456fa07fd2ea7d450938de4d048567b1b251c143445f2e31acae2add17",
+        "bytes": 59342
+      },
+      {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-090/offline-0107-20261212/evidence-rules.py",
+        "sha256": "497cc706bfeae4ee0aa2f73f7ef0ee7bd9b8fb422025e490ba783e89c7c15832",
+        "bytes": 11764
+      },
+      {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-090/offline-0107-20261212/provider-schema.py",
+        "sha256": "8928ff1679115802fd812dc9b396bedb24aab82272d474dbc68153ef28695b2f",
+        "bytes": 3681
+      },
+      {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-090/offline-0107-20261212/build-docs.py",
+        "sha256": "421c72739afe58d9f201c346d14bb7764bee6cb86458c807c1948248a9248de3",
+        "bytes": 16652
+      },
+      {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-090/offline-0107-20261212/inventory.template.md",
+        "sha256": "2108aeaa9e958b716df0bb76c7d8b1e2af8210dbabdbd88b0ed82ad38c207862",
+        "bytes": 25808
+      },
+      {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-090/offline-0107-20261212/verify.py",
+        "sha256": "2e91004674e0e38a4ce7159a5fbdd9f835ea6ebe103ffc6ebebd8b5b39c0da59",
+        "bytes": 22504
+      },
+      {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-090/offline-0107-20261212/review.py",
+        "sha256": "9d874aa44dfdffc0d709dffd0c5a2b6b7cd986e061f0b56bb92cc0c84445805a",
+        "bytes": 2071
+      },
+      {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-090/offline-0107-20261212/publish.py",
+        "sha256": "83553e26d926779d10eb861c04dbafe9ea1a98fb12ffaebcb22767ee8fc51411",
+        "bytes": 2542
+      },
+      {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-090/offline-0107-20261212/verify-published.py",
+        "sha256": "bd5d18627c76b5ef2ce3e47667cb00ea0544ae2bee6e34de46176805ba708ff8",
+        "bytes": 2823
+      },
+      {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-090/offline-0107-20261212/record.py",
+        "sha256": "c16b6ad377951be5640ce29fdfd4d381b0c082ff9815b063982b9f656eccbe6a",
+        "bytes": 8602
+      }
+    ]
+  },
+  "operational": {
+    "readyForImport": false,
+    "activationAllowed": false,
+    "externalChecks": "deferred_to_owner",
+    "runtimeCommands": {
+      "fullApplicationChecks": "SKIP_DOCUMENT_STAGE",
+      "importRestoreRepeatRollback": "DEFERRED_MB4-091/092/093/094",
+      "liveProviderStoresActivationCutover": "OWNER_ONLY"
+    },
+    "providerSendLookupAckCallCountByThisRun": 0,
+    "rollback": "Owner-approved release only. Before first effect requires positive absence-of-effects proof. After any effect full reversible delta or containment/forward recovery.",
+    "remaining": {
+      "source": "Source owner verifies exact SDK schema and store companion files, consistent capture at B and actual inventory/cutoff/native ownership.",
+      "purge": "Messaging/Media and MB4-092 verify compatible source transforms, exact tombstones including unresolved route or dispatch identity, standalone cleanup, and suppression.",
+      "replay": "MB4-107/125 and Connections own missing MAX/WA authoritative creation proof. Fail-closed policy is used now.",
+      "delivery": "Messaging/Connections reconcile original dispatch and authoritative readback by exact key after separate approval. Stage sends, lookups, ACK and calls remain zero.",
+      "release": "Owner controls preflight, freeze, native activation and post-effect recovery. Unknown first effect takes the late recovery path."
+    },
+    "quarantine": {
+      "CONNECTOR_PROFILE": {
+        "owner": "Connections / MB4-031/045 and owner",
+        "scenario": "Unknown endpoint/transport or connector scope cannot be treated as an approved profile.",
+        "reopenOnlyWith": "Admitted platform profile plus matching company/account/connector and transport registry."
+      },
+      "ACCOUNT_NATIVE_STATE": {
+        "owner": "Connections / MB4-045/049/050/051 and owner",
+        "scenario": "Legacy state/capability/history cannot set V4 native readiness or turn partial into complete.",
+        "reopenOnlyWith": "Canonical provider fact of the same account/generation and versioned capability and history DTO."
+      },
+      "ATTACHMENT_DESCRIPTOR": {
+        "owner": "Media / MB4-058/136 and MB4-092",
+        "scenario": "Detached descriptors, inbound filename/MIME/duration and legacy provider error/retry may lack a lossless current attachment carrier.",
+        "reopenOnlyWith": "Owning descriptor or upload/association evidence with scope, content/privacy, expected arrival and retry facts."
+      },
+      "GENERAL_AUDIT": {
+        "owner": "Audit / MB4-027 and MB4-092",
+        "scenario": "General V3 audit bigserial and untyped action/entity lack a dedicated V4 legacy carrier; account diagnostics are a different family.",
+        "reopenOnlyWith": "Approved reversible full audit provenance carrier and classification; no fallback to account logs."
+      },
+      "LOGIN_THROTTLE": {
+        "owner": "Identity / MB4-025 and owner",
+        "scenario": "Incompatible legacy digest or active throttling window.",
+        "reopenOnlyWith": "Prove compatible keyed derivation and window or obtain a proven fenced-window drain."
+      },
+      "PURGE_CLEANUP": {
+        "owner": "Media / MB4-058/107 and MB4-092",
+        "scenario": "V3 document_cleanup can remain even when attachment and upload reference are absent. An upload cleanup surrogate would invent ownership.",
+        "reopenOnlyWith": "Owning equivalent with source job ID, proven object scope, pending/completed and retry facts, or owner-approved reconciliation before release."
+      },
+      "PURGE_SESSION_SUPPRESSION": {
+        "owner": "Messaging / MB4-042/107 and MB4-092",
+        "scenario": "A historical session started stamp can be suppressed independently from an ended stamp. A route/generation fence is insufficient to encode every such tuple.",
+        "reopenOnlyWith": "Owning readback preserving each affected suppression or an accepted equivalent with no historical disclosure."
+      },
+      "TRANSFER_PROVENANCE": {
+        "owner": "Messaging / MB4-036 and MB4-092",
+        "scenario": "A historical transfer alone lacks command key/fingerprint and cannot populate a command ledger.",
+        "reopenOnlyWith": "Typed exact transfer projection with original independent command lineage or an owning historical transfer carrier."
+      },
+      "REALTIME_PENDING": {
+        "owner": "Realtime / MB4-053, producer owners and MB4-092",
+        "scenario": "Unknown observation/producers or pending privacy_changed delivery cannot be marked delivered.",
+        "reopenOnlyWith": "Prove a versioned intent, consumer results and current-authority refresh or keep the tenant closed."
+      },
+      "CABINET_REAUTH": {
+        "owner": "Identity / MB4-025 and owner",
+        "scenario": "Legacy cookie/CSRF does not have compatible V4 lineage by default.",
+        "reopenOnlyWith": "Fresh authorized login, or separately accepted same-origin proof with original expiry, CSRF, revocation and membership revisions."
+      },
+      "FRESH_CAPABILITY": {
+        "owner": "Messaging, Audit, Integrations, Realtime and Identity",
+        "scenario": "Old browse cursor, subscriber, code or bearer cannot become new authority.",
+        "reopenOnlyWith": "Fresh authorized issuance. Retain closed replay and invalidation proof as applicable."
+      },
+      "LIVE_CALL_AUTHORITY": {
+        "owner": "Calls / MB4-064/066 and owner",
+        "scenario": "Old call/ticket and its unknown outcome are not live V4 control.",
+        "reopenOnlyWith": "Fenced drain/revoke plus separate new owner and generation; reconcile reservations only."
+      }
+    }
+  },
+  "knownLimitations": [
+    {
+      "id": "pinned_historical_consumers",
+      "owner": "MB4-091/092",
+      "detail": "Old spec/preflight/dryRunImport hard-pin the previous catalog. New bytes intentionally differ. Original four documents are preserved by exact SHA under historical-0073. Admission and input binding for the new version is separate."
+    },
+    {
+      "id": "historical_078_raw_projection",
+      "owner": "Coordinator / prior MB4-090",
+      "detail": "Prior raw cache projection is absent in this checkout. Pinned MB4-090/092/047 receipts establish its provenance and accepted round trips. Reproducible current geometry uses the exact available 120_001 J fixture, projection and admission.",
+      "evidence": {
+        "path": ".cache/messagebox-v4/MB4-090/outbox-j-078-20261202/projection.json",
+        "sha256": "a57acb3ac167e07fa81554b6779eda7b97107c6061501b294b148d9907c9cfbd",
+        "status": "original_cache_unavailable_receipt_pinned"
+      }
+    },
+    {
+      "id": "old_ingest_cache",
+      "owner": "MB4-048",
+      "detail": "Registry's older transient cache acceptance is unavailable. Published local receipt and exact current owning input are pinned instead.",
+      "evidence": {
+        "path": ".cache/messagebox-v4/MB4-048/service-admitted-inbound-pipeline-20261117/dashboard-owner-acceptance-20261117.json",
+        "status": "registry_cache_unavailable_use_published_receipt",
+        "receipt": "INGEST_048"
+      }
+    }
+  ],
+  "coordination": "Registry, queue, dashboard and shared project memory are under coordinator ownership.",
+  "receiptPath": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-090/offline-0107-20261212/receipt.json"
+}

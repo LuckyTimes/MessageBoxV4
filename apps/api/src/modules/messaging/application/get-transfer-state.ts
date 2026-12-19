@@ -1,3 +1,4 @@
+import { resolveWorkspaceRead, workspaceRead } from './cabinet-credentials.js';
 import { Injectable } from '@nestjs/common';
 import { LocalAuthenticationFacade } from '#modules/identity';
 import {
@@ -58,7 +59,8 @@ export class ReadTransferStateOperation {
     proof: unknown,
     subjectId: string,
   ): Promise<readonly string[]> {
-    const context = await this.policy.context(scope, proof);
+    const read = workspaceRead(proof);
+    const context = await this.policy.context(scope, read.proof, read.kind);
     return this.discoverInContext(scope, context, subjectId);
   }
   async discoverInContext(
@@ -77,7 +79,8 @@ export class ReadTransferStateOperation {
     subjectId: string,
     declaredAccounts: readonly string[],
   ): Promise<TransferState> {
-    const context = await this.policy.context(scope, proof);
+    const read = workspaceRead(proof);
+    const context = await this.policy.context(scope, read.proof, read.kind);
     return this.executeInContext(scope, context, { subjectId, accountIds: declaredAccounts });
   }
   async executeInContext(
@@ -133,17 +136,16 @@ export class GetTransferStateUseCase extends TransferStateFacade {
     super();
   }
   async execute(proof: unknown, subjectId: string): Promise<TransferState> {
-    const id = subjectId.toLowerCase(),
-      binding = this.authentication.resolve(proof),
-      tenantId = binding.tenantId;
+    const id = subjectId.toLowerCase();
+    const { read, tenantId } = resolveWorkspaceRead(proof, this.authentication);
     for (let attempt = 0; attempt < 3; attempt += 1) {
       const accountIds = await this.transactions.run(
-        request({ proof, tenantId, subjectId: id }),
+        request({ proof: read.proof, tenantId, subjectId: id }),
         (scope) => this.operation.discover(scope, proof, id),
       );
       try {
         return await this.transactions.run(
-          request({ proof, tenantId, subjectId: id, accountIds }),
+          request({ proof: read.proof, tenantId, subjectId: id, accountIds }),
           (scope) => this.operation.execute(scope, proof, id, accountIds),
         );
       } catch (error: unknown) {

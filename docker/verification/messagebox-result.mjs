@@ -1,7 +1,8 @@
 import { sourceSnapshot, provenanceSelfcheck } from './messagebox-provenance.mjs';
 import { canonicalSelfcheck, classifyRunner, guardSynthetic } from './messagebox-canonical.mjs';
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, realpathSync, statSync, writeFileSync } from 'node:fs';
+import { networkInterfaces } from 'node:os';
 import { resolve, relative, sep } from 'node:path';
 import { spawnSync } from 'node:child_process';
 
@@ -89,19 +90,45 @@ const isStandardSpec =
   /^(apps\/(api|web)\/(src|test\/(fixtures|integration))|packages\/contracts\/src\/messagebox)\/[a-zA-Z0-9_./-]+\.spec\.(ts|tsx)$/.test(
     file ?? '',
   );
+const isDeferredAcceptanceSpec = [
+  'apps/api/test/acceptance/nfr-acceptance.spec.ts',
+  'apps/api/test/acceptance/migration-rehearsal.spec.ts',
+  'apps/api/test/acceptance/rollback-rehearsal.spec.ts',
+  'apps/api/test/acceptance/security-review.spec.ts',
+  'apps/api/test/acceptance/final-parity.spec.ts',
+].includes(file);
 const isAcceptanceSpec =
+  isDeferredAcceptanceSpec ||
   file === 'apps/api/test/acceptance/tenant-isolation.spec.ts' ||
   file === 'apps/api/test/acceptance/domain-regressions.spec.ts' ||
+  file === 'apps/api/test/acceptance/advanced-regressions.spec.ts' ||
   file === 'apps/api/test/acceptance/integration-acceptance.spec.ts';
-if ((!isStandardSpec && !isAcceptanceSpec) || file.split('/').includes('..'))
+const isControllerSpec = file === 'docker/providers/runtime-controller.spec.ts';
+if ((!isStandardSpec && !isAcceptanceSpec && !isControllerSpec) || file.split('/').includes('..'))
   fail('Exact existing spec required');
 const spec = resolve(root, file);
-if (!existsSync(spec) || realpathSync(spec) !== spec) fail('Missing or symlinked spec');
+if (
+  relative(root, spec) !== file ||
+  !existsSync(spec) ||
+  realpathSync(spec) !== spec ||
+  !statSync(spec).isFile()
+)
+  fail('Exact existing regular spec without symlinks required');
+// The default tools service uses host networking. Collection already imports the spec.
+if (
+  isDeferredAcceptanceSpec &&
+  Object.values(networkInterfaces())
+    .flat()
+    .some((ip) => !ip.internal)
+)
+  fail('Deferred acceptance requires a loopback-only synthetic fixture');
 const project = file.startsWith('apps/api/')
   ? 'api'
   : file.startsWith('apps/web/')
     ? 'web'
-    : 'contracts';
+    : isControllerSpec
+      ? 'provider-controller'
+      : 'contracts';
 const destination = resolve(
   root,
   '.cache/messagebox-v4',
@@ -147,20 +174,42 @@ const runChild = (args) =>
     maxBuffer: 8 * 1024 * 1024,
   });
 const configPaths = ['vitest.config.ts', 'pnpm-lock.yaml', 'package.json'];
-if (project !== 'contracts') configPaths.push('apps/' + project + '/vitest.config.ts');
-const workspace = project === 'contracts' ? 'packages/contracts' : 'apps/' + project;
-configPaths.push(
-  'pnpm-workspace.yaml',
-  'Makefile',
-  workspace + '/package.json',
-  workspace + '/tsconfig.json',
-);
-if (existsSync(resolve(root, workspace, 'tsconfig.test.json')))
-  configPaths.push(workspace + '/tsconfig.test.json');
+configPaths.push('pnpm-workspace.yaml', 'Makefile');
+const entries = [file, 'docker/verification/messagebox-result.mjs'];
+if (isControllerSpec) {
+  configPaths.push(
+    'tsconfig.json',
+    'tsconfig.base.json',
+    'docker/verification/messagebox-runners.sh',
+  );
+  entries.push(
+    'docker/providers/runtime-controller.sh',
+    'docker/providers/telegram.Dockerfile',
+    'docker/providers/telegram-relay/Dockerfile',
+    'docker/providers/telegram-relay/NOTICE.md',
+    'docker/providers/telegram-relay/relay.py',
+    'docker/providers/telegram-relay/entrypoint.py',
+    'docker/providers/telegram-relay/targets.mk',
+    'docker/providers/telegram-relay/check-listener.py',
+    'docker/providers/max.Dockerfile',
+    'docker/providers/whatsapp.Dockerfile',
+    'docker/providers/THIRD_PARTY_NOTICES.md',
+    'docker/providers/runtime-compose.yaml',
+    'docker/providers/network-profile.yaml',
+    'docker/providers/network-readiness.sh',
+    'compose.yaml',
+  );
+} else {
+  const workspace = project === 'contracts' ? 'packages/contracts' : 'apps/' + project;
+  if (project !== 'contracts') configPaths.push(workspace + '/vitest.config.ts');
+  configPaths.push(workspace + '/package.json', workspace + '/tsconfig.json');
+  if (existsSync(resolve(root, workspace, 'tsconfig.test.json')))
+    configPaths.push(workspace + '/tsconfig.test.json');
+}
 const configHashes = Object.fromEntries(
   configPaths.map((path) => [path, hash(resolve(root, path))]),
 );
-const provenance = sourceSnapshot(root, [file, 'docker/verification/messagebox-result.mjs']);
+const provenance = sourceSnapshot(root, entries);
 const sourceHashes = provenance.hashes;
 const manifest = {
   schemaVersion: 'messagebox-verification-v1',
@@ -187,11 +236,28 @@ writeFileSync(resolve(destination, 'selection.stderr.log'), selection.stderr ?? 
 let selected = [];
 let selectionError = '';
 try {
-  selected = JSON.parse(selection.stdout);
-  if (!Array.isArray(selected) || !selected.length || selection.status !== 0)
+  const inventory = JSON.parse(selection.stdout);
+  if (
+    !Array.isArray(inventory) ||
+    !inventory.length ||
+    selection.status !== 0 ||
+    selection.signal ||
+    selection.error
+  )
     throw new Error('empty/failed inventory');
+  selected = inventory;
 } catch {
   selectionError = 'Invalid or empty case inventory';
+}
+const isName = (value) => typeof value === 'string' && value.trim().length > 0;
+const exactCases = isAcceptanceSpec || isControllerSpec;
+const expected = new Set(selected.map((item) => item?.name));
+if (exactCases && !selectionError) {
+  const valid = selected.every(
+    (item) => item?.file === spec && item.projectName === project && isName(item.name),
+  );
+  if (!valid || expected.size !== selected.length)
+    selectionError = 'Unexpected file, project, missing or duplicate case name';
 }
 write('selection.json', {
   cases: selected,
@@ -217,16 +283,47 @@ if (!selectionError) {
 }
 writeFileSync(resolve(destination, 'stdout.log'), child.stdout ?? '');
 writeFileSync(resolve(destination, 'stderr.log'), child.stderr ?? '');
-const suites = Array.isArray(report.testResults) ? report.testResults : [];
+const suites = Array.isArray(report?.testResults) ? report.testResults : [];
 const assertions = suites.flatMap((suite) =>
-  Array.isArray(suite.assertionResults) ? suite.assertionResults : [],
+  Array.isArray(suite?.assertionResults) ? suite.assertionResults : [],
 );
-const passed = assertions.filter((test) => test.status === 'passed').length;
-const failed = assertions.filter((test) => test.status === 'failed').length;
+const passed = assertions.filter((test) => test?.status === 'passed').length;
+const failed = assertions.filter((test) => test?.status === 'failed').length;
 const skipped = assertions.length - passed - failed;
-const names = assertions.map((test) => test.fullName);
-const validFiles = suites.length === 1 && suites.every((suite) => resolve(suite.name) === spec);
+const names = assertions.map((test) => test?.fullName);
+const validFiles = suites.length === 1 && suites[0]?.name === spec;
+if (exactCases && !selectionError) {
+  const exact = assertions.every((item) => {
+    if (!Array.isArray(item?.ancestorTitles)) return false;
+    const parts = [...item.ancestorTitles, item.title];
+    // Vitest list separates ancestors with " > ", the JSON reporter uses spaces.
+    return (
+      parts.every(isName) &&
+      item.fullName === parts.join(' ') &&
+      expected.delete(parts.join(' > '))
+    );
+  });
+  if (!validFiles || !exact || expected.size) selectionError = 'Selection and executed cases differ';
+}
+if (isAcceptanceSpec && !selectionError) {
+  const complete =
+    suites[0].status === 'passed' &&
+    suites[0].message === '' &&
+    Number.isSafeInteger(report.numTotalTestSuites) &&
+    report.numTotalTestSuites > 0 &&
+    report.numPassedTestSuites === report.numTotalTestSuites &&
+    report.numFailedTestSuites === 0 &&
+    report.numPendingTestSuites === 0 &&
+    report.numTotalTests === selected.length &&
+    report.numPassedTests === selected.length &&
+    report.numFailedTests === 0 &&
+    report.numPendingTests === 0 &&
+    report.numTodoTests === 0 &&
+    assertions.every((test) => Array.isArray(test.failureMessages) && !test.failureMessages.length);
+  if (!complete) selectionError = 'Incomplete or inconsistent acceptance report';
+}
 const classification = classifyRunner({
+  malformed: Boolean(selectionError || child.error || !validFiles || report?.success !== true),
   exit: child.status,
   signal: child.signal,
   executed: passed + failed,

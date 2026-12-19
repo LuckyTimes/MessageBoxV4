@@ -11,13 +11,12 @@ import type {
   MessageBoxConnectorLogQuery,
   MessageBoxProvider,
   MessageBoxProviderAccountCatalogResponse,
-  MessageBoxProviderAccountHealthResponse,
+  MessageBoxProviderAccountHealthWithHistoryResponse,
   MessageBoxProviderAccountResponse,
 } from '@app/contracts';
 import { HttpFailure } from '#shared/api';
-import { useOperations } from './use-operations';
+import { allowedActions, useOperations } from './use-operations';
 import {
-  allowedActions,
   canReadAuthorization,
   catalogLimit,
   changeAuthorization,
@@ -26,6 +25,7 @@ import {
   readCatalog,
   readHealth,
   readLogs,
+  retryStop,
   updateAccount,
 } from '../api/requests';
 import type { AccountDetails, AccountEdit, AccountsAccess, AuthAction } from '../api/requests';
@@ -190,6 +190,7 @@ type AccountModel = Omit<ReturnType<typeof useAuth>, 'clearQr'> & {
   query: ReturnType<typeof useDetails>['query'];
   isReadingDiagnostics: boolean;
   edit: (edit: AccountEdit) => void;
+  repeatStop?: () => void;
   reload: () => void;
 };
 export function useAccount(model: CatalogState, accountId: string): AccountModel {
@@ -213,6 +214,15 @@ export function useAccount(model: CatalogState, accountId: string): AccountModel
       return 'saved';
     });
   }
+  function repeatStop(): void {
+    if (!query.isSuccess || query.isFetching || lifetime.client.isFetching(diagnostics)) return;
+    if (!query.data.account.stop?.current || query.data.account.stop.state !== 'unknown') return;
+    ops.launch(accountId, async (signal) => {
+      const completed = await retryStop({ access: lifetime.access, signal }, accountId);
+      await detail.refresh(signal);
+      return completed ? 'saved' : 'uncertain';
+    });
+  }
   function reload(): void {
     if (lifetime.client.isFetching(diagnostics)) return;
     clearQr();
@@ -225,7 +235,14 @@ export function useAccount(model: CatalogState, accountId: string): AccountModel
       return { isSuccess: !needsAuth || auth !== null };
     });
   }
-  return { query, ...auth, edit, reload, isReadingDiagnostics };
+  return {
+    query,
+    ...auth,
+    edit,
+    reload,
+    isReadingDiagnostics,
+    repeatStop: lifetime.access.scope.cabinet ? repeatStop : undefined,
+  };
 }
 
 function useDiagnosticKey({ client, prefix }: AccountsLifetime, ...parts: string[]) {
@@ -238,7 +255,7 @@ function useDiagnosticKey({ client, prefix }: AccountsLifetime, ...parts: string
 export function useAccountHealth(
   lifetime: AccountsLifetime,
   account: MessageBoxProviderAccountResponse,
-): UseQueryResult<MessageBoxProviderAccountHealthResponse> {
+): UseQueryResult<MessageBoxProviderAccountHealthWithHistoryResponse> {
   const { access, guard } = lifetime;
   return useQuery({
     ...queryOptions,

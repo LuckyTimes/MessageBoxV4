@@ -15,6 +15,7 @@ import {
   type StoryMetadataStore,
 } from '../../src/modules/media/application/rich-content.js';
 import { ApplyStoryEvent } from '../../src/modules/media/application/story-ingress.js';
+import { decodeMaxAvatar } from '../../src/modules/media/infrastructure/max-avatar-decoder.js';
 import { CheckAvatarAuthority } from '../../src/modules/media/application/avatar-authority.js';
 import type { StoryAccount, StoryEvent } from '../../src/modules/media/domain/rich-content.js';
 import { PostgresRichContentAuthority } from '../../src/modules/media/infrastructure/rich-content-adapter.js';
@@ -181,7 +182,7 @@ function configured(
     store,
     writer: new ApplyStoryEvent(authority, store, now),
     reader: new ReadStoryMetadata(authority, store, now),
-    avatars: new CheckAvatarAuthority(authority),
+    avatars: new CheckAvatarAuthority(authority, decodeMaxAvatar),
   };
 }
 

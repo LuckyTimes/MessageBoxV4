@@ -1,0 +1,321 @@
+{
+  "task": "MB4-135",
+  "status": "blocked",
+  "taskDone": false,
+  "recordedAt": "2026-12-05T10:45:38.533892+00:00",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "hostVerification": {
+    "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && hostname && pwd'",
+    "exitCode": 0,
+    "shell": "/bin/sh",
+    "login": false
+  },
+  "previousReceipt": {
+    "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-135/MB4-135-receipt.json",
+    "bytes": 61456,
+    "sha256": "ba0c6f234b3c8ac9285a9575277e93a6463b3ba077ad97793e378ebf860b2c9e"
+  },
+  "scopeRequest": {
+    "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-135/scope-review/scope-request.md",
+    "bytes": 23748,
+    "sha256": "b1a0acf31bea912b4934ff1e20512ed665d22c6e19c124e9645d15ee788ac0fd",
+    "proposedPaths": [
+      "prog/apps/api/src/modules/media/application/rich-content.ts",
+      "prog/apps/api/src/modules/media/infrastructure/rich-content-adapter.ts",
+      "prog/apps/api/src/modules/media/media.module.ts",
+      "prog/apps/api/src/modules/media/index.ts",
+      "prog/apps/api/src/modules/media/application/avatar-authority.ts",
+      "prog/apps/api/src/modules/messaging/application/rich-content-peer.facade.ts",
+      "prog/apps/api/src/modules/messaging/infrastructure/persistence/rich-content-peer.query.ts",
+      "prog/apps/api/src/modules/messaging/messaging.module.ts",
+      "prog/apps/api/src/modules/messaging/index.ts",
+      "prog/apps/api/src/modules/connections/application/private-rich-content.facade.ts",
+      "prog/apps/api/src/modules/connections/infrastructure/private-rich-content-transport.ts",
+      "prog/apps/api/src/modules/connections/connections.module.ts",
+      "prog/apps/api/src/modules/connections/index.ts",
+      "prog/docker/providers/whatsapp-community/gateway.patch",
+      "prog/docker/providers/max-rich-content/avatar-epoch.patch",
+      "prog/docker/providers/max.Dockerfile",
+      "prog/docker/providers/runtime-compose.yaml",
+      "prog/docker/providers/runtime-controller.sh"
+    ]
+  },
+  "productPathsWritten": [],
+  "commands": {
+    "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-135/scope-review/review-commands.json",
+    "bytes": 16411,
+    "sha256": "737d1a8194e146d0f3421b76a4db66bc52f23e1b0faf988005388be28b65cfca"
+  },
+  "nativeVerification": {
+    "pinnedArtifactInspection": {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && set -eu\numask 077\ndir=prog/.cache/messagebox-v4/MB4-135/scope-review\nmkdir \"$dir\"\ncd \"$dir\"\ncat > native-evidence.mk <<'\\''EOF'\\''\nSHELL := /bin/sh\n.PHONY: native-evidence\nnative-evidence:\n\t/bin/sh ./native-evidence.sh\nEOF\ncat > native-evidence.sh <<'\\''EOF'\\''\nset -eu\numask 077\ntest \"$(hostname)\" = vladimir-CompName\ntest \"$(docker context inspect --format '\\''{{.Endpoints.docker.Host}}'\\'')\" = unix:///var/run/docker.sock\nwa=mb4-131-whatsapp@sha256:c0af8d3351347ba7af9115dedb2a31d6848de1046fb32ee9e236c81697ea2b6c\nmax=mb4-133-max@sha256:7969bfdcf180879044289a0808536875393da11c578c9744dc618f70c14c3582\ntools=sha256:6d00ca9c1018b4f1cc45e11bb27439472e62c9fba9682a8a3b2f931b21c9fb53\nwa_container=\nmax_container=\ncleanup() {\n  test -z \"$wa_container\" || docker rm \"$wa_container\" >/dev/null\n  test -z \"$max_container\" || docker rm \"$max_container\" >/dev/null\n}\ntrap cleanup EXIT\nfor image in \"$wa\" \"$max\"; do\n  docker image inspect \"$image\" --format '\\''{{.Id}} {{index .Config.Labels \"org.opencontainers.image.revision\"}}'\\''\ndone\nwa_container=$(docker create --pull never --network none --label messagebox.task=MB4-135-scope-review \"$wa\")\nmax_container=$(docker create --pull never --network none --label messagebox.task=MB4-135-scope-review \"$max\")\ndocker cp \"$wa_container:/whatsapp\" whatsapp-runtime\ndocker cp \"$max_container:/app/service.py\" max-service.py\ndocker cp \"$max_container:/app/media.py\" max-media.py\ntest \"$(docker inspect --format '\\''{{.State.Status}}'\\'' \"$wa_container\")\" = created\ntest \"$(docker inspect --format '\\''{{.State.Status}}'\\'' \"$max_container\")\" = created\nsha256sum whatsapp-runtime max-service.py max-media.py\ndocker run --rm --pull never --network none --read-only --cap-drop ALL --security-opt no-new-privileges --user \"$(id -u):$(id -g)\" --mount \"type=bind,src=$PWD,dst=/evidence,readonly\" --entrypoint node \"$tools\" /evidence/inspect-native.mjs\nEOF\ncat > inspect-native.mjs <<'\\''EOF'\\''\nimport {readFileSync} from '\\''node:fs'\\'';\nimport {strict as assert} from '\\''node:assert'\\'';\nconst wa = readFileSync('\\''/evidence/whatsapp-runtime'\\'').toString('\\''latin1'\\'');\nconst max = readFileSync('\\''/evidence/max-service.py'\\'', '\\''utf8'\\'');\nconst maxMedia = readFileSync('\\''/evidence/max-media.py'\\'', '\\''utf8'\\'');\nconst symbols = [...new Set(wa.match(/main\\.[\\w.$*()]+(?:[Aa]vatar|[Ss]tory|[Ss]tories|[Mm]edia)[\\w.$*()]*/g))].sort();\nassert(symbols.some(name => name === '\\''main.(*server).avatar'\\'' || name.endsWith('\\'').avatar'\\'')));\nassert(symbols.some(name => /storyMedia/iu.test(name)));\nconsole.log('\\''WA pinned executable symbols'\\'');\nfor (const name of symbols) {\n  if (!name.includes('\\''.func'\\'') && !name.includes('\\''-fm'\\'')) console.log(name);\n}\nfor (const [file, contents, pattern] of [\n  ['\\''max-service.py'\\'', max, /avatar|mediaMatch|media_id|authorized|web\\.post|web\\.get|add_route/iu],\n  ['\\''max-media.py'\\'', maxMedia, /avatar|validate|allowed|Content-Type|redirect/iu],\n]) {\n  console.log(file);\n  for (const [offset, line] of contents.split('\\''\\n'\\'').entries()) {\n    if (pattern.test(line) && (file === '\\''max-media.py'\\'' || offset >= 770)) {\n      console.log(String(offset + 1) + '\\'': '\\'' + line.trim());\n    }\n  }\n}\nEOF\nmake --no-print-directory -f native-evidence.mk native-evidence > native-evidence.log 2>&1 || { cat native-evidence.log; exit 1; }\nsed -n '\\''1,150p'\\'' native-evidence.log'",
+      "exitCode": 0,
+      "log": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-135/scope-review/native-evidence.log",
+        "bytes": 5182,
+        "sha256": "e5f386e29d55bb32ff1482a58d1f79739b699f6ca7b2b60091d4bfbc6b6088a5"
+      }
+    },
+    "waPrivateRoutes": {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && set -eu\numask 077\ncd prog/.cache/messagebox-v4/MB4-135/scope-review\ncat > wa-probe.mjs <<'\\''EOF'\\''\nimport http from '\\''node:http'\\'';\nimport { strict as assert } from '\\''node:assert'\\'';\nconst token = '\\''mb4135-synthetic-only-'\\'' + '\\''a'\\''.repeat(32);\nconst root = '\\''/v1/accounts/13500000-0000-4000-8000-000000000001/'\\'';\nfunction read(method, suffix, input) {\n  return new Promise((resolve, reject) => {\n    const body = input === undefined ? undefined : JSON.stringify(input);\n    const req = http.request({\n      socketPath: '\\''/api/provider.sock'\\'', path: root + suffix, method,\n      headers: {authorization: '\\''Bearer '\\'' + token, ...(body ? {\n        '\\''content-type'\\'': '\\''application/json'\\'', '\\''content-length'\\'': Buffer.byteLength(body),\n      } : {})},\n    }, response => {\n      const chunks = [];\n      response.on('\\''data'\\'', chunk => chunks.push(chunk));\n      response.once('\\''error'\\'', reject);\n      response.once('\\''end'\\'', () => resolve({\n        status: response.statusCode,\n        body: JSON.parse(Buffer.concat(chunks).toString()),\n      }));\n    });\n    req.once('\\''error'\\'', reject);\n    req.setTimeout(3000, () => req.destroy(new Error('\\''Synthetic native probe deadline'\\'')));\n    req.end(body);\n  });\n}\nlet caps;\nfor (let attempt = 0; attempt < 30 && caps === undefined; attempt += 1) {\n  caps = await read('\\''GET'\\'', '\\''capabilities'\\'').catch(() => undefined);\n  if (!caps) await new Promise(resolve => setTimeout(resolve, 200));\n}\nassert.equal(caps?.status, 200);\nassert.equal(Object.hasOwn(caps.body, '\\''avatars'\\''), false);\nassert.equal(Object.hasOwn(caps.body, '\\''stories'\\''), false);\nconst result = {\n  testAccount: '\\''synthetic empty registry account'\\'',\n  positiveImagesExpected: false,\n  capabilities: {status: caps.status, avatarsPresent: false, storiesPresent: false},\n  avatar: await read('\\''POST'\\'', '\\''avatar'\\'', {external_conversation_id: '\\''19990000000@s.whatsapp.net'\\''}),\n  avatarWrongMethod: await read('\\''GET'\\'', '\\''avatar'\\''),\n  media: await read('\\''GET'\\'', '\\''media/mb4135-absent'\\''),\n  mediaBarePath: await read('\\''GET'\\'', '\\''media'\\''),\n  unknown: await read('\\''GET'\\'', '\\''mb4135-unknown'\\''),\n  epoch: await read('\\''POST'\\'', '\\''conversation-hierarchy'\\'', {operation: '\\''epoch'\\''}),\n};\nassert.equal(result.epoch.status, 503);\nconsole.log(JSON.stringify(result, null, 2));\nEOF\ncat > wa-probe.compose.yaml <<'\\''EOF'\\''\nservices:\n  wa:\n    image: mb4-131-whatsapp@sha256:c0af8d3351347ba7af9115dedb2a31d6848de1046fb32ee9e236c81697ea2b6c\n    pull_policy: never\n    network_mode: none\n    read_only: true\n    cap_drop: [ALL]\n    security_opt: [no-new-privileges:true]\n    volumes:\n      - state:/state\n      - api:/api\n      - ./wa-synthetic-registry.json:/run/secrets/whatsapp-bindings.json:ro\n  probe:\n    image: sha256:6d00ca9c1018b4f1cc45e11bb27439472e62c9fba9682a8a3b2f931b21c9fb53\n    pull_policy: never\n    network_mode: none\n    user: \"65532:65532\"\n    read_only: true\n    cap_drop: [ALL]\n    security_opt: [no-new-privileges:true]\n    volumes:\n      - api:/api:ro\n      - ./wa-probe.mjs:/probe.mjs:ro\n    entrypoint: [node, /probe.mjs]\nvolumes:\n  api:\n  state:\nEOF\ncat > wa-probe.sh <<'\\''EOF'\\''\n#!/bin/sh\nset -eu\ncompose() { docker compose --env-file /dev/null --project-name mb4135-wa-native-synthetic -f wa-probe.compose.yaml \"$@\"; }\nfinish() {\n  result=$?\n  trap - EXIT INT TERM\n  compose down --volumes > wa-probe-cleanup.log 2>&1 || result=1\n  rm -f -- wa-synthetic-registry.json\n  exit \"$result\"\n}\ntrap finish EXIT\ntrap '\\''exit 130'\\'' INT\ntrap '\\''exit 143'\\'' TERM\nprintf '\\''%s\\n'\\'' '\\''[{\"token\":\"mb4135-synthetic-only-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"company_id\":\"mb4135-synthetic\",\"connector_id\":\"whatsapp\",\"account_ids\":[\"13500000-0000-4000-8000-000000000001\"],\"can_register_accounts\":false}]'\\'' > wa-synthetic-registry.json\nchmod 0444 wa-synthetic-registry.json\ncompose up -d --no-build wa\ncompose run --rm --no-deps -T probe\nEOF\nchmod 0444 wa-probe.mjs\ncat >> native-evidence.mk <<'\\''EOF'\\''\n.PHONY: wa-probe\nwa-probe:\n\t/bin/sh ./wa-probe.sh\nEOF\nstatus=0\nmake --no-print-directory -f native-evidence.mk wa-probe > wa-probe.log 2>&1 || status=$?\nprintf '\\''%s\\n'\\'' \"$status\" > wa-probe.exit\ncat wa-probe.log\nexit \"$status\"'",
+      "exitCode": 0,
+      "log": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-135/scope-review/wa-probe.log",
+        "bytes": 1812,
+        "sha256": "63fd7efb8f6d7366d490327e9c78139d66f1ce8b6628c6d1aa1d2d719abb6aca"
+      },
+      "result": {
+        "testAccount": "synthetic empty registry account",
+        "positiveImagesExpected": false,
+        "capabilities": {
+          "status": 200,
+          "avatarsPresent": false,
+          "storiesPresent": false
+        },
+        "avatar": {
+          "status": 503,
+          "body": {
+            "code": "avatar_unavailable",
+            "details": {},
+            "message": "Connector request could not be completed",
+            "retryable": false
+          }
+        },
+        "avatarWrongMethod": {
+          "status": 404,
+          "body": {
+            "code": "not_found",
+            "details": {},
+            "message": "Connector request could not be completed",
+            "retryable": false
+          }
+        },
+        "media": {
+          "status": 404,
+          "body": {
+            "code": "not_found",
+            "details": {},
+            "message": "Connector request could not be completed",
+            "retryable": false
+          }
+        },
+        "mediaBarePath": {
+          "status": 404,
+          "body": {
+            "code": "not_found",
+            "details": {},
+            "message": "Connector request could not be completed",
+            "retryable": false
+          }
+        },
+        "unknown": {
+          "status": 404,
+          "body": {
+            "code": "not_found",
+            "details": {},
+            "message": "Connector request could not be completed",
+            "retryable": false
+          }
+        },
+        "epoch": {
+          "status": 503,
+          "body": {
+            "code": "hierarchy_unavailable",
+            "details": {},
+            "message": "Connector request could not be completed",
+            "retryable": false
+          }
+        }
+      }
+    },
+    "waEmptyState": {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && set -eu\ncd prog/.cache/messagebox-v4/MB4-135/scope-review\ncp wa-probe.sh wa-probe-initial.sh\nsed -i '\\''/compose run --rm --no-deps -T probe/a\\state_dir=wa-empty-state\\nmkdir \"$state_dir\"\\ndocker cp \"$(compose ps -q wa):/state/.\" \"$state_dir/\"\\nfind \"$state_dir\" -type f -print'\\'' wa-probe.sh\nstatus=0\nmake --no-print-directory -f native-evidence.mk wa-probe > wa-probe-state.log 2>&1 || status=$?\nmv wa-probe-initial.sh wa-probe.sh\nprintf '\\''%s\\n'\\'' \"$status\" > wa-probe-state.exit\ntail -n 10 wa-probe-state.log\nexit \"$status\"'",
+      "exitCode": 0,
+      "log": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-135/scope-review/wa-probe-state.log",
+        "bytes": 2208,
+        "sha256": "84e399655a43da68c82c93c7e4a49ed7003152591ee35c24b5413d49519035aa"
+      }
+    },
+    "waSyntheticSchema": {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && set -eu\ncd prog/.cache/messagebox-v4/MB4-135/scope-review\ncat > wa-schema.py <<'\\''EOF'\\''\nfrom pathlib import Path\nimport sqlite3\n\npath, = Path('\\''/state-copy'\\'').glob('\\''*/events.db'\\'')\nwith sqlite3.connect(f'\\''{path.as_uri()}?mode=ro'\\'', uri=True) as db:\n    for name, sql in db.execute(\"SELECT name, sql FROM sqlite_master WHERE type='\\''table'\\'' ORDER BY name\"):\n        if any(key in name.lower() for key in ('\\''story'\\'', '\\''media'\\'')):\n            print(sql)\nEOF\ncat >> native-evidence.mk <<'\\''EOF'\\''\n.PHONY: wa-schema\nwa-schema:\n\tdocker run --rm --pull never --network none --read-only --cap-drop ALL --security-opt no-new-privileges --user \"$$(id -u):$$(id -g)\" --mount \"type=bind,src=$$(pwd)/wa-empty-state,dst=/state-copy,readonly\" --mount \"type=bind,src=$$(pwd)/wa-schema.py,dst=/schema.py,readonly\" --entrypoint python mb4-133-max@sha256:7969bfdcf180879044289a0808536875393da11c578c9744dc618f70c14c3582 -I -S -B /schema.py\nEOF\nmake --no-print-directory -f native-evidence.mk wa-schema > wa-schema.log 2>&1 || { cat wa-schema.log; exit 1; }\ncat wa-schema.log'",
+      "exitCode": 0,
+      "log": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-135/scope-review/wa-schema.log",
+        "bytes": 871,
+        "sha256": "a842182b08dc2417d0394b2636fe6bdba5a023f4957cab5f32750d3b339744f6"
+      }
+    },
+    "waStoredMedia": {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && set -eu\ncd prog/.cache/messagebox-v4/MB4-135/scope-review\ncat > wa-seed-media.py <<'\\''EOF'\\''\nfrom pathlib import Path\nimport sqlite3\nimport time\n\ndbpath, = Path('\\''/state'\\'').glob('\\''*/events.db'\\'')\npayload = b'\\''mb4135-synthetic-only-invalid-provider-descriptor'\\''\nfuture = int(time.time() * 1000) + 60_000\nwith sqlite3.connect(dbpath) as db:\n    db.execute('\\''INSERT INTO media VALUES (?, ?)'\\'', ('\\''mb4135-stored-media'\\'', payload))\n    for label, cutoff, revoked in [('\\''active'\\'', future, 0), ('\\''expired'\\'', 1, 0), ('\\''revoked'\\'', future, 1)]:\n        key = '\\''mb4135-key-'\\'' + label\n        db.execute('\\''INSERT INTO story_resources VALUES (?, ?, ?, ?, ?)'\\'',\n                   (key, '\\''19990000000@s.whatsapp.net'\\'', key, cutoff, revoked))\n        db.execute('\\''INSERT INTO story_media VALUES (?, ?, ?)'\\'',\n                   ('\\''mb4135-story-'\\'' + label, key, payload))\nEOF\nchmod 0444 wa-seed-media.py\ncat > wa-seed-media.compose.yaml <<'\\''EOF'\\''\nservices:\n  seed:\n    image: mb4-133-max@sha256:7969bfdcf180879044289a0808536875393da11c578c9744dc618f70c14c3582\n    pull_policy: never\n    network_mode: none\n    user: \"65532:65532\"\n    read_only: true\n    cap_drop: [ALL]\n    security_opt: [no-new-privileges:true]\n    volumes:\n      - state:/state\n      - ./wa-seed-media.py:/seed.py:ro\n    entrypoint: [python, -I, -S, -B, /seed.py]\n  probe:\n    volumes:\n      - ./wa-media-probe.mjs:/probe.mjs:ro\nEOF\nsed '\\''/^console\\.log/,$d'\\'' wa-probe.mjs > wa-media-probe.mjs\ncat >> wa-media-probe.mjs <<'\\''EOF'\\''\nconst resultMedia = {};\nfor (const suffix of ['\\''absent'\\'', '\\''stored-media'\\'', '\\''story-active'\\'', '\\''story-expired'\\'', '\\''story-revoked'\\'']) {\n  resultMedia[suffix] = await read('\\''GET'\\'', '\\''media/mb4135-'\\'' + suffix);\n}\nassert.equal(resultMedia.absent.status, 404);\nassert.equal(resultMedia['\\''story-expired'\\''].status, 404);\nassert.equal(resultMedia['\\''story-revoked'\\''].status, 404);\nconsole.log(JSON.stringify(resultMedia, null, 2));\nEOF\nchmod 0444 wa-media-probe.mjs\nsed -e '\\''s/mb4135-wa-native-synthetic /mb4135-wa-media-synthetic /'\\'' -e '\\''s/-f wa-probe.compose.yaml /-f wa-probe.compose.yaml -f wa-seed-media.compose.yaml /'\\'' -e '\\''s/wa-probe-cleanup.log/wa-media-cleanup.log/'\\'' wa-probe.sh > wa-media-probe.sh\nsed -i '\\''/compose run --rm --no-deps -T probe/a\\compose stop wa\\ncompose run --rm --no-deps -T seed\\ncompose start wa\\ncompose run --rm --no-deps -T probe'\\'' wa-media-probe.sh\ncat >> native-evidence.mk <<'\\''EOF'\\''\n.PHONY: wa-media\nwa-media:\n\t/bin/sh ./wa-media-probe.sh\nEOF\nstatus=0\nmake --no-print-directory -f native-evidence.mk wa-media > wa-media-probe.log 2>&1 || status=$?\nprintf '\\''%s\\n'\\'' \"$status\" > wa-media-probe.exit\ntail -n 72 wa-media-probe.log\nexit \"$status\"'",
+      "exitCode": 0,
+      "log": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-135/scope-review/wa-media-probe.log",
+        "bytes": 2620,
+        "sha256": "31b9832f57ab45eba9614845b6b04299eb718c6e5549d8c3eb90fb8eaf31ef0f"
+      },
+      "result": {
+        "absent": {
+          "status": 404,
+          "body": {
+            "code": "not_found",
+            "details": {},
+            "message": "Connector request could not be completed",
+            "retryable": false
+          }
+        },
+        "stored-media": {
+          "status": 503,
+          "body": {
+            "code": "media_unavailable",
+            "details": {},
+            "message": "Connector request could not be completed",
+            "retryable": false
+          }
+        },
+        "story-active": {
+          "status": 404,
+          "body": {
+            "code": "not_found",
+            "details": {},
+            "message": "Connector request could not be completed",
+            "retryable": false
+          }
+        },
+        "story-expired": {
+          "status": 404,
+          "body": {
+            "code": "not_found",
+            "details": {},
+            "message": "Connector request could not be completed",
+            "retryable": false
+          }
+        },
+        "story-revoked": {
+          "status": 404,
+          "body": {
+            "code": "not_found",
+            "details": {},
+            "message": "Connector request could not be completed",
+            "retryable": false
+          }
+        }
+      }
+    },
+    "maxPositiveAvatarThisRun": "source inspection only",
+    "waPositiveStoryBytesThisRun": "unverified",
+    "credentials": "synthetic-only, no provider connection"
+  },
+  "currentApplication": {
+    "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && set -eu\numask 077\ndir=prog/.cache/messagebox-v4/MB4-135\nold=\"$dir/verification-01\"\nnew=\"$dir/scope-review-current\"\nmkdir \"$new\"\nfor f in gate.sh checks.mk stand.yaml browser.mk fixture.mjs wiring.mjs previous; do cp \"$old/$f\" \"$new/$f\"; done\ncp -R \"$old/native\" \"$new/\"\nmkdir -p \"$new/logs\" \"$new/out/cache\" \"$new/out/api\" \"$new/out/contracts\" \"$new/out/web\" \"$new/out/vite\" \"$new/out/vite-tmp\" \"$new/out/v-api\" \"$new/out/v-web\" \"$new/out/vitest\"\ntouch \"$new/out/empty\" \"$new/out/tsbuildinfo\"\ncat > \"$new/run.sh\" <<'\\''EOF'\\''\n#!/bin/sh\nset -eu\ndir=$(CDPATH= cd -- \"$(dirname -- \"$0\")\" && pwd -P)\nstep() (\n  name=$1\n  shift\n  code=0\n  /bin/sh \"$dir/gate.sh\" \"$@\" > \"$dir/logs/$name.log\" 2>&1 || code=$?\n  printf '\\''%s\\n'\\'' \"$code\" > \"$dir/logs/$name.exit\"\n  printf '\\''%s %s\\n'\\'' \"$name\" \"$code\"\n  if test \"$code\" -ne 0; then tail -n 25 \"$dir/logs/$name.log\"; fi\n  exit \"$code\"\n)\nfinish() {\n  result=$?\n  trap - EXIT INT TERM\n  step down down || result=1\n  printf '\\''%s\\n'\\'' \"$result\" > \"$dir/exit\"\n  exit \"$result\"\n}\ntrap finish EXIT\ntrap '\\''exit 130'\\'' INT\ntrap '\\''exit 143'\\'' TERM\nstep up up\nstep dbsetup dbsetup\nstep build mb4-contracts-build mb4-api-build\nstep wiring wiring\nEOF\nexec /bin/sh \"$new/run.sh\"'",
+    "steps": [
+      {
+        "step": "up",
+        "exitCode": 0,
+        "log": {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-135/scope-review-current/logs/up.log",
+          "bytes": 320,
+          "sha256": "3c59b6deaf8369baacb87ced7b38fd200f2e7a1e9b52928a38a004949c186123"
+        }
+      },
+      {
+        "step": "dbsetup",
+        "exitCode": 0,
+        "log": {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-135/scope-review-current/logs/dbsetup.log",
+          "bytes": 671,
+          "sha256": "d05a360e020334b33c9b6a3dc6f18d19378ee315f3dc22252cc9ed9460ab470e"
+        }
+      },
+      {
+        "step": "build",
+        "exitCode": 0,
+        "log": {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-135/scope-review-current/logs/build.log",
+          "bytes": 562,
+          "sha256": "61eaadad84b103d2ec357d3ae77ed9a4a23ceb6c6b3feda3598acf29b33cff57"
+        }
+      },
+      {
+        "step": "wiring",
+        "exitCode": 0,
+        "log": {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-135/scope-review-current/logs/wiring.log",
+          "bytes": 744,
+          "sha256": "eff278a13bb9f847ea7eedfcc66638f11d12932ae73bb9f169931f19d7c11796"
+        }
+      },
+      {
+        "step": "down",
+        "exitCode": 0,
+        "log": {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-135/scope-review-current/logs/down.log",
+          "bytes": 214,
+          "sha256": "9bbb39b5dea0b8dbe614eade8b2055199d6af4b9ec15db47e410a6416ef451f7"
+        }
+      }
+    ],
+    "exitCode": 0,
+    "wiring": {
+      "result": {
+        "stockAppModule": true,
+        "sourceProviderMissing": true,
+        "story": {
+          "status": "denied"
+        },
+        "avatar": null,
+        "responses": [
+          {
+            "method": "GET",
+            "path": "/subjects/cb854df3-9e04-4c60-8221-18e4e0eb4e7b/stories/cb854df3-9e04-4c60-8221-18e4e0eb4e7b/content",
+            "status": 404
+          },
+          {
+            "method": "GET",
+            "path": "/subjects/cb854df3-9e04-4c60-8221-18e4e0eb4e7b/avatar",
+            "status": 404
+          },
+          {
+            "method": "GET",
+            "path": "/dialog-embed/stories/cb854df3-9e04-4c60-8221-18e4e0eb4e7b/content",
+            "status": 404
+          },
+          {
+            "method": "GET",
+            "path": "/dialog-embed/avatar",
+            "status": 404
+          }
+        ]
+      },
+      "artifact": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-135/scope-review-current/out/wiring.json",
+        "bytes": 676,
+        "sha256": "c353e28edda088ab904be8fd6a0062a85667a3f701d1d90e4c9cd00b2cebb104"
+      }
+    }
+  },
+  "sourceContinuity": {
+    "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && set -eu\ndir=prog/.cache/messagebox-v4/MB4-135/scope-review\nfind prog/apps/api/src prog/packages/contracts/src prog/docker/gateway -type f -print0 | sort -z | xargs -0 sha256sum > \"$dir/current-source.sha256\"\nstatus=0\ndiff -u prog/.cache/messagebox-v4/MB4-135/source-after.sha256 \"$dir/current-source.sha256\" > \"$dir/source-since-first-run.diff\" || status=$?\ntest \"$status\" -le 1\nprintf '\\''Product manifest diff exit=%d\\n'\\'' \"$status\"\nfor project in mb4135-wa-native-synthetic mb4135-wa-media-synthetic; do\n  label=\"label=com.docker.compose.project=$project\"\n  test -z \"$(docker ps -aq --filter \"$label\")$(docker network ls -q --filter \"$label\")$(docker volume ls -q --filter \"$label\")\"\n  printf '\\''%s: removed all synthetic Docker resources\\n'\\'' \"$project\"\ndone\ntest -z \"$(docker ps -aq --filter label=messagebox.task=MB4-135-scope-review)\"\ntest ! -f \"$dir/wa-synthetic-registry.json\"\nif test \"$status\" -eq 1; then awk '\\''/^[+-][a-f0-9]{64} / {print}'\\'' \"$dir/source-since-first-run.diff\" | head -32; fi'",
+    "manifestDiff": {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-135/scope-review/source-since-first-run.diff",
+      "bytes": 3410,
+      "sha256": "f00d8e1a539a688c0a23b10f06bb39d520c1917b324fb5be76c3b8e55b607c23"
+    },
+    "parallelChangedPaths": [
+      "prog/apps/api/src/modules/connections/infrastructure/connector-operations-adapter.ts",
+      "prog/apps/api/src/modules/connections/infrastructure/connector-runtime-health-source.ts",
+      "prog/apps/api/src/modules/connections/infrastructure/platform-connector.providers.ts",
+      "prog/apps/api/src/modules/connections/infrastructure/platform-runtime-inventory.ts"
+    ],
+    "finding": "The current account health source can supply allocation readiness and epoch to an owning Connections workflow. It does not read media or supply an SDK-session stamp."
+  },
+  "independentInputsStillMissing": [
+    "An admitted account-bound WA/MAX relay or Unix socket with private registry assignment.",
+    "An observable MAX SDK-session stamp and avatar bytes/cache bound to it.",
+    "Known positive WA story bytes and WA/MAX avatar bytes with account/peer evidence on the synthetic transport.",
+    "Offline source contexts and base images for the proposed pinned native changes."
+  ],
+  "nextOwner": "Coordinator to reserve the named paths and assign or obtain the private runtime inputs. No shared status writes.",
+  "liveChecks": "owner"
+}

@@ -80,6 +80,9 @@ class ClosedDialog extends DialogEmbedFacade {
   }
 }
 class ClosedOriginal extends LocalOriginalSessionFacade {
+  subject(): null {
+    return null;
+  }
   capture(): never {
     return denied();
   }

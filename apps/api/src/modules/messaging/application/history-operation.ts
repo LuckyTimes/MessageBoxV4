@@ -4,6 +4,7 @@ import {
   AccessReadFacade,
   HistoryReadAuthorityFacade,
   IntegrationScopeFacade,
+  type IntegrationScopeState,
 } from '#modules/access';
 import type { TransactionScope } from '#platform/database/transaction-scope';
 import {
@@ -11,13 +12,43 @@ import {
   HistoryResourceUnavailableError,
   type HistoryReadCheckpointFacts,
 } from './history.js';
+import type { CabinetState } from '#modules/integrations';
+import type { WorkspaceRead } from './private-delivery-credentials.js';
 import type { HistorySubjectSnapshot } from './history-repository.js';
+
+// Cursor facts only. Access and the current cabinet session authorize every read under T10.
+function cabinetHistoryScope(session: CabinetState): IntegrationScopeState {
+  return {
+    tenantId: session.tenantId,
+    mappedUserId: session.userId,
+    integrationId: session.integrationId,
+    mappingId: session.mappingId,
+    integrationRevision: session.integrationRevision,
+    mappingRevision: session.mappingRevision,
+    sessionRevision: 1,
+    scopeRevision: 1,
+    lineageId: session.lineageId,
+    lineageGeneration: session.lineageGeneration,
+    purpose: 'full_iframe',
+    subjectId: null,
+    enabled: !session.revoked,
+    expiresAt: Date.parse(session.expiresAt),
+    allowedOperations: [
+      {
+        operation: 'history_read',
+        method: 'GET',
+        pathTemplate: '/api/v1/subjects/:subjectId/history',
+      },
+    ],
+  };
+}
 
 interface AdmissionEntry {
   readonly scope: TransactionScope;
   readonly context: unknown;
   readonly plan: object;
-  readonly mode: 'local' | 'integration';
+  readonly mode: 'workspace' | 'integration';
+  readonly cabinet: IntegrationScopeState | null;
 }
 interface AuthorizationEntry {
   readonly scope: TransactionScope;
@@ -39,22 +70,26 @@ export class HistoryOperation extends HistoryReadCheckpoint {
     super();
   }
 
-  async admitLocal(scope: TransactionScope, proof: unknown): Promise<object> {
-    const context = await this.access.resolveCurrentContext(scope, { kind: 'local_cookie', proof });
-    return this.admit(scope, context, 'local');
+  async admitWorkspace(scope: TransactionScope, source: WorkspaceRead): Promise<object> {
+    const { kind, proof } = source;
+    const context = await this.access.resolveCurrentContext(scope, { kind, proof });
+    const cabinet =
+      source.kind === 'full_iframe' ? cabinetHistoryScope(await source.current(scope)) : null;
+    return this.admit(scope, context, 'workspace', cabinet);
   }
   admitInScope(scope: TransactionScope, context: unknown): Promise<object> {
-    return this.admit(scope, context, 'integration');
+    return this.admit(scope, context, 'integration', null);
   }
   private async admit(
     scope: TransactionScope,
     context: unknown,
     mode: AdmissionEntry['mode'],
+    cabinet: IntegrationScopeState | null,
   ): Promise<object> {
     const plan = await this.reads.create(scope, context);
     await this.reads.revalidate(scope, plan);
     const admission = Object.freeze({});
-    this.admissions.set(admission, Object.freeze({ scope, context, plan, mode }));
+    this.admissions.set(admission, Object.freeze({ scope, context, plan, mode, cabinet }));
     return admission;
   }
   private admission(scope: TransactionScope, proof: object): AdmissionEntry {
@@ -69,13 +104,13 @@ export class HistoryOperation extends HistoryReadCheckpoint {
     return entry.plan;
   }
 
-  async authorizeLocal(
+  async authorizeWorkspace(
     scope: TransactionScope,
     admission: object,
     subject: HistorySubjectSnapshot,
   ): Promise<object> {
     const entry = this.admission(scope, admission);
-    if (entry.mode !== 'local') throw new HistoryResourceUnavailableError();
+    if (entry.mode !== 'workspace') throw new HistoryResourceUnavailableError();
     const permission = await this.resources.authorize(scope, entry.plan, subject.resource);
     const authorization = this.seal(scope, {
       admission,
@@ -131,7 +166,7 @@ export class HistoryOperation extends HistoryReadCheckpoint {
     const entry = this.authorizations.get(authorization);
     if (entry?.scope !== scope) throw new HistoryResourceUnavailableError();
     const admission = this.admission(scope, entry.admission);
-    if ((admission.mode === 'local') !== (entry.integrationPermission === null))
+    if ((admission.mode === 'workspace') !== (entry.integrationPermission === null))
       throw new HistoryResourceUnavailableError();
     const projection = await this.access.currentProjection(scope, admission.context);
     const current = await this.reads.revalidate(scope, admission.plan);
@@ -148,7 +183,7 @@ export class HistoryOperation extends HistoryReadCheckpoint {
       plan: admission.plan,
       current,
       role: projection.role,
-      integration: integration?.integration ?? null,
+      integration: integration?.integration ?? admission.cabinet,
       subject: Object.freeze({
         subjectId: facts.subjectId,
         currentGroupId: facts.currentGroupId,

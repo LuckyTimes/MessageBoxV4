@@ -1,0 +1,42 @@
+{
+  "task": "MB4-085",
+  "at": "2026-12-12T18:57:41.608265+00:00",
+  "reason": "Из MB4-038 поступила трасса по двум уже выданным тебе файлам list-dialogs.use-case.ts и provider-account-administration.use-case.ts. В published04 все 34 оставшихся ответа 409 при открытии кабинета относятся к этим GET (21 и 13). Оба запрашивают исключительную блокировку tenant-authority. В рамках текущей работы по кабинетным чтениям найди обоснованное исправление причины конкуренции в этих двух файлах по коду. Установи, где действительно требуется эксклюзивность. Для чистых чтений используй совместимый с другими читателями режим, только если все мутации и отзыв по-прежнему исключаются и это следует из действующего контракта. Учитывай повторную авторизацию, актуальность ACL, иерархию блокировок и права назначения, включая роли и сессии full_iframe. Не ослаблять защиту, не удалять блокировки, не увеличивать таймауты, не менять режим записи. При невозможности менять режим найти и обосновать безопасное решение для этих чтений. Клиентскую обработку кратковременного конфликта отдельно выполняет MB4-070. Включи основание и остаточные риски в квитанцию. Серверные и UI проверки запрещены, верификация ограничена статическими проверками фронтенда.",
+  "proof": {
+    "path": "prog/.cache/messagebox-v4/MB4-038/lock-1212/adjacent.json",
+    "sha256": "e8a9e562511dd010c28d7be8fdae46ae6fbb090a00e31d46cbe007fd34c340a9"
+  },
+  "measurement": {
+    "path": "prog/.cache/messagebox-v4/MB4-038/lock-1212/published04-summary.json",
+    "sha256": "cb80a34b18f2195781242d8aeca3022573f3112c0a761134f6a673899480054a"
+  },
+  "paths": [
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/list-dialogs.use-case.ts",
+      "sha256": "8e1f45cf5bea4eb008bb3a7c5d7a87c75062fd941001586710a0cc1cfb6a4759"
+    },
+    {
+      "path": "prog/apps/api/src/modules/administration/application/provider-account-administration.use-case.ts",
+      "sha256": "b6466c2d806434f7e7e1da4248c62fff7a221fc6fd9fe4627324ab96d86d5f71"
+    }
+  ],
+  "actual": [
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/list-dialogs.use-case.ts",
+      "sha256": "8e1f45cf5bea4eb008bb3a7c5d7a87c75062fd941001586710a0cc1cfb6a4759"
+    },
+    {
+      "path": "prog/apps/api/src/modules/administration/application/provider-account-administration.use-case.ts",
+      "sha256": "b6466c2d806434f7e7e1da4248c62fff7a221fc6fd9fe4627324ab96d86d5f71"
+    }
+  ],
+  "existingGrant": true,
+  "owner": {
+    "path": "execution-run/admissions/owner-front-code-20261212.json",
+    "sha256": "a0817e7463932e013627f33769ac31a52cb47107f815eb08bca6dffb942e3e44"
+  },
+  "previous": {
+    "path": "prog/memory/plans/0067-messagebox-v4/tasks/MB4-085.md",
+    "sha256": "6e2bd135d26f35ea50eba068dc9a39c70bacdb21c21af918d7a9b3bdbfe9878f"
+  }
+}

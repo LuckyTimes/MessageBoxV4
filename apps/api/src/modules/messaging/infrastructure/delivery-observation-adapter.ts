@@ -239,7 +239,12 @@ export class PostgresDeliveryObservations extends DeliveryObservationRepository 
     );
     if (!expected?.nativeIdentityFingerprint || !current.projection.retryable)
       throw new DeliveryEvidenceUnavailableError();
-    await this.purgeFence?.requireDelivery(scope, input.command);
+    await this.purgeFence?.requireDelivery(scope, input.command, {
+      ...current.origin,
+      providerKey: expected.providerKey,
+      nativeIdentityFingerprint: expected.nativeIdentityFingerprint,
+      externalId: expected.externalId,
+    });
     if (input.evidenceReceipt !== null) return this.receipts.take(scope, input, current);
     return this.readNoInitiation(scope, input, current);
   }

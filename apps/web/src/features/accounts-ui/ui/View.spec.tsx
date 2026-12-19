@@ -9,6 +9,7 @@ import { account, base, capabilities, fail, id, json, qr, route, state } from '.
 
 const { getContext } = HTMLCanvasElement.prototype;
 const lost = vi.fn();
+const unknownHistory = { freshness: 'unknown', state: null, observedAt: null };
 type Reply = () => Response | Promise<Response>;
 let root: Root;
 let client: QueryClient;
@@ -31,7 +32,8 @@ function fixture(url: string): Response {
   if (url.endsWith('/logs')) return json({ items: [], nextCursor: null });
   if (url.endsWith('/health')) {
     const { id: accountId, provider } = a;
-    return json({ accountId, provider, connected: false, runtimeReadiness: 'ready' });
+    const health = { accountId, provider, connected: false, runtimeReadiness: 'ready' };
+    return json({ ...health, history: unknownHistory });
   }
   return json(a);
 }
@@ -88,6 +90,7 @@ beforeEach(() => {
       expect(new Headers(init.headers).has('X-CSRF-Token')).toBe(true);
       writes.push([url.pathname, body]);
     }
+    if (url.pathname.endsWith('/health')) expect(url.search).toBe('?include=history');
     return replies.get(method + ' ' + url.pathname)?.() ?? fixture(url.pathname);
   });
   vi.clearAllMocks();
@@ -164,6 +167,7 @@ it('clears entered code and password and sends the current attempt with CSRF', a
         provider: 'telegram',
         connected: true,
         runtimeReadiness: 'unknown',
+        history: unknownHistory,
       }),
     );
     return json({ state: state('connected', 6) });
@@ -279,4 +283,31 @@ it('waits for account diagnostics before allowing Telegram start after credentia
   click('Начать авторизацию');
   await waitFor('Обновить QR', true);
   expect(writes).toEqual([[route(1, '/auth/start'), { expectedRevision: 2 }]]);
+});
+
+it.each([
+  ['stale', 'Наблюдение устарело для текущего состояния аккаунта.'],
+  ['unknown', 'Подтверждённых наблюдений пока нет.'],
+])('replaces confirmed history after account refresh with %s', async (freshness, message) => {
+  const path = route(1, '/health');
+  const observedAt = '2090-01-02T03:00:00.000002+03:00';
+  const health = {
+    accountId: id(1),
+    provider: 'telegram',
+    connected: false,
+    runtimeReadiness: 'ready',
+  };
+  mock('GET', path, () =>
+    json({ ...health, history: { freshness: 'current', state: 'partial', observedAt } }),
+  );
+  render();
+  await waitFor('История восстановлена частично.');
+  expect(document.querySelector('time')?.dateTime).toBe(observedAt);
+
+  mock('GET', path, () => json({ ...health, history: { ...unknownHistory, freshness } }));
+  await waitFor('Обновить аккаунт', true);
+  click('Обновить аккаунт');
+  await waitFor(message);
+  expect(document.querySelector('time')).toBeNull();
+  expect(writtenPaths()).toEqual([]);
 });

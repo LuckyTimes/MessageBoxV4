@@ -1,0 +1,5 @@
+# Telegram transport
+
+MessageBox V3 revision `c5148946340d06c9549ea3a539daab723c88fad5` supplies the fixed-peer datagram relay (Git blob `46ad0cb7ab418d0552f7e359a77c20a0e5936db5`), gateway (`9e3d959c2f7904f20ac72fc449e6afbd746e805b`) and launcher (`16bd5869af55ed3a918c4a5ddf856b8a5d76f4ec`). The reference Compose blob is `b36b89b6ae55b598269a0ab64a036e331f74d1c5`. The two relay roles use the standard library from the D09 CPython 3.12.12 linux/amd64 image, including its PSF license at `/usr/local/lib/python3.12/LICENSE.txt`. The gateway uses the admitted MB4-055 network tools layout, including the Debian package notices under `/usr/share/doc`.
+
+Platform allocates distinct inner and outer holders, a generation-labelled IPC volume and a gateway status volume per account. The inner and outer roles mount only the IPC volume at `/ipc/t107`. Their entry point checks its device and inode and the assigned namespace before opening a socket. The gateway has NET_ADMIN only inside the inner holder, a read-only key file and its writable status volume. The worker shares this holder and accepts private TCP on port 8080.

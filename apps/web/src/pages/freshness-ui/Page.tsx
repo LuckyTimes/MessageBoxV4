@@ -1,10 +1,15 @@
-import { MessageBoxCurrentAccessResponse, MessageBoxDialogListResponse } from '@app/contracts';
+import {
+  MessageBoxCurrentAccessResponse,
+  MessageBoxDialogListResponse,
+  MessageBoxUuid,
+} from '@app/contracts';
 import { useQueryClient, type QueryClient } from '@tanstack/react-query';
 import { useLocation } from 'react-router';
 import { useCallback, useId, useLayoutEffect, useMemo, useState } from 'react';
 import type { ReactElement, ReactNode } from 'react';
 import {
   FreshnessView,
+  useCabinetRealtime,
   useFreshness,
   type FreshnessOptions,
   type FreshnessSnapshot,
@@ -28,21 +33,55 @@ function sameSession(expected: AuthenticatedLocalSession, received: Authenticate
   );
 }
 
+async function readDuringPublication<T>(read: () => Promise<T>, signal: AbortSignal): Promise<T> {
+  try {
+    return await read();
+  } catch (error) {
+    // Committed hints can arrive while the realtime worker is settling its database write.
+    if (!(
+      error instanceof HttpFailure &&
+      error.status === 409 &&
+      error.code === 'TRANSACTION_BUSY'
+    ))
+      throw error;
+  }
+
+  const wait = AbortSignal.any([signal, AbortSignal.timeout(250)]);
+  if (!wait.aborted) {
+    await new Promise<void>((resolve) => {
+      wait.addEventListener(
+        'abort',
+        () => {
+          resolve();
+        },
+        { once: true },
+      );
+    });
+  }
+  signal.throwIfAborted();
+  return read();
+}
+
 function inboxRead(
   expected: AuthenticatedLocalSession,
   advance: () => number,
 ): FreshnessOptions<Confirmation>['read'] {
   return async ({ scope, contextKey }, signal) => {
-    const current = await requestLocalSession({ signal: AbortSignal.any([scope.signal, signal]) });
+    const readSignal = AbortSignal.any([scope.signal, signal]);
+    const current = await requestLocalSession({ signal: readSignal });
     if (current.state !== 'authenticated' || !sameSession(expected, current))
       throw new HttpFailure('http', 401);
 
     const request = { scope, signal, credentials: { mode: 'local' } as const };
-    const access = await requestJson({
-      ...request,
-      endpoint: '/v1/access/current',
-      schema: MessageBoxCurrentAccessResponse,
-    });
+    const access = await readDuringPublication(
+      () =>
+        requestJson({
+          ...request,
+          endpoint: '/v1/access/current',
+          schema: MessageBoxCurrentAccessResponse,
+        }),
+      readSignal,
+    );
     if (
       access.role !== current.principal.role ||
       access.hasOwnerGrant !== current.principal.hasOwnerGrant
@@ -51,11 +90,15 @@ function inboxRead(
 
     // The Inbox owns filter, subject and history reads. Confirm its base
     // projection here without inserting a response into its query cache.
-    await requestJson({
-      ...request,
-      endpoint: '/v1/subjects?mode=all&q=',
-      schema: MessageBoxDialogListResponse,
-    });
+    await readDuringPublication(
+      () =>
+        requestJson({
+          ...request,
+          endpoint: '/v1/subjects?mode=all&q=',
+          schema: MessageBoxDialogListResponse,
+        }),
+      readSignal,
+    );
     return {
       scope,
       contextKey,
@@ -67,18 +110,11 @@ function inboxRead(
 type ProjectionProps = Readonly<{
   identity: string;
   snapshot: FreshnessSnapshot<Confirmation>;
-  isStale: boolean;
   onDenied: () => void;
   children: Content;
 }>;
 
-function Projection({
-  identity,
-  snapshot,
-  isStale,
-  onDenied,
-  children,
-}: ProjectionProps): ReactElement {
+function Projection({ identity, snapshot, onDenied, children }: ProjectionProps): ReactNode {
   const client = useQueryClient();
   const [controller] = useState(() => new AbortController());
   const signal = useMemo(
@@ -116,16 +152,14 @@ function Projection({
     };
   }, [client, controller, identity, signal, snapshot.signal, revokeProjection]);
 
-  return (
-    <div hidden={isStale} inert={isStale}>
-      {children(scope, snapshot.data.refreshVersion, revokeProjection)}
-    </div>
-  );
+  return children(scope, snapshot.data.refreshVersion, revokeProjection);
 }
 
 function useRecoveryCleanup(client: QueryClient, prefix: string, revision: number | undefined) {
   const { pathname, search } = useLocation();
-  const account = new URLSearchParams(search).get('channel')?.toLowerCase() ?? '';
+  const filters = new URLSearchParams(search);
+  const account = filters.get('channel')?.toLowerCase() ?? '';
+  const groups = filters.get('group_ids') ?? '';
   useLayoutEffect(() => {
     // Drop a retained lookup when the recovered cabinet has a different access revision.
     if (revision === undefined) return;
@@ -140,7 +174,7 @@ function useRecoveryCleanup(client: QueryClient, prefix: string, revision: numbe
 
   useLayoutEffect(
     () => () => {
-      // The selected subject/account can change while the protected subtree is absent.
+      // The selection and group filter can change while the protected subtree is absent.
       for (const { queryKey } of client.getQueryCache().findAll({
         predicate: ({ queryKey: [identity], meta }) =>
           meta?.['retainOnWatchdog'] === true &&
@@ -149,11 +183,13 @@ function useRecoveryCleanup(client: QueryClient, prefix: string, revision: numbe
       }))
         client.setQueryData(queryKey, null);
     },
-    [client, prefix, pathname, account],
+    [client, prefix, pathname, account, groups],
   );
 }
 
 export function Page({ scope, session, children }: PageProps): ReactElement {
+  const { pathname } = useLocation();
+  const subjectId = MessageBoxUuid.safeParse(pathname.split('/')[2]?.toLowerCase()).data ?? null;
   const client = useQueryClient();
   const instance = useId();
   const [advance] = useState(() => {
@@ -163,7 +199,7 @@ export function Page({ scope, session, children }: PageProps): ReactElement {
   const prefix = JSON.stringify([scope.identity, instance]) + ':';
   const model = useFreshness({
     scope,
-    contextKey: 'cabinet-inbox',
+    contextKey: subjectId ?? 'cabinet-inbox',
     expiresAt: Date.parse(session.expiresAt),
     read: inboxRead(session, advance),
     onCleanup: (reason) => {
@@ -177,17 +213,14 @@ export function Page({ scope, session, children }: PageProps): ReactElement {
   });
 
   useRecoveryCleanup(client, prefix, model.snapshot?.data.accessRevision);
-  useLayoutEffect(() => {
-    window.addEventListener('offline', model.degrade);
-    window.addEventListener('online', model.invalidate);
-    return () => {
-      window.removeEventListener('offline', model.degrade);
-      window.removeEventListener('online', model.invalidate);
-    };
-  }, [model.degrade, model.invalidate]);
+  const refresh = useCabinetRealtime(
+    { scope, subjectId, csrf: session.csrfToken },
+    model,
+    model.status !== 'denied' && model.status !== 'expired',
+  );
 
   return (
-    <FreshnessView model={model}>
+    <FreshnessView model={{ ...model, refresh }}>
       {(snapshot) => {
         const identity = prefix + String(snapshot.data.accessRevision);
         return (
@@ -195,7 +228,6 @@ export function Page({ scope, session, children }: PageProps): ReactElement {
             key={identity}
             identity={identity}
             snapshot={snapshot}
-            isStale={model.status === 'stale'}
             onDenied={model.revoke}
           >
             {children}

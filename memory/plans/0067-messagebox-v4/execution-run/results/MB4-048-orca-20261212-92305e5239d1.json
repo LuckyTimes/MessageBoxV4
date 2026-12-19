@@ -1,0 +1,4120 @@
+{
+  "schemaVersion": 1,
+  "task": "MB4-048",
+  "taskId": "MB4-048",
+  "stage": "Исправление двух расхождений DR-09 при записи входящего сообщения",
+  "status": "DONE",
+  "taskDone": true,
+  "wholeTask": true,
+  "wholeCard": true,
+  "syntheticOnly": true,
+  "synthetic": "PASS",
+  "selfReview": {
+    "status": "PASS",
+    "executor": true,
+    "secondReview": false,
+    "diff": {
+      "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/review.diff",
+      "sha256": "94e73a76a6722c623732f0116ef97efb78d646266e1fa0e5606c61dc4b59bf7b",
+      "bytes": 12915
+    },
+    "scope": {
+      "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/candidate.sha256",
+      "sha256": "adbe828af6005c3001f5e2e6705b0c0f8b075b83790b703baa46efb2468b74ed",
+      "bytes": 512
+    },
+    "publication": {
+      "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/applied.json",
+      "sha256": "6ed8133117f3811d9babb846f891f55ecdb16d1455f3d82a1262cdc681ecde0f",
+      "bytes": 1292
+    },
+    "gitBefore": {
+      "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/status-before",
+      "sha256": "ffd399e01f077732052859aa65ef4a6557b2564f18275dd6a8f78650984117ba",
+      "bytes": 2677
+    },
+    "reviewPin": {
+      "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/reviewed.sha256",
+      "sha256": "e9cfe7eae7ee15be1f0a9a3319d9e9a14cd20aad0e2f6a586ddff3d06e6ad386",
+      "bytes": 121
+    },
+    "checks": [
+      "Проверены 4 файла в restrictedCorrectionScope. Для каждого проверено равенство исходных байтов допуску и копии до изменения, затем равенство кандидата, снимка и применённой версии. Файлы уже существовали в untracked. Проверка diff и пробелов выполнена по копиям.",
+      "Группа читается для нового live inbound по tenant, subject и generation в существующей транзакции. Приоритет у активной ответственности. Иначе записана текущая группа. Повтор, поздняя история и исходящее эхо не меняют первоначальную привязку.",
+      "Явное значение вида чата приоритетно. Сохранённый direct применим при отсутствии вида в событии и проверке аккаунта, маршрута, субъекта, messenger и external_peer_id. Известный sender приоритетен. Конфликт откатывает приём без ACK. Технический автор не создаётся.",
+      "Сопоставлены обе версии, проверены повторный вход, межтенантная граница и отсутствие изменения read ACL, триггеров, DTO, схемы, провайдеров и механизма ACK."
+    ]
+  },
+  "closure": "Исполнитель завершил текущую стадию и всю синтетическую часть карточки с учётом ранее принятой реализации. Внутренних критериев на доработку нет.",
+  "result": "Оба расхождения DR-09 устранены в применённой версии. 8/8 пар V3/V4 и 3/3 отрицательных контроля на ранее отклонённых входах. G2 и администратор видят один и тот же ID до и после старта. G1 получает 404. При отсутствии sender и conversation_kind автор определяется только для подтверждённого direct. Доставка, checkpoint и ACK проверены с отзывом, повтором, гонками и удалением.",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "projectCwd": "/home/vladimir/Documents/MessageBoxV4+/prog",
+  "sshHost": "taskstree-local",
+  "terminalShell": "/bin/sh",
+  "login": false,
+  "rootPlaybook": "ABSENT",
+  "guidance": [
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/admissions/owner-astra-five-synthetic-20261212.json",
+      "sha256": "b55e713590fba0d4b1fb7f2ae2672161c3941a85d49cb29cd813743ab0a69f2d",
+      "bytes": 2104
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/admissions/MB4-048-current-ingress-before-dr09-20261212.json",
+      "sha256": "c21cdc152e8aee714031a824fdb22ffe6acc3b4c0e9b039561926fb8d9aeafae",
+      "bytes": 1505
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/admissions/MB4-048-inbound-history-20261212.json",
+      "sha256": "99821f9a09ea3bc1391fec309a77dbad90980fe32f3a4267ffaddb4adca7cdc5",
+      "bytes": 13485
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/tasks/MB4-048.md",
+      "sha256": "2ebba3420c7aa87bcc212852e19cc8c665a21fb4b4c4e1e34c3c4fee8b662845",
+      "bytes": 49820
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/owner-rules.md",
+      "sha256": "f953a4ac70d23cbfffe2397e2d1d871192e6a35938d00ef96086722fd1ab8fa1",
+      "bytes": 20928
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/brief.md",
+      "sha256": "72ecc1e4893cf2ad3ad32db5a974a29f43f1834609813c2bfc25a40b3632354b",
+      "bytes": 5434
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/owner-direct-orca-20261203.md",
+      "sha256": "0510e3ce3cf39f6cd68fde6cdd3099142642e4ff5efc33da24d3d560a0bbe739",
+      "bytes": 7154
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/admissions/owner-executor-closure-20261212.json",
+      "sha256": "6d52c21f5fff88be3b4d2347e25b65b85a27822f391ad35ac070a20760ac070e",
+      "bytes": 1846
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/admissions/MB4-043-v3-backend-20261212.json",
+      "sha256": "ca0384fe85eb743ea11536a7429e2b32d092a6a6c039fe6c147734b0c4caeb84",
+      "bytes": 6560
+    },
+    {
+      "path": "prog/AGENTS.md",
+      "sha256": "8238291d5d17f7565f19b4fc86ba0f4ded887d0c81bcf617641dab54ee27c1a6",
+      "bytes": 6404
+    }
+  ],
+  "authority": {
+    "path": "prog/memory/plans/0067-messagebox-v4/execution-run/admissions/owner-astra-five-synthetic-20261212.json",
+    "sha256": "b55e713590fba0d4b1fb7f2ae2672161c3941a85d49cb29cd813743ab0a69f2d"
+  },
+  "admission": {
+    "path": "prog/memory/plans/0067-messagebox-v4/execution-run/admissions/MB4-048-inbound-history-20261212.json",
+    "sha256": "99821f9a09ea3bc1391fec309a77dbad90980fe32f3a4267ffaddb4adca7cdc5",
+    "bytes": 13485
+  },
+  "priorAccepted": [
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-048-maximum-page-20261127.json",
+      "sha256": "11b2f93023ca97de9aca54d320e2fadf6db09a4bc73987899c66c574280dbccb",
+      "bytes": 1269
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/queue-historical-acceptance-reconciliation-20261129.json",
+      "sha256": "7b3e74212db93c20c36ec0dd018894e23b95e18a893d883cb3435d084f818b1c",
+      "bytes": 4168
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-125-orca-20261212-93e490bc578f.json",
+      "sha256": "93e490bc578fc86e76cfea4fe240a3f50cf8f929cf164e9630163802ebbeccf4",
+      "bytes": 294560
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-043-orca-20261212-96bb5ef21af7.json",
+      "sha256": "96bb5ef21af75a4a8c6013da01c1d9e8ed9c6e75c1b375120834bcc5a3d188d1",
+      "bytes": 580062
+    }
+  ],
+  "checkout": {
+    "head": "650b7b3c1634d75040f141d16178dd0c9e25e6ac",
+    "branch": "feat/ui-functional-reaudit-2026-11-03",
+    "sourceFiles": 2409,
+    "compiledFiles": 1215,
+    "targetDrift": [],
+    "unrelatedDrift": [],
+    "publishedAt": "2026-12-12T14:15:55.059967+00:00",
+    "concurrency": "Контроль входов до применения и при закрытии. Отдельные имена проектов, БД и каталоги. Тайминги сериализованы через dashboard-coordinator, make check через dashboard-coordinator/builds. Чужие контейнеры не затрагивались."
+  },
+  "publishedFiles": [
+    {
+      "path": "prog/apps/api/src/modules/messaging/infrastructure/inbound-conversation-adapter.ts",
+      "before": "ab015481173896c4b2160a1653844b0881002b9540495ba8a41a7f507d2e85b7",
+      "sha256": "dcfe3d6c17f3ac4a5cfad9886a1fa233c5e760534f82612a5aa1998c65cee913",
+      "bytes": 5134
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/infrastructure/inbound-message-adapter.ts",
+      "before": "a7eeab5a7a0cb20f924fef436a5d9cc7ebbcd283cff2d02ee1454951bf1f3685",
+      "sha256": "ed8cab5ecaf21d57e056fc1bd11ef7b71fd77ef6a2609dedb7b33e99f416beba",
+      "bytes": 7021
+    },
+    {
+      "path": "prog/apps/api/test/fixtures/inbound-ingest-events.ts",
+      "before": "3dc8387c8e03ebc22dc8bb9512b347ca72ad7df84403f141ad86fa953a00c66e",
+      "sha256": "7e03bf44a94b88a8865eff13528ee8cc7be4a4cefb584117746eed4ae44f9f6e",
+      "bytes": 7326
+    },
+    {
+      "path": "prog/apps/api/test/integration/inbound-ingest.spec.ts",
+      "before": "8fc84a412e4edac195191ff766ef99f62d3576d967b5b495884b8f7673b7ad51",
+      "sha256": "b3534f5d2628e07bbed20f165323021bc659b9c6fb3f82e655b440885ac1f1c4",
+      "bytes": 12465
+    }
+  ],
+  "inputs": {
+    "at": "2026-12-12T14:39:02.678573+00:00",
+    "admission": {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/admissions/MB4-048-inbound-history-20261212.json",
+      "sha256": "99821f9a09ea3bc1391fec309a77dbad90980fe32f3a4267ffaddb4adca7cdc5",
+      "bytes": 13485
+    },
+    "readInputs": [
+      {
+        "path": "prog/memory/plans/0067-messagebox-v4/execution-run/admissions/owner-astra-five-synthetic-20261212.json",
+        "sha256": "b55e713590fba0d4b1fb7f2ae2672161c3941a85d49cb29cd813743ab0a69f2d",
+        "actual": "b55e713590fba0d4b1fb7f2ae2672161c3941a85d49cb29cd813743ab0a69f2d",
+        "origin": "unchanged"
+      },
+      {
+        "path": "prog/memory/plans/0067-messagebox-v4/execution-run/admissions/MB4-048-current-ingress-before-dr09-20261212.json",
+        "sha256": "c21cdc152e8aee714031a824fdb22ffe6acc3b4c0e9b039561926fb8d9aeafae",
+        "actual": "c21cdc152e8aee714031a824fdb22ffe6acc3b4c0e9b039561926fb8d9aeafae",
+        "origin": "unchanged"
+      },
+      {
+        "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-043-orca-20261212-96bb5ef21af7.json",
+        "sha256": "96bb5ef21af75a4a8c6013da01c1d9e8ed9c6e75c1b375120834bcc5a3d188d1",
+        "actual": "96bb5ef21af75a4a8c6013da01c1d9e8ed9c6e75c1b375120834bcc5a3d188d1",
+        "origin": "unchanged"
+      },
+      {
+        "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-102-orca-20261212-208bbcd32244.json",
+        "sha256": "208bbcd32244fda0785c4b2d79d41b6ba953928d17372b9794969f27c60e5436",
+        "actual": "208bbcd32244fda0785c4b2d79d41b6ba953928d17372b9794969f27c60e5436",
+        "origin": "unchanged"
+      },
+      {
+        "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-036-transfer-state-read-authority-correction-20261129.json",
+        "sha256": "de2b80f14e8a756bda7195599dd3e5ee9d83f0645f6bc1cea84435fb74785359",
+        "actual": "de2b80f14e8a756bda7195599dd3e5ee9d83f0645f6bc1cea84435fb74785359",
+        "origin": "unchanged"
+      },
+      {
+        "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-038-archive-http-fixture-20261127.json",
+        "sha256": "127710708681af6f5f3957465b4b9efdacff567a9d4cd31ebe9ab73dc6fd1d8f",
+        "actual": "127710708681af6f5f3957465b4b9efdacff567a9d4cd31ebe9ab73dc6fd1d8f",
+        "origin": "unchanged"
+      },
+      {
+        "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-125-orca-20261212-93e490bc578f.json",
+        "sha256": "93e490bc578fc86e76cfea4fe240a3f50cf8f929cf164e9630163802ebbeccf4",
+        "actual": "93e490bc578fc86e76cfea4fe240a3f50cf8f929cf164e9630163802ebbeccf4",
+        "origin": "unchanged"
+      },
+      {
+        "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-127-run_5df35875a275-b60b1b79.json",
+        "sha256": "3a8e94ba9da945013d9d5587e68742fbcab6e6b9114fac6560c6800650de2dc4",
+        "actual": "3a8e94ba9da945013d9d5587e68742fbcab6e6b9114fac6560c6800650de2dc4",
+        "origin": "unchanged"
+      },
+      {
+        "path": "prog/apps/api/src/modules/messaging/domain/inbound-ingest.ts",
+        "sha256": "9a1810e0a64dca175df3fcd713fcd175fe438c51a140d0c6f38dfef9750f4726",
+        "actual": "9a1810e0a64dca175df3fcd713fcd175fe438c51a140d0c6f38dfef9750f4726",
+        "origin": "unchanged"
+      },
+      {
+        "path": "prog/apps/api/src/modules/messaging/application/inbound-ingest.ts",
+        "sha256": "2c5934dcf1ea1499f014c3cc71a937cd138f248a59fc07320a4e3554e08e9469",
+        "actual": "2c5934dcf1ea1499f014c3cc71a937cd138f248a59fc07320a4e3554e08e9469",
+        "origin": "unchanged"
+      },
+      {
+        "path": "prog/apps/api/src/modules/messaging/infrastructure/inbound-ingest-adapter.ts",
+        "sha256": "7c934a4476ef154e8b6876aa500e80396ea8cc4d3cbf9852cd1667e4d07be43e",
+        "actual": "7c934a4476ef154e8b6876aa500e80396ea8cc4d3cbf9852cd1667e4d07be43e",
+        "origin": "unchanged"
+      },
+      {
+        "path": "prog/apps/api/src/modules/messaging/presentation/inbound-ingest.controller.ts",
+        "sha256": "9db53d7c3bbac2c48676a5f27c8217c1539f7e969d268020082b5cbe4c2b4c29",
+        "actual": "9db53d7c3bbac2c48676a5f27c8217c1539f7e969d268020082b5cbe4c2b4c29",
+        "origin": "unchanged"
+      },
+      {
+        "path": "prog/apps/api/test/integration/inbound-ingest.spec.ts",
+        "sha256": "8fc84a412e4edac195191ff766ef99f62d3576d967b5b495884b8f7673b7ad51",
+        "actual": "b3534f5d2628e07bbed20f165323021bc659b9c6fb3f82e655b440885ac1f1c4",
+        "origin": "MB4-048"
+      },
+      {
+        "path": "prog/apps/api/src/modules/messaging/infrastructure/inbound-message-adapter.ts",
+        "sha256": "a7eeab5a7a0cb20f924fef436a5d9cc7ebbcd283cff2d02ee1454951bf1f3685",
+        "actual": "ed8cab5ecaf21d57e056fc1bd11ef7b71fd77ef6a2609dedb7b33e99f416beba",
+        "origin": "MB4-048"
+      },
+      {
+        "path": "prog/apps/api/src/modules/messaging/infrastructure/inbound-event-adapter.ts",
+        "sha256": "26a33655067af4f58354495e1bfc5a6ce208bd8cf11c79ab42ae20f6eb122aa0",
+        "actual": "26a33655067af4f58354495e1bfc5a6ce208bd8cf11c79ab42ae20f6eb122aa0",
+        "origin": "unchanged"
+      },
+      {
+        "path": "prog/apps/api/src/modules/messaging/infrastructure/inbound-identity.ts",
+        "sha256": "aec27ab373015aa2b5204b2438c86485e17c80230337dc98f1949de946e60736",
+        "actual": "aec27ab373015aa2b5204b2438c86485e17c80230337dc98f1949de946e60736",
+        "origin": "unchanged"
+      },
+      {
+        "path": "prog/apps/api/src/modules/messaging/infrastructure/inbound-conversation-adapter.ts",
+        "sha256": "ab015481173896c4b2160a1653844b0881002b9540495ba8a41a7f507d2e85b7",
+        "actual": "dcfe3d6c17f3ac4a5cfad9886a1fa233c5e760534f82612a5aa1998c65cee913",
+        "origin": "MB4-048"
+      },
+      {
+        "path": "prog/apps/api/src/modules/messaging/infrastructure/inbound-target-adapter.ts",
+        "sha256": "ea4483935febaafd0a66ef090dd1a121749898d71e640e0acbe04cb0f10ed994",
+        "actual": "ea4483935febaafd0a66ef090dd1a121749898d71e640e0acbe04cb0f10ed994",
+        "origin": "unchanged"
+      },
+      {
+        "path": "prog/apps/api/src/modules/messaging/infrastructure/inbound-store.ts",
+        "sha256": "3845dfebc9ea7984c4a6caaca7f0e0229010e73bca0b34c41f195c02460ecee2",
+        "actual": "3845dfebc9ea7984c4a6caaca7f0e0229010e73bca0b34c41f195c02460ecee2",
+        "origin": "unchanged"
+      },
+      {
+        "path": "prog/apps/api/src/modules/messaging/application/inbound-ingest-policy.ts",
+        "sha256": "4db76b5551c9c37a48ef7108946c629e52f58cdfdcde8571632cdc2704954bcb",
+        "actual": "4db76b5551c9c37a48ef7108946c629e52f58cdfdcde8571632cdc2704954bcb",
+        "origin": "unchanged"
+      },
+      {
+        "path": "prog/apps/api/src/modules/messaging/application/inbound-ingest.repository.ts",
+        "sha256": "8a0c3512986c9f1060c5045c2ef30a6bb02d9347f9e60d7a1d4124111d391876",
+        "actual": "8a0c3512986c9f1060c5045c2ef30a6bb02d9347f9e60d7a1d4124111d391876",
+        "origin": "unchanged"
+      },
+      {
+        "path": "prog/apps/api/test/fixtures/inbound-ingest-races.ts",
+        "sha256": "70d5c167e76b0aa0349f99014fa38545768f1db70b66924488768887982a2e6a",
+        "actual": "70d5c167e76b0aa0349f99014fa38545768f1db70b66924488768887982a2e6a",
+        "origin": "unchanged"
+      },
+      {
+        "path": "prog/apps/api/test/fixtures/inbound-ingest-assertions.ts",
+        "sha256": "eb42421f68f6e434f1698445b642a5a06d9746eabd6d1aac9dbeb115b8f37b34",
+        "actual": "eb42421f68f6e434f1698445b642a5a06d9746eabd6d1aac9dbeb115b8f37b34",
+        "origin": "unchanged"
+      },
+      {
+        "path": "prog/apps/api/test/fixtures/inbound-ingest-cases.ts",
+        "sha256": "29fc7c99ae408a66ec94ce70068cac44050e725ac241ddb9503d8212fcaba1c6",
+        "actual": "29fc7c99ae408a66ec94ce70068cac44050e725ac241ddb9503d8212fcaba1c6",
+        "origin": "unchanged"
+      },
+      {
+        "path": "prog/apps/api/test/fixtures/inbound-ingest-existing-canonical.ts",
+        "sha256": "1f7c31320dbb8f6bf8b90e9d539b7b1e9504f415c60dfead9f0f2d14a2ef6b40",
+        "actual": "1f7c31320dbb8f6bf8b90e9d539b7b1e9504f415c60dfead9f0f2d14a2ef6b40",
+        "origin": "unchanged"
+      },
+      {
+        "path": "prog/apps/api/test/fixtures/inbound-ingest-events.ts",
+        "sha256": "3dc8387c8e03ebc22dc8bb9512b347ca72ad7df84403f141ad86fa953a00c66e",
+        "actual": "7e03bf44a94b88a8865eff13528ee8cc7be4a4cefb584117746eed4ae44f9f6e",
+        "origin": "MB4-048"
+      },
+      {
+        "path": "prog/apps/api/test/fixtures/inbound-ingest-provider-cases.ts",
+        "sha256": "b90347ae20340d1abcda51580e8a5a3641b90d7fb44cebd53a7bb5ebb82e3529",
+        "actual": "b90347ae20340d1abcda51580e8a5a3641b90d7fb44cebd53a7bb5ebb82e3529",
+        "origin": "unchanged"
+      },
+      {
+        "path": "prog/apps/api/test/fixtures/inbound-ingest-boundaries.ts",
+        "sha256": "e154fff4e0076645cf7db71f44a4d32665b3c5c6f0171a945d2364af38d5a31a",
+        "actual": "e154fff4e0076645cf7db71f44a4d32665b3c5c6f0171a945d2364af38d5a31a",
+        "origin": "unchanged"
+      },
+      {
+        "path": "prog/apps/api/test/fixtures/inbound-ingest-basic.ts",
+        "sha256": "b0b1ae3309429f61026655fc60d5eaf85100cfe6c9c4017ad7016d9d4165ce67",
+        "actual": "b0b1ae3309429f61026655fc60d5eaf85100cfe6c9c4017ad7016d9d4165ce67",
+        "origin": "unchanged"
+      },
+      {
+        "path": "prog/apps/api/src/modules/messaging/infrastructure/persistence/pending-session-attachment.adapter.ts",
+        "sha256": "adbd623297e1c9b1c054a3f588539468c7b0d31809cc6f04daa8d23da289f25b",
+        "actual": "adbd623297e1c9b1c054a3f588539468c7b0d31809cc6f04daa8d23da289f25b",
+        "origin": "unchanged"
+      },
+      {
+        "path": "prog/packages/contracts/src/messagebox/history.ts",
+        "sha256": "e9a642b35dee73caea49fc86ef7e8ba439da53bb6ebe19e669e638f108582035",
+        "actual": "e9a642b35dee73caea49fc86ef7e8ba439da53bb6ebe19e669e638f108582035",
+        "origin": "unchanged"
+      },
+      {
+        "path": "prog/memory/plans/0067-messagebox-v4/decision-records/parity-decisions.md",
+        "sha256": "c85fb6bef15e108877e4064d01846e1378a76c50e6a590dfd90b10f0c88849a3",
+        "actual": "c85fb6bef15e108877e4064d01846e1378a76c50e6a590dfd90b10f0c88849a3",
+        "origin": "unchanged"
+      },
+      {
+        "path": "prog/.cache/messagebox-v4/MB4-102/native-20261212/handoff.json",
+        "sha256": "cabb19d4c992b1c8a5ce36af4c091c51829dfa1457287d21b2dcd355ba544fcc",
+        "actual": "cabb19d4c992b1c8a5ce36af4c091c51829dfa1457287d21b2dcd355ba544fcc",
+        "origin": "unchanged"
+      },
+      {
+        "path": "prog/.cache/messagebox-v4/MB4-043/dr09-confirm-20261212/operations.md",
+        "sha256": "b54ca3caafc0177fb8899dc568c36ed49d4d65c88500540de0f9f49f7a30670d",
+        "actual": "b54ca3caafc0177fb8899dc568c36ed49d4d65c88500540de0f9f49f7a30670d",
+        "origin": "unchanged"
+      },
+      {
+        "path": "prog/docs/acceptance/domain-regressions.md",
+        "sha256": "a154cd62944a840d0c68baee1b382c7e1769c07604a0e2e33d1c4ff8d52b04cc",
+        "actual": "a154cd62944a840d0c68baee1b382c7e1769c07604a0e2e33d1c4ff8d52b04cc",
+        "origin": "unchanged"
+      },
+      {
+        "path": "prog/docs/acceptance/domain-regressions-evidence.json",
+        "sha256": "b455f9f45e22713a6a267e81a7c136dc7eaef94b671cc75e26ad06a7b547d482",
+        "actual": "b455f9f45e22713a6a267e81a7c136dc7eaef94b671cc75e26ad06a7b547d482",
+        "origin": "unchanged"
+      }
+    ],
+    "changed": {
+      "appliedAt": "2026-12-12T14:15:55.059967+00:00",
+      "changes": [
+        {
+          "path": "prog/apps/api/src/modules/messaging/infrastructure/inbound-conversation-adapter.ts",
+          "before": "ab015481173896c4b2160a1653844b0881002b9540495ba8a41a7f507d2e85b7",
+          "sha256": "dcfe3d6c17f3ac4a5cfad9886a1fa233c5e760534f82612a5aa1998c65cee913",
+          "bytes": 5134
+        },
+        {
+          "path": "prog/apps/api/src/modules/messaging/infrastructure/inbound-message-adapter.ts",
+          "before": "a7eeab5a7a0cb20f924fef436a5d9cc7ebbcd283cff2d02ee1454951bf1f3685",
+          "sha256": "ed8cab5ecaf21d57e056fc1bd11ef7b71fd77ef6a2609dedb7b33e99f416beba",
+          "bytes": 7021
+        },
+        {
+          "path": "prog/apps/api/test/fixtures/inbound-ingest-events.ts",
+          "before": "3dc8387c8e03ebc22dc8bb9512b347ca72ad7df84403f141ad86fa953a00c66e",
+          "sha256": "7e03bf44a94b88a8865eff13528ee8cc7be4a4cefb584117746eed4ae44f9f6e",
+          "bytes": 7326
+        },
+        {
+          "path": "prog/apps/api/test/integration/inbound-ingest.spec.ts",
+          "before": "8fc84a412e4edac195191ff766ef99f62d3576d967b5b495884b8f7673b7ad51",
+          "sha256": "b3534f5d2628e07bbed20f165323021bc659b9c6fb3f82e655b440885ac1f1c4",
+          "bytes": 12465
+        }
+      ],
+      "diff": "94e73a76a6722c623732f0116ef97efb78d646266e1fa0e5606c61dc4b59bf7b"
+    },
+    "migrations": [
+      {
+        "path": "prog/apps/api/drizzle/0066_mb4_foundation_048_001.sql",
+        "sha256": "0fb21e982db1710e8d5709b046d3205c92256b3a741fd5964064b0e143ee9afb",
+        "bytes": 2944
+      },
+      {
+        "path": "prog/apps/api/drizzle/0067_mb4_security_048_001.sql",
+        "sha256": "6107626234c3dd617cad37677f0af2d8c536751f608c07af1174ad7dda426438",
+        "bytes": 32217
+      },
+      {
+        "path": "prog/apps/api/drizzle/0068_mb4_security_048_002.sql",
+        "sha256": "02fafe999be568f619667e9ac6dd92f0b7307f1bbeef2feca7e4e7c695f91204",
+        "bytes": 32217
+      },
+      {
+        "path": "prog/apps/api/drizzle/0069_mb4_security_048_003.sql",
+        "sha256": "86832eec6f40a29c2f8d864e3220e2cdf487a481c918f2558cdf765d16d69027",
+        "bytes": 32244
+      },
+      {
+        "path": "prog/apps/api/drizzle/0070_mb4_security_048_004.sql",
+        "sha256": "25a30886b042f257db8583b838aca89f1b439b7011422f0966a2ee5b898b8551",
+        "bytes": 32233
+      },
+      {
+        "path": "prog/apps/api/drizzle/0107_mb4_security_052_003.sql",
+        "sha256": "368e77511f0195f775d4ef38de8e82f5bf31288da57692f68bca4901990d15fc",
+        "bytes": 45432
+      }
+    ],
+    "ledger": {
+      "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/ledger.txt",
+      "sha256": "2fff7eca3dc3ef11c255b89e327c1951d07533be4774136c6d2dd744704680f1",
+      "bytes": 8856
+    },
+    "ledgerCount": 108,
+    "v3": {
+      "sourceRevision": "c5148946340d06c9549ea3a539daab723c88fad5",
+      "image": "sha256:033bbe0cd2fd42666db505a82b7ccbea789536b8bef14d9e8a5953b29eb1bf31",
+      "imagePlatform": "linux/amd64"
+    },
+    "v3Pin": {
+      "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/pin.expected",
+      "sha256": "8dd0aa72bcec7f295e438c6e97a9531df4576d19f07a2242cb59758c0fb51de9",
+      "bytes": 4621
+    },
+    "targetSnapshot": {
+      "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/sources.sha256",
+      "sha256": "cb37dccb06900026e405cf7e3716cf555b093fd339e2f273aa9bab0400cc0536",
+      "bytes": 304946
+    },
+    "originalSnapshot": {
+      "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/original.sha256",
+      "sha256": "119d7096ee9aefa04060f6c5d345e32a2db09267625dfc0be43501cb03194776",
+      "bytes": 304946
+    },
+    "compiled": {
+      "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/compiled.sha256",
+      "sha256": "d56f8a66795514617fd44ac41e54c94d46063a34233c3161957b9a96c98ce299",
+      "bytes": 161730
+    },
+    "buildFiles": 2409,
+    "drift": [],
+    "registry": {
+      "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/registry-input.json",
+      "sha256": "5935d109725bda2879a2461b8ee13775bc14e966022b510f0c710419b0df0efd",
+      "bytes": 503382
+    }
+  },
+  "pinnedInputsVerified": true,
+  "baselineVerification": {
+    "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/input-audit.json",
+    "sha256": "bb59e1c614c119a6166fe126b7da5fd3da610c953198847bea0818f5bc73e6e2",
+    "bytes": 15128
+  },
+  "sourcePins": {
+    "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/inputs.sha256",
+    "sha256": "e5eb20d606b97ef9a866e6ab5a1f4ddcfbedb4314ba313a0176bd4d02a3e2659",
+    "bytes": 9059
+  },
+  "toolchain": {
+    "node": "v26.13.0",
+    "vitest": "5.0.5",
+    "pnpm": "12.16.1",
+    "postgres": "18.6 (Debian 18.6-1.pgdg13+2)",
+    "images": [
+      "sha256:6d00ca9c1018b4f1cc45e11bb27439472e62c9fba9682a8a3b2f931b21c9fb53",
+      "postgres:18-trixie@sha256:e3d24f6906d0760bf4da0dae872415391ededefad23fd471c47dc53b0ddf3c42",
+      "mb4-102-telegram@sha256:9796814e8b34b4e9633b8bb7184d5182f61180e6d1a6f7f6799d34de91a62ba0",
+      "mb4-120-max@sha256:20133e93c014e604e59a683af0c470400a94c8378032484f70933e7ca0216d4f"
+    ],
+    "v3": {
+      "sourceRevision": "c5148946340d06c9549ea3a539daab723c88fad5",
+      "image": "sha256:033bbe0cd2fd42666db505a82b7ccbea789536b8bef14d9e8a5953b29eb1bf31",
+      "imagePlatform": "linux/amd64"
+    },
+    "sdk": {
+      "whatsapp": "mb4-102-whatsapp@sha256:e599fbb46826998d978425729cefa9c405326c1d12c655cf8a6501c39f659281",
+      "telegram": "mb4-102-telegram@sha256:9796814e8b34b4e9633b8bb7184d5182f61180e6d1a6f7f6799d34de91a62ba0",
+      "max": "mb4-120-max@sha256:20133e93c014e604e59a683af0c470400a94c8378032484f70933e7ca0216d4f"
+    },
+    "network": "Изолированные БД и провайдеры, network none, loopback и локальные сокеты, без внешнего трафика к провайдерам."
+  },
+  "scope": {
+    "restrictedCorrectionScope": [
+      "apps/api/src/modules/messaging/domain/inbound-ingest.ts",
+      "apps/api/src/modules/messaging/application/inbound-ingest.ts",
+      "apps/api/src/modules/messaging/infrastructure/inbound-ingest-adapter.ts",
+      "apps/api/src/modules/messaging/presentation/inbound-ingest.controller.ts",
+      "apps/api/test/integration/inbound-ingest.spec.ts",
+      "apps/api/src/modules/messaging/infrastructure/inbound-message-adapter.ts",
+      "apps/api/src/modules/messaging/infrastructure/inbound-event-adapter.ts",
+      "apps/api/src/modules/messaging/infrastructure/inbound-identity.ts",
+      "apps/api/src/modules/messaging/infrastructure/inbound-conversation-adapter.ts",
+      "apps/api/src/modules/messaging/infrastructure/inbound-target-adapter.ts",
+      "apps/api/src/modules/messaging/infrastructure/inbound-store.ts",
+      "apps/api/src/modules/messaging/application/inbound-ingest-policy.ts",
+      "apps/api/src/modules/messaging/application/inbound-ingest.repository.ts",
+      "apps/api/test/fixtures/inbound-ingest-races.ts",
+      "apps/api/test/fixtures/inbound-ingest-assertions.ts",
+      "apps/api/test/fixtures/inbound-ingest-cases.ts",
+      "apps/api/test/fixtures/inbound-ingest-existing-canonical.ts",
+      "apps/api/test/fixtures/inbound-ingest-events.ts",
+      "apps/api/test/fixtures/inbound-ingest-provider-cases.ts",
+      "apps/api/test/fixtures/inbound-ingest-boundaries.ts",
+      "apps/api/test/fixtures/inbound-ingest-basic.ts"
+    ],
+    "changedFiles": 4,
+    "baseline": "ACCEPTED_INGRESS_FOR_PRIOR_RUNS",
+    "authorization": "admissions/owner-executor-closure-20261212.json",
+    "noOtherProductFilesChanged": true
+  },
+  "modelAttestation": "NOT_ASSERTED",
+  "evidenceRoot": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212",
+  "commandSemantics": "Полные команды проверок и применения с SSH без служебного перенаправления вывода и чтения логов. Каждому вложенному запуску соответствуют путь и SHA-256 commands.jsonl с точными argv или command и exits.tsv. Все пути артефактов от cwd. Файлы исходного допуска содержат хеши до применения. Актуальные хеши в publishedFiles и inputs.readInputs.actual.",
+  "commands": [
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && hostname && pwd'",
+      "exitCode": 0,
+      "stdout": [
+        "vladimir-CompName",
+        "/home/vladimir/Documents/MessageBoxV4+"
+      ]
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && cat AGENTS.md'",
+      "exitCode": 1,
+      "detail": "В корне AGENTS.md отсутствует. Применён prog/AGENTS.md и постоянные правила владельца."
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && cd prog && d=.cache/messagebox-v4/MB4-048/dr09-20261212 && python3 \"$d/prepare.py\"'",
+      "exitCode": 0
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && cd prog && d=.cache/messagebox-v4/MB4-048/dr09-20261212 && make SHELL=/bin/sh -f .cache/messagebox-v4/MB4-048/dr09-20261212/current/prepare.mk prepare'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/prepare.log",
+        "sha256": "acd57a54a4de80d82868c90004223ff8afcc68e287ed6cef6f5345c7cbe0d2ca",
+        "bytes": 3303
+      },
+      "code": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/prepare.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "bytes": 2
+      }
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && cd prog && d=.cache/messagebox-v4/MB4-048/dr09-20261212 && python3 \"$d/changes.py\"'",
+      "exitCode": 0
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && cd prog && d=.cache/messagebox-v4/MB4-048/dr09-20261212 && make SHELL=/bin/sh -f .cache/messagebox-v4/MB4-048/dr09-20261212/Makefile format-candidate'",
+      "exitCode": 2,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/format-mount.log",
+        "sha256": "1bbcb66ce37655de167a0c42111e6fd2e155a67571817dd025b6316993d91ffe",
+        "bytes": 743
+      },
+      "code": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/format-mount.exit",
+        "sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3",
+        "bytes": 2
+      },
+      "detail": "Docker 125. Создана точка монтирования candidate в собственном снимке перед повторной попыткой."
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && cd prog && d=.cache/messagebox-v4/MB4-048/dr09-20261212 && make SHELL=/bin/sh -f .cache/messagebox-v4/MB4-048/dr09-20261212/Makefile format-candidate'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/format.log",
+        "sha256": "09639978878f1c9694dc012a99cc0703d3bcf0ef7941a1614f1d3b5dcf071f67",
+        "bytes": 185
+      },
+      "code": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/format.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "bytes": 2
+      }
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && cd prog && d=.cache/messagebox-v4/MB4-048/dr09-20261212 && python3 \"$d/verify-setup.py\"'",
+      "exitCode": 0
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && cd prog && d=.cache/messagebox-v4/MB4-048/dr09-20261212 && make SHELL=/bin/sh -f .cache/messagebox-v4/MB4-048/dr09-20261212/current/verify.mk build ATTEMPT=b01'",
+      "exitCode": 2,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/build.log",
+        "sha256": "36de92d7cb1d5ec65ac05b809fd15d973fd4d1a4d2ad5b8167633f777bd5139f",
+        "bytes": 1099
+      },
+      "code": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/build.exit",
+        "sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3",
+        "bytes": 2
+      },
+      "detail": "tools-verify, mb4-contracts-build и mb4-api-build завершены с 0. ESLint отклонил имя _kind в тесте. Исправлено в кандидате и снимке до применения."
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && cd prog && d=.cache/messagebox-v4/MB4-048/dr09-20261212 && lab=\"$PWD/$d/current\" && make --no-print-directory -C \"$lab/checkout\" SHELL=/bin/sh \"TOOLS_COMPOSE=docker compose --env-file /dev/null --project-name mb4048-1212-dr09-check-b02 -f $lab/build-b01/offline.yaml\" -f Makefile -f \"$lab/inputs/review.mk\" scoped-check'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/scoped-b02.log",
+        "sha256": "e884739d0309fe2826bd37a79c33006370d910ff38b15ac9b80c8106245f9952",
+        "bytes": 767
+      },
+      "code": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/scoped-b02.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "bytes": 2
+      }
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && cd prog && d=.cache/messagebox-v4/MB4-048/dr09-20261212 && python3 \"$d/prepare-focus.py\"'",
+      "exitCode": 0
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && cd prog && d=.cache/messagebox-v4/MB4-048/dr09-20261212 && make SHELL=/bin/sh -k -f .cache/messagebox-v4/MB4-048/dr09-20261212/current/focus-verify.mk focus ATTEMPT=f01'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/focus.log",
+        "sha256": "8c4214011acd7269c0a1b233d46b87308d869ddbcbd7c1de6e75b07d58917a61",
+        "bytes": 270
+      },
+      "code": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/focus.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "bytes": 2
+      }
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && cd prog && d=.cache/messagebox-v4/MB4-048/dr09-20261212 && lab=\"$PWD/$d/current\" && make --no-print-directory -C \"$lab/checkout\" SHELL=/bin/sh \"TOOLS_COMPOSE=docker compose --env-file /dev/null --project-name mb4048-1212-dr09-unit -f $lab/build-b01/offline.yaml\" test TASK_ID=MB4-048 RUN_ID=dr09-unit01 SEED=MB4-D10-1 F=apps/api/src/modules/messaging/domain/inbound-ingest.spec.ts'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/unit.log",
+        "sha256": "090f3b75f88416e8af7f6b3ea35f130bc7da743468d98910f0230135adc8d647",
+        "bytes": 3614
+      },
+      "code": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/unit.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "bytes": 2
+      }
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && cd prog && d=.cache/messagebox-v4/MB4-048/dr09-20261212 && python3 \"$d/prepare-matrix.py\"'",
+      "exitCode": 0
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && cd prog && d=.cache/messagebox-v4/MB4-048/dr09-20261212 && make SHELL=/bin/sh -f .cache/messagebox-v4/MB4-048/dr09-20261212/current/quick-verify.mk quick ATTEMPT=q01'",
+      "exitCode": 2,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/quick.log",
+        "sha256": "9393fdf97ec3ac447329e6522eb641a6ec33bc379917eab366f7e1f02fdba59f",
+        "bytes": 2100
+      },
+      "code": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/quick.exit",
+        "sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3",
+        "bytes": 2
+      },
+      "detail": "Загрузчик в отдельном каталоге не нашёл reflect-metadata. Выполнено 0 тестов."
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && cd prog && d=.cache/messagebox-v4/MB4-048/dr09-20261212 && ln -s ../../../apps/api/node_modules \"$d/current/checkout/.cache/messagebox-v4/MB4-048/node_modules\"'",
+      "exitCode": 0
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && cd prog && d=.cache/messagebox-v4/MB4-048/dr09-20261212 && make SHELL=/bin/sh -f .cache/messagebox-v4/MB4-048/dr09-20261212/current/quick-verify.mk quick ATTEMPT=q02'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/quick-q02.log",
+        "sha256": "abe600ad8d3f996d0cf56914970b721b54f043adcdf6b50b8997b08b2a9aebdf",
+        "bytes": 258
+      },
+      "code": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/quick-q02.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "bytes": 2
+      }
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && cd prog && d=.cache/messagebox-v4/MB4-048/dr09-20261212 && python3 \"$d/prepare-pairs.py\"'",
+      "exitCode": 0
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && cd prog && d=.cache/messagebox-v4/MB4-048/dr09-20261212 && python3 \"$d/native-setup.py\"'",
+      "exitCode": 1,
+      "detail": "Изначальная выборка содержала нерелевантный CAP-152. Взяты только 16 входящих строк Telegram и WhatsApp из передачи MB4-102."
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && cd prog && d=.cache/messagebox-v4/MB4-048/dr09-20261212 && python3 \"$d/native-setup.py\"'",
+      "exitCode": 0
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && cd prog && d=.cache/messagebox-v4/MB4-048/dr09-20261212 && python3 \"$d/timed-setup.py\"'",
+      "exitCode": 0
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && cd prog && d=.cache/messagebox-v4/MB4-048/dr09-20261212 && python3 \"$d/prepare-compare.py\"'",
+      "exitCode": 0
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && cd prog && d=.cache/messagebox-v4/MB4-048/dr09-20261212 && make SHELL=/bin/sh -f .cache/messagebox-v4/MB4-048/dr09-20261212/compare.mk controls'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/controls.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "code": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/controls.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "bytes": 2
+      }
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && cd prog && d=.cache/messagebox-v4/MB4-048/dr09-20261212 && sha256sum --strict --quiet -c \"$d/inputs.sha256\" && python3 \"$d/apply.py\" && sha256sum --strict --quiet -c \"$d/current/owned.scope.sha256\" && sha256sum --strict --quiet -c \"$d/current/sources.sha256\" > \"$d/build-drift-at-apply.log\" && git diff --check -- apps/api/src/modules/messaging/infrastructure/inbound-conversation-adapter.ts apps/api/src/modules/messaging/infrastructure/inbound-message-adapter.ts apps/api/test/fixtures/inbound-ingest-events.ts apps/api/test/integration/inbound-ingest.spec.ts'",
+      "exitCode": 0
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && cd prog && d=.cache/messagebox-v4/MB4-048/dr09-20261212 && flock .cache/messagebox-v4/dashboard-coordinator/builds make SHELL=/bin/sh check'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/check.log",
+        "sha256": "6680310044be0926a51a1c458a0e0740e7555b3874811d6191ee845876714e59",
+        "bytes": 1437
+      },
+      "code": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/check.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "bytes": 2
+      },
+      "start": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/check.start",
+        "sha256": "e5f4fdd29f3b9daab46e9c09d3a8590ce0b21a8bbefef03d6b3870ffb8d004e7",
+        "bytes": 21
+      }
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && cd prog && d=.cache/messagebox-v4/MB4-048/dr09-20261212 && flock .cache/messagebox-v4/dashboard-coordinator make SHELL=/bin/sh -f .cache/messagebox-v4/MB4-048/dr09-20261212/Makefile legacy'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/legacy.log",
+        "sha256": "4786039cc98deaf0b76d3d56bafc5d2c72b46e5b0acb5ea3633e364a5f8b0b9a",
+        "bytes": 2616
+      },
+      "code": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/legacy.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "bytes": 2
+      },
+      "queuedAt": "2026-12-12T14:03:21Z",
+      "startedAt": "2026-12-12T14:23:32Z"
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && cd prog && d=.cache/messagebox-v4/MB4-048/dr09-20261212 && make SHELL=/bin/sh -f .cache/messagebox-v4/MB4-048/dr09-20261212/compare.mk compare DIRECT=pair01-d OMITTED=pair01-o'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/comparison.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "code": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/comparison.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "bytes": 2
+      }
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && cd prog && d=.cache/messagebox-v4/MB4-048/dr09-20261212 && python3 \"$d/audit.py\"'",
+      "exitCode": 0
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && cd prog && d=.cache/messagebox-v4/MB4-048/dr09-20261212 && python3 -B \"$d/handoff.py\"'",
+      "exitCode": 0
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && cd prog && d=.cache/messagebox-v4/MB4-048/dr09-20261212 && python3 -B \"$d/close.py\" --inspect'",
+      "exitCode": 0
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && cd prog && d=.cache/messagebox-v4/MB4-048/dr09-20261212 && python3 -B \"$d/close.py\" --finish'",
+      "exitCode": 0
+    }
+  ],
+  "runEvidence": {
+    "build-b01": {
+      "commands": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/build-b01/commands.jsonl",
+        "sha256": "e2273cba1635f64b9284c72f3960ceecda4b39bbd65a0946fd3d4a427e78c436",
+        "bytes": 4498
+      },
+      "exits": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/build-b01/exits.tsv",
+        "sha256": "343c6db92f605546bb905dc66fafd654be06c3b680422505b2c576479d8efb1f",
+        "bytes": 118
+      },
+      "steps": 11,
+      "errors": {
+        "candidate-check": 2
+      },
+      "cleaned": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/build-b01/remaining-resources.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "exitCode": 2,
+      "rc": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/build-b01/exit",
+        "sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3",
+        "bytes": 2
+      },
+      "loopback.log": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/build-b01/loopback.log",
+        "sha256": "48a7f8f02e9823c30ccafc9b42ed50c5f5e9d34a56c9817416a3a8c3bad60af3",
+        "bytes": 293
+      },
+      "topology.log": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/build-b01/topology.log",
+        "sha256": "d5d6690f88a93503fca9eabcd22d25f3e2381a00f923e8deee88f38a5232c9e0",
+        "bytes": 336
+      },
+      "tools.log": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/build-b01/tools.log",
+        "sha256": "ae2040d64d369072f5d58de77eeb379f3c0bf63b19198fcaf9a6e01afa57895b",
+        "bytes": 544
+      },
+      "codes": [
+        {
+          "label": "pinned",
+          "exitCode": 0
+        },
+        {
+          "label": "lab",
+          "exitCode": 0
+        },
+        {
+          "label": "candidate",
+          "exitCode": 0
+        },
+        {
+          "label": "snapshot-before",
+          "exitCode": 0
+        },
+        {
+          "label": "topology",
+          "exitCode": 0
+        },
+        {
+          "label": "loopback",
+          "exitCode": 0
+        },
+        {
+          "label": "tools",
+          "exitCode": 0
+        },
+        {
+          "label": "build",
+          "exitCode": 0
+        },
+        {
+          "label": "candidate-check",
+          "exitCode": 2
+        },
+        {
+          "label": "logs",
+          "exitCode": 0
+        },
+        {
+          "label": "cleanup",
+          "exitCode": 0
+        }
+      ]
+    },
+    "focus-f01": {
+      "commands": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/focus-f01/commands.jsonl",
+        "sha256": "c1477ac6daa66033be19f044b52959728b5fd2c9840d61221f84ac7702bfc8e1",
+        "bytes": 9069
+      },
+      "exits": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/focus-f01/exits.tsv",
+        "sha256": "8c4214011acd7269c0a1b233d46b87308d869ddbcbd7c1de6e75b07d58917a61",
+        "bytes": 270
+      },
+      "steps": 22,
+      "errors": {},
+      "cleaned": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/focus-f01/remaining-resources.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "exitCode": 0,
+      "rc": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/focus-f01/exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "bytes": 2
+      },
+      "ledger.log": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/focus-f01/ledger.log",
+        "sha256": "2fff7eca3dc3ef11c255b89e327c1951d07533be4774136c6d2dd744704680f1",
+        "bytes": 8856
+      },
+      "ledger-after.log": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/focus-f01/ledger-after.log",
+        "sha256": "2fff7eca3dc3ef11c255b89e327c1951d07533be4774136c6d2dd744704680f1",
+        "bytes": 8856
+      },
+      "loopback.log": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/focus-f01/loopback.log",
+        "sha256": "ee7dbf333ea45fe67f23a3def4f6bb6ea32968135aee9611c95008e44f631c3b",
+        "bytes": 293
+      },
+      "topology.log": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/focus-f01/topology.log",
+        "sha256": "d5d6690f88a93503fca9eabcd22d25f3e2381a00f923e8deee88f38a5232c9e0",
+        "bytes": 336
+      },
+      "version.log": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/focus-f01/version.log",
+        "sha256": "01491b0db046beeef789de329e17e4ab4d177033a0e0813371416c493a4613b0",
+        "bytes": 30
+      },
+      "migration-verification-052_003.json": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/focus-f01/migration-verification-052_003.json",
+        "sha256": "99921f1f9f3a3ba2f23ad8b907ec664aa72278ebe03b6394ef9c3f56928de266",
+        "bytes": 80411
+      },
+      "codes": [
+        {
+          "label": "pinned",
+          "exitCode": 0
+        },
+        {
+          "label": "lab",
+          "exitCode": 0
+        },
+        {
+          "label": "published-before",
+          "exitCode": 0
+        },
+        {
+          "label": "snapshot-before",
+          "exitCode": 0
+        },
+        {
+          "label": "topology",
+          "exitCode": 0
+        },
+        {
+          "label": "postgres",
+          "exitCode": 0
+        },
+        {
+          "label": "version",
+          "exitCode": 0
+        },
+        {
+          "label": "bootstrap",
+          "exitCode": 0
+        },
+        {
+          "label": "empty-schemas",
+          "exitCode": 0
+        },
+        {
+          "label": "migrate",
+          "exitCode": 0
+        },
+        {
+          "label": "ledger",
+          "exitCode": 0
+        },
+        {
+          "label": "loopback",
+          "exitCode": 0
+        },
+        {
+          "label": "regressions",
+          "exitCode": 0
+        },
+        {
+          "label": "acl",
+          "exitCode": 0
+        },
+        {
+          "label": "remigrate",
+          "exitCode": 0
+        },
+        {
+          "label": "ledger-after",
+          "exitCode": 0
+        },
+        {
+          "label": "snapshot-after",
+          "exitCode": 0
+        },
+        {
+          "label": "published-after",
+          "exitCode": 0
+        },
+        {
+          "label": "provider-after",
+          "exitCode": 0
+        },
+        {
+          "label": "lab-after",
+          "exitCode": 0
+        },
+        {
+          "label": "logs",
+          "exitCode": 0
+        },
+        {
+          "label": "cleanup",
+          "exitCode": 0
+        }
+      ]
+    },
+    "quick-q01": {
+      "commands": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/quick-q01/commands.jsonl",
+        "sha256": "8c5b9c3848a09f34b6d5d5fcc3fc692c3344a707e2e697480d5108518da0f516",
+        "bytes": 6172
+      },
+      "exits": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/quick-q01/exits.tsv",
+        "sha256": "14b5c28f9301bf4ccc5948658eb1efcd0b8e235bd544507c2d9fb5f82a3e54a6",
+        "bytes": 167
+      },
+      "steps": 15,
+      "errors": {
+        "quick": 2
+      },
+      "cleaned": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/quick-q01/remaining-resources.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "exitCode": 2,
+      "rc": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/quick-q01/exit",
+        "sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3",
+        "bytes": 2
+      },
+      "ledger.log": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/quick-q01/ledger.log",
+        "sha256": "2fff7eca3dc3ef11c255b89e327c1951d07533be4774136c6d2dd744704680f1",
+        "bytes": 8856
+      },
+      "loopback.log": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/quick-q01/loopback.log",
+        "sha256": "6f6f95cb1ae19e6e997ef393f20462199036610640cea8404c8dfabcaa36f59d",
+        "bytes": 293
+      },
+      "topology.log": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/quick-q01/topology.log",
+        "sha256": "e978453e5b015249cb00457ff685ff4810896994edcf47cc728135f4aac2c890",
+        "bytes": 336
+      },
+      "version.log": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/quick-q01/version.log",
+        "sha256": "01491b0db046beeef789de329e17e4ab4d177033a0e0813371416c493a4613b0",
+        "bytes": 30
+      },
+      "codes": [
+        {
+          "label": "pinned",
+          "exitCode": 0
+        },
+        {
+          "label": "lab",
+          "exitCode": 0
+        },
+        {
+          "label": "published-before",
+          "exitCode": 0
+        },
+        {
+          "label": "snapshot-before",
+          "exitCode": 0
+        },
+        {
+          "label": "topology",
+          "exitCode": 0
+        },
+        {
+          "label": "postgres",
+          "exitCode": 0
+        },
+        {
+          "label": "version",
+          "exitCode": 0
+        },
+        {
+          "label": "bootstrap",
+          "exitCode": 0
+        },
+        {
+          "label": "empty-schemas",
+          "exitCode": 0
+        },
+        {
+          "label": "migrate",
+          "exitCode": 0
+        },
+        {
+          "label": "ledger",
+          "exitCode": 0
+        },
+        {
+          "label": "loopback",
+          "exitCode": 0
+        },
+        {
+          "label": "quick",
+          "exitCode": 2
+        },
+        {
+          "label": "logs",
+          "exitCode": 0
+        },
+        {
+          "label": "cleanup",
+          "exitCode": 0
+        }
+      ]
+    },
+    "quick-q02": {
+      "commands": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/quick-q02/commands.jsonl",
+        "sha256": "5c81933c43601225d8d01cec19c909d41999ecbc037e70f90c8efa6d7a464ee0",
+        "bytes": 8352
+      },
+      "exits": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/quick-q02/exits.tsv",
+        "sha256": "abe600ad8d3f996d0cf56914970b721b54f043adcdf6b50b8997b08b2a9aebdf",
+        "bytes": 258
+      },
+      "steps": 21,
+      "errors": {},
+      "cleaned": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/quick-q02/remaining-resources.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "exitCode": 0,
+      "rc": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/quick-q02/exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "bytes": 2
+      },
+      "ledger.log": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/quick-q02/ledger.log",
+        "sha256": "2fff7eca3dc3ef11c255b89e327c1951d07533be4774136c6d2dd744704680f1",
+        "bytes": 8856
+      },
+      "ledger-after.log": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/quick-q02/ledger-after.log",
+        "sha256": "2fff7eca3dc3ef11c255b89e327c1951d07533be4774136c6d2dd744704680f1",
+        "bytes": 8856
+      },
+      "loopback.log": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/quick-q02/loopback.log",
+        "sha256": "e5258401877a41f48ea128253618ec9d28573cdaa8c4e7e9d88bbac5e8507eeb",
+        "bytes": 293
+      },
+      "topology.log": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/quick-q02/topology.log",
+        "sha256": "e978453e5b015249cb00457ff685ff4810896994edcf47cc728135f4aac2c890",
+        "bytes": 336
+      },
+      "version.log": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/quick-q02/version.log",
+        "sha256": "01491b0db046beeef789de329e17e4ab4d177033a0e0813371416c493a4613b0",
+        "bytes": 30
+      },
+      "migration-verification-052_003.json": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/quick-q02/migration-verification-052_003.json",
+        "sha256": "99921f1f9f3a3ba2f23ad8b907ec664aa72278ebe03b6394ef9c3f56928de266",
+        "bytes": 80411
+      },
+      "codes": [
+        {
+          "label": "pinned",
+          "exitCode": 0
+        },
+        {
+          "label": "lab",
+          "exitCode": 0
+        },
+        {
+          "label": "published-before",
+          "exitCode": 0
+        },
+        {
+          "label": "snapshot-before",
+          "exitCode": 0
+        },
+        {
+          "label": "topology",
+          "exitCode": 0
+        },
+        {
+          "label": "postgres",
+          "exitCode": 0
+        },
+        {
+          "label": "version",
+          "exitCode": 0
+        },
+        {
+          "label": "bootstrap",
+          "exitCode": 0
+        },
+        {
+          "label": "empty-schemas",
+          "exitCode": 0
+        },
+        {
+          "label": "migrate",
+          "exitCode": 0
+        },
+        {
+          "label": "ledger",
+          "exitCode": 0
+        },
+        {
+          "label": "loopback",
+          "exitCode": 0
+        },
+        {
+          "label": "quick",
+          "exitCode": 0
+        },
+        {
+          "label": "remigrate",
+          "exitCode": 0
+        },
+        {
+          "label": "ledger-after",
+          "exitCode": 0
+        },
+        {
+          "label": "snapshot-after",
+          "exitCode": 0
+        },
+        {
+          "label": "published-after",
+          "exitCode": 0
+        },
+        {
+          "label": "provider-after",
+          "exitCode": 0
+        },
+        {
+          "label": "lab-after",
+          "exitCode": 0
+        },
+        {
+          "label": "logs",
+          "exitCode": 0
+        },
+        {
+          "label": "cleanup",
+          "exitCode": 0
+        }
+      ]
+    },
+    "explicit": {
+      "commands": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/explicit/commands.jsonl",
+        "sha256": "d15a4d0e5eea2da30bd73d50d854d0ad3a700e301d78206acf7ffc66c6e34542",
+        "bytes": 4015
+      },
+      "exits": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/explicit/exits.tsv",
+        "sha256": "1a4bea796a6d323a91ef4d6783cffcf9731b3f894c09736c8451638c06e7fadc",
+        "bytes": 151
+      },
+      "steps": 13,
+      "errors": {},
+      "cleaned": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/explicit/resources-remaining",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "exitCode": 0,
+      "rc": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/explicit/exit-status",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "bytes": 2
+      },
+      "topology.log": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/explicit/topology.log",
+        "sha256": "c608650bf8a89d00e507d540276ff95d5fd97313e265d59da423a06135679560",
+        "bytes": 447
+      },
+      "db-topology.log": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/explicit/db-topology.log",
+        "sha256": "c5eddf4f36318a9b8b5674c4b9f9805429160b154e6054c625bc47789a2f40b5",
+        "bytes": 7
+      },
+      "image-ids.log": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/explicit/image-ids.log",
+        "sha256": "4875c1b66109a981688525b9b646151e0015e2fdd8ec62d74f8f076b688e511e",
+        "bytes": 216
+      },
+      "codes": [
+        {
+          "label": "image-ids",
+          "exitCode": 0
+        },
+        {
+          "label": "inputs",
+          "exitCode": 0
+        },
+        {
+          "label": "pin",
+          "exitCode": 0
+        },
+        {
+          "label": "db-up",
+          "exitCode": 0
+        },
+        {
+          "label": "db-topology",
+          "exitCode": 0
+        },
+        {
+          "label": "postgres-version",
+          "exitCode": 0
+        },
+        {
+          "label": "migrate",
+          "exitCode": 0
+        },
+        {
+          "label": "up",
+          "exitCode": 0
+        },
+        {
+          "label": "topology",
+          "exitCode": 0
+        },
+        {
+          "label": "initial-schemas",
+          "exitCode": 0
+        },
+        {
+          "label": "followup",
+          "exitCode": 0
+        },
+        {
+          "label": "container-logs",
+          "exitCode": 0
+        },
+        {
+          "label": "teardown",
+          "exitCode": 0
+        }
+      ]
+    },
+    "omitted": {
+      "commands": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/omitted/commands.jsonl",
+        "sha256": "eaca21633ede29e73955a959df3a5c28193fc0c25cd413121ffae4d845bce900",
+        "bytes": 3992
+      },
+      "exits": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/omitted/exits.tsv",
+        "sha256": "1a4bea796a6d323a91ef4d6783cffcf9731b3f894c09736c8451638c06e7fadc",
+        "bytes": 151
+      },
+      "steps": 13,
+      "errors": {},
+      "cleaned": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/omitted/resources-remaining",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "exitCode": 0,
+      "rc": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/omitted/exit-status",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "bytes": 2
+      },
+      "topology.log": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/omitted/topology.log",
+        "sha256": "92e59faec4ef5ffaba42b1325cab1d6f592757e1fcc4f59f3d146b3490680bec",
+        "bytes": 447
+      },
+      "db-topology.log": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/omitted/db-topology.log",
+        "sha256": "c5eddf4f36318a9b8b5674c4b9f9805429160b154e6054c625bc47789a2f40b5",
+        "bytes": 7
+      },
+      "image-ids.log": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/omitted/image-ids.log",
+        "sha256": "4875c1b66109a981688525b9b646151e0015e2fdd8ec62d74f8f076b688e511e",
+        "bytes": 216
+      },
+      "codes": [
+        {
+          "label": "image-ids",
+          "exitCode": 0
+        },
+        {
+          "label": "inputs",
+          "exitCode": 0
+        },
+        {
+          "label": "pin",
+          "exitCode": 0
+        },
+        {
+          "label": "db-up",
+          "exitCode": 0
+        },
+        {
+          "label": "db-topology",
+          "exitCode": 0
+        },
+        {
+          "label": "postgres-version",
+          "exitCode": 0
+        },
+        {
+          "label": "migrate",
+          "exitCode": 0
+        },
+        {
+          "label": "up",
+          "exitCode": 0
+        },
+        {
+          "label": "topology",
+          "exitCode": 0
+        },
+        {
+          "label": "initial-schemas",
+          "exitCode": 0
+        },
+        {
+          "label": "followup",
+          "exitCode": 0
+        },
+        {
+          "label": "container-logs",
+          "exitCode": 0
+        },
+        {
+          "label": "teardown",
+          "exitCode": 0
+        }
+      ]
+    },
+    "pair01-d": {
+      "commands": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/pair01-d/commands.jsonl",
+        "sha256": "02a85a36b29ccfd7f32a4cf8d4830c4c963c6f6ed2c776a61a20e700f1572a90",
+        "bytes": 7371
+      },
+      "exits": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/pair01-d/exits.tsv",
+        "sha256": "e5f70430f1cb189bb1889c691f06601ad981ef16294ed077a031b4ad3fa3bf25",
+        "bytes": 317
+      },
+      "steps": 22,
+      "errors": {},
+      "cleaned": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/pair01-d/resources-remaining",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "exitCode": 0,
+      "rc": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/pair01-d/exit-status",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "bytes": 2
+      },
+      "migration-ledger.log": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/pair01-d/migration-ledger.log",
+        "sha256": "2fff7eca3dc3ef11c255b89e327c1951d07533be4774136c6d2dd744704680f1",
+        "bytes": 8856
+      },
+      "db-topology.log": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/pair01-d/db-topology.log",
+        "sha256": "c5eddf4f36318a9b8b5674c4b9f9805429160b154e6054c625bc47789a2f40b5",
+        "bytes": 7
+      },
+      "codes": [
+        {
+          "label": "checkout-head",
+          "exitCode": 0
+        },
+        {
+          "label": "checkout-branch",
+          "exitCode": 0
+        },
+        {
+          "label": "source-before",
+          "exitCode": 0
+        },
+        {
+          "label": "snapshot",
+          "exitCode": 0
+        },
+        {
+          "label": "snapshot-source",
+          "exitCode": 0
+        },
+        {
+          "label": "snapshot-compiled",
+          "exitCode": 0
+        },
+        {
+          "label": "tools-pin",
+          "exitCode": 0
+        },
+        {
+          "label": "fixture-pin",
+          "exitCode": 0
+        },
+        {
+          "label": "db-pin",
+          "exitCode": 0
+        },
+        {
+          "label": "db-up",
+          "exitCode": 0
+        },
+        {
+          "label": "db-topology",
+          "exitCode": 0
+        },
+        {
+          "label": "postgres-version",
+          "exitCode": 0
+        },
+        {
+          "label": "bootstrap",
+          "exitCode": 0
+        },
+        {
+          "label": "bootstrap-schemas",
+          "exitCode": 0
+        },
+        {
+          "label": "migrate",
+          "exitCode": 0
+        },
+        {
+          "label": "migration-ledger",
+          "exitCode": 0
+        },
+        {
+          "label": "followup-inputs",
+          "exitCode": 0
+        },
+        {
+          "label": "fake-up",
+          "exitCode": 0
+        },
+        {
+          "label": "fake-topology",
+          "exitCode": 0
+        },
+        {
+          "label": "followup",
+          "exitCode": 0
+        },
+        {
+          "label": "source-after",
+          "exitCode": 0
+        },
+        {
+          "label": "teardown",
+          "exitCode": 0
+        }
+      ]
+    },
+    "pair01-o": {
+      "commands": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/pair01-o/commands.jsonl",
+        "sha256": "09293c174f7c539cc8dfb14410a65aae5ec764762082c44eba8b90616dea69d4",
+        "bytes": 7371
+      },
+      "exits": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/pair01-o/exits.tsv",
+        "sha256": "e5f70430f1cb189bb1889c691f06601ad981ef16294ed077a031b4ad3fa3bf25",
+        "bytes": 317
+      },
+      "steps": 22,
+      "errors": {},
+      "cleaned": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/pair01-o/resources-remaining",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "exitCode": 0,
+      "rc": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/pair01-o/exit-status",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "bytes": 2
+      },
+      "migration-ledger.log": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/pair01-o/migration-ledger.log",
+        "sha256": "2fff7eca3dc3ef11c255b89e327c1951d07533be4774136c6d2dd744704680f1",
+        "bytes": 8856
+      },
+      "db-topology.log": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/pair01-o/db-topology.log",
+        "sha256": "c5eddf4f36318a9b8b5674c4b9f9805429160b154e6054c625bc47789a2f40b5",
+        "bytes": 7
+      },
+      "codes": [
+        {
+          "label": "checkout-head",
+          "exitCode": 0
+        },
+        {
+          "label": "checkout-branch",
+          "exitCode": 0
+        },
+        {
+          "label": "source-before",
+          "exitCode": 0
+        },
+        {
+          "label": "snapshot",
+          "exitCode": 0
+        },
+        {
+          "label": "snapshot-source",
+          "exitCode": 0
+        },
+        {
+          "label": "snapshot-compiled",
+          "exitCode": 0
+        },
+        {
+          "label": "tools-pin",
+          "exitCode": 0
+        },
+        {
+          "label": "fixture-pin",
+          "exitCode": 0
+        },
+        {
+          "label": "db-pin",
+          "exitCode": 0
+        },
+        {
+          "label": "db-up",
+          "exitCode": 0
+        },
+        {
+          "label": "db-topology",
+          "exitCode": 0
+        },
+        {
+          "label": "postgres-version",
+          "exitCode": 0
+        },
+        {
+          "label": "bootstrap",
+          "exitCode": 0
+        },
+        {
+          "label": "bootstrap-schemas",
+          "exitCode": 0
+        },
+        {
+          "label": "migrate",
+          "exitCode": 0
+        },
+        {
+          "label": "migration-ledger",
+          "exitCode": 0
+        },
+        {
+          "label": "followup-inputs",
+          "exitCode": 0
+        },
+        {
+          "label": "fake-up",
+          "exitCode": 0
+        },
+        {
+          "label": "fake-topology",
+          "exitCode": 0
+        },
+        {
+          "label": "followup",
+          "exitCode": 0
+        },
+        {
+          "label": "source-after",
+          "exitCode": 0
+        },
+        {
+          "label": "teardown",
+          "exitCode": 0
+        }
+      ]
+    },
+    "matrix-m01": {
+      "commands": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/matrix-m01/commands.jsonl",
+        "sha256": "5867540f29b34cf634b1d40f8707e1a94c1e3be4bda5e9a7b776d6e866cd4d00",
+        "bytes": 8393
+      },
+      "exits": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/matrix-m01/exits.tsv",
+        "sha256": "1cfc33136c12d863472454afaf227b72f4ac77cd667b3ea935362ae399bd02ba",
+        "bytes": 259
+      },
+      "steps": 21,
+      "errors": {},
+      "cleaned": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/matrix-m01/remaining-resources.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "exitCode": 0,
+      "rc": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/matrix-m01/exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "bytes": 2
+      },
+      "ledger.log": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/matrix-m01/ledger.log",
+        "sha256": "2fff7eca3dc3ef11c255b89e327c1951d07533be4774136c6d2dd744704680f1",
+        "bytes": 8856
+      },
+      "ledger-after.log": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/matrix-m01/ledger-after.log",
+        "sha256": "2fff7eca3dc3ef11c255b89e327c1951d07533be4774136c6d2dd744704680f1",
+        "bytes": 8856
+      },
+      "loopback.log": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/matrix-m01/loopback.log",
+        "sha256": "1063117b3cffa877d3070953540b19094135420914e08572a15cadfc5d4fd8d6",
+        "bytes": 295
+      },
+      "topology.log": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/matrix-m01/topology.log",
+        "sha256": "e978453e5b015249cb00457ff685ff4810896994edcf47cc728135f4aac2c890",
+        "bytes": 336
+      },
+      "version.log": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/matrix-m01/version.log",
+        "sha256": "01491b0db046beeef789de329e17e4ab4d177033a0e0813371416c493a4613b0",
+        "bytes": 30
+      },
+      "migration-verification-052_003.json": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/matrix-m01/migration-verification-052_003.json",
+        "sha256": "99921f1f9f3a3ba2f23ad8b907ec664aa72278ebe03b6394ef9c3f56928de266",
+        "bytes": 80411
+      },
+      "codes": [
+        {
+          "label": "pinned",
+          "exitCode": 0
+        },
+        {
+          "label": "lab",
+          "exitCode": 0
+        },
+        {
+          "label": "published-before",
+          "exitCode": 0
+        },
+        {
+          "label": "snapshot-before",
+          "exitCode": 0
+        },
+        {
+          "label": "topology",
+          "exitCode": 0
+        },
+        {
+          "label": "postgres",
+          "exitCode": 0
+        },
+        {
+          "label": "version",
+          "exitCode": 0
+        },
+        {
+          "label": "bootstrap",
+          "exitCode": 0
+        },
+        {
+          "label": "empty-schemas",
+          "exitCode": 0
+        },
+        {
+          "label": "migrate",
+          "exitCode": 0
+        },
+        {
+          "label": "ledger",
+          "exitCode": 0
+        },
+        {
+          "label": "loopback",
+          "exitCode": 0
+        },
+        {
+          "label": "matrix",
+          "exitCode": 0
+        },
+        {
+          "label": "remigrate",
+          "exitCode": 0
+        },
+        {
+          "label": "ledger-after",
+          "exitCode": 0
+        },
+        {
+          "label": "snapshot-after",
+          "exitCode": 0
+        },
+        {
+          "label": "published-after",
+          "exitCode": 0
+        },
+        {
+          "label": "provider-after",
+          "exitCode": 0
+        },
+        {
+          "label": "lab-after",
+          "exitCode": 0
+        },
+        {
+          "label": "logs",
+          "exitCode": 0
+        },
+        {
+          "label": "cleanup",
+          "exitCode": 0
+        }
+      ]
+    },
+    "stock-m01": {
+      "commands": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/stock-m01/commands.jsonl",
+        "sha256": "0f809f0ab9d4e11fb05b947c1006a6ce1e1c3ecc30ca3f3aef4dcde107f0309b",
+        "bytes": 8356
+      },
+      "exits": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/stock-m01/exits.tsv",
+        "sha256": "2c7a372d7937706637edfd6aec67db4d8c6c57ab9a20eb9266bc3dc806f7e9ee",
+        "bytes": 258
+      },
+      "steps": 21,
+      "errors": {},
+      "cleaned": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/stock-m01/remaining-resources.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "exitCode": 0,
+      "rc": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/stock-m01/exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "bytes": 2
+      },
+      "ledger.log": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/stock-m01/ledger.log",
+        "sha256": "2fff7eca3dc3ef11c255b89e327c1951d07533be4774136c6d2dd744704680f1",
+        "bytes": 8856
+      },
+      "ledger-after.log": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/stock-m01/ledger-after.log",
+        "sha256": "2fff7eca3dc3ef11c255b89e327c1951d07533be4774136c6d2dd744704680f1",
+        "bytes": 8856
+      },
+      "loopback.log": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/stock-m01/loopback.log",
+        "sha256": "df02721a8067ab8c25171713aead4bf0e69a63513a2ae90a796e801f616d2882",
+        "bytes": 293
+      },
+      "topology.log": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/stock-m01/topology.log",
+        "sha256": "d5d6690f88a93503fca9eabcd22d25f3e2381a00f923e8deee88f38a5232c9e0",
+        "bytes": 336
+      },
+      "version.log": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/stock-m01/version.log",
+        "sha256": "01491b0db046beeef789de329e17e4ab4d177033a0e0813371416c493a4613b0",
+        "bytes": 30
+      },
+      "migration-verification-052_003.json": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/stock-m01/migration-verification-052_003.json",
+        "sha256": "99921f1f9f3a3ba2f23ad8b907ec664aa72278ebe03b6394ef9c3f56928de266",
+        "bytes": 80411
+      },
+      "codes": [
+        {
+          "label": "pinned",
+          "exitCode": 0
+        },
+        {
+          "label": "lab",
+          "exitCode": 0
+        },
+        {
+          "label": "published-before",
+          "exitCode": 0
+        },
+        {
+          "label": "snapshot-before",
+          "exitCode": 0
+        },
+        {
+          "label": "topology",
+          "exitCode": 0
+        },
+        {
+          "label": "postgres",
+          "exitCode": 0
+        },
+        {
+          "label": "version",
+          "exitCode": 0
+        },
+        {
+          "label": "bootstrap",
+          "exitCode": 0
+        },
+        {
+          "label": "empty-schemas",
+          "exitCode": 0
+        },
+        {
+          "label": "migrate",
+          "exitCode": 0
+        },
+        {
+          "label": "ledger",
+          "exitCode": 0
+        },
+        {
+          "label": "loopback",
+          "exitCode": 0
+        },
+        {
+          "label": "stock",
+          "exitCode": 0
+        },
+        {
+          "label": "remigrate",
+          "exitCode": 0
+        },
+        {
+          "label": "ledger-after",
+          "exitCode": 0
+        },
+        {
+          "label": "snapshot-after",
+          "exitCode": 0
+        },
+        {
+          "label": "published-after",
+          "exitCode": 0
+        },
+        {
+          "label": "provider-after",
+          "exitCode": 0
+        },
+        {
+          "label": "lab-after",
+          "exitCode": 0
+        },
+        {
+          "label": "logs",
+          "exitCode": 0
+        },
+        {
+          "label": "cleanup",
+          "exitCode": 0
+        }
+      ]
+    },
+    "order-p01": {
+      "commands": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/order-p01/commands.jsonl",
+        "sha256": "afbfd3fcb867b644756cc3f6ff67b65a2747154aeb0db9351e070e697ee668da",
+        "bytes": 9658
+      },
+      "exits": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/order-p01/exits.tsv",
+        "sha256": "2594ccc64d0168791a84e1e6a425181c3367e66d1e2e6ffba046c766ccebbbc0",
+        "bytes": 329
+      },
+      "steps": 26,
+      "errors": {},
+      "cleaned": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/order-p01/remaining-resources.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "exitCode": 0,
+      "rc": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/order-p01/exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "bytes": 2
+      },
+      "ledger.log": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/order-p01/ledger.log",
+        "sha256": "2fff7eca3dc3ef11c255b89e327c1951d07533be4774136c6d2dd744704680f1",
+        "bytes": 8856
+      },
+      "ledger-after.log": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/order-p01/ledger-after.log",
+        "sha256": "2fff7eca3dc3ef11c255b89e327c1951d07533be4774136c6d2dd744704680f1",
+        "bytes": 8856
+      },
+      "loopback.log": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/order-p01/loopback.log",
+        "sha256": "68d11ac219d14a69c66e101774b012f52fbe85f1ca2407c9de72762dd0d2b3f7",
+        "bytes": 293
+      },
+      "topology.log": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/order-p01/topology.log",
+        "sha256": "0c2787d13f3ea4272e824f013723992856ed2ae40fa81057559cf4ab3748968b",
+        "bytes": 336
+      },
+      "version.log": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/order-p01/version.log",
+        "sha256": "01491b0db046beeef789de329e17e4ab4d177033a0e0813371416c493a4613b0",
+        "bytes": 30
+      },
+      "db-network.log": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/order-p01/db-network.log",
+        "sha256": "c5eddf4f36318a9b8b5674c4b9f9805429160b154e6054c625bc47789a2f40b5",
+        "bytes": 7
+      },
+      "telegram-network.log": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/order-p01/telegram-network.log",
+        "sha256": "c5eddf4f36318a9b8b5674c4b9f9805429160b154e6054c625bc47789a2f40b5",
+        "bytes": 7
+      },
+      "max-network.log": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/order-p01/max-network.log",
+        "sha256": "c5eddf4f36318a9b8b5674c4b9f9805429160b154e6054c625bc47789a2f40b5",
+        "bytes": 7
+      },
+      "migration-verification-052_003.json": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/order-p01/migration-verification-052_003.json",
+        "sha256": "99921f1f9f3a3ba2f23ad8b907ec664aa72278ebe03b6394ef9c3f56928de266",
+        "bytes": 80411
+      },
+      "evidence": [
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/order-p01/max-delayed.json",
+          "sha256": "60305e8830dce41e0ca0a4e559679e3e28cb1d44ca0fab475cf626cc1f3d0f2f",
+          "bytes": 14018
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/order-p01/max-gap.json",
+          "sha256": "7f83ece99225bf50269e67a75e38b979f4d1a9c53850faabee3995f18d59c671",
+          "bytes": 16019
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/order-p01/max-reconnect.json",
+          "sha256": "57cb895f8e2af0b6f2ec26dd446c55edd0ee71842ac1edd252dade121bd25da6",
+          "bytes": 19709
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/order-p01/max-replay.json",
+          "sha256": "43605b834cef5ea8b457c7b1fd20d47133b7f3ffe41e4343ef839db6261047d2",
+          "bytes": 16755
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/order-p01/telegram-delayed.json",
+          "sha256": "d5d8608d63c1c92d855a7d3dadbe6d2abc62d54cbc095de5e3dcf38d568910f5",
+          "bytes": 27544
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/order-p01/telegram-difference.json",
+          "sha256": "7d89a4340230e10681614a2ff4e9c807b6cf4753e626321950a214d4b3925b65",
+          "bytes": 27400
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/order-p01/telegram-gap.json",
+          "sha256": "3822d9a0e8061005fa2f7510cd3103e1f87afded1f30215e3dc6bff91262acf2",
+          "bytes": 27541
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/order-p01/telegram-overlap.json",
+          "sha256": "3d8c07e05329325739b51a93277ef55ba167b928942d377d4e6097fced00d7ef",
+          "bytes": 27544
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/order-p01/telegram-pending.json",
+          "sha256": "6209345e043d61a7f84d132f0691e6c3c85e36efb19ac9e04f0d3e86ccd3fd6f",
+          "bytes": 27397
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/order-p01/telegram-positive.json",
+          "sha256": "7d336a5a48c1a995cb1d703199e21d18cadaab25095cd74998bb2b326eeeccf7",
+          "bytes": 64555
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/order-p01/telegram-reconnect.json",
+          "sha256": "6cbe1d022c1bb8125d8869920a6378bf645a896ca847ec49cd968d7639a71f07",
+          "bytes": 24692
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/order-p01/telegram-reopened.json",
+          "sha256": "831830a7b8548aed76e1ebfff67e5ad076a334a1837d6c2bcd3c5dc1f19ae6df",
+          "bytes": 24658
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/order-p01/telegram-replay.json",
+          "sha256": "d825d3a9925e2c4cc5707a6efd1a3eec5dd9a200011fb9f260174a9e2099d922",
+          "bytes": 31484
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/order-p01/telegram-rollback.json",
+          "sha256": "7fdd66076de7da93464a90b63d8f6d8b4dcf438824095978282baa5154635c38",
+          "bytes": 56492
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/order-p01/telegram-rotate.json",
+          "sha256": "11a18c438ca8545d37e32a99b3347d3d1c71089ea8d0d57a8af2c327c6d01899",
+          "bytes": 19917
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/order-p01/telegram-unresolved.json",
+          "sha256": "0d8d9852e753245087739f202fe18b3802102febd2e58514d7f56b9332a718e1",
+          "bytes": 27401
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/order-p01/telegram-window.json",
+          "sha256": "52702c22c080ed0e8cda00bec365081900076626991173f41d97a41c712c7133",
+          "bytes": 26093
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/order-p01/whatsapp-delayed.json",
+          "sha256": "49fa273bcd8c63e6760b71692bcaec6732b1d988c7617de5d248b91278faa0fa",
+          "bytes": 13768
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/order-p01/whatsapp-direct.json",
+          "sha256": "3e32e1e3edd239cdec644cb4b6152a75126b113ca496e2c073e0a8e51d260202",
+          "bytes": 11040
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/order-p01/whatsapp-gap.json",
+          "sha256": "f77e08b9638e52647a4ceefb8800dfac13bcf77320e85da2771ce61e95532116",
+          "bytes": 19040
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/order-p01/whatsapp-reconnect.json",
+          "sha256": "5923a623ab7404072262858e798265fd2c86053782cedec7f6638ead0aba61c5",
+          "bytes": 13790
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/order-p01/whatsapp-replay.json",
+          "sha256": "96563ee915bc596e8e1dd72c40133b4ffc392e7eb894d3926fd26c397bcc5071",
+          "bytes": 15860
+        }
+      ],
+      "codes": [
+        {
+          "label": "pinned",
+          "exitCode": 0
+        },
+        {
+          "label": "lab",
+          "exitCode": 0
+        },
+        {
+          "label": "published-before",
+          "exitCode": 0
+        },
+        {
+          "label": "snapshot-before",
+          "exitCode": 0
+        },
+        {
+          "label": "topology",
+          "exitCode": 0
+        },
+        {
+          "label": "postgres",
+          "exitCode": 0
+        },
+        {
+          "label": "version",
+          "exitCode": 0
+        },
+        {
+          "label": "bootstrap",
+          "exitCode": 0
+        },
+        {
+          "label": "empty-schemas",
+          "exitCode": 0
+        },
+        {
+          "label": "migrate",
+          "exitCode": 0
+        },
+        {
+          "label": "ledger",
+          "exitCode": 0
+        },
+        {
+          "label": "loopback",
+          "exitCode": 0
+        },
+        {
+          "label": "workers",
+          "exitCode": 0
+        },
+        {
+          "label": "db-network",
+          "exitCode": 0
+        },
+        {
+          "label": "telegram-network",
+          "exitCode": 0
+        },
+        {
+          "label": "max-network",
+          "exitCode": 0
+        },
+        {
+          "label": "ready",
+          "exitCode": 0
+        },
+        {
+          "label": "verify-order",
+          "exitCode": 0
+        },
+        {
+          "label": "remigrate",
+          "exitCode": 0
+        },
+        {
+          "label": "ledger-after",
+          "exitCode": 0
+        },
+        {
+          "label": "snapshot-after",
+          "exitCode": 0
+        },
+        {
+          "label": "published-after",
+          "exitCode": 0
+        },
+        {
+          "label": "provider-after",
+          "exitCode": 0
+        },
+        {
+          "label": "lab-after",
+          "exitCode": 0
+        },
+        {
+          "label": "logs",
+          "exitCode": 0
+        },
+        {
+          "label": "cleanup",
+          "exitCode": 0
+        }
+      ]
+    },
+    "history-p01": {
+      "commands": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/history-p01/commands.jsonl",
+        "sha256": "5ecddb5444391bc4cb4e21acce29052564c72e4d7178f7da1b8c50e6a7b91357",
+        "bytes": 9842
+      },
+      "exits": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/history-p01/exits.tsv",
+        "sha256": "6402df7d7651bf6ffabee4dc9c129650da82983ead91b4452457ab2ffd41f75b",
+        "bytes": 331
+      },
+      "steps": 26,
+      "errors": {},
+      "cleaned": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/history-p01/remaining-resources.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "exitCode": 0,
+      "rc": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/history-p01/exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "bytes": 2
+      },
+      "ledger.log": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/history-p01/ledger.log",
+        "sha256": "2fff7eca3dc3ef11c255b89e327c1951d07533be4774136c6d2dd744704680f1",
+        "bytes": 8856
+      },
+      "ledger-after.log": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/history-p01/ledger-after.log",
+        "sha256": "2fff7eca3dc3ef11c255b89e327c1951d07533be4774136c6d2dd744704680f1",
+        "bytes": 8856
+      },
+      "loopback.log": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/history-p01/loopback.log",
+        "sha256": "b263dc355ffaa8df8377ce08410794666abeb24c4bc9bb22af748f1935b1892d",
+        "bytes": 297
+      },
+      "topology.log": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/history-p01/topology.log",
+        "sha256": "1420c20fb0a8f48655bc8dec5628ec9423cdd4ea5d3fb68a9baa9f72b91ecc77",
+        "bytes": 336
+      },
+      "version.log": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/history-p01/version.log",
+        "sha256": "01491b0db046beeef789de329e17e4ab4d177033a0e0813371416c493a4613b0",
+        "bytes": 30
+      },
+      "db-network.log": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/history-p01/db-network.log",
+        "sha256": "c5eddf4f36318a9b8b5674c4b9f9805429160b154e6054c625bc47789a2f40b5",
+        "bytes": 7
+      },
+      "telegram-network.log": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/history-p01/telegram-network.log",
+        "sha256": "c5eddf4f36318a9b8b5674c4b9f9805429160b154e6054c625bc47789a2f40b5",
+        "bytes": 7
+      },
+      "max-network.log": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/history-p01/max-network.log",
+        "sha256": "c5eddf4f36318a9b8b5674c4b9f9805429160b154e6054c625bc47789a2f40b5",
+        "bytes": 7
+      },
+      "migration-verification-052_003.json": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/history-p01/migration-verification-052_003.json",
+        "sha256": "99921f1f9f3a3ba2f23ad8b907ec664aa72278ebe03b6394ef9c3f56928de266",
+        "bytes": 80411
+      },
+      "evidence": [
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/history-p01/max-history.json",
+          "sha256": "c2c4fc819dfe6888a223e4b4df827beaa86d275ac7c310e72c708168d3662312",
+          "bytes": 11142
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/history-p01/telegram-history.json",
+          "sha256": "aaf5083e85df539aeff6f81d07df6896513aea8a58b3b4b2f20f0f6b456d6de0",
+          "bytes": 19177
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/history-p01/telegram-resumed.json",
+          "sha256": "983c4b695956db4f1df7256bfb6b7da2fd823dec1d8b1cf710d5293f56668315",
+          "bytes": 36741
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/history-p01/whatsapp-history.json",
+          "sha256": "5e80af52e8979f9074381f601dce6cbcf3575d1cd6b072cad55cf7b9668ea4c3",
+          "bytes": 13596
+        }
+      ],
+      "codes": [
+        {
+          "label": "pinned",
+          "exitCode": 0
+        },
+        {
+          "label": "lab",
+          "exitCode": 0
+        },
+        {
+          "label": "published-before",
+          "exitCode": 0
+        },
+        {
+          "label": "snapshot-before",
+          "exitCode": 0
+        },
+        {
+          "label": "topology",
+          "exitCode": 0
+        },
+        {
+          "label": "postgres",
+          "exitCode": 0
+        },
+        {
+          "label": "version",
+          "exitCode": 0
+        },
+        {
+          "label": "bootstrap",
+          "exitCode": 0
+        },
+        {
+          "label": "empty-schemas",
+          "exitCode": 0
+        },
+        {
+          "label": "migrate",
+          "exitCode": 0
+        },
+        {
+          "label": "ledger",
+          "exitCode": 0
+        },
+        {
+          "label": "loopback",
+          "exitCode": 0
+        },
+        {
+          "label": "workers",
+          "exitCode": 0
+        },
+        {
+          "label": "db-network",
+          "exitCode": 0
+        },
+        {
+          "label": "telegram-network",
+          "exitCode": 0
+        },
+        {
+          "label": "max-network",
+          "exitCode": 0
+        },
+        {
+          "label": "ready",
+          "exitCode": 0
+        },
+        {
+          "label": "verify-history",
+          "exitCode": 0
+        },
+        {
+          "label": "remigrate",
+          "exitCode": 0
+        },
+        {
+          "label": "ledger-after",
+          "exitCode": 0
+        },
+        {
+          "label": "snapshot-after",
+          "exitCode": 0
+        },
+        {
+          "label": "published-after",
+          "exitCode": 0
+        },
+        {
+          "label": "provider-after",
+          "exitCode": 0
+        },
+        {
+          "label": "lab-after",
+          "exitCode": 0
+        },
+        {
+          "label": "logs",
+          "exitCode": 0
+        },
+        {
+          "label": "cleanup",
+          "exitCode": 0
+        }
+      ]
+    },
+    "participants-p01": {
+      "commands": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/participants-p01/commands.jsonl",
+        "sha256": "a42600730f9bb5c28bfc5ae25f5e4e0210acd22caea3f1e686f8560a8642e7b3",
+        "bytes": 8560
+      },
+      "exits": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/participants-p01/exits.tsv",
+        "sha256": "3c05ce507077af1114438040ad7ddac251d758a6fb27def8d55f6f07509e2f5d",
+        "bytes": 263
+      },
+      "steps": 21,
+      "errors": {},
+      "cleaned": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/participants-p01/remaining-resources.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "exitCode": 0,
+      "rc": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/participants-p01/exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "bytes": 2
+      },
+      "ledger.log": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/participants-p01/ledger.log",
+        "sha256": "2fff7eca3dc3ef11c255b89e327c1951d07533be4774136c6d2dd744704680f1",
+        "bytes": 8856
+      },
+      "ledger-after.log": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/participants-p01/ledger-after.log",
+        "sha256": "2fff7eca3dc3ef11c255b89e327c1951d07533be4774136c6d2dd744704680f1",
+        "bytes": 8856
+      },
+      "loopback.log": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/participants-p01/loopback.log",
+        "sha256": "70fad61ef19d493e72e590374542c4f155a3c0bdcb7acf54dd31b852f05784b1",
+        "bytes": 307
+      },
+      "topology.log": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/participants-p01/topology.log",
+        "sha256": "0c2787d13f3ea4272e824f013723992856ed2ae40fa81057559cf4ab3748968b",
+        "bytes": 336
+      },
+      "version.log": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/participants-p01/version.log",
+        "sha256": "01491b0db046beeef789de329e17e4ab4d177033a0e0813371416c493a4613b0",
+        "bytes": 30
+      },
+      "migration-verification-052_003.json": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/participants-p01/migration-verification-052_003.json",
+        "sha256": "99921f1f9f3a3ba2f23ad8b907ec664aa72278ebe03b6394ef9c3f56928de266",
+        "bytes": 80411
+      },
+      "evidence": [
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/participants-p01/archive.json",
+          "sha256": "ddddb2672d3581f812fa13fb55a9b5bd125610e9cfd4480059266f2dd3ea39b9",
+          "bytes": 6511
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/participants-p01/lost.json",
+          "sha256": "1b27d1d95c5f4b3260b867d1763cb361959f835e348e0b2a9cd06cc034d640c8",
+          "bytes": 17509
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/participants-p01/rollback.json",
+          "sha256": "750298ab46327bae68f4fdc1341c17e3751e46931eadad76df335e1cbaec5227",
+          "bytes": 6464
+        }
+      ],
+      "codes": [
+        {
+          "label": "pinned",
+          "exitCode": 0
+        },
+        {
+          "label": "lab",
+          "exitCode": 0
+        },
+        {
+          "label": "published-before",
+          "exitCode": 0
+        },
+        {
+          "label": "snapshot-before",
+          "exitCode": 0
+        },
+        {
+          "label": "topology",
+          "exitCode": 0
+        },
+        {
+          "label": "postgres",
+          "exitCode": 0
+        },
+        {
+          "label": "version",
+          "exitCode": 0
+        },
+        {
+          "label": "bootstrap",
+          "exitCode": 0
+        },
+        {
+          "label": "empty-schemas",
+          "exitCode": 0
+        },
+        {
+          "label": "migrate",
+          "exitCode": 0
+        },
+        {
+          "label": "ledger",
+          "exitCode": 0
+        },
+        {
+          "label": "loopback",
+          "exitCode": 0
+        },
+        {
+          "label": "verify-d13",
+          "exitCode": 0
+        },
+        {
+          "label": "remigrate",
+          "exitCode": 0
+        },
+        {
+          "label": "ledger-after",
+          "exitCode": 0
+        },
+        {
+          "label": "snapshot-after",
+          "exitCode": 0
+        },
+        {
+          "label": "published-after",
+          "exitCode": 0
+        },
+        {
+          "label": "provider-after",
+          "exitCode": 0
+        },
+        {
+          "label": "lab-after",
+          "exitCode": 0
+        },
+        {
+          "label": "logs",
+          "exitCode": 0
+        },
+        {
+          "label": "cleanup",
+          "exitCode": 0
+        }
+      ]
+    },
+    "native": {
+      "commands": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/native/n01-acceptance/commands.jsonl",
+        "sha256": "9d3f406f685546e12b782f8263bf05758beac8f8f79fdfc9007b068175e6e5fb",
+        "bytes": 14446
+      },
+      "exits": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/native/n01-acceptance/exits.tsv",
+        "sha256": "cd28d7e46110906a81047101c9311845fea9b8b2a7c24f725ac6864498857148",
+        "bytes": 240
+      },
+      "steps": 17,
+      "errors": {},
+      "cleaned": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/native/n01-acceptance/remaining-resources.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "exitCode": 0,
+      "migration-ledger.log": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/native/n01-acceptance/migration-ledger.log",
+        "sha256": "2fff7eca3dc3ef11c255b89e327c1951d07533be4774136c6d2dd744704680f1",
+        "bytes": 8856
+      },
+      "db-topology.log": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/native/n01-acceptance/db-topology.log",
+        "sha256": "c5eddf4f36318a9b8b5674c4b9f9805429160b154e6054c625bc47789a2f40b5",
+        "bytes": 7
+      },
+      "tg-topology.log": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/native/n01-acceptance/tg-topology.log",
+        "sha256": "c5eddf4f36318a9b8b5674c4b9f9805429160b154e6054c625bc47789a2f40b5",
+        "bytes": 7
+      },
+      "codes": [
+        {
+          "label": "db-up",
+          "exitCode": 0
+        },
+        {
+          "label": "db-topology",
+          "exitCode": 0
+        },
+        {
+          "label": "tools-topology",
+          "exitCode": 0
+        },
+        {
+          "label": "postgres-version",
+          "exitCode": 0
+        },
+        {
+          "label": "bootstrap",
+          "exitCode": 0
+        },
+        {
+          "label": "bootstrap-schemas",
+          "exitCode": 0
+        },
+        {
+          "label": "migrate",
+          "exitCode": 0
+        },
+        {
+          "label": "migration-count",
+          "exitCode": 0
+        },
+        {
+          "label": "migration-ledger",
+          "exitCode": 0
+        },
+        {
+          "label": "tg-start",
+          "exitCode": 0
+        },
+        {
+          "label": "tg-topology",
+          "exitCode": 0
+        },
+        {
+          "label": "tg-readiness",
+          "exitCode": 0
+        },
+        {
+          "label": "tg-source",
+          "exitCode": 0
+        },
+        {
+          "label": "native-journals",
+          "exitCode": 0
+        },
+        {
+          "label": "tg-logs",
+          "exitCode": 0
+        },
+        {
+          "label": "tg-cleanup",
+          "exitCode": 0
+        },
+        {
+          "label": "cleanup",
+          "exitCode": 0
+        }
+      ]
+    }
+  },
+  "artifacts": [
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/accept-pairs.mjs",
+      "sha256": "ed0322115f0a12854191670382370230fa506b77875ffad11e1acc5d4a223f16",
+      "bytes": 4192
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/apply.py",
+      "sha256": "2a10513c2b804f1b639f72246e2ae6ecb407eabccbecf2ad4a7ac76bdd37deb1",
+      "bytes": 1938
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/audit.py",
+      "sha256": "4f1f5abc1f8a5cd59484341a3150a3e92fcc5d5e89cc0a6ab601d0a973d1a104",
+      "bytes": 4020
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/candidate.sha256",
+      "sha256": "adbe828af6005c3001f5e2e6705b0c0f8b075b83790b703baa46efb2468b74ed",
+      "bytes": 512
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/changes.py",
+      "sha256": "7957ff60d6fdef490a3581cbe8b0746f57edbc504e6b63ec338a4f3cb526c7f6",
+      "bytes": 7460
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/close.py",
+      "sha256": "fcea06e2e71bad45c6ed3aa4dbee609865a1cc473243126b2890e1117f117675",
+      "bytes": 15816
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/commands.py",
+      "sha256": "36776996278eb3549de04b8e3e03b5bf4f0433ceb4f703cb36834b9cdadb11aa",
+      "bytes": 4010
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/compare-core.mjs",
+      "sha256": "96065b1a443856bb10d4abc8f5d2071b054dbd1ed50141bcf4de9975307ed0cf",
+      "bytes": 10181
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/compare-inbound.mjs",
+      "sha256": "19f28ae1777e290a555e5fb0633aae04557dcd24c663470570166122dc32bf6f",
+      "bytes": 6052
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/compare.mk",
+      "sha256": "ce041f86456fb3f1635ab89d0c4b49d4d1c3512cf004ea575c97e4d401c1e397",
+      "bytes": 451
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/direct-ingress-first.spec.ts",
+      "sha256": "6c213fcc53025263b1add2f183df28eaf81d980c83c58a44cba8fa7f095d94d3",
+      "bytes": 10276
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/direct-ingress-rebind.spec.ts",
+      "sha256": "ab5a7aa11a83423650cf36da016001395fba94ab26456b0bf447a560eceb2915",
+      "bytes": 8126
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/direct-v3-followup.mjs",
+      "sha256": "2951ccd38c4bc7924002f5bf447778b8622ba01560012cecf4cf814b2d4dddff",
+      "bytes": 15723
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/evidence.py",
+      "sha256": "db1672ce07983f6f70da940bd68adc55b12ec6a7008316bbaabe30fc8afe3f7f",
+      "bytes": 12821
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/fake.mjs",
+      "sha256": "520873a6aaec283a71a9ce524c003fc3091c26319eeee202ae916a22a82c6e5d",
+      "bytes": 3396
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/fixture.mjs",
+      "sha256": "6c6bed4f8757440821ada6d9746b7734ca4611c3f10bd1caddaf2b9261789a7d",
+      "bytes": 969
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/handoff.py",
+      "sha256": "501f6501f8fca92b5c114ee383940ad7d9e9ede7d2a016910fbf85748f8fc669",
+      "bytes": 3843
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/harness-before-native-path.sha256",
+      "sha256": "97c898f3533e66967559d8f7616d0b5251dd7484764ad2751ff80d14eb586c01",
+      "bytes": 2799
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/harness-pre.sha256",
+      "sha256": "c0c04d7e8cf415bcefa394e64c1b272b232e09a8a4ee759df6f6cb4a5e1b841f",
+      "bytes": 2716
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/harness.sha256",
+      "sha256": "8fc3b84db7957596d236164e1837cf277f8bda222f4c88f153325c480edc97d8",
+      "bytes": 2799
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/inputs.sha256",
+      "sha256": "e5eb20d606b97ef9a866e6ab5a1f4ddcfbedb4314ba313a0176bd4d02a3e2659",
+      "bytes": 9059
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/match.mjs",
+      "sha256": "7e1db286538b5f5ec811118fbd8a91d3e08286201d179884d7068f589c0eac00",
+      "bytes": 6052
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/native-setup.py",
+      "sha256": "40d96b03df4d738f0a0e137b2ccf92fa59a3593010f1ff86c7f0bdb6c4323124",
+      "bytes": 1542
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/observe.mjs",
+      "sha256": "e32fd3275d7909792ddde50ae8a9f754d1b9cdceb77a6868370399bf2cb1c45e",
+      "bytes": 1475
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/prepare-compare.py",
+      "sha256": "ab8fdcf913a28b18c779eb4e75a507b47edfdb22df7da76cf5a4bd17f74c74af",
+      "bytes": 1506
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/prepare-focus.py",
+      "sha256": "52943fd92ac59926effd38227baa4964ce2b236fec1297c016d51985593cfa0b",
+      "bytes": 1980
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/prepare-matrix.py",
+      "sha256": "4f82465ebfab0b4ad1ab20f61ec676892894ad25dde3ed23f289494c4a85fd0d",
+      "bytes": 3835
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/prepare-pairs.py",
+      "sha256": "e2e444de0cf5791c5cf7b2ea6b1e8582943bf237eb03cef3dc4f24a52da4aa41",
+      "bytes": 1740
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/prepare.py",
+      "sha256": "877bfea25176256e9fcb1cb6ed6917d5e4995dec4ef2713aaf1e9fcb57b547a2",
+      "bytes": 3205
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/reviewed.sha256",
+      "sha256": "e9cfe7eae7ee15be1f0a9a3319d9e9a14cd20aad0e2f6a586ddff3d06e6ad386",
+      "bytes": 121
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/run-explicit-v3.sh",
+      "sha256": "6063e83974540b60137b5f30e5b0d24ff0217e31c00b0c8d4f74eaa6698f340c",
+      "bytes": 6788
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/run-explicit-v4.sh",
+      "sha256": "2e74eaee78655e7b36392b3e8ee84e9113e29f3abdcd14c54fa6909687d7b375",
+      "bytes": 8705
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/timed-setup.py",
+      "sha256": "e7de58d8a12d57a6689acdaa95754a0b7736df7787300508f939fdc142d47984",
+      "bytes": 1072
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/v3-client.mjs",
+      "sha256": "f49b5fb18f1324d6aedc4cd1e896094b1002bbb117633b2182e5d6397da9fbf1",
+      "bytes": 10675
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/v3-core.mjs",
+      "sha256": "17e896c05c9b1c0ad1c2df7f6a2f2c95ebd822e3a73867df82435c3a79eb133f",
+      "bytes": 8664
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/v3-explicit.mjs",
+      "sha256": "91df7d9699921fa87c5adef750ee0ff51221864a571af1fe21ae6441ef16067c",
+      "bytes": 14592
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/v3-followup.sh",
+      "sha256": "2be8f80a2a1e39b7c6329e16fe66803d2f50a34fe1b5f7d539e399bb908f6d55",
+      "bytes": 967
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/v3-omitted.mjs",
+      "sha256": "0d4efe0f18aa78c2e030f36a5fe512eb5ed843ba10a0960949a5eeb47418c6e4",
+      "bytes": 14563
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/v3.sh",
+      "sha256": "4b0e5e2d0a2e2666729b56309d9466ef7d5cf10f4b389a79470afbafc6497728",
+      "bytes": 6876
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/v4-explicit.spec.ts",
+      "sha256": "ba577b8d76314db61b3edf0758965291707961c0bc5d8a1786ab3ce693e1b0cc",
+      "bytes": 8969
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/v4-hooks.mjs",
+      "sha256": "8a4dfc482a6b2530a92185d22947b543ce1a174733c90e55e62ccc627a9c16e2",
+      "bytes": 6640
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/v4-ingress-support.ts",
+      "sha256": "128f9e8a9d6ed588d5e0b79b3b81ddca26db882cc1436b581b909ee65e00e5d2",
+      "bytes": 14909
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/v4-omitted.spec.ts",
+      "sha256": "29fbe726971bd2247b8c2d358d0ae1ee2ba497064e600a9bff0931931aa8c7ec",
+      "bytes": 8940
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/v4.sh",
+      "sha256": "2557a81a831b102069114327e0a0762bfa6ed883fcc7746ec4ffdf452a074846",
+      "bytes": 8137
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/verify-setup.py",
+      "sha256": "db6d68f3e8422d4bd319a5f77372e1c8b731994888f73e6464fec778e605989b",
+      "bytes": 3046
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/visibility.mjs",
+      "sha256": "3ad684660da2119a2bb06c1bb253724807723a5fb325bc8b871dcd0c6455407e",
+      "bytes": 2597
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/focus-verify.mk",
+      "sha256": "111dd251060284680dfbcfdf06c1c71e288dd784ef2a604516231aafc8ec8428",
+      "bytes": 6270
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/focus.mk",
+      "sha256": "23ab6d03dbd146d1b755443d7ba9db3131676f3bc00e97f86edb791ea5bc0f1d",
+      "bytes": 613
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/prepare.mk",
+      "sha256": "b9d2b861259a9cb7724b23af324c72d3d4436ee09b1dcc1db35769c4cce41c45",
+      "bytes": 1721
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/quick-verify.mk",
+      "sha256": "9cdd421a0537ae02c46db6834dc836bc54ef86392a77b8ea4ea1108030a3cfdd",
+      "bytes": 6353
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/quick.mk",
+      "sha256": "9fea637341cc4b5f68ffeddac5f65054693f71c8d61bb1b701938c99cc35df69",
+      "bytes": 765
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/timed.mk",
+      "sha256": "2f7e06cd13c07bc896e92f5b251228faba08d0086413f3068b8c5c4858823ff4",
+      "bytes": 6276
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/verify.mk",
+      "sha256": "0c982bf1c4b00a8cf6d9bcf7f07c1ece0f92c0a157c954e6b6e7d5ac749eecae",
+      "bytes": 6055
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/Makefile",
+      "sha256": "5c9927e5e4e1cdc6f16a3776433086d23875249d22b57d3aff8c238970d65779",
+      "bytes": 1939
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/inputs.sha256",
+      "sha256": "e5eb20d606b97ef9a866e6ab5a1f4ddcfbedb4314ba313a0176bd4d02a3e2659",
+      "bytes": 9059
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/controls.json",
+      "sha256": "80acf048b538388c147bb9f4c681339560a1749b4dc6f107c9986389018e7395",
+      "bytes": 525
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/comparison.json",
+      "sha256": "e7a3c11a84292aa9daf4868fe99efe817adc1c9ffcd5cf9fc1d1b01ae69a0829",
+      "bytes": 16866
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/harness-before-native-path.sha256",
+      "sha256": "97c898f3533e66967559d8f7616d0b5251dd7484764ad2751ff80d14eb586c01",
+      "bytes": 2799
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/initial/native-accept.sh",
+      "sha256": "2be403636d48d3a9047075196f87e5a674158037e6925d1b590cc82ad477deca",
+      "bytes": 5396
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/initial/native-offline.yaml",
+      "sha256": "9cd2a1a03feb1f1e24fb8de1bcee034ba5342dc6780eb659a4e9271a3e1fb7b6",
+      "bytes": 1792
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/build-b01/build.log",
+      "sha256": "737701e9fdd13b5c74f5ae0113249ec756353a8e94265fea08eb9f6584230c12",
+      "bytes": 580
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/build-b01/candidate-check.log",
+      "sha256": "5b74c48e690e7f8f61be7970ed481bb004ac0f6b552061ef313cbb55b95d965e",
+      "bytes": 891
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/quick-q01/quick.log",
+      "sha256": "16bf9aeb7798f4c326bbc6b8d9cafd4023e51625aa90866e25b487ef09b28f43",
+      "bytes": 1837
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/pinned.sha256",
+      "sha256": "da198be21b0b35ad0612d8737359ad02e6a99cbd5e72e966227e5230b4cf4cfe",
+      "bytes": 5044
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/inputs.sha256",
+      "sha256": "877a23b5d677ccec743568a6f5e4e1eb6b215f8bd39add73036cf319009f3977",
+      "bytes": 2070
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/owned.scope.sha256",
+      "sha256": "7e7382c8dcf4627397c369df28d31fe0c45b085e79496918c2f553faf9a8f9f7",
+      "bytes": 256199
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/upstream.sha256",
+      "sha256": "ce172f4a2288d50a98aef3b857290cc60aea138bc07f1c38f80387764b98ffda",
+      "bytes": 2064
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/build-drift-at-apply.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/native/go-work/history-driver",
+      "sha256": "e70ce1fe5c63779059bc49bf2daa5880e7ddf6995b89a8316dbf8124ec18e5e9",
+      "bytes": 37652764
+    }
+  ],
+  "tests": {
+    "unit": {
+      "file": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/checkout/.cache/messagebox-v4/MB4-048/dr09-unit01/summary.json",
+        "sha256": "9c2e6dcebb592528549583ea705ca01fed36ba356165423dccc0e22009450774",
+        "bytes": 3702
+      },
+      "runId": "dr09-unit01",
+      "seed": "MB4-D10-1",
+      "node": "v26.13.0",
+      "vitest": "5.0.5",
+      "argv": [
+        "run",
+        "apps/api/src/modules/messaging/domain/inbound-ingest.spec.ts",
+        "--project",
+        "api",
+        "--maxWorkers=1",
+        "--passWithNoTests=false",
+        "--allowOnly=false"
+      ],
+      "executedCases": 30,
+      "passedCases": 30,
+      "skippedCases": 0,
+      "failedCases": 0,
+      "status": "PASS",
+      "specSha256": "f691b876b3828943f250e367c207b7e879ef7dec6584f3cc08071189f4d71328"
+    },
+    "DR-09": {
+      "file": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/focus-f01/regressions.json",
+        "sha256": "63fc75aa834371d7db85e64f3b13e8c9df0cac448769417931bd72d9a6c2adb3",
+        "bytes": 3635
+      },
+      "passed": 2,
+      "failed": 0,
+      "filtered": 7,
+      "tests": [
+        "DR-09 keeps the assigned group across sessionless live delivery and replay",
+        "DR-09 infers an absent sender only for a verified direct peer"
+      ]
+    },
+    "historyACL": {
+      "file": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/focus-f01/acl.json",
+        "sha256": "b27bb60bb35fea5d0d524a60ea50bf51f77af5a027ecdc3265263547c905f14a",
+        "bytes": 4369
+      },
+      "passed": 13,
+      "failed": 0,
+      "filtered": 0,
+      "tests": [
+        "uses historical session group even when the viewer owns the hidden session",
+        "uses session group rather than a conflicting message history group",
+        "filters sessionless hidden history before returning message identities",
+        "permits NULL current and history via actual bound contact conversations",
+        "denies NULL history once a current group has been assigned",
+        "denies current hidden group even when historical group is visible",
+        "retains linked historical sessions whose subject differs after bind",
+        "administrator history bypass never bypasses tenant isolation",
+        "actual access grant removal changes the next snapshot without message mutation",
+        "does not invent account associations for a NULL-group contact",
+        "retains microsecond timestamp and absent delivery status in canonical storage",
+        "rejects account identity inconsistent with the canonical conversation",
+        "rejects a historical session belonging to a different tenant"
+      ]
+    },
+    "fixturesA": {
+      "file": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/quick-q02/quick.json",
+        "sha256": "108ae71553ddf271313674e6f31c31ef0c1d00f9f69d29efae283e147d610543",
+        "bytes": 2381
+      },
+      "passed": 9,
+      "failed": 0,
+      "filtered": 0,
+      "tests": [
+        "inboundInitialCases",
+        "inboundBoundaryCases",
+        "inboundEventCases",
+        "inboundStoryCases",
+        "inboundProviderCases",
+        "inboundExistingCanonicalCases",
+        "inboundNamespaceCases",
+        "inboundLifecycleCases",
+        "inboundMediaFault"
+      ]
+    },
+    "pair01-d": {
+      "file": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/pair01-d/checkout/.cache/messagebox-v4/MB4-048/pair01-d-followup/summary.json",
+        "sha256": "5a940ecd3524438c3f8b0ead7ecb9a5013da7efbce11e6dc5a5948b61f81a3e6",
+        "bytes": 157296
+      },
+      "runId": "pair01-d-followup",
+      "seed": "MB4-D10-1",
+      "node": "v26.13.0",
+      "vitest": "5.0.5",
+      "argv": [
+        "run",
+        "apps/api/test/integration/mb4043-dr09-followup.spec.ts",
+        "--project",
+        "api",
+        "--maxWorkers=1",
+        "--passWithNoTests=false",
+        "--allowOnly=false"
+      ],
+      "executedCases": 4,
+      "passedCases": 4,
+      "skippedCases": 0,
+      "failedCases": 0,
+      "status": "PASS",
+      "specSha256": "ba577b8d76314db61b3edf0758965291707961c0bc5d8a1786ab3ce693e1b0cc"
+    },
+    "pair01-o": {
+      "file": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/pair01-o/checkout/.cache/messagebox-v4/MB4-048/pair01-o-followup/summary.json",
+        "sha256": "66737130782cf26be137c548d53f9da9d55d5232459a9cdd1c6a269d9e45c9c0",
+        "bytes": 157296
+      },
+      "runId": "pair01-o-followup",
+      "seed": "MB4-D10-1",
+      "node": "v26.13.0",
+      "vitest": "5.0.5",
+      "argv": [
+        "run",
+        "apps/api/test/integration/mb4043-dr09-followup.spec.ts",
+        "--project",
+        "api",
+        "--maxWorkers=1",
+        "--passWithNoTests=false",
+        "--allowOnly=false"
+      ],
+      "executedCases": 4,
+      "passedCases": 4,
+      "skippedCases": 0,
+      "failedCases": 0,
+      "status": "PASS",
+      "specSha256": "29fbe726971bd2247b8c2d358d0ae1ee2ba497064e600a9bff0931931aa8c7ec"
+    },
+    "matrix-m01": {
+      "file": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/matrix-m01/vitest.json",
+        "sha256": "3d0de11fe572c0b90e2509c9c8317c86efd18c07ccc672ee74573d5a731ed0ee",
+        "bytes": 1584
+      },
+      "passed": 5,
+      "failed": 0,
+      "filtered": 0,
+      "tests": [
+        "inboundRaceCases",
+        "inboundIntegrityCases",
+        "inboundAckFence",
+        "inboundLockOrderCases",
+        "inboundFaultCases"
+      ]
+    },
+    "stock-m01": {
+      "file": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/stock-m01/stock.json",
+        "sha256": "2b0df15e6ff87fe7d69c902df7fa524738cfd051147f06f6fe605f34adb06272",
+        "bytes": 3732
+      },
+      "passed": 6,
+      "failed": 0,
+      "filtered": 3,
+      "tests": [
+        "UI-035 account history in health UI-035 reads the latest confirmed telegram observation across refresh, replay and rebind",
+        "UI-035 account history in health UI-035 reads the latest confirmed whatsapp observation across refresh, replay and rebind",
+        "UI-035 account history in health UI-035 reads the latest confirmed max observation across refresh, replay and rebind",
+        "UI-035 account history in health UI-035 rejects a health refresh when the binding changes during the probe",
+        "UI-035 account history in health UI-035 leaves legacy inbox history and pre-cutoff messages unprojected",
+        "UI-035 account history in health UI-035 scopes history to the selected account and current D02 authority"
+      ]
+    },
+    "order-p01": {
+      "file": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/order-p01/vitest.json",
+        "sha256": "1bdce696228c64cf04448da09e6096ffcb4c28dca0ea6d3693719e5574aa7186",
+        "bytes": 6478
+      },
+      "passed": 25,
+      "failed": 0,
+      "filtered": 0,
+      "tests": [
+        "MB4-107 current telegram window",
+        "MB4-107 current whatsapp direct",
+        "MB4-107 current whatsapp reconnect",
+        "MB4-107 current telegram positive",
+        "MB4-107 current max delayed",
+        "MB4-107 current whatsapp delayed",
+        "MB4-107 current telegram rollback",
+        "MB4-107 current telegram delayed",
+        "MB4-107 current telegram gap",
+        "MB4-107 current telegram reconnect",
+        "MB4-107 current telegram replay",
+        "MB4-107 current telegram difference",
+        "MB4-107 current telegram overlap",
+        "MB4-107 current telegram unresolved",
+        "MB4-107 current telegram pending",
+        "MB4-107 current telegram reopened",
+        "MB4-107 current telegram rotate",
+        "MB4-107 current max replay",
+        "MB4-107 current whatsapp replay",
+        "MB4-107 current max gap",
+        "MB4-107 current whatsapp gap",
+        "MB4-107 current max reconnect",
+        "requires the complete native response to match the committed route and the exact batch envelope",
+        "rejects a cut echoed for another purge, native identity or source revision",
+        "requires a current incoming direct creation for the exact peer in the batch"
+      ]
+    },
+    "history-p01": {
+      "file": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/history-p01/vitest.json",
+        "sha256": "a9f2316f1b5f86e9d925818ea5eb7b46702ca04f3b52b1a55f779da06c193f1e",
+        "bytes": 1957
+      },
+      "passed": 4,
+      "failed": 0,
+      "filtered": 0,
+      "tests": [
+        "MB4-107 telegram history rejects a historical page and preserves the original HTTP outcome",
+        "MB4-107 max history rejects a historical page and preserves the original HTTP outcome",
+        "MB4-107 whatsapp history rejects a historical page and preserves the original HTTP outcome",
+        "MB4-107 telegram resumed rejects a historical page and preserves the original HTTP outcome"
+      ]
+    },
+    "participants-p01": {
+      "file": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/participants-p01/vitest.json",
+        "sha256": "1436cda6957677255148482fd540e29ad27ad880e706281ce9721b061c6c99b3",
+        "bytes": 1612
+      },
+      "passed": 3,
+      "failed": 0,
+      "filtered": 0,
+      "tests": [
+        "rolls back after all five D13 participants and the command ledger have written",
+        "recovers the committed HTTP purge by key after socket loss, preserves dispatch evidence and retries Media",
+        "refuses a stale confirmation and keeps default archive separate from purge"
+      ]
+    },
+    "native": {
+      "file": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/native/n01-acceptance/vitest.json",
+        "sha256": "a1b943d563326e25a6b29de9d730bd5bd7aec411f53da74f061f8fd00fab73a8",
+        "bytes": 1334
+      },
+      "passed": 2,
+      "failed": 0,
+      "filtered": 0,
+      "tests": [
+        "assigned telegram SDK callback, PostgreSQL, own and foreign HTTP history, retry and revocation",
+        "assigned whatsapp SDK callback, PostgreSQL, own and foreign HTTP history, retry and revocation"
+      ]
+    }
+  },
+  "acceptance": [
+    {
+      "criteria": "DR-09 transfer",
+      "result": "PASS",
+      "evidence": [
+        "DR-09",
+        "historyACL",
+        "pair01-d",
+        "pair01-o",
+        "handoff"
+      ],
+      "detail": "Два совпадения V3/V4 для сообщения после transfer без сессии. До и после start G2 и администратор видят один и тот же ID, G1 получает 404. При получении до transfer остаётся исходная сессия G1."
+    },
+    {
+      "criteria": "DR-09 identity",
+      "result": "PASS",
+      "evidence": [
+        "DR-09",
+        "pair01-o",
+        "native",
+        "handoff"
+      ],
+      "detail": "Во всех четырёх случаях без sender и conversation_kind подтверждённый direct дал автора peer. Для группы, канала и неизвестной цели без отправителя автор unknown. Проверен конфликт identity с откатом без ACK."
+    },
+    {
+      "criteria": "I01 I02 I03 I04 I05",
+      "result": "PASS",
+      "evidence": [
+        "unit",
+        "fixturesA",
+        "matrix-m01",
+        "native"
+      ],
+      "detail": "Одна запись на канонический ключ. Проверены rollback, неопределённый COMMIT, потеря ACK, время владения, replay, граница отзыва, параллельные потребители, аутентификация и неизвестная схема."
+    },
+    {
+      "criteria": "I06 I07 I08 I09 I10",
+      "result": "PASS",
+      "evidence": [
+        "fixturesA",
+        "matrix-m01",
+        "native",
+        "DR-09",
+        "stock-m01",
+        "historyACL"
+      ],
+      "detail": "Граница cutoff и immutable origin при reconnect, history/live, строковые ID, MAX promotion и конфликт, sender и echo, порядок receipt, частичная история и содержимое."
+    },
+    {
+      "criteria": "I11",
+      "result": "PASS",
+      "scope": "Передача данных и API этой карточки. Браузер у профильного потребителя.",
+      "evidence": [
+        "stock-m01",
+        "historyACL",
+        "pair01-d",
+        "pair01-o",
+        "native"
+      ]
+    },
+    {
+      "criteria": "I12",
+      "result": "PASS",
+      "evidence": [
+        "matrix-m01",
+        "order-p01",
+        "history-p01",
+        "participants-p01"
+      ],
+      "detail": "После purge защита от delayed, replay и истории. Доказанное новое создание в Telegram, восстановление после потери ACK и отката. На неизвестном порядке восстановления нет. Проверены все пять участников D13 и ответ по ключу после потери соединения."
+    },
+    {
+      "criteria": "I13",
+      "result": "PASS",
+      "evidence": [
+        "wiring",
+        "fixturesA",
+        "matrix-m01",
+        "DR-09",
+        "native"
+      ],
+      "detail": "AppModule и HTTP POST /api/v1/service/inbound/poll на PostgreSQL. Журнал из 108 миграций проверен по порядку, хешам и времени. Повторное применение к выделенным БД оставило тот же журнал."
+    }
+  ],
+  "wiring": {
+    "route": "POST /api/v1/service/inbound/poll",
+    "unchanged": [
+      {
+        "path": "prog/apps/api/src/app.module.ts",
+        "sha256": "6c3bdbb62f8bf0901cef2eb6e82cc3c87e7edd2cc911796afefe87c9e089480d",
+        "bytes": 1817
+      },
+      {
+        "path": "prog/apps/api/src/modules/messaging/messaging.module.ts",
+        "sha256": "8abb210172a49d58cb1441f0dbfea12bc7a75c6f3a827847fc289a9f0552f706",
+        "bytes": 15965
+      },
+      {
+        "path": "prog/apps/api/src/modules/messaging/inbound-ingest.providers.ts",
+        "sha256": "ea83dd0455119bb03c13d822f188d071d7cc113ce08946668d5d6fc1ce78a028",
+        "bytes": 2471
+      },
+      {
+        "path": "prog/apps/api/src/modules/messaging/presentation/inbound-ingest.controller.ts",
+        "sha256": "9db53d7c3bbac2c48676a5f27c8217c1539f7e969d268020082b5cbe4c2b4c29",
+        "bytes": 893
+      },
+      {
+        "path": "prog/apps/api/src/modules/messaging/infrastructure/persistence/inbound-ingest.table.ts",
+        "sha256": "d1cee3ce6c2bee9e7863db9b5ea081addbab6317e89e58a69764829a43f6038b",
+        "bytes": 4031
+      },
+      {
+        "path": "prog/apps/api/src/modules/messaging/infrastructure/persistence/dialog-sessions.table.ts",
+        "sha256": "62e37def6610abb1a2f4ea9b3bdff8ba8f16706b7c162a1fbf28ef562204c1c6",
+        "bytes": 3222
+      },
+      {
+        "path": "prog/packages/contracts/src/index.ts",
+        "sha256": "cd8dfcd7ce8147f933f8b6a0972ea132d0043372f7573a931a2d4e69ad223a26",
+        "bytes": 6571
+      },
+      {
+        "path": "prog/packages/contracts/src/messagebox/inbound-ingest.ts",
+        "sha256": "546452d29e280b35860df1aefeb28be2daedc7b2d7244e42aa4a6a71495bbf36",
+        "bytes": 355
+      },
+      {
+        "path": "prog/apps/api/drizzle/meta/_journal.json",
+        "sha256": "d870c0098e652523ad06f75755e8475b200093f2966855f83f2e6e07e3aee9f7",
+        "bytes": 16323
+      }
+    ],
+    "schemaChanges": 0,
+    "migration": {
+      "path": "prog/.cache/messagebox-v4/MB4-020/generated-batch-052_003.json",
+      "sha256": "33dc86dd28383fb6d34fcf07c35e0a475f919e23e9ce41bedff43191190820e8",
+      "bytes": 37211
+    },
+    "ledger": {
+      "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/ledger.txt",
+      "sha256": "2fff7eca3dc3ef11c255b89e327c1951d07533be4774136c6d2dd744704680f1",
+      "bytes": 8856
+    },
+    "entries": 108,
+    "subject": "Текущая сессия единственна по tenant и subject, группа обязательна. Сохранены предикаты ACL, ограничения неизменности, DI, DTO, триггеры и порядок блокировок транзакции."
+  },
+  "matrix": {
+    "status": "PASS",
+    "groups": 14,
+    "checks": 52,
+    "evidence": [
+      {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/quick-q02/checks.jsonl",
+        "sha256": "515d9b5adf410978d26c250671de32f1db96d4dc94d2c8d03f9197e025f4d25c",
+        "bytes": 5230
+      },
+      {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/matrix-m01/checks.jsonl",
+        "sha256": "a8cdbf9ae9859c264f603ffa355a8ef15be56b2380e95e6481242f9837fe5cc2",
+        "bytes": 3132
+      }
+    ],
+    "groupSource": {
+      "path": "prog/apps/api/test/fixtures/inbound-ingest-cases.ts",
+      "sha256": "29fc7c99ae408a66ec94ce70068cac44050e725ac241ddb9503d8212fcaba1c6",
+      "bytes": 2077
+    },
+    "counts": {
+      "inboundInitialCases": 4,
+      "inboundBoundaryCases": 6,
+      "inboundEventCases": 2,
+      "inboundStoryCases": 3,
+      "inboundProviderCases": 3,
+      "inboundExistingCanonicalCases": 2,
+      "inboundNamespaceCases": 1,
+      "inboundRaceCases": 4,
+      "inboundIntegrityCases": 5,
+      "inboundAckFence": 1,
+      "inboundLockOrderCases": 2,
+      "inboundLifecycleCases": 10,
+      "inboundMediaFault": 1,
+      "inboundFaultCases": 8
+    },
+    "method": "14 текущих функций штатной матрицы в двух отдельных Vitest-прогонах на HTTP и PostgreSQL. Отдельная фикстура на функцию. WA story получила профиль текущего адаптера и существующий direct для текста. Непривязанный маршрут story-media проверяет откат и отсутствие ACK. Историческая подпись про отсутствие Media participant больше не описывает причину этого отказа.",
+    "historicalRunner": {
+      "status": "NOT_RUN",
+      "directory": "prog/.cache/messagebox-v4/MB4-048/maximum-page-20261127/",
+      "requiredInput": "Оригинальные admission.json с SHA-256 186e4849527dedc9be20b55a9080cd0a506c4e35a99fb77f6cf31a898b4bcdcc и run.mjs с указанным в нём хешем отсутствуют. Их проверка в штатном spec сохранена.",
+      "prior": {
+        "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-048-maximum-page-20261127.json",
+        "sha256": "11b2f93023ca97de9aca54d320e2fadf6db09a4bc73987899c66c574280dbccb",
+        "bytes": 1269
+      }
+    }
+  },
+  "native": {
+    "inputs": {
+      "path": "prog/.cache/messagebox-v4/MB4-102/native-20261212/handoff.json",
+      "sha256": "cabb19d4c992b1c8a5ce36af4c091c51829dfa1457287d21b2dcd355ba544fcc",
+      "bytes": 49313
+    },
+    "incoming": [
+      "CAP-016:telegram:group:incoming:message.text",
+      "CAP-016:telegram:channel:incoming:message.text",
+      "CAP-017:whatsapp:direct:incoming:message.text",
+      "CAP-017:whatsapp:group:incoming:message.text",
+      "CAP-018:whatsapp:channel:incoming:conversation.envelope",
+      "CAP-039:whatsapp:direct:incoming:message.document",
+      "CAP-039:whatsapp:group:incoming:message.document",
+      "CAP-042:whatsapp:direct:incoming:message.voice",
+      "CAP-042:whatsapp:group:incoming:message.voice",
+      "CAP-045:whatsapp:group:incoming:message.audio",
+      "CAP-048:whatsapp:group:incoming:message.image",
+      "CAP-051:whatsapp:group:incoming:message.video",
+      "CAP-054:whatsapp:group:incoming:message.sticker",
+      "CAP-057:whatsapp:group:incoming:message.poll",
+      "CAP-060:whatsapp:group:incoming:message.contacts",
+      "CAP-063:whatsapp:group:incoming:message.location_static"
+    ],
+    "publishedSDK": {
+      "whatsapp": "mb4-102-whatsapp@sha256:e599fbb46826998d978425729cefa9c405326c1d12c655cf8a6501c39f659281",
+      "telegram": "mb4-102-telegram@sha256:9796814e8b34b4e9633b8bb7184d5182f61180e6d1a6f7f6799d34de91a62ba0",
+      "max": "mb4-120-max@sha256:20133e93c014e604e59a683af0c470400a94c8378032484f70933e7ca0216d4f"
+    },
+    "hashes": {
+      "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/native/upstream.sha256",
+      "sha256": "c027efdcb1e6783cee17e4411c5e6926b2b4bb1c52ee6cc1a258a67bb071dbd9",
+      "bytes": 2247
+    },
+    "providerInputs": [
+      {
+        "path": "prog/docker/providers/telegram-generation/updates.patch",
+        "sha256": "6162233539ba39a29746711e47a951038459e6d00e25a613d1d818a642fc43b0",
+        "bytes": 31048
+      },
+      {
+        "path": "prog/docker/providers/telegram-generation/build.mk",
+        "sha256": "62d1b395b0db1b46b75caac57ba4ac4bb7fd56479c93af6df767fbc124ca2ab5",
+        "bytes": 3571
+      },
+      {
+        "path": "prog/docker/providers/whatsapp-community/gateway.patch",
+        "sha256": "2d557f60e74021786c8b453c66f9fbc396e428bf522a83c2535e38764ea63e4a",
+        "bytes": 5880
+      },
+      {
+        "path": "prog/docker/providers/whatsapp-community/verify/inbound_test.go",
+        "sha256": "cbf52f523a402226eaf48d9fc1858dc423506b6678362f7f1b7c9d073122c840",
+        "bytes": 3151
+      },
+      {
+        "path": "prog/docker/providers/runtime-controller.sh",
+        "sha256": "ff211c6d2c31ee801e60938fe768b9f53749fe1ea6d7a73cbf5ec5d6ec533a46",
+        "bytes": 43063
+      },
+      {
+        "path": "prog/docker/providers/runtime-compose.yaml",
+        "sha256": "3eda7d55f1a72439bacba1cac2ad882939fa1ee67eb17b6b1e17e84442435586",
+        "bytes": 7289
+      }
+    ],
+    "worker": {
+      "path": "prog/.cache/messagebox-v4/MB4-102/native-20261212/tg-build/fixed/worker.py",
+      "sha256": "8aea0c812859cad416d36fb6179148310825640fcb59d860f913f52428d18e6f",
+      "bytes": 62034
+    },
+    "wrapper": {
+      "path": "prog/.cache/messagebox-v4/MB4-102/native-20261212/tg-build/fixed/telegram_creation_order.py",
+      "sha256": "9cfe037c166c777b10ac6d4e4e0e32c62532ea3f416fe801153a9f5129e1fd97",
+      "bytes": 16872
+    },
+    "telegramBase": {
+      "path": "prog/docker/providers/telegram_creation_order.py",
+      "sha256": "0d1e6554accd8b9a9815b4826f051e15053296e40a72ed450df65ecf8435f7dc",
+      "bytes": 16875
+    },
+    "wrapperBuild": "В образе используется результат telegram-generation/updates.patch к закреплённому исходному файлу. Оба хеша worker и wrapper совпали с MB4-102.",
+    "observedSources": {
+      "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/native/n01-acceptance/tg-source.log",
+      "sha256": "331f8c1afe1fc8aeedac8c71362a11c122b6c29327ac9c56397d3d7b12f83db9",
+      "bytes": 197
+    },
+    "whatsappDriver": {
+      "path": "prog/.cache/messagebox-v4/MB4-102/native-20261212/go-work/history-driver",
+      "sha256": "e70ce1fe5c63779059bc49bf2daa5880e7ddf6995b89a8316dbf8124ec18e5e9",
+      "bytes": 37652764
+    },
+    "telegram": {
+      "baseline": {
+        "path": "prog/.cache/messagebox-v4/MB4-102/native-20261212/nv03-acceptance/telegram-result.json",
+        "sha256": "776bfe631b8f636c8953f4e2c6696a6f484103983966702e35d61e86fc50d575",
+        "bytes": 4142
+      },
+      "result": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/native/n01-acceptance/telegram-result.json",
+        "sha256": "6b154f0c865e75e72a4f327e8924a90da5e81446f7d0a205c8a280140b6bc36f",
+        "bytes": 4144
+      },
+      "raw": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/native/n01-acceptance/telegram-raw.json",
+        "sha256": "114acca9ed85506bf7dce39d801dd0de6c06b4cf0f610153276928aab9f38429",
+        "bytes": 6663
+      },
+      "committed": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/native/n01-acceptance/telegram-committed.json",
+        "sha256": "cadc431992b786180760e0200fc0516324d05dc22ccac814086e74a3ef8f7f03",
+        "bytes": 4412
+      },
+      "matchingRows": 7,
+      "missingSender": [
+        {
+          "id": "-613:4",
+          "kind": "group",
+          "author": "unknown",
+          "sender": null
+        },
+        {
+          "id": "-1000000000614:5",
+          "kind": "channel",
+          "author": "unknown",
+          "sender": null
+        }
+      ],
+      "allowed": 200,
+      "foreign": 404,
+      "first": "unknown",
+      "retry": "acknowledged",
+      "revoked": {
+        "exit": {
+          "code": 75,
+          "signal": null
+        },
+        "noMoreRequests": true,
+        "stable": true
+      },
+      "visibleBeforeAck": true,
+      "identicalAfterRetry": true,
+      "sameUnacknowledgedPage": true,
+      "checkpoint": {
+        "first": "qm8oFDhiEiZwDwP8HS03VYgXGjKmWHP1-0f0OkV3I0Q",
+        "second": "ALsWIqj54iZil5frvOsF1UwF4lb5f68yLMnjoJx_OU8",
+        "secondItems": 0,
+        "stableFacts": true
+      },
+      "checkpoints": [
+        {
+          "first": "qm8oFDhiEiZwDwP8HS03VYgXGjKmWHP1-0f0OkV3I0Q",
+          "second": "ALsWIqj54iZil5frvOsF1UwF4lb5f68yLMnjoJx_OU8",
+          "secondItems": 0,
+          "stableFacts": true,
+          "messages": 7,
+          "retry": "acknowledged",
+          "elapsedMs": 3482.4387249999963
+        }
+      ],
+      "counts": {
+        "messages": 7,
+        "events": 7
+      }
+    },
+    "whatsapp": {
+      "baseline": {
+        "path": "prog/.cache/messagebox-v4/MB4-102/native-20261212/nv03-acceptance/whatsapp-result.json",
+        "sha256": "7d80f195b4f2b11478e11c4e71d5d1b140870e2d4b043a3bae4c9f0cbaa1413d",
+        "bytes": 12248
+      },
+      "result": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/native/n01-acceptance/whatsapp-result.json",
+        "sha256": "27b0c7a0866c8bcb958810f2c50f4ac1c1eaf913dffe6a0b1a45c8daf5947294",
+        "bytes": 12254
+      },
+      "raw": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/native/n01-acceptance/whatsapp-raw.json",
+        "sha256": "d7449d55ea762a865290263e19c16c40760a27d78d5cb03999147eb4db024b29",
+        "bytes": 22014
+      },
+      "committed": {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/native/n01-acceptance/whatsapp-committed.json",
+        "sha256": "8e3cd4f3a6fcf78a7301268efeae9d895fc7d5dee0303611cbbc3713b1180c6b",
+        "bytes": 10047
+      },
+      "matchingRows": 18,
+      "missingSender": [
+        {
+          "id": "direct-text",
+          "kind": "direct",
+          "author": "peer",
+          "sender": null
+        },
+        {
+          "id": "direct-document",
+          "kind": "direct",
+          "author": "peer",
+          "sender": null
+        },
+        {
+          "id": "direct-voice",
+          "kind": "direct",
+          "author": "peer",
+          "sender": null
+        },
+        {
+          "id": "channel-envelope",
+          "kind": "channel",
+          "author": "unknown",
+          "sender": null
+        },
+        {
+          "id": "unknown-envelope",
+          "kind": "unknown",
+          "author": "unknown",
+          "sender": null
+        }
+      ],
+      "allowed": 200,
+      "foreign": 404,
+      "first": "unknown",
+      "retry": "acknowledged",
+      "revoked": {
+        "exit": {
+          "code": 75,
+          "signal": null
+        },
+        "noMoreRequests": true,
+        "stable": true
+      },
+      "visibleBeforeAck": true,
+      "identicalAfterRetry": true,
+      "sameUnacknowledgedPage": true,
+      "checkpoint": {
+        "first": "a016ee05d53c23b1b107d1a77d847d5d1babc7411f51f53d",
+        "second": "a016ee05d53c23b1b107d1a77d847d5d1babc7411f51f53d",
+        "secondItems": 0,
+        "stableFacts": true
+      },
+      "checkpoints": [
+        {
+          "first": "e9e5b5a65ab51e6b118066644870d2d7f6787297db1fb5c4",
+          "second": "e9e5b5a65ab51e6b118066644870d2d7f6787297db1fb5c4",
+          "secondItems": 0,
+          "stableFacts": true,
+          "messages": 4,
+          "retry": "acknowledged",
+          "elapsedMs": 3368.3264809999964
+        },
+        {
+          "first": "081e6b3ed3e1b5c63e2fed79842f646db3ddad93cd2a41f7",
+          "second": "081e6b3ed3e1b5c63e2fed79842f646db3ddad93cd2a41f7",
+          "secondItems": 0,
+          "stableFacts": true,
+          "messages": 8,
+          "retry": "acknowledged",
+          "elapsedMs": 2548.8445839999986
+        },
+        {
+          "first": "cb052685f1278454f7408e6e1ed005e70e229c93d5f32968",
+          "second": "cb052685f1278454f7408e6e1ed005e70e229c93d5f32968",
+          "secondItems": 0,
+          "stableFacts": true,
+          "messages": 12,
+          "retry": "acknowledged",
+          "elapsedMs": 2987.3019419999982
+        },
+        {
+          "first": "73a29f4fa6613cf8f6af4e14b74ee14f249794a94db33f0f",
+          "second": "73a29f4fa6613cf8f6af4e14b74ee14f249794a94db33f0f",
+          "secondItems": 0,
+          "stableFacts": true,
+          "messages": 16,
+          "retry": "acknowledged",
+          "elapsedMs": 1743.660100000001
+        },
+        {
+          "first": "a016ee05d53c23b1b107d1a77d847d5d1babc7411f51f53d",
+          "second": "a016ee05d53c23b1b107d1a77d847d5d1babc7411f51f53d",
+          "secondItems": 0,
+          "stableFacts": true,
+          "messages": 18,
+          "retry": "acknowledged",
+          "elapsedMs": 1858.3354000000036
+        }
+      ],
+      "counts": {
+        "messages": 18,
+        "events": 18
+      }
+    }
+  },
+  "postDeletion": {
+    "status": "PASS",
+    "providerScenarios": 22,
+    "historyScenarios": 4,
+    "decision": {
+      "max-delayed": {
+        "status": "PASS",
+        "firstReply": 409,
+        "canonicalAfter": 0
+      },
+      "max-gap": {
+        "status": "PASS",
+        "firstReply": 409,
+        "canonicalAfter": 0
+      },
+      "max-reconnect": {
+        "status": "PASS",
+        "firstReply": 409,
+        "canonicalAfter": 0
+      },
+      "max-replay": {
+        "status": "PASS",
+        "firstReply": 409,
+        "canonicalAfter": 0
+      },
+      "telegram-delayed": {
+        "status": "PASS",
+        "firstReply": 409,
+        "canonicalAfter": 0
+      },
+      "telegram-difference": {
+        "status": "PASS",
+        "firstReply": 409,
+        "canonicalAfter": 0
+      },
+      "telegram-gap": {
+        "status": "PASS",
+        "firstReply": 409,
+        "canonicalAfter": 0
+      },
+      "telegram-overlap": {
+        "status": "PASS",
+        "firstReply": 409,
+        "canonicalAfter": 0
+      },
+      "telegram-pending": {
+        "status": "PASS",
+        "firstReply": 409,
+        "canonicalAfter": 0
+      },
+      "telegram-positive": {
+        "status": "PASS",
+        "firstReply": 201,
+        "canonicalAfter": 1
+      },
+      "telegram-reconnect": {
+        "status": "PASS",
+        "firstReply": 409,
+        "canonicalAfter": 0
+      },
+      "telegram-reopened": {
+        "status": "PASS",
+        "firstReply": 409,
+        "canonicalAfter": 0
+      },
+      "telegram-replay": {
+        "status": "PASS",
+        "firstReply": 409,
+        "canonicalAfter": 0
+      },
+      "telegram-rollback": {
+        "status": "PASS",
+        "firstReply": 409,
+        "canonicalAfter": 0
+      },
+      "telegram-rotate": {
+        "status": "PASS",
+        "firstReply": 409,
+        "canonicalAfter": 0
+      },
+      "telegram-unresolved": {
+        "status": "PASS",
+        "firstReply": 409,
+        "canonicalAfter": 0
+      },
+      "telegram-window": {
+        "status": "PASS",
+        "firstReply": 409,
+        "canonicalAfter": 0
+      },
+      "whatsapp-delayed": {
+        "status": "PASS",
+        "firstReply": 409,
+        "canonicalAfter": 0
+      },
+      "whatsapp-direct": {
+        "status": "PASS",
+        "firstReply": null,
+        "canonicalAfter": 0
+      },
+      "whatsapp-gap": {
+        "status": "PASS",
+        "firstReply": 409,
+        "canonicalAfter": 0
+      },
+      "whatsapp-reconnect": {
+        "status": "PASS",
+        "firstReply": 409,
+        "canonicalAfter": 0
+      },
+      "whatsapp-replay": {
+        "status": "PASS",
+        "firstReply": 409,
+        "canonicalAfter": 0
+      }
+    },
+    "history": {
+      "max-history": {
+        "status": 409,
+        "unchanged": true,
+        "items": 1,
+        "ack": 5
+      },
+      "telegram-history": {
+        "status": 409,
+        "unchanged": true,
+        "items": 3,
+        "ack": 1
+      },
+      "telegram-resumed": {
+        "status": 409,
+        "unchanged": true,
+        "items": 3,
+        "ack": 2
+      },
+      "whatsapp-history": {
+        "status": 409,
+        "unchanged": true,
+        "items": 3,
+        "ack": 1
+      }
+    },
+    "telegram": {
+      "droppedAck": "unknown",
+      "recovery": "acknowledged",
+      "durableRows": 1,
+      "noDuplicate": true,
+      "nextPurgeOldPage": 409,
+      "rollbackRetry": 201,
+      "revocationDenied": true
+    },
+    "d13": [
+      {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/participants-p01/lost.json",
+        "sha256": "1b27d1d95c5f4b3260b867d1763cb361959f835e348e0b2a9cd06cc034d640c8",
+        "bytes": 17509
+      },
+      {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/participants-p01/rollback.json",
+        "sha256": "750298ab46327bae68f4fdc1341c17e3751e46931eadad76df335e1cbaec5227",
+        "bytes": 6464
+      },
+      {
+        "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/current/participants-p01/archive.json",
+        "sha256": "ddddb2672d3581f812fa13fb55a9b5bd125610e9cfd4480059266f2dd3ea39b9",
+        "bytes": 6511
+      }
+    ]
+  },
+  "check": {
+    "status": "PASS",
+    "exitCode": 0,
+    "log": {
+      "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/check.log",
+      "sha256": "6680310044be0926a51a1c458a0e0740e7555b3874811d6191ee845876714e59",
+      "bytes": 1437
+    },
+    "details": "Сборка contracts/API с кодом 0. Отдельный ESLint и tsc для тестов после правки имени прошли. make check на рабочем дереве проверил typecheck и lint. Предупреждение Compose о ранее существовавших fixture-контейнерах сохранено."
+  },
+  "recoveredAttempts": [
+    "Добавлена точка монтирования временного каталога для Prettier.",
+    "Исправлено нарушающее naming-convention имя в новой фикстуре. Проверены итоговые байты.",
+    "Исправлено разрешение reflect-metadata в изолированном тесте.",
+    "Для MB4-102 ограничен выбор соответствующими incoming и до запуска исправлен двойной префикс пути к собственной копии среды. Отдельно проверены оба хеша скриптов и состав матрицы."
+  ],
+  "handoff": {
+    "to": "MB4-043",
+    "status": "PASS",
+    "artifact": {
+      "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/handoff-MB4-043.json",
+      "sha256": "011ea34054ba2130cad98d932203aca7684de274c2bbad91306084fac9a9fddc",
+      "bytes": 32482
+    },
+    "comparison": {
+      "path": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/comparison.json",
+      "sha256": "e7a3c11a84292aa9daf4868fe99efe817adc1c9ffcd5cf9fc1d1b01ae69a0829",
+      "bytes": 16866
+    },
+    "consumers": [
+      "MB4-049",
+      "MB4-050",
+      "MB4-051",
+      "MB4-053",
+      "MB4-056",
+      "MB4-090",
+      "MB4-092",
+      "MB4-101",
+      "MB4-107"
+    ],
+    "contract": "Существующие consumer, checkpoint и ACK. Новые live-сообщения с зафиксированной группой и автором. Контракты передачи прежние.",
+    "coordinator": "Запись решения, общая память, реестр, выдача и закрытие терминала у координатора. Повторное ревью не требуется."
+  },
+  "limitations": [
+    "Исторический запуск через maximum-page-20261127 недоступен. Все 52 текущих проверки выполнены напрямую в 14 группах, подробности и точный вход для старого способа в matrix.historicalRunner.",
+    "Правка применяется при записи и не переписывает старые строки. Для MAX и WhatsApp после purge недоказанное первичное создание остаётся закрытым по MB4-125. Нужна авторитетная позиция создания относительно среза в той же эпохе. Для Telegram проверен положительный случай.",
+    "Проверка I11 в границах серверных данных и доступа. Браузерное поведение у потребителя. Live и действия на проде оставлены владельцу."
+  ],
+  "remainingLocalBlockers": [],
+  "live": "NOT_RUN",
+  "liveChecks": "NOT_RUN",
+  "deferredToOwner": [
+    "Live provider traffic и проверки на проде"
+  ],
+  "production": false,
+  "externalActions": false,
+  "deployment": false,
+  "cutover": false,
+  "gitCommit": false,
+  "push": false,
+  "sharedMemoryChanged": false,
+  "registryChanged": false,
+  "receiptPath": "prog/.cache/messagebox-v4/MB4-048/dr09-20261212/receipt.json",
+  "recordedAt": "2026-12-12T14:39:03.497282+00:00"
+}

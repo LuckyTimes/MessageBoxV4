@@ -79,7 +79,7 @@ export class MediaDeliveryAuthority {
     target: DeliveryTarget,
   ): Promise<MediaDeliveryState> {
     const context = await this.access.resolveCurrentContext(scope, { kind: 'local_cookie', proof });
-    const checked = await this.reads.authorizeDelivery(scope, context, target);
+    const checked = await this.reads.authorizeDelivery(scope, context, target, target.attachmentId);
     const state = await this.media.describe(scope, checked.authority, target.attachmentId);
     await this.reads.revalidateDelivery(scope, checked);
     return state;

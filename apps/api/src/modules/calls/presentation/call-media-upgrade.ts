@@ -9,7 +9,6 @@ import type { Duplex } from 'node:stream';
 import {
   BadRequestException,
   Injectable,
-  UnauthorizedException,
   type OnApplicationBootstrap,
   type OnModuleDestroy,
 } from '@nestjs/common';
@@ -37,6 +36,7 @@ const singletonHeaders = [
   'sec-websocket-version',
   'sec-websocket-protocol',
   'cookie',
+  'x-messagebox-scope-revision',
 ] as const;
 
 @Injectable()
@@ -110,10 +110,10 @@ export class CallMediaUpgradeListener implements OnApplicationBootstrap, OnModul
     this.pending += 1;
     try {
       const { callId, ticket, embed } = parseUpgrade(request, head);
-      if (embed) throw new UnauthorizedException();
       await this.media.upgrade({
         callId,
         ticket,
+        embed,
         headers: callMediaHeaders(request),
         signal,
         accept: () => {

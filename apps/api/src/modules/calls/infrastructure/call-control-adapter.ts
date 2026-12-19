@@ -1,25 +1,33 @@
-import { createHash } from 'node:crypto';
+import { callAuthorityStamp } from './account-bound-calls.js';
+import { resolveCallChannel } from './call-iframe-authority.js';
 import { Inject, Injectable } from '@nestjs/common';
-import { and, eq, notInArray } from 'drizzle-orm';
-import { AccessFacade, AccessReadFacade, type CheckedAccessReadPlan } from '#modules/access';
-import { ChannelConsentFacade } from '#modules/messaging';
+import { and, desc, eq, notInArray, sql } from 'drizzle-orm';
+import {
+  AccessFacade,
+  AccessReadFacade,
+  type SessionResourceAuthorityFacade,
+  type SendEligibilityFacade,
+} from '#modules/access';
+import type { ChannelConsentFacade, MessageResourceReferencesFacade } from '#modules/messaging';
 import { ConnectionFacade } from '#modules/connections';
 import { DATABASE, TenantDatabase } from '#platform/database/transaction';
 import { TransactionRunner } from '#platform/database/transaction-runner';
 import type { TransactionScope } from '#platform/database/transaction-scope';
 import {
   CallAuthority,
+  currentSelection,
+  isViewQuery,
+  callReader,
   CallStore,
-  CallProvider,
   CallMediaReadiness,
   CallClock,
-  type CallCommand,
+  type CallAuthorityRequest,
+  type CallListContext,
   type CurrentCallAuthority,
   type CallCommandReceipt,
 } from '../application/call-control-ports.js';
 import {
   CallDeniedError,
-  CallUnavailableError,
   sameCallOwner,
   type CallOwner,
   type CallRecord,
@@ -29,12 +37,21 @@ import { sameCallMediaBinding, bindCallMedia } from '../domain/call-media.js';
 import { ManagedCallMediaTransport } from './managed-call-media-transport.js';
 import { liveCalls, callCommands } from './persistence/call-control.table.js';
 
+type Selection = ReturnType<typeof currentSelection>;
+
+type CallDialogAccess = Readonly<{
+  channels: ChannelConsentFacade;
+  references: MessageResourceReferencesFacade;
+  sessions: SessionResourceAuthorityFacade;
+  eligibility: SendEligibilityFacade;
+}>;
+
 @Injectable()
 export class CurrentCallAuthorityAdapter extends CallAuthority {
   constructor(
     private readonly access: AccessFacade,
     private readonly reads: AccessReadFacade,
-    private readonly channels: ChannelConsentFacade,
+    private readonly dialogs: CallDialogAccess,
     private readonly connections: ConnectionFacade,
   ) {
     super();
@@ -42,45 +59,74 @@ export class CurrentCallAuthorityAdapter extends CallAuthority {
   async require(
     scope: TransactionScope,
     proof: unknown,
-    input: Readonly<{
-      command: CallCommand;
-      loginSessionHash: string;
-    }>,
+    request: CallAuthorityRequest,
   ): Promise<CurrentCallAuthority> {
-    const command = input.command;
-    const context = await this.access.resolveCurrentContext(scope, { kind: 'local_cookie', proof });
-    const plan = await this.reads.create(scope, context);
-    const checked = await this.reads.revalidate(scope, plan);
-    await this.channels.requireCurrent(scope, context, {
-      subjectId: command.subject_id,
-      conversationId: command.conversation_id,
-      accountId: command.account_id,
-      expectedSessionId: command.session_id,
-      expectedAssignmentVersion: command.expected_assignment_version,
-      expectedGeneration: command.dialog_generation,
-      ...(command.consent_id === undefined ? {} : { consentId: command.consent_id }),
-      ...(command.consent_version === undefined ? {} : { consentVersion: command.consent_version }),
-    });
+    const { command, loginSessionHash, authKind = 'local_cookie', purpose } = request;
+    const { context, plan } = await this.readPlan(scope, proof, authKind);
+    const selection = currentSelection(command);
     const account = await this.connections.findCurrent(scope, command.account_id);
-    if (!account || account.archived || !account.enabled || account.nativeConnected !== true)
-      throw new CallDeniedError();
-    const current = await this.reads.revalidate(scope, plan);
-    const authorityStamp = stamp(current, account.configVersion);
+    if (!account || account.archived || !account.enabled) throw new CallDeniedError();
+    const nativeDisconnected = account.nativeConnected !== true;
+    let reader;
+    if (nativeDisconnected) {
+      if (purpose !== 'query' || account.provider !== 'max') throw new CallDeniedError();
+      const dialog = await this.currentDialog(scope, plan, selection);
+      if (!dialog.responsible) throw new CallDeniedError();
+    } else if (isViewQuery(request)) {
+      const dialog = await this.currentDialog(scope, plan, selection);
+      reader = await callReader(scope, context, this.dialogs, { selection, ...dialog });
+    }
+    const { current, callPeer, confirmBound } = await resolveCallChannel(scope, request, {
+      context,
+      plan,
+      channels: this.dialogs.channels,
+      reads: this.reads,
+      nativeDisconnected,
+      reader,
+    });
     return Object.freeze({
       provider: account.provider,
+      readPlan: plan,
+      nativeDisconnected,
+      reader,
+      confirmBound,
+      callPeer,
       owner: Object.freeze({
-        tenantId: checked.tenantId,
-        actorId: checked.actorUserId,
-        authKind: 'local_cookie',
-        loginSessionHash: input.loginSessionHash,
+        tenantId: current.tenantId,
+        actorId: current.actorUserId,
+        authKind,
+        loginSessionHash,
         clientInstanceId: command.client_instance_id,
-        authorityStamp,
+        authorityStamp: callAuthorityStamp(current, account.configVersion),
         sessionId: command.session_id,
         assignmentVersion: command.expected_assignment_version,
         dialogGeneration: command.dialog_generation,
         accountGeneration: account.accountGeneration,
       }),
     });
+  }
+
+  private async readPlan(scope: TransactionScope, proof: unknown, authKind: CallOwner['authKind']) {
+    const context = await this.access.resolveCurrentContext(scope, { kind: authKind, proof });
+    const plan = await this.reads.create(scope, context);
+    await this.reads.revalidate(scope, plan);
+    return { context, plan };
+  }
+  private async currentDialog(scope: TransactionScope, plan: object, selection: Selection) {
+    const reference = await this.dialogs.references.load(scope, plan, {
+      subjectId: selection.subjectId,
+      messageId: null,
+      expectedGeneration: selection.expectedGeneration,
+    });
+    const current = await this.dialogs.references.revalidate(scope, reference);
+    const resource = this.dialogs.sessions.currentSendResource(scope, current.sessionResource);
+    if (
+      current.activeSessionId !== selection.expectedSessionId ||
+      current.assignmentVersion !== selection.expectedAssignmentVersion ||
+      !resource.conversationAccountIds.includes(selection.accountId)
+    )
+      throw new CallDeniedError();
+    return { reference, responsible: current.activeOwnerUserId === current.actorUserId };
   }
 }
 @Injectable()
@@ -193,28 +239,25 @@ export class PostgresCallStore extends CallStore {
       .insert(callCommands)
       .values({ ...input, tenantId: scope.tenantId });
   }
-  async list(scope: TransactionScope, accountId: string): Promise<readonly CallRecord[]> {
+  async list(scope: TransactionScope, context: CallListContext): Promise<readonly CallRecord[]> {
+    const { account_id: accountId, include_call_views: views } = context;
     this.accountLock(scope, accountId);
     const rows = await this.connection(scope)
       .select({ record: liveCalls.record })
       .from(liveCalls)
-      .where(and(eq(liveCalls.tenantId, scope.tenantId), eq(liveCalls.accountId, accountId)))
-      .orderBy(liveCalls.createdAt, liveCalls.id)
+      .where(
+        and(
+          eq(liveCalls.tenantId, scope.tenantId),
+          eq(liveCalls.accountId, accountId),
+          views ? eq(liveCalls.subjectId, context.subject_id) : undefined,
+          views
+            ? sql`${liveCalls.record}->>'conversationId' = ${context.conversation_id}`
+            : undefined,
+        ),
+      )
+      .orderBy(views ? desc(liveCalls.createdAt) : liveCalls.createdAt, liveCalls.id)
       .limit(100);
     return rows.map((row) => row.record);
-  }
-}
-/** Native call dispatch must be supplied by the Connections owner; absence cannot mean support. */
-@Injectable()
-export class UnboundCallProvider extends CallProvider {
-  observe(): never {
-    throw new CallUnavailableError();
-  }
-  control(): never {
-    throw new CallUnavailableError();
-  }
-  reconcile(): never {
-    throw new CallUnavailableError();
   }
 }
 @Injectable()
@@ -253,20 +296,4 @@ export class SystemCallClock extends CallClock {
   now(): number {
     return Date.now();
   }
-}
-
-function stamp(current: CheckedAccessReadPlan, accountConfig: number): string {
-  return createHash('sha256')
-    .update(
-      JSON.stringify({
-        lifecycle: current.lifecycleRevision,
-        membership: String(current.membershipRevision),
-        credential: String(current.credentialRevision),
-        auth: String(current.authRevision),
-        access: current.accessRevision,
-        config: current.configVersion,
-        account: accountConfig,
-      }),
-    )
-    .digest('hex');
 }

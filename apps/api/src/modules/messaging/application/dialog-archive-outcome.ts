@@ -1,6 +1,9 @@
 import { Injectable } from '@nestjs/common';
 import { TransactionRunner } from '#platform/database/transaction-runner';
-import { DeletionResourceUnavailableError, type ArchiveResponse } from '../domain/dialog-delete.js';
+import {
+  DeletionResourceUnavailableError,
+  type DeletionResponse,
+} from '../domain/dialog-delete.js';
 import {
   archiveCommandLocks,
   DeletionPreviewAuthority,
@@ -17,7 +20,7 @@ export class DialogArchiveOutcome {
     private readonly transactions: TransactionRunner,
   ) {}
 
-  async execute(proof: object, id: string, key: string): Promise<ArchiveResponse> {
+  async execute(proof: object, id: string, key: string): Promise<DeletionResponse> {
     const subjectId = id.toLowerCase();
     const binding = this.authority.resolve(proof);
     const { tenantId } = binding;
@@ -30,18 +33,18 @@ export class DialogArchiveOutcome {
         locks: archiveCommandLocks(binding, subjectId, key, discovered),
       },
       async (scope) => {
-        const authority = await this.authority.authorize(scope, proof);
+        const authority = await this.authority.authorize(scope, proof, subjectId);
         const current = await this.sessions.load(scope, subjectId);
         if (current === null) throw new DeletionResourceUnavailableError();
         const actorUserId = await this.authority.authorizeSubject(scope, authority, current);
         await this.snapshots.find(scope, subjectId, discovered);
         const saved = await this.sessions.find(scope, { tenantId, actorUserId, clientKey: key });
         if (
-          saved?.operation !== 'archive' ||
-          saved.subjectId !== subjectId ||
-          saved.resultId !== subjectId ||
-          saved.result.kind !== 'archive' ||
-          saved.result.subjectId !== subjectId
+          saved?.subjectId !== subjectId ||
+          (saved.result.kind !== 'archive' && saved.result.kind !== 'purge') ||
+          saved.result.kind !== saved.operation ||
+          saved.result.subjectId !== subjectId ||
+          saved.resultId !== (saved.result.kind === 'purge' ? saved.result.boundaryId : subjectId)
         )
           throw new DeletionResourceUnavailableError();
         await this.authority.authorizeSubject(scope, authority, current);

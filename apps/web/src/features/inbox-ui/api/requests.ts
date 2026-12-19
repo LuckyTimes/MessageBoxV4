@@ -6,6 +6,7 @@ import {
   MessageBoxProviderAccountCatalogResponse,
 } from '@app/contracts';
 import type {
+  MessageBoxCabinetExchangeResponse,
   MessageBoxDialogResponse,
   MessageBoxLocalSessionResponse,
   MessageBoxProviderAccountResponse,
@@ -14,9 +15,17 @@ import { HttpFailure, requestJson } from '#shared/api';
 import type { AccessScope } from '#shared/api';
 import { z } from 'zod';
 
+type InboxScope = AccessScope & {
+  role?: MessageBoxCurrentAccessResponse['role'];
+  contactsOnly?: boolean;
+  acceptRows?: (items: readonly MessageBoxDialogResponse[], append: boolean) => void;
+};
+type Principal =
+  | Extract<MessageBoxLocalSessionResponse, { state: 'authenticated' }>['principal']
+  | z.infer<typeof MessageBoxCabinetExchangeResponse>['principal'];
 export type InboxAccess = Readonly<{
-  scope: AccessScope;
-  principal: Extract<MessageBoxLocalSessionResponse, { state: 'authenticated' }>['principal'];
+  scope: InboxScope;
+  principal: Pick<Principal, keyof Principal>;
 }>;
 
 export type InboxFilters = Readonly<{
@@ -32,23 +41,37 @@ type InboxCatalog = Readonly<{
   accounts: readonly MessageBoxProviderAccountResponse[];
 }>;
 
-const credentials = { mode: 'local' } as const;
-
-export function getInboxClassification(
-  scope: AccessScope,
-  signal: AbortSignal,
-): Promise<MessageBoxCurrentAccessResponse> {
-  return requestJson({
-    endpoint: '/v1/access/current',
-    schema: MessageBoxCurrentAccessResponse,
-    scope,
-    credentials,
-    signal,
-  });
+function lifetime(scope: AccessScope, signal: AbortSignal) {
+  return scope.cabinet ? AbortSignal.any([signal, AbortSignal.timeout(15000)]) : signal;
 }
 
-export function listDialogs(
-  scope: AccessScope,
+function credentials(scope: AccessScope) {
+  return scope.cabinet?.credentials() ?? ({ mode: 'local' } as const);
+}
+
+export async function getInboxClassification(
+  scope: InboxScope,
+  signal: AbortSignal,
+): Promise<MessageBoxCurrentAccessResponse> {
+  const access = await requestJson({
+    endpoint: scope.cabinet ? '/v1/cabinet-sso/current' : '/v1/access/current',
+    schema: MessageBoxCurrentAccessResponse,
+    scope,
+    credentials: credentials(scope),
+    signal: lifetime(scope, signal),
+  });
+  if (
+    scope.cabinet &&
+    (scope.cabinet.revision !== access.accessRevision || scope.role !== access.role)
+  ) {
+    scope.cabinet.revoke();
+    throw new HttpFailure('closed');
+  }
+  return access;
+}
+
+export async function listDialogs(
+  scope: InboxScope,
   filters: InboxFilters,
   cursor: string | null,
   signal: AbortSignal,
@@ -64,13 +87,19 @@ export function listDialogs(
   if (input.group_ids.length) params.set('group_ids', input.group_ids.join(','));
   if (input.account_id !== undefined) params.set('account_id', input.account_id);
   if (input.cursor !== undefined) params.set('cursor', input.cursor);
-  return requestJson({
+  const page = await requestJson({
     endpoint: '/v1/subjects?' + params.toString(),
     schema: MessageBoxDialogListResponse,
     scope,
-    credentials,
-    signal,
+    credentials: credentials(scope),
+    signal: lifetime(scope, signal),
   });
+  signal.throwIfAborted();
+  const items = scope.contactsOnly
+    ? page.items.filter((row) => row.kind === 'contact')
+    : page.items;
+  scope.acceptRows?.(items, cursor !== null);
+  return { ...page, items };
 }
 
 async function listAccounts(
@@ -87,8 +116,8 @@ async function listAccounts(
       endpoint: '/v1/provider-accounts?' + params.toString(),
       schema: MessageBoxProviderAccountCatalogResponse,
       scope,
-      credentials,
-      signal,
+      credentials: credentials(scope),
+      signal: lifetime(scope, signal),
     });
     accounts.push(...page.accounts);
     if (page.accounts.length < limit) return accounts;
@@ -107,8 +136,8 @@ export async function getInboxCatalog(
       endpoint: '/v1/groups',
       schema: z.array(MessageBoxGroupResponse),
       scope,
-      credentials,
-      signal,
+      credentials: credentials(scope),
+      signal: lifetime(scope, signal),
     }),
     listAccounts(scope, signal),
   ]);

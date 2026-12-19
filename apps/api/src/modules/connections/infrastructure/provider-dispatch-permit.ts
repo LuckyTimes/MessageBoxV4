@@ -1,5 +1,6 @@
+import { CabinetSsoFacade } from '#modules/integrations';
 import { randomUUID } from 'node:crypto';
-import { Injectable } from '@nestjs/common';
+import { Inject, Injectable } from '@nestjs/common';
 import { LocalAuthenticationFacade } from '#modules/identity';
 import { TransactionRunner, type TransactionRequest } from '#platform/database/transaction-runner';
 import type { SessionLockHandle } from '#platform/database/transaction-scope';
@@ -19,6 +20,7 @@ type Eligibility =
   | Readonly<{ state: 'no_pending' | 'superseded' }>;
 @Injectable()
 export class ProviderDispatchPermits {
+  @Inject(CabinetSsoFacade) private readonly cabinet: CabinetSsoFacade | null = null;
   private readonly entries = new WeakMap<
     object,
     Readonly<{
@@ -68,7 +70,9 @@ export class ProviderDispatchPermits {
     return { snapshot: entry.snapshot, selectionVersion: entry.selectionVersion };
   }
   private current(handle: SessionLockHandle, input: StopAdmission, proof: object) {
-    const authority = this.authentication.resolve(proof);
+    const authority = this.cabinet?.owns(proof)
+      ? this.cabinet.resolve(proof)
+      : this.authentication.resolve(proof);
     const request: TransactionRequest = {
       admission: proof,
       operationId: randomUUID(),

@@ -1,7 +1,10 @@
 import { createHash } from 'node:crypto';
 import { Injectable, type OnModuleInit } from '@nestjs/common';
 import { AttachmentsFacade } from '#modules/media';
-import { LocalMutationSessionFacade, type LocalMutationHeaders } from '#modules/identity';
+import {
+  PrivateDeliveryCredentials,
+  type PrivateDeliveryMutationHeaders,
+} from './private-delivery-credentials.js';
 import { AccessFacade } from '#modules/access';
 import {
   ProviderOperationRegistration,
@@ -196,13 +199,13 @@ export class OutgoingOperationProducer implements ProviderOperationProducer, OnM
 @Injectable()
 export class OutgoingOperationPreparation {
   constructor(
-    private readonly mutations: LocalMutationSessionFacade,
+    private readonly credentials: PrivateDeliveryCredentials,
     private readonly transactions: TransactionRunner,
     private readonly attachments: OutgoingAttachmentPlanning,
     private readonly producer: OutgoingOperationProducer,
   ) {}
   discover(
-    headers: LocalMutationHeaders,
+    headers: PrivateDeliveryMutationHeaders,
     staged: OutgoingExecution,
   ): Promise<OutgoingAttachmentLockPlan> {
     return this.attachments.discover(headers, staged);
@@ -216,7 +219,7 @@ export class OutgoingOperationPreparation {
     };
   }
   async operation(
-    headers: LocalMutationHeaders,
+    headers: PrivateDeliveryMutationHeaders,
     staged: OutgoingExecution,
   ): Promise<AttachmentOperation | undefined> {
     return this.withProof(headers, (proof) =>
@@ -226,15 +229,10 @@ export class OutgoingOperationPreparation {
     );
   }
   async withProof<T>(
-    headers: LocalMutationHeaders,
+    headers: PrivateDeliveryMutationHeaders,
     work: (proof: object) => Promise<T>,
   ): Promise<T> {
-    const intent = await this.mutations.prepare(headers);
-    try {
-      return await work(this.mutations.proof(intent));
-    } finally {
-      this.mutations.finish(intent);
-    }
+    return this.credentials.mutate(headers, ({ proof }) => work(proof));
   }
 }
 @Injectable()
@@ -246,13 +244,13 @@ export class OutgoingOperationCapabilities {
     private readonly producer: OutgoingOperationProducer,
   ) {}
   discover(
-    headers: LocalMutationHeaders,
+    headers: PrivateDeliveryMutationHeaders,
     staged: OutgoingExecution,
   ): Promise<OutgoingAttachmentLockPlan> {
     return this.preparations.discover(headers, staged);
   }
   async observe(
-    headers: LocalMutationHeaders,
+    headers: PrivateDeliveryMutationHeaders,
     acceptingProof: unknown,
     staged: OutgoingExecution,
   ): Promise<OutgoingOperationObservation | undefined> {

@@ -1,0 +1,166 @@
+{
+  "task": "MB4-066",
+  "stage": "Разрешение конфликтов транспорта и синтетического стенда",
+  "recordedAt": "2026-12-12T12:00:05.019159+00:00",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "author": "Координатор, техническое решение в делегированной области",
+  "authority": {
+    "path": "prog/memory/plans/0067-messagebox-v4/execution-run/admissions/owner-astra-five-synthetic-20261212.json",
+    "sha256": "b55e713590fba0d4b1fb7f2ae2672161c3941a85d49cb29cd813743ab0a69f2d"
+  },
+  "status": "SYNTHETIC_HANDOFF",
+  "scope": "После поступления обновлённых результатов MB4-057 и MB4-064 требуется закрыть оставшиеся 17 из 19 критериев по исходной матрице. Зафиксировать вклад конкретной причины в ошибки HTTP и TRANSACTION_BUSY в окне раздельной проверки. Выделить локальные ресурсы одного теста, исключить пересечение данных и параллельный тяжёлый прогон. Не менять сроки продукта. В details.writeCandidates выделено окно точного подключения advanced-regressions.spec.ts к существующему механизму выбора одного теста, сохранить ограничения на прочие файлы. Проверить выдачу и чтение вложений, в том числе две копии MAX echo, restart, отзыв, Voice, открытие доказанного community и историю после ACK. Для завершения использовать опубликованные результаты журнала, WSS, синтетического аудио, шлюза и интерфейса. Результаты всех прежних отказов сохранить. При отказах сверять сборку, состояние продукта, БД и срок билета до повторного запуска. Дублирование неуспешной попытки с теми же условиями исключено.",
+  "priorTask": {
+    "path": "prog/memory/plans/0067-messagebox-v4/tasks/MB4-066.md",
+    "sha256": "d40d50c585659c00cac6807de46a0f6c6f5852c7a9320a732e3300ebbffd9bdb"
+  },
+  "receiptInputs": [
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-066-orca-20261212-aa1207dbb7df.json",
+      "sha256": "aa1207dbb7df0d9f2cc162156563dd267584da64b786cb0cf6cef2a1f8d037bb"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/admissions/MB4-057-assigned-inputs-20261212.json",
+      "sha256": "ce06deb04c805e2c3cd0ddab0e3d845b07c1b0e1747a24e58d229d92bffbcfcd"
+    }
+  ],
+  "currentInputs": [
+    {
+      "path": "prog/apps/api/test/acceptance/advanced-regressions.spec.ts",
+      "sha256": "d72797ac80093121fcc0a273867f8bb80e1eb5871ef360ceb8310e41d5deb18c"
+    },
+    {
+      "path": "prog/docs/acceptance/advanced-regressions.md",
+      "sha256": "8607f53d18c3ca3f25e6e412bef580e6b2892ba1c818f214e13531c464fb3451"
+    },
+    {
+      "path": "prog/docs/acceptance/advanced-regressions-evidence.json",
+      "sha256": "ccffd046f3b74a4faf5810146ce30e73aaf92889e02b15b72cfb0d0f2df00c1a"
+    },
+    {
+      "path": "prog/apps/api/vitest.config.ts",
+      "sha256": "60e7721fee75fc23206b6d414e3bba2606347ccff8d8b846e1d66e3e1f8ddc36"
+    },
+    {
+      "path": "prog/docker/verification/messagebox-result.mjs",
+      "sha256": "322f9bcc27a6c234dd8f10b6bc31314f3de125752a85ce02f92b8993d280e5c1"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/admissions/owner-done-local-timing-20261212.json",
+      "sha256": "08b3247b5a908f0166eadc13dc89eefd953880d7d880979fcc882e0569206dff"
+    }
+  ],
+  "waitingFor": [
+    "MB4-057",
+    "MB4-064"
+  ],
+  "live": false,
+  "details": {
+    "writeCandidates": [
+      "prog/apps/api/vitest.config.ts",
+      "prog/docker/verification/messagebox-result.mjs"
+    ],
+    "priorFailureEvidence": {
+      "path": "execution-run/results/MB4-066-orca-20261212-aa1207dbb7df.json",
+      "sha256": "aa1207dbb7df0d9f2cc162156563dd267584da64b786cb0cf6cef2a1f8d037bb"
+    },
+    "observations": [
+      "На повторной сборке 4/4 HTTP-теста загрузки не прошли из-за 503. В стандартном списке MB4-021 файл отсутствует. Применён точный частный выбор в копии фикстуры.",
+      "Сравнение старой ревизии для story/avatar остановилось на подготовке контекста. У группы 409 TRANSACTION_BUSY. Компонентный снимок не заменяет HTTP.",
+      "В истории Telegram три отказа на первом чтении после ACK. В гонке WSS второй upgrade получил 409 вместо 404. Стандартные положительные профили и сквозной PCM не подтверждены.",
+      "Открыты MAX echo с двумя сохранёнными байтовыми копиями, durable restart и сетевая политика загрузки. Устройства, живые провайдеры и нативное видео не проверялись.",
+      "Новые проверки доступны только в текущем рабочем каталоге и его локальном кэше. Статус FAIL относится к проверенному сценарию. Первопричина нестабильности не установлена."
+    ],
+    "owners": {
+      "MB4-048": [
+        "QA-015"
+      ],
+      "MB4-051": [
+        "BE-029",
+        "QA-016"
+      ],
+      "MB4-058": [
+        "QA-011",
+        "QA-015"
+      ],
+      "MB4-059": [
+        "BE-029",
+        "QA-011",
+        "QA-014",
+        "QA-015",
+        "QA-016",
+        "QA-017"
+      ],
+      "MB4-060": [
+        "QA-012"
+      ],
+      "MB4-061": [
+        "QA-013",
+        "QA-015",
+        "QA-017",
+        "QA-018",
+        "UI-027"
+      ],
+      "MB4-062": [
+        "UI-028"
+      ],
+      "MB4-063": [
+        "INT-013",
+        "QA-030",
+        "UI-029"
+      ],
+      "MB4-064": [
+        "INT-013",
+        "QA-030",
+        "QA-031",
+        "UI-030"
+      ],
+      "MB4-065": [
+        "QA-032"
+      ],
+      "MB4-073": [
+        "QA-016",
+        "QA-032"
+      ],
+      "MB4-075": [
+        "QA-012",
+        "QA-014"
+      ],
+      "MB4-076": [
+        "QA-013",
+        "QA-017",
+        "QA-018",
+        "UI-027"
+      ],
+      "MB4-077": [
+        "QA-030",
+        "QA-031",
+        "UI-029",
+        "UI-030"
+      ],
+      "MB4-083": [
+        "UI-028"
+      ],
+      "MB4-084": [
+        "INT-013",
+        "QA-011",
+        "QA-031"
+      ],
+      "MB4-086": [
+        "QA-012",
+        "QA-017",
+        "QA-018",
+        "UI-027",
+        "UI-028",
+        "UI-030"
+      ],
+      "MB4-136": [
+        "QA-014"
+      ],
+      "MB4-021": [
+        "Добавить центральный выбор advanced-regressions.spec.ts и согласовать admission 052_003 в MB4-059. Текущий запуск выбирает файл через частный Make-рецепт."
+      ]
+    }
+  }
+}

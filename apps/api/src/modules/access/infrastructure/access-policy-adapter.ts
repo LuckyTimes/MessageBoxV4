@@ -18,6 +18,7 @@ interface PermissionEntry {
   readonly request: AccessAdministrationRequest;
 }
 const operationRequiresUserTarget = Object.freeze({
+  community_create_unassigned: false,
   provider_read_boundary: false,
   group_list: false,
   membership_list: false,

@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import { DomainError } from '#shared/domain/domain-error';
-import type { ArchiveCommandResult } from './dialog-command.js';
+import type { ArchiveCommandResult, PurgeCommandResult } from './dialog-command.js';
 import type { SessionSubjectSnapshot } from './dialog-sessions.js';
 
 export interface DeletionSubjectSnapshot {
@@ -104,3 +104,104 @@ export function archiveFingerprint(subjectId: string, confirmedVersion: string):
   ];
   return createHash('sha256').update(JSON.stringify(canonical), 'utf8').digest('hex');
 }
+
+export type PurgeCommand = Readonly<{
+  operation: 'purge';
+  subjectId: string;
+  idempotencyKey: string;
+  confirmationVersion: string;
+}>;
+
+export type PurgeChannel = DeletionChannelRevision & Readonly<{ peerId: string }>;
+export type PurgeTarget = Readonly<{
+  tenantId: string;
+  subject: DeletionSubjectSnapshot;
+  channels: readonly PurgeChannel[];
+}>;
+
+export type PurgeIdentity = DeletionChannelIdentity &
+  (
+    | Readonly<{ kind: 'message'; id: string; externalId: string | null }>
+    | Readonly<{ kind: 'call'; id: string; nativeGeneration: string }>
+  );
+
+export const purgeParticipants = ['delivery', 'ingress', 'media', 'call', 'message'] as const;
+export type PurgeParticipantKind = (typeof purgeParticipants)[number];
+export type PurgeInventory = Readonly<{
+  revision: string;
+  identities: readonly PurgeIdentity[];
+  cleanupRequired?: boolean;
+  sendReconciliationRequired?: boolean;
+}>;
+
+export type PurgeBoundary = Readonly<{
+  id: string;
+  subjectId: string;
+  previousGeneration: number;
+  dialogGeneration: number;
+  subjectVersion: number;
+  confirmationVersion: string;
+  routeVersion: string;
+}>;
+
+export function purgeIdentityKey(identity: PurgeIdentity): string {
+  return JSON.stringify([
+    identity.kind,
+    identity.accountId,
+    identity.conversationId,
+    identity.id,
+    identity.kind === 'message' ? identity.externalId : identity.nativeGeneration,
+  ]);
+}
+
+export function purgeRouteVersion(channels: readonly PurgeChannel[]): string {
+  const routes = [...channels]
+    .sort(compareDeletionChannels)
+    .map((channel) => [
+      channel.accountId,
+      channel.conversationId,
+      channel.accountGeneration,
+      channel.accountConfigVersion,
+      channel.peerId,
+    ]);
+  return createHash('sha256')
+    .update(JSON.stringify(['mb4-purge-route-v1', routes]))
+    .digest('hex');
+}
+
+export function purgeConfirmationVersion(
+  target: PurgeTarget,
+  inventories: readonly PurgeInventory[],
+): string {
+  return createHash('sha256')
+    .update(
+      JSON.stringify([
+        'mb4-dialog-purge-confirmation-v1',
+        deletionVersion(target.tenantId, target.subject, target.channels),
+        purgeRouteVersion(target.channels),
+        inventories.map(({ revision, identities }, index) => [
+          purgeParticipants[index],
+          revision,
+          identities.map(purgeIdentityKey).sort(),
+        ]),
+      ]),
+    )
+    .digest('hex');
+}
+
+export function purgeFingerprint(command: PurgeCommand): string {
+  return createHash('sha256')
+    .update(
+      JSON.stringify([
+        'mb4-dialog-deletion-command-v1',
+        command.operation,
+        command.subjectId,
+        command.confirmationVersion,
+        true,
+      ]),
+    )
+    .digest('hex');
+}
+
+export type DeletionResponse = Omit<ArchiveResponse, 'outcome'> &
+  Readonly<{ outcome: ArchiveCommandResult | PurgeCommandResult }>;

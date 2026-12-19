@@ -6,6 +6,7 @@ import {
   type IntegrationAssociationProducer,
   type IntegrationAssociationIssuer,
   type IntegrationAssociationState,
+  type CheckedIntegrationScope,
 } from '#modules/access';
 import type { TransactionScope } from '#platform/database/transaction-scope';
 import { DatabaseUnavailableError } from '#platform/database/transaction-runner';
@@ -61,8 +62,8 @@ export class AttachmentAssociations implements IntegrationAssociationProducer {
       },
     );
   }
-  async revalidate(scope: TransactionScope, permission: object): Promise<void> {
-    await this.integrations.revalidate(scope, permission);
+  revalidate(scope: TransactionScope, permission: object): Promise<CheckedIntegrationScope> {
+    return this.integrations.revalidate(scope, permission);
   }
   async requireCurrent(
     scope: TransactionScope,

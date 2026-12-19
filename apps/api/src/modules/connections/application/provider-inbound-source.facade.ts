@@ -8,7 +8,7 @@ export type InboundSourceSnapshot = Readonly<{
   expiresAt: string;
 }>;
 export type AssignedInboundRoute = Readonly<{
-  purpose: 'assigned_telegram_journal';
+  purpose: 'assigned_provider_journal';
   origin: Omit<InboundOrigin, 'effectiveCutoff'>;
   runtimeEpoch: string;
   workspaceRevision: number;

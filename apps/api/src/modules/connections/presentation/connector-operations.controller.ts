@@ -1,3 +1,4 @@
+import { CabinetRequestFacade } from '#modules/integrations';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import {
   BadRequestException,
@@ -12,7 +13,9 @@ import {
 import {
   MessageBoxConnectorLogPageResponse,
   MessageBoxConnectorLogQuery,
+  MessageBoxProviderAccountHealthQuery,
   MessageBoxProviderAccountHealthResponse,
+  MessageBoxProviderAccountHealthWithHistoryResponse,
   MessageBoxUuid,
 } from '@app/contracts';
 import { z } from 'zod';
@@ -20,7 +23,6 @@ import { ReadConnectorOperations } from '../application/connector-operations.js'
 import { ConnectorDiagnosticsUnavailableError } from '../domain/connector-operations.js';
 
 const paramsSchema = z.strictObject({ accountId: MessageBoxUuid });
-const healthQuery = z.strictObject({});
 
 function validate<T>(
   request: IncomingMessage,
@@ -58,10 +60,7 @@ async function whileConnected<T>(
   response.once('close', close);
   if ((request.destroyed && !request.complete) || response.destroyed) abort();
   try {
-    const result = await read(
-      { cookie: request.headers.cookie, authorization: request.headers.authorization },
-      controller.signal,
-    );
+    const result = await read(CabinetRequestFacade.headers(request), controller.signal);
     if (controller.signal.aborted) throw new ConnectorDiagnosticsUnavailableError();
     return result;
   } finally {
@@ -81,19 +80,24 @@ export class ConnectorOperationsController {
     @Res({ passthrough: true }) response: ServerResponse,
     @Param() params: unknown,
     @Query() query: unknown,
-  ): Promise<MessageBoxProviderAccountHealthResponse> {
-    const input = validate(request, params, query, healthQuery);
-    const { accountId, provider, connected, runtimeReadiness } = await whileConnected(
+  ): Promise<
+    MessageBoxProviderAccountHealthResponse | MessageBoxProviderAccountHealthWithHistoryResponse
+  > {
+    const { accountId, query: input } = validate(
       request,
-      response,
-      (headers, signal) => this.operations.healthStatus(headers, input.accountId, signal),
+      params,
+      query,
+      MessageBoxProviderAccountHealthQuery,
     );
-    return MessageBoxProviderAccountHealthResponse.parse({
-      accountId,
-      provider,
-      connected,
-      runtimeReadiness,
-    });
+    return whileConnected(request, response, async (headers, signal) =>
+      input.include === 'history'
+        ? MessageBoxProviderAccountHealthWithHistoryResponse.parse(
+            await this.operations.healthWithHistory(headers, accountId, signal),
+          )
+        : MessageBoxProviderAccountHealthResponse.parse(
+            await this.operations.healthStatus(headers, accountId, signal),
+          ),
+    );
   }
 
   @Get(':accountId/logs')

@@ -1,14 +1,20 @@
-import { Injectable } from '@nestjs/common';
-import { LocalAuthenticationFacade, LocalOriginalSessionFacade } from '#modules/identity';
+import { Inject, Injectable } from '@nestjs/common';
+import { LocalAuthenticationFacade } from '#modules/identity';
 import { CabinetSsoFacade, DialogEmbedFacade } from '#modules/integrations';
 import type { TransactionScope, TrustedTenantBinding } from '#platform/database/transaction-scope';
+import { DeliverySessionOrigin } from './delivery-session-origin.js';
+import { AccessDeniedError } from './access-policy.js';
 @Injectable()
 export class AccessAuthentication {
   constructor(
     private readonly local: LocalAuthenticationFacade,
     private readonly cabinet: CabinetSsoFacade,
     private readonly dialog: DialogEmbedFacade,
-    private readonly original: LocalOriginalSessionFacade,
+    @Inject(DeliverySessionOrigin)
+    private readonly original: Pick<
+      DeliverySessionOrigin,
+      'owns' | 'resolve' | 'revalidate' | 'subject'
+    >,
   ) {}
   resolve(proof: unknown): TrustedTenantBinding {
     if (this.original.owns(proof)) return this.original.resolve(proof);
@@ -20,6 +26,14 @@ export class AccessAuthentication {
     else if (this.dialog.owns(proof)) await this.dialog.current(scope, proof);
     else if (this.cabinet.owns(proof)) await this.cabinet.requireSession(scope, proof);
     else await this.local.revalidate(scope, proof);
+  }
+  async requireSubject(scope: TransactionScope, proof: unknown, subjectId: string): Promise<void> {
+    const subject = this.original.owns(proof)
+      ? this.original.subject(proof)
+      : this.dialog.owns(proof)
+        ? (await this.dialog.current(scope, proof)).subjectId
+        : null;
+    if (subject !== null && subject !== subjectId) throw new AccessDeniedError();
   }
   accepts(kind: string, proof: unknown): boolean {
     if (this.original.owns(proof)) return kind === 'original_session_background';

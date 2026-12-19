@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { MessageBoxCapabilityReadiness, MessageBoxCapabilitySupport } from './capabilities.js';
 import { MessageBoxUuid } from './ids.js';
 
 export const MessageBoxCallAction = z.enum([
@@ -36,7 +37,15 @@ export const MessageBoxCallControlRequest = MessageBoxCallContext.extend({
   value.action === 'prepare' ? value.call_id === undefined : value.call_id !== undefined,
 );
 export const MessageBoxCallListRequest = z.strictObject({
-  contexts: z.array(MessageBoxCallContext).min(1).max(4),
+  contexts: z
+    .array(
+      MessageBoxCallContext.extend({
+        include_directional_availability: z.boolean().optional(),
+        include_call_views: z.boolean().optional(),
+      }),
+    )
+    .min(1)
+    .max(4),
 });
 export type MessageBoxCallListRequest = z.infer<typeof MessageBoxCallListRequest>;
 export type MessageBoxCallControlRequest = z.infer<typeof MessageBoxCallControlRequest>;
@@ -56,12 +65,44 @@ export const MessageBoxCallResponse = z.strictObject({
   recovery: z.enum(['explicit_resume', 'reconcile', 'none']),
 });
 export type MessageBoxCallResponse = z.infer<typeof MessageBoxCallResponse>;
+const callDirectionAvailability = z
+  .strictObject({
+    support: MessageBoxCapabilitySupport,
+    readiness: MessageBoxCapabilityReadiness.extract(['ready', 'unavailable']),
+    can_acquire: z.boolean(),
+    reason: z
+      .enum(['unsupported', 'unknown', 'unavailable', 'busy', 'no_incoming_call'])
+      .nullable(),
+  })
+  .refine(
+    ({ support, readiness, can_acquire: canAcquire, reason }) =>
+      canAcquire === (reason === null) &&
+      (!canAcquire || (support === true && readiness === 'ready')),
+  );
+export const MessageBoxCallDirectionalAvailability = z.strictObject({
+  incoming: callDirectionAvailability,
+  outgoing: callDirectionAvailability,
+});
+export type MessageBoxCallDirectionalAvailability = z.infer<
+  typeof MessageBoxCallDirectionalAvailability
+>;
+const callView = MessageBoxCallResponse.pick({
+  provider: true,
+  direction: true,
+  state: true,
+}).extend({
+  id: MessageBoxUuid.nullable(),
+  can_claim: z.boolean(),
+  mine: z.boolean(),
+});
 export const MessageBoxCallListResponse = z.strictObject({
   accounts: z
     .array(
       z.strictObject({
         account_id: MessageBoxUuid,
         calls: z.array(MessageBoxCallResponse).max(100),
+        call_views: z.array(callView).max(100).optional(),
+        directional_availability: MessageBoxCallDirectionalAvailability.optional(),
       }),
     )
     .max(4),

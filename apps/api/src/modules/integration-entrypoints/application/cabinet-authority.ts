@@ -3,6 +3,7 @@ import { IdentityFacade } from '#modules/identity';
 import { WorkspaceFacade } from '#modules/workspaces';
 import {
   DialogEmbedFacade,
+  IntegrationDeliveryOrigin,
   CabinetLocalRegistration,
   CabinetSsoFacade,
   type CabinetLocalAuthority,
@@ -66,18 +67,21 @@ export class CabinetAdmission implements IntegrationAdmissionVerifier, OnModuleI
     private readonly sso: CabinetSsoFacade,
     private readonly registry: TenantAdmissionRegistry,
     private readonly dialog: DialogEmbedFacade,
+    private readonly originals: IntegrationDeliveryOrigin,
   ) {}
   onModuleInit(): void {
     this.registry.registerIntegrationVerifier(this);
   }
   owns(proof: unknown): boolean {
-    return this.sso.owns(proof) || this.dialog.owns(proof);
+    return this.sso.owns(proof) || this.dialog.owns(proof) || this.originals.owns(proof);
   }
   resolve(proof: unknown): TrustedTenantBinding {
+    if (this.originals.owns(proof)) return this.originals.resolve(proof);
     return this.dialog.owns(proof) ? this.dialog.resolve(proof) : this.sso.resolve(proof);
   }
   async revalidate(scope: TransactionScope, proof: unknown): Promise<void> {
-    if (this.dialog.owns(proof)) await this.dialog.revalidateAdmission(scope, proof);
+    if (this.originals.owns(proof)) await this.originals.revalidate(scope, proof);
+    else if (this.dialog.owns(proof)) await this.dialog.revalidateAdmission(scope, proof);
     else await this.sso.revalidate(scope, proof);
   }
 }

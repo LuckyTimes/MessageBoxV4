@@ -11,38 +11,27 @@ import {
   MessageBoxTransferStateResponse,
   MessageBoxUuid,
 } from '@app/contracts';
-import type {
-  MessageBoxLocalSessionResponse,
-  MessageBoxSessionStateResponse,
-} from '@app/contracts';
-import { HttpFailure, requestJson } from '#shared/api';
-import type { AccessScope } from '#shared/api';
-
-type CabinetSession = Extract<MessageBoxLocalSessionResponse, { state: 'authenticated' }>;
-type SessionChannel = Readonly<{ accountId: string; conversationId: string; label: string }>;
-
-export type SessionContext = Readonly<{
-  scope: AccessScope;
-  session: CabinetSession;
-  current: MessageBoxSessionStateResponse;
-  channel: SessionChannel | null;
-  refreshVersion: number;
-  isStale: boolean;
-  subjectLabel?: string;
-}>;
+import type { MessageBoxSessionStateResponse } from '@app/contracts';
+import { HttpFailure, requestJson, type Credentials } from '#shared/api';
+import type { SessionContext } from '../index';
 
 export type SessionOptions = Readonly<{
   transfer: MessageBoxTransferStateResponse;
   deletion: MessageBoxDeletionPreviewResponse | null;
 }>;
 
+export type DeletionOperation = MessageBoxDeletionCommandRequest['operation'];
 export type SessionAction = 'start' | 'claim' | 'end' | 'resume';
 
 export type SessionChoice =
   | Readonly<{ kind: 'session'; action: SessionAction; groupId?: string }>
   | Readonly<{ kind: 'transfer'; groupId: string }>
-  | Readonly<{ kind: 'archive'; deletionVersion: string }>
-  | Readonly<{ kind: 'consent'; channel: SessionChannel; sessionId: string }>;
+  | Readonly<{ kind: 'deletion'; operation: DeletionOperation; deletionVersion: string }>
+  | Readonly<{
+      kind: 'consent';
+      channel: NonNullable<SessionContext['channel']>;
+      sessionId: string;
+    }>;
 
 type Intent =
   | Readonly<{ endpoint: 'session-commands'; body: Readonly<MessageBoxSessionCommandRequest> }>
@@ -61,7 +50,7 @@ export type SessionResult =
   | Readonly<{ kind: 'revoked' }>
   | Readonly<{ kind: 'consent'; consent: MessageBoxChannelConsentResponse }>;
 
-type SubjectRevision = Pick<
+export type SubjectRevision = Pick<
   MessageBoxSessionStateResponse,
   'subject_id' | 'subject_version' | 'assignment_version' | 'dialog_generation'
 >;
@@ -75,33 +64,55 @@ function sameRevision(left: SubjectRevision, right: SubjectRevision): boolean {
   );
 }
 
-function subjectPath(id: string): string {
+export function subjectPath(id: string): string {
   return '/v1/subjects/' + encodeURIComponent(MessageBoxUuid.parse(id).toLowerCase()) + '/';
 }
 
+function credentials(scope: SessionContext['scope'], csrf?: string): Credentials {
+  return scope.cabinet?.credentials() ?? { mode: 'local', csrf };
+}
+export async function readDeletionPreview(
+  { scope, current }: SessionContext,
+  signal: AbortSignal,
+  operation: DeletionOperation,
+): Promise<MessageBoxDeletionPreviewResponse> {
+  const preview = await requestJson({
+    scope,
+    signal,
+    credentials: credentials(scope),
+    endpoint:
+      subjectPath(current.subject_id) +
+      'deletion-preview' +
+      (operation === 'purge' ? '?operation=purge' : ''),
+    schema: MessageBoxDeletionPreviewResponse,
+  });
+  if (!sameRevision(current, preview)) throw new HttpFailure('protocol', 409);
+  if (!preview.available_operations.includes(operation)) throw new HttpFailure('protocol');
+  return preview;
+}
+
 export async function readSessionOptions(
-  { scope, session, current }: SessionContext,
+  context: SessionContext,
   signal: AbortSignal,
 ): Promise<SessionOptions> {
-  const prefix = subjectPath(current.subject_id);
-  const options = { scope, signal, credentials: { mode: 'local' } as const };
+  const { scope, session, current } = context;
+  const options = {
+    scope,
+    signal,
+    credentials: credentials(scope),
+  };
+  const transferRead = requestJson({
+    ...options,
+    endpoint: subjectPath(current.subject_id) + 'transfer-state',
+    schema: MessageBoxTransferStateResponse,
+  });
   const [transfer, deletion] = await Promise.all([
-    requestJson({
-      ...options,
-      endpoint: prefix + 'transfer-state',
-      schema: MessageBoxTransferStateResponse,
-    }),
+    transferRead,
     session.principal.role === 'tenant_admin'
-      ? requestJson({
-          ...options,
-          endpoint: prefix + 'deletion-preview',
-          schema: MessageBoxDeletionPreviewResponse,
-        })
+      ? readDeletionPreview(context, signal, 'archive')
       : null,
   ]);
-  if (!sameRevision(current, transfer.current) || (deletion && !sameRevision(current, deletion))) {
-    throw new HttpFailure('protocol', 409);
-  }
+  if (!sameRevision(current, transfer.current)) throw new HttpFailure('protocol', 409);
   return { transfer, deletion };
 }
 
@@ -167,11 +178,11 @@ export function freezeIntent(
           conversation_id: choice.channel.conversationId,
         }),
       });
-    case 'archive':
+    case 'deletion':
       return frozen({
         endpoint: 'deletion-commands',
         body: MessageBoxDeletionCommandRequest.parse({
-          operation: 'archive',
+          operation: choice.operation,
           idempotency_key: idempotencyKey,
           deletion_version: choice.deletionVersion,
         }),
@@ -196,28 +207,34 @@ function changedSession(
   return { kind: 'changed', current, isArchived: false };
 }
 
-function changedArchive(
+export function verifyDeletion(
   before: SubjectRevision,
+  operation: DeletionOperation,
   { current, outcome }: MessageBoxDeletionCommandResponse,
-): ChangedSession {
+): boolean {
+  const version = before.subject_version + 1;
+  const generation = before.dialog_generation + 1;
+  const isOriginal = current.subject_version === version;
   if (
     outcome.subject_id !== before.subject_id ||
-    outcome.applied_subject_version !== before.subject_version + 1 ||
-    outcome.applied_dialog_generation !== before.dialog_generation + 1 ||
-    current.subject_version !== outcome.applied_subject_version ||
-    current.dialog_generation !== outcome.applied_dialog_generation ||
-    !current.archived
-  ) {
+    outcome.operation !== operation ||
+    outcome.applied_subject_version !== version ||
+    outcome.applied_dialog_generation !== generation ||
+    current.subject_version < version ||
+    current.dialog_generation < generation ||
+    (isOriginal && (!current.archived || current.dialog_generation !== generation))
+  )
     throw new HttpFailure('protocol');
-  }
-  return { kind: 'changed', current: null, isArchived: true };
+  return isOriginal;
 }
 
-export async function sendSessionIntent(input: {
+export type SessionCommand = Readonly<{
   context: SessionContext;
   intent: Intent;
   signal: AbortSignal;
-}): Promise<SessionResult> {
+}>;
+
+export async function sendSessionIntent(input: SessionCommand): Promise<SessionResult> {
   const { context, intent, signal } = input;
   const { scope, session } = context;
   const current = { ...context.current };
@@ -227,7 +244,7 @@ export async function sendSessionIntent(input: {
     method: 'POST' as const,
     endpoint: subjectPath(current.subject_id) + intent.endpoint,
     body: intent.body,
-    credentials: { mode: 'local', csrf: session.csrfToken } as const,
+    credentials: credentials(scope, session.csrfToken),
   };
   switch (intent.endpoint) {
     case 'session-commands': {
@@ -243,7 +260,8 @@ export async function sendSessionIntent(input: {
     }
     case 'deletion-commands': {
       const response = await requestJson({ ...options, schema: MessageBoxDeletionCommandResponse });
-      return changedArchive(current, response);
+      const isArchived = verifyDeletion(current, intent.body.operation, response);
+      return { kind: 'changed', current: null, isArchived };
     }
     case 'channel-consents': {
       const consent = await requestJson({ ...options, schema: MessageBoxChannelConsentResponse });
@@ -258,42 +276,8 @@ export async function sendSessionIntent(input: {
   }
 }
 
-export function sessionSubjectKey({ session: { principal }, current }: SessionContext): string {
-  return JSON.stringify([principal.tenantId, principal.userId, current.subject_id]);
-}
-
-export function sessionContextKey(context: SessionContext): string {
-  const {
-    scope,
-    current,
-    session: { principal },
-    channel,
-    refreshVersion,
-    isStale,
-  } = context;
-  return JSON.stringify([
-    sessionSubjectKey(context),
-    scope.identity,
-    principal.membershipId,
-    principal.sessionId,
-    principal.role,
-    principal.hasOwnerGrant,
-    principal.membershipRevision,
-    principal.authRevision,
-    principal.credentialRevision,
-    current.subject_version,
-    current.assignment_version,
-    current.dialog_generation,
-    channel?.accountId,
-    channel?.conversationId,
-    refreshVersion,
-    isStale,
-  ]);
-}
-
 export type Completed =
-  | SessionResult
-  | Readonly<{ kind: 'busy' | 'conflict' | 'rejected' | 'unknown' }>;
+  SessionResult | Readonly<{ kind: 'busy' | 'conflict' | 'rejected' | 'unknown' }>;
 export function isAccessDenied(error: unknown): boolean {
   return error instanceof HttpFailure && [401, 403, 404].includes(error.status ?? 0);
 }
@@ -306,9 +290,7 @@ export function isSessionBusy(error: unknown): boolean {
   return isSessionConflict(error) && error.code === 'TRANSACTION_BUSY';
 }
 
-export async function completeSessionIntent(
-  send: () => Promise<SessionResult>,
-): Promise<Completed> {
+export async function completeSessionIntent(send: () => Promise<Completed>): Promise<Completed> {
   try {
     return await send();
   } catch (error) {

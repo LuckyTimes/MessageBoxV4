@@ -4,10 +4,21 @@ import {
   MessageBoxDialogCommunityOpenResponse,
   MessageBoxDialogRevision,
   type MessageBoxDialogCommunityOpenRequest,
+  type MessageBoxDialogCommunityTreeQuery,
+  type MessageBoxDialogCommunityTreeResponse,
 } from '@app/contracts';
 import { DialogEmbedFacade } from '#modules/integrations';
-import { CommunityOpenAuthority, type PreparedCommunityOpen } from '#modules/media-entrypoints';
-import { TransactionRunner } from '#platform/database/transaction-runner';
+import {
+  CommunityOpenAuthority,
+  ScopedCommunityTree,
+  type PreparedCommunityOpen,
+} from '#modules/media-entrypoints';
+import { sqlState } from '#platform/database/transaction';
+import {
+  DatabaseUnavailableError,
+  TransactionBusyError,
+  TransactionRunner,
+} from '#platform/database/transaction-runner';
 import type { LockKey, TransactionScope } from '#platform/database/transaction-scope';
 import { DomainError } from '#shared/domain/domain-error';
 import { dialogCredential, type DialogHeaders } from './dialog-embed-api.js';
@@ -36,33 +47,66 @@ export class DialogCommunityOpen {
     private readonly dialog: DialogEmbedFacade,
     private readonly transactions: TransactionRunner,
     private readonly authority: CommunityOpenAuthority,
+    private readonly tree: ScopedCommunityTree,
   ) {}
+
+  async projection(
+    headers: DialogHeaders,
+    input: MessageBoxDialogCommunityTreeQuery,
+    signal: AbortSignal,
+  ): Promise<MessageBoxDialogCommunityTreeResponse> {
+    const { proof, current } = await this.readSource(headers, signal);
+    const result = await this.tree.read(
+      {
+        accountId: input.accountId,
+        sourceSubjectId: current.subjectId,
+        credential: { kind: 'dialog_iframe', proof, scopeRevision: current.scopeRevision },
+      },
+      signal,
+    );
+    await this.readCurrent(proof, current.scopeRevision, signal);
+    return result;
+  }
 
   async execute(
     headers: DialogHeaders,
     input: MessageBoxDialogCommunityOpenRequest,
     signal: AbortSignal,
   ): Promise<MessageBoxDialogCommunityOpenResponse> {
-    const proof = await this.dialog.bearer(dialogCredential(headers, 'Bearer'));
-    const revision = MessageBoxDialogRevision.safeParse(headers.revision);
-    if (!revision.success) throw new CommunityScopeConflict();
-    const lock = this.tenantLock(proof);
-    const readCurrent = () =>
-      this.transactions.run(
-        { admission: proof, operationId: randomUUID(), locks: [lock], signal },
-        (scope) => this.requireCurrent(scope, proof, revision.data),
-      );
-
-    const { subjectId: sourceSubjectId } = await readCurrent();
-    const result = await this.authority.withPreparedOpen(
-      {
-        ...input,
-        sourceSubjectId,
-        credential: { kind: 'dialog_iframe', proof, scopeRevision: revision.data },
-      },
-      signal,
-      (prepared) => this.open(proof, revision.data, sourceSubjectId, prepared),
-    );
+    const token = dialogCredential(headers, 'Bearer');
+    const mutation = await this.dialog.bearer(token);
+    const { proof: read, current: source } = await this.readSource(headers, signal);
+    const readCurrent = () => this.readCurrent(read, source.scopeRevision, signal);
+    const selected = {
+      accountId: input.accountId,
+      sourceSubjectId: source.subjectId,
+      credential: {
+        kind: 'dialog_iframe',
+        proof: read,
+        scopeRevision: source.scopeRevision,
+      } as const,
+    };
+    const usesSelectors = input.rootId.startsWith('ct1.');
+    const resolved = usesSelectors ? await this.tree.resolve(selected, input, signal) : null;
+    if (usesSelectors && !resolved) {
+      await readCurrent();
+      throw new CommunityTargetUnavailable();
+    }
+    const result = await this.authority
+      .withPreparedOpen({ ...selected, ...(resolved?.pair ?? input) }, signal, (prepared) =>
+        this.open(
+          { mutation, read },
+          source,
+          prepared,
+          resolved ? (scope) => this.tree.confirm(scope, selected, resolved, prepared) : undefined,
+        ),
+      )
+      .catch(async (error: unknown) => {
+        if (error instanceof TransactionBusyError) await readCurrent();
+        if (!(error instanceof DomainError) && /^[0-9A-Z]{5}$/u.test(sqlState(error) ?? ''))
+          throw new DatabaseUnavailableError();
+        throw error;
+      });
     if (result) return result;
 
     // A competing transition can invalidate the pair during network preparation.
@@ -70,26 +114,48 @@ export class DialogCommunityOpen {
     throw new CommunityTargetUnavailable();
   }
 
+  private async readSource(headers: DialogHeaders, signal: AbortSignal) {
+    const token = dialogCredential(headers, 'Bearer');
+    const proof = await this.dialog.bearer(token, 'read');
+    const revision = MessageBoxDialogRevision.safeParse(headers.revision);
+    if (!revision.success) throw new CommunityScopeConflict();
+    return { proof, current: await this.readCurrent(proof, revision.data, signal) };
+  }
+
+  private readCurrent(proof: object, revision: number, signal: AbortSignal) {
+    return this.transactions.run(
+      { admission: proof, operationId: randomUUID(), locks: [this.tenantLock(proof)], signal },
+      (scope) => this.requireCurrent(scope, proof, revision),
+    );
+  }
+
   private open(
-    proof: object,
-    revision: number,
-    sourceSubjectId: string,
+    proofs: Readonly<{ mutation: object; read: object }>,
+    source: Readonly<{ id: string; subjectId: string; scopeRevision: number }>,
     prepared: PreparedCommunityOpen,
+    confirm?: (scope: TransactionScope) => Promise<boolean>,
   ): Promise<MessageBoxDialogCommunityOpenResponse> {
     return this.transactions.run(
       {
-        admission: proof,
+        admission: proofs.mutation,
         operationId: randomUUID(),
         locks: prepared.locks,
         signal: prepared.signal,
       },
       async (scope) => {
-        const current = await this.requireCurrent(scope, proof, revision);
-        if (current.subjectId !== sourceSubjectId) throw new CommunityTargetUnavailable();
-        const target = await prepared.findTarget(scope);
+        // Both proofs come from the same bearer. The owners reuse the admitted read state
+        // under T10, while admission, transition and commit still validate the mutation proof.
+        await this.dialog.revalidateAdmission(scope, proofs.read);
+        const current = await this.requireCurrent(scope, proofs.mutation, source.scopeRevision);
+        if (current.id !== source.id || current.subjectId !== source.subjectId)
+          throw new CommunityTargetUnavailable();
+        if (confirm && !(await confirm(scope))) throw new CommunityTargetUnavailable();
+        const target = confirm
+          ? await prepared.findTarget(scope)
+          : await prepared.openTarget(scope);
         if (!target) throw new CommunityTargetUnavailable();
-        const next = await this.dialog.transition(scope, proof, {
-          revision,
+        const next = await this.dialog.transition(scope, proofs.mutation, {
+          revision: source.scopeRevision,
           subjectId: target.subjectId,
           revoked: false,
         });

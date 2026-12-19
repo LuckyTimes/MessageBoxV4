@@ -16,6 +16,7 @@ export type {
 export { AttachmentsFacade } from './application/attachments.facade.js';
 export type {
   AttachmentReadAuthority,
+  NativeStickerSource,
   PrivateAttachmentBytes,
   UploadContent,
   UploadMetadata,
@@ -73,12 +74,15 @@ export type {
 
 export {
   CurrentRichContentSource,
+  RichContentReadRegistration,
   ReadStoryMetadata,
   storyAuthorLock,
 } from './application/rich-content.js';
 export type {
   AvatarReadRequest,
   RichContentRequest,
+  RichContentReadRequest,
+  RichContentReadSource,
   StoryIngressRequest,
   StoryIngress,
   StoryIngressResult,
@@ -86,7 +90,31 @@ export type {
   StoryReadAccess,
   StoryReadRequest,
   StoryReadResult,
+  StoryPosition,
 } from './application/rich-content.js';
 export type { StoryMediaDescriptor } from './domain/rich-content.js';
 export { ApplyStoryEvent } from './application/story-ingress.js';
 export { CheckAvatarAuthority } from './application/avatar-authority.js';
+
+export { DialogMediaPurge } from './application/dialog-media-purge.js';
+
+export {
+  CommunityMetadata,
+  CommunitySnapshots,
+  type StoredSnapshot,
+  type CommunityAuthority,
+  type CommunityDialogs,
+  type CommunityMetadataAccess,
+  type CommunityMetadataResult,
+} from './application/communities.js';
+export { ReadStoryMedia } from './application/story-media.js';
+export {
+  ReadStoryPage,
+  type StoryPageCursor,
+  type StoryPageResult,
+} from './application/story-page.js';
+export { sameCommunityAccount } from './domain/communities.js';
+export { ScopedCommunitySnapshots } from './application/community-ports.js';
+
+export { maintenanceMedia } from './infrastructure/messagebox-maintenance-adapter.js';
+export type { MaintenanceMedia, MaintenanceFile } from './application/messagebox-maintenance.js';

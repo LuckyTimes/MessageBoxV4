@@ -259,7 +259,11 @@ export const outgoingOutbox = pgSchema('messaging')
           and jsonb_typeof(${table.originalSessionReference}::jsonb) = 'object'
           and (${table.originalSessionReference}::jsonb ->> 'tenantId') is not distinct from ${table.tenantId}::text
           and (${table.originalSessionReference}::jsonb ->> 'userId') is not distinct from ${table.actorUserId}::text
-          and (${table.originalSessionReference}::jsonb ->> 'purpose') is not distinct from 'original_local_session'
+          and coalesce((${table.originalSessionReference}::jsonb ->> 'purpose') in (
+            'original_local_session', 'original_cabinet_session', 'original_dialog_session'
+          ), false)
+          and ((${table.originalSessionReference}::jsonb ->> 'purpose') <> 'original_dialog_session'
+            or (${table.originalSessionReference}::jsonb ->> 'subjectId') is not distinct from ${table.subjectId}::text)
           and (${table.originalSessionReference}::jsonb ->> 'version') is not distinct from '1'
         )`,
       ),

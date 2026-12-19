@@ -1,5 +1,8 @@
+import { CabinetSsoFacade } from '#modules/integrations';
+import { AppConfig } from '#platform/config/app-config';
+import { adminRead, adminPrincipal, prepareAdminMutation } from './cabinet-credentials.js';
 import { randomUUID } from 'node:crypto';
-import { Injectable } from '@nestjs/common';
+import { Inject, Injectable } from '@nestjs/common';
 import {
   AccessFacade,
   UserGroupPolicyFacade,
@@ -95,7 +98,7 @@ export class UserGroupPolicyCommands {
     proof: unknown,
     userId: string,
   ): Promise<UserGroupPolicySnapshot> {
-    const context = await this.access.resolveCurrentContext(scope, { kind: 'local_cookie', proof });
+    const context = await this.access.resolveCurrentContext(scope, adminPrincipal(proof));
     const permission = await this.access.authorizeAdministration(scope, context, {
       operation: 'user_group_policy_read',
       targetUserIds: [userId],
@@ -113,7 +116,7 @@ export class UserGroupPolicyCommands {
     }>,
   ): Promise<UserGroupPolicySnapshot> {
     const { command } = input;
-    const context = await this.access.resolveCurrentContext(scope, { kind: 'local_cookie', proof });
+    const context = await this.access.resolveCurrentContext(scope, adminPrincipal(proof));
     const permission = await this.access.authorizeAdministration(scope, context, {
       operation: command.kind === 'groups' ? 'user_groups_replace' : 'user_send_policy_set',
       targetUserIds: [command.userId],
@@ -134,6 +137,8 @@ export class UserGroupPolicyCommands {
 }
 @Injectable()
 export class UserGroupPolicyQuery {
+  @Inject(CabinetSsoFacade) private readonly cabinet: CabinetSsoFacade | null = null;
+  @Inject(AppConfig) private readonly config: AppConfig | null = null;
   constructor(
     private readonly cookies: LocalCookieAuthenticationFacade,
     private readonly authentication: LocalAuthenticationFacade,
@@ -143,8 +148,11 @@ export class UserGroupPolicyQuery {
   async execute(headers: LocalMutationHeaders, userId: string): Promise<UserGroupPolicySnapshot> {
     const snapshot = Object.freeze({ ...headers });
     const target = userId;
-    const proof = await this.cookies.verify(snapshot);
-    const binding = this.authentication.resolve(proof);
+    const full = snapshot.authorization === undefined
+      ? null
+      : await adminRead(snapshot, this.cabinet, this.config);
+    const proof = full?.proof ?? (await this.cookies.verify(snapshot));
+    const binding = full?.binding ?? this.authentication.resolve(proof);
     return this.runner.run(
       {
         admission: proof,
@@ -159,12 +167,14 @@ export class UserGroupPolicyQuery {
           },
         ],
       },
-      (scope) => this.commands.read(scope, proof, target),
+      (scope) => this.commands.read(scope, full ?? proof, target),
     );
   }
 }
 @Injectable()
 export class UserGroupPolicyHttpUseCase {
+  @Inject(CabinetSsoFacade) private readonly cabinet: CabinetSsoFacade | null = null;
+  @Inject(AppConfig) private readonly config: AppConfig | null = null;
   constructor(
     private readonly sessions: LocalMutationSessionFacade,
     private readonly runner: TransactionRunner,
@@ -196,10 +206,11 @@ export class UserGroupPolicyHttpUseCase {
     mode: LockMode,
     work: (scope: TransactionScope, proof: object, binding: TrustedTenantBinding) => Promise<T>,
   ): Promise<T> {
-    const intent = await this.sessions.prepare(headers);
+    const session = await prepareAdminMutation(
+      headers, this.sessions, this.cabinet, this.config,
+    );
     try {
-      const proof = this.sessions.proof(intent);
-      const binding = this.sessions.resolve(intent);
+      const { proof, binding, credential } = session;
       return await this.runner.run(
         {
           admission: proof,
@@ -215,13 +226,13 @@ export class UserGroupPolicyHttpUseCase {
           ],
         },
         async (scope) => {
-          const result = await work(scope, proof, binding);
-          await this.sessions.revalidate(scope, intent);
+          const result = await work(scope, credential, binding);
+          await session.revalidate(scope);
           return result;
         },
       );
     } finally {
-      this.sessions.finish(intent);
+      session.finish();
     }
   }
 }

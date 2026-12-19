@@ -1,0 +1,1313 @@
+{
+  "schemaVersion": 1,
+  "task": "MB4-050",
+  "taskId": "MB4-050",
+  "status": "DONE",
+  "taskDone": true,
+  "stage": "CAP-095 Telegram bounded history and recovery",
+  "recordedAt": "2026-12-11T22:48:38.724736+00:00",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "terminalShell": "/bin/sh",
+  "login": false,
+  "requestedModel": "gpt-6.2-sol",
+  "requestedReasoning": "max",
+  "actualModelAttestation": "unavailable from the project runner",
+  "playbookV31": "absent in project root and prog",
+  "receiptPath": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-050/cap-095/CAP-095-acceptance.json",
+  "scope": {
+    "path": "prog/memory/plans/0067-messagebox-v4/tasks/MB4-050.md",
+    "sha256": "cbde25581b57fbcd446fb1d9ebd67bfbb6b004c702d8908dc0e3a1c8c5e90749",
+    "bytes": 38465
+  },
+  "checkout": {
+    "path": "/home/vladimir/Documents/MessageBoxV4+/prog",
+    "head": "650b7b3c1634d75040f141d16178dd0c9e25e6ac",
+    "branch": "feat/ui-functional-reaudit-2026-11-03",
+    "publication": "current checkout in prog/.cache/messagebox-v4/MB4-050/cap-095",
+    "sourceFilesCheckedAgainstSnapshot": 2399,
+    "testedSources": {
+      "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a03/source.sha256",
+      "sha256": "c57d88923400ed0395b381883692c3214e7c11a13497d040efd76d82e4c8c814",
+      "bytes": 303687
+    }
+  },
+  "publishedFiles": [
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/acceptance.mk",
+      "sha256": "21de2d7f58a6bc5baa86632bf8e86f82af8ad740ad48cd5c8cde93739dde770a",
+      "bytes": 463
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/run.sh",
+      "sha256": "3176541793e92386143a0f223f4da469bd5966779abdb90893be7fcb088af0ac",
+      "bytes": 11438
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/telegram-history.py",
+      "sha256": "17dec98c8927660e0de756c0b5154b3e0ea6f053e3ebce211263afab52e15f20",
+      "bytes": 11829
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/stock-telegram.ts",
+      "sha256": "c66e460112b50fe322bd3393f193712f2532ec753943e74d475d6deba692645f",
+      "bytes": 13478
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/stock-telegram.spec.ts",
+      "sha256": "2054d992b767b52addf58653de718bdb4512b77f6861e922e21203e21ce86a43",
+      "bytes": 10267
+    }
+  ],
+  "inputs": [
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-056-orca-20261207-a58509d8c0c8.json",
+      "sha256": "a58509d8c0c83fd1bfccf57c522a061acf5ea34566952ac8688f9ca2e3ce8fe2",
+      "bytes": 40474
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-102-orca-20261211-8b1db9ea0553.json",
+      "sha256": "8b1db9ea0553c5acaf658d43180525b3fcfc73e2dee1ce013e69a732e565dbaf",
+      "bytes": 111651
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-057-orca-20261211-6f9970f4023d.json",
+      "sha256": "6f9970f4023d1f8048f98ce88a0c88cc4939a2cb91b79e43b4595c74dded484e",
+      "bytes": 217403
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-050-synthetic-closeout-20261128.json",
+      "sha256": "1ade511bf764c2ae68ad7f07f8bfc2731227e58549b938bb738775eabd52c555",
+      "bytes": 926
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-056/pf-20261207-03/published-05/primary.oci.tar",
+      "sha256": "dcb5e2adf8a32044774f0625f3bec400130cd194f68b129aef7c5110efbe583d",
+      "bytes": 97792000
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-056/pf-20261207-03/published-05/primary.json",
+      "sha256": "eee8ba9a367215ab2c2187c1fdfb1ce6ecc9fcf76eedc3288fcd75eda72ac330",
+      "bytes": 1876
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-056/pf-20261207-03/published-05/fixed/worker.py",
+      "sha256": "1664860d6178de247b25015efa1b2540ed6bc846af8178be62c3a1489ce9280a",
+      "bytes": 61138
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-056/pf-20261207-03/published-05/fixed/telegram_creation_order.py",
+      "sha256": "9cfe037c166c777b10ac6d4e4e0e32c62532ea3f416fe801153a9f5129e1fd97",
+      "bytes": 16872
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-020/generated-batch-052_003.json",
+      "sha256": "33dc86dd28383fb6d34fcf07c35e0a475f919e23e9ce41bedff43191190820e8",
+      "bytes": 37211
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-102/inbound-journals-20261211/snapshot/.cache/messagebox-v4/MB4-102/api.config.mts",
+      "sha256": "bba476ac671f4ad6f17fc9c81fa7deaa55a47641034d11344b99feac979b78ab",
+      "bytes": 1572
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-102/inbound-journals-20261211/published.sha256",
+      "sha256": "e661046542d6a4b5cc2b0584197109dbb68d540e1b3ec08c234173f1685aa7d6",
+      "bytes": 1072
+    }
+  ],
+  "runtime": {
+    "telegramOCI": {
+      "manifest": "sha256:4d3410b162e1c9235117346f46b8bb61f0f3e739060ad7ab891c5264006e3547",
+      "config": "sha256:d8da5efc6cb91c994573a2f4c26a8316edca1cd1182ced3fab0d4647f6a120df",
+      "layer": "sha256:3f368ca5ff08c84050cd2861ff29398b1b9f61787a4b1a9332b39324ea42115f",
+      "files": {
+        "worker.py": "1664860d6178de247b25015efa1b2540ed6bc846af8178be62c3a1489ce9280a",
+        "telegram_creation_order.py": "9cfe037c166c777b10ac6d4e4e0e32c62532ea3f416fe801153a9f5129e1fd97"
+      },
+      "status": "PASS"
+    },
+    "ociProof": {
+      "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/oci-proof.json",
+      "sha256": "39c79437b744e8dc8af23fd4c2ad559720ae1e98ef5816b01f9f356e85aa033d",
+      "bytes": 489
+    },
+    "postgres": "18.6 (Debian 18.6-1.pgdg13+2)",
+    "schemaBatch": "052_003",
+    "migrations": 108
+  },
+  "commands": [
+    {
+      "command": "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && hostname && pwd'",
+      "exitCode": 255,
+      "output": "Bad owner or permissions on /etc/ssh/ssh_config.d/20-systemd-ssh-proxy.conf"
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && hostname && pwd'",
+      "exitCode": 0,
+      "output": [
+        "vladimir-CompName",
+        "/home/vladimir/Documents/MessageBoxV4+"
+      ]
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && umask 077\npython3 - <<'\"'\"'PY'\"'\"'\nfrom hashlib import sha256\nfrom io import BytesIO\nimport json\nfrom pathlib import Path\nimport tarfile\n\nsource = Path(\"prog/.cache/messagebox-v4/MB4-056/pf-20261207-03/published-05\")\nout = Path(\"prog/.cache/messagebox-v4/MB4-050/cap-095/oci-proof.json\")\nmetadata = json.loads((source / \"primary.json\").read_text())\ndigest = metadata[\"containerimage.digest\"]\nassert digest == \"sha256:4d3410b162e1c9235117346f46b8bb61f0f3e739060ad7ab891c5264006e3547\"\ndef blob(archive, reference):\n    algorithm, checksum = reference.split(\":\", 1)\n    assert algorithm == \"sha256\"\n    raw = archive.extractfile(\"blobs/sha256/\" + checksum).read()\n    assert sha256(raw).hexdigest() == checksum\n    return raw\n\nwith tarfile.open(source / \"primary.oci.tar\", \"r\") as oci:\n    index = json.load(oci.extractfile(\"index.json\"))\n    assert [entry[\"digest\"] for entry in index[\"manifests\"]] == [digest]\n    manifest = json.loads(blob(oci, digest))\n    config = manifest[\"config\"][\"digest\"]\n    assert config == metadata[\"containerimage.config.digest\"]\n    blob(oci, config)\n    top = manifest[\"layers\"][-1][\"digest\"]\n    raw = blob(oci, top)\n    pins = {}\n    with tarfile.open(fileobj=BytesIO(raw), mode=\"r:*\") as layer:\n        for name in (\"worker.py\", \"telegram_creation_order.py\"):\n            code = layer.extractfile(\"opt/telegram/\" + name).read()\n            fixed = (source / \"fixed\" / name).read_bytes()\n            assert code == fixed\n            pins[name] = sha256(code).hexdigest()\n    result = {\"manifest\": digest, \"config\": config, \"layer\": top, \"files\": pins, \"status\": \"PASS\"}\nwith out.open(\"x\") as stream:\n    json.dump(result, stream, indent=2)\n    stream.write(\"\\n\")\nprint(out)\nPY\ncat prog/.cache/messagebox-v4/MB4-050/cap-095/oci-proof.json'",
+      "exitCode": 0,
+      "artifact": {
+        "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/oci-proof.json",
+        "sha256": "39c79437b744e8dc8af23fd4c2ad559720ae1e98ef5816b01f9f356e85aa033d",
+        "bytes": 489
+      }
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -C prog -f .cache/messagebox-v4/MB4-050/cap-095/acceptance.mk SHELL=/bin/sh RUN_ID=a02 window'",
+      "exitCode": 0,
+      "steps": [
+        {
+          "step": "input-hashes",
+          "command": "sha256sum --strict --check /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-050/cap-095/window-a02/inputs.sha256",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/window-a02/input-hashes.log",
+            "sha256": "443f71ca332df2400838ae728d7ded9510bac82c40bea7dbd8ab3466bd4113ff",
+            "bytes": 1067
+          }
+        },
+        {
+          "step": "image-id",
+          "command": "docker image inspect --format '{{.Id}}' mb4-056-telegram@sha256:4d3410b162e1c9235117346f46b8bb61f0f3e739060ad7ab891c5264006e3547",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/window-a02/image-id.log",
+            "sha256": "165ea3d4e03d063baff79461ebe6c9faf7b5e50a92aa78bb98c3544f49817ddd",
+            "bytes": 72
+          }
+        },
+        {
+          "step": "window-initial",
+          "command": "docker run --rm --pull=never --platform linux/amd64 --network none --read-only --cap-drop ALL --security-opt no-new-privileges --pids-limit 64 --memory 256m --user 1000:1000 --mount type=bind,src=/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-050/cap-095/telegram-history.py,dst=/fixture.py,readonly --mount type=bind,src=/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-050/cap-095/window-a02,dst=/results --entrypoint /usr/local/bin/python3 mb4-056-telegram@sha256:4d3410b162e1c9235117346f46b8bb61f0f3e739060ad7ab891c5264006e3547 -IB /fixture.py window initial /results",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/window-a02/window-initial.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        },
+        {
+          "step": "window-reopened",
+          "command": "docker run --rm --pull=never --platform linux/amd64 --network none --read-only --cap-drop ALL --security-opt no-new-privileges --pids-limit 64 --memory 256m --user 1000:1000 --mount type=bind,src=/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-050/cap-095/telegram-history.py,dst=/fixture.py,readonly --mount type=bind,src=/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-050/cap-095/window-a02,dst=/results --entrypoint /usr/local/bin/python3 mb4-056-telegram@sha256:4d3410b162e1c9235117346f46b8bb61f0f3e739060ad7ab891c5264006e3547 -IB /fixture.py window reopened /results",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/window-a02/window-reopened.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        }
+      ]
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -C prog -f .cache/messagebox-v4/MB4-050/cap-095/acceptance.mk SHELL=/bin/sh RUN_ID=a03 stock'",
+      "exitCode": 0,
+      "steps": [
+        {
+          "step": "input-hashes",
+          "command": "sha256sum --strict --check /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a03/inputs.sha256",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a03/input-hashes.log",
+            "sha256": "443f71ca332df2400838ae728d7ded9510bac82c40bea7dbd8ab3466bd4113ff",
+            "bytes": 1067
+          }
+        },
+        {
+          "step": "image-id",
+          "command": "docker image inspect --format '{{.Id}}' mb4-056-telegram@sha256:4d3410b162e1c9235117346f46b8bb61f0f3e739060ad7ab891c5264006e3547",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a03/image-id.log",
+            "sha256": "165ea3d4e03d063baff79461ebe6c9faf7b5e50a92aa78bb98c3544f49817ddd",
+            "bytes": 72
+          }
+        },
+        {
+          "step": "published-ingest",
+          "command": "sha256sum --strict --check /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-102/inbound-journals-20261211/published.sha256",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a03/published-ingest.log",
+            "sha256": "e9de5827646df06925b3c3c1af9b748fd024439c640ca33b3fbab4245befc546",
+            "bytes": 576
+          }
+        },
+        {
+          "step": "stock-inputs",
+          "command": "sha256sum --strict --check /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a03/stock-inputs.sha256",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a03/stock-inputs.log",
+            "sha256": "8eae79cfc91d53bd7c08be8a23956c0424d155bca219da608913a664ba33f3d9",
+            "bytes": 382
+          }
+        },
+        {
+          "step": "checkout-head",
+          "command": "git -C /home/vladimir/Documents/MessageBoxV4+/prog rev-parse HEAD",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a03/checkout-head.log",
+            "sha256": "aa1e01bd2a02e9d6823f2076ad97647ee04f9cfc67e1dcbb99ededddba7c19bf",
+            "bytes": 41
+          }
+        },
+        {
+          "step": "checkout-branch",
+          "command": "git -C /home/vladimir/Documents/MessageBoxV4+/prog branch --show-current",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a03/checkout-branch.log",
+            "sha256": "92e0a2e032660f2790866cb2659c7766ab9af9613af50846ace3840e7cec73dc",
+            "bytes": 38
+          }
+        },
+        {
+          "step": "snapshot",
+          "command": "rsync -a --exclude=.cache --exclude=node_modules --exclude=dist '--exclude=*.tsbuildinfo' '--exclude=.env*' '--exclude=.vite*' --exclude=.vitest-cache --relative Makefile compose.yaml package.json pnpm-lock.yaml pnpm-workspace.yaml .gitignore .prettierignore prettier.config.js eslint.config.js tsconfig.base.json tsconfig.json vitest.config.ts apps docker migration packages scripts /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a03/checkout/",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a03/snapshot.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        },
+        {
+          "step": "source-before",
+          "command": "sha256sum --strict --quiet --check /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a03/source.sha256",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a03/source-before.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        },
+        {
+          "step": "dependencies",
+          "command": "rsync -a --exclude=.vite --exclude=.vitest-cache --relative node_modules apps/api/node_modules apps/web/node_modules packages/contracts/node_modules packages/messagebox-sdk/node_modules /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a03/checkout/",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a03/dependencies.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        },
+        {
+          "step": "db-up",
+          "command": "docker compose --env-file /dev/null --project-name mb4050-cap095-a03 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a03/offline.yaml up --wait -d --wait-timeout 60 db",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a03/db-up.log",
+            "sha256": "1bc6a86759456298834e199b0792ceb3f2ec842c055896a5dfbc5d4d96456acc",
+            "bytes": 260
+          }
+        },
+        {
+          "step": "db-topology",
+          "command": "docker inspect --format '{{.HostConfig.NetworkMode}}/{{len .HostConfig.PortBindings}}' 1374f00d33990304c7d8a863b6c83b70a83d0ca65c32e41168d9c317f13e7edc",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a03/db-topology.log",
+            "sha256": "c5eddf4f36318a9b8b5674c4b9f9805429160b154e6054c625bc47789a2f40b5",
+            "bytes": 7
+          }
+        },
+        {
+          "step": "tools-topology",
+          "command": "docker compose --env-file /dev/null --project-name mb4050-cap095-a03 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a03/offline.yaml run --rm --no-deps tools /bin/sh -ec 'test \"$(ls /sys/class/net)\" = lo; ls /sys/class/net'",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a03/tools-topology.log",
+            "sha256": "c6c7524e2111f22a9f7577211232d89a9e68cf5b9ed4a41ba77957c9771380a5",
+            "bytes": 3
+          }
+        },
+        {
+          "step": "postgres-version",
+          "command": "docker compose --env-file /dev/null --project-name mb4050-cap095-a03 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a03/offline.yaml exec -T db psql -X -p 15433 -U mb4_fixture_admin -d mb4_synthetic_verify -v ON_ERROR_STOP=1 -Atc 'SHOW server_version'",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a03/postgres-version.log",
+            "sha256": "01491b0db046beeef789de329e17e4ab4d177033a0e0813371416c493a4613b0",
+            "bytes": 30
+          }
+        },
+        {
+          "step": "bootstrap",
+          "command": "make --no-print-directory -C /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a03/checkout SHELL=/bin/sh 'TOOLS_COMPOSE=docker compose --env-file /dev/null --project-name mb4050-cap095-a03 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a03/offline.yaml' -f Makefile -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-050/cap-095/acceptance.mk mb4-db-fixture-bootstrap",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a03/bootstrap.log",
+            "sha256": "4419f8c88f1fcbd29be93c3e04f21ce5c0a1ceb7356afaebc1fb392261d89bc6",
+            "bytes": 459
+          }
+        },
+        {
+          "step": "bootstrap-schemas",
+          "command": "docker compose --env-file /dev/null --project-name mb4050-cap095-a03 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a03/offline.yaml exec -T db psql -X -p 15433 -U mb4_fixture_admin -d mb4_synthetic_verify -v ON_ERROR_STOP=1 -c 'DROP SCHEMA identity,media,realtime RESTRICT'",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a03/bootstrap-schemas.log",
+            "sha256": "5fd4dd983ae182329483d342c600c771914d0dccac3ac4e65f1978d5f8ab0a35",
+            "bytes": 12
+          }
+        },
+        {
+          "step": "migrate",
+          "command": "make --no-print-directory -C /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a03/checkout SHELL=/bin/sh 'TOOLS_COMPOSE=docker compose --env-file /dev/null --project-name mb4050-cap095-a03 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a03/offline.yaml' -f Makefile -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-050/cap-095/acceptance.mk mb4-call-db-migrate",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a03/migrate.log",
+            "sha256": "666e2451625f8cc661fcfdd3e6aa4259bab78f1c4742364e5f66c84b0208ff96",
+            "bytes": 403
+          }
+        },
+        {
+          "step": "migration-count",
+          "command": "docker compose --env-file /dev/null --project-name mb4050-cap095-a03 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a03/offline.yaml exec -T db psql -X -p 15433 -U mb4_fixture_admin -d mb4_synthetic_verify -v ON_ERROR_STOP=1 -Atc 'SELECT count(*) FROM drizzle.__drizzle_migrations'",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a03/migration-count.log",
+            "sha256": "ce678067b339bdf19e0ed36e1f3a8c007439b2135a412cfda3ea1169e32dd1fc",
+            "bytes": 4
+          }
+        },
+        {
+          "step": "migration-ledger",
+          "command": "docker compose --env-file /dev/null --project-name mb4050-cap095-a03 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a03/offline.yaml exec -T db psql -X -p 15433 -U mb4_fixture_admin -d mb4_synthetic_verify -v ON_ERROR_STOP=1 -Atc 'SELECT id,hash,created_at FROM drizzle.__drizzle_migrations ORDER BY id'",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a03/migration-ledger.log",
+            "sha256": "2fff7eca3dc3ef11c255b89e327c1951d07533be4774136c6d2dd744704680f1",
+            "bytes": 8856
+          }
+        },
+        {
+          "step": "build",
+          "command": "make --no-print-directory -C /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a03/checkout SHELL=/bin/sh 'TOOLS_COMPOSE=docker compose --env-file /dev/null --project-name mb4050-cap095-a03 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a03/offline.yaml' -f Makefile -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-050/cap-095/acceptance.mk mb4-contracts-build mb4-api-build",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a03/build.log",
+            "sha256": "0c3c82a0a1711f7229059d05c0c17020b17b64fd6e1babb8f53ba6fda5972c8c",
+            "bytes": 534
+          }
+        },
+        {
+          "step": "worker-up",
+          "command": "docker compose --env-file /dev/null --project-name mb4050-cap095-a03 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a03/offline.yaml up -d --no-deps telegram",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a03/worker-up.log",
+            "sha256": "885a77cc517bca289db4075dfadff5a6ce1730a8c3ca05232e0a232dc050fc14",
+            "bytes": 198
+          }
+        },
+        {
+          "step": "worker-topology",
+          "command": "docker inspect --format '{{.HostConfig.NetworkMode}}/{{len .HostConfig.PortBindings}}' 59d58dc0180d127e9a3e5a36e5f9230c4033f988edd6e764a346f93437fac026",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a03/worker-topology.log",
+            "sha256": "c5eddf4f36318a9b8b5674c4b9f9805429160b154e6054c625bc47789a2f40b5",
+            "bytes": 7
+          }
+        },
+        {
+          "step": "worker-ready",
+          "command": "timeout 15s /bin/sh -ec 'until test -S \"$1\" && test -f \"$2\"; do sleep 0.1; done' wait /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a03/telegram-initial.sock /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a03/worker-initial-started.json",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a03/worker-ready.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        },
+        {
+          "step": "stock-acceptance",
+          "command": "make --no-print-directory -C /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a03/checkout SHELL=/bin/sh 'TOOLS_COMPOSE=docker compose --env-file /dev/null --project-name mb4050-cap095-a03 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a03/offline.yaml' -f Makefile -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-050/cap-095/acceptance.mk verify-stock",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a03/stock-acceptance.log",
+            "sha256": "8bc37103db731bc780430fbfb15b8cc0a1c5ee349aa9ff3b14867828e7916a77",
+            "bytes": 1054
+          }
+        },
+        {
+          "step": "worker-stop",
+          "command": "docker compose --env-file /dev/null --project-name mb4050-cap095-a03 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a03/offline.yaml stop -t 10 telegram",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a03/worker-stop.log",
+            "sha256": "479c39513b355ecdb6ff17d77b2b8a139ad5b872cdbb8f4181a8f9a0e469b99c",
+            "bytes": 99
+          }
+        },
+        {
+          "step": "worker-exit",
+          "command": "docker inspect --format '{{.State.ExitCode}}' 59d58dc0180d127e9a3e5a36e5f9230c4033f988edd6e764a346f93437fac026",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a03/worker-exit.log",
+            "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+            "bytes": 2
+          }
+        },
+        {
+          "step": "stock-worker-evidence",
+          "command": "jq --exit-status -s '\n        .[0] as $initial | .[1] as $reopened |\n        $initial.cutoff == $reopened.cutoff and\n        $initial.dialogRequests == [{\"limit\": 100}] and\n        ($initial.messageRequests | length) == 1 and\n        $initial.messageRequests[0].limit == 100 and\n        $initial.messageRequests[0].offset_id == 0 and\n        $initial.messageRequests[0].returned == [3, 2, 1] and\n        $initial.ackPosition == 0 and $reopened.ackPosition == 4 and\n        $reopened.dialogRequests == [] and $reopened.messageRequests == []\n    ' /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a03/worker-initial-finished.json /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a03/worker-reopened-finished.json",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a03/stock-worker-evidence.log",
+            "sha256": "a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74",
+            "bytes": 5
+          }
+        },
+        {
+          "step": "make-check",
+          "command": "make --no-print-directory -C /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a03/checkout SHELL=/bin/sh 'TOOLS_COMPOSE=docker compose --env-file /dev/null --project-name mb4050-cap095-a03 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a03/offline.yaml' -f Makefile -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-050/cap-095/acceptance.mk check",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a03/make-check.log",
+            "sha256": "172fe9ea4a57acad41434984df6d1172ed38748a199495560c213212bff3e4ad",
+            "bytes": 995
+          }
+        },
+        {
+          "step": "source-after",
+          "command": "sha256sum --strict --quiet --check /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a03/source.sha256",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a03/source-after.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        },
+        {
+          "step": "source-tested",
+          "command": "sha256sum --strict --quiet --check /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a03/source.sha256",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a03/source-tested.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        },
+        {
+          "step": "checkout-scope",
+          "command": "git -C /home/vladimir/Documents/MessageBoxV4+/prog check-ignore .cache/messagebox-v4/MB4-050/cap-095",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a03/checkout-scope.log",
+            "sha256": "6b5d07c4cfbe4185b92e31382ab59f27681e1c97140639ac048fd5f0f99bb398",
+            "bytes": 37
+          }
+        },
+        {
+          "step": "worker-logs",
+          "command": "docker compose --env-file /dev/null --project-name mb4050-cap095-a03 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a03/offline.yaml logs --no-color telegram",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a03/worker-logs.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        },
+        {
+          "step": "cleanup",
+          "command": "docker compose --env-file /dev/null --project-name mb4050-cap095-a03 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a03/offline.yaml down --volumes",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a03/cleanup.log",
+            "sha256": "b9c7e581394c0f142988cfcbd53a82140c59ec41dbdb678d298d2bf42fc6bc2a",
+            "bytes": 372
+          }
+        }
+      ]
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && set -eu\n/bin/sh -n prog/.cache/messagebox-v4/MB4-050/cap-095/run.sh\ncmp prog/.cache/messagebox-v4/MB4-050/cap-095/stock-telegram.spec.ts prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a03/checkout/.cache/messagebox-v4/MB4-050/stock-telegram.spec.ts\ncmp prog/.cache/messagebox-v4/MB4-050/cap-095/stock-telegram.ts prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a03/checkout/.cache/messagebox-v4/MB4-050/stock-telegram.ts\ntest \"$(git -C prog rev-parse HEAD)\" = \"$(cat prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a03/checkout-head.log)\"\ntest \"$(git -C prog branch --show-current)\" = \"$(cat prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a03/checkout-branch.log)\"\ntest -z \"$(git -C prog diff --name-only -- .cache/messagebox-v4/MB4-050)\"\ngit -C prog check-ignore .cache/messagebox-v4/MB4-050/cap-095\njq -e '\"'\"'(.numPassedTests == 1) and (.numTotalTests == 1) and (.numFailedTests == 0)'\"'\"' prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a03/vitest.json\njq -e '\"'\"'\n  (.status == \"PASS\") and\n  (.nativePage.sha256 == ([.relay[] | .pageSha256 | select(. != null)] | first)) and\n  (.recovered.messages == .committed.messages) and\n  (.recovered.inbox == .committed.inbox) and\n  (.recovered.cutoff == .committed.cutoff) and\n  (.recovered.stream.history == .committed.stream.history) and\n  (.http.health.state == \"partial\") and\n  (.http.history.items | length == 2) and\n  ([.relay[] | .ack | select(. != null) | .forwarded] == [false, true]) and\n  (.publicPoll.status == 409) and (.controller.reassignedExit == 75)\n'\"'\"' prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a03/observations.json\nsha256sum prog/.cache/messagebox-v4/MB4-050/cap-095/acceptance.mk prog/.cache/messagebox-v4/MB4-050/cap-095/run.sh prog/.cache/messagebox-v4/MB4-050/cap-095/telegram-history.py prog/.cache/messagebox-v4/MB4-050/cap-095/stock-telegram.ts prog/.cache/messagebox-v4/MB4-050/cap-095/stock-telegram.spec.ts'",
+      "exitCode": 0
+    }
+  ],
+  "recoveredAttempts": [
+    {
+      "run": {
+        "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -C prog -f .cache/messagebox-v4/MB4-050/cap-095/acceptance.mk SHELL=/bin/sh RUN_ID=a01 window'",
+        "exitCode": 2,
+        "steps": [
+          {
+            "step": "input-hashes",
+            "command": "sha256sum --strict --check /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-050/cap-095/window-a01/inputs.sha256",
+            "exitCode": 0,
+            "log": {
+              "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/window-a01/input-hashes.log",
+              "sha256": "443f71ca332df2400838ae728d7ded9510bac82c40bea7dbd8ab3466bd4113ff",
+              "bytes": 1067
+            }
+          },
+          {
+            "step": "image-id",
+            "command": "docker image inspect --format '{{.Id}}' mb4-056-telegram@sha256:4d3410b162e1c9235117346f46b8bb61f0f3e739060ad7ab891c5264006e3547",
+            "exitCode": 0,
+            "log": {
+              "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/window-a01/image-id.log",
+              "sha256": "165ea3d4e03d063baff79461ebe6c9faf7b5e50a92aa78bb98c3544f49817ddd",
+              "bytes": 72
+            }
+          },
+          {
+            "step": "window-initial",
+            "command": "docker run --rm --pull=never --platform linux/amd64 --network none --read-only --cap-drop ALL --security-opt no-new-privileges --pids-limit 64 --memory 256m --user 1000:1000 --mount type=bind,src=/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-050/cap-095/telegram-history.py,dst=/fixture.py,readonly --mount type=bind,src=/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-050/cap-095/window-a01,dst=/results --entrypoint /usr/local/bin/python3 mb4-056-telegram@sha256:4d3410b162e1c9235117346f46b8bb61f0f3e739060ad7ab891c5264006e3547 -IB /fixture.py window initial /results",
+            "exitCode": 0,
+            "log": {
+              "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/window-a01/window-initial.log",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "bytes": 0
+            }
+          },
+          {
+            "step": "window-reopened",
+            "command": "docker run --rm --pull=never --platform linux/amd64 --network none --read-only --cap-drop ALL --security-opt no-new-privileges --pids-limit 64 --memory 256m --user 1000:1000 --mount type=bind,src=/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-050/cap-095/telegram-history.py,dst=/fixture.py,readonly --mount type=bind,src=/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-050/cap-095/window-a01,dst=/results --entrypoint /usr/local/bin/python3 mb4-056-telegram@sha256:4d3410b162e1c9235117346f46b8bb61f0f3e739060ad7ab891c5264006e3547 -IB /fixture.py window reopened /results",
+            "exitCode": 0,
+            "log": {
+              "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/window-a01/window-reopened.log",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "bytes": 0
+            }
+          },
+          {
+            "step": "published-ingest",
+            "command": "sha256sum --strict --check /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-102/inbound-journals-20261211/published.sha256",
+            "exitCode": 0,
+            "log": {
+              "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/window-a01/published-ingest.log",
+              "sha256": "e9de5827646df06925b3c3c1af9b748fd024439c640ca33b3fbab4245befc546",
+              "bytes": 576
+            }
+          },
+          {
+            "step": "stock-inputs",
+            "command": "sha256sum --strict --check /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-050/cap-095/window-a01/stock-inputs.sha256",
+            "exitCode": 1,
+            "log": {
+              "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/window-a01/stock-inputs.log",
+              "sha256": "f778c6ad438874c49f52ee687c34a1c4f7c5e098642f825551365a106c589fea",
+              "bytes": 150
+            }
+          }
+        ]
+      },
+      "finding": "Обе нативные фазы завершились с 0. Исходный Make продолжил чтение run.sh во время его дописывания. Итоговый прогон выполнен на зафиксированных файлах."
+    },
+    {
+      "run": {
+        "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -C prog -f .cache/messagebox-v4/MB4-050/cap-095/acceptance.mk SHELL=/bin/sh RUN_ID=a01 stock'",
+        "exitCode": 2,
+        "steps": [
+          {
+            "step": "input-hashes",
+            "command": "sha256sum --strict --check /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a01/inputs.sha256",
+            "exitCode": 0,
+            "log": {
+              "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a01/input-hashes.log",
+              "sha256": "443f71ca332df2400838ae728d7ded9510bac82c40bea7dbd8ab3466bd4113ff",
+              "bytes": 1067
+            }
+          },
+          {
+            "step": "image-id",
+            "command": "docker image inspect --format '{{.Id}}' mb4-056-telegram@sha256:4d3410b162e1c9235117346f46b8bb61f0f3e739060ad7ab891c5264006e3547",
+            "exitCode": 0,
+            "log": {
+              "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a01/image-id.log",
+              "sha256": "165ea3d4e03d063baff79461ebe6c9faf7b5e50a92aa78bb98c3544f49817ddd",
+              "bytes": 72
+            }
+          },
+          {
+            "step": "published-ingest",
+            "command": "sha256sum --strict --check /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-102/inbound-journals-20261211/published.sha256",
+            "exitCode": 0,
+            "log": {
+              "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a01/published-ingest.log",
+              "sha256": "e9de5827646df06925b3c3c1af9b748fd024439c640ca33b3fbab4245befc546",
+              "bytes": 576
+            }
+          },
+          {
+            "step": "stock-inputs",
+            "command": "sha256sum --strict --check /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a01/stock-inputs.sha256",
+            "exitCode": 0,
+            "log": {
+              "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a01/stock-inputs.log",
+              "sha256": "8eae79cfc91d53bd7c08be8a23956c0424d155bca219da608913a664ba33f3d9",
+              "bytes": 382
+            }
+          },
+          {
+            "step": "checkout-head",
+            "command": "git -C /home/vladimir/Documents/MessageBoxV4+/prog rev-parse HEAD",
+            "exitCode": 0,
+            "log": {
+              "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a01/checkout-head.log",
+              "sha256": "aa1e01bd2a02e9d6823f2076ad97647ee04f9cfc67e1dcbb99ededddba7c19bf",
+              "bytes": 41
+            }
+          },
+          {
+            "step": "checkout-branch",
+            "command": "git -C /home/vladimir/Documents/MessageBoxV4+/prog branch --show-current",
+            "exitCode": 0,
+            "log": {
+              "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a01/checkout-branch.log",
+              "sha256": "92e0a2e032660f2790866cb2659c7766ab9af9613af50846ace3840e7cec73dc",
+              "bytes": 38
+            }
+          },
+          {
+            "step": "snapshot",
+            "command": "rsync -a --exclude=.cache --exclude=node_modules --exclude=dist '--exclude=*.tsbuildinfo' '--exclude=.env*' '--exclude=.vite*' --exclude=.vitest-cache --relative Makefile compose.yaml package.json pnpm-lock.yaml pnpm-workspace.yaml .gitignore .prettierignore prettier.config.js eslint.config.js tsconfig.base.json tsconfig.json vitest.config.ts apps docker migration packages scripts /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a01/checkout/",
+            "exitCode": 0,
+            "log": {
+              "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a01/snapshot.log",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "bytes": 0
+            }
+          },
+          {
+            "step": "source-before",
+            "command": "sha256sum --strict --quiet --check /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a01/source.sha256",
+            "exitCode": 0,
+            "log": {
+              "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a01/source-before.log",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "bytes": 0
+            }
+          },
+          {
+            "step": "dependencies",
+            "command": "rsync -a --exclude=.vite --exclude=.vitest-cache --relative node_modules apps/api/node_modules apps/web/node_modules packages/contracts/node_modules packages/messagebox-sdk/node_modules /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a01/checkout/",
+            "exitCode": 0,
+            "log": {
+              "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a01/dependencies.log",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "bytes": 0
+            }
+          },
+          {
+            "step": "db-up",
+            "command": "docker compose --env-file /dev/null --project-name mb4050-cap095-a01 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a01/offline.yaml up --wait -d --wait-timeout 60 db",
+            "exitCode": 0,
+            "log": {
+              "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a01/db-up.log",
+              "sha256": "6593ad1909812bba645752da864b720ae9edaa85698cb51eba4bd78a50329720",
+              "bytes": 260
+            }
+          },
+          {
+            "step": "db-topology",
+            "command": "docker inspect --format '{{.HostConfig.NetworkMode}}/{{len .HostConfig.PortBindings}}' ac45e05bf6f351046a3411938205d622d5379762ef757d31376aa8b84caa76a5",
+            "exitCode": 0,
+            "log": {
+              "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a01/db-topology.log",
+              "sha256": "c5eddf4f36318a9b8b5674c4b9f9805429160b154e6054c625bc47789a2f40b5",
+              "bytes": 7
+            }
+          },
+          {
+            "step": "tools-topology",
+            "command": "docker compose --env-file /dev/null --project-name mb4050-cap095-a01 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a01/offline.yaml run --rm --no-deps tools /bin/sh -ec 'test \"$(ls /sys/class/net)\" = lo; ls /sys/class/net'",
+            "exitCode": 0,
+            "log": {
+              "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a01/tools-topology.log",
+              "sha256": "c6c7524e2111f22a9f7577211232d89a9e68cf5b9ed4a41ba77957c9771380a5",
+              "bytes": 3
+            }
+          },
+          {
+            "step": "postgres-version",
+            "command": "docker compose --env-file /dev/null --project-name mb4050-cap095-a01 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a01/offline.yaml exec -T db psql -X -p 15433 -U mb4_fixture_admin -d mb4_synthetic_verify -v ON_ERROR_STOP=1 -Atc 'SHOW server_version'",
+            "exitCode": 0,
+            "log": {
+              "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a01/postgres-version.log",
+              "sha256": "01491b0db046beeef789de329e17e4ab4d177033a0e0813371416c493a4613b0",
+              "bytes": 30
+            }
+          },
+          {
+            "step": "bootstrap",
+            "command": "make --no-print-directory -C /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a01/checkout SHELL=/bin/sh 'TOOLS_COMPOSE=docker compose --env-file /dev/null --project-name mb4050-cap095-a01 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a01/offline.yaml' -f Makefile -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-050/cap-095/acceptance.mk mb4-db-fixture-bootstrap",
+            "exitCode": 0,
+            "log": {
+              "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a01/bootstrap.log",
+              "sha256": "c7a0de8f7905fdc976b0aeea3fdc1411397e756683088b2059dfb1af41524781",
+              "bytes": 459
+            }
+          },
+          {
+            "step": "bootstrap-schemas",
+            "command": "docker compose --env-file /dev/null --project-name mb4050-cap095-a01 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a01/offline.yaml exec -T db psql -X -p 15433 -U mb4_fixture_admin -d mb4_synthetic_verify -v ON_ERROR_STOP=1 -c 'DROP SCHEMA identity,media,realtime RESTRICT'",
+            "exitCode": 0,
+            "log": {
+              "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a01/bootstrap-schemas.log",
+              "sha256": "5fd4dd983ae182329483d342c600c771914d0dccac3ac4e65f1978d5f8ab0a35",
+              "bytes": 12
+            }
+          },
+          {
+            "step": "migrate",
+            "command": "make --no-print-directory -C /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a01/checkout SHELL=/bin/sh 'TOOLS_COMPOSE=docker compose --env-file /dev/null --project-name mb4050-cap095-a01 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a01/offline.yaml' -f Makefile -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-050/cap-095/acceptance.mk mb4-call-db-migrate",
+            "exitCode": 0,
+            "log": {
+              "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a01/migrate.log",
+              "sha256": "65335fa8681dd01d71bd3861547118ed6189384033f7ac8932e9e54a8b9bc9a7",
+              "bytes": 403
+            }
+          },
+          {
+            "step": "migration-count",
+            "command": "docker compose --env-file /dev/null --project-name mb4050-cap095-a01 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a01/offline.yaml exec -T db psql -X -p 15433 -U mb4_fixture_admin -d mb4_synthetic_verify -v ON_ERROR_STOP=1 -Atc 'SELECT count(*) FROM drizzle.__drizzle_migrations'",
+            "exitCode": 0,
+            "log": {
+              "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a01/migration-count.log",
+              "sha256": "ce678067b339bdf19e0ed36e1f3a8c007439b2135a412cfda3ea1169e32dd1fc",
+              "bytes": 4
+            }
+          },
+          {
+            "step": "migration-ledger",
+            "command": "docker compose --env-file /dev/null --project-name mb4050-cap095-a01 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a01/offline.yaml exec -T db psql -X -p 15433 -U mb4_fixture_admin -d mb4_synthetic_verify -v ON_ERROR_STOP=1 -Atc 'SELECT id,hash,created_at FROM drizzle.__drizzle_migrations ORDER BY id'",
+            "exitCode": 0,
+            "log": {
+              "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a01/migration-ledger.log",
+              "sha256": "2fff7eca3dc3ef11c255b89e327c1951d07533be4774136c6d2dd744704680f1",
+              "bytes": 8856
+            }
+          },
+          {
+            "step": "build",
+            "command": "make --no-print-directory -C /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a01/checkout SHELL=/bin/sh 'TOOLS_COMPOSE=docker compose --env-file /dev/null --project-name mb4050-cap095-a01 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a01/offline.yaml' -f Makefile -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-050/cap-095/acceptance.mk mb4-contracts-build mb4-api-build",
+            "exitCode": 0,
+            "log": {
+              "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a01/build.log",
+              "sha256": "8924dfab3acdc92e19247c88e0588e07c80a271608e6a168e44ff71d12c01765",
+              "bytes": 534
+            }
+          },
+          {
+            "step": "worker-up",
+            "command": "docker compose --env-file /dev/null --project-name mb4050-cap095-a01 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a01/offline.yaml up -d --no-deps telegram",
+            "exitCode": 0,
+            "log": {
+              "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a01/worker-up.log",
+              "sha256": "57bdda9aa3747985536899a9da5745c40109e138873fb91297f2a9f13b3d32c6",
+              "bytes": 198
+            }
+          },
+          {
+            "step": "worker-topology",
+            "command": "docker inspect --format '{{.HostConfig.NetworkMode}}/{{len .HostConfig.PortBindings}}' bec62ccb4afe640ba0f5bf79be2b4f248e415d05642e62e1073c5b664a701c0a",
+            "exitCode": 0,
+            "log": {
+              "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a01/worker-topology.log",
+              "sha256": "c5eddf4f36318a9b8b5674c4b9f9805429160b154e6054c625bc47789a2f40b5",
+              "bytes": 7
+            }
+          },
+          {
+            "step": "worker-ready",
+            "command": "timeout 15s /bin/sh -ec 'until test -S \"$1\" && test -f \"$2\"; do sleep 0.1; done' wait /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a01/telegram-initial.sock /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a01/worker-initial-started.json",
+            "exitCode": 0,
+            "log": {
+              "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a01/worker-ready.log",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "bytes": 0
+            }
+          },
+          {
+            "step": "stock-acceptance",
+            "command": "make --no-print-directory -C /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a01/checkout SHELL=/bin/sh 'TOOLS_COMPOSE=docker compose --env-file /dev/null --project-name mb4050-cap095-a01 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a01/offline.yaml' -f Makefile -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-050/cap-095/acceptance.mk verify-stock",
+            "exitCode": 2,
+            "log": {
+              "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a01/stock-acceptance.log",
+              "sha256": "787fc7bcd07d5bda8c762c7d550e5f18836dc343163690fd402e7e285a1c080b",
+              "bytes": 2465
+            }
+          },
+          {
+            "step": "worker-logs",
+            "command": "docker compose --env-file /dev/null --project-name mb4050-cap095-a01 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a01/offline.yaml logs --no-color telegram",
+            "exitCode": 0,
+            "log": {
+              "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a01/worker-logs.log",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "bytes": 0
+            }
+          },
+          {
+            "step": "cleanup",
+            "command": "docker compose --env-file /dev/null --project-name mb4050-cap095-a01 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a01/offline.yaml down --volumes",
+            "exitCode": 0,
+            "log": {
+              "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a01/cleanup.log",
+              "sha256": "01e0d3c6f15798018739cd8b54d4e957363cbd415f7bc1673a2d8de098ee1617",
+              "bytes": 372
+            }
+          }
+        ]
+      },
+      "finding": "Проверочный relay ограничивал GET журналом и отвергал штатный GET capabilities. Второй прогон передал этот GET без изменения ответа."
+    },
+    {
+      "run": {
+        "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -C prog -f .cache/messagebox-v4/MB4-050/cap-095/acceptance.mk SHELL=/bin/sh RUN_ID=a02 stock'",
+        "exitCode": 2,
+        "steps": [
+          {
+            "step": "input-hashes",
+            "command": "sha256sum --strict --check /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a02/inputs.sha256",
+            "exitCode": 0,
+            "log": {
+              "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a02/input-hashes.log",
+              "sha256": "443f71ca332df2400838ae728d7ded9510bac82c40bea7dbd8ab3466bd4113ff",
+              "bytes": 1067
+            }
+          },
+          {
+            "step": "image-id",
+            "command": "docker image inspect --format '{{.Id}}' mb4-056-telegram@sha256:4d3410b162e1c9235117346f46b8bb61f0f3e739060ad7ab891c5264006e3547",
+            "exitCode": 0,
+            "log": {
+              "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a02/image-id.log",
+              "sha256": "165ea3d4e03d063baff79461ebe6c9faf7b5e50a92aa78bb98c3544f49817ddd",
+              "bytes": 72
+            }
+          },
+          {
+            "step": "published-ingest",
+            "command": "sha256sum --strict --check /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-102/inbound-journals-20261211/published.sha256",
+            "exitCode": 0,
+            "log": {
+              "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a02/published-ingest.log",
+              "sha256": "e9de5827646df06925b3c3c1af9b748fd024439c640ca33b3fbab4245befc546",
+              "bytes": 576
+            }
+          },
+          {
+            "step": "stock-inputs",
+            "command": "sha256sum --strict --check /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a02/stock-inputs.sha256",
+            "exitCode": 0,
+            "log": {
+              "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a02/stock-inputs.log",
+              "sha256": "8eae79cfc91d53bd7c08be8a23956c0424d155bca219da608913a664ba33f3d9",
+              "bytes": 382
+            }
+          },
+          {
+            "step": "checkout-head",
+            "command": "git -C /home/vladimir/Documents/MessageBoxV4+/prog rev-parse HEAD",
+            "exitCode": 0,
+            "log": {
+              "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a02/checkout-head.log",
+              "sha256": "aa1e01bd2a02e9d6823f2076ad97647ee04f9cfc67e1dcbb99ededddba7c19bf",
+              "bytes": 41
+            }
+          },
+          {
+            "step": "checkout-branch",
+            "command": "git -C /home/vladimir/Documents/MessageBoxV4+/prog branch --show-current",
+            "exitCode": 0,
+            "log": {
+              "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a02/checkout-branch.log",
+              "sha256": "92e0a2e032660f2790866cb2659c7766ab9af9613af50846ace3840e7cec73dc",
+              "bytes": 38
+            }
+          },
+          {
+            "step": "snapshot",
+            "command": "rsync -a --exclude=.cache --exclude=node_modules --exclude=dist '--exclude=*.tsbuildinfo' '--exclude=.env*' '--exclude=.vite*' --exclude=.vitest-cache --relative Makefile compose.yaml package.json pnpm-lock.yaml pnpm-workspace.yaml .gitignore .prettierignore prettier.config.js eslint.config.js tsconfig.base.json tsconfig.json vitest.config.ts apps docker migration packages scripts /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a02/checkout/",
+            "exitCode": 0,
+            "log": {
+              "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a02/snapshot.log",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "bytes": 0
+            }
+          },
+          {
+            "step": "source-before",
+            "command": "sha256sum --strict --quiet --check /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a02/source.sha256",
+            "exitCode": 0,
+            "log": {
+              "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a02/source-before.log",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "bytes": 0
+            }
+          },
+          {
+            "step": "dependencies",
+            "command": "rsync -a --exclude=.vite --exclude=.vitest-cache --relative node_modules apps/api/node_modules apps/web/node_modules packages/contracts/node_modules packages/messagebox-sdk/node_modules /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a02/checkout/",
+            "exitCode": 0,
+            "log": {
+              "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a02/dependencies.log",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "bytes": 0
+            }
+          },
+          {
+            "step": "db-up",
+            "command": "docker compose --env-file /dev/null --project-name mb4050-cap095-a02 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a02/offline.yaml up --wait -d --wait-timeout 60 db",
+            "exitCode": 0,
+            "log": {
+              "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a02/db-up.log",
+              "sha256": "c7082052e1ed19505699735437c511c713c793a9e0f21904d8e8f939c2cc76fa",
+              "bytes": 260
+            }
+          },
+          {
+            "step": "db-topology",
+            "command": "docker inspect --format '{{.HostConfig.NetworkMode}}/{{len .HostConfig.PortBindings}}' 627ffb5b308dc383c61a299585cbb9366afd2e5bc6495019254986bedf5a2ef6",
+            "exitCode": 0,
+            "log": {
+              "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a02/db-topology.log",
+              "sha256": "c5eddf4f36318a9b8b5674c4b9f9805429160b154e6054c625bc47789a2f40b5",
+              "bytes": 7
+            }
+          },
+          {
+            "step": "tools-topology",
+            "command": "docker compose --env-file /dev/null --project-name mb4050-cap095-a02 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a02/offline.yaml run --rm --no-deps tools /bin/sh -ec 'test \"$(ls /sys/class/net)\" = lo; ls /sys/class/net'",
+            "exitCode": 0,
+            "log": {
+              "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a02/tools-topology.log",
+              "sha256": "c6c7524e2111f22a9f7577211232d89a9e68cf5b9ed4a41ba77957c9771380a5",
+              "bytes": 3
+            }
+          },
+          {
+            "step": "postgres-version",
+            "command": "docker compose --env-file /dev/null --project-name mb4050-cap095-a02 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a02/offline.yaml exec -T db psql -X -p 15433 -U mb4_fixture_admin -d mb4_synthetic_verify -v ON_ERROR_STOP=1 -Atc 'SHOW server_version'",
+            "exitCode": 0,
+            "log": {
+              "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a02/postgres-version.log",
+              "sha256": "01491b0db046beeef789de329e17e4ab4d177033a0e0813371416c493a4613b0",
+              "bytes": 30
+            }
+          },
+          {
+            "step": "bootstrap",
+            "command": "make --no-print-directory -C /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a02/checkout SHELL=/bin/sh 'TOOLS_COMPOSE=docker compose --env-file /dev/null --project-name mb4050-cap095-a02 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a02/offline.yaml' -f Makefile -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-050/cap-095/acceptance.mk mb4-db-fixture-bootstrap",
+            "exitCode": 0,
+            "log": {
+              "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a02/bootstrap.log",
+              "sha256": "60db3ab5841d89609f420b7877c56a02e51b9a184ed7adf77dc9813493e04e5b",
+              "bytes": 459
+            }
+          },
+          {
+            "step": "bootstrap-schemas",
+            "command": "docker compose --env-file /dev/null --project-name mb4050-cap095-a02 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a02/offline.yaml exec -T db psql -X -p 15433 -U mb4_fixture_admin -d mb4_synthetic_verify -v ON_ERROR_STOP=1 -c 'DROP SCHEMA identity,media,realtime RESTRICT'",
+            "exitCode": 0,
+            "log": {
+              "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a02/bootstrap-schemas.log",
+              "sha256": "5fd4dd983ae182329483d342c600c771914d0dccac3ac4e65f1978d5f8ab0a35",
+              "bytes": 12
+            }
+          },
+          {
+            "step": "migrate",
+            "command": "make --no-print-directory -C /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a02/checkout SHELL=/bin/sh 'TOOLS_COMPOSE=docker compose --env-file /dev/null --project-name mb4050-cap095-a02 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a02/offline.yaml' -f Makefile -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-050/cap-095/acceptance.mk mb4-call-db-migrate",
+            "exitCode": 0,
+            "log": {
+              "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a02/migrate.log",
+              "sha256": "06f3c8672a79590b952061f5600119b75858b6adae07c5d3b9c7d713e49fd522",
+              "bytes": 403
+            }
+          },
+          {
+            "step": "migration-count",
+            "command": "docker compose --env-file /dev/null --project-name mb4050-cap095-a02 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a02/offline.yaml exec -T db psql -X -p 15433 -U mb4_fixture_admin -d mb4_synthetic_verify -v ON_ERROR_STOP=1 -Atc 'SELECT count(*) FROM drizzle.__drizzle_migrations'",
+            "exitCode": 0,
+            "log": {
+              "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a02/migration-count.log",
+              "sha256": "ce678067b339bdf19e0ed36e1f3a8c007439b2135a412cfda3ea1169e32dd1fc",
+              "bytes": 4
+            }
+          },
+          {
+            "step": "migration-ledger",
+            "command": "docker compose --env-file /dev/null --project-name mb4050-cap095-a02 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a02/offline.yaml exec -T db psql -X -p 15433 -U mb4_fixture_admin -d mb4_synthetic_verify -v ON_ERROR_STOP=1 -Atc 'SELECT id,hash,created_at FROM drizzle.__drizzle_migrations ORDER BY id'",
+            "exitCode": 0,
+            "log": {
+              "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a02/migration-ledger.log",
+              "sha256": "2fff7eca3dc3ef11c255b89e327c1951d07533be4774136c6d2dd744704680f1",
+              "bytes": 8856
+            }
+          },
+          {
+            "step": "build",
+            "command": "make --no-print-directory -C /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a02/checkout SHELL=/bin/sh 'TOOLS_COMPOSE=docker compose --env-file /dev/null --project-name mb4050-cap095-a02 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a02/offline.yaml' -f Makefile -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-050/cap-095/acceptance.mk mb4-contracts-build mb4-api-build",
+            "exitCode": 0,
+            "log": {
+              "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a02/build.log",
+              "sha256": "6deba6f04070e1bc245808631ba69fc97b4b1247ef4519df0867f98bb6dd037e",
+              "bytes": 534
+            }
+          },
+          {
+            "step": "worker-up",
+            "command": "docker compose --env-file /dev/null --project-name mb4050-cap095-a02 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a02/offline.yaml up -d --no-deps telegram",
+            "exitCode": 0,
+            "log": {
+              "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a02/worker-up.log",
+              "sha256": "4f1fc62031dda39fb30bfc41a9789782128c03e42cdcfb34b3538d143ef57139",
+              "bytes": 198
+            }
+          },
+          {
+            "step": "worker-topology",
+            "command": "docker inspect --format '{{.HostConfig.NetworkMode}}/{{len .HostConfig.PortBindings}}' 148b3a42e182243c1d66fe43ccc232770fe84049ebf6045152360b81327fa603",
+            "exitCode": 0,
+            "log": {
+              "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a02/worker-topology.log",
+              "sha256": "c5eddf4f36318a9b8b5674c4b9f9805429160b154e6054c625bc47789a2f40b5",
+              "bytes": 7
+            }
+          },
+          {
+            "step": "worker-ready",
+            "command": "timeout 15s /bin/sh -ec 'until test -S \"$1\" && test -f \"$2\"; do sleep 0.1; done' wait /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a02/telegram-initial.sock /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a02/worker-initial-started.json",
+            "exitCode": 0,
+            "log": {
+              "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a02/worker-ready.log",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "bytes": 0
+            }
+          },
+          {
+            "step": "stock-acceptance",
+            "command": "make --no-print-directory -C /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a02/checkout SHELL=/bin/sh 'TOOLS_COMPOSE=docker compose --env-file /dev/null --project-name mb4050-cap095-a02 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a02/offline.yaml' -f Makefile -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-050/cap-095/acceptance.mk verify-stock",
+            "exitCode": 2,
+            "log": {
+              "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a02/stock-acceptance.log",
+              "sha256": "886f9c10149bdc1e6bca6f45a7c0ad351e00f5c650df143a17d7447b628c4308",
+              "bytes": 3032
+            }
+          },
+          {
+            "step": "worker-logs",
+            "command": "docker compose --env-file /dev/null --project-name mb4050-cap095-a02 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a02/offline.yaml logs --no-color telegram",
+            "exitCode": 0,
+            "log": {
+              "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a02/worker-logs.log",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "bytes": 0
+            }
+          },
+          {
+            "step": "cleanup",
+            "command": "docker compose --env-file /dev/null --project-name mb4050-cap095-a02 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a02/offline.yaml down --volumes",
+            "exitCode": 0,
+            "log": {
+              "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a02/cleanup.log",
+              "sha256": "b8d95b2cd269ba308c02342d0ff263a28315183c4a19f0f8d1814001620f5573",
+              "bytes": 372
+            }
+          }
+        ]
+      },
+      "finding": "После ACK Telegram выдал новый токен для пустой страницы на той же позиции. Финальный прогон проверил ровно этот переход и сохранение фактов."
+    }
+  ],
+  "matrixHandoff": {
+    "capability": "CAP-095",
+    "provider": "telegram",
+    "operation": "history.bounded_recovery",
+    "status": "PASS_SYNTHETIC",
+    "owner": "MB4-057"
+  },
+  "layers": {
+    "pinnedTelegramWorker": {
+      "upstreamShape": {
+        "dialogs": 103,
+        "messagesPerDialog": 104
+      },
+      "sdkArgs": {
+        "iter_dialogs": {
+          "limit": 100
+        },
+        "get_messages": {
+          "limit": 100,
+          "offset_id": 0
+        }
+      },
+      "observedPerExplicitImport": {
+        "dialogs": 100,
+        "messagesPerDialog": 100,
+        "messageEvents": 10000,
+        "source": "history",
+        "stateEvents": 1,
+        "state": "partial",
+        "oldestIdInEachWindow": 5,
+        "newestIdInEachWindow": 104,
+        "messageOrderWithinDialog": "oldest to newest"
+      },
+      "queriesWithoutExplicitImport": 0,
+      "sameKeySdkCallsBeforeAndAfterRestart": 0,
+      "cutoffBeforeAndAfterRestart": "2026-12-11T22:40:59Z",
+      "evidence": [
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/window-a02/window-initial.json",
+          "sha256": "7fe2eb52e1024a86aa02c114d9a59293e6e9b87cf17ecb13122bdb0535f09919",
+          "bytes": 135448
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/window-a02/window-reopened.json",
+          "sha256": "149df5b2ed9480c00fdc1b56cc13ed53e81fbd19f842df13d7b039fa89472624",
+          "bytes": 136350
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/window-a02/window-initial-events.jsonl",
+          "sha256": "06dc0084b3368841580d229dc529f7d2f922d69304d17fb3514ab5fce7aea3dc",
+          "bytes": 6170326
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/window-a02/window-reopened-events.jsonl",
+          "sha256": "05fc6de4a07b34415a2c3c7b08ff702a96915b9a57971adeaff84c244172e91a",
+          "bytes": 6170326
+        }
+      ]
+    },
+    "assignedIngestPostgresAndHttp": {
+      "source": "telegram-native-102",
+      "cutoff": "2026-12-11T22:45:02Z",
+      "cutoffOffsetsMs": [
+        -1000,
+        0,
+        1000
+      ],
+      "before": "ignored_before_cutoff tombstone without message content",
+      "atAndAfter": {
+        "stored": 2,
+        "source": "history"
+      },
+      "historyEventPersisted": true,
+      "databaseState": "partial",
+      "http": {
+        "status": 200,
+        "history": {
+          "freshness": "current",
+          "state": "partial",
+          "observedAt": "2026-12-11T22:45:18.725036+00:00"
+        }
+      },
+      "independentPostgresReadBeforeEachAck": true,
+      "initialAck": {
+        "controller": "unknown",
+        "position": 0
+      },
+      "afterRestart": {
+        "controller": "acknowledged",
+        "position": 4,
+        "newMessages": 0
+      },
+      "reassignedControllerExit": 75,
+      "providerCallsFromOldAssignmentAfterReplacement": 0,
+      "unregisteredPollHttpStatus": 409,
+      "evidence": [
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a03/observations.json",
+          "sha256": "afb0464fa85ab546eea7c73263127d663dd685a9042958b73f662aece24d071b",
+          "bytes": 19693
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a03/vitest.json",
+          "sha256": "7292e2db56dff1350137a729740d1975e0fe06cb593e93bed3c2d06e0d8bafea",
+          "bytes": 1006
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a03/worker-initial-started.json",
+          "sha256": "733c275d14027ce7cd8971273ab4d5d3f61e466fd9bfa272057924b47c4dc898",
+          "bytes": 153
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a03/worker-initial-finished.json",
+          "sha256": "5bd8b31a17cbefff474aff4d28b6e8d39fec6b5c1a287d92966e5e09d344d75a",
+          "bytes": 359
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a03/worker-reopened-started.json",
+          "sha256": "733c275d14027ce7cd8971273ab4d5d3f61e466fd9bfa272057924b47c4dc898",
+          "bytes": 153
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a03/worker-reopened-finished.json",
+          "sha256": "0f08245c9493db79046e720488d85fa4d0f2af24029c5517e8a642c469945cc9",
+          "bytes": 153
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a03/controller-initial.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a03/controller-reopened.log",
+          "sha256": "e3368c9cfe6dc0735f3130332830a3a2c454e28ae042b823f259718686a07a13",
+          "bytes": 42
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a03/remaining-resources.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a03/migration-ledger.log",
+          "sha256": "2fff7eca3dc3ef11c255b89e327c1951d07533be4774136c6d2dd744704680f1",
+          "bytes": 8856
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a03/source.sha256",
+          "sha256": "c57d88923400ed0395b381883692c3214e7c11a13497d040efd76d82e4c8c814",
+          "bytes": 303687
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a03/offline.yaml",
+          "sha256": "53d5f77bf510e974b4c7c87b12c03f0ad2fc050167771b042b01b2c564e67eb9",
+          "bytes": 2190
+        }
+      ]
+    }
+  },
+  "selfReview": {
+    "status": "PASS",
+    "fixtureAndProductionBoundaries": "Pinned worker and OrderAdapter with a synthetic TelegramClient, one verbatim representative journal page through the current compiled controller, real PostgreSQL, authenticated current AppModule HTTP. Runtime tunnel and Telegram servers are outside this fixture.",
+    "cutoffProvisioning": "First connection timestamp comes from the pinned worker. The fixture initializes the PostgreSQL account once with that value and reads it back through the owning controller and HTTP. Restart reuses the native SQLite and PostgreSQL state.",
+    "artifactVerification": "Stock test source compared with published fixture bytes. Product source manifest matched the published checkout and the test snapshot. Docker namespaces had only loopback and no published ports. The stock Docker resources were removed after verification.",
+    "makeCheck": {
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-050/cap-095/stock-a03/make-check.log",
+        "sha256": "172fe9ea4a57acad41434984df6d1172ed38748a199495560c213212bff3e4ad",
+        "bytes": 995
+      }
+    }
+  },
+  "remainingLocalBlockers": [],
+  "liveChecks": {
+    "status": "DEFERRED_OWNER",
+    "checks": [
+      "Telegram connection, provider account and real delivery with the deployment's transport"
+    ]
+  },
+  "reproduction": {
+    "window": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -C prog -f .cache/messagebox-v4/MB4-050/cap-095/acceptance.mk SHELL=/bin/sh RUN_ID=replay-01 window'",
+    "stock": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -C prog -f .cache/messagebox-v4/MB4-050/cap-095/acceptance.mk SHELL=/bin/sh RUN_ID=replay-01 stock'",
+    "runDirectoryRule": "Use a fresh RUN_ID for each subsequent replay. Exact accepted commands use a02 and a03."
+  }
+}

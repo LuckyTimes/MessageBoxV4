@@ -25,7 +25,10 @@ export type CommunityOpenSelection = Omit<CommunityChildSelection, 'credential' 
 export type PreparedCommunityOpen = Readonly<{
   locks: LockPlan;
   signal: AbortSignal;
+  runtimeEpoch: string;
+  nativeRevision: number;
   findTarget(scope: TransactionScope): Promise<CommunityDialogRead | null>;
+  openTarget(scope: TransactionScope): Promise<CommunityDialogRead | null>;
 }>;
 
 function openSourceLock(tenantId: string, target: CommunityOpenSelection): LockKey {
@@ -48,7 +51,7 @@ export abstract class CommunityOpenAuthority {
 
 type NativePairWitness = Readonly<{
   revision: string;
-  provenance: Readonly<{ runtimeEpoch: string }>;
+  provenance: Readonly<{ runtimeEpoch: string; observationRevision: number }>;
 }>;
 
 const nativeEpoch = /^[0-9a-f]{64}$/u;
@@ -146,18 +149,22 @@ export class ScopedCommunityOpenAuthority
     const evidence = Object.freeze({});
     this.openPairs.set(evidence, { target, witness, deadline, signal: bounded });
     try {
-      const child = await this.transactions.run({ ...plan, operationId: randomUUID() }, (scope) =>
-        this.dialogs.discoverOpenTargetLock(scope, evidence),
+      const destination = await this.transactions.run(
+        { ...plan, operationId: randomUUID() },
+        (scope) => this.dialogs.discoverOpenTargetLock(scope, evidence),
       );
-      if (!child) return null;
-      const subjects = [source, { ...child, mode: 'exclusive' } as const].sort((a, b) =>
+      if (!destination || destination.resourceId === source.resourceId) return null;
+      const subjects = [source, { ...destination, mode: 'exclusive' } as const].sort((a, b) =>
         a.resourceId.localeCompare(b.resourceId),
       );
       return await work(
         Object.freeze({
           locks: communityOpenLocks(binding.tenantId, target, subjects),
           signal: bounded,
+          runtimeEpoch: witness.provenance.runtimeEpoch,
+          nativeRevision: witness.provenance.observationRevision,
           findTarget: (scope: TransactionScope) => this.dialogs.findOpenTarget(scope, evidence),
+          openTarget: (scope: TransactionScope) => this.dialogs.openTarget(scope, evidence),
         }),
       );
     } finally {
@@ -168,6 +175,7 @@ export class ScopedCommunityOpenAuthority
   async authorizeOpenTarget(
     scope: TransactionScope,
     evidence: object,
+    intent?: 'create_unassigned',
   ): Promise<CommunityOpenTarget | null> {
     const prepared = this.openPairs.get(evidence);
     if (!prepared || !nativeEpoch.test(prepared.witness.provenance.runtimeEpoch)) return null;
@@ -179,15 +187,10 @@ export class ScopedCommunityOpenAuthority
     ])) {
       this.transactions.assertActive(scope, lock);
     }
-    const current = await this.captureOpenRoot(scope, target);
+    const current = await this.captureOpenSource(scope, target, intent);
     // The witness carries the bracketed provider epoch. Only local facts are read in this scope.
     if (current?.revision !== prepared.witness.revision || !live()) return null;
-    return Object.freeze({
-      account: current.account.resource,
-      sourceSubjectId: target.sourceSubjectId,
-      childId: target.childId,
-      readPlan: current.readPlan,
-    });
+    return Object.freeze(current.target);
   }
 
   private async prepareOpenPair(
@@ -197,36 +200,60 @@ export class ScopedCommunityOpenAuthority
     const { signal } = request;
     const capture = () =>
       this.transactions.run({ ...request, operationId: randomUUID() }, (scope) =>
-        this.captureOpenRoot(scope, target),
+        this.captureOpenSource(scope, target),
       );
     try {
       const before = await capture();
       if (!before) return null;
-      const { rootId, childId } = target;
-      const observed = await before.account.readForOpen({
-        rootId,
-        childId,
-        signal: AbortSignal.any([signal, AbortSignal.timeout(3000)]),
-        stillAllowed: async () => before.revision === (await capture())?.revision,
-      });
-      if (observed.status === 'unavailable') {
-        if (before.revision !== (await capture())?.revision) return null;
-        throw new CommunityProofUnavailable();
-      }
-      return observed.status === 'joined' && !signal.aborted
-        ? Object.freeze({ provenance: observed.provenance, revision: before.revision })
-        : null;
+      const active = AbortSignal.any([signal, AbortSignal.timeout(3000)]);
+      const stillAllowed = async () => before.revision === (await capture())?.revision;
+      return await this.observeOpenPair(target, before, active, stillAllowed);
     } catch (error) {
       if (ownershipDenied(error)) return null;
       throw error;
     }
   }
 
-  private async captureOpenRoot(scope: TransactionScope, target: CommunityOpenSelection) {
+  private async observeOpenPair(
+    target: CommunityOpenSelection,
+    before: NonNullable<Awaited<ReturnType<ScopedCommunityOpenAuthority['captureOpenSource']>>>,
+    active: AbortSignal,
+    stillAllowed: () => Promise<boolean>,
+  ): Promise<NativePairWitness | null> {
+    const native = await before.account.prepareRoot(active);
+    if (!(await stillAllowed())) return null;
+    if (native.status !== 'ready') {
+      if (native.status === 'unavailable' && native.reason === 'provider_unavailable')
+        throw new CommunityProofUnavailable();
+      return null;
+    }
+    const { rootId, childId } = target;
+    const observed = await before.account.readForOpen({
+      rootId,
+      childId,
+      signal: active,
+      stillAllowed,
+    });
+    if (observed.status === 'unavailable') {
+      if (!(await stillAllowed())) return null;
+      throw new CommunityProofUnavailable();
+    }
+    if (observed.status !== 'joined' || active.aborted) return null;
+    return observed.provenance.runtimeEpoch === native.runtimeEpoch
+      ? Object.freeze({ provenance: observed.provenance, revision: before.revision })
+      : null;
+  }
+
+  private async captureOpenSource(
+    scope: TransactionScope,
+    target: CommunityOpenSelection,
+    intent?: 'create_unassigned',
+  ) {
     try {
       const current = await this.credentials.current(scope, target.credential);
-      if (current?.subjectId !== target.sourceSubjectId) return null;
-      return await this.owners.capture(scope, target, current, 'open_root');
+      if (current?.kind !== 'dialog_iframe' || current.subjectId !== target.sourceSubjectId)
+        return null;
+      return await this.owners.captureOpenSource(scope, target, current, intent);
     } catch (error) {
       if (ownershipDenied(error)) return null;
       throw error;

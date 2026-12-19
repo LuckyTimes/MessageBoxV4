@@ -8,7 +8,10 @@ import {
   MessageBoxTenantAuditEvent,
 } from '@app/contracts';
 import type { AuditEvent } from '#modules/audit';
-import { TenantAdminOverviewUseCase } from '../application/tenant-admin-overview.use-case.js';
+import {
+  adminReadHeaders,
+  TenantAdminOverviewUseCase,
+} from '../application/tenant-admin-overview.use-case.js';
 import { ListTenantAuditUseCase } from '../application/list-tenant-audit.use-case.js';
 
 @Controller({ path: 'tenant-admin', version: '1' })
@@ -30,13 +33,7 @@ export class TenantAdminController {
       Number(request.headers['content-length'] ?? '0') !== 0
     )
       throw new BadRequestException();
-    const result = await this.overview.execute(
-      {
-        cookie: request.headers.cookie,
-        authorization: request.headers.authorization,
-      },
-      parsed.data,
-    );
+    const result = await this.overview.execute(adminReadHeaders(request), parsed.data);
     return MessageBoxTenantAdminOverviewResponse.parse(result);
   }
   @Get('events')
@@ -52,13 +49,7 @@ export class TenantAdminController {
       Number(request.headers['content-length'] ?? '0') !== 0
     )
       throw new BadRequestException();
-    const result = await this.audit.execute(
-      {
-        cookie: request.headers.cookie,
-        authorization: request.headers.authorization,
-      },
-      parsed.data,
-    );
+    const result = await this.audit.execute(adminReadHeaders(request), parsed.data);
     return MessageBoxTenantAuditResponse.parse({
       items: result.items.map(project),
       nextCursor: result.nextCursor,

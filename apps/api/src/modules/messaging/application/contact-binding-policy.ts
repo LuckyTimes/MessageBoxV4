@@ -1,5 +1,10 @@
 import { Injectable } from '@nestjs/common';
-import { AccessReadFacade, SessionResourceAuthorityFacade } from '#modules/access';
+import {
+  AccessReadFacade,
+  SessionResourceAuthorityFacade,
+  permitsExistingBinding,
+  type CheckedAccessReadPlan,
+} from '#modules/access';
 import { TransactionRunner, DatabaseUnavailableError } from '#platform/database/transaction-runner';
 import type { TransactionScope, TrustedTenantBinding } from '#platform/database/transaction-scope';
 import {
@@ -19,9 +24,15 @@ export class ContactBindingPolicy {
     private readonly sessions: DialogSessionRepository,
     private readonly transactions: TransactionRunner,
   ) {}
-  async identity(scope: TransactionScope, context: unknown): Promise<TrustedTenantBinding> {
+  async readPlan(
+    scope: TransactionScope,
+    context: unknown,
+  ): Promise<Readonly<{ plan: object; facts: CheckedAccessReadPlan }>> {
     const plan = await this.reads.create(scope, context);
-    const checked = await this.reads.revalidate(scope, plan);
+    return { plan, facts: await this.reads.revalidate(scope, plan) };
+  }
+  async identity(scope: TransactionScope, context: unknown): Promise<TrustedTenantBinding> {
+    const { facts: checked } = await this.readPlan(scope, context);
     const binding = this.transactions.assertActive(scope, {
       rank: 10,
       namespace: 'tenant-authority',
@@ -45,6 +56,21 @@ export class ContactBindingPolicy {
     });
     const checked = await this.authority.revalidateReplay(scope, permission);
     return Object.freeze({ ...loaded, kind: checked.resource.kind });
+  }
+  async eligibleTargets(
+    scope: TransactionScope,
+    input: Readonly<{ plan: unknown; source: AuthorizedBindingResource; ids: readonly string[] }>,
+  ): Promise<ReadonlyMap<string, AuthorizedBindingResource>> {
+    const targets = await this.sessions.loadBindingTargets(scope, input.ids);
+    const plan = await this.reads.revalidate(scope, input.plan);
+    const origin = this.authority.currentSendResource(scope, input.source.proof);
+    return new Map(
+      targets
+        .filter(({ proof }) =>
+          permitsExistingBinding(plan, origin, this.authority.currentSendResource(scope, proof)),
+        )
+        .map((target) => [target.subject.id, { ...target, kind: 'contact' }]),
+    );
   }
   async authorize(
     scope: TransactionScope,

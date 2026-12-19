@@ -1,4 +1,5 @@
 import { currentInboundTarget } from './inbound-identity.js';
+import type { NativeInboundEnvelope } from '#modules/connections';
 import { Injectable } from '@nestjs/common';
 import { AttachmentAvailabilityFacade, HistoryAttachmentsFacade } from '#modules/media';
 import type { TransactionScope } from '#platform/database/transaction-scope';
@@ -89,6 +90,35 @@ export class InboundMedia {
       target: input.target,
       origin: input.origin,
     };
+  }
+  async recordFailures(
+    scope: TransactionScope,
+    input: Readonly<{
+      event: Extract<NativeInboundEnvelope, { kind: 'message' }>;
+      bindings: readonly InboundMediaBinding[];
+      targets: readonly import('../application/inbound-ingest.repository.js').InboundTarget[];
+    }>,
+    check: () => Promise<void>,
+  ): Promise<void> {
+    for (const [index, part] of input.event.payload.documents.entries()) {
+      if (part.state !== 'failed') continue;
+      const binding = input.bindings[index];
+      if (binding?.mediaId !== part.media_id) throw new InboundIdentityConflictError();
+      const target = {
+        ...currentInboundTarget(input.targets, binding.target),
+        id: binding.attachmentId,
+      };
+      const current = await this.availability.describe(scope, target);
+      if (current.jobId !== binding.durableJobId) throw new InboundIdentityConflictError();
+      if (current.state === 'pending') {
+        await this.availability.fail(scope, {
+          target,
+          jobId: current.jobId,
+          retryAt: part.retry_at ?? null,
+        });
+      }
+      await check();
+    }
   }
   async adopt(
     scope: TransactionScope,

@@ -1,5 +1,6 @@
+import { CabinetSsoFacade } from '#modules/integrations';
 import { randomUUID } from 'node:crypto';
-import { Injectable } from '@nestjs/common';
+import { Inject, Injectable } from '@nestjs/common';
 import { LocalAuthenticationFacade } from '#modules/identity';
 import { TransactionRunner, type TransactionRequest } from '#platform/database/transaction-runner';
 import type { SessionLockHandle } from '#platform/database/transaction-scope';
@@ -37,6 +38,7 @@ export class ProviderStopDispatch {
 }
 @Injectable()
 export class CurrentProviderStopExecutor extends ProviderStopExecutor {
+  @Inject(CabinetSsoFacade) private readonly cabinet: CabinetSsoFacade | null = null;
   constructor(
     private readonly authentication: LocalAuthenticationFacade,
     private readonly transactions: TransactionRunner,
@@ -68,7 +70,9 @@ export class CurrentProviderStopExecutor extends ProviderStopExecutor {
     });
   }
   private request(proof: object, accountId: string, signal: AbortSignal): TransactionRequest {
-    const authority = this.authentication.resolve(proof);
+    const authority = this.cabinet?.owns(proof)
+      ? this.cabinet.resolve(proof)
+      : this.authentication.resolve(proof);
     return {
       admission: proof,
       operationId: randomUUID(),

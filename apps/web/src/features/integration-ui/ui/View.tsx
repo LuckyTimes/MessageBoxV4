@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useId, useRef, useState } from 'react';
 import type { SubmitEvent, ReactElement } from 'react';
 import type {
   MessageBoxIntegrationResponse,
@@ -26,6 +26,7 @@ function KeyFields({ initial, error }: { initial: Config['keys']; error?: string
   const [rows, setRows] = useState<KeyRow[]>(() =>
     initial.length ? initial.map((key, row) => ({ row, initial: key })) : [{ row: 0 }],
   );
+  const errorId = useId();
   const next = useRef(initial.length || 1);
   function add(): void {
     const field = { row: next.current++ };
@@ -35,10 +36,10 @@ function KeyFields({ initial, error }: { initial: Config['keys']; error?: string
     setRows((items) => items.filter((item) => item.row !== row));
   }
   return (
-    <fieldset className={styles['fields']}>
-      <legend>Открытые ключи RSA (RS256)</legend>
+    <fieldset className={styles['fields']} aria-describedby={error ? errorId : undefined}>
+      <legend>Открытые ключи RS256 (RSA от 2048 бит)</legend>
       {error && (
-        <p className={styles['error']} role="alert">
+        <p id={errorId} className={styles['error']} role="alert">
           {error}
         </p>
       )}
@@ -111,19 +112,20 @@ interface ConfigProps {
   submit: (command: IntegrationCommand) => void;
 }
 
-function Setup(): ReactElement {
+function Setup({ id, config }: MessageBoxIntegrationResponse): ReactElement {
   return (
     <details>
-      <summary>Настройка SSO и состояние</summary>
+      <summary>Сохранённые условия SSO</summary>
       <p>
-        Нужны включённая интеграция, точный origin, audience кабинета или диалога, ключ RS256 и
-        активное сопоставление.
+        ID интеграции <code>{id}</code>
       </p>
       <p>
-        Доверенный сервер определяет пользователя, хранит секрет и закрытый ключ и подписывает
-        утверждение.
+        Issuer {config.issuer} · ключей RS256 {config.keys.length} · точных HTTPS origins{' '}
+        {config.origins.length}
       </p>
-      <p>Совместимость SDK и внешней системы ещё предстоит проверить.</p>
+      <p>Audience кабинета — {config.cabinetAudience ?? 'не задан'}</p>
+      <p>Audience диалога — {config.dialogAudience ?? 'не задан'}</p>
+      <p>Завершение сеанса — {config.logoutMode ?? 'не настроено'}</p>
     </details>
   );
 }
@@ -149,7 +151,7 @@ function Settings({ integration, blocked, submit }: ConfigProps): ReactElement {
   }
   return (
     <form aria-label={title} onSubmit={save} noValidate autoComplete="off">
-      {integration && <Setup />}
+      {integration && <Setup {...integration} />}
       <fieldset disabled={blocked} className={styles['fields']}>
         <legend>{title}</legend>
         <ConfigFields config={integration?.config} errors={errors} />
@@ -249,6 +251,9 @@ function Row({ integration, row, member, blocked, confirm, edit }: RowProps): Re
   const remove = (): void => {
     confirm({ kind: 'delete-mapping', id, mappingId, input: { expectedRevision } });
   };
+  const editRow = (): void => {
+    edit(row);
+  };
   const status = enabled ? 'Включено' : 'Отключено';
   return (
     <li>
@@ -258,13 +263,7 @@ function Row({ integration, row, member, blocked, confirm, edit }: RowProps): Re
       </p>
       <div className={styles['actions']}>
         {enabled && (
-          <Button
-            variant="secondary"
-            disabled={blocked}
-            onClick={() => {
-              edit(row);
-            }}
-          >
+          <Button variant="secondary" disabled={blocked || !member} onClick={editRow}>
             Изменить
           </Button>
         )}

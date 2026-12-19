@@ -1,0 +1,2019 @@
+{
+  "taskId": "MB4-056",
+  "status": "BLOCKED",
+  "taskDone": false,
+  "recordedAt": "2026-12-07T11:25:38.546380+00:00",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "receiptPath": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/receipt-mb4-056-pf-20261207-02.json",
+  "hostVerification": {
+    "ordinary": {
+      "command": "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && hostname && pwd'",
+      "exitCode": 255,
+      "stderr": "Bad owner or permissions on /etc/ssh/ssh_config.d/20-systemd-ssh-proxy.conf"
+    },
+    "ownerProfile": {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && hostname && pwd'",
+      "exitCode": 0,
+      "stdout": "vladimir-CompName\n/home/vladimir/Documents/MessageBoxV4+\n"
+    }
+  },
+  "playbookV31": "absent",
+  "testedRevision": {
+    "head": "650b7b3c1634d75040f141d16178dd0c9e25e6ac",
+    "inputs": {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/source.sha256",
+      "sha256": "5deb6694180c44b5d4e79fd2c8bcf77f09c4fdee066d345d3b5d26aa84b4aeca",
+      "bytes": 293113
+    },
+    "snapshot": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/snapshot",
+    "entryComparison": {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/input-verification.txt",
+      "sha256": "1761c6cb0c1f3299e8b921fad12ef73d9c9f13190865160243ab482ac1b7b789",
+      "bytes": 146
+    },
+    "concurrentDriftOutsideSelectedPaths": {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/live-drift.tsv",
+      "sha256": "ab54299e0b1cc777baeab0bf3512abb73cdd3d3795e08588474a8290bc14c5ec",
+      "bytes": 1089
+    },
+    "predecessorMB4113": {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-113-orca-20261207-c1f33e687fb2.json",
+      "sha256": "c1f33e687fb2ae07e4c63ce1b0f86f913d16d4c5a7abcc9bdbb77e7272a42ead",
+      "bytes": 60122
+    },
+    "productChangesByMB4056": [],
+    "snapshotRunnerOverlays": [
+      {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-01/inbound-runner.diff",
+        "sha256": "c394d5fe08d00e016561eb517373e70537f7aa83e04000b0b60c4f2022b3aad3",
+        "bytes": 1820
+      },
+      {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-01/worker-admission.diff",
+        "sha256": "6ffefebf0f1a1c054d36c6a64600b578ef091252f2d96c47109dafc25d59b649",
+        "bytes": 2689
+      }
+    ]
+  },
+  "caseResults": [
+    {
+      "caseId": "PF-01",
+      "auditIds": [
+        "BE-019",
+        "CH-012",
+        "QA-007",
+        "QA-038"
+      ],
+      "status": "PASS_LOCAL",
+      "layer": "api/native",
+      "expected": "Atomic commit before ACK with durable inbox/message/cursor/media work, safe replay and scoped cursor denial.",
+      "observed": "Inbound transaction, rollback, ACK/lease recovery preserved on the expanded current 11-case profile.",
+      "freshEvidence": [
+        "acceptance"
+      ],
+      "inheritedEvidenceRefs": [
+        "inbound02-provider-faults",
+        "telegram",
+        "maxRecovery",
+        "whatsapp"
+      ]
+    },
+    {
+      "caseId": "PF-02",
+      "auditIds": [
+        "BE-016",
+        "CH-013",
+        "QA-008"
+      ],
+      "status": "PASS_LOCAL",
+      "layer": "api/native",
+      "expected": "One dispatch across lease/crash transitions, conflicts rejected and uncertain attempt reconciled with original key.",
+      "observed": "Fresh stock cabinet/dialog/worker and pinned MAX run 3/3, plus named historical native/recovery evidence on identical inputs.",
+      "freshEvidence": [
+        "stockAuthorizationAndMax"
+      ],
+      "inheritedEvidenceRefs": [
+        "worker-outbound-worker-recovery",
+        "worker-outbound-worker-http",
+        "stock02-origin-stock",
+        "maxOutbound",
+        "telegram",
+        "whatsapp"
+      ]
+    },
+    {
+      "caseId": "PF-03",
+      "auditIds": [
+        "BE-016",
+        "QA-026"
+      ],
+      "status": "PARTIAL_LOCAL",
+      "layer": "api/native",
+      "expected": "Current authorization and lifecycle fence before egress, serialized archive/delete with durable state preserved.",
+      "observed": "Added 10 account/workspace and origin lifecycle witnesses including disable/archive/suspend and unchanged cutoff. Prior worker races/lifecycle/policy evidence remains applicable.",
+      "freshEvidence": [
+        "acceptance",
+        "stockAuthorizationAndMax"
+      ],
+      "inheritedEvidenceRefs": [
+        "inbound02-provider-faults",
+        "worker-outbound-worker-lifecycle",
+        "worker-outbound-worker-races",
+        "worker-provider-account-lifecycle",
+        "db-provider-account-lifecycle-recovery"
+      ],
+      "remaining": "Full channel delete matrix, stale replay and L15 HTTP 403/401 expectation."
+    },
+    {
+      "caseId": "PF-04",
+      "auditIds": [
+        "BE-018",
+        "QA-008",
+        "UI-015"
+      ],
+      "status": "PARTIAL_LOCAL",
+      "layer": "api/native",
+      "expected": "Monotonic ordered receipts and echo coalescence with scope and conflict notes.",
+      "observed": "Same own-echo canonical message, actor and Media job in owning ingestion. Delivery profiles passed 21/32 including duplicate, reordered, monotonic delivered, failed/accepted conflicts and truthful unsupported-capability note.",
+      "freshEvidence": [
+        "acceptance",
+        "remainingDelivery",
+        "matrixDelivery",
+        "durabilityDelivery"
+      ],
+      "inheritedEvidenceRefs": [
+        "inbound02-provider-faults",
+        "maxOutbound",
+        "stock02-origin-stock"
+      ],
+      "remaining": "Positive by-key/retry in legacy delivery fixtures returned unavailable or failed assertions. Their old seeded dispatch path is not a stock fault result on 120_001."
+    },
+    {
+      "caseId": "PF-05",
+      "auditIds": [
+        "BE-019",
+        "QA-009",
+        "QA-010",
+        "QA-037"
+      ],
+      "status": "PASS_LOCAL",
+      "layer": "api/native",
+      "expected": "Exact immutable cutoff, bounded history, distinct namespaces and authoritative MAX promotion.",
+      "observed": "Exact cutoff/identity, preserved generation recovery and bounded partial history with native Telegram, WA and MAX. Ambiguous signed MAX IDs do not authorize a type and the SDK emits no media before durable cutoff.",
+      "freshEvidence": [
+        "acceptance",
+        "maxExtra",
+        "telegramHistory",
+        "whatsappHistory"
+      ],
+      "inheritedEvidenceRefs": [
+        "inbound02-provider-faults",
+        "component-inbound-ingest",
+        "maxRecovery",
+        "whatsapp"
+      ]
+    },
+    {
+      "caseId": "PF-06",
+      "auditIds": [
+        "CH-022",
+        "QA-015",
+        "BE-019"
+      ],
+      "status": "PASS_LOCAL",
+      "layer": "api/native",
+      "expected": "Durable deferred Media recovery, protected/cutoff provenance and no unsafe origin redirects.",
+      "observed": "Durable Media, protected/cutoff/provenance and origin checks. MAX preserved a sibling and caption, retried exactly 8 with exponential 2–256 second bounds, persisted unsupported after reopening, and made zero post-terminal downloads.",
+      "freshEvidence": [
+        "acceptance",
+        "maxExtra",
+        "maxUnsupported"
+      ],
+      "inheritedEvidenceRefs": [
+        "inbound02-provider-faults",
+        "maxRecovery",
+        "maxMediaPolicy"
+      ]
+    },
+    {
+      "caseId": "PF-07",
+      "auditIds": [
+        "QA-020",
+        "BE-018",
+        "UI-015"
+      ],
+      "status": "FAIL",
+      "layer": "api/native",
+      "expected": "Only current direct Telegram recipient watermark, with no cross-generation state.",
+      "observed": "Prior reproduced stale Telegram native SDK callback wrote one read receipt after credentials and SDK replacement. Other positive read and isolation checks remain applicable.",
+      "freshEvidence": [
+        "priorTelegramDefect",
+        "acceptance",
+        "remainingDelivery"
+      ],
+      "inheritedEvidenceRefs": [
+        "inbound02-provider-faults",
+        "telegram",
+        "telegramStale"
+      ],
+      "remaining": "Await new pinned Telegram image and confirm generation isolation plus owning read projection."
+    },
+    {
+      "caseId": "PF-08",
+      "auditIds": [
+        "CH-021",
+        "QA-038",
+        "CH-012",
+        "CH-013",
+        "CH-022"
+      ],
+      "status": "FAIL",
+      "layer": "api/native",
+      "expected": "One owner, immutable cutoff and durable state, stale SDK callback denied and revocation reaches auth_required.",
+      "observed": "Prior Telegram callback defect remains open. WA/MAX recovery and controller fences retain their independent evidence. Follow-up ran only an unrelated positive Telegram history case.",
+      "freshEvidence": [
+        "priorTelegramDefect",
+        "maxExtra",
+        "telegramHistory",
+        "whatsappHistory"
+      ],
+      "inheritedEvidenceRefs": [
+        "telegramStale",
+        "telegram",
+        "maxRecovery",
+        "whatsapp",
+        "controller-fences",
+        "nativeReadinessDeny"
+      ],
+      "remaining": "Connector owner must guard SDK instance and generation before all callback I/O and at commit, and verify agreed revoked state projection."
+    },
+    {
+      "caseId": "PF-09",
+      "auditIds": [
+        "UI-035"
+      ],
+      "status": "PASS_LOCAL",
+      "layer": "api/native",
+      "expected": "Realtime/broker restart preserves committed work and privacy invalidation, with scoped diagnostics and browser reconnect.",
+      "observed": "Stock browser WSS through Centrifugo rejected spent tickets, reconnected with fresh ticket, recovered durable privacy invalidation after AppModule restart and drained the same broker subject. Fresh HTTP scope denied dialog bearer 403; outbound stayed accepted with 1 provider send and same hint key through 503 -> 200.",
+      "freshEvidence": [
+        "realtimeBrowserWSS",
+        "stockAuthorizationAndMax",
+        "realtimeOutbound",
+        "ui"
+      ],
+      "inheritedEvidenceRefs": [
+        "diagnostics-connector-operations",
+        "realtime-pf-realtime",
+        "realtime02-pf-realtime",
+        "realtime03-pf-realtime",
+        "prior-MB4-053"
+      ]
+    },
+    {
+      "caseId": "PF-10",
+      "auditIds": [
+        "UI-015",
+        "UI-017",
+        "UI-035"
+      ],
+      "status": "PASS_LOCAL_UI",
+      "layer": "browser/api",
+      "expected": "Browser matrix covering statuses, Retry eligibility, authors, diagnostics and capabilities.",
+      "observed": "7/7 named Chromium scenarios on current component build and exact synthetic HTTP wire fixtures, plus owning cabinet/dialog API and diagnostics evidence. Six status strings, sender/account/time/fallback, allowed attempt and 403/unknown/foreign/nonretryable denial, capability families and journal pagination/refresh.",
+      "freshEvidence": [
+        "ui",
+        "revokedRetry",
+        "stockAuthorizationAndMax"
+      ],
+      "inheritedEvidenceRefs": [
+        "browser-02",
+        "browser-03",
+        "prior-MB4-056-PF10",
+        "stock02-origin-stock"
+      ]
+    }
+  ],
+  "auditMapping": {
+    "BE-019": [
+      "PF-01",
+      "PF-05",
+      "PF-06"
+    ],
+    "CH-012": [
+      "PF-01",
+      "PF-08"
+    ],
+    "QA-007": [
+      "PF-01"
+    ],
+    "QA-038": [
+      "PF-01",
+      "PF-08"
+    ],
+    "BE-016": [
+      "PF-02",
+      "PF-03"
+    ],
+    "CH-013": [
+      "PF-02",
+      "PF-08"
+    ],
+    "QA-008": [
+      "PF-02",
+      "PF-04"
+    ],
+    "QA-026": [
+      "PF-03"
+    ],
+    "BE-018": [
+      "PF-04",
+      "PF-07"
+    ],
+    "UI-015": [
+      "PF-04",
+      "PF-07",
+      "PF-10"
+    ],
+    "QA-009": [
+      "PF-05"
+    ],
+    "QA-010": [
+      "PF-05"
+    ],
+    "QA-037": [
+      "PF-05"
+    ],
+    "CH-022": [
+      "PF-06",
+      "PF-08"
+    ],
+    "QA-015": [
+      "PF-06"
+    ],
+    "QA-020": [
+      "PF-07"
+    ],
+    "CH-021": [
+      "PF-08"
+    ],
+    "UI-035": [
+      "PF-09",
+      "PF-10"
+    ],
+    "UI-017": [
+      "PF-10"
+    ]
+  },
+  "priorReceipt": {
+    "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-01/receipt-mb4-056-pf-20261207-01.json",
+    "sha256": "e1e4579d53398b43776e31ee6105ee2708b1c0b8fa94dfd45cc6744f79bf7db2",
+    "bytes": 183063
+  },
+  "profiles": {
+    "acceptance": {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/run-inbound.sh apps/api/test/acceptance/provider-faults.spec.ts > /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/logs/inbound-01.log 2>&1'",
+      "exitCode": 0,
+      "runner": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/run-inbound.sh",
+        "sha256": "dbe0c00ab88c5f195dfa08b9646486bb055231133883c7c62fb9f2cb2e6ec572",
+        "bytes": 2888
+      },
+      "log": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/logs/inbound-01.log",
+        "sha256": "30075b25a931f368684ae631eef0e5539023c3f94c8f173c0ed961f7d8b055fe",
+        "bytes": 1174
+      },
+      "compose": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/db.yaml",
+        "sha256": "204912d1fa57a863a60470ff87686a0b07cc435e101cf523c5070c40b2c0ea2c",
+        "bytes": 1248
+      }
+    },
+    "stockAuthorizationAndMax": {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/run-stock-scope.sh apps/api/test/integration/origin-stock.spec.ts > /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/logs/stock-scope.log 2>&1'",
+      "exitCode": 0,
+      "runner": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/run-stock-scope.sh",
+        "sha256": "f7c265c0087e07da45f3c3963db83ec691881c4423a72f1b2d6465d5d352ba6c",
+        "bytes": 3164
+      },
+      "log": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/logs/stock-scope.log",
+        "sha256": "e159b769ce7cf83cd23a1969ddbe3b44731145c3a1d1697851f038b726c3fa74",
+        "bytes": 1713
+      },
+      "compose": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/stock.yaml",
+        "sha256": "8e2a321d0a31f7738ff4c5cdfcbaec6899849f0c89b999c13e2e2b4e627d48ec",
+        "bytes": 2003
+      }
+    },
+    "realtimeHTTP": {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/run-realtime-03.sh apps/api/test/integration/pf-realtime.spec.ts > /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/logs/realtime-03.log 2>&1'",
+      "exitCode": 0,
+      "runner": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/run-realtime-03.sh",
+        "sha256": "69a63b3bd0077694f63c4a382a2a025387598ad7c545140f01315b3540b8d4c0",
+        "bytes": 2910
+      },
+      "log": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/logs/realtime-03.log",
+        "sha256": "a939caddf1bf2635248d015de9f242945311f60c7e12c190dabc01e157a9f754",
+        "bytes": 1192
+      },
+      "compose": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/realtime.yaml",
+        "sha256": "3588be10221ac48b1537f45c822ba060b4363c25315e269dd0cd856a5c721c1d",
+        "bytes": 1369
+      }
+    },
+    "realtimeBrowserWS": {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/run-broker.sh apps/api/test/integration/pf-broker.spec.ts > /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/logs/broker-01.log 2>&1'",
+      "exitCode": 0,
+      "runner": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/run-broker.sh",
+        "sha256": "87c6b26fee3ad1ff6f0f6e1668a0e57e82bc3aa6b066b305a168a002c599c622",
+        "bytes": 3382
+      },
+      "log": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/logs/broker-01.log",
+        "sha256": "eda3b08d45b3f518821f2f5c96f96c6c8711c8fa7f80afac2cfbea3e216c13f8",
+        "bytes": 1934
+      },
+      "compose": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/broker.yaml",
+        "sha256": "8ac00ab1a80c5bdd62448b92833432a73bb8b100d233356cf435fc77a16c39f4",
+        "bytes": 2729
+      }
+    },
+    "realtimeBrowserWSS": {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/run-broker-tls-02.sh apps/api/test/integration/pf-broker.spec.ts > /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/logs/broker-tls-02.log 2>&1'",
+      "exitCode": 0,
+      "runner": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/run-broker-tls-02.sh",
+        "sha256": "8c726f05283b9fe77fe48334d10125fe165e5eaac02c2b1691c0d1a13ce36741",
+        "bytes": 3431
+      },
+      "log": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/logs/broker-tls-02.log",
+        "sha256": "cb2e1ab5af3b8398025d5dc823e22742201ea73e966ec5485b0b7f85644501d2",
+        "bytes": 2053
+      },
+      "compose": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/broker-tls-02.yaml",
+        "sha256": "d0a7cd403a84586b16d6e5f69dad5d20ab37acef4a73c3ad439a9b873a4d9d2c",
+        "bytes": 2905
+      }
+    },
+    "realtimeOutbound": {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/run-broker-outbound-03.sh apps/api/test/integration/pf-broker-outbound.spec.ts > /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/logs/broker-outbound-03.log 2>&1'",
+      "exitCode": 0,
+      "runner": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/run-broker-outbound-03.sh",
+        "sha256": "6b2984d7fd325e0607f31cbb7330184df9b23fcd8c34331477920f8a68f4ca21",
+        "bytes": 2941
+      },
+      "log": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/logs/broker-outbound-03.log",
+        "sha256": "cde320f37b8587809269ff84ff4d40ab2c621b014ba1ca286d12490a75d2b334",
+        "bytes": 1283
+      },
+      "compose": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/broker-outbound.yaml",
+        "sha256": "21aaa4669213a86f42430b238a695d2c629cc72dc160aa7af03e6d7df3dc1c92",
+        "bytes": 1527
+      }
+    },
+    "delivery": {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/run-delivery-03.sh apps/api/test/integration/delivery-native-remaining.spec.ts apps/api/test/integration/delivery-native-matrix.spec.ts apps/api/test/integration/delivery-native-durability.spec.ts > /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/logs/delivery-03.log 2>&1'",
+      "exitCode": 1,
+      "runner": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/run-delivery-03.sh",
+        "sha256": "49ec017a78aeec38fb896ed19f7d140977268839a48d09fda8fa93dc86c6ba34",
+        "bytes": 2979
+      },
+      "log": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/logs/delivery-03.log",
+        "sha256": "1c71614c7cb7dcf9f2e3389e817db8dad436f1cb0e199db966623a7226ac2496",
+        "bytes": 1195
+      },
+      "compose": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/delivery-03.yaml",
+        "sha256": "b107a0857df0cf7a6d869ad88f5cdb4590951dfb42180487e466a345e45bf35c",
+        "bytes": 1682
+      }
+    },
+    "quality": {
+      "exitCode": 0,
+      "log": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/logs/check-final-02.log",
+        "sha256": "a3ed8b9a91e1235ff49f1452558bba1a0d4f6fec10440cf2e520d864f62e1653",
+        "bytes": 2003
+      },
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && export CARD_PROG=\"/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/snapshot\"; make -C \"$CARD_PROG\" SHELL=/bin/sh \"TOOLS_COMPOSE=docker compose --env-file /dev/null --project-name mb4056-pf2-offline -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/offline.yaml\" check mb4-api-check > \"/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/logs/check-final-02.log\" 2>&1'"
+    }
+  },
+  "namedVitest": {
+    "acceptance": {
+      "file": "apps/api/test/acceptance/provider-faults.spec.ts",
+      "argv": [
+        "run",
+        "apps/api/test/acceptance/provider-faults.spec.ts",
+        "--project",
+        "api",
+        "--maxWorkers=1",
+        "--passWithNoTests=false",
+        "--allowOnly=false"
+      ],
+      "seed": "MB4-D10-1",
+      "specSha256": "bd9a15839e7919ce90e5047459ec590177934ec3404187b08396bbf3f26b6a39",
+      "status": "PASS",
+      "reason": "",
+      "rawChildExitCode": 0,
+      "selectedCases": 11,
+      "executedCases": 11,
+      "passedCases": 11,
+      "failedCases": 0,
+      "skippedCases": 0,
+      "sourceDrift": [],
+      "evidence": [
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/snapshot/.cache/messagebox-v4/MB4-056/inbound-provider-faults/summary.json",
+          "sha256": "90eb95c63ae90eb377d26b1c12a04fdcc490c5684dc0d09f38299ca0faa95ca6",
+          "bytes": 281959
+        },
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/snapshot/.cache/messagebox-v4/MB4-056/inbound-provider-faults/selection.json",
+          "sha256": "be87193d74d7c9b61e66bc58513a2306126d7cf82ae6eadd4d51c8c73c53c52c",
+          "bytes": 2175
+        },
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/snapshot/.cache/messagebox-v4/MB4-056/inbound-provider-faults/results.json",
+          "sha256": "7dd5b60f8ca9bd3fc5129f8f5995ccf10fb747a1afb401f223e71cf73ed3cd9f",
+          "bytes": 3568
+        },
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/snapshot/.cache/messagebox-v4/MB4-056/inbound-provider-faults/stdout.log",
+          "sha256": "c750f97c848ec858e1928f92da559e9bf82dfefddef6002966934c6284157844",
+          "bytes": 6110
+        },
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/snapshot/.cache/messagebox-v4/MB4-056/inbound-provider-faults/stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      ],
+      "cases": [
+        {
+          "name": "PF-01 commit before ACK and canonical replay",
+          "status": "passed"
+        },
+        {
+          "name": "PF-01 rollback, ambiguous commit, lost ACK and lease recovery",
+          "status": "passed"
+        },
+        {
+          "name": "PF-03 serialize account disable with the ACK fence",
+          "status": "passed"
+        },
+        {
+          "name": "PF-04 ordering and PF-07 monotonic inbound Telegram read watermark",
+          "status": "passed"
+        },
+        {
+          "name": "PF-05 schema denial, exact cutoff and live/history coalescing",
+          "status": "passed"
+        },
+        {
+          "name": "PF-05 namespace isolation with literal IDs",
+          "status": "passed"
+        },
+        {
+          "name": "PF-05 MAX identity promotion and WhatsApp source binding",
+          "status": "passed"
+        },
+        {
+          "name": "PF-06 roll back after a partial Media transaction",
+          "status": "passed"
+        },
+        {
+          "name": "PF-03 and PF-05 account/workspace fences and restart with the same cutoff",
+          "status": "passed"
+        },
+        {
+          "name": "PF-04 own echo retains one local author and attachment job",
+          "status": "passed"
+        },
+        {
+          "name": "PF-06 restrained replay, descriptor provenance and maximum batch",
+          "status": "passed"
+        }
+      ],
+      "witnesses": [
+        {
+          "caseName": "PF-01 commit before ACK and canonical replay",
+          "witnesses": [
+            "HTTP anonymous/forged runtime credential denied before poll",
+            "actual AppModule HTTP and genuine020027044 admission: atomic inbox/message/descriptor/job/checkpoint visible before native ACK",
+            "opaque committed resume and event replay preserve one canonical message and Media job",
+            "signed/large external IDs preserved as literal strings; no fabricated service user/session"
+          ]
+        },
+        {
+          "caseName": "PF-01 rollback, ambiguous commit, lost ACK and lease recovery",
+          "witnesses": [
+            "injected unknown caller outcome after actual PG COMMIT halts before ACK; durable rows retained, no claimed network-wire fault",
+            "crash after actual inbox/message/Media/checkpoint writes rolls back all content before COMMIT; no ACK",
+            "source epoch revoked after awaited actual writes: final027020revalidation rolls back, no ACK",
+            "lost native ACK response remains unknown; next poll resumes committed cursor and reconciles without blind network resend",
+            "crash after actual COMMIT/fresh owning readback before ACK preserves exact inbox/message/media/checkpoint",
+            "unexpired durable claim rejects takeover/replay before lease expiry",
+            "natural durable lease expiry/restart polls exact committed opaque cursor and reconciles event/media dedup without resurrection",
+            "unknown COMMIT outcome reconciles from exact durable cursor after natural claim expiry without duplicate canonical/Media work"
+          ]
+        },
+        {
+          "caseName": "PF-03 serialize account disable with the ACK fence",
+          "witnesses": [
+            "fresh readback COMMIT through native ACK holds continuous genuine full session fences: actual ConnectionFacade disable blocks at former gap and completes only after ACK"
+          ]
+        },
+        {
+          "caseName": "PF-04 ordering and PF-07 monotonic inbound Telegram read watermark",
+          "witnesses": [
+            "seven Telegram event kinds durable through actual HTTP/PG; late delivery-before-message/reordered receipt monotonic; partial history/full call/account envelopes retained",
+            "history-first/live-repeat remains unassigned; live-current retains original responsibility through late history; no technical actor in UUID user columns"
+          ]
+        },
+        {
+          "caseName": "PF-05 schema denial, exact cutoff and live/history coalescing",
+          "witnesses": [
+            "mixed batch microsecond cutoff before/equal/after: ignored inbox+checkpoint zero old Media; equal/after real descriptors preserve fractions",
+            "unknown schema after valid item aborts whole batch without ACK or partial content/checkpoint",
+            "foreign native account batch denied with zero owning content",
+            "strict HTTP DTO rejects caller-selected tenant/account/target before native poll",
+            "live/history canonical dedup preserves one object/job; external outbound echo creates no self-contact; nonnumeric cursor advances exactly",
+            "same native event ID with changed envelope hash rejected without second effect or ACK"
+          ]
+        },
+        {
+          "caseName": "PF-05 namespace isolation with literal IDs",
+          "witnesses": [
+            "same literal native event/message IDs across two real accounts in one tenant and distinct chats remain separate canonical rows; no RLS-only/account/peer-name merge"
+          ]
+        },
+        {
+          "caseName": "PF-05 MAX identity promotion and WhatsApp source binding",
+          "witnesses": [
+            "actual MAX admitted pipeline: authoritative unknown-to-group promotion preserves message/subject/session and one descriptor; signed IDs never infer kind",
+            "contradictory known MAX kind rejected atomically, no identity guessing or ACK",
+            "actual WhatsApp admitted source/account pipeline commits inbox/canonical Media and ACK through real020027044 composition"
+          ]
+        },
+        {
+          "caseName": "PF-06 roll back after a partial Media transaction",
+          "witnesses": [
+            "mandatory Media participant fails after real stage/consume/initialize: message/contact/attachment/inbox/checkpoint all roll back, no ACK"
+          ]
+        },
+        {
+          "caseName": "PF-03 and PF-05 account/workspace fences and restart with the same cutoff",
+          "witnesses": [
+            "actual current account disabled disagrees with private source: renewal/poll/own writes/ACK denied",
+            "actual current account archived disagrees with private source: renewal/poll/own writes/ACK denied",
+            "actual current account native disconnected disagrees with private source: renewal/poll/own writes/ACK denied",
+            "actual current account generation disagrees with private source: renewal/poll/own writes/ACK denied",
+            "actual current account config disagrees with private source: renewal/poll/own writes/ACK denied",
+            "actual current account resource disagrees with private source: renewal/poll/own writes/ACK denied",
+            "actual current account cutoff disagrees with private source: renewal/poll/own writes/ACK denied",
+            "current workspace suspension denies genuine service bootstrap before ingress",
+            "copied owner runtime reference has no private native provenance; no poll/SQL business writes",
+            "genuine renewed generation/config/resource/epoch adopts a new immutable claim on same native identity/cutoff and resumes durable opaque checkpoint without reset/duplicates"
+          ]
+        },
+        {
+          "caseName": "PF-04 own echo retains one local author and attachment job",
+          "witnesses": [
+            "pre-existing local canonical fixture: first native media echo adopts real same-message single descriptor/job via public Media readback; original local user author/source preserved, no duplicate job (not040capture retest)",
+            "group source peer and actual sender remain separate; stored author/sender pass existing history contracts, nullable user_id never technical principal"
+          ]
+        },
+        {
+          "caseName": "PF-06 restrained replay, descriptor provenance and maximum batch",
+          "witnesses": [
+            "retained canonical inbox identity blocks new-event resurrection after synthetic purge, with no cursor reset or ACK",
+            "fresh Media descriptor/job readback mismatch denies ACK despite committed source admission/inbox",
+            "fresh real descriptor protected/view-once/control/tombstone flags each deny replay ACK without new jobs",
+            "real044maximum100-event page commits exact203resource fences atomically,100literal-ID messages/checkpoint and one native ACK within unchanged SQL budget",
+            "actual genuine ordinary cookie admission retains128lock limit; native256budget is not a caller option or user grant"
+          ]
+        }
+      ]
+    },
+    "stockAuthorizationAndMax": {
+      "file": "apps/api/test/integration/origin-stock.spec.ts",
+      "argv": [
+        "run",
+        "apps/api/test/integration/origin-stock.spec.ts",
+        "--project",
+        "api",
+        "--maxWorkers=1",
+        "--passWithNoTests=false",
+        "--allowOnly=false"
+      ],
+      "seed": "MB4-D10-1",
+      "specSha256": "f5f18c1b66564dbc51654a94c830e9ec99b82616944432a6f580878e858326c5",
+      "status": "PASS",
+      "reason": "",
+      "rawChildExitCode": 0,
+      "selectedCases": 3,
+      "executedCases": 3,
+      "passedCases": 3,
+      "failedCases": 0,
+      "skippedCases": 0,
+      "sourceDrift": [],
+      "evidence": [
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/snapshot/.cache/messagebox-v4/MB4-056/stock-scope-origin-stock/summary.json",
+          "sha256": "0721c37ce2b1c1a13cf83718f2f63d9c49991b518ffeb793cc64fa76111b91ba",
+          "bytes": 155850
+        },
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/snapshot/.cache/messagebox-v4/MB4-056/stock-scope-origin-stock/selection.json",
+          "sha256": "915e6121d5264d9132c10a39d1b2b379bc5045986adb845b5ab56c7ce1db7cdf",
+          "bytes": 704
+        },
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/snapshot/.cache/messagebox-v4/MB4-056/stock-scope-origin-stock/results.json",
+          "sha256": "70d346e290bfda976cc0618eab0d5a48196ba59770b06625863026338cad985e",
+          "bytes": 1583
+        },
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/snapshot/.cache/messagebox-v4/MB4-056/stock-scope-origin-stock/stdout.log",
+          "sha256": "ca4c3e64ed4859c8a00b2601c80f5522bb50d4239b71673389cc32338c3527c9",
+          "bytes": 261
+        },
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/snapshot/.cache/messagebox-v4/MB4-056/stock-scope-origin-stock/stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      ],
+      "cases": [
+        {
+          "name": "binds cabinet Send, original outcome, Retry and worker to the same live session",
+          "status": "passed"
+        },
+        {
+          "name": "binds dialog Send, original outcome, Retry and worker to the same live session",
+          "status": "passed"
+        },
+        {
+          "name": "uses the stock MAX backend and reconciles the native attempt without sending twice",
+          "status": "passed"
+        }
+      ],
+      "witnesses": [
+        {
+          "case": "PF-09-DIALOG-BEARER-NO-GLOBAL-STREAM",
+          "authorizedDialogOutcome": 200,
+          "sameActorCabinetSubscription": 200,
+          "scopedBearerOnly": 403,
+          "mixedCookieBearer": 403
+        }
+      ]
+    },
+    "realtimeHTTP": {
+      "file": "apps/api/test/integration/pf-realtime.spec.ts",
+      "argv": [
+        "run",
+        "apps/api/test/integration/pf-realtime.spec.ts",
+        "--project",
+        "api",
+        "--maxWorkers=1",
+        "--passWithNoTests=false",
+        "--allowOnly=false"
+      ],
+      "seed": "MB4-D10-1",
+      "specSha256": "a5f049a8a968427c0c42d2cd5b8ef640219139c662105bfdc26e40f3df747cbd",
+      "status": "PASS",
+      "reason": "",
+      "rawChildExitCode": 0,
+      "selectedCases": 1,
+      "executedCases": 1,
+      "passedCases": 1,
+      "failedCases": 0,
+      "skippedCases": 0,
+      "sourceDrift": [],
+      "evidence": [
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/snapshot/.cache/messagebox-v4/MB4-056/realtime03-pf-realtime/summary.json",
+          "sha256": "897e5a6742c7c87baeb01203d2d01aae4169beb249b42f9872f874edf6e937c6",
+          "bytes": 279073
+        },
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/snapshot/.cache/messagebox-v4/MB4-056/realtime03-pf-realtime/selection.json",
+          "sha256": "6eee50092b4c74c80ad0ee6e967f07f99027a1c6a94e568bb7c44264439293da",
+          "bytes": 297
+        },
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/snapshot/.cache/messagebox-v4/MB4-056/realtime03-pf-realtime/results.json",
+          "sha256": "3478e865306b5522ea8b21a87958e006122ea13f6765478c160941b62ec60aab",
+          "bytes": 999
+        },
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/snapshot/.cache/messagebox-v4/MB4-056/realtime03-pf-realtime/stdout.log",
+          "sha256": "3f5c4815da41f04f5f1fb451620f1185e31ff02352300ba98a880c30d3b33a8e",
+          "bytes": 752
+        },
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/snapshot/.cache/messagebox-v4/MB4-056/realtime03-pf-realtime/stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      ],
+      "cases": [
+        {
+          "name": "PF-09 stock cabinet ticket and privacy disconnect recover from broker failure and AppModule restart",
+          "status": "passed"
+        }
+      ],
+      "witnesses": [
+        {
+          "case": "PF-09 realtime HTTP, durable privacy restart",
+          "inboundWitnesses": [
+            "HTTP anonymous/forged runtime credential denied before poll",
+            "actual AppModule HTTP and genuine020027044 admission: atomic inbox/message/descriptor/job/checkpoint visible before native ACK",
+            "opaque committed resume and event replay preserve one canonical message and Media job",
+            "signed/large external IDs preserved as literal strings; no fabricated service user/session"
+          ],
+          "outageDisconnectAttempts": 1,
+          "recoveryDisconnectAttempts": 1,
+          "distinctBrokerSubjects": 1,
+          "replayedTicketDenied": true,
+          "foreignProofDenied": true,
+          "revokedOldTicketDenied": true,
+          "authoritativeRecovery": "resync"
+        }
+      ]
+    },
+    "realtimeBrowserWS": {
+      "file": "apps/api/test/integration/pf-broker.spec.ts",
+      "argv": [
+        "run",
+        "apps/api/test/integration/pf-broker.spec.ts",
+        "--project",
+        "api",
+        "--maxWorkers=1",
+        "--passWithNoTests=false",
+        "--allowOnly=false"
+      ],
+      "seed": "MB4-D10-1",
+      "specSha256": "08d29c4386f5ade8bba0a4d7c7aa6c2795d54bf6d26013ea0e4f052ec219f88a",
+      "status": "PASS",
+      "reason": "",
+      "rawChildExitCode": 0,
+      "selectedCases": 1,
+      "executedCases": 1,
+      "passedCases": 1,
+      "failedCases": 0,
+      "skippedCases": 0,
+      "sourceDrift": [],
+      "evidence": [
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/snapshot/.cache/messagebox-v4/MB4-056/broker-pf-broker/summary.json",
+          "sha256": "2cb812215d548e7ba0668b8d82eb506e2f0a8e5dab57227f500609ddc1d26933",
+          "bytes": 279080
+        },
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/snapshot/.cache/messagebox-v4/MB4-056/broker-pf-broker/selection.json",
+          "sha256": "27993df2b8ed2fc2d4b51b6d815f5c4216920579cf598b9d570ed64dabe74a20",
+          "bytes": 290
+        },
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/snapshot/.cache/messagebox-v4/MB4-056/broker-pf-broker/results.json",
+          "sha256": "df7c7c6aaded975e181a066387fd696ce473e0808c3b24e048dfbf96e2c99ed0",
+          "bytes": 987
+        },
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/snapshot/.cache/messagebox-v4/MB4-056/broker-pf-broker/stdout.log",
+          "sha256": "ba5ec8791cb64d307ee2d39a16c508bc4358ea2541ea378a7c7bf4eeab4f72e1",
+          "bytes": 768
+        },
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/snapshot/.cache/messagebox-v4/MB4-056/broker-pf-broker/stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      ],
+      "cases": [
+        {
+          "name": "PF-09 Chromium reconnects through Centrifugo and a durable privacy revoke survives API restart",
+          "status": "passed"
+        }
+      ],
+      "witnesses": [
+        {
+          "case": "PF-09-CHROMIUM-CENTRIFUGO",
+          "browser": "156.0.8078.80",
+          "connects": 2,
+          "replayDenials": 2,
+          "foreignRecoveryStatus": 403,
+          "resumedBy": "fresh ticket and authoritative resync",
+          "brokerDisconnectAttempts": 2,
+          "oneBrokerSubject": true,
+          "disconnectedAfterReopen": true,
+          "browserCloseCode": 3503,
+          "inboundWitnesses": [
+            "HTTP anonymous/forged runtime credential denied before poll",
+            "actual AppModule HTTP and genuine020027044 admission: atomic inbox/message/descriptor/job/checkpoint visible before native ACK",
+            "opaque committed resume and event replay preserve one canonical message and Media job",
+            "signed/large external IDs preserved as literal strings; no fabricated service user/session"
+          ]
+        }
+      ]
+    },
+    "realtimeBrowserWSS": {
+      "file": "apps/api/test/integration/pf-broker.spec.ts",
+      "argv": [
+        "run",
+        "apps/api/test/integration/pf-broker.spec.ts",
+        "--project",
+        "api",
+        "--maxWorkers=1",
+        "--passWithNoTests=false",
+        "--allowOnly=false"
+      ],
+      "seed": "MB4-D10-1",
+      "specSha256": "5b997039aaecbd4017534a85e27a52367af6a76d91a5069fe72c90adfb348a93",
+      "status": "PASS",
+      "reason": "",
+      "rawChildExitCode": 0,
+      "selectedCases": 1,
+      "executedCases": 1,
+      "passedCases": 1,
+      "failedCases": 0,
+      "skippedCases": 0,
+      "sourceDrift": [],
+      "evidence": [
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/snapshot/.cache/messagebox-v4/MB4-056/broker-tls02-pf-broker/summary.json",
+          "sha256": "52055bba40512b41ed7eea3884f91d136d48f484744faccac0a663229933a328",
+          "bytes": 279086
+        },
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/snapshot/.cache/messagebox-v4/MB4-056/broker-tls02-pf-broker/selection.json",
+          "sha256": "27993df2b8ed2fc2d4b51b6d815f5c4216920579cf598b9d570ed64dabe74a20",
+          "bytes": 290
+        },
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/snapshot/.cache/messagebox-v4/MB4-056/broker-tls02-pf-broker/results.json",
+          "sha256": "df7db1858dc19aae6b3c960479416d774df93cf522ef90ee9147f54b62fd2225",
+          "bytes": 987
+        },
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/snapshot/.cache/messagebox-v4/MB4-056/broker-tls02-pf-broker/stdout.log",
+          "sha256": "80667ac4cf97472b3633174fa5d1dfd913af4bb43fe01073cc6c326e0abc9c72",
+          "bytes": 778
+        },
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/snapshot/.cache/messagebox-v4/MB4-056/broker-tls02-pf-broker/stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      ],
+      "cases": [
+        {
+          "name": "PF-09 Chromium reconnects through Centrifugo and a durable privacy revoke survives API restart",
+          "status": "passed"
+        }
+      ],
+      "witnesses": [
+        {
+          "case": "PF-09-CHROMIUM-CENTRIFUGO-WSS",
+          "browser": "156.0.8078.80",
+          "connects": 2,
+          "replayDenials": 2,
+          "foreignRecoveryStatus": 403,
+          "resumedBy": "fresh ticket and authoritative resync",
+          "brokerDisconnectAttempts": 3,
+          "oneBrokerSubject": true,
+          "disconnectedAfterReopen": true,
+          "browserCloseCode": 3503,
+          "inboundWitnesses": [
+            "HTTP anonymous/forged runtime credential denied before poll",
+            "actual AppModule HTTP and genuine020027044 admission: atomic inbox/message/descriptor/job/checkpoint visible before native ACK",
+            "opaque committed resume and event replay preserve one canonical message and Media job",
+            "signed/large external IDs preserved as literal strings; no fabricated service user/session"
+          ]
+        }
+      ]
+    },
+    "realtimeOutbound": {
+      "file": "apps/api/test/integration/pf-broker-outbound.spec.ts",
+      "argv": [
+        "run",
+        "apps/api/test/integration/pf-broker-outbound.spec.ts",
+        "--project",
+        "api",
+        "--maxWorkers=1",
+        "--passWithNoTests=false",
+        "--allowOnly=false"
+      ],
+      "seed": "MB4-D10-1",
+      "specSha256": "bf9c86d286834d7b569e6db6eb5b727b29773ce49b20a60ac2c481b6efcb72e6",
+      "status": "PASS",
+      "reason": "",
+      "rawChildExitCode": 0,
+      "selectedCases": 1,
+      "executedCases": 1,
+      "passedCases": 1,
+      "failedCases": 0,
+      "skippedCases": 0,
+      "sourceDrift": [],
+      "evidence": [
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/snapshot/.cache/messagebox-v4/MB4-056/outage03-pf-broker-outbound/summary.json",
+          "sha256": "02a7b4e99b52a2d1d81452154d9bc94d3eb49fbaec58ad3e760703ad1050c868",
+          "bytes": 155898
+        },
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/snapshot/.cache/messagebox-v4/MB4-056/outage03-pf-broker-outbound/selection.json",
+          "sha256": "350ff4690ec2b783e2b71cc3ef99cafe024d0421012c977643c63d9d89a0b9a8",
+          "bytes": 291
+        },
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/snapshot/.cache/messagebox-v4/MB4-056/outage03-pf-broker-outbound/results.json",
+          "sha256": "3a5aac77f0dea7922f8ef02883c78ae85eda0fcfb5737c9a5734ee80140cbbe7",
+          "bytes": 979
+        },
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/snapshot/.cache/messagebox-v4/MB4-056/outage03-pf-broker-outbound/stdout.log",
+          "sha256": "9f40a7a0277b812f884d9a20164f5d86ab2f65adc1aa1d649d38741ed5bf136a",
+          "bytes": 553
+        },
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/snapshot/.cache/messagebox-v4/MB4-056/outage03-pf-broker-outbound/stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      ],
+      "cases": [
+        {
+          "name": "PF-09 outbound still commits with one provider send when broker publish is unavailable",
+          "status": "passed"
+        }
+      ],
+      "witnesses": [
+        {
+          "case": "PF-09-OUTBOUND-DB-WITNESS",
+          "attempt": "e2a7a58e-e129-4f32-ad2f-50209b0e6cf6",
+          "status": "accepted",
+          "providerSends": 1
+        },
+        {
+          "case": "PF-09-OUTBOUND-AND-BROKER-OUTAGE",
+          "attempt": "e2a7a58e-e129-4f32-ad2f-50209b0e6cf6",
+          "status": "accepted",
+          "providerSends": 1,
+          "brokerAttempts": [
+            {
+              "outage": true,
+              "key": "t5jQjtP-kw1Q5rHWvLHdN4Um2SlORrWfbqMFn-WPp9Y"
+            },
+            {
+              "outage": false,
+              "key": "t5jQjtP-kw1Q5rHWvLHdN4Um2SlORrWfbqMFn-WPp9Y"
+            }
+          ],
+          "stableHintKey": true,
+          "hintsOnly": true
+        }
+      ]
+    },
+    "remainingDelivery": {
+      "file": "apps/api/test/integration/delivery-native-remaining.spec.ts",
+      "argv": [
+        "run",
+        "apps/api/test/integration/delivery-native-remaining.spec.ts",
+        "--project",
+        "api",
+        "--maxWorkers=1",
+        "--passWithNoTests=false",
+        "--allowOnly=false"
+      ],
+      "seed": "MB4-D10-1",
+      "specSha256": "4c442bde1dab804af0a5d791bae9c7e00b12ab9cb9c45b1e6b8d71922357176e",
+      "status": "FAIL",
+      "reason": "Nonzero, incomplete, skipped or inconsistent execution",
+      "rawChildExitCode": 1,
+      "selectedCases": 10,
+      "executedCases": 10,
+      "passedCases": 6,
+      "failedCases": 4,
+      "skippedCases": 0,
+      "sourceDrift": [],
+      "evidence": [
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/snapshot/.cache/messagebox-v4/MB4-056/delivery03-delivery-native-remaining/summary.json",
+          "sha256": "09586f852c284656a0d2de2ee683a69e55d3611f4a16b71504a1c8fe246a6dfb",
+          "bytes": 154299
+        },
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/snapshot/.cache/messagebox-v4/MB4-056/delivery03-delivery-native-remaining/selection.json",
+          "sha256": "6e76ed1c967b89d4c9c69c18c81ca30926631dcc8ba2b8576075513cca6f873a",
+          "bytes": 2279
+        },
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/snapshot/.cache/messagebox-v4/MB4-056/delivery03-delivery-native-remaining/results.json",
+          "sha256": "315d400135ad2ebbbf7780e8808de6ba939a879583fef929543e933b1d6ced76",
+          "bytes": 6119
+        },
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/snapshot/.cache/messagebox-v4/MB4-056/delivery03-delivery-native-remaining/stdout.log",
+          "sha256": "15dd26658066feba370b09256872b8ef859b92346821c1d9e0aecdde4f7ccc2b",
+          "bytes": 113
+        },
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/snapshot/.cache/messagebox-v4/MB4-056/delivery03-delivery-native-remaining/stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      ],
+      "cases": [
+        {
+          "name": "RECOVERY-021 early external-only receipt precedes canonical message and survives restart",
+          "status": "failed",
+          "failure": "AssertionError: expected { operation: 'reconcile', ok: false } to match object { ok: true, status: 'delivered' }"
+        },
+        {
+          "name": "RECOVERY-022 same external ID in distinct conversations never merges messages",
+          "status": "failed",
+          "failure": "AssertionError: expected false to be true // Object.is equality"
+        },
+        {
+          "name": "RECOVERY-023 mismatched conversation cannot project genuine receipt onto attempt",
+          "status": "passed"
+        },
+        {
+          "name": "RECOVERY-024 native-origin mismatch stays pending without rebinding original attempt",
+          "status": "passed"
+        },
+        {
+          "name": "RECOVERY-025 cutoff fences trusted late receipts and prevents message resurrection",
+          "status": "passed"
+        },
+        {
+          "name": "RECOVERY-026 current group revocation denies committed retry replay",
+          "status": "failed",
+          "failure": "AssertionError: expected 503 to be 202 // Object.is equality"
+        },
+        {
+          "name": "RECOVERY-027 fresh working session cannot retry an original failed message",
+          "status": "passed"
+        },
+        {
+          "name": "RECOVERY-028 Authorization header cannot fall back to cookie",
+          "status": "passed"
+        },
+        {
+          "name": "RECOVERY-029 genuine late external identity is canonical only for initial attempt",
+          "status": "failed",
+          "failure": "AssertionError: expected false to be true // Object.is equality"
+        },
+        {
+          "name": "RECOVERY-030 projection never changes independent read facts",
+          "status": "passed"
+        }
+      ],
+      "witnesses": []
+    },
+    "matrixDelivery": {
+      "file": "apps/api/test/integration/delivery-native-matrix.spec.ts",
+      "argv": [
+        "run",
+        "apps/api/test/integration/delivery-native-matrix.spec.ts",
+        "--project",
+        "api",
+        "--maxWorkers=1",
+        "--passWithNoTests=false",
+        "--allowOnly=false"
+      ],
+      "seed": "MB4-D10-1",
+      "specSha256": "220d1e552329edf6b4f88159fa6c504f990890b7bbeb1f30f5ab7d71b0922ec5",
+      "status": "FAIL",
+      "reason": "Nonzero, incomplete, skipped or inconsistent execution",
+      "rawChildExitCode": 1,
+      "selectedCases": 20,
+      "executedCases": 20,
+      "passedCases": 15,
+      "failedCases": 5,
+      "skippedCases": 0,
+      "sourceDrift": [],
+      "evidence": [
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/snapshot/.cache/messagebox-v4/MB4-056/delivery03-delivery-native-matrix/summary.json",
+          "sha256": "9579589ed03b60ccefd6c0b3d6442f3a476850c1d8f02bc81a65f0f3b5397c34",
+          "bytes": 154285
+        },
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/snapshot/.cache/messagebox-v4/MB4-056/delivery03-delivery-native-matrix/selection.json",
+          "sha256": "5a6a4c2611348a721f7ad72acebec8a132950159b0916bd47f714770e9019be5",
+          "bytes": 4283
+        },
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/snapshot/.cache/messagebox-v4/MB4-056/delivery03-delivery-native-matrix/results.json",
+          "sha256": "dc32fdd89128fff20f9927b63d049a0372ac8c95077c45ef889c3d7fd51b182e",
+          "bytes": 9361
+        },
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/snapshot/.cache/messagebox-v4/MB4-056/delivery03-delivery-native-matrix/stdout.log",
+          "sha256": "e13b389658430e4d0e0cb5fa50815cd4aa5a323d28f81c3459d4b6dae0a57475",
+          "bytes": 110
+        },
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/snapshot/.cache/messagebox-v4/MB4-056/delivery03-delivery-native-matrix/stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      ],
+      "cases": [
+        {
+          "name": "RECOVERY-002 unknown denies retry and unavailable lookup preserves old key",
+          "status": "passed"
+        },
+        {
+          "name": "RECOVERY-003 timeout preserves unknown without new attempt",
+          "status": "passed"
+        },
+        {
+          "name": "RECOVERY-004 original-key reconciliation persists accepted and survives restart",
+          "status": "failed",
+          "failure": "AssertionError: expected { operation: 'reconcile', ok: false } to match object { ok: true, status: 'accepted' }"
+        },
+        {
+          "name": "RECOVERY-005 accepted forbids retry",
+          "status": "passed"
+        },
+        {
+          "name": "RECOVERY-005 delivered forbids retry",
+          "status": "passed"
+        },
+        {
+          "name": "RECOVERY-006 nonretryable failed rejects without lookup",
+          "status": "passed"
+        },
+        {
+          "name": "RECOVERY-007 failed with unavailable by-key cannot retry",
+          "status": "passed"
+        },
+        {
+          "name": "RECOVERY-008 genuine success returned by retry lookup commits without new attempt",
+          "status": "failed",
+          "failure": "AssertionError: expected 503 to be 409 // Object.is equality"
+        },
+        {
+          "name": "RECOVERY-009 exact receipt duplicate makes no new effects",
+          "status": "passed"
+        },
+        {
+          "name": "RECOVERY-010 collision order failed/accepted retains both genuine variants",
+          "status": "passed"
+        },
+        {
+          "name": "RECOVERY-010 collision order accepted/failed retains both genuine variants",
+          "status": "passed"
+        },
+        {
+          "name": "RECOVERY-011 delivered dominates late accepted and failed facts",
+          "status": "passed"
+        },
+        {
+          "name": "RECOVERY-012 durable no-initiation prerequisite permits one retry without lookup",
+          "status": "passed"
+        },
+        {
+          "name": "RECOVERY-013 concurrent different keys create only one next attempt",
+          "status": "failed",
+          "failure": "AssertionError: expected [ 409, 503 ] to deeply equal [ 202, 409 ]"
+        },
+        {
+          "name": "RECOVERY-015 changed command payload conflicts before effects",
+          "status": "failed",
+          "failure": "AssertionError: expected 503 to be 202 // Object.is equality"
+        },
+        {
+          "name": "RECOVERY-016 old attempt success after retry suppresses further retry without relabelling current",
+          "status": "failed",
+          "failure": "AssertionError: expected 503 to be 202 // Object.is equality"
+        },
+        {
+          "name": "RECOVERY-017 late receipt survives account disabled independently of new retry readiness",
+          "status": "passed"
+        },
+        {
+          "name": "RECOVERY-018 closed original session denies status and retry",
+          "status": "passed"
+        },
+        {
+          "name": "RECOVERY-019 foreign tenant and arbitrary provider fields never disclose or mutate",
+          "status": "passed"
+        },
+        {
+          "name": "RECOVERY-020 unsupported delivery capability remains accepted with truthful note",
+          "status": "passed"
+        }
+      ],
+      "witnesses": []
+    },
+    "durabilityDelivery": {
+      "file": "apps/api/test/integration/delivery-native-durability.spec.ts",
+      "argv": [
+        "run",
+        "apps/api/test/integration/delivery-native-durability.spec.ts",
+        "--project",
+        "api",
+        "--maxWorkers=1",
+        "--passWithNoTests=false",
+        "--allowOnly=false"
+      ],
+      "seed": "MB4-D10-1",
+      "specSha256": "71bceaf2c770f07f60a141329a7397c4fbbb6d995f54f90762b34a0358acd8ba",
+      "status": "FAIL",
+      "reason": "Nonzero, incomplete, skipped or inconsistent execution",
+      "rawChildExitCode": 1,
+      "selectedCases": 2,
+      "executedCases": 2,
+      "passedCases": 0,
+      "failedCases": 2,
+      "skippedCases": 0,
+      "sourceDrift": [],
+      "evidence": [
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/snapshot/.cache/messagebox-v4/MB4-056/delivery03-delivery-native-durability/summary.json",
+          "sha256": "d83b889aee649a5ca13e16a85387b81405245a8043eca78f6041b7ea53c034c9",
+          "bytes": 154564
+        },
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/snapshot/.cache/messagebox-v4/MB4-056/delivery03-delivery-native-durability/selection.json",
+          "sha256": "846399cd4f50149fc10c7a9654167e1bba6dc42ae129bd7d8b5072b21f8f53ee",
+          "bytes": 540
+        },
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/snapshot/.cache/messagebox-v4/MB4-056/delivery03-delivery-native-durability/results.json",
+          "sha256": "76a9ba5a47151a35997de4598ffa926da4b7ec7a34f7e5dcaab8f5e8693a661d",
+          "bytes": 2772
+        },
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/snapshot/.cache/messagebox-v4/MB4-056/delivery03-delivery-native-durability/stdout.log",
+          "sha256": "70fa707cf0183489609e40437482217ae7583a70459fdfd83247d858f24750c0",
+          "bytes": 114
+        },
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/snapshot/.cache/messagebox-v4/MB4-056/delivery03-delivery-native-durability/stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      ],
+      "cases": [
+        {
+          "name": "RECOVERY-014 bounded concurrent same-key conflict replays the winner after commit",
+          "status": "failed",
+          "failure": "AssertionError: expected [ 503, 409 ] to include 202"
+        },
+        {
+          "name": "RECOVERY-032 actual COMMIT then same HTTP socket loss survives fresh connection and process restart",
+          "status": "failed",
+          "failure": "AssertionError: expected false to be true // Object.is equality"
+        }
+      ],
+      "witnesses": []
+    }
+  },
+  "native": {
+    "maxExtra": {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && docker run --rm --pull=never --network none --read-only --cap-drop ALL --security-opt no-new-privileges --mount \"type=bind,src=/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/native/max-extra.py,dst=/acceptance.py,readonly\" --mount \"type=bind,src=/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/native/max-extra-state,dst=/fixture\" --user \"$(id -u):$(id -g)\" --entrypoint python mb4-120-max@sha256:20133e93c014e604e59a683af0c470400a94c8378032484f70933e7ca0216d4f -B /acceptance.py > /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/logs/native-max-extra.log 2>&1'",
+      "exitCode": 0,
+      "image": "mb4-120-max@sha256:20133e93c014e604e59a683af0c470400a94c8378032484f70933e7ca0216d4f",
+      "script": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/native/max-extra.py",
+        "sha256": "c11fe3a11ff4817e0b60f6e66df6381aafa0df1721cb78be93e5030ad7e57e4a",
+        "bytes": 16024
+      },
+      "log": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/logs/native-max-extra.log",
+        "sha256": "2e7d6dc8586d00f2ba35aedb4a1d27883c0548243e7f2a536cc6189ac5d315c5",
+        "bytes": 442
+      },
+      "cases": [
+        {
+          "case": "MAX-PF05-06-origin-refresh-and-budget",
+          "ambiguousKind": "unknown",
+          "authoritativeDirectPeer": 5,
+          "historyWithoutDurableStamp": 0,
+          "expiredUrlSameProvenance": true,
+          "expiredUrlOldProtectedMismatchDenied": 3,
+          "siblingAvailable": true,
+          "captionRetained": true,
+          "job": "12f5c53ba4846b8b635f87e0151c6c4f1acab5704ff763442e34cb0e649eda6a",
+          "retryDelays": [
+            2,
+            4,
+            8,
+            16,
+            32,
+            64,
+            128,
+            256
+          ],
+          "downloadsAfterExhaustion": 0,
+          "partialBytes": 0
+        }
+      ]
+    },
+    "maxUnsupported": {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && docker run --rm --pull=never --network none --read-only --cap-drop ALL --security-opt no-new-privileges --mount \"type=bind,src=/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/native/max-unsupported.py,dst=/acceptance.py,readonly\" --mount \"type=bind,src=/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/native/max-unsupported-state,dst=/fixture\" --user \"$(id -u):$(id -g)\" --entrypoint python mb4-120-max@sha256:20133e93c014e604e59a683af0c470400a94c8378032484f70933e7ca0216d4f -B /acceptance.py > /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/logs/native-max-unsupported.log 2>&1'",
+      "exitCode": 0,
+      "image": "mb4-120-max@sha256:20133e93c014e604e59a683af0c470400a94c8378032484f70933e7ca0216d4f",
+      "script": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/native/max-unsupported.py",
+        "sha256": "20e4b4a9ca796f210f0b75c02c3b9c148b1d2dd7ed4e1ae77c1f23ef9537810b",
+        "bytes": 18348
+      },
+      "log": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/logs/native-max-unsupported.log",
+        "sha256": "fc2ed9cadc3246b385835c237865101438ed747ea832823ea46b809f25bc624c",
+        "bytes": 216
+      },
+      "cases": [
+        {
+          "case": "MAX-PF06-unsupported-reopen",
+          "state": "unsupported",
+          "persistedJob": "be344d5596fb7469253c26d00eb1cb7bb03ef0363d2480dd879f5fd55caf6eed",
+          "nativeAttempts": 1,
+          "attemptsAfterReopen": 0,
+          "bytesAvailable": 0
+        }
+      ]
+    },
+    "telegramHistory": {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && docker run --rm --pull=never --network none --read-only --cap-drop ALL --security-opt no-new-privileges --mount \"type=bind,src=/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/native/telegram-history.py,dst=/acceptance.py,readonly\" --mount \"type=bind,src=/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/native/tg-history-state,dst=/fixture\" --user \"$(id -u):$(id -g)\" --entrypoint python mb4-117-telegram@sha256:90477d4d366936741698904ae42b2f11c0151acf1e6cdea92d0b634c55602ea9 -B /acceptance.py > /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/logs/native-tg-history.log 2>&1'",
+      "exitCode": 0,
+      "image": "mb4-117-telegram@sha256:90477d4d366936741698904ae42b2f11c0151acf1e6cdea92d0b634c55602ea9",
+      "script": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/native/telegram-history.py",
+        "sha256": "31763ba7db715b719acc95ed46365c540ddf4e633d1b11c9152ccace751e447c",
+        "bytes": 3746
+      },
+      "log": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/logs/native-tg-history.log",
+        "sha256": "973d001ba7d3c4fc03d1a9ead2b32b8d908c7fc204c719d748e9962e8593ae0d",
+        "bytes": 358
+      },
+      "cases": [
+        {
+          "case": "TG-PF05-bounded-history-reopen",
+          "result": "partial",
+          "sdkCalls": [
+            {
+              "dialogs": {
+                "limit": 100
+              }
+            },
+            {
+              "peer": "9007199254740993",
+              "messages": {
+                "limit": 100,
+                "offset_id": 0
+              }
+            },
+            {
+              "peer": "9007199254740995",
+              "messages": {
+                "limit": 100,
+                "offset_id": 0
+              }
+            }
+          ],
+          "largeIdMessages": 4,
+          "immutableCutoff": "2026-12-07T10:51:14Z",
+          "sameHistoryKeyAdditionalQueries": 0
+        }
+      ]
+    },
+    "whatsappHistory": {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && docker run --rm --pull=never --platform linux/amd64 --network none --read-only --cap-drop ALL --security-opt no-new-privileges --user \"$(id -u):$(id -g)\" -e CGO_ENABLED=0 -e GOOS=linux -e GOARCH=amd64 -e GOAMD64=v1 -e GOTOOLCHAIN=local -e GOENV=off -e GOWORK=off -e GOPROXY=off -e GOSUMDB=off -e '\"'\"'GOVCS=*:off'\"'\"' -e GOFLAGS=-mod=readonly -e GOMAXPROCS=2 -e HOME=/work -e GOCACHE=/work/cache -e GOPATH=/work/go -e TMPDIR=/work/tmp --mount \"type=bind,src=/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/native/wa,dst=/work\" --workdir /work/src --entrypoint go docker.io/library/golang:1.26.5-bookworm@sha256:0d327c83532d3cdeeeebab56ce85962bf09cb89545355b10207c7771b0c3713f test -json -trimpath -buildvcs=false -count=1 -timeout=90s -run '\"'\"'^(TestMB4056HistoryRequestStaysPartialAcrossReopen|TestProviderReceiptAndHistoryNormalization)$'\"'\"' . > /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/logs/native-wa-history.log 2>&1'",
+      "exitCode": 0,
+      "providerImage": "mb4-135-whatsapp@sha256:cf91baa9f8f07582e11b9cef3dacc71d719ffef8c9cdd3739747d6fdc2a5e796",
+      "log": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/logs/native-wa-history.log",
+        "sha256": "aa3a00f9c7bff2539290f1b0a523eb2f23296d29bfe23f2f3f3d37092f0bb5b6",
+        "bytes": 1934
+      },
+      "sourceFixture": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/native/wa/src/pf056_history_test.go",
+        "sha256": "0919a04f74f110e54f7469878620d0f38b21ca9f193a2e0a9b387bfddc053afa",
+        "bytes": 1193
+      },
+      "tests": [
+        "TestProviderReceiptAndHistoryNormalization",
+        "TestMB4056HistoryRequestStaysPartialAcrossReopen"
+      ],
+      "sourceAdmission": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-01/logs/native-wa.log",
+        "sha256": "943288f4dbb7241fc04a18c2d92e3cfd2adb993eccc6705dbaf5b19e2bc968ae",
+        "bytes": 14282
+      }
+    }
+  },
+  "chromium": {
+    "ui": {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -C \"/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/snapshot\" SHELL=/bin/sh -f Makefile -f \"/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/browser-02.mk\" \"CARD=/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02\" \"BROWSER_PIN=/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-136/repeat-YoY5RvSL/pinned\" \"BROWSER_OUT=/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/browser-output-final\" pf-chromium > \"/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/logs/chromium-final.log\" 2>&1'",
+      "exitCode": 0,
+      "fixture": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/browser-input/run-pf10.mjs",
+        "sha256": "22e5fd73f11484651844ee0e07043a603377d21bf615cb039281424e67286085",
+        "bytes": 12897
+      },
+      "entry": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/browser-input/entry.tsx",
+        "sha256": "c3d6bb405fed80a8a976155f5cef1412671f0f831c4e29ab0a67966619ff248a",
+        "bytes": 3361
+      },
+      "makefile": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/browser-02.mk",
+        "sha256": "e80cecb767163738b601436d83a0e663e34966020761874a92f6bfb5ceee6366",
+        "bytes": 1000
+      },
+      "runtime": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/browser-output-final/runtime.json",
+        "sha256": "5e3f0c0693056bb0100895793edae317c2f42b5431f9c0da93a5333703f12a83",
+        "bytes": 181
+      },
+      "log": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/logs/chromium-final.log",
+        "sha256": "f5dcbe61383813af28061bd36b6fe108e9454096764790dfbf32ddc136e8c56b",
+        "bytes": 4711
+      },
+      "observations": {
+        "passed": [
+          {
+            "caseId": "PF-10-TIMELINE",
+            "statuses": [
+              "queued",
+              "sending",
+              "accepted",
+              "delivered",
+              "failed",
+              "unknown"
+            ],
+            "exactDatetime": "2026-01-01T00:00:00.000001+00:00",
+            "groupSender": true,
+            "messengerAccount": true,
+            "unsupportedFallback": true,
+            "requests": [
+              {
+                "method": "GET",
+                "pathname": "/api/v1/subjects/00000000-0000-4000-8000-000000000001/history",
+                "cursor": null
+              }
+            ]
+          },
+          {
+            "caseId": "PF-10-RETRY-own",
+            "requestedRetryPosts": 1,
+            "requests": [
+              {
+                "method": "GET",
+                "pathname": "/api/v1/messages/00000000-0000-4000-8000-000000000011/delivery",
+                "cursor": null
+              },
+              {
+                "method": "POST",
+                "pathname": "/api/v1/messages/00000000-0000-4000-8000-000000000011/retry",
+                "cursor": null
+              },
+              {
+                "method": "GET",
+                "pathname": "/api/v1/messages/00000000-0000-4000-8000-000000000011/delivery",
+                "cursor": null
+              }
+            ]
+          },
+          {
+            "caseId": "PF-10-RETRY-nonretryable",
+            "requestedRetryPosts": 0,
+            "requests": [
+              {
+                "method": "GET",
+                "pathname": "/api/v1/messages/00000000-0000-4000-8000-000000000011/delivery",
+                "cursor": null
+              }
+            ]
+          },
+          {
+            "caseId": "PF-10-RETRY-foreign",
+            "requestedRetryPosts": 0,
+            "requests": []
+          },
+          {
+            "caseId": "PF-10-RETRY-unknown",
+            "requestedRetryPosts": 0,
+            "requests": [
+              {
+                "method": "GET",
+                "pathname": "/api/v1/messages/00000000-0000-4000-8000-000000000011/delivery",
+                "cursor": null
+              }
+            ]
+          },
+          {
+            "caseId": "PF-09-10-DIAGNOSTICS",
+            "capabilityOps": [
+              "receipt.delivered",
+              "receipt.recipient_read",
+              "conversation.start_direct",
+              "avatar.read",
+              "story.text",
+              "community.hierarchy",
+              "history.bounded_recovery"
+            ],
+            "journalFields": 6,
+            "pagination": true,
+            "refreshResetsCursor": true,
+            "readinessIndependentOfConnection": true,
+            "requests": [
+              {
+                "method": "GET",
+                "pathname": "/api/v1/provider-accounts/00000000-0000-4000-8000-000000000003",
+                "cursor": null
+              },
+              {
+                "method": "GET",
+                "pathname": "/api/v1/provider-accounts",
+                "cursor": null
+              },
+              {
+                "method": "GET",
+                "pathname": "/api/v1/provider-accounts/00000000-0000-4000-8000-000000000003/auth",
+                "cursor": null
+              },
+              {
+                "method": "GET",
+                "pathname": "/api/v1/provider-accounts/00000000-0000-4000-8000-000000000003/capabilities",
+                "cursor": null
+              },
+              {
+                "method": "GET",
+                "pathname": "/api/v1/provider-accounts/00000000-0000-4000-8000-000000000003/health",
+                "cursor": null
+              },
+              {
+                "method": "GET",
+                "pathname": "/api/v1/provider-accounts/00000000-0000-4000-8000-000000000003/logs",
+                "cursor": null
+              },
+              {
+                "method": "GET",
+                "pathname": "/api/v1/provider-accounts/00000000-0000-4000-8000-000000000003/logs",
+                "cursor": "cl1.next"
+              },
+              {
+                "method": "GET",
+                "pathname": "/api/v1/provider-accounts/00000000-0000-4000-8000-000000000003/logs",
+                "cursor": null
+              },
+              {
+                "method": "GET",
+                "pathname": "/api/v1/provider-accounts/00000000-0000-4000-8000-000000000003/health",
+                "cursor": null
+              }
+            ]
+          }
+        ],
+        "failed": [],
+        "errors": []
+      },
+      "results": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/browser-output-final/results.json",
+        "sha256": "5d9b02cc6e8c98097a27cf968d4442c0a5d7b35cd47c35d01335f9448bc049d2",
+        "bytes": 3750
+      },
+      "screenshots": [
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/browser-output-final/pf10-diagnostics.png",
+          "sha256": "b8237d1c6cebeab75b9143b0216ed220e111d2832e2aa75e2a2d9e18e81c932e",
+          "bytes": 112023
+        },
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/browser-output-final/pf10-retry-owned.png",
+          "sha256": "1787c0d2cbc6b557c1b12760efe63ec0bc9bd78524a73d53a305666f408146fd",
+          "bytes": 18659
+        },
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/browser-output-final/pf10-timeline.png",
+          "sha256": "e811cf452f58091f115f9d1ee603467bcdcf38a08eb8b841186e725320dd1995",
+          "bytes": 73036
+        }
+      ],
+      "expectedScenarioCount": 6
+    },
+    "revokedRetry": {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -C \"/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/snapshot\" SHELL=/bin/sh -f Makefile -f \"/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/browser-revoke.mk\" \"CARD=/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02\" \"BROWSER_PIN=/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-136/repeat-YoY5RvSL/pinned\" \"BROWSER_OUT=/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/browser-output-revoke\" pf-chromium > \"/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/logs/chromium-revoke.log\" 2>&1'",
+      "exitCode": 0,
+      "fixture": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/browser-input/run-revoke.mjs",
+        "sha256": "c408170cd7a615125bc1195abb40408832468e5ef9eaea904668d2ca089175fa",
+        "bytes": 10481
+      },
+      "entry": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/browser-input/entry.tsx",
+        "sha256": "c3d6bb405fed80a8a976155f5cef1412671f0f831c4e29ab0a67966619ff248a",
+        "bytes": 3361
+      },
+      "makefile": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/browser-revoke.mk",
+        "sha256": "201800a518bfdc26b75a9b6cd2f4f07719b015053e9155e1e2f0f62ad364ed9c",
+        "bytes": 1007
+      },
+      "runtime": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/browser-output-revoke/runtime.json",
+        "sha256": "03f63b66f470d804974a42a5fc7af669719d8f21e10b5235ed673f4ca5261ad5",
+        "bytes": 181
+      },
+      "log": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/logs/chromium-revoke.log",
+        "sha256": "900b4bb8f4a326582963eec1e7cae18272f10cff6a16ccbce5cf35e9a6836535",
+        "bytes": 2690
+      },
+      "observations": {
+        "passed": [
+          {
+            "caseId": "PF-10-RETRY-REVOKED",
+            "postAttempts": 1,
+            "accepted": 0,
+            "noAutomaticRepost": true,
+            "requests": [
+              {
+                "method": "GET",
+                "pathname": "/api/v1/messages/00000000-0000-4000-8000-000000000011/delivery",
+                "cursor": null
+              },
+              {
+                "method": "POST",
+                "pathname": "/api/v1/messages/00000000-0000-4000-8000-000000000011/retry",
+                "cursor": null
+              }
+            ]
+          }
+        ],
+        "failed": [],
+        "errors": []
+      },
+      "results": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/browser-output-revoke/results.json",
+        "sha256": "eb9c337ae99a68040169791e8e2e85a6531fc1abc419a6f53c101a1b3ebf9074",
+        "bytes": 531
+      },
+      "screenshots": [],
+      "expectedScenarioCount": 1
+    }
+  },
+  "runnerInputs": [
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/broker-input-tls/pf-broker.spec.ts",
+      "sha256": "5b997039aaecbd4017534a85e27a52367af6a76d91a5069fe72c90adfb348a93",
+      "bytes": 10406
+    },
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/broker-input-tls/centrifugo.json",
+      "sha256": "b86ef5b53905e1b6404e2075a5bbb106bccbdc723997e5dce8db000b708506fb",
+      "bytes": 800
+    },
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/broker-input-tls/launch-browser.mjs",
+      "sha256": "dd620f61f9694a9690a5aaa491c3db022b38c11b7bd7a6c58749c10a78186845",
+      "bytes": 1378
+    },
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/broker-input-tls/cert.pem",
+      "sha256": "e008aba9460249a3369beca3cb9ba495076bc00fa14e9da9d37ff53fa0cdf05d",
+      "bytes": 1135
+    },
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/broker-output-tls/runtime.json",
+      "sha256": "8dbab88a9dddaa7dfce47357d50c45bdce5d2df2ce7501d4223303c7220a6889",
+      "bytes": 218
+    },
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/realtime-input/pf-realtime.spec.ts",
+      "sha256": "a5f049a8a968427c0c42d2cd5b8ef640219139c662105bfdc26e40f3df747cbd",
+      "bytes": 8859
+    },
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/broker-outbound-input/pf-broker-outbound.spec.ts",
+      "sha256": "bf9c86d286834d7b569e6db6eb5b727b29773ce49b20a60ac2c481b6efcb72e6",
+      "bytes": 4091
+    },
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/broker-outbound-input/outbound-worker-child.mjs",
+      "sha256": "0dff4160986883dcfcbab9e32d9a03784682b612694ba1de258d7b4915c6575e",
+      "bytes": 14674
+    },
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/stock-input/origin-stock.spec.ts",
+      "sha256": "f5f18c1b66564dbc51654a94c830e9ec99b82616944432a6f580878e858326c5",
+      "bytes": 12652
+    },
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/stock-input/outbound-worker-child.mjs",
+      "sha256": "c7676449c1154830b29f4f441b2bb80e0c33b12a6c42ad640d22a49412bdba6a",
+      "bytes": 14480
+    },
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/stock-input/max-fixture.py",
+      "sha256": "535a90c126bfc89b8a2a889d18dd2ab50028e221188eba1409a0cb81c39d5293",
+      "bytes": 3325
+    },
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/delivery-admission.diff",
+      "sha256": "7db5530ba2ec2ac0db8c858b814159a5d1f4484da45cdf158036ef294a67a83d",
+      "bytes": 4671
+    },
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/delivery-input/delivery-native-pins.ts",
+      "sha256": "4acf826098e46e8c0d9ee6dec75ff493a122af44f3fc7cab094bb62d50b26ff7",
+      "bytes": 1513
+    },
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/delivery-input/delivery-native-child.mjs",
+      "sha256": "d48ec9dae1c7bcae67731af4d2430284488410fb4d876963d36b053f035f009e",
+      "bytes": 6900
+    },
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/delivery-input/delivery-native-seed.ts",
+      "sha256": "6e0b0daf6fff4249ba7c2ff03ae641aa0df55757c417517f6e0ccd4355b42136",
+      "bytes": 7933
+    },
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/snapshot/.cache/messagebox-v4/MB4-020/migration-verification-120_001.json",
+      "sha256": "4e1193f12896c243d28986f34c507bf82b87b03bb8fbe1a5fe4e5f6347750e2d",
+      "bytes": 80115
+    }
+  ],
+  "failedAttempts": [
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/logs/chromium-01.log",
+      "sha256": "eddb1dfc479335b7474c6ac399b13fcc229aea3a06450d8344f298dcb9f0e156",
+      "bytes": 2203
+    },
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/logs/chromium-02.log",
+      "sha256": "4152db72f1abed4a8492439b6d00ee9c34a7061814cf56882f6c2dde71837817",
+      "bytes": 10447
+    },
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/logs/chromium-03.log",
+      "sha256": "49d982a2e68ccc2d1eef94068a1c7974118ba6021b15c3ebefc585033990852e",
+      "bytes": 12940
+    },
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/logs/chromium-static.log",
+      "sha256": "434d0d6f8ef39081ce35c3663a8f014725ca6ed121215441a2177c95255a05a0",
+      "bytes": 7723
+    },
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/logs/realtime-01.log",
+      "sha256": "a939caddf1bf2635248d015de9f242945311f60c7e12c190dabc01e157a9f754",
+      "bytes": 1192
+    },
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/logs/realtime-02.log",
+      "sha256": "a939caddf1bf2635248d015de9f242945311f60c7e12c190dabc01e157a9f754",
+      "bytes": 1192
+    },
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/logs/delivery-01.log",
+      "sha256": "c1735a698f285c0a53420a37c0e816e3e2c1702e17aff95b5ffbf51ba9b6a490",
+      "bytes": 1192
+    },
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/logs/delivery-02.log",
+      "sha256": "c1735a698f285c0a53420a37c0e816e3e2c1702e17aff95b5ffbf51ba9b6a490",
+      "bytes": 1192
+    },
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/logs/broker-tls-01.log",
+      "sha256": "f325735e16bee46bd762e20f694a526b00d329302870e2e46889ef95cbe4ca84",
+      "bytes": 2050
+    },
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/logs/broker-outbound.log",
+      "sha256": "cde320f37b8587809269ff84ff4d40ab2c621b014ba1ca286d12490a75d2b334",
+      "bytes": 1283
+    },
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/logs/broker-outbound-02.log",
+      "sha256": "cde320f37b8587809269ff84ff4d40ab2c621b014ba1ca286d12490a75d2b334",
+      "bytes": 1283
+    },
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/logs/check-final.log",
+      "sha256": "200c654dca6fc259429d5099597dccd96c19b03e7c8b56515f746fb18e674ae7",
+      "bytes": 1741
+    },
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/logs/tls-cert.log",
+      "sha256": "cd0e815fc94a6c4ee6c48dc3ddbe747017257667626b339782dfe30b0049374b",
+      "bytes": 1484
+    },
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/logs/tls-cert-02.log",
+      "sha256": "4d8a5cbfb3be4817dfa81f50f46e9e3e1ad9d1fc1d4645fd1356db79cb2591c8",
+      "bytes": 1046
+    }
+  ],
+  "telegramOwnerHandoff": {
+    "status": "REPRODUCED_IN_PREVIOUS_RUN",
+    "replayedInFollowup": false,
+    "priorTelegramDefect": {
+      "caseIds": [
+        "PF-07",
+        "PF-08"
+      ],
+      "status": "REPRODUCED",
+      "owner": "Telegram runtime via coordinator",
+      "image": "mb4-117-telegram@sha256:90477d4d366936741698904ae42b2f11c0151acf1e6cdea92d0b634c55602ea9",
+      "location": "/opt/telegram/worker.py:415; Adapter.read_receipt at line 578 and Store.emit at line 146",
+      "reproduction": "Replace credentials through stock auth endpoint after an unauthorized restore, then invoke the previously registered old SDK handler with a synthetic UpdateReadHistoryOutbox.",
+      "expected": {
+        "newReadReceipts": 0
+      },
+      "observed": {
+        "newReadReceipts": 1,
+        "peer": "9007199254740993",
+        "maxMessageId": 40
+      },
+      "evidence": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-01/logs/native-tg-stale-02.log",
+        "sha256": "777689a32740139f9cbdc5210ba6bbc1b4e7a06f6669c7a397922ab9f6a8b337",
+        "bytes": 909
+      }
+    },
+    "protectiveChange": [
+      "Bind every native callback to the captured SDK object, account and monotonic admission generation.",
+      "Invalidate the generation on disconnect, stop, credential change and revocation. Detach handlers where possible.",
+      "Check generation and SDK identity on entry, again after awaited work, and just before durably appending SQLite events.",
+      "Old callback must produce zero receipt/watermark/ACK/cursor mutations. Current callback must still record its synthetic receipt once."
+    ],
+    "verifyOnReplacementImage": [
+      "PF-07 authoritative direct watermark with stale callback denied",
+      "PF-08 stale SDK fencing and agreed re-auth state projection"
+    ]
+  },
+  "limits": {
+    "brokerRestart": "Stock AppModule recreation on same PostgreSQL, separate Chromium and Centrifugo processes.",
+    "browserUI": "Real current React/Vite components driven by strict synthetic wire responses. Owning HTTP and WSS verified separately.",
+    "blocked": [
+      "PF-03",
+      "PF-04",
+      "PF-07",
+      "PF-08"
+    ]
+  },
+  "environment": {
+    "postgres": "18.6",
+    "migrationBatch": "120_001",
+    "providerImages": [
+      "mb4-117-telegram@sha256:90477d4d366936741698904ae42b2f11c0151acf1e6cdea92d0b634c55602ea9",
+      "mb4-120-max@sha256:20133e93c014e604e59a683af0c470400a94c8378032484f70933e7ca0216d4f",
+      "mb4-135-whatsapp@sha256:cf91baa9f8f07582e11b9cef3dacc71d719ffef8c9cdd3739747d6fdc2a5e796"
+    ],
+    "providerEgress": 0,
+    "production": false,
+    "liveAccountChecks": 0,
+    "realChecksOwnerGate": "MB4-103",
+    "cutover": false,
+    "brokerImage": "centrifugo/centrifugo@sha256:3cfded0eb9216882dcb2a77256a89d185654b4e32294934f8de2935fff3c70ec",
+    "liveProviderEgress": 0
+  },
+  "selfReview": {
+    "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-02/self-review.txt",
+    "sha256": "6831420cf1627094a88081287982f303e2bad0109b2156cfb430d29df6d992be",
+    "bytes": 423
+  },
+  "documents": {
+    "spec": {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/apps/api/test/acceptance/provider-faults.spec.ts",
+      "sha256": "bd9a15839e7919ce90e5047459ec590177934ec3404187b08396bbf3f26b6a39",
+      "bytes": 2811
+    },
+    "report": {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/docs/acceptance/provider-faults.md",
+      "sha256": "c4087a682a289abb294e6fd5b6dc649f904145e4ce055020a27902693875751e",
+      "bytes": 17902
+    }
+  }
+}

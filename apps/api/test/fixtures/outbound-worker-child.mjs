@@ -1,6 +1,7 @@
 import { installVoicePreparation } from './outbound-worker-media-http.mjs';
 import { OutboundWorkerPump } from '../../dist/modules/messaging/infrastructure/outbound-worker-pump.js';
 import 'reflect-metadata';
+import { StockMaxOutbound } from '../../dist/modules/connections/infrastructure/max-outbound-http.js';
 import { AsyncLocalStorage } from 'node:async_hooks';
 import { createHmac } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
@@ -93,6 +94,7 @@ async function bodyOf(request) {
 }
 function installWorker(app) {
   app.get(OutboundWorkerPump).onApplicationBootstrap = () => undefined;
+  app.get(StockMaxOutbound).onModuleInit = () => undefined;
   const registration = app.get(ProviderOutboundRegistration);
   for (const provider of ['telegram', 'whatsapp', 'max'])
     registration.register({

@@ -161,33 +161,21 @@ function fillConfig(): void {
 
 beforeEach(() => {
   vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
-  Object.defineProperties(HTMLDialogElement.prototype, {
-    showModal: {
-      configurable: true,
-      value(this: HTMLDialogElement): void {
-        this.open = true;
-      },
+  Object.assign(HTMLDialogElement.prototype, {
+    showModal(this: HTMLDialogElement) {
+      this.open = true;
     },
-    close: {
-      configurable: true,
-      value(this: HTMLDialogElement): void {
-        this.open = false;
-      },
+    close(this: HTMLDialogElement) {
+      this.open = false;
     },
   });
-  vi.stubGlobal(
-    'confirm',
-    vi.fn(() => true),
-  );
-  vi.stubGlobal(
-    'fetch',
-    vi.fn(async (input: URL, options: RequestInit) => {
-      const body: unknown = typeof options.body === 'string' ? JSON.parse(options.body) : undefined;
-      const call = { method: options.method ?? 'GET', path: input.pathname, body, options };
-      calls.push(call);
-      return override?.(call) ?? serverRead(call);
-    }),
-  );
+  vi.stubGlobal('confirm', () => true);
+  vi.stubGlobal('fetch', async (input: URL, options: RequestInit) => {
+    const body: unknown = typeof options.body === 'string' ? JSON.parse(options.body) : undefined;
+    const call = { method: options.method ?? 'GET', path: input.pathname, body, options };
+    calls.push(call);
+    return override?.(call) ?? serverRead(call);
+  });
   lost.mockClear();
   calls = [];
   override = undefined;
@@ -260,14 +248,7 @@ it('creates disabled once and removes the one-time value from DOM and cache on c
   expect(new Headers(writes()[0]?.options.headers).has('x-csrf-token')).toBe(true);
   expect(new Headers(writes()[0]?.options.headers).has('authorization')).toBe(false);
   expect(dialog()?.querySelector('code')?.textContent === fixtureSecret).toBe(true);
-  expect(
-    JSON.stringify(
-      client
-        .getQueryCache()
-        .getAll()
-        .map((q) => q.state.data),
-    ).includes(fixtureSecret),
-  ).toBe(false);
+  expect(JSON.stringify(client.getQueriesData({})).includes(fixtureSecret)).toBe(false);
   expect(client.getMutationCache().getAll()).toHaveLength(0);
   expect(location.href.includes(fixtureSecret)).toBe(false);
   click('Закрыть', dialog());
@@ -319,4 +300,22 @@ it('removes the open secret and its partition when the context is revoked', asyn
       .getAll()
       .some(({ state }) => state.data !== undefined),
   ).toBe(false);
+});
+
+it('waits for the directory before reporting an active SSO mapping', async () => {
+  const members = Promise.withResolvers<Response>();
+  override = (call) => {
+    if (call.path === mappingPath)
+      return Response.json({ items: [{ ...mapping, enabled: true }], nextAfter: null });
+    return call.path === '/api/v1/memberships' ? members.promise : undefined;
+  };
+  await details();
+  expect(document.body.textContent).toContain(
+    'Состояние сопоставлений для SSO пока не подтверждено.',
+  );
+  members.resolve(Response.json({ items: [active], nextAfterUserId: null }));
+  await settle();
+  expect(document.body.textContent).toContain(
+    'Сопоставление подтверждено. Для SSO включите интеграцию.',
+  );
 });

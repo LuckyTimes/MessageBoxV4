@@ -1,0 +1,292 @@
+{
+  "task": "MB4-063",
+  "stage": "Чтение списка и подсказки для CAP-167–172",
+  "recordedAt": "2026-12-12T10:29:39.595145+00:00",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "author": "Координатор, техническое решение в делегированной области",
+  "authority": {
+    "path": "prog/memory/plans/0067-messagebox-v4/execution-run/admissions/owner-orca-astra-20261212.json",
+    "sha256": "8e59142ebd4b175cb9c2c7ab06dbe6f81dd6f14875db5610cf849b4e4d99328b"
+  },
+  "status": "SYNTHETIC_HANDOFF",
+  "scope": "Согласованные D08 C-LIST, C-HINT и D12 D16, E26 задают обязательное поведение существующего запроса. Для всех трёх провайдеров предыдущая синтетика зафиксировала 409 вместо разрешённого чтения и отсутствие двух подсказок. Реализовать и проверить CAP-167–172 через существующий Calls query в именных файлах MB4-063 с точным дополнительным окном на account-bound-calls.ts. Развести доступ к списку прямого диалога и права управления. Учитывать актуальный контекст, область iframe и ACL, в том числе доступный диалог без ответственности при пустом выборе каналов. Подсказки can_claim и mine определяются D12 CALL-VIEW и не дают полномочий. Для совместимости сохранить прежний ответ без явного запроса расширения, ограничение 4 × 100, раздельную доступность и CAP-187. Не раскрывать чужие реквизиты управления. Повторить все шесть наблюдений на штатном AppModule с синтетикой, доказать отсутствие эффектов чтения и неизменность ограничений команд и Media. Передать точные запросы и результаты MB4-057 и MB4-077, выполнить make check. Квитанция предыдущего этапа с 53 тестами остаётся действующей для проверенной версии.",
+  "priorTask": {
+    "path": "prog/memory/plans/0067-messagebox-v4/tasks/MB4-063.md",
+    "sha256": "d695ba791f96578d51c32a3712602a9fe180be2d68317b7f96e62c3b194455a7"
+  },
+  "receiptInputs": [
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-063-orca-20261212-32f64d6f8c5e.json",
+      "sha256": "32f64d6f8c5e5880b912f96d6ce6369f90a1662fdb29c6a6dbfc697e946b80d2"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-044-scoped-voice-provider-limits-correction-20261129.json",
+      "sha256": "211b7591b2a5a9c7bca491b06b042cff5ba81abdcfa1a5245ce5eda1a27cd7be"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-065-orca-20261205-d3a7561833af.json",
+      "sha256": "d3a7561833affd0b4c6649d4aac97866329267f6b298800fbf1e37e67d1bc5b2"
+    }
+  ],
+  "currentInputs": [
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-057-orca-20261212-4fe2b454057f.json",
+      "sha256": "4fe2b454057f93793560449c33c076e562bdb5a59deec8ab55d19fb275c05597"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/calls01/directed-call-cases.json",
+      "sha256": "5f969430ecb55e0fd299ee4002e8fab35f5ff8897217e9ee48eb31348f5c49ad"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/decision-records/provider-support.md",
+      "sha256": "bf26ab5ff4f4e8089a25288078176fba055e65bc507935cd2e72614a8856e8e9"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/decision-records/role-scope.md",
+      "sha256": "0ceedf568586e599b30a2a9711d6d83713bb9c129900b90713c88078d708a29b"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/admissions/MB4-063-directional-call-availability-20261212.json",
+      "sha256": "50ab753b08946f2eb8329ac1718b7b02e9017dd68b22b7c0c652e9c219a0cca8"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-063/directional-current-20261212/handoff-MB4-077.json",
+      "sha256": "d5120967038108d0bc81b05dcfba985a9e2f1b3ea39cdf16067721bb450b0c62"
+    },
+    {
+      "path": "prog/apps/api/src/modules/calls/application/call-control-ports.ts",
+      "sha256": "985eb2f6186eef04721b0d2236bee77536fe419da032bdf3bce947cf189930c6"
+    },
+    {
+      "path": "prog/apps/api/src/modules/calls/application/call-query.ts",
+      "sha256": "7c12ad5f0f258737aa91e3098a32691d9c533a6fe68f9784f60a24d553bc7344"
+    },
+    {
+      "path": "prog/apps/api/src/modules/calls/infrastructure/account-bound-calls.ts",
+      "sha256": "7001a2ef99de224a5c3f1e0d186ec3b4e9aae638ced33880a5feec8139cbc009"
+    },
+    {
+      "path": "prog/apps/api/src/modules/calls/presentation/call-control.controller.ts",
+      "sha256": "6b3f6cbcbb63a55b64cccdf542bd7fe83e178e79615c3a1b3ac84a254d5a1ee9"
+    },
+    {
+      "path": "prog/packages/contracts/src/messagebox/call-control.ts",
+      "sha256": "5dd845af9c63785f24feb6787143e9ca737d1359023ae18ab5280bc2e713c46b"
+    }
+  ],
+  "waitingFor": [],
+  "live": false,
+  "details": {
+    "writeCandidates": [
+      "prog/apps/api/src/modules/calls/infrastructure/account-bound-calls.ts"
+    ],
+    "priorObservations": [
+      {
+        "operation": "application.call_list",
+        "provider": "telegram",
+        "chatKind": "direct",
+        "direction": "not_applicable",
+        "status": "FAIL",
+        "directAudioClaim": {
+          "status": 200,
+          "state": "ringing"
+        },
+        "own": {
+          "status": 200,
+          "code": null,
+          "hasExactCall": true
+        },
+        "selectedEmptyViewer": {
+          "status": 409,
+          "code": "OWNERSHIP_CHANGED",
+          "hasExactCall": false,
+          "dialogRead": true,
+          "ownsResponsibility": false
+        },
+        "foreignTenant": {
+          "status": 403,
+          "code": "ACCESS_DENIED",
+          "hasExactCall": false
+        },
+        "changedClient": {
+          "status": 200,
+          "code": null,
+          "hasExactCall": false
+        },
+        "providerEffects": 0
+      },
+      {
+        "operation": "application.call_hints",
+        "provider": "telegram",
+        "chatKind": "direct",
+        "direction": "not_applicable",
+        "status": "OPEN",
+        "ownerResponseKeys": [
+          "account_id",
+          "controls_available",
+          "conversation_id",
+          "direction",
+          "id",
+          "lease_expires_at",
+          "lease_generation",
+          "muted",
+          "provider",
+          "recovery",
+          "revision",
+          "state",
+          "subject_id"
+        ],
+        "ownerCanClaimPresent": false,
+        "ownerMinePresent": false,
+        "changedClient": {
+          "status": 200,
+          "code": null,
+          "hasExactCall": false
+        },
+        "staleAnswer": {
+          "status": 409,
+          "code": "VERSION_CONFLICT"
+        },
+        "providerEffects": 0
+      },
+      {
+        "operation": "application.call_list",
+        "provider": "whatsapp",
+        "chatKind": "direct",
+        "direction": "not_applicable",
+        "status": "FAIL",
+        "directAudioClaim": {
+          "status": 200,
+          "state": "ringing"
+        },
+        "own": {
+          "status": 200,
+          "code": null,
+          "hasExactCall": true
+        },
+        "selectedEmptyViewer": {
+          "status": 409,
+          "code": "OWNERSHIP_CHANGED",
+          "hasExactCall": false,
+          "dialogRead": true,
+          "ownsResponsibility": false
+        },
+        "foreignTenant": {
+          "status": 403,
+          "code": "ACCESS_DENIED",
+          "hasExactCall": false
+        },
+        "changedClient": {
+          "status": 200,
+          "code": null,
+          "hasExactCall": false
+        },
+        "providerEffects": 0
+      },
+      {
+        "operation": "application.call_hints",
+        "provider": "whatsapp",
+        "chatKind": "direct",
+        "direction": "not_applicable",
+        "status": "OPEN",
+        "ownerResponseKeys": [
+          "account_id",
+          "controls_available",
+          "conversation_id",
+          "direction",
+          "id",
+          "lease_expires_at",
+          "lease_generation",
+          "muted",
+          "provider",
+          "recovery",
+          "revision",
+          "state",
+          "subject_id"
+        ],
+        "ownerCanClaimPresent": false,
+        "ownerMinePresent": false,
+        "changedClient": {
+          "status": 200,
+          "code": null,
+          "hasExactCall": false
+        },
+        "staleAnswer": {
+          "status": 409,
+          "code": "VERSION_CONFLICT"
+        },
+        "providerEffects": 0
+      },
+      {
+        "operation": "application.call_list",
+        "provider": "max",
+        "chatKind": "direct",
+        "direction": "not_applicable",
+        "status": "FAIL",
+        "directAudioClaim": {
+          "status": 200,
+          "state": "ringing"
+        },
+        "own": {
+          "status": 200,
+          "code": null,
+          "hasExactCall": true
+        },
+        "selectedEmptyViewer": {
+          "status": 409,
+          "code": "OWNERSHIP_CHANGED",
+          "hasExactCall": false,
+          "dialogRead": true,
+          "ownsResponsibility": false
+        },
+        "foreignTenant": {
+          "status": 403,
+          "code": "ACCESS_DENIED",
+          "hasExactCall": false
+        },
+        "changedClient": {
+          "status": 200,
+          "code": null,
+          "hasExactCall": false
+        },
+        "providerEffects": 0
+      },
+      {
+        "operation": "application.call_hints",
+        "provider": "max",
+        "chatKind": "direct",
+        "direction": "not_applicable",
+        "status": "OPEN",
+        "ownerResponseKeys": [
+          "account_id",
+          "controls_available",
+          "conversation_id",
+          "direction",
+          "id",
+          "lease_expires_at",
+          "lease_generation",
+          "muted",
+          "provider",
+          "recovery",
+          "revision",
+          "state",
+          "subject_id"
+        ],
+        "ownerCanClaimPresent": false,
+        "ownerMinePresent": false,
+        "changedClient": {
+          "status": 200,
+          "code": null,
+          "hasExactCall": false
+        },
+        "staleAnswer": {
+          "status": 409,
+          "code": "VERSION_CONFLICT"
+        },
+        "providerEffects": 0
+      }
+    ],
+    "authority": "Решение координатора о реализации утверждённых D08 и D12 в существующем API звонков в пределах полномочий владельца."
+  }
+}

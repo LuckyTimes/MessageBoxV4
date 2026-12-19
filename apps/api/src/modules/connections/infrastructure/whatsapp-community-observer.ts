@@ -22,7 +22,8 @@ const privateId = z
   .min(1)
   .max(256)
   .refine((value) => value.isWellFormed() && !/\p{Cc}/u.test(value));
-const groupId = z.string().refine(isWhatsAppCommunityId);
+const groupId = z.string().refine((id) => isWhatsAppCommunityId(id));
+const channelId = z.string().refine((id) => isWhatsAppCommunityId(id, 'channel'));
 const title = z
   .string()
   .max(2048)
@@ -62,16 +63,14 @@ const membershipSchema = z.union([
   z.strictObject({
     state: z.enum(['joined', 'not_joined']),
     evidence: z.literal('exact_account_self'),
-    id: groupId,
+    id: z.union([groupId, channelId]),
   }),
 ]);
-const childSchema = z.strictObject({
-  id: groupId,
-  parentId: groupId,
-  kind: z.literal('group'),
-  title,
-  membership: membershipSchema,
-});
+const childFields = { parentId: groupId, title, membership: membershipSchema };
+const childSchema = z.discriminatedUnion('kind', [
+  z.strictObject({ ...childFields, kind: z.literal('group'), id: groupId }),
+  z.strictObject({ ...childFields, kind: z.literal('channel'), id: channelId }),
+]);
 const childrenSchema = z
   .unknown()
   .refine((value) => Array.isArray(value) && value.length <= maxWhatsAppCommunityChildren)
@@ -110,7 +109,7 @@ type RuntimeSelection = Readonly<{
 
 /** Fixed private composition supplies the authenticated, account-bound source.
  * Source reads must resolve their exact binding and check the selected runtime epoch at initiation.
- * A complete report requires an exhausted link enumeration and native self evidence per exact group.
+ * A complete report requires an exhausted link enumeration and native self evidence for the root and each exact child.
  */
 export interface WhatsAppCommunityRuntime {
   readonly observerId: string;

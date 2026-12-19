@@ -1,5 +1,7 @@
+import { CabinetRequestFacade, CabinetSsoFacade } from '#modules/integrations';
+import { AppConfig } from '#platform/config/app-config';
 import { randomUUID } from 'node:crypto';
-import { Injectable } from '@nestjs/common';
+import { Inject, Injectable } from '@nestjs/common';
 import { AuditAccountLogWriter } from '#modules/audit';
 import {
   LocalCookieAuthenticationFacade,
@@ -9,6 +11,7 @@ import {
 import { TransactionRunner } from '#platform/database/transaction-runner';
 import type { LockPlan, TransactionScope } from '#platform/database/transaction-scope';
 
+import { ProviderAccountUnavailableError } from '../domain/provider-accounts.js';
 import { telegramCompanyLock } from './telegram-company-settings.js';
 
 export type ProviderAuthLogCode = 'connector_unavailable' | 'operation_rejected';
@@ -22,16 +25,32 @@ function accountLocks(tenantId: string, accountId: string, mode: 'shared' | 'exc
 
 @Injectable()
 export class ProviderAuthScope {
+  @Inject(CabinetSsoFacade) private readonly cabinet: CabinetSsoFacade | null = null;
+  @Inject(AppConfig) private readonly config: AppConfig | null = null;
   constructor(
     private readonly cookies: LocalCookieAuthenticationFacade,
     private readonly authentication: LocalAuthenticationFacade,
     private readonly transactions: TransactionRunner,
     private readonly accountLogs: AuditAccountLogWriter,
   ) {}
-  prepare(headers: LocalMutationHeaders, mutation: boolean, signal: AbortSignal): Promise<object> {
+  async prepare(
+    headers: LocalMutationHeaders,
+    mutation: boolean,
+    signal: AbortSignal,
+  ): Promise<object> {
+    if (headers.authorization !== undefined) {
+      const token = CabinetRequestFacade.bearer(headers, this.config?.localAuthPublicOrigin, mutation);
+      if (!this.cabinet) throw new ProviderAccountUnavailableError();
+      return this.cabinet.bearerProof(token);
+    }
     return mutation
       ? this.cookies.verifyMutation(headers, signal)
       : this.cookies.verify(headers, signal);
+  }
+  private binding(proof: object) {
+    return this.cabinet?.owns(proof)
+      ? this.cabinet.resolve(proof)
+      : this.authentication.resolve(proof);
   }
   run<T>(
     input: Readonly<{
@@ -42,7 +61,7 @@ export class ProviderAuthScope {
     }>,
     work: (scope: TransactionScope) => Promise<T>,
   ): Promise<T> {
-    const binding = this.authentication.resolve(input.proof);
+    const binding = this.binding(input.proof);
     return this.transactions.run(
       {
         admission: input.proof,
@@ -64,7 +83,7 @@ export class ProviderAuthScope {
     checkAccount: (scope: TransactionScope) => Promise<void>,
   ): Promise<void> {
     try {
-      const binding = this.authentication.resolve(proof);
+      const binding = this.binding(proof);
       await this.transactions.run(
         {
           admission: proof,

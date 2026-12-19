@@ -1,9 +1,13 @@
-import { randomUUID } from 'node:crypto';
-import { MessageBoxUuid, type MessageBoxProviderCapabilitiesResponse } from '@app/contracts';
+import type { CabinetRequestHeaders as Headers } from '#modules/integrations';
+import { runAccountRead, type AccountReadPorts } from './read-provider-capabilities.use-case.js';
+import {
+  MessageBoxUuid,
+  type MessageBoxProviderAccountHealthWithHistoryResponse,
+  type MessageBoxProviderAccountHistory,
+  type MessageBoxProviderCapabilitiesResponse,
+} from '@app/contracts';
 import type { AccessFacade, CheckedAdministrationFacts } from '#modules/access';
 import type { AuditReadTuple } from '#modules/audit';
-import type { LocalAuthenticationFacade, LocalCookieAuthenticationFacade } from '#modules/identity';
-import type { TransactionRunner } from '#platform/database/transaction-runner';
 import type { TransactionScope } from '#platform/database/transaction-scope';
 import {
   ConnectorDiagnosticsUnavailableError,
@@ -19,7 +23,6 @@ import {
 import type { ConnectionFacade } from './provider-accounts.js';
 import type { ProviderCapabilitiesFacade } from './provider-contract.js';
 
-type Headers = Readonly<{ cookie: unknown; authorization: unknown }>;
 type LogQuery = Readonly<{ level: ConnectorLogFilter; cursor?: string }>;
 type LogSelection = Readonly<{
   accountId: string;
@@ -38,6 +41,37 @@ type ConnectorHealthStatus = Readonly<{
 type ConnectorHealth = ConnectorHealthStatus &
   Readonly<{ capabilities: MessageBoxProviderCapabilitiesResponse }>;
 
+export type AccountHistoryDiagnosticAccount = Pick<
+  ProviderAccount,
+  'id' | 'provider' | 'enabled' | 'accountGeneration' | 'configVersion' | 'resourceRevision'
+>;
+
+type ReadAccountHistory = (
+  scope: TransactionScope,
+  account: AccountHistoryDiagnosticAccount,
+) => Promise<MessageBoxProviderAccountHistory>;
+
+export abstract class AccountHistoryDiagnosticsRegistration {
+  abstract register(reader: ReadAccountHistory): void;
+}
+
+export class RegisteredAccountHistoryDiagnostics extends AccountHistoryDiagnosticsRegistration {
+  private reader: ReadAccountHistory | undefined;
+
+  register(reader: ReadAccountHistory): void {
+    if (this.reader) throw new ConnectorDiagnosticsUnavailableError();
+    this.reader = reader;
+  }
+
+  read(
+    scope: TransactionScope,
+    account: AccountHistoryDiagnosticAccount,
+  ): Promise<MessageBoxProviderAccountHistory> {
+    if (!this.reader) throw new ConnectorDiagnosticsUnavailableError();
+    return this.reader(scope, account);
+  }
+}
+
 export abstract class ConnectorLogJournal {
   abstract read(scope: TransactionScope, selection: LogSelection): Promise<LogSlice>;
 }
@@ -52,6 +86,7 @@ function logContext(
   authority: CheckedAdministrationFacts,
   account: ProviderAccount,
   level: ConnectorLogFilter,
+  sessionId?: string,
 ): string {
   return JSON.stringify([
     authority.tenantId,
@@ -69,6 +104,7 @@ function logContext(
     account.resourceRevision,
     account.nativeBinding?.companyId,
     level,
+    ...(sessionId ? ['full_iframe', sessionId] : []),
   ]);
 }
 
@@ -82,17 +118,26 @@ function requireActive(signal: AbortSignal): void {
   if (signal.aborted) throw new ConnectorDiagnosticsUnavailableError();
 }
 
-type ReadPorts = Readonly<{
-  cookies: Pick<LocalCookieAuthenticationFacade, 'verify'>;
-  authentication: Pick<LocalAuthenticationFacade, 'resolve'>;
-  transactions: Pick<TransactionRunner, 'run'>;
+type HealthRead = Readonly<{
+  status: ConnectorHealthStatus;
+  scope: TransactionScope;
+  fresh: object;
+  observation: object;
+  account: ProviderAccount;
+}>;
+
+type ReadPorts = AccountReadPorts & Readonly<{
   accounts: Pick<ConnectionFacade, 'findAdministration'>;
-  capabilities: Pick<ProviderCapabilitiesFacade, 'open' | 'observe' | 'refresh' | 'project'>;
+  capabilities: Pick<
+    ProviderCapabilitiesFacade,
+    'open' | 'observe' | 'refresh' | 'project' | 'revalidate'
+  >;
   access: Pick<
     AccessFacade,
     'resolveCurrentContext' | 'authorizeAdministration' | 'revalidateAdministration'
   >;
   runtime: ConnectorRuntimeHealth;
+  history?: Pick<RegisteredAccountHistoryDiagnostics, 'read'>;
   journal: ConnectorLogJournal;
   cursors: ConnectorLogCursor;
 }>;
@@ -101,10 +146,15 @@ export class ReadConnectorOperations {
   constructor(private readonly ports: ReadPorts) {}
 
   health(headers: Headers, value: string, signal: AbortSignal): Promise<ConnectorHealth> {
-    return this.readHealth(headers, value, signal, async (status, scope, fresh, observation) => ({
-      ...status,
-      capabilities: await this.ports.capabilities.project(scope, fresh, observation),
-    }));
+    return this.readHealth(
+      headers,
+      value,
+      signal,
+      async ({ status, scope, fresh, observation }) => ({
+        ...status,
+        capabilities: await this.ports.capabilities.project(scope, fresh, observation),
+      }),
+    );
   }
 
   healthStatus(
@@ -112,25 +162,39 @@ export class ReadConnectorOperations {
     value: string,
     signal: AbortSignal,
   ): Promise<ConnectorHealthStatus> {
-    return this.readHealth(headers, value, signal, (status) => status);
+    return this.readHealth(headers, value, signal, ({ status }) => status);
+  }
+
+  healthWithHistory(
+    headers: Headers,
+    value: string,
+    signal: AbortSignal,
+  ): Promise<MessageBoxProviderAccountHealthWithHistoryResponse> {
+    return this.readHealth(headers, value, signal, async ({ status, scope, fresh, account }) => {
+      const { id, provider, enabled, accountGeneration, configVersion, resourceRevision } = account;
+      const reader = this.ports.history;
+      if (!reader) throw new ConnectorDiagnosticsUnavailableError();
+      const history = await reader.read(scope, {
+        id,
+        provider,
+        enabled,
+        accountGeneration,
+        configVersion,
+        resourceRevision,
+      });
+      await this.ports.capabilities.revalidate(scope, fresh);
+      return { ...status, history };
+    });
   }
 
   private async readHealth<T>(
     headers: Headers,
     value: string,
     signal: AbortSignal,
-    project: (
-      status: ConnectorHealthStatus,
-      scope: TransactionScope,
-      fresh: object,
-      observation: object,
-    ) => T | Promise<T>,
+    project: (read: HealthRead) => T | Promise<T>,
   ): Promise<T> {
     const accountId = parseAccountId(value);
-    const credential = Object.freeze({
-      cookie: headers.cookie,
-      authorization: headers.authorization,
-    });
+    const credential = Object.freeze({ ...headers });
     const before = await this.run(credential, accountId, signal, async (scope, proof) => {
       const handle = await this.ports.capabilities.open(scope, proof, accountId);
       const account = await this.account(scope, proof, accountId);
@@ -149,7 +213,7 @@ export class ReadConnectorOperations {
         connected: before.account.nativeConnected,
         runtimeReadiness,
       };
-      const result = await project(status, scope, fresh, observation);
+      const result = await project({ status, scope, fresh, observation, account: before.account });
       requireActive(signal);
       return result;
     });
@@ -165,7 +229,11 @@ export class ReadConnectorOperations {
     const { level, cursor } = query;
     return this.run(headers, accountId, signal, async (scope, proof) => {
       const access = this.ports.access;
-      const context = await access.resolveCurrentContext(scope, { kind: 'local_cookie', proof });
+      const session = this.ports.cabinet?.owns(proof)
+        ? await this.ports.cabinet.requireSession(scope, proof)
+        : null;
+      const kind = session ? 'full_iframe' : 'local_cookie';
+      const context = await access.resolveCurrentContext(scope, { kind, proof });
       const permission = await access.authorizeAdministration(scope, context, {
         operation: 'audit_read',
         targetUserIds: [],
@@ -175,6 +243,7 @@ export class ReadConnectorOperations {
         await access.revalidateAdministration(scope, permission),
         account,
         level,
+        session?.id,
       );
       const continuation =
         cursor === undefined ? undefined : this.ports.cursors.open(binding, cursor);
@@ -186,7 +255,7 @@ export class ReadConnectorOperations {
       const current = await this.account(scope, proof, accountId);
       const authority = await access.revalidateAdministration(scope, permission);
       requireActive(signal);
-      if (binding !== logContext(authority, current, level))
+      if (binding !== logContext(authority, current, level, session?.id))
         throw new ProviderAccountUnavailableError();
       if (continuation) this.ports.cursors.requireCurrent(continuation);
       return {
@@ -219,31 +288,6 @@ export class ReadConnectorOperations {
     work: (scope: TransactionScope, proof: object) => Promise<T>,
   ): Promise<T> {
     requireActive(signal);
-    const proof = await this.ports.cookies.verify(headers, signal);
-    const { tenantId } = this.ports.authentication.resolve(proof);
-    return this.ports.transactions.run(
-      {
-        admission: proof,
-        operationId: randomUUID(),
-        signal,
-        locks: [
-          {
-            rank: 10,
-            namespace: 'tenant-authority',
-            tenantId,
-            resourceId: tenantId,
-            mode: 'shared',
-          },
-          {
-            rank: 20,
-            namespace: 'connections-account',
-            tenantId,
-            resourceId: accountId,
-            mode: 'shared',
-          },
-        ],
-      },
-      (scope) => work(scope, proof),
-    );
+    return runAccountRead(this.ports, { headers, accountId, signal }, work);
   }
 }

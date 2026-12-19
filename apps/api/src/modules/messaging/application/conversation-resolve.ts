@@ -1,12 +1,19 @@
 import { isDeepStrictEqual } from 'node:util';
 import { Injectable } from '@nestjs/common';
 import {
-  canonicalIdentity,
-  providerReply,
+  admitResolveCapabilities,
+  observeResolve,
+  supportsResolveKind,
   type ResolveObservation,
 } from './conversation-resolve-observation.js';
+import {
+  ConversationResolveChannel,
+  ConversationResolveStore,
+  type ResolveChannel,
+} from './conversation-resolve.ports.js';
+
+export { ConversationResolveChannel, ConversationResolveStore, type ResolveChannel };
 import { z } from 'zod';
-import type { ProviderDirectResolveRoute } from '#modules/connections';
 import { MessageBoxUuid } from '@app/contracts';
 import { bounded } from '#platform/database/transaction';
 import { TransactionRunner, type TransactionRequest } from '#platform/database/transaction-runner';
@@ -17,12 +24,12 @@ import {
   InvalidConversationResolveError,
   resolveRefused,
   type CanonicalDirectIdentity,
-  type ConversationResolveAccount,
   type ConversationResolveAddress,
   type ConversationResolveCandidate,
+  type ConversationResolveCapabilities,
   type ConversationResolveCommand,
-  type ConversationResolveLookup,
   type ConversationResolveRefusal,
+  type ObserveResolveCapabilities,
   type ResolvedConversation,
 } from '../domain/conversation-resolve.js';
 
@@ -36,48 +43,24 @@ const resolveAddress = z.discriminatedUnion('kind', [
       .refine((value) => value.isWellFormed() && !/[\s\p{Cc}]/u.test(value)),
   }),
 ]);
-export abstract class ConversationResolveStore {
-  /** Internal discovery only. Re-read the same canonical key under the discovered subject fence. */
-  abstract find(
-    scope: TransactionScope,
-    accountId: string,
-    identity: CanonicalDirectIdentity,
-  ): Promise<ConversationResolveCandidate | undefined>;
-  abstract newSubjectIds(
-    tenantId: string,
-    accountId: string,
-    identity: CanonicalDirectIdentity,
-  ): readonly [string, ...string[]];
-  abstract create(
-    scope: TransactionScope,
-    accountId: string,
-    identity: CanonicalDirectIdentity,
-  ): Promise<ConversationResolveCandidate | undefined>;
-  abstract allows(
-    scope: TransactionScope,
-    proof: unknown,
-    candidate: ConversationResolveCandidate,
-  ): Promise<boolean>;
-}
-
-export type ResolveChannel = Readonly<{
-  account: ConversationResolveAccount;
-  route: ProviderDirectResolveRoute;
-  accessRevision: number;
-  accessConfigVersion: number;
-}>;
-function resolved({
-  conversationId,
-  subjectId,
-}: ConversationResolveCandidate): ResolvedConversation {
-  return { status: 'resolved', conversationId, subjectId };
-}
-
 type ResolveAdmission = Readonly<{
   status: 'ready';
   channel: ResolveChannel;
   runtimeEpoch: string;
+  native: boolean;
 }>;
+type NativeAdmission = Readonly<{
+  channel: ResolveChannel;
+  capabilities: ConversationResolveCapabilities | null;
+}>;
+type ResolveStage =
+  | ConversationResolveRefusal
+  | { status: 'observing'; before: ResolveAdmission; pending: Promise<ResolveObservation> }
+  | {
+      status: 'preparing';
+      channel: ResolveChannel;
+      observe: ObserveResolveCapabilities;
+    };
 
 function captureCommand(command: ConversationResolveCommand): ConversationResolveCommand {
   const id = MessageBoxUuid.safeParse(command.accountId);
@@ -93,18 +76,9 @@ export type ConversationResolveAuthorization = <T>(
 
 const useCookieProof: ConversationResolveAuthorization = (work) => work(() => Promise.resolve());
 type ResolveExecution = Readonly<{
-  request: TransactionRequest;
+  request: TransactionRequest & { signal: AbortSignal };
   authorize: ConversationResolveAuthorization;
 }>;
-
-export abstract class ConversationResolveChannel {
-  abstract tenantId(proof: unknown): string;
-  abstract find(
-    scope: TransactionScope,
-    proof: unknown,
-    accountId: string,
-  ): Promise<ResolveChannel | null>;
-}
 
 @Injectable()
 export class ResolveConversationUseCase {
@@ -125,33 +99,58 @@ export class ResolveConversationUseCase {
     const tenantId = this.channels.tenantId(proof);
     const request = this.request(proof, tenantId, input.accountId, signal);
 
-    const staged = await authorize((check) =>
+    const execution = { request, authorize };
+    const first = await this.stage(execution, input);
+    const staged =
+      first.status === 'preparing'
+        ? await this.stage(execution, input, {
+            channel: first.channel,
+            capabilities: await first.observe(signal),
+          })
+        : first;
+    if (staged.status !== 'observing')
+      return staged.status === 'unavailable' ? staged : resolveRefused('provider_unavailable');
+    const result = await bounded(staged.pending, signal);
+    return this.resolveObserved(execution, input, staged.before, result);
+  }
+
+  private stage(
+    { request, authorize }: ResolveExecution,
+    input: ConversationResolveCommand,
+    native?: NativeAdmission,
+  ): Promise<ResolveStage> {
+    return authorize((check) =>
       this.transactions.withSessionLocks(request, async (handle) => {
-        const before = await this.transactions.runWithSessionLocks(
+        const channel = await this.transactions.runWithSessionLocks(
           handle,
           request,
           async (scope) => {
             await check(scope);
-            return this.admit(scope, proof, input);
+            return this.readChannel(scope, request.admission, input);
           },
         );
+        if ('status' in channel) return channel;
+        const kind = input.address.kind;
+        if (!native) {
+          const observe = this.provider.nativeAdmission?.(channel.route, kind);
+          if (observe) return { status: 'preparing', channel, observe };
+        } else if (!isDeepStrictEqual(channel, native.channel)) {
+          return resolveRefused('resource_unavailable');
+        }
+        const before = this.admitProvider(channel, kind, native);
         if (before.status === 'unavailable') return before;
         this.transactions.assertSessionActive(handle);
-        // Initiate under the authority fence. The provider wait runs after releasing the locks.
-        const pending = this.observe({
-          account: before.channel.account,
-          route: before.channel.route,
+        // Initiation is fenced. The network operations complete outside transactions.
+        const pending = observeResolve(this.provider, {
+          account: channel.account,
+          route: channel.route,
           runtimeEpoch: before.runtimeEpoch,
           address: input.address,
-          signal,
+          signal: request.signal,
         });
-        return { status: 'observing', before, pending } as const;
+        return { status: 'observing', before, pending };
       }),
     );
-    if (staged.status === 'unavailable') return staged;
-    const result = await bounded(staged.pending, signal);
-
-    return this.resolveObserved({ request, authorize }, input, staged.before, result);
   }
 
   private async resolveObserved(
@@ -163,7 +162,7 @@ export class ResolveConversationUseCase {
     const { request } = execution;
     const proof = request.admission;
     const candidate = await this.runAuthorized(execution, async (scope) => {
-      const current = await this.admit(scope, proof, input);
+      const current = await this.recheck(scope, proof, input, admitted);
       if (current.status === 'unavailable') return current;
       if (!isDeepStrictEqual(admitted, current)) return resolveRefused('resource_unavailable');
       if ('status' in result) return result;
@@ -199,7 +198,7 @@ export class ResolveConversationUseCase {
     try {
       return await this.runAuthorized(execution, async (scope) => {
         const proof = execution.request.admission;
-        const current = await this.admit(scope, proof, input);
+        const current = await this.recheck(scope, proof, input, admitted);
         if (current.status !== 'ready' || !isDeepStrictEqual(admitted, current))
           return resolveRefused('resource_unavailable');
         const row = await this.store.find(scope, input.accountId, candidate.identity);
@@ -240,10 +239,11 @@ export class ResolveConversationUseCase {
     if (
       !scope.locks.some((lock) => lock.rank === 30 && lock.resourceId === row.subjectId) ||
       !(await this.store.allows(scope, proof, row)) ||
-      !isDeepStrictEqual(current, this.admitProvider(current.channel, input.address.kind))
+      (!current.native &&
+        !isDeepStrictEqual(current, this.admitProvider(current.channel, input.address.kind)))
     )
       return resolveRefused('resource_unavailable');
-    return resolved(row);
+    return { status: 'resolved', conversationId: row.conversationId, subjectId: row.subjectId };
   }
 
   private request(
@@ -251,7 +251,7 @@ export class ResolveConversationUseCase {
     tenantId: string,
     accountId: string,
     signal: AbortSignal,
-  ): TransactionRequest {
+  ): ResolveExecution['request'] {
     return {
       admission,
       operationId: 'conversation:resolve',
@@ -269,49 +269,46 @@ export class ResolveConversationUseCase {
     };
   }
 
-  private async admit(
+  private async readChannel(
     scope: TransactionScope,
     proof: unknown,
     input: ConversationResolveCommand,
-  ): Promise<ResolveAdmission | ConversationResolveRefusal> {
+  ): Promise<ResolveChannel | ConversationResolveRefusal> {
     const channel = await this.channels.find(scope, proof, input.accountId);
     if (!channel) return resolveRefused('resource_unavailable');
     const kind = input.address.kind;
-    if (kind === 'username' && channel.account.provider !== 'telegram')
-      return resolveRefused('unsupported_address');
-    return this.admitProvider(channel, kind);
+    if (!supportsResolveKind(channel.route, kind)) return resolveRefused('unsupported_address');
+    return channel;
+  }
+
+  private async recheck(
+    scope: TransactionScope,
+    proof: unknown,
+    input: ConversationResolveCommand,
+    admitted: ResolveAdmission,
+  ): Promise<ResolveAdmission | ConversationResolveRefusal> {
+    const channel = await this.readChannel(scope, proof, input);
+    if ('status' in channel) return channel;
+    return admitted.native
+      ? { ...admitted, channel }
+      : this.admitProvider(channel, input.address.kind);
   }
 
   private admitProvider(
     channel: ResolveChannel,
     kind: ConversationResolveAddress['kind'],
+    native?: NativeAdmission,
   ): ResolveAdmission | ConversationResolveRefusal {
-    const observed = this.provider.capabilities(channel.account, kind, channel.route);
-    if (
-      !observed ||
-      !isDeepStrictEqual(observed.account, channel.account) ||
-      observed.addressKind !== kind ||
-      observed.readiness !== 'ready' ||
-      !observed.runtimeEpoch
-    )
-      return resolveRefused('provider_unavailable');
-    if (observed.resolve === false) return resolveRefused('unsupported_address');
-    if (observed.resolve !== true || observed.startConversation !== true)
-      return resolveRefused('provider_unavailable');
-    return { status: 'ready', channel, runtimeEpoch: observed.runtimeEpoch };
-  }
-
-  private async observe(input: ConversationResolveLookup): Promise<ResolveObservation> {
-    try {
-      const reply = await this.provider.lookup(input);
-      const status = providerReply.safeParse(reply);
-      if (!status.success || status.data.status === 'unavailable')
-        return resolveRefused('provider_unavailable');
-      return status.data.status === 'found'
-        ? canonicalIdentity(reply, input)
-        : resolveRefused('resource_unavailable');
-    } catch {
-      return resolveRefused('provider_unavailable');
-    }
+    const observed = native
+      ? native.capabilities
+      : this.provider.capabilities(channel.account, kind, channel.route);
+    const decision = admitResolveCapabilities(channel.route, kind, observed);
+    if (decision.status === 'unavailable') return decision;
+    return {
+      status: 'ready',
+      channel,
+      runtimeEpoch: decision.runtimeEpoch,
+      native: native !== undefined,
+    };
   }
 }

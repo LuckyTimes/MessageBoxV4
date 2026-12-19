@@ -1,3 +1,4 @@
+import { CabinetRequestFacade } from '#modules/integrations';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import {
   BadRequestException,
@@ -52,12 +53,7 @@ export class ProviderAuthController {
     if ((request.destroyed && !request.complete) || response.destroyed) abort();
     try {
       return await this.auth.execute({
-        headers: {
-          cookie: request.headers.cookie,
-          authorization: request.headers.authorization,
-          origin: request.headers.origin,
-          csrfToken: request.headers['x-csrf-token'],
-        },
+        headers: CabinetRequestFacade.headers(request),
         accountId: params.accountId.toLowerCase(),
         ...(input.command ? { command: input.command } : {}),
         signal: controller.signal,

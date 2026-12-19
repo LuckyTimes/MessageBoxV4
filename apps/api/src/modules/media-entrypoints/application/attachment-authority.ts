@@ -1,4 +1,5 @@
-import { Injectable } from '@nestjs/common';
+import { CabinetSsoFacade } from '#modules/integrations';
+import { Inject, Injectable } from '@nestjs/common';
 import {
   AccessFacade,
   AccessReadFacade,
@@ -32,6 +33,7 @@ export interface CurrentAttachmentAuthority {
 }
 @Injectable()
 export class AttachmentAuthority {
+  @Inject(CabinetSsoFacade) private readonly cabinet: CabinetSsoFacade | null = null;
   constructor(
     private readonly access: AccessFacade,
     private readonly reads: AccessReadFacade,
@@ -43,7 +45,10 @@ export class AttachmentAuthority {
     proof: unknown,
     command: AttachmentCommand,
   ): Promise<AttachmentAuthorization> {
-    const context = await this.access.resolveCurrentContext(scope, { kind: 'local_cookie', proof });
+    const context = await this.access.resolveCurrentContext(scope, {
+      kind: this.cabinet?.owns(proof) ? 'full_iframe' : 'local_cookie',
+      proof,
+    });
     return this.authorizeContext(scope, context, command);
   }
   async authorizeContext(

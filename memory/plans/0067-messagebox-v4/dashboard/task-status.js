@@ -66,7 +66,6 @@
     };
     const pending = task => task.dependencies.filter(id =>
       byId.get(id).status !== "done" && !artifactAccepted(task, id));
-    const waitingForDone = task => task.dependencies.filter(id => byId.get(id).status !== "done");
     const authorized = task => plan.meta.implementationAuthorized === true &&
       task.execution?.authorized === true && task.execution?.implementationAuthorized === true;
     const canStart = task => !plan.meta.ownerPause && authorized(task) && ["planned", "ready"].includes(task.status);
@@ -76,7 +75,7 @@
     const conflicts = (left, right) => paths.get(left.id).some(a => paths.get(right.id).some(b =>
       a === b || a.startsWith(b + "/") || b.startsWith(a + "/")));
     const heldBy = task => active.filter(owner => owner.id !== task.id && conflicts(task, owner));
-    const dispatchable = task => canStart(task) && !waitingForDone(task).length && !heldBy(task).length;
+    const dispatchable = task => canStart(task) && !pending(task).length && !heldBy(task).length;
     const available = plan.tasks.filter(dispatchable);
     const limit = plan.meta.currentExecutionPolicy?.maxConcurrent;
     const slots = Number.isInteger(limit) ? Math.max(0, limit - active.length) : available.length;
@@ -89,7 +88,7 @@
       const completed = new Set(group.map(task => task.id));
       return plan.tasks.filter(task => {
         if (!canStart(task)) return false;
-        const missing = waitingForDone(task);
+        const missing = pending(task);
         return missing.length > 0 && missing.every(id => completed.has(id));
       });
     }
@@ -101,12 +100,12 @@
     const eligible = [...next, ...available.filter(task => !next.includes(task))];
     const priority = task => next.includes(task) && Boolean(task.execution?.readinessReview);
     function state(task) {
-      if (canStart(task) && !waitingForDone(task).length && heldBy(task).length) return "waiting_files";
-      if (task.status !== "planned") return task.status;
-      if (waitingForDone(task).length) return "waiting_dependencies";
-      return dispatchable(task) ? "ready" : "planned";
+      if (task.status !== "planned" && task.status !== "ready") return task.status;
+      if (pending(task).length) return "waiting_dependencies";
+      if (canStart(task) && heldBy(task).length) return "waiting_files";
+      return dispatchable(task) ? "ready" : task.status;
     }
-    const acceptedInput = (consumer, id) => consumer.status === "done" &&
+    const acceptedInput = (consumer, id) =>
       byId.get(id).status !== "done" && artifactAccepted(consumer, id);
     const label = value => labels[value];
     function decorate(nodes) {
@@ -148,7 +147,7 @@
       const section = append(panel, "section", "", "task-progress");
       append(section, "h3", "Ход выполнения", "section-title");
       const progress = task.progress || {};
-      const count = task.status === "done" ? pending(task).length : waitingForDone(task).length;
+      const count = pending(task).length;
       const dependencyText = count ? "Незавершённых предшественников: " + count + " из " + task.dependencies.length :
         "Необходимые результаты предшественников приняты или отсутствуют.";
       append(section, "p", dependencyText);
@@ -156,7 +155,7 @@
         append(section, "p", "Общие файлы сейчас занимают " + heldBy(task).map(owner => owner.id).join(", ") + ".", "muted");
       }
       if (dispatchable(task)) append(section, "p", task.status === "planned" ?
-        "В реестре задача запланирована. Все прямые входы закрыты, выдача разрешена." : "Карточка доступна для выдачи.", "muted");
+        "В реестре задача запланирована. Все необходимые входы приняты, выдача разрешена." : "Карточка доступна для выдачи.", "muted");
       const staged = task.dependencies.filter(id => byId.get(id).status !== "done" && artifactAccepted(task, id));
       if (staged.length) append(section, "p", "Принят промежуточный результат: " + staged.join(", ") +
         ". Полная проверка этих задач ещё не завершена.", "muted");

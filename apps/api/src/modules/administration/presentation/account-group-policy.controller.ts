@@ -1,3 +1,4 @@
+import { adminReadHeaders } from '../application/cabinet-credentials.js';
 import type { IncomingMessage } from 'node:http';
 import {
   BadRequestException,
@@ -63,8 +64,7 @@ function target(value: unknown): string {
 }
 function headers(request: IncomingMessage): LocalMutationHeaders {
   return {
-    cookie: request.headers.cookie,
-    authorization: request.headers.authorization,
+    ...adminReadHeaders(request),
     origin: request.headers.origin,
     csrfToken: request.headers['x-csrf-token'],
   };

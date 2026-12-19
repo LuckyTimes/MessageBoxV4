@@ -25,7 +25,9 @@ export type TimelineReplyHistory =
 export type TimelineViewProps = Readonly<{
   access: Readonly<{
     scope: AccessScope;
-    principal: Extract<MessageBoxLocalSessionResponse, { state: 'authenticated' }>['principal'];
+    principal:
+      | Extract<MessageBoxLocalSessionResponse, { state: 'authenticated' }>['principal']
+      | NonNullable<AccessScope['cabinet']>['principal'];
   }>;
   current: MessageBoxSessionStateResponse;
   accountId?: string | null;

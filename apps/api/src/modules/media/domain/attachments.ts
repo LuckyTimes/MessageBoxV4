@@ -119,11 +119,18 @@ function isPlainText(bytes: Uint8Array): boolean {
 }
 
 export type UploadLookup = Pick<UploadOwner, 'tenantId' | 'uploaderId' | 'subjectId'>;
+export interface NativeStickerSource {
+  readonly attachmentId: string;
+  readonly jobId: string;
+  readonly format: 'tgs' | 'was';
+  readonly bytes: number;
+}
 export interface AttachmentReadAuthority extends UploadLookup {
   readonly generation: number;
   readonly messageId: string | null;
   readonly attachmentIds: readonly string[];
   readonly messageBinding?: Readonly<{
+    sticker?: NativeStickerSource | null;
     accountId: string;
     conversationId: string;
     sessionId: string | null;

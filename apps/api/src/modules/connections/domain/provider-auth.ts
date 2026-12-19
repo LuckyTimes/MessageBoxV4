@@ -104,15 +104,25 @@ export function authCounter(value: number): number {
     throw new ProviderAuthConflictError();
   return value + 1;
 }
-export function requireAuthCommand(state: ProviderAuthState, command: ProviderAuthCommand): void {
+export function requireAuthCommand(
+  state: ProviderAuthState,
+  command: ProviderAuthCommand,
+  provider: ProviderAccount['provider'],
+): void {
   if (state.stateRevision !== command.expectedRevision) throw new ProviderAuthConflictError();
   if (command.action === 'recover') return;
+  requireProviderAction(provider, command.action);
   requireAuthStart(state, command);
   if (state.phase === 'uncertain' || state.phase === 'confirming')
     throw new ProviderAuthConflictError();
   if (command.action === 'code' || command.action === 'password')
     requireAuthSecretPhase(state, command);
   if (command.action === 'refresh' && !['waiting_qr', 'expired'].includes(state.phase))
+    throw new ProviderAuthConflictError();
+}
+function requireProviderAction(provider: ProviderAccount['provider'], action: AuthAction): void {
+  if (action === 'credentials' && provider !== 'telegram') throw new ProviderAuthConflictError();
+  if (provider === 'whatsapp' && (action === 'code' || action === 'password'))
     throw new ProviderAuthConflictError();
 }
 function requireAuthStart(state: ProviderAuthState, command: ProviderAuthCommand): void {

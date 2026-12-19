@@ -69,7 +69,17 @@ export type ArchiveCommandResult = Readonly<{
   sendReconciliationRequired: boolean;
   cleanup: 'not_required';
 }>;
+export type PurgeCommandResult = Readonly<{
+  kind: 'purge';
+  subjectId: string;
+  boundaryId: string;
+  subjectVersion: number;
+  dialogGeneration: number;
+  sendReconciliationRequired: boolean;
+  cleanup: 'not_required' | 'pending';
+}>;
 export type DialogCommandResult =
+  | PurgeCommandResult
   | ArchiveCommandResult
   | SessionCommandResult
   | TransferCommandResult

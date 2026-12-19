@@ -1,3 +1,4 @@
+import { workspaceRead } from './cabinet-credentials.js';
 import { Injectable } from '@nestjs/common';
 import { AccessFacade, AccessReadFacade } from '#modules/access';
 import type { TransactionScope } from '#platform/database/transaction-scope';
@@ -42,20 +43,28 @@ export class ListContactsOperation {
     proof: unknown,
     query: ContactListQuery,
   ): Promise<ContactListResult> {
-    const context = await this.access.resolveCurrentContext(scope, { kind: 'local_cookie', proof });
+    const read = workspaceRead(proof);
+    const context = await this.access.resolveCurrentContext(scope, {
+      kind: read.kind,
+      proof: read.proof,
+    });
     const plan = await this.reads.create(scope, context);
     const snapshot = await this.contacts.snapshot(scope, plan, query.q);
     const authority = await this.reads.revalidate(scope, plan);
+    const session = read.kind === 'full_iframe' ? await read.current(scope) : null;
     const page = this.cursors.page({
       context: {
         authority,
         purpose: 'contacts',
+        // The list cursor has one legacy workspace tag. Its query digest also binds T2.
         scope: { kind: 'local_cookie' },
         query: {
           q: query.q,
           queue: query.queue,
           groupIds: query.groupIds,
-          accountId: null,
+          accountId: session
+            ? JSON.stringify([read.kind, session.id, session.lineageGeneration])
+            : null,
           mode: null,
         },
       },

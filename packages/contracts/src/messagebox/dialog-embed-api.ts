@@ -105,6 +105,37 @@ export const MessageBoxDialogRevision = z
   .regex(/^[1-9][0-9]{0,9}$/)
   .transform(Number);
 
+const bindTargetCursor = z.string().regex(/^bt1\.[A-Za-z0-9_-]{59}$/u);
+export const MessageBoxDialogBindTargetsQuery = z.strictObject({
+  conversationId: canonicalId,
+  q: z
+    .string()
+    .max(128)
+    .refine((value) => !value.includes('\0'))
+    .optional(),
+  cursor: bindTargetCursor.optional(),
+});
+export type MessageBoxDialogBindTargetsQuery = z.infer<typeof MessageBoxDialogBindTargetsQuery>;
+export const MessageBoxDialogBindTargetsResponse = z.strictObject({
+  subjectId: canonicalId,
+  scopeRevision: z.int().positive(),
+  targets: z
+    .array(
+      z.strictObject({
+        contactId: canonicalId,
+        displayName: z.string(),
+        subjectVersion: z.int().nonnegative(),
+        assignmentVersion: z.int().nonnegative(),
+        dialogGeneration: z.int().nonnegative(),
+      }),
+    )
+    .max(50),
+  nextCursor: bindTargetCursor.nullable(),
+});
+export type MessageBoxDialogBindTargetsResponse = z.infer<
+  typeof MessageBoxDialogBindTargetsResponse
+>;
+
 export const MessageBoxDialogBindRequest = z.strictObject({
   conversationId: canonicalId,
   binding: MessageBoxContactBindingRequest,
@@ -136,16 +167,58 @@ const communityGroupJid = z
   .max(128)
   .regex(/^[0-9]+(?:-[0-9]+)?@g\.us$/u)
   .endsWith('@g.us');
+export const MessageBoxDialogCommunitySelector = z.string().regex(/^ct1\.[A-Za-z0-9_-]{43}$/u);
+const communityOpenId = z.union([communityGroupJid, MessageBoxDialogCommunitySelector]);
 export const MessageBoxDialogCommunityOpenRequest = z
   .strictObject({
     accountId: canonicalSdkId,
-    rootId: communityGroupJid,
+    rootId: communityOpenId,
     rootRevision: z.int().nonnegative(),
-    childId: communityGroupJid,
+    childId: communityOpenId,
   })
-  .refine(({ rootId, childId }) => rootId !== childId);
+  .refine(
+    ({ rootId, childId }) =>
+      rootId !== childId && rootId.startsWith('ct1.') === childId.startsWith('ct1.'),
+  );
 export type MessageBoxDialogCommunityOpenRequest = z.infer<
   typeof MessageBoxDialogCommunityOpenRequest
+>;
+export const MessageBoxDialogCommunityTreeQuery = z.strictObject({ accountId: canonicalSdkId });
+export type MessageBoxDialogCommunityTreeQuery = z.infer<typeof MessageBoxDialogCommunityTreeQuery>;
+const communityTreeContext = { subjectId: canonicalId, scopeRevision: z.int().positive() };
+export const MessageBoxDialogCommunityTreeResponse = z.discriminatedUnion('status', [
+  z.strictObject({
+    ...communityTreeContext,
+    status: z.literal('complete'),
+    accountId: canonicalSdkId,
+    rootId: MessageBoxDialogCommunitySelector,
+    rootRevision: z.int().nonnegative(),
+    treeGeneration: z.int().positive(),
+    rootTitle: z.string().nullable(),
+    currentChildId: MessageBoxDialogCommunitySelector.nullable(),
+    children: z
+      .array(
+        z.strictObject({
+          childId: MessageBoxDialogCommunitySelector,
+          title: z.string().nullable(),
+          canOpen: z.boolean(),
+        }),
+      )
+      .max(256),
+    returnToRoot: z.boolean(),
+  }),
+  z.strictObject({
+    ...communityTreeContext,
+    status: z.literal('unknown'),
+    reason: z.enum(['membership', 'snapshot', 'parent']),
+  }),
+  z.strictObject({
+    ...communityTreeContext,
+    status: z.enum(['partial', 'stale', 'unsupported', 'denied', 'error']),
+  }),
+]);
+export type MessageBoxDialogCommunityTreeResponse = z.infer<
+  typeof MessageBoxDialogCommunityTreeResponse
 >;
 export const MessageBoxDialogCommunityOpenResponse = z.strictObject({
   status: z.literal('opened'),

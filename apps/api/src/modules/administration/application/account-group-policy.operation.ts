@@ -1,3 +1,4 @@
+import { adminPrincipal } from './cabinet-credentials.js';
 import { Injectable } from '@nestjs/common';
 import {
   AccessFacade,
@@ -33,7 +34,11 @@ export class AccountGroupPolicyOperation {
     target: string,
   ): Promise<AccountGroupPolicySnapshot> {
     const permission = await this.permission(scope, proof, 'account_groups_read');
-    const account = await this.connections.findAdministration(scope, proof, target);
+    const account = await this.connections.findAdministration(
+      scope,
+      adminPrincipal(proof).proof,
+      target,
+    );
     if (account?.id !== target || account.tenantId !== scope.tenantId || account.archived)
       throw new AccountGroupTargetUnavailableError();
     const result = await this.policy.read(scope, permission, { accountId: target });
@@ -66,7 +71,7 @@ export class AccountGroupPolicyOperation {
     proof: object,
     operation: 'account_groups_read' | 'account_groups_replace',
   ): Promise<object> {
-    const context = await this.access.resolveCurrentContext(scope, { kind: 'local_cookie', proof });
+    const context = await this.access.resolveCurrentContext(scope, adminPrincipal(proof));
     return this.access.authorizeAdministration(scope, context, { operation, targetUserIds: [] });
   }
   private async owner(scope: TransactionScope, target: string): Promise<AccountGroupOwnerFacts> {

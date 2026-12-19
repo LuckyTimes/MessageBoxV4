@@ -54,7 +54,12 @@ const background: LocalOriginalSessionFacade = {
   owns: (proof) => proof === original,
   resolve: (proof) => selector(original, proof, 'original'),
 };
-const authentication = new AccessAuthentication(local, full, embedded, background);
+const authentication = new AccessAuthentication(local, full, embedded, {
+  owns: background.owns.bind(background),
+  resolve: background.resolve.bind(background),
+  revalidate: background.revalidate.bind(background),
+  subject: () => null,
+});
 const cases = [
   ['local_cookie', cookie, 'cookie'],
   ['full_iframe', cabinet, 'cabinet'],

@@ -38,6 +38,7 @@ export const inboundStreams = pgSchema('messaging')
         >(),
       checkpointCursor: text('checkpoint_cursor'),
       batchFingerprint: text('batch_fingerprint'),
+      historyObservation: jsonb('history_observation'),
       createdAt: timestamp('created_at', { withTimezone: true, mode: 'string' })
         .notNull()
         .defaultNow(),

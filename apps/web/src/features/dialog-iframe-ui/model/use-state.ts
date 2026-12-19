@@ -10,59 +10,28 @@ import {
 import type {
   DialogAuthority,
   DialogReadFailure,
-  DialogScope,
+  DialogScopeChange,
   DialogSnapshot,
   DialogTransport,
 } from '../api/requests';
 
-type Status = 'loading' | 'ready' | 'stale' | 'denied' | 'expired' | 'error';
-type CloseStatus = Extract<Status, 'denied' | 'expired' | 'error'>;
-type CleanupReason = 'scope-change' | 'conflict' | 'watchdog' | 'denied' | 'expired' | 'unmount';
-type Deadline = Readonly<{ wall: number; elapsed: number }>;
+import { deadlineAt, initialDialogState, pollMs, remaining, watchdogMs } from './projection';
+import type {
+  CleanupReason,
+  CloseStatus,
+  Deadline,
+  DialogCleanup,
+  DialogIframeModel,
+  DialogProjection,
+  Status,
+} from './projection';
 
 export type { DialogScope } from '../api/requests';
-
-export type DialogProjection = Readonly<{
-  scope: DialogScope;
-  data: DialogSnapshot;
-  expiresAt: number;
-  canDispatch: () => boolean;
-  transferTargets: DialogSnapshot['targets'];
-  transfer: (targetGroupId: string) => boolean;
-}>;
-
-export type DialogCleanup = (
-  event: Readonly<{ scope: DialogScope; reason: CleanupReason }>,
-) => void;
-type TransferNotice = 'pending' | 'uncertain' | 'rejected' | 'transferred' | 'revoked' | 'updated';
-
-export type DialogIframeModel = Readonly<{
-  status: Status;
-  projection: DialogProjection | null;
-  transferNotice: TransferNotice | null;
-  refresh: () => void;
-}>;
-
-const initial = { status: 'loading', projection: null, transferNotice: null } as const;
-const pollMs = 5_000;
-const watchdogMs = 20_000;
-
-function deadlineAt(wall: number, current?: Deadline | null): Deadline {
-  const elapsed = performance.now() + (wall - Date.now());
-  return current
-    ? { wall: Math.min(current.wall, wall), elapsed: Math.min(current.elapsed, elapsed) }
-    : { wall, elapsed };
-}
-
-function remaining(deadline: Deadline | null): number {
-  return deadline
-    ? Math.min(deadline.wall - Date.now(), deadline.elapsed - performance.now())
-    : Infinity;
-}
+export type { DialogCleanup, DialogIframeModel, DialogProjection } from './projection';
 
 export class DialogIframeSession {
   private readonly listeners = new Set<() => void>();
-  private state: Omit<DialogIframeModel, 'refresh'> = initial;
+  private state: Omit<DialogIframeModel, 'refresh'> = initialDialogState;
   private launch: MessageBoxDialogExchangeRequest | null;
   private readonly entry: 'url' | 'scrubbed';
   private attachment = 0;
@@ -73,6 +42,7 @@ export class DialogIframeSession {
   private authority: DialogAuthority | null = null;
   private projectionScope: ReturnType<typeof createDialogScope> | null = null;
   private flight: AbortController | null = null;
+  private mutationFlight: AbortController | null = null;
   private minimumRevision = 0;
   private expiry: Deadline | null = null;
   private confirmation: Deadline | null = null;
@@ -93,7 +63,7 @@ export class DialogIframeSession {
   };
 
   getSnapshot = (): typeof this.state => this.state;
-  getServerSnapshot = (): typeof this.state => initial;
+  getServerSnapshot = (): typeof this.state => initialDialogState;
 
   configure(onCleanup: DialogCleanup | undefined): void {
     this.onCleanup = onCleanup;
@@ -119,11 +89,18 @@ export class DialogIframeSession {
   }
 
   refresh = (): void => {
+    void this.readSnapshot();
+  };
+
+  readSnapshot(projection?: DialogProjection, next?: DialogScopeChange): Promise<void> | undefined {
+    if (projection && this.state.projection !== projection) return;
+    if (projection && next) this.authority = { ...next, expiresAt: projection.data.expiresAt };
+    if (projection) this.mask(next ? 'scope-change' : 'conflict', 'stale', 'uncertain');
     if (!this.checkClock() || !this.transport || this.flight) return;
     const flight = new AbortController();
     this.flight = flight;
-    void this.read(this.transport, flight);
-  };
+    return this.read(this.transport, flight);
+  }
 
   revoke = (): void => {
     this.close('denied');
@@ -136,10 +113,11 @@ export class DialogIframeSession {
     const epoch = new AbortController();
     this.epoch = epoch;
     this.confirmation = deadlineAt(Date.now() + watchdogMs);
-    document.addEventListener('visibilitychange', this.onVisibility);
-    window.addEventListener('pageshow', this.refresh);
-    window.addEventListener('pagehide', this.revoke);
-    window.addEventListener('focus', this.refresh);
+    const options = { signal: epoch.signal };
+    document.addEventListener('visibilitychange', this.onVisibility, options);
+    window.addEventListener('pageshow', this.refresh, options);
+    window.addEventListener('pagehide', this.revoke, options);
+    window.addEventListener('focus', this.refresh, options);
     this.armTimer();
     try {
       const transport = await openDialogTransport(launch, epoch.signal);
@@ -171,14 +149,15 @@ export class DialogIframeSession {
     return true;
   }
 
-  private rejectRead(status: DialogReadFailure): void {
+  rejectRead(status: DialogReadFailure): void {
     if (status === 'denied' || status === 'expired') this.close(status);
     else if (status === 'conflict') this.mask('conflict', 'stale');
     else this.update({ ...this.state, status });
   }
 
   private confirm(snapshot: DialogSnapshot): void {
-    const snapshotStatus = checkDialogSnapshot(this.authority, snapshot, this.minimumRevision);
+    const before = this.state.projection?.data ?? this.authority;
+    const snapshotStatus = checkDialogSnapshot(before, snapshot, this.minimumRevision);
     if (snapshotStatus === 'stale' || snapshotStatus === 'conflict') {
       this.rejectRead(snapshotStatus);
       return;
@@ -195,12 +174,15 @@ export class DialogIframeSession {
   }
 
   private show(snapshot: DialogSnapshot, expiresAt: number): void {
+    if (!this.transport) return;
     this.projectionScope ??= createDialogScope(snapshot);
     const projection: DialogProjection = {
       scope: this.projectionScope.scope,
       data: snapshot,
+      credentials: this.transport.credentials,
       expiresAt,
       transferTargets: dialogTransferTargets(snapshot),
+      beginVoice: () => this.beginMutation(projection),
       transfer: (id) => this.startTransfer(projection, id),
       canDispatch: () =>
         this.checkClock() &&
@@ -210,23 +192,43 @@ export class DialogIframeSession {
     };
     this.armTimer();
     const notice = this.state.transferNotice;
-    this.update({
-      status: 'ready',
-      projection,
-      transferNotice: notice === 'uncertain' ? 'updated' : notice,
-    });
+    const transferNotice = notice === 'uncertain' ? 'updated' : notice;
+    this.update({ status: 'ready', projection, transferNotice });
+  }
+
+  private beginCommand(projection: DialogProjection): AbortController | null {
+    if (
+      !this.checkClock() ||
+      this.state.status !== 'ready' ||
+      this.state.projection !== projection ||
+      this.state.transferNotice === 'pending' ||
+      this.mutationFlight
+    )
+      return null;
+    // Polls and commands acquire overlapping authority locks.
+    this.flight?.abort();
+    const flight = new AbortController();
+    this.flight = flight;
+    return flight;
+  }
+
+  beginMutation(projection: DialogProjection): ReturnType<DialogProjection['beginVoice']> {
+    const flight = this.beginCommand(projection);
+    if (!flight) return null;
+    this.mutationFlight = flight;
+    return {
+      signal: flight.signal,
+      finish: () => {
+        if (this.finishFlight(flight)) this.mutationFlight = null;
+      },
+    };
   }
 
   private startTransfer(projection: DialogProjection, id: string): boolean {
     const transport = this.transport;
-    if (!transport || !this.checkClock() || this.state.status !== 'ready') return false;
-    if (this.state.projection !== projection || this.state.transferNotice === 'pending')
-      return false;
-    if (!projection.transferTargets.some((target) => target.id === id)) return false;
-    const flight = new AbortController();
-    // Supersede a poll in progress. The server checks the exact snapshot revision again.
-    this.flight?.abort();
-    this.flight = flight;
+    if (!transport || !projection.transferTargets.some((target) => target.id === id)) return false;
+    const flight = this.beginCommand(projection);
+    if (!flight) return false;
     this.minimumRevision = projection.scope.scopeRevision + 1;
     this.update({ ...this.state, transferNotice: 'pending' });
     void this.finishTransfer(transport.transfer(projection.data, id, flight.signal), flight);
@@ -299,10 +301,6 @@ export class DialogIframeSession {
     this.authority = null;
     window.clearTimeout(this.timer);
     window.clearInterval(this.poll);
-    document.removeEventListener('visibilitychange', this.onVisibility);
-    window.removeEventListener('pageshow', this.refresh);
-    window.removeEventListener('pagehide', this.revoke);
-    window.removeEventListener('focus', this.refresh);
     epoch?.abort();
     this.mask(reason, status, notice);
     this.onCleanup = undefined;
@@ -313,11 +311,9 @@ export class DialogIframeSession {
     const flight = this.flight;
     this.projectionScope = null;
     this.flight = null;
-    this.update({
-      status,
-      projection: null,
-      transferNotice: notice === 'pending' ? 'uncertain' : notice,
-    });
+    this.mutationFlight = null;
+    const transferNotice = notice === 'pending' ? 'uncertain' : notice;
+    this.update({ status, projection: null, transferNotice });
     flight?.abort();
     if (!released) return;
     released.controller.abort();

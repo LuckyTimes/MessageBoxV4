@@ -1,0 +1,1900 @@
+{
+  "schemaVersion": 1,
+  "id": "MB4-085",
+  "task": "MB4-085",
+  "taskPath": "prog/memory/plans/0067-messagebox-v4/tasks/MB4-085.md",
+  "taskSha256": "40cdbf7ad048ad0944bbcff389545f69cfc6b2a3d846a5526be94fcf0bb1f616",
+  "recordedAt": "2026-12-12T19:24:11.746074+00:00",
+  "stage": "Полный кабинет, B1–B3 и параллельное чтение кабинета по актуальному допуску 12 декабря 2026",
+  "status": "DONE",
+  "taskDone": true,
+  "stageStatus": "DONE",
+  "stageDone": true,
+  "statusScope": "Завершён весь разрешённый объём разработки MB4-085 на выданных путях по owner-front-code-20261212. Код применён после саморевью и разрешённых проверок Web. Включены разбор конфликтов чтения, сценарии, матрица и передача. Динамическая приёмка и полнота всех продуктовых возможностей не подтверждены.",
+  "entireCard": {
+    "status": "DONE",
+    "taskDone": true,
+    "scope": "OWNER_FRONT_CODE_20261212",
+    "decisionBy": "Исполнитель MB4-085",
+    "implementationWithinGrantedScope": "APPLIED",
+    "selfReview": "DONE",
+    "secondReview": false,
+    "openDevelopmentWithinGrantedScope": [],
+    "outsideScopeInputs": [
+      {
+        "path": "prog/docker/verification/dialog-ingress-b/inputs.mjs",
+        "method": "assets()",
+        "need": "Включить точный PCM worklet из JS текущего Web в assets.json и подтвердить SHA. Путь штатной фикстуры вне окна записи. Готовая замена для собственной копии находится в future/inputs.mjs. Пока не подключена, загрузка worklet в профиле может дать 404.",
+        "inspectedVersion": "304b6625c2cae5ec3522a83e330a6a7bce1f261641b2a71addc71f7356789e4f"
+      },
+      {
+        "path": "prog/apps/web/src/features/timeline-ui/index.ts",
+        "method": "TimelineViewProps.access.principal",
+        "need": "Публичный вариант full_iframe с проверенной сессией. Реализован просмотр своей ленты из допустимого DTO, без cookie.",
+        "inspectedVersion": "d7b247a02c556a02bd10ad401231e351116bac75498572c980f9abc642087661"
+      },
+      {
+        "path": "prog/apps/api/src/modules/messaging/application/dialog-sessions.ts",
+        "method": "DialogActionMutations.prepare, prepareRead, revalidate",
+        "need": "Подтвердить T2 для отдельных команд передачи, архивирования, удаления и отметки чтения с авторизацией владельца операции. Текущие start, takeover и close делегируют непосредственно DialogSessionsOperation.execute с прежними блокировками.",
+        "inspectedVersion": "28ebee2a359739b3ec0fc3a518f32826b6eb2e9ae18ed27ca96f21b8620b71fb"
+      },
+      {
+        "path": "prog/apps/api/src/modules/messaging/application/channel-consent-policy.ts",
+        "method": "ChannelConsentPolicy.context",
+        "need": "Точный T2-допуск для управления согласием на выбранном канале. Не подставлять локальные полномочия.",
+        "inspectedVersion": "edb103dcc51226d4242b64c175391b66a3ef5c0bfc44baf67434ae506d563aaf"
+      },
+      {
+        "path": "prog/apps/web/src/features/contacts-ui/api/requests.ts",
+        "method": "createContact, bindContact, resolveConversation",
+        "need": "Публичные команды с подтверждённым T2, владельцем соответствующей операции API и точными маршрутами шлюза.",
+        "inspectedVersion": "a5e7bf08f3c449f5beec63489a9bd87211a1e7da17c5119bee93e29e242d08f6"
+      },
+      {
+        "path": "prog/apps/web/src/features/session-ui/api/requests.ts",
+        "method": "sendSessionIntent, readDeletionPreview, readSessionOptions",
+        "need": "Отдельный разрешённый T2-контракт сложных действий и подтверждений.",
+        "inspectedVersion": "3916e2afa5643593c29f29ae6a2a85dd39ad96d712299772367d4387a9e35b4e"
+      },
+      {
+        "path": "prog/apps/web/src/features/timeline-ui/api/requests.ts",
+        "method": "markRead",
+        "need": "Авторизованная отметка прочтения T2 при видимости и в активной вкладке.",
+        "inspectedVersion": "303b6db7fb06b622229c381379deeddd122d6c28957fdd093382c7f804af1607"
+      },
+      {
+        "path": "prog/apps/web/src/features/composer-ui/api/requests.ts",
+        "method": "executeCommand, readOriginalSend",
+        "need": "Подтверждённый T2 для отправки и проверки неизвестного исхода до подключения редактора.",
+        "inspectedVersion": "34c8bd21ecd38d78842a84392ac61e88dc161f1325ff88e90590a9cd833c41d0"
+      },
+      {
+        "path": "prog/apps/web/src/features/media-ui/api/requests.ts",
+        "method": "mediaHttpTransport.upload",
+        "need": "T2 разрешение отправлять вложения и голос с текущими ограничениями. Для просмотра используются текущие адреса защищённых вложений.",
+        "inspectedVersion": "2020b8452dfe6ba48a5dde7b759656a5f2e080d94b67a6238d1c93ebfe3a9126"
+      },
+      {
+        "path": "prog/apps/web/src/features/community-ui/api/requests.ts",
+        "method": "readCabinetChannel, richRequest, readCabinetAvatar",
+        "need": "Разрешённое T2 чтение. В cabinet-ingress.conf обработчики stories и avatar сейчас принимают локальный cookie, переключение на него исключено.",
+        "inspectedVersion": "ca16c1176ad448a8011d8d0bdbb5267d20a61dc8af3d2679874a0e789ae23c1e"
+      },
+      {
+        "path": "prog/apps/web/src/features/client-admin-ui/api/requests.ts",
+        "method": "writeAdmin",
+        "need": "Отдельные подтверждённые T2 команды для настроек организации. Допуск этого этапа ограничен чтением.",
+        "inspectedVersion": "c40af465d080dbbfed7f64a5360b377a39ae65250558d9e75845bba7cc14e8c1"
+      },
+      {
+        "path": "prog/apps/web/src/features/accounts-ui/api/requests.ts",
+        "method": "readHealth, readLogs, updateAccount, changeAuthorization",
+        "need": "Для расширенной диагностики и записи требуются полномочия T2 на конкретном аккаунте. Platform grants не передавать.",
+        "inspectedVersion": "d325cbe7c6055cfad37ba08f9cac5c120eab433636dcd6beb33153a677af7c34"
+      }
+    ],
+    "unrestrictedAcceptance": "NOT_CONFIRMED"
+  },
+  "productReadiness": {
+    "status": "NOT_CONFIRMED",
+    "B1": "Разрешённые чтения, действия, темы и Calls подключены. Дополнительные продуктовые права вынесены в missingInputs. Динамическая проверка отложена.",
+    "B2": "Вход после reload требует новой пары. Подтверждение на HTTPS отложено.",
+    "B3": "Код T2 и личный WSS подключены. Исполнение с реальным локальным брокером отложено.",
+    "allProductParity": false,
+    "zero409Verified": false,
+    "operationalAuthorization": false,
+    "production": false,
+    "deploy": false,
+    "live": "NOT_RUN"
+  },
+  "live": "NOT_RUN",
+  "realAccess": false,
+  "syntheticOnly": true,
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "progCwd": "/home/vladimir/Documents/MessageBoxV4+/prog",
+  "sshHost": "taskstree-local",
+  "shell": "/bin/sh",
+  "login": false,
+  "requestedProfile": "GPT-6.3-Astra Max Fast",
+  "runtimeModelAttestation": "Не подтверждалась независимо",
+  "playbookV31Present": false,
+  "instructions": [
+    {
+      "path": "prog/AGENTS.md",
+      "sha256": "8238291d5d17f7565f19b4fc86ba0f4ded887d0c81bcf617641dab54ee27c1a6"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/owner-rules.md",
+      "sha256": "f953a4ac70d23cbfffe2397e2d1d871192e6a35938d00ef96086722fd1ab8fa1"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/brief.md",
+      "sha256": "887135366819c3fc86a2429e82bd444e4dfc15f5950e2299f41d96672b9b2d7c"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/admissions/owner-executor-closure-20261212.json",
+      "sha256": "6d52c21f5fff88be3b4d2347e25b65b85a27822f391ad35ac070a20760ac070e"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/admissions/owner-astra-five-synthetic-20261212.json",
+      "sha256": "b55e713590fba0d4b1fb7f2ae2672161c3941a85d49cb29cd813743ab0a69f2d"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/admissions/owner-front-code-20261212.json",
+      "sha256": "a0817e7463932e013627f33769ac31a52cb47107f815eb08bca6dffb942e3e44"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/admissions/MB4-085-console-routes-20261212.json",
+      "sha256": "895cf063c264df023484ce2ef7a0984f0005e4e90d768a02b20a137e1ffcbbab"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/admissions/MB4-085-whole-page-20261212.json",
+      "sha256": "1c80d43fa934bfe35796b5325cf47aec47ecca751f6f218124923433a0201301"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/admissions/MB4-085-http-client-20261212.json",
+      "sha256": "4728ed54c175b3138271fd9d3be6b0df8b9f1bbfa1562d13186bd2b57f69e334"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/admissions/MB4-085-tenant-reads-20261212.json",
+      "sha256": "1a6a919848e7f98084c46817ffa42c54f96f2795a440cd82aa16d91260b5b9c1"
+    }
+  ],
+  "version": {
+    "gitHead": "650b7b3c1634d75040f141d16178dd0c9e25e6ac",
+    "gitTree": "Общий рабочий каталог с предшествующими изменениями. Состав текущей версии задан пофайловыми SHA-256. Git не изменялся.",
+    "taskAtStart": "c89a257bf79cc987fca2ec452b9a2dda3cbfa15a3474c324dcd593d7727df482",
+    "taskAfterRestriction": "6e2bd135d26f35ea50eba068dc9a39c70bacdb21c21af918d7a9b3bdbfe9878f",
+    "taskAtPublication": {
+      "path": "prog/memory/plans/0067-messagebox-v4/tasks/MB4-085.md",
+      "sha256": "40cdbf7ad048ad0944bbcff389545f69cfc6b2a3d846a5526be94fcf0bb1f616"
+    },
+    "approvedPathCount": 50,
+    "currentInputCount": 138,
+    "webComparisonEntries": 347,
+    "unchangedApprovedPaths": 18,
+    "protectedInputs": {
+      "leaseSnapshotAtReceipt": {
+        "path": "prog/memory/plans/0067-messagebox-v4/execution-run/leases.json",
+        "sha256": "ece14c6dca25d4a62f34b004e5da687658b67799eb6ae85cb74eb2b2493481ad"
+      },
+      "grantFiles": [
+        [
+          "prog/apps/api/src/modules/administration/application/groups-http.use-case.ts",
+          "prog/apps/api/src/modules/administration/application/provider-account-administration.use-case.ts",
+          "prog/apps/api/src/modules/administration/application/tenant-admin-overview.operation.ts",
+          "prog/apps/api/src/modules/administration/application/tenant-admin-overview.use-case.ts",
+          "prog/apps/api/src/modules/administration/presentation/groups.controller.ts",
+          "prog/apps/api/src/modules/administration/presentation/provider-accounts.controller.ts",
+          "prog/apps/api/src/modules/administration/presentation/tenant-admin.controller.ts",
+          "prog/apps/api/src/modules/messaging/application/cabinet-realtime-subscriptions.ts",
+          "prog/apps/api/src/modules/messaging/application/get-session-state.use-case.ts",
+          "prog/apps/api/src/modules/messaging/application/history-operation.ts",
+          "prog/apps/api/src/modules/messaging/application/history-use-case.ts",
+          "prog/apps/api/src/modules/messaging/application/list-dialogs.operation.ts",
+          "prog/apps/api/src/modules/messaging/application/list-dialogs.use-case.ts",
+          "prog/apps/api/src/modules/messaging/application/private-delivery-credentials.ts",
+          "prog/apps/api/src/modules/messaging/application/realtime.ts",
+          "prog/apps/api/src/modules/messaging/domain/realtime.ts",
+          "prog/apps/api/src/modules/messaging/infrastructure/realtime-adapter.ts",
+          "prog/apps/api/src/modules/messaging/presentation/dialog-list.controller.ts",
+          "prog/apps/api/src/modules/messaging/presentation/dialog-sessions.controller.ts",
+          "prog/apps/api/src/modules/messaging/presentation/history.controller.ts",
+          "prog/apps/api/src/modules/messaging/presentation/realtime.controller.ts",
+          "prog/apps/api/src/modules/realtime/application/broker-connect.ts",
+          "prog/apps/api/src/modules/realtime/infrastructure/cabinet-broker.adapter.ts",
+          "prog/apps/api/src/modules/realtime/presentation/broker-connect.controller.ts",
+          "prog/apps/web/src/app/router.tsx",
+          "prog/apps/web/src/features/client-admin-ui/api/requests.ts",
+          "prog/apps/web/src/features/freshness-ui/api/requests.ts",
+          "prog/apps/web/src/features/freshness-ui/model/use-realtime.ts",
+          "prog/apps/web/src/features/freshness-ui/model/use-state.ts",
+          "prog/apps/web/src/features/inbox-ui/api/requests.ts",
+          "prog/apps/web/src/features/login-workspace-ui/api/requests.ts",
+          "prog/apps/web/src/features/session-ui/api/requests.ts",
+          "prog/apps/web/src/features/timeline-ui/api/requests.ts",
+          "prog/docker/gateway/cabinet-entry.js",
+          "prog/docker/gateway/cabinet-ingress.conf",
+          "prog/docker/gateway/cabinet-view.mjs",
+          "prog/apps/web/src/pages/full-iframe-ui/Calls.tsx",
+          "prog/apps/web/src/pages/full-iframe-ui/Workspace.tsx",
+          "prog/apps/web/src/features/full-iframe-ui/api/calls.ts",
+          "prog/apps/web/src/features/full-iframe-ui/api/realtime.ts",
+          "prog/apps/web/src/features/full-iframe-ui/model/use-workspace.ts"
+        ],
+        [
+          "prog/apps/web/src/shared/api/http-client.ts"
+        ]
+      ],
+      "originalScope": [
+        "apps/web/src/features/full-iframe-ui/index.ts",
+        "apps/web/src/features/full-iframe-ui/ui/View.tsx",
+        "apps/web/src/features/full-iframe-ui/ui/View.module.css",
+        "apps/web/src/features/full-iframe-ui/model/use-state.ts",
+        "apps/web/src/features/full-iframe-ui/api/requests.ts",
+        "apps/web/src/features/full-iframe-ui/ui/View.spec.tsx",
+        "apps/web/src/pages/full-iframe-ui/index.ts",
+        "apps/web/src/pages/full-iframe-ui/Page.tsx",
+        "apps/web/src/app/router.tsx",
+        "apps/api/src/modules/messaging/application/private-delivery-credentials.ts",
+        "apps/api/src/modules/messaging/presentation/dialog-list.controller.ts",
+        "apps/api/src/modules/messaging/application/list-dialogs.use-case.ts",
+        "apps/api/src/modules/messaging/application/list-dialogs.operation.ts",
+        "apps/api/src/modules/messaging/presentation/dialog-sessions.controller.ts",
+        "apps/api/src/modules/messaging/application/get-session-state.use-case.ts",
+        "apps/api/src/modules/messaging/presentation/history.controller.ts",
+        "apps/api/src/modules/messaging/application/history-use-case.ts",
+        "apps/api/src/modules/messaging/application/history-operation.ts",
+        "apps/api/src/modules/administration/presentation/tenant-admin.controller.ts",
+        "apps/api/src/modules/administration/presentation/groups.controller.ts",
+        "apps/api/src/modules/administration/presentation/provider-accounts.controller.ts",
+        "apps/api/src/modules/administration/application/tenant-admin-overview.operation.ts",
+        "apps/api/src/modules/administration/application/tenant-admin-overview.use-case.ts",
+        "apps/api/src/modules/administration/application/groups-http.use-case.ts",
+        "apps/api/src/modules/administration/application/provider-account-administration.use-case.ts",
+        "apps/api/src/modules/messaging/domain/realtime.ts",
+        "apps/api/src/modules/messaging/application/realtime.ts",
+        "apps/api/src/modules/messaging/infrastructure/realtime-adapter.ts",
+        "apps/api/src/modules/messaging/presentation/realtime.controller.ts",
+        "apps/api/src/modules/messaging/application/cabinet-realtime-subscriptions.ts",
+        "apps/api/src/modules/realtime/application/broker-connect.ts",
+        "apps/api/src/modules/realtime/infrastructure/cabinet-broker.adapter.ts",
+        "apps/api/src/modules/realtime/presentation/broker-connect.controller.ts",
+        "apps/web/src/features/inbox-ui/api/requests.ts",
+        "apps/web/src/features/timeline-ui/api/requests.ts",
+        "apps/web/src/features/session-ui/api/requests.ts",
+        "apps/web/src/features/client-admin-ui/api/requests.ts",
+        "apps/web/src/features/login-workspace-ui/api/requests.ts",
+        "apps/web/src/features/freshness-ui/api/requests.ts",
+        "apps/web/src/features/freshness-ui/model/use-realtime.ts",
+        "apps/web/src/features/freshness-ui/model/use-state.ts",
+        "apps/web/src/shared/api/http-client.ts",
+        "docker/gateway/cabinet-view.mjs",
+        "docker/gateway/cabinet-ingress.conf",
+        "docker/gateway/cabinet-entry.js"
+      ],
+      "overlap": {}
+    },
+    "sourceParity": "Перед публикацией ни одна из 50 позиций не изменилась с момента фиксации исходной версии каждой. Проверена принадлежность файлов к выданной области. Сопоставлены текущие Web, исходники contracts, манифесты, lockfile, конфигурации и копия статических проверок. В 347 позициях учитываются также отсутствующие конфигурации. Между публикацией и выпуском квитанции целевые SHA совпадают.",
+    "adjacentChanges": [
+      {
+        "path": "prog/apps/web/src/features/calls-ui/index.ts",
+        "older": "8cb4da87adc4f063f90e0f878c9880559750311a240cfc2f5dceffd472dc0793",
+        "current": "eff0073848e197bfa85e444c6f23f7a557cb89b0004a352c26f501e1c2a185c4",
+        "owner": "MB4-086"
+      },
+      {
+        "path": "prog/apps/web/src/features/calls-ui/api/requests.ts",
+        "older": "8bf6223f209706c5a4d15620ba27243deee365b1ac3ebaf2fe476cee0fdb5960",
+        "current": "0b7661389f5e3a5a7242a4fdb15389c5d56a3779e730f2c9ca1ee7da9ca9e63a",
+        "owner": "MB4-086"
+      },
+      {
+        "path": "prog/apps/web/src/features/calls-ui/api/local-media.ts",
+        "older": "c64e5eb05bd897283d1eeb7b91de5a35ffdf515378593b429397a4aca4d9b2ea",
+        "current": "1bfa36e48e76084c3a2e71f8fae8cd946785b23b80d38c3b76c98a5410818172",
+        "owner": "MB4-086"
+      },
+      {
+        "path": "prog/docker/gateway/dialog-request-admission.js",
+        "older": "f321a388f911426a47d9575b188f5f84838e457b9a1aad8856bce2da49121673",
+        "current": "e0a7cc09bb461052503a4fbf3d942ead1ccc9001940b4be772bde91ab6e860af",
+        "owner": "MB4-086"
+      },
+      {
+        "path": "prog/docker/gateway/dialog-ingress.conf",
+        "older": "cde97960ceb3c56e3c21fba1f82002c209b636ac2e2e0c9d678f27f675d4f767",
+        "current": "7e22cfc734d2cc052022587d0dd8704319da31a02f0575b215c2d0f82cfbe66c",
+        "owner": "MB4-086"
+      },
+      {
+        "path": "prog/apps/web/src/features/inbox-ui/model/read-recovery.spec.ts",
+        "current": "d43728f4b8faa24289c1ccf86632fd65358e2d08d50cb87f588b8fb9b2e0e9d3",
+        "owner": "MB4-070"
+      },
+      {
+        "path": "prog/apps/web/src/features/inbox-ui/model/read-recovery.ts",
+        "current": "1bf8d2a54d380bcc1fde0b478dab17985a391b3b2e052f3ae7a7f39d31d1335a",
+        "owner": "MB4-070"
+      },
+      {
+        "path": "prog/apps/web/src/features/inbox-ui/model/use-state.ts",
+        "current": "0100c7b2e8b0c3960c27b7e54c5f4eff61b43e1bf95c780cf1014844668cd602",
+        "owner": "MB4-070"
+      }
+    ],
+    "adjacentImpact": "Пять более новых файлов Calls и шлюза совпадают с выданной версией MB4-086. Они были в исходном каталоге до публикации и не перезаписывались. В Web с итерации 04 учтены изменения обработки временного конфликта MB4-070. Общий http-client.ts проверен с отдельным допуском после MB4-086. Карточка и brief обновились по указанию владельца, реализация учитывает оба уточнения.",
+    "preChangeSnapshot": {
+      "path": "prog/.cache/messagebox-v4/MB4-085/console-20261212/pre-front.sha256",
+      "sha256": "0780a7a8e94bcc7b62e562d9408bedc9ce276f31dbc549e696624274af4c93ad"
+    },
+    "earlierEvidence": [
+      {
+        "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-085-orca-20261212-3117d98f2134.json",
+        "sha256": "3117d98f213416042006e9c1c4a9d3c07f5580d52fc0f2a5f8d467c5b1c9ac52"
+      },
+      {
+        "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-085-orca-20261212-804eb7eb48e3.json",
+        "sha256": "804eb7eb48e329451284509865e232befa04e3fa8daa9e52d49b1d0699a8fd3a"
+      },
+      {
+        "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-084-orca-20261212-b3cef3bf1e9b.json",
+        "sha256": "b3cef3bf1e9b53a7bbff417754bd475f391651b78c7a21282a8cbc475669b70f"
+      },
+      {
+        "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-038-orca-20261212-f12cde824d01.json",
+        "sha256": "f12cde824d011f38fe28df51ae59d0ac5caf5979e855bcb91c8a3c7afc749ee3"
+      },
+      {
+        "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-070-orca-20261212-1c060b8dca2b.json",
+        "sha256": "1c060b8dca2bd553f4c8bce7f6f2a9202c148c91eab24a9aae06c89bcd8119fe"
+      },
+      {
+        "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-086-orca-20261212-4cc21c71deec.json",
+        "sha256": "4cc21c71deec115799c8061edaf9e97531a8316079c67f4e195b20e271f71ca9"
+      },
+      {
+        "path": "prog/memory/plans/0067-messagebox-v4/execution-run/admissions/MB4-085-whole-page-20261212.json",
+        "sha256": "1c80d43fa934bfe35796b5325cf47aec47ecca751f6f218124923433a0201301"
+      },
+      {
+        "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-077-orca-20261212-dc17441c8768.json",
+        "sha256": "dc17441c8768c6c161821602bbc0b8c644b2600f92987bf08dee7352c4d9eb4b"
+      },
+      {
+        "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-063-orca-20261212-9e3a29fe931b.json",
+        "sha256": "9e3a29fe931ba8c877f43db9459f5d11ad6bed13ed2dea2a9d961796f9ae35c4"
+      },
+      {
+        "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-083-orca-20261212-905c9c2385f2.json",
+        "sha256": "905c9c2385f2031db534bf0d7cf45e1a71e81107f92427cb6ba16d31e0362184"
+      },
+      {
+        "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-064-orca-20261212-50ba2f39073a.json",
+        "sha256": "50ba2f39073a3e8bf5c507559dd686229d6eb62869643e6bda530b622cc05e64"
+      },
+      {
+        "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-082-owning-cabinet-current-browser-correction-20261129.json",
+        "sha256": "fb0a8701cc7f1ef9205c69ff69c64023c3a2989f03360b024a6cc1228951ca22"
+      },
+      {
+        "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-079-orca-20261212-4d28b56d594f.json",
+        "sha256": "4d28b56d594f1b4375ce305adeb0179965875b4a03c431a0d4090887cacfc2a6"
+      },
+      {
+        "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-053-orca-20261212-cb1ed96ccf72.json",
+        "sha256": "cb1ed96ccf72de4f3815c6ef4203881722060a3f997e0db772d86eecd7cfbf5e"
+      },
+      {
+        "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-105-orca-20261212-afb125fd3629.json",
+        "sha256": "afb125fd362976e9a4906e4a60d8276c053ac0f917696154a2f77837d864d28e"
+      },
+      {
+        "path": "prog/.cache/messagebox-v4/MB4-086/ingress-20261212/handoff.json",
+        "sha256": "bbff706fc909dd4768850ed3607d51015075f621520a3ef26f19549da805e797"
+      },
+      {
+        "path": "prog/.cache/messagebox-v4/MB4-086/ingress-20261212/receipt.json",
+        "sha256": "4cc21c71deec115799c8061edaf9e97531a8316079c67f4e195b20e271f71ca9"
+      },
+      {
+        "path": "prog/.cache/messagebox-v4/MB4-070/inbox-busy-20261212/result.json",
+        "sha256": "1c060b8dca2bd553f4c8bce7f6f2a9202c148c91eab24a9aae06c89bcd8119fe"
+      },
+      {
+        "path": "prog/.cache/messagebox-v4/MB4-070/inbox-busy-20261212/applied.sha256",
+        "sha256": "ec9155b73adb2e30a7b3c5a910c026274e4c9739b43dfc8b9893aa8636fdc54b"
+      },
+      {
+        "path": "prog/.cache/messagebox-v4/MB4-084/c03-20261212/handoff.json",
+        "sha256": "dc77f897d92d09d3da89d619ce066b8b95352a28e3f286327c1ab3150b91e0c5"
+      },
+      {
+        "path": "prog/.cache/messagebox-v4/MB4-084/c03-20261212/realtime.sh",
+        "sha256": "f902c2569ca5001df2a74d8f02785a2b6dc96ae9098adf81f10167d72797d792"
+      },
+      {
+        "path": "prog/.cache/messagebox-v4/MB4-063/iframe-20261212-1531/selection.md",
+        "sha256": "a85fd0284bfd2dbb6a08c0368b6df5d41c903f49190e00186b34342823efa13b"
+      }
+    ],
+    "currentSnapshot": {
+      "path": "prog/.cache/messagebox-v4/MB4-085/console-20261212/final.json",
+      "sha256": "36317a4b1f477402057011f2f05b956c8660cb1e012c5677fb41f142a0fb7bbe"
+    },
+    "appliedAt": "2026-12-12T19:17:03.175823+00:00"
+  },
+  "changed": [
+    {
+      "path": "prog/apps/api/src/modules/administration/application/groups-http.use-case.ts",
+      "beforeSha256": "9a9d76f1354fccdbff104ca9bc41a42b573ed043402b4eac8df8b02896be301c",
+      "afterSha256": "77dd79fed22c27a003eb4ea294933147a638a00d625c4665c3fd8b27ffeb6b3a",
+      "reason": "Разделены полномочия чтения групп"
+    },
+    {
+      "path": "prog/apps/api/src/modules/administration/application/provider-account-administration.use-case.ts",
+      "beforeSha256": "b6466c2d806434f7e7e1da4248c62fff7a221fc6fd9fe4627324ab96d86d5f71",
+      "afterSha256": "9bf3a553a2ed74acf16249bed0f302fd3c1d565b5722810c15ae6ea2101b5f29",
+      "reason": "Вынесена проекция каталога после фиксации"
+    },
+    {
+      "path": "prog/apps/api/src/modules/administration/application/tenant-admin-overview.operation.ts",
+      "beforeSha256": "948ea9124bd67ee50359b05514433efedd07e14f24a37af1fcab8c47cafa4011",
+      "afterSha256": "0657231307d815bc4cfa6ca4641a9624437b88659111916b262b5ad9d101dae6",
+      "reason": "Авторизация справочника в текущем назначении"
+    },
+    {
+      "path": "prog/apps/api/src/modules/administration/application/tenant-admin-overview.use-case.ts",
+      "beforeSha256": "8887816afb3e7de2961587cbb7fdd5c9076c5614bebcdddf761c64186a2cfd8a",
+      "afterSha256": "d7be5d442c9b09e3b92e08fd1fecb91f75e948cecf89ec638c0f887ab5f75ad5",
+      "reason": "Проверены реквизиты чтения организации"
+    },
+    {
+      "path": "prog/apps/api/src/modules/administration/presentation/groups.controller.ts",
+      "beforeSha256": "6a214a0697be8bdd2839c2e1d63368c53458cf94123cd0c616e47e07e755a562",
+      "afterSha256": "1bd60eefe530f8e9d2fbfa1774daf37476273dc12c9bc97075fc9491f8effecd",
+      "reason": "Переданы исходные заголовки списка групп"
+    },
+    {
+      "path": "prog/apps/api/src/modules/administration/presentation/provider-accounts.controller.ts",
+      "beforeSha256": "ab693e72dedfa6e5982b869a96f4006edf9fdd729e1e28208eec7f53fa4d9084",
+      "afterSha256": "676a44f60987c7031ac963fe1bdbe19143eaf14aaf37139d12bb08f95700ff7d",
+      "reason": "Переданы заголовки чтения каталога"
+    },
+    {
+      "path": "prog/apps/api/src/modules/administration/presentation/tenant-admin.controller.ts",
+      "beforeSha256": "a03754fb9ff756e495c24eaa7def38814dfb533a238b71727faf4512ab40da11",
+      "afterSha256": "7e79046a39f0cb09f25f6c8235c07163478540160429e72cde65fbc4465d7ba9",
+      "reason": "Переданы заголовки справочника организации"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/cabinet-realtime-subscriptions.ts",
+      "beforeSha256": "4948008b55c5dce5a9fb640be22b9300054eb6757cba39266bbf2326c141bd51",
+      "afterSha256": "c79a4a2362fcba0e51d488754e0fdb48fd3b30ca6b994c75837c8f4b5d970e2c",
+      "reason": "Подписка привязана к сессии кабинета"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/get-session-state.use-case.ts",
+      "beforeSha256": "827c1910a91d7bdcbc2339ec38aad238432d73346cad875e93ff0bc2886cc7db",
+      "afterSha256": "b29529cbb33ee031804195b25899fd3dee04f1780a4e79bf8f2050bf14ad1c9f",
+      "reason": "Команда диалога в контексте кабинета"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/list-dialogs.use-case.ts",
+      "beforeSha256": "8e1f45cf5bea4eb008bb3a7c5d7a87c75062fd941001586710a0cc1cfb6a4759",
+      "afterSha256": "4e1c3c68e512a962ddca6548fd28ca623aa441cb6a16844a32a2637c8825037b",
+      "reason": "Формирование страницы вынесено из транзакции"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/private-delivery-credentials.ts",
+      "beforeSha256": "62845c68109e1636ee51877158460a9395639a01b50d4b399995cbc55ace9774",
+      "afterSha256": "f84105fec423e68664b51a67e87314736a002d89796287b8e127abb424e42342",
+      "reason": "Разделены доказательства чтения и команды"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/realtime.ts",
+      "beforeSha256": "f7f4f3d17229ecd491ee2276323b75e8858854b75b87f133320650cf759f6c3a",
+      "afterSha256": "08e2c0fbea9df81679d20109333669422a0db7c4cc16fa74fb6a77e1812d3c6f",
+      "reason": "Снимки и восстановление с текущим доступом"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/infrastructure/realtime-adapter.ts",
+      "beforeSha256": "10b7345abc6e9a24cccf2b84eb4f950b68b680373a3921edd7b99321d6264777",
+      "afterSha256": "f992166d0167eea703aeff59fb86465b0d19dd8bbae7a5a8e9ffa5a80c5407bf",
+      "reason": "Проверяется назначение личной подписки"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/presentation/dialog-sessions.controller.ts",
+      "beforeSha256": "88fb4007ab71dfb56e1eb4cddf551b1ddd18f55f6958908e3ab051e138d74f97",
+      "afterSha256": "e6d625a8b3c88295632e2ff1686e09b682134b89f0b995872c61e877f8547701",
+      "reason": "Проверяется версия назначения перед командой"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/presentation/realtime.controller.ts",
+      "beforeSha256": "d157397e5fe19e9200027927a248351aa213c06e7a27ca06c2e8c80889ee83e6",
+      "afterSha256": "40c547abea6fd3a8ac4e5be8d1a0706478a5f576a13e163616e6d9f3ef14bfce",
+      "reason": "Разделены подписки кабинета и cookie"
+    },
+    {
+      "path": "prog/apps/api/src/modules/realtime/infrastructure/cabinet-broker.adapter.ts",
+      "beforeSha256": "20b2727503b8fff6a6093315cba3e6721c439411f3aa97a157ea6af601d5207f",
+      "afterSha256": "c215d867549be430dceb11a6ca5d1467a91b5bdbef277e5e312e8d5e2247021e",
+      "reason": "Билет привязан к действующим правам"
+    },
+    {
+      "path": "prog/apps/web/src/app/router.tsx",
+      "beforeSha256": "c3bfc4e284880e303e8615d3b344d571a3f42f606f437bcd33965f836c3896ca",
+      "afterSha256": "e680e6f2e5f5a26767d9cff18cc3c33de13bd4378cde5bc308cc7f58a2d951e8",
+      "reason": "Изоляция точки входа полного кабинета"
+    },
+    {
+      "path": "prog/apps/web/src/features/freshness-ui/api/requests.ts",
+      "beforeSha256": "a766e9dbd14e6c91d65e0dcb4545a72a6d551cdf48a4d438eeb1d9e389172b70",
+      "afterSha256": "e5bbbf51020daa8d18ebb43e07dfddd08b60c0ce14b3436884423b4430545632",
+      "reason": "Подписка с реквизитами текущего кабинета"
+    },
+    {
+      "path": "prog/apps/web/src/features/full-iframe-ui/api/requests.ts",
+      "beforeSha256": "343bbfe69c7357d9328cd314047a8dd9944ddc75e9da03e8f7b14e0f3df38a4a",
+      "afterSha256": "01656a5cb04dde68901a6c141569717411d15777001911b0d0ea7cc136c6b774",
+      "reason": "Маршруты и очередь чтений кабинета"
+    },
+    {
+      "path": "prog/apps/web/src/features/full-iframe-ui/index.ts",
+      "beforeSha256": "f7c94abd7cc7c6173968f79c82751509318f32afa706a8510c3c2c82c8c1c097",
+      "afterSha256": "f535cb6268e1a346b1065e1b7398cd7bd80a416a1ff04bd4cd700f65bf0504cb",
+      "reason": "Опубликованы методы и типы кабинета"
+    },
+    {
+      "path": "prog/apps/web/src/features/full-iframe-ui/model/use-state.ts",
+      "beforeSha256": "43661e435bffdd71e9d0657f161f16172615512a7c1681f772788bdc59d9c1dd",
+      "afterSha256": "c0e001d8a297752f2f61a5f8b21a378d7e145fd8b5897ebb39d9af37600609c3",
+      "reason": "Область запросов связана со сроком сессии"
+    },
+    {
+      "path": "prog/apps/web/src/features/full-iframe-ui/model/use-workspace.ts",
+      "beforeSha256": null,
+      "afterSha256": "3b7d2598b0d1d22289e5a3f0a19ee824eb6bbbde7ff4740c04f9698c1748c474",
+      "reason": "Пагинация, навигация и защита команд"
+    },
+    {
+      "path": "prog/apps/web/src/features/full-iframe-ui/ui/View.module.css",
+      "beforeSha256": "b73224635b70d987b0778e0eb45f8f359b808e43d891fddfcbd64058ff061474",
+      "afterSha256": "14e493f4a9fc638a40a5e5403facc5356111c112ec5e88187328816b0ad16c0c",
+      "reason": "Адаптивные панели и положение обновления"
+    },
+    {
+      "path": "prog/apps/web/src/features/inbox-ui/api/requests.ts",
+      "beforeSha256": "35bf6f167ae2f127b8e7d17ced6cfe53b95cbf30826d721a0c076c03ea4a8081",
+      "afterSha256": "7fa5ca00f73d83507cfd4d263e5316b4be40facb9a9326b659abb80bc401bb9d",
+      "reason": "Видимые строки и фильтры кабинета"
+    },
+    {
+      "path": "prog/apps/web/src/pages/full-iframe-ui/Calls.tsx",
+      "beforeSha256": null,
+      "afterSha256": "64b0518ac01f0d689a0de57ad4bc20bbbb792b1e6f41d2f059084740c495734a",
+      "reason": "Консоль для выбранного прямого диалога"
+    },
+    {
+      "path": "prog/apps/web/src/pages/full-iframe-ui/Page.tsx",
+      "beforeSha256": "864c733c955fbbc8af6badb2ff6caca4e004904841caad3cb4f839ce58a75a8b",
+      "afterSha256": "c2e0fa29e67e268934ee61cafc8059926399cec84c74c15e5782efdd927292d4",
+      "reason": "Навигация по роли и личные обновления"
+    },
+    {
+      "path": "prog/apps/web/src/pages/full-iframe-ui/Workspace.tsx",
+      "beforeSha256": null,
+      "afterSha256": "790481980b2395fe37c222f0a4e4550da1b9c9323d9c18f75aa03cd733146b80",
+      "reason": "История, действия и защищённые вложения"
+    },
+    {
+      "path": "prog/apps/web/src/pages/full-iframe-ui/index.ts",
+      "beforeSha256": "7720b5b6c525c2f5fcc6a686789a2b40a4806603d0723afcf21447409662a6f5",
+      "afterSha256": "2f93832f21548ac6add7e6eaba6ce026fc93c1189acce291f55742a334dfed9b",
+      "reason": "Очистка ссылки и безопасный перезапуск"
+    },
+    {
+      "path": "prog/apps/web/src/shared/api/http-client.ts",
+      "beforeSha256": "938bdea47bb91ea3c081330677f0f1bfb8e8d296f9c4a3de07b42bc792a3f674",
+      "afterSha256": "4e7c187bf1284a38bc5850890fb716c55712702dd35aefbf15817d836ae2c3be",
+      "reason": "Проверка реквизитов и отмена чтений"
+    },
+    {
+      "path": "prog/docker/gateway/cabinet-entry.js",
+      "beforeSha256": "dc4eae15c6da049756771c81d34ae42df78e82953c463da70b56941708360e41",
+      "afterSha256": "2ac83fb481f06c9c14fccd44239ac97a7c4d95e48e3c38ac35d458b7e4de386c",
+      "reason": "Подключение штатных ресурсов и подсказка"
+    },
+    {
+      "path": "prog/docker/gateway/cabinet-ingress.conf",
+      "beforeSha256": "088b8efb8260bf99c9455a2432018480f29229ff5dbf0219cd252c368301b09d",
+      "afterSha256": "391836963629c057d5615a7d31aaebf66078ed5533390e49f3edbc39ba8cfb38",
+      "reason": "Точные пути чтения и управления"
+    },
+    {
+      "path": "prog/docker/gateway/cabinet-view.mjs",
+      "beforeSha256": "f0fe23034177855f993f6662d852770b474dd31f50c8de6909b0cb51b67f1544",
+      "afterSha256": "a1d022c5c48e00e79d3b6f3362d204d373e3ca6bb84660164358fa0d4ddd7ac0",
+      "reason": "Доступное ожидание загрузки кабинета"
+    }
+  ],
+  "verification": {
+    "staticWeb": {
+      "status": "PASS",
+      "version": {
+        "path": "prog/.cache/messagebox-v4/MB4-085/console-20261212/web-inputs.json",
+        "sha256": "21dc217a408aad2c0a7a90074aa2d9bdc8a7b334c3fffe63770d94949ef6bed4"
+      },
+      "types": "@app/web tsc --noEmit -p tsconfig.json",
+      "eslint": [
+        "apps/web/src/app/router.tsx",
+        "apps/web/src/features/freshness-ui/api/requests.ts",
+        "apps/web/src/features/full-iframe-ui/api/requests.ts",
+        "apps/web/src/features/full-iframe-ui/index.ts",
+        "apps/web/src/features/full-iframe-ui/model/use-state.ts",
+        "apps/web/src/features/full-iframe-ui/model/use-workspace.ts",
+        "apps/web/src/features/inbox-ui/api/requests.ts",
+        "apps/web/src/pages/full-iframe-ui/Calls.tsx",
+        "apps/web/src/pages/full-iframe-ui/Page.tsx",
+        "apps/web/src/pages/full-iframe-ui/Workspace.tsx",
+        "apps/web/src/pages/full-iframe-ui/index.ts",
+        "apps/web/src/shared/api/http-client.ts"
+      ],
+      "formatted": [
+        "apps/web/src/app/router.tsx",
+        "apps/web/src/features/freshness-ui/api/requests.ts",
+        "apps/web/src/features/full-iframe-ui/api/requests.ts",
+        "apps/web/src/features/full-iframe-ui/index.ts",
+        "apps/web/src/features/full-iframe-ui/model/use-state.ts",
+        "apps/web/src/features/full-iframe-ui/model/use-workspace.ts",
+        "apps/web/src/features/full-iframe-ui/ui/View.module.css",
+        "apps/web/src/features/inbox-ui/api/requests.ts",
+        "apps/web/src/pages/full-iframe-ui/Calls.tsx",
+        "apps/web/src/pages/full-iframe-ui/Page.tsx",
+        "apps/web/src/pages/full-iframe-ui/Workspace.tsx",
+        "apps/web/src/pages/full-iframe-ui/index.ts",
+        "apps/web/src/shared/api/http-client.ts"
+      ],
+      "makeExitCode": 0,
+      "latest": {
+        "path": "prog/.cache/messagebox-v4/MB4-085/console-20261212/web08.log",
+        "sha256": "260181344c914eeca020944e38d51d550b860f3a8db1d90223752e36d9d1053c"
+      },
+      "dockerImage": "sha256:6d00ca9c1018b4f1cc45e11bb27439472e62c9fba9682a8a3b2f931b21c9fb53",
+      "network": "none",
+      "exclusions": "ESLint по изменённым файлам TS и TSX Web. CSS только Prettier. Нет утверждения о проверке API, gateway, будущих сценариев, исполнения или всей сборки."
+    },
+    "selfReview": {
+      "status": "DONE",
+      "reviewer": "Исполнитель MB4-085",
+      "additionalReviewRequired": false,
+      "items": [
+        "Сопоставлены текущее назначение SSO, tenant, пользователь и ACL, защита от смешивания полномочий, роль организации, отдельные маршруты T3 и неизменность T1.",
+        "Сверены ранги блокировок, последовательность повторных проверок, шаблоны курсора, каталог DTO и разделение отдельных чтений и записей.",
+        "Код сессии входа не передаётся как ID диалоговой сессии. Для явной команды необходима версия назначения. Неподтверждённая команда не запускается повторно на прежней версии и не откладывается до появления сети.",
+        "При совпадении срока жизни, роли и версии Web использует собственную область с отменой и очисткой. Зависший обмен, повторный вход, отзыв и потеря связи имеют отдельные состояния.",
+        "Точные имена ресурсов в шлюзе, защищённые методы, одноразовый персональный билет и отсутствие самодельного канала сообщений. Ограничение генератора PCM передано владельцу профиля.",
+        "Изменения сверены побайтно до и после применения, соседние правки сохранены."
+      ]
+    },
+    "historyOnly": [
+      {
+        "receipt": {
+          "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-085-orca-20261212-3117d98f2134.json",
+          "sha256": "3117d98f213416042006e9c1c4a9d3c07f5580d52fc0f2a5f8d467c5b1c9ac52"
+        },
+        "versionTime": "2026-12-12T07:11:47.564085+00:00",
+        "componentCases": 25,
+        "chromium": {
+          "PASS": 10,
+          "BLOCKED": 1
+        },
+        "gateway": {
+          "status": "PASS",
+          "cases": 9
+        },
+        "forCurrentHashes": false
+      },
+      {
+        "receipt": {
+          "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-085-orca-20261212-804eb7eb48e3.json",
+          "sha256": "804eb7eb48e329451284509865e232befa04e3fa8daa9e52d49b1d0699a8fd3a"
+        },
+        "versionTime": "2026-12-12T10:41:09.494596+00:00",
+        "unit": {
+          "status": "PASS",
+          "passed": 54,
+          "skipped": 0,
+          "failed": 0
+        },
+        "httpCases": 19,
+        "httpObservations": 202,
+        "forCurrentHashes": false
+      },
+      {
+        "snapshot": {
+          "path": "prog/.cache/messagebox-v4/MB4-085/console-20261212/pre-front.sha256",
+          "sha256": "0780a7a8e94bcc7b62e562d9408bedc9ce276f31dbc549e696624274af4c93ad"
+        },
+        "attempts": [
+          "tools",
+          "api-01",
+          "api-lint",
+          "api-02"
+        ],
+        "finalAttemptExit": 2,
+        "scope": "Снимок на границе смены режима, логи каждой попытки сохранены. Предшествующая проверка типов не переносится на изменённый API."
+      }
+    ],
+    "interrupted": {
+      "ownChecks": [],
+      "ownerChange": "Переход к исполняемой приёмке остановлен по указанию владельца. Предыдущие завершённые попытки имеют коды в commands.json. Подтверждённых оборванных дочерних прогонов MB4-085 нет.",
+      "externalMB4-038": [
+        {
+          "id": "control07",
+          "status": "INTERRUPTED",
+          "next": "С разрешением на стенды и исполняемые проверки выделить новый RUN_ID для mb4038-control. Сохранить compiled-входы published04 и старые два JS из before01. При изменении зависимостей сравнивать заново обе версии с одинаковыми остальными файлами. Нужны все шесть сценариев и длинная история с timing.json."
+        },
+        {
+          "id": "media08",
+          "status": "INTERRUPTED",
+          "next": "С разрешением на серверные проверки выполнить mb4038-media с новым RUN_ID и TESTS=test/integration/history-media-batches.spec.ts. Сценарий history-media-batches.spec.ts использует 50 сообщений и 150 настоящих синтетических ссылок трёх видов. Ожидается две выборки по ограничению 100, сохранение типов, привязок и состояния. Доказательств выполнения пока нет."
+        }
+      ]
+    },
+    "deferred": [
+      {
+        "criterion": "Итоговые API types, lint, общий make check и сборка",
+        "state": "DEFERRED",
+        "reason": "Действующий допуск только к статическим проверкам Web. Замечания api-02 исправлены по исходникам, результат сервера на новой версии не установлен."
+      },
+      {
+        "criterion": "B1, B2 и B3 на текущей сборке, FR-019, FR-021, INT-010, INT-011, QA-043",
+        "state": "DEFERRED",
+        "inputs": "Матрица, сверенные хеши, future, собственный Make/Docker профиль после разрешения. Проверить реальные права, выбор, администрирование, очистку, восстановление, WSS, микрофон, навигацию и все пять ширин."
+      },
+      {
+        "criterion": "Web fixtures и полный браузерный маршрут",
+        "state": "DEFERRED",
+        "inputs": "Существующий ui/View.spec.tsx и отдельный future/transport.spec.ts в тестовой копии. Chromium C01–C13, W1–W4 и R01–R02 подготовлены и не запускались."
+      },
+      {
+        "criterion": "Частота 409 и время ответа после изменений",
+        "state": "DEFERRED",
+        "inputs": "Два независимых контекста T2 и T1 с текущими соседями. Повторить профиль MB4-038 после разрешения и сверить p95, ACL, отзыв, назначения и причины каждого ожидания."
+      }
+    ],
+    "unavailable": [
+      {
+        "criterion": "Полнота старой матрицы функций за границами выданных T2 методов",
+        "status": "MISSING_AUTHORIZED_INPUTS",
+        "inputs": [
+          {
+            "path": "prog/docker/verification/dialog-ingress-b/inputs.mjs",
+            "method": "assets()",
+            "need": "Включить точный PCM worklet из JS текущего Web в assets.json и подтвердить SHA. Путь штатной фикстуры вне окна записи. Готовая замена для собственной копии находится в future/inputs.mjs. Пока не подключена, загрузка worklet в профиле может дать 404.",
+            "inspectedVersion": "304b6625c2cae5ec3522a83e330a6a7bce1f261641b2a71addc71f7356789e4f"
+          },
+          {
+            "path": "prog/apps/web/src/features/timeline-ui/index.ts",
+            "method": "TimelineViewProps.access.principal",
+            "need": "Публичный вариант full_iframe с проверенной сессией. Реализован просмотр своей ленты из допустимого DTO, без cookie.",
+            "inspectedVersion": "d7b247a02c556a02bd10ad401231e351116bac75498572c980f9abc642087661"
+          },
+          {
+            "path": "prog/apps/api/src/modules/messaging/application/dialog-sessions.ts",
+            "method": "DialogActionMutations.prepare, prepareRead, revalidate",
+            "need": "Подтвердить T2 для отдельных команд передачи, архивирования, удаления и отметки чтения с авторизацией владельца операции. Текущие start, takeover и close делегируют непосредственно DialogSessionsOperation.execute с прежними блокировками.",
+            "inspectedVersion": "28ebee2a359739b3ec0fc3a518f32826b6eb2e9ae18ed27ca96f21b8620b71fb"
+          },
+          {
+            "path": "prog/apps/api/src/modules/messaging/application/channel-consent-policy.ts",
+            "method": "ChannelConsentPolicy.context",
+            "need": "Точный T2-допуск для управления согласием на выбранном канале. Не подставлять локальные полномочия.",
+            "inspectedVersion": "edb103dcc51226d4242b64c175391b66a3ef5c0bfc44baf67434ae506d563aaf"
+          },
+          {
+            "path": "prog/apps/web/src/features/contacts-ui/api/requests.ts",
+            "method": "createContact, bindContact, resolveConversation",
+            "need": "Публичные команды с подтверждённым T2, владельцем соответствующей операции API и точными маршрутами шлюза.",
+            "inspectedVersion": "a5e7bf08f3c449f5beec63489a9bd87211a1e7da17c5119bee93e29e242d08f6"
+          },
+          {
+            "path": "prog/apps/web/src/features/session-ui/api/requests.ts",
+            "method": "sendSessionIntent, readDeletionPreview, readSessionOptions",
+            "need": "Отдельный разрешённый T2-контракт сложных действий и подтверждений.",
+            "inspectedVersion": "3916e2afa5643593c29f29ae6a2a85dd39ad96d712299772367d4387a9e35b4e"
+          },
+          {
+            "path": "prog/apps/web/src/features/timeline-ui/api/requests.ts",
+            "method": "markRead",
+            "need": "Авторизованная отметка прочтения T2 при видимости и в активной вкладке.",
+            "inspectedVersion": "303b6db7fb06b622229c381379deeddd122d6c28957fdd093382c7f804af1607"
+          },
+          {
+            "path": "prog/apps/web/src/features/composer-ui/api/requests.ts",
+            "method": "executeCommand, readOriginalSend",
+            "need": "Подтверждённый T2 для отправки и проверки неизвестного исхода до подключения редактора.",
+            "inspectedVersion": "34c8bd21ecd38d78842a84392ac61e88dc161f1325ff88e90590a9cd833c41d0"
+          },
+          {
+            "path": "prog/apps/web/src/features/media-ui/api/requests.ts",
+            "method": "mediaHttpTransport.upload",
+            "need": "T2 разрешение отправлять вложения и голос с текущими ограничениями. Для просмотра используются текущие адреса защищённых вложений.",
+            "inspectedVersion": "2020b8452dfe6ba48a5dde7b759656a5f2e080d94b67a6238d1c93ebfe3a9126"
+          },
+          {
+            "path": "prog/apps/web/src/features/community-ui/api/requests.ts",
+            "method": "readCabinetChannel, richRequest, readCabinetAvatar",
+            "need": "Разрешённое T2 чтение. В cabinet-ingress.conf обработчики stories и avatar сейчас принимают локальный cookie, переключение на него исключено.",
+            "inspectedVersion": "ca16c1176ad448a8011d8d0bdbb5267d20a61dc8af3d2679874a0e789ae23c1e"
+          },
+          {
+            "path": "prog/apps/web/src/features/client-admin-ui/api/requests.ts",
+            "method": "writeAdmin",
+            "need": "Отдельные подтверждённые T2 команды для настроек организации. Допуск этого этапа ограничен чтением.",
+            "inspectedVersion": "c40af465d080dbbfed7f64a5360b377a39ae65250558d9e75845bba7cc14e8c1"
+          },
+          {
+            "path": "prog/apps/web/src/features/accounts-ui/api/requests.ts",
+            "method": "readHealth, readLogs, updateAccount, changeAuthorization",
+            "need": "Для расширенной диагностики и записи требуются полномочия T2 на конкретном аккаунте. Platform grants не передавать.",
+            "inspectedVersion": "d325cbe7c6055cfad37ba08f9cac5c120eab433636dcd6beb33153a677af7c34"
+          }
+        ]
+      },
+      {
+        "criterion": "Firefox и Safari",
+        "status": "BLOCKED_EXTERNAL",
+        "reason": "В доступной версии профиля Chromium, подтверждений остальных движков нет. Динамическая приёмка сейчас запрещена."
+      },
+      {
+        "criterion": "Внешний IdP, провайдеры, реальные отправки, звук, миграция и развёртывание",
+        "status": "NOT_RUN",
+        "ownerOnly": true
+      }
+    ],
+    "current": {
+      "api": "NOT_RUN",
+      "gateway": "NOT_RUN",
+      "browser": "NOT_RUN",
+      "tests": "NOT_RUN",
+      "build": "NOT_RUN",
+      "makeCheck": "NOT_RUN",
+      "measurements": "NOT_RUN",
+      "live": "NOT_RUN"
+    }
+  },
+  "commands": [
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && hostname && pwd'",
+      "exitCode": 0,
+      "host": "vladimir-CompName",
+      "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+      "recheckedOnResume": true
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && cd prog && git rev-parse HEAD'",
+      "exitCode": 0,
+      "value": "650b7b3c1634d75040f141d16178dd0c9e25e6ac"
+    },
+    {
+      "id": "tools",
+      "phase": "BEFORE_OWNER_CHANGE",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && cd prog && make SHELL=/bin/sh tools-verify'",
+      "exitCode": 0,
+      "codeFile": {
+        "path": "prog/.cache/messagebox-v4/MB4-085/console-20261212/tools.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-085/console-20261212/tools.log",
+        "sha256": "593f46ab36625e7d7fcf9f1dee399f099dd5c48a62b34f98fe1519181e1768c9"
+      },
+      "actualRecipeCommands": [
+        "docker compose --project-name messageboxv4 -f compose.yaml --env-file /dev/null run --rm --no-deps tools /bin/sh -ec 'test \"$(node --version)\" = v26.13.0; test \"$(pnpm --version)\" = 12.16.1; test \"$(id -u)\" = \"1000\"; test \"$(id -g)\" = \"1000\"; test \"$(pwd)\" = /workspace; test -w \"$HOME\"; test -w /workspace; node --version; pnpm --version; id; pwd'"
+      ],
+      "outcome": "Node 26.13.0, pnpm 12.16.1, uid/gid 1000, каталог /workspace. Предупреждение Compose о ранее созданных контейнерах. Чужие ресурсы не менялись."
+    },
+    {
+      "id": "api-01",
+      "phase": "BEFORE_OWNER_CHANGE",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && cd prog && a=.cache/messagebox-v4/MB4-085/console-20261212 && make SHELL=/bin/sh -f \"$a/stages.mk\" prepare types lint'",
+      "exitCode": 2,
+      "codeFile": {
+        "path": "prog/.cache/messagebox-v4/MB4-085/console-20261212/api-01.exit",
+        "sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3"
+      },
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-085/console-20261212/api-01.log",
+        "sha256": "8b007909430b97cba9d0bfb350a228b0d22fee1b49d9b0221ce4c3f1d9c02aff"
+      },
+      "actualRecipeCommands": [
+        "rsync -a --exclude='.env*' --exclude=.cache --exclude=.git --exclude=.pnpm-store --exclude='*.tsbuildinfo' --exclude='/apps/*/dist' --exclude='/packages/*/dist' compose.yaml Makefile package.json pnpm-lock.yaml pnpm-workspace.yaml apps packages scripts docker node_modules tsconfig.base.json tsconfig.json vitest.config.ts eslint.config.js prettier.config.js migration \"/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-085/console-20261212/work/\"",
+        "docker run --rm --pull=never --network none --label messagebox.task=MB4-085 --user \"1000:1000\" -w /workspace --cap-drop ALL --security-opt no-new-privileges -e HOME=/workspace/.cache/tools/home -v \"/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-085/console-20261212/work:/workspace\" sha256:6d00ca9c1018b4f1cc45e11bb27439472e62c9fba9682a8a3b2f931b21c9fb53 pnpm --filter @app/contracts run build",
+        "$ tsc -b",
+        "docker run --rm --pull=never --network none --label messagebox.task=MB4-085 --user \"1000:1000\" -w /workspace --cap-drop ALL --security-opt no-new-privileges -e HOME=/workspace/.cache/tools/home -v \"/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-085/console-20261212/work:/workspace\" sha256:6d00ca9c1018b4f1cc45e11bb27439472e62c9fba9682a8a3b2f931b21c9fb53 pnpm --filter @app/api run typecheck",
+        "$ tsc --noEmit -p tsconfig.json"
+      ],
+      "outcome": "Подготовка и сборка contracts завершены. TypeScript API выявил TS2345 в private-delivery-credentials.ts. Передача заголовков исправлена к следующей проверке типов."
+    },
+    {
+      "id": "api-lint",
+      "phase": "BEFORE_OWNER_CHANGE",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && cd prog && a=.cache/messagebox-v4/MB4-085/console-20261212 && make -f \"$a/stages.mk\" SHELL=/bin/sh format lint'",
+      "exitCode": 2,
+      "codeFile": {
+        "path": "prog/.cache/messagebox-v4/MB4-085/console-20261212/api-lint.exit",
+        "sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3"
+      },
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-085/console-20261212/api-lint.log",
+        "sha256": "891106fa3d5ae7cbba59c65c69b9170cdc545621cb3b72038e41f7b74dc012bb"
+      },
+      "actualRecipeCommands": [
+        "docker run --rm --pull=never --network none --label messagebox.task=MB4-085 --user \"1000:1000\" -w /workspace --cap-drop ALL --security-opt no-new-privileges -e HOME=/workspace/.cache/tools/home -v \"/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-085/console-20261212/work:/workspace\" sha256:6d00ca9c1018b4f1cc45e11bb27439472e62c9fba9682a8a3b2f931b21c9fb53 pnpm exec prettier --write $(cat .cache/messagebox-v4/MB4-085/console-20261212/format.txt)",
+        "docker run --rm --pull=never --network none --label messagebox.task=MB4-085 --user \"1000:1000\" -w /workspace --cap-drop ALL --security-opt no-new-privileges -e HOME=/workspace/.cache/tools/home -v \"/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-085/console-20261212/work:/workspace\" sha256:6d00ca9c1018b4f1cc45e11bb27439472e62c9fba9682a8a3b2f931b21c9fb53 pnpm exec eslint $(cat .cache/messagebox-v4/MB4-085/console-20261212/lint.txt)"
+      ],
+      "outcome": "Семь диагностик ESLint на промежуточной версии. Правки выполнены до api-02."
+    },
+    {
+      "id": "api-02",
+      "phase": "BEFORE_OWNER_CHANGE",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && cd prog && a=.cache/messagebox-v4/MB4-085/console-20261212 && make -f \"$a/stages.mk\" SHELL=/bin/sh format types lint'",
+      "exitCode": 2,
+      "codeFile": {
+        "path": "prog/.cache/messagebox-v4/MB4-085/console-20261212/api-02.exit",
+        "sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3"
+      },
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-085/console-20261212/api-02.log",
+        "sha256": "40e263b774a0464de49e3d1905a2233f78566b28b7b57376a4699e2d274ed990"
+      },
+      "actualRecipeCommands": [
+        "docker run --rm --pull=never --network none --label messagebox.task=MB4-085 --user \"1000:1000\" -w /workspace --cap-drop ALL --security-opt no-new-privileges -e HOME=/workspace/.cache/tools/home -v \"/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-085/console-20261212/work:/workspace\" sha256:6d00ca9c1018b4f1cc45e11bb27439472e62c9fba9682a8a3b2f931b21c9fb53 pnpm exec prettier --write $(cat .cache/messagebox-v4/MB4-085/console-20261212/format.txt)",
+        "docker run --rm --pull=never --network none --label messagebox.task=MB4-085 --user \"1000:1000\" -w /workspace --cap-drop ALL --security-opt no-new-privileges -e HOME=/workspace/.cache/tools/home -v \"/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-085/console-20261212/work:/workspace\" sha256:6d00ca9c1018b4f1cc45e11bb27439472e62c9fba9682a8a3b2f931b21c9fb53 pnpm --filter @app/api run typecheck",
+        "$ tsc --noEmit -p tsconfig.json",
+        "docker run --rm --pull=never --network none --label messagebox.task=MB4-085 --user \"1000:1000\" -w /workspace --cap-drop ALL --security-opt no-new-privileges -e HOME=/workspace/.cache/tools/home -v \"/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-085/console-20261212/work:/workspace\" sha256:6d00ca9c1018b4f1cc45e11bb27439472e62c9fba9682a8a3b2f931b21c9fb53 pnpm --filter @app/web run typecheck",
+        "$ tsc --noEmit -p tsconfig.json",
+        "docker run --rm --pull=never --network none --label messagebox.task=MB4-085 --user \"1000:1000\" -w /workspace --cap-drop ALL --security-opt no-new-privileges -e HOME=/workspace/.cache/tools/home -v \"/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-085/console-20261212/work:/workspace\" sha256:6d00ca9c1018b4f1cc45e11bb27439472e62c9fba9682a8a3b2f931b21c9fb53 pnpm exec eslint $(cat .cache/messagebox-v4/MB4-085/console-20261212/lint.txt)"
+      ],
+      "outcome": "Типы API и исходного Web прошли на прежней версии. ESLint выдал четыре замечания в tenant-admin-overview.use-case.ts. Логика проверок заголовков разделена после смены режима. Повтор сервера отложен."
+    },
+    {
+      "id": "webformat01",
+      "phase": "WEB_STATIC_ONLY",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && cd prog && a=.cache/messagebox-v4/MB4-085/console-20261212 && make -f \"$a/static.mk\" SHELL=/bin/sh webformat'",
+      "exitCode": 0,
+      "codeFile": {
+        "path": "prog/.cache/messagebox-v4/MB4-085/console-20261212/webformat01.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-085/console-20261212/webformat01.log",
+        "sha256": "a8a84a963816586bdb8961ecfbd4995eb391f385be70b962abc14d83c08d0273"
+      },
+      "actualRecipeCommands": [
+        "docker run --rm --pull=never --network none --label messagebox.task=MB4-085 --user \"1000:1000\" -w /workspace --cap-drop ALL --security-opt no-new-privileges -e HOME=/workspace/.cache/tools/home -v \"/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-085/console-20261212/work:/workspace\" sha256:6d00ca9c1018b4f1cc45e11bb27439472e62c9fba9682a8a3b2f931b21c9fb53 pnpm exec prettier --write $(grep \"^apps/web/\" .cache/messagebox-v4/MB4-085/console-20261212/format.txt)"
+      ],
+      "outcome": "Prettier только для изменённых файлов Web в копии проверки."
+    },
+    {
+      "id": "web01",
+      "phase": "WEB_STATIC_ONLY",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && cd prog && a=.cache/messagebox-v4/MB4-085/console-20261212 && make -f \"$a/static.mk\" SHELL=/bin/sh -k -j2 webtypes weblint'",
+      "exitCode": 2,
+      "codeFile": {
+        "path": "prog/.cache/messagebox-v4/MB4-085/console-20261212/web01.exit",
+        "sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3"
+      },
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-085/console-20261212/web01.log",
+        "sha256": "fbcef38c30ced1ef8499c1ed4ebf7f8b74e1d3cca395f1cbeb0bae08ddd97277"
+      },
+      "actualRecipeCommands": [
+        "docker run --rm --pull=never --network none --label messagebox.task=MB4-085 --user \"1000:1000\" -w /workspace --cap-drop ALL --security-opt no-new-privileges -e HOME=/workspace/.cache/tools/home -v \"/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-085/console-20261212/work:/workspace\" sha256:6d00ca9c1018b4f1cc45e11bb27439472e62c9fba9682a8a3b2f931b21c9fb53 pnpm --filter @app/web run typecheck",
+        "docker run --rm --pull=never --network none --label messagebox.task=MB4-085 --user \"1000:1000\" -w /workspace --cap-drop ALL --security-opt no-new-privileges -e HOME=/workspace/.cache/tools/home -v \"/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-085/console-20261212/work:/workspace\" sha256:6d00ca9c1018b4f1cc45e11bb27439472e62c9fba9682a8a3b2f931b21c9fb53 pnpm exec eslint $(grep \"^apps/web/\" .cache/messagebox-v4/MB4-085/console-20261212/lint.txt)",
+        "$ tsc --noEmit -p tsconfig.json"
+      ],
+      "outcome": "TS2322 из-за узкого типа principal, 28 диагностик ESLint."
+    },
+    {
+      "id": "webformat02",
+      "phase": "WEB_STATIC_ONLY",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && cd prog && a=.cache/messagebox-v4/MB4-085/console-20261212 && make -f \"$a/static.mk\" SHELL=/bin/sh webformat'",
+      "exitCode": 0,
+      "codeFile": {
+        "path": "prog/.cache/messagebox-v4/MB4-085/console-20261212/webformat02.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-085/console-20261212/webformat02.log",
+        "sha256": "9a1f8db93ebfc563d536ca053ebb96d75ad696aa6b3bf147f1ef9a049668984b"
+      },
+      "actualRecipeCommands": [
+        "docker run --rm --pull=never --network none --label messagebox.task=MB4-085 --user \"1000:1000\" -w /workspace --cap-drop ALL --security-opt no-new-privileges -e HOME=/workspace/.cache/tools/home -v \"/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-085/console-20261212/work:/workspace\" sha256:6d00ca9c1018b4f1cc45e11bb27439472e62c9fba9682a8a3b2f931b21c9fb53 pnpm exec prettier --write $(grep \"^apps/web/\" .cache/messagebox-v4/MB4-085/console-20261212/format.txt)"
+      ],
+      "outcome": "Prettier только для изменённых файлов Web в копии проверки."
+    },
+    {
+      "id": "web02",
+      "phase": "WEB_STATIC_ONLY",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && cd prog && a=.cache/messagebox-v4/MB4-085/console-20261212 && make -f \"$a/static.mk\" SHELL=/bin/sh -k -j2 webtypes weblint'",
+      "exitCode": 2,
+      "codeFile": {
+        "path": "prog/.cache/messagebox-v4/MB4-085/console-20261212/web02.exit",
+        "sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3"
+      },
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-085/console-20261212/web02.log",
+        "sha256": "37ca348f5d3146f9b8790fc1427ea95a33a42ba75543ef348daa548c1d36ddd6"
+      },
+      "actualRecipeCommands": [
+        "docker run --rm --pull=never --network none --label messagebox.task=MB4-085 --user \"1000:1000\" -w /workspace --cap-drop ALL --security-opt no-new-privileges -e HOME=/workspace/.cache/tools/home -v \"/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-085/console-20261212/work:/workspace\" sha256:6d00ca9c1018b4f1cc45e11bb27439472e62c9fba9682a8a3b2f931b21c9fb53 pnpm --filter @app/web run typecheck",
+        "docker run --rm --pull=never --network none --label messagebox.task=MB4-085 --user \"1000:1000\" -w /workspace --cap-drop ALL --security-opt no-new-privileges -e HOME=/workspace/.cache/tools/home -v \"/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-085/console-20261212/work:/workspace\" sha256:6d00ca9c1018b4f1cc45e11bb27439472e62c9fba9682a8a3b2f931b21c9fb53 pnpm exec eslint $(grep \"^apps/web/\" .cache/messagebox-v4/MB4-085/console-20261212/lint.txt)",
+        "$ tsc --noEmit -p tsconfig.json"
+      ],
+      "outcome": "Типы прошли. Исправлялись размер файла и сложность Action."
+    },
+    {
+      "id": "webformat03",
+      "phase": "WEB_STATIC_ONLY",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && cd prog && a=.cache/messagebox-v4/MB4-085/console-20261212 && make -f \"$a/static.mk\" SHELL=/bin/sh webformat'",
+      "exitCode": 0,
+      "codeFile": {
+        "path": "prog/.cache/messagebox-v4/MB4-085/console-20261212/webformat03.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-085/console-20261212/webformat03.log",
+        "sha256": "da8b5a6d08e2d1741f822ab22e90261fce5f6e523bed0c021abac83e946f35f9"
+      },
+      "actualRecipeCommands": [
+        "docker run --rm --pull=never --network none --label messagebox.task=MB4-085 --user \"1000:1000\" -w /workspace --cap-drop ALL --security-opt no-new-privileges -e HOME=/workspace/.cache/tools/home -v \"/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-085/console-20261212/work:/workspace\" sha256:6d00ca9c1018b4f1cc45e11bb27439472e62c9fba9682a8a3b2f931b21c9fb53 pnpm exec prettier --write $(grep \"^apps/web/\" .cache/messagebox-v4/MB4-085/console-20261212/format.txt)"
+      ],
+      "outcome": "Prettier только для изменённых файлов Web в копии проверки."
+    },
+    {
+      "id": "web03",
+      "phase": "WEB_STATIC_ONLY",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && cd prog && a=.cache/messagebox-v4/MB4-085/console-20261212 && make -f \"$a/static.mk\" SHELL=/bin/sh -k -j2 webtypes weblint'",
+      "exitCode": 2,
+      "codeFile": {
+        "path": "prog/.cache/messagebox-v4/MB4-085/console-20261212/web03.exit",
+        "sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3"
+      },
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-085/console-20261212/web03.log",
+        "sha256": "4b230fd4b75722a811ac461723c3a0fb5e4a765d14c210acf0aa0132e0c250b6"
+      },
+      "actualRecipeCommands": [
+        "docker run --rm --pull=never --network none --label messagebox.task=MB4-085 --user \"1000:1000\" -w /workspace --cap-drop ALL --security-opt no-new-privileges -e HOME=/workspace/.cache/tools/home -v \"/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-085/console-20261212/work:/workspace\" sha256:6d00ca9c1018b4f1cc45e11bb27439472e62c9fba9682a8a3b2f931b21c9fb53 pnpm --filter @app/web run typecheck",
+        "docker run --rm --pull=never --network none --label messagebox.task=MB4-085 --user \"1000:1000\" -w /workspace --cap-drop ALL --security-opt no-new-privileges -e HOME=/workspace/.cache/tools/home -v \"/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-085/console-20261212/work:/workspace\" sha256:6d00ca9c1018b4f1cc45e11bb27439472e62c9fba9682a8a3b2f931b21c9fb53 pnpm exec eslint $(grep \"^apps/web/\" .cache/messagebox-v4/MB4-085/console-20261212/lint.txt)",
+        "$ tsc --noEmit -p tsconfig.json"
+      ],
+      "outcome": "Типы прошли. Дополнительный вариант View.spec.tsx превышал лимит. Действующий файл оставлен без изменений, новый отдельный сценарий в future."
+    },
+    {
+      "id": "webformat04",
+      "phase": "WEB_STATIC_ONLY",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && cd prog && a=.cache/messagebox-v4/MB4-085/console-20261212 && make -f \"$a/static.mk\" SHELL=/bin/sh webformat'",
+      "exitCode": 0,
+      "codeFile": {
+        "path": "prog/.cache/messagebox-v4/MB4-085/console-20261212/webformat04.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-085/console-20261212/webformat04.log",
+        "sha256": "e30dd8c05140ad644c2b24277f8032736995904f29693a22b7cee9d3a8273539"
+      },
+      "actualRecipeCommands": [
+        "docker run --rm --pull=never --network none --label messagebox.task=MB4-085 --user \"1000:1000\" -w /workspace --cap-drop ALL --security-opt no-new-privileges -e HOME=/workspace/.cache/tools/home -v \"/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-085/console-20261212/work:/workspace\" sha256:6d00ca9c1018b4f1cc45e11bb27439472e62c9fba9682a8a3b2f931b21c9fb53 pnpm exec prettier --write $(grep \"^apps/web/\" .cache/messagebox-v4/MB4-085/console-20261212/format.txt)"
+      ],
+      "outcome": "Prettier только для изменённых файлов Web в копии проверки."
+    },
+    {
+      "id": "web04",
+      "phase": "WEB_STATIC_ONLY",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && cd prog && a=.cache/messagebox-v4/MB4-085/console-20261212 && make -f \"$a/static.mk\" SHELL=/bin/sh -k -j2 webtypes weblint'",
+      "exitCode": 2,
+      "codeFile": {
+        "path": "prog/.cache/messagebox-v4/MB4-085/console-20261212/web04.exit",
+        "sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3"
+      },
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-085/console-20261212/web04.log",
+        "sha256": "7e15f9c3521c6785542b54f4a5a797b846626d759642eee45d0b08502266e145"
+      },
+      "actualRecipeCommands": [
+        "docker run --rm --pull=never --network none --label messagebox.task=MB4-085 --user \"1000:1000\" -w /workspace --cap-drop ALL --security-opt no-new-privileges -e HOME=/workspace/.cache/tools/home -v \"/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-085/console-20261212/work:/workspace\" sha256:6d00ca9c1018b4f1cc45e11bb27439472e62c9fba9682a8a3b2f931b21c9fb53 pnpm --filter @app/web run typecheck",
+        "docker run --rm --pull=never --network none --label messagebox.task=MB4-085 --user \"1000:1000\" -w /workspace --cap-drop ALL --security-opt no-new-privileges -e HOME=/workspace/.cache/tools/home -v \"/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-085/console-20261212/work:/workspace\" sha256:6d00ca9c1018b4f1cc45e11bb27439472e62c9fba9682a8a3b2f931b21c9fb53 pnpm exec eslint $(grep \"^apps/web/\" .cache/messagebox-v4/MB4-085/console-20261212/lint.txt)",
+        "$ tsc --noEmit -p tsconfig.json"
+      ],
+      "outcome": "Включены текущие исходники MB4-070. Типы прошли. Превышение лимита строк Page и http-client."
+    },
+    {
+      "id": "webformat05",
+      "phase": "WEB_STATIC_ONLY",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && cd prog && a=.cache/messagebox-v4/MB4-085/console-20261212 && make -f \"$a/static.mk\" SHELL=/bin/sh webformat'",
+      "exitCode": 0,
+      "codeFile": {
+        "path": "prog/.cache/messagebox-v4/MB4-085/console-20261212/webformat05.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-085/console-20261212/webformat05.log",
+        "sha256": "14b32b3106e142039ef1bf0ddbca0dbc6c4f3af1e2d42f040b4615865036792b"
+      },
+      "actualRecipeCommands": [
+        "docker run --rm --pull=never --network none --label messagebox.task=MB4-085 --user \"1000:1000\" -w /workspace --cap-drop ALL --security-opt no-new-privileges -e HOME=/workspace/.cache/tools/home -v \"/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-085/console-20261212/work:/workspace\" sha256:6d00ca9c1018b4f1cc45e11bb27439472e62c9fba9682a8a3b2f931b21c9fb53 pnpm exec prettier --write $(grep \"^apps/web/\" .cache/messagebox-v4/MB4-085/console-20261212/format.txt)"
+      ],
+      "outcome": "Prettier только для изменённых файлов Web в копии проверки."
+    },
+    {
+      "id": "web05",
+      "phase": "WEB_STATIC_ONLY",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && cd prog && a=.cache/messagebox-v4/MB4-085/console-20261212 && make -f \"$a/static.mk\" SHELL=/bin/sh -k -j2 webtypes weblint'",
+      "exitCode": 2,
+      "codeFile": {
+        "path": "prog/.cache/messagebox-v4/MB4-085/console-20261212/web05.exit",
+        "sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3"
+      },
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-085/console-20261212/web05.log",
+        "sha256": "741df903866d92546def93873e2c2eab08fa92d5f4976ee47af5ee1c30bec296"
+      },
+      "actualRecipeCommands": [
+        "docker run --rm --pull=never --network none --label messagebox.task=MB4-085 --user \"1000:1000\" -w /workspace --cap-drop ALL --security-opt no-new-privileges -e HOME=/workspace/.cache/tools/home -v \"/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-085/console-20261212/work:/workspace\" sha256:6d00ca9c1018b4f1cc45e11bb27439472e62c9fba9682a8a3b2f931b21c9fb53 pnpm --filter @app/web run typecheck",
+        "docker run --rm --pull=never --network none --label messagebox.task=MB4-085 --user \"1000:1000\" -w /workspace --cap-drop ALL --security-opt no-new-privileges -e HOME=/workspace/.cache/tools/home -v \"/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-085/console-20261212/work:/workspace\" sha256:6d00ca9c1018b4f1cc45e11bb27439472e62c9fba9682a8a3b2f931b21c9fb53 pnpm exec eslint $(grep \"^apps/web/\" .cache/messagebox-v4/MB4-085/console-20261212/lint.txt)",
+        "$ tsc --noEmit -p tsconfig.json"
+      ],
+      "outcome": "Типы прошли. Оставалось превышение длины http-client."
+    },
+    {
+      "id": "webformat06",
+      "phase": "WEB_STATIC_ONLY",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && cd prog && a=.cache/messagebox-v4/MB4-085/console-20261212 && make -f \"$a/static.mk\" SHELL=/bin/sh webformat'",
+      "exitCode": 0,
+      "codeFile": {
+        "path": "prog/.cache/messagebox-v4/MB4-085/console-20261212/webformat06.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-085/console-20261212/webformat06.log",
+        "sha256": "c1ae63663e74defc9659137c312bdc2d736b1d8a42dc0732218f3e7dbf29636c"
+      },
+      "actualRecipeCommands": [
+        "docker run --rm --pull=never --network none --label messagebox.task=MB4-085 --user \"1000:1000\" -w /workspace --cap-drop ALL --security-opt no-new-privileges -e HOME=/workspace/.cache/tools/home -v \"/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-085/console-20261212/work:/workspace\" sha256:6d00ca9c1018b4f1cc45e11bb27439472e62c9fba9682a8a3b2f931b21c9fb53 pnpm exec prettier --write $(grep \"^apps/web/\" .cache/messagebox-v4/MB4-085/console-20261212/format.txt)"
+      ],
+      "outcome": "Prettier только для изменённых файлов Web в копии проверки."
+    },
+    {
+      "id": "web06",
+      "phase": "WEB_STATIC_ONLY",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && cd prog && a=.cache/messagebox-v4/MB4-085/console-20261212 && make -f \"$a/static.mk\" SHELL=/bin/sh -k -j2 webtypes weblint'",
+      "exitCode": 2,
+      "codeFile": {
+        "path": "prog/.cache/messagebox-v4/MB4-085/console-20261212/web06.exit",
+        "sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3"
+      },
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-085/console-20261212/web06.log",
+        "sha256": "4f28af3fa587b38500b33821c6e5d9071feacac394b95de49b80dbc6f80ed782"
+      },
+      "actualRecipeCommands": [
+        "docker run --rm --pull=never --network none --label messagebox.task=MB4-085 --user \"1000:1000\" -w /workspace --cap-drop ALL --security-opt no-new-privileges -e HOME=/workspace/.cache/tools/home -v \"/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-085/console-20261212/work:/workspace\" sha256:6d00ca9c1018b4f1cc45e11bb27439472e62c9fba9682a8a3b2f931b21c9fb53 pnpm --filter @app/web run typecheck",
+        "docker run --rm --pull=never --network none --label messagebox.task=MB4-085 --user \"1000:1000\" -w /workspace --cap-drop ALL --security-opt no-new-privileges -e HOME=/workspace/.cache/tools/home -v \"/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-085/console-20261212/work:/workspace\" sha256:6d00ca9c1018b4f1cc45e11bb27439472e62c9fba9682a8a3b2f931b21c9fb53 pnpm exec eslint $(grep \"^apps/web/\" .cache/messagebox-v4/MB4-085/console-20261212/lint.txt)",
+        "$ tsc --noEmit -p tsconfig.json"
+      ],
+      "outcome": "Типы прошли. Оставалось выражение с возвращаемым void."
+    },
+    {
+      "id": "webformat07",
+      "phase": "WEB_STATIC_ONLY",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && cd prog && a=.cache/messagebox-v4/MB4-085/console-20261212 && make -f \"$a/static.mk\" SHELL=/bin/sh webformat'",
+      "exitCode": 0,
+      "codeFile": {
+        "path": "prog/.cache/messagebox-v4/MB4-085/console-20261212/webformat07.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-085/console-20261212/webformat07.log",
+        "sha256": "3f2f19f91db7789be98b360f27cea1da72d04730c5c89bd79bf64f103ff14c76"
+      },
+      "actualRecipeCommands": [
+        "docker run --rm --pull=never --network none --label messagebox.task=MB4-085 --user \"1000:1000\" -w /workspace --cap-drop ALL --security-opt no-new-privileges -e HOME=/workspace/.cache/tools/home -v \"/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-085/console-20261212/work:/workspace\" sha256:6d00ca9c1018b4f1cc45e11bb27439472e62c9fba9682a8a3b2f931b21c9fb53 pnpm exec prettier --write $(grep \"^apps/web/\" .cache/messagebox-v4/MB4-085/console-20261212/format.txt)"
+      ],
+      "outcome": "Prettier только для изменённых файлов Web в копии проверки."
+    },
+    {
+      "id": "web07",
+      "phase": "WEB_STATIC_ONLY",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && cd prog && a=.cache/messagebox-v4/MB4-085/console-20261212 && make -f \"$a/static.mk\" SHELL=/bin/sh -k -j2 webtypes weblint'",
+      "exitCode": 0,
+      "codeFile": {
+        "path": "prog/.cache/messagebox-v4/MB4-085/console-20261212/web07.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-085/console-20261212/web07.log",
+        "sha256": "260181344c914eeca020944e38d51d550b860f3a8db1d90223752e36d9d1053c"
+      },
+      "actualRecipeCommands": [
+        "docker run --rm --pull=never --network none --label messagebox.task=MB4-085 --user \"1000:1000\" -w /workspace --cap-drop ALL --security-opt no-new-privileges -e HOME=/workspace/.cache/tools/home -v \"/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-085/console-20261212/work:/workspace\" sha256:6d00ca9c1018b4f1cc45e11bb27439472e62c9fba9682a8a3b2f931b21c9fb53 pnpm --filter @app/web run typecheck",
+        "docker run --rm --pull=never --network none --label messagebox.task=MB4-085 --user \"1000:1000\" -w /workspace --cap-drop ALL --security-opt no-new-privileges -e HOME=/workspace/.cache/tools/home -v \"/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-085/console-20261212/work:/workspace\" sha256:6d00ca9c1018b4f1cc45e11bb27439472e62c9fba9682a8a3b2f931b21c9fb53 pnpm exec eslint $(grep \"^apps/web/\" .cache/messagebox-v4/MB4-085/console-20261212/lint.txt)",
+        "$ tsc --noEmit -p tsconfig.json"
+      ],
+      "outcome": "Типы и ESLint прошли до уточнения обработки неизвестного результата."
+    },
+    {
+      "id": "webformat08",
+      "phase": "WEB_STATIC_ONLY",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && cd prog && a=.cache/messagebox-v4/MB4-085/console-20261212 && make -f \"$a/static.mk\" SHELL=/bin/sh webformat'",
+      "exitCode": 0,
+      "codeFile": {
+        "path": "prog/.cache/messagebox-v4/MB4-085/console-20261212/webformat08.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-085/console-20261212/webformat08.log",
+        "sha256": "fc244e9eb1493ecd7df879c82d40ba8d7be3384f3f0dbd6256e909e1dc266769"
+      },
+      "actualRecipeCommands": [
+        "docker run --rm --pull=never --network none --label messagebox.task=MB4-085 --user \"1000:1000\" -w /workspace --cap-drop ALL --security-opt no-new-privileges -e HOME=/workspace/.cache/tools/home -v \"/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-085/console-20261212/work:/workspace\" sha256:6d00ca9c1018b4f1cc45e11bb27439472e62c9fba9682a8a3b2f931b21c9fb53 pnpm exec prettier --write $(grep \"^apps/web/\" .cache/messagebox-v4/MB4-085/console-20261212/format.txt)"
+      ],
+      "outcome": "Prettier только для изменённых файлов Web в копии проверки."
+    },
+    {
+      "id": "web08",
+      "phase": "WEB_STATIC_ONLY",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && cd prog && a=.cache/messagebox-v4/MB4-085/console-20261212 && make -f \"$a/static.mk\" SHELL=/bin/sh -k -j2 webtypes weblint'",
+      "exitCode": 0,
+      "codeFile": {
+        "path": "prog/.cache/messagebox-v4/MB4-085/console-20261212/web08.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-085/console-20261212/web08.log",
+        "sha256": "260181344c914eeca020944e38d51d550b860f3a8db1d90223752e36d9d1053c"
+      },
+      "actualRecipeCommands": [
+        "docker run --rm --pull=never --network none --label messagebox.task=MB4-085 --user \"1000:1000\" -w /workspace --cap-drop ALL --security-opt no-new-privileges -e HOME=/workspace/.cache/tools/home -v \"/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-085/console-20261212/work:/workspace\" sha256:6d00ca9c1018b4f1cc45e11bb27439472e62c9fba9682a8a3b2f931b21c9fb53 pnpm --filter @app/web run typecheck",
+        "docker run --rm --pull=never --network none --label messagebox.task=MB4-085 --user \"1000:1000\" -w /workspace --cap-drop ALL --security-opt no-new-privileges -e HOME=/workspace/.cache/tools/home -v \"/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-085/console-20261212/work:/workspace\" sha256:6d00ca9c1018b4f1cc45e11bb27439472e62c9fba9682a8a3b2f931b21c9fb53 pnpm exec eslint $(grep \"^apps/web/\" .cache/messagebox-v4/MB4-085/console-20261212/lint.txt)",
+        "$ tsc --noEmit -p tsconfig.json"
+      ],
+      "outcome": "Итоговые типы Web и ESLint прошли после запрета отправки без сети и исключения повторов при неизвестном результате."
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && a=prog/.cache/messagebox-v4/MB4-085/console-20261212 && python3 \"$a/publish.py\" prepare'",
+      "exitCode": 0,
+      "outcome": "Сформированы SHA-256 и патч проверенного варианта."
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && a=prog/.cache/messagebox-v4/MB4-085/console-20261212 && python3 \"$a/inputs.py\" prepublish && python3 \"$a/publish.py\" publish && python3 \"$a/inputs.py\" final > \"$a/after-inputs.log\" && python3 \"$a/publish.py\" verify && sha256sum \"$a/publication.patch\" \"$a/changes.json\" \"$a/web-inputs.json\" && cat \"$a/publication.json\"'",
+      "exitCode": 0,
+      "outcome": "32 файла применены. Все 50 разрешённых путей и 347 позиций сравнения Web совпали. Изменений соседей между чтением и публикацией нет."
+    }
+  ],
+  "commandNotes": "Приведены прямые команды проверки, публикации и сверки. Команды Make указаны с рабочим каталогом и переменными без служебного перенаправления вывода и чтения кода завершения. Выполненные команды рецептов взяты из логов. Коды Make и их файлы сохранены отдельно. Чтение исходников, редактирование и выпуск документов не считаются запусками тестов.",
+  "parallelReads": {
+    "task": "MB4-085",
+    "anchor": "параллельное-чтение-кабинета",
+    "decision": "KEEP_EXCLUSIVE_SHORTEN_CRITICAL_SECTION_AND_SERIALIZE_SAME_FRAME",
+    "scope": "Оба GET для T1 и T2 на сервере. Планирование запросов затрагивает только T2 в одном экземпляре кабинета. Обработка краткого конфликта остаётся у MB4-070.",
+    "basis": {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/admissions/MB4-085-tenant-reads-20261212.json",
+      "sha256": "1a6a919848e7f98084c46817ffa42c54f96f2795a440cd82aa16d91260b5b9c1"
+    },
+    "originalPaths": [
+      {
+        "path": "prog/apps/api/src/modules/messaging/application/list-dialogs.use-case.ts",
+        "sha256": "8e1f45cf5bea4eb008bb3a7c5d7a87c75062fd941001586710a0cc1cfb6a4759"
+      },
+      {
+        "path": "prog/apps/api/src/modules/administration/application/provider-account-administration.use-case.ts",
+        "sha256": "b6466c2d806434f7e7e1da4248c62fff7a221fc6fd9fe4627324ab96d86d5f71"
+      }
+    ],
+    "evidence": [
+      {
+        "path": "prog/.cache/messagebox-v4/MB4-038/lock-1212/receipt.json",
+        "sha256": "f12cde824d011f38fe28df51ae59d0ac5caf5979e855bcb91c8a3c7afc749ee3"
+      },
+      {
+        "path": "prog/.cache/messagebox-v4/MB4-038/lock-1212/adjacent.json",
+        "sha256": "e8a9e562511dd010c28d7be8fdae46ae6fbb090a00e31d46cbe007fd34c340a9"
+      },
+      {
+        "path": "prog/.cache/messagebox-v4/MB4-038/lock-1212/published04-summary.json",
+        "sha256": "cb80a34b18f2195781242d8aeca3022573f3112c0a761134f6a673899480054a"
+      },
+      {
+        "path": "prog/.cache/messagebox-v4/MB4-038/lock-1212/published06-summary.json",
+        "sha256": "bc1b0db6d1ce40a0efe3e9d9dea27c5ed3d613f2841f1e19f00e1b4df97a115d"
+      }
+    ],
+    "baseline": {
+      "MB4-053 published06": "Исходное измерение, 295 запросов, 45 ответов 409. Из них 30 subjects, 11 provider-accounts и 4 outbound-policy.",
+      "MB4-038 published04": "После оптимизации истории, до правок MB4-085. 309 запросов, все 34 ответа 409 относятся к этим GET. Пересечение с чтением истории отмечено для 32 из 34 ожиданий. Два ожидания списка имели других держателей. Пересечение не устанавливает единственную причину.",
+      "byRequest": [
+        {
+          "path": "/api/v1/provider-accounts",
+          "total": 13,
+          "historyRead": 13,
+          "noObservedHolder": 0,
+          "waitMs": {
+            "n": 13,
+            "min": 988.08,
+            "median": 995.45,
+            "p95": 998.01,
+            "max": 998.01
+          },
+          "holderRoutes": {
+            "/api/v1/groups": 13,
+            "/api/v1/realtime/subscriptions": 7,
+            "/api/v1/realtime/subscriptions/refresh": 1,
+            "/api/v1/subjects": 2,
+            "/api/v1/subjects/:id/avatar": 2,
+            "/api/v1/subjects/:id/deletion-preview": 13,
+            "/api/v1/subjects/:id/history": 13,
+            "/api/v1/subjects/:id/stories": 2,
+            "/api/v1/subjects/:id/transfer-state": 13
+          }
+        },
+        {
+          "path": "/api/v1/subjects",
+          "total": 21,
+          "historyRead": 19,
+          "noObservedHolder": 0,
+          "waitMs": {
+            "n": 21,
+            "min": 978.77,
+            "median": 993.26,
+            "p95": 999.21,
+            "max": 999.76
+          },
+          "holderRoutes": {
+            "/api/v1/access/current": 1,
+            "/api/v1/calls/control/query": 3,
+            "/api/v1/groups": 13,
+            "/api/v1/messages/outbound-policy": 6,
+            "/api/v1/realtime/subscriptions": 11,
+            "/api/v1/realtime/subscriptions/refresh": 1,
+            "/api/v1/subjects/:id/avatar": 2,
+            "/api/v1/subjects/:id/deletion-preview": 13,
+            "/api/v1/subjects/:id/history": 16,
+            "/api/v1/subjects/:id/stories": 2,
+            "/api/v1/subjects/:id/transfer-state": 16
+          }
+        }
+      ]
+    },
+    "source": [
+      {
+        "path": "prog/apps/api/src/platform/database/transaction-runner.adapter.ts",
+        "sha256": "42f87cb61d8ac2048484a6dbfc749984a06380d4e8816bf4ac44257a60b1918e"
+      },
+      {
+        "path": "prog/apps/api/src/platform/database/advisory-lock.adapter.ts",
+        "sha256": "a6e27a4bc5446ee5320045427ff9628c6bdb52e947e2db4b855dfe8c0772d7ff"
+      },
+      {
+        "path": "prog/apps/api/src/modules/messaging/application/list-dialogs.use-case.ts",
+        "sha256": "4e1c3c68e512a962ddca6548fd28ca623aa441cb6a16844a32a2637c8825037b"
+      },
+      {
+        "path": "prog/apps/api/src/modules/messaging/application/list-dialogs.operation.ts",
+        "sha256": "dfa3acc29102cd12f4627afb15f5de5622311cdbcad3dc84d43cde5f8ddfc1ef"
+      },
+      {
+        "path": "prog/apps/api/src/modules/messaging/application/dialog-sessions.ts",
+        "sha256": "28ebee2a359739b3ec0fc3a518f32826b6eb2e9ae18ed27ca96f21b8620b71fb"
+      },
+      {
+        "path": "prog/apps/api/src/modules/messaging/application/get-session-state.use-case.ts",
+        "sha256": "b29529cbb33ee031804195b25899fd3dee04f1780a4e79bf8f2050bf14ad1c9f"
+      },
+      {
+        "path": "prog/apps/api/src/modules/messaging/infrastructure/dialog-list-adapter.ts",
+        "sha256": "c2420bf32f0453e9e16bfdb255e0cf0803abf595d7bf606a15bd62c9cbf811ce"
+      },
+      {
+        "path": "prog/apps/api/src/modules/messaging/application/list-cursor.ts",
+        "sha256": "add7781f14cb92cee87bb2aea109e03cc57e14684b7d88e1daaf57ac918206c3"
+      },
+      {
+        "path": "prog/apps/api/src/modules/connections/application/history-accounts.facade.ts",
+        "sha256": "4ad9e19cf61e5ba616e12e443cf01ec39a74de2331a1ac33b77ef4491bdf5063"
+      },
+      {
+        "path": "prog/apps/api/src/modules/connections/infrastructure/history-accounts.adapter.ts",
+        "sha256": "b3fccb1842ca302e86064043e88485b1a05bd772cb7af2b0ce686ecdb9f7b5ce"
+      },
+      {
+        "path": "prog/apps/api/src/modules/connections/application/provider-accounts.ts",
+        "sha256": "50063623ae4d2ee5511310c4a853e86a7676019fbaa759f0366bf976acc55203"
+      },
+      {
+        "path": "prog/apps/api/src/modules/connections/infrastructure/provider-accounts-adapter.ts",
+        "sha256": "c327d64371dc696842d20fe2e344bae55ebc52506fd57c4ec4aa32d6b861fd8b"
+      },
+      {
+        "path": "prog/apps/api/src/modules/connections/infrastructure/persistence/drizzle-provider-accounts.repository.ts",
+        "sha256": "f372f90bb2321a4641b0975a51c2332365b1d9e252132e242f47b032f8f6fdf5"
+      },
+      {
+        "path": "prog/apps/api/src/modules/connections/infrastructure/persistence/provider-stop-intents.repository.ts",
+        "sha256": "38484b3c700a9dacd2d24dbf1360cedaac6c3316b2a1d57fa80961e7ddcee6c8"
+      },
+      {
+        "path": "prog/apps/api/src/modules/administration/application/provider-account-administration.use-case.ts",
+        "sha256": "9bf3a553a2ed74acf16249bed0f302fd3c1d565b5722810c15ae6ea2101b5f29"
+      },
+      {
+        "path": "prog/apps/api/src/modules/integrations/application/cabinet-sso.ts",
+        "sha256": "3b431eaaf7e62adfed875a9a8b00f66101a936096d9fce6a95057c5187de91e6"
+      }
+    ],
+    "transaction": "PostgresTransactionRunner использует READ COMMITTED. Общая пара ключей tenant-authority определяется рангом, пространством имён, организацией и ресурсом. Проверка допуска до и после операции, порядок рангов, исключительный отзыв и режимы записи сохранены. Предельное ожидание блокировок 1000 мс, бюджет транзакции 5000 мс. Дополнительных попыток захвата поверх действующего механизма нет.",
+    "subjects": {
+      "why": "PostgresDialogListReader.assertScope требует исключительный ранг 10 при обнаружении всех аккаунтов и чтении списка. HistoryAccountsFacade.readUnreadSnapshot и PostgresHistoryAccounts.snapshotConnection требуют его на всём снимке непрочитанного. Между SQL при READ COMMITTED отдельные снимки. Изменение диалоговой сессии может брать общий 10 и исключительные 30 и 50. Список не удерживает блокировки всех строк на рангах 20 и 30. Одна замена на shared приведёт к отказу assertActive, а снятие проверки допустит смешанный снимок.",
+      "change": "ListDialogsUseCase.execute сохраняет авторизацию, групповые фильтры, снимок видимых строк, текущую сессию full_iframe, привязку курсора и финальную revalidate внутри транзакции. После её успешного завершения page сериализует видимые поля, вычисляет хеш и проверяет или запечатывает курсор. План доступа и proof не передаются в page, запросов к БД там нет."
+    },
+    "accounts": {
+      "why": "ConnectionFacade.catalogForResolve прямо требует T10X. CurrentConnectionFacade.assertPolicyAuthority и DrizzleProviderAccountRepository.policyConnection проверяют этот режим при получении каталога. Отдельное чтение по id также получает статус остановки. PostgresProviderStopRepository.connection проверяет исключительные ранги 10 и 20. Создание, запись и обработка остановки сохранены.",
+      "change": "ProviderAccountAdministrationUseCase.execute выделяет catalog. В T1 ConnectionFacade.catalog повторно проверяет администратора, в T2 cabinetCatalog проверяет текущую роль tenant_admin до и после catalogForResolve с действующим workspace. Замыкание без операций БД после COMMIT строит только разрешённые поля DTO. На выдачу не попадают частные реквизиты провайдера."
+    },
+    "frame": "scheduleReads в full-iframe-ui/api/requests.ts последовательно пропускает список, каталог, группы, старт подписки и историю в рамках одной сессии. Отказ одного запроса не блокирует следующий. После abort проверка в fetchCurrent срабатывает до обращения к сети. Проверка current, logout, refresh, восстановление, команды и звонки не ждут этой очереди. Повторных отправок и разделяемого кэша между сессиями нет.",
+    "risks": [
+      "Сериализация в кадре не исключает конкуренцию между кадрами, процессами, cookie-сеансами и другими держателями. До входа в транзакцию конфликт с уже занятой блокировкой по-прежнему возможен. Вынос CPU-работы сокращает удержание после захвата, не даёт гарантии получения блокировки.",
+      "Долгое чтение может задержать следующий запрос в том же кадре. Дедлайны запросов продолжают действовать. Снимок актуален на момент фиксации, последующий отзыв обрабатывается проверками и очисткой клиента."
+    ],
+    "measuredAfter": "NOT_RUN",
+    "zero409Confirmed": false,
+    "next": "После разрешения выполнить R01 и R02 и сопоставимый профиль MB4-038 с одинаковыми соседями, процессами и нагрузкой. Сравнить статусы, ожидание ранга 10, p95 и фактическую выдачу при параллельной смене назначения, ACL, роли и отзыве. Возврат 409 учитывается отдельно от успешных чтений.",
+    "strongerOption": "Для общей блокировки нужен отдельный разрешённый контракт владельцев PostgresDialogListReader.snapshot, HistoryAccountsFacade.readUnreadSnapshot, ConnectionFacade.catalog и catalogForResolve и соответствующих репозиториев. Сначала обнаруживать полный набор ресурсов, затем упорядоченно захватывать ранги 10, 20 и 30, повторять обнаружение и проверку ACL под защитой. При превышении лимита или изменении набора сохранять безопасную исключительную ветку. Действующий контракт такого режима не предоставляет."
+  },
+  "handoff": {
+    "task": "MB4-085",
+    "version": {
+      "path": "prog/.cache/messagebox-v4/MB4-085/console-20261212/applied.sha256",
+      "sha256": "532433ab3d66194598aa25766c70124f3be03a55a5925f995cfd010cf984ca64"
+    },
+    "scope": "APPLIED_FRONTEND_STATIC_ONLY",
+    "runtimeOnTheseHashes": "NOT_RUN",
+    "MB4-084": {
+      "origin": "https://cabinet109.test:8443",
+      "parents": [
+        "https://parent-a084.test:8443",
+        "https://parent-b084.test:9443"
+      ],
+      "entry": "GET или HEAD /embed/cabinet/launch?reference={uuid}. Для входа браузера фрагмент #code передаётся только из авторизованного запуска. После захвата кода URL очищается. GET ?relaunch=0 или ?relaunch=1 возвращает статическую подсказку без скрипта и реквизитов. После обновления нужен новый серверный запуск, включая проверку predecessor.",
+      "assets": "Штатный Web index JS и CSS выбираются по точному списку той же сборки из /fixture/assets.json. Для PCM подключить future/inputs.mjs в собственной копии до сборки списка. Не разрешать произвольные assets.",
+      "authority": "POST /api/v1/cabinet-sso/exchange один раз. Сверить purpose cabinet, principal.authKind full_iframe, текущие tenant, субъект, mapping, роль и ревизию. GET /api/v1/cabinet-sso/current и POST /api/v1/cabinet-sso/logout. Дальше только T2 bearer в памяти, тот же origin, без Cookie, CSRF, X-MessageBox-Scope-Revision, query credentials или platform. Запросы JSON с точными путями и строгим Origin или утверждёнными метаданными same-origin для чтения.",
+      "reads": [
+        "GET /api/v1/subjects?mode=all&q=",
+        "GET /api/v1/subjects/{id}/session",
+        "GET /api/v1/subjects/{id}/history?include_calls=1",
+        "GET /api/v1/subjects/{id}/history?include_calls=1&direction=older&cursor={cursor}",
+        "GET /api/v1/subjects/{id}/attachments/{attachmentId}[/content]?dialog_generation={generation}&message_id={messageId}"
+      ],
+      "tenantAdminOnly": [
+        "GET /api/v1/groups",
+        "GET /api/v1/tenant-admin/overview?limit=50",
+        "GET /api/v1/provider-accounts?limit=100"
+      ],
+      "action": "POST /api/v1/subjects/{id}/session-commands. MessageBoxSessionCommandRequest, подтверждение, idempotency_key, dialog_generation, expected_version, expected_assignment_version. Для активной сессии её session_id. Повтор с неопределённым исходом на той же версии блокируется, ручная новая попытка возможна при явном TRANSACTION_BUSY.",
+      "calls": "POST /api/v1/calls/control/query, /control, /media/ticket, /media/renew в пространстве /api/v1/calls. WSS /api/v1/calls/{id}/media/ws. Канал direct из одной видимой строки, account_id и conversation_id из одного канала, активная responsibility.session_id из /session, текущие assignment_version и dialog_generation, стабильный UUID вкладки. selected-empty оставляет запрос представлений без управления. Захват только для ответственного с разрешением, доступность направления и версия из сервера. Никакого автоматического звонка.",
+      "subscription": "POST /api/v1/realtime/subscriptions с subject_id или null и tab_proof. POST на /refresh и /recovery под тем же префиксом с subscription_proof и tab_proof. WSS /connection/websocket, ticket только в первом сообщении. Проверить истечение, однократность, повторный вход, смену области и отзыв. T3 лишён этой подписки.",
+      "materials": [
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-085/console-20261212/future/enable-three-tenants.py",
+          "sha256": "8458c29cd9d357b9dbadb4c902e2b34e4a94bf9962a602026746b869d0936e35"
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-085/console-20261212/future/inputs.mjs",
+          "sha256": "a3a1defff493d43bfbb9638836895c4e2d633d9e36f69967dc27256e8887664f"
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-085/console-20261212/future/mb4-085-browser.mjs",
+          "sha256": "3aa44211721f00b4ca4a64917c660fccbd9c7b62c08880778d792a71172edcea"
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-085/console-20261212/future/mb4-085-parallel.mjs",
+          "sha256": "7006b8f404bb451ce6ac5ea80a91140c2ad506041960ed8f0a1ea6aba0c24bf3"
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-085/console-20261212/future/mb4-085-realtime.mjs",
+          "sha256": "2f78f237b040752f8f6f3c7160779d1fe0beff2b0ff06fdf6bbea9d213cc1a5c"
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-085/console-20261212/future/sources.json",
+          "sha256": "f0eb4d225a882b224935b9c4dc37a746ab3ea2af01ddfe6eed62e930c010dbf8"
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-085/console-20261212/future/transport.spec.ts",
+          "sha256": "d08617dcea66181333ac18b07b611a5a1a6675a2515771f5f38a27d07df6affe"
+        }
+      ],
+      "previousReceipt": {
+        "path": "prog/.cache/messagebox-v4/MB4-084/c03-20261212/handoff.json",
+        "sha256": "dc77f897d92d09d3da89d619ce066b8b95352a28e3f286327c1ab3150b91e0c5"
+      }
+    },
+    "MB4-089": {
+      "matrix": {
+        "path": "prog/.cache/messagebox-v4/MB4-085/console-20261212/matrix.md",
+        "sha256": "f427edc948833d59530b6654c13f49270a24c26dbca52c02a73267ad0c9b1f16"
+      },
+      "navigation": {
+        "manager": [
+          "#messages",
+          "#contacts"
+        ],
+        "supervisor": [
+          "#messages",
+          "#contacts"
+        ],
+        "tenant_admin": [
+          "#messages",
+          "#contacts",
+          "#employees",
+          "#accounts"
+        ],
+        "platform": false,
+        "selection": "#messages/{subjectId} или #contacts/{subjectId} после выбора из списка с ACL"
+      },
+      "audit": {
+        "INT-010": [
+          "C01",
+          "C02",
+          "C03",
+          "C05",
+          "C12",
+          "C13"
+        ],
+        "INT-011": [
+          "C01",
+          "C04–C10",
+          "профиль рамки MB4-084"
+        ],
+        "QA-043": [
+          "C02",
+          "C03",
+          "C06",
+          "C11",
+          "C13",
+          "W1–W4",
+          "R02"
+        ]
+      },
+      "states": [
+        "loading",
+        "ready",
+        "launch_required",
+        "denied",
+        "expired",
+        "revoked",
+        "unknown",
+        "error",
+        "disposed",
+        "logging_out",
+        "logged_out",
+        "logout_unknown"
+      ],
+      "cleanup": "Немедленно при отказе или отзыве, при потере подтверждения до 20 секунд, при pagehide или размонтировании. Проверить закрытие запросов, изолированного QueryClient, таймеров, сокетов, blob и микрофона. После logout с неизвестным результатом не восстанавливать старую проекцию.",
+      "proof": "Исторические результаты относятся к прежним файлам. Квитанций браузера и сервера на текущих хешах нет."
+    },
+    "MB4-038": {
+      "path": "prog/.cache/messagebox-v4/MB4-085/console-20261212/tenant-reads.json",
+      "sha256": "bfb273fdad2cbba3389aa2675e724dcd7ef1626fe762a75e52bbb014c85dcfb8"
+    },
+    "MB4-070": "Хеши всех трёх новых входов совпали с применёнными в inbox-busy-20261212. Текущий T2 сериализует конкурирующие чтения одной области. Повтор команд не добавлялся.",
+    "pendingInputs": [
+      {
+        "path": "prog/docker/verification/dialog-ingress-b/inputs.mjs",
+        "method": "assets()",
+        "need": "Включить точный PCM worklet из JS текущего Web в assets.json и подтвердить SHA. Путь штатной фикстуры вне окна записи. Готовая замена для собственной копии находится в future/inputs.mjs. Пока не подключена, загрузка worklet в профиле может дать 404.",
+        "inspectedVersion": "304b6625c2cae5ec3522a83e330a6a7bce1f261641b2a71addc71f7356789e4f"
+      },
+      {
+        "path": "prog/apps/web/src/features/timeline-ui/index.ts",
+        "method": "TimelineViewProps.access.principal",
+        "need": "Публичный вариант full_iframe с проверенной сессией. Реализован просмотр своей ленты из допустимого DTO, без cookie.",
+        "inspectedVersion": "d7b247a02c556a02bd10ad401231e351116bac75498572c980f9abc642087661"
+      },
+      {
+        "path": "prog/apps/api/src/modules/messaging/application/dialog-sessions.ts",
+        "method": "DialogActionMutations.prepare, prepareRead, revalidate",
+        "need": "Подтвердить T2 для отдельных команд передачи, архивирования, удаления и отметки чтения с авторизацией владельца операции. Текущие start, takeover и close делегируют непосредственно DialogSessionsOperation.execute с прежними блокировками.",
+        "inspectedVersion": "28ebee2a359739b3ec0fc3a518f32826b6eb2e9ae18ed27ca96f21b8620b71fb"
+      },
+      {
+        "path": "prog/apps/api/src/modules/messaging/application/channel-consent-policy.ts",
+        "method": "ChannelConsentPolicy.context",
+        "need": "Точный T2-допуск для управления согласием на выбранном канале. Не подставлять локальные полномочия.",
+        "inspectedVersion": "edb103dcc51226d4242b64c175391b66a3ef5c0bfc44baf67434ae506d563aaf"
+      },
+      {
+        "path": "prog/apps/web/src/features/contacts-ui/api/requests.ts",
+        "method": "createContact, bindContact, resolveConversation",
+        "need": "Публичные команды с подтверждённым T2, владельцем соответствующей операции API и точными маршрутами шлюза.",
+        "inspectedVersion": "a5e7bf08f3c449f5beec63489a9bd87211a1e7da17c5119bee93e29e242d08f6"
+      },
+      {
+        "path": "prog/apps/web/src/features/session-ui/api/requests.ts",
+        "method": "sendSessionIntent, readDeletionPreview, readSessionOptions",
+        "need": "Отдельный разрешённый T2-контракт сложных действий и подтверждений.",
+        "inspectedVersion": "3916e2afa5643593c29f29ae6a2a85dd39ad96d712299772367d4387a9e35b4e"
+      },
+      {
+        "path": "prog/apps/web/src/features/timeline-ui/api/requests.ts",
+        "method": "markRead",
+        "need": "Авторизованная отметка прочтения T2 при видимости и в активной вкладке.",
+        "inspectedVersion": "303b6db7fb06b622229c381379deeddd122d6c28957fdd093382c7f804af1607"
+      },
+      {
+        "path": "prog/apps/web/src/features/composer-ui/api/requests.ts",
+        "method": "executeCommand, readOriginalSend",
+        "need": "Подтверждённый T2 для отправки и проверки неизвестного исхода до подключения редактора.",
+        "inspectedVersion": "34c8bd21ecd38d78842a84392ac61e88dc161f1325ff88e90590a9cd833c41d0"
+      },
+      {
+        "path": "prog/apps/web/src/features/media-ui/api/requests.ts",
+        "method": "mediaHttpTransport.upload",
+        "need": "T2 разрешение отправлять вложения и голос с текущими ограничениями. Для просмотра используются текущие адреса защищённых вложений.",
+        "inspectedVersion": "2020b8452dfe6ba48a5dde7b759656a5f2e080d94b67a6238d1c93ebfe3a9126"
+      },
+      {
+        "path": "prog/apps/web/src/features/community-ui/api/requests.ts",
+        "method": "readCabinetChannel, richRequest, readCabinetAvatar",
+        "need": "Разрешённое T2 чтение. В cabinet-ingress.conf обработчики stories и avatar сейчас принимают локальный cookie, переключение на него исключено.",
+        "inspectedVersion": "ca16c1176ad448a8011d8d0bdbb5267d20a61dc8af3d2679874a0e789ae23c1e"
+      },
+      {
+        "path": "prog/apps/web/src/features/client-admin-ui/api/requests.ts",
+        "method": "writeAdmin",
+        "need": "Отдельные подтверждённые T2 команды для настроек организации. Допуск этого этапа ограничен чтением.",
+        "inspectedVersion": "c40af465d080dbbfed7f64a5360b377a39ae65250558d9e75845bba7cc14e8c1"
+      },
+      {
+        "path": "prog/apps/web/src/features/accounts-ui/api/requests.ts",
+        "method": "readHealth, readLogs, updateAccount, changeAuthorization",
+        "need": "Для расширенной диагностики и записи требуются полномочия T2 на конкретном аккаунте. Platform grants не передавать.",
+        "inspectedVersion": "d325cbe7c6055cfad37ba08f9cac5c120eab433636dcd6beb33153a677af7c34"
+      }
+    ],
+    "live": "NOT_RUN"
+  },
+  "handoffFile": {
+    "path": "prog/.cache/messagebox-v4/MB4-085/console-20261212/handoff.json",
+    "sha256": "f271ac6918fcd631e88e1e02d19ef8856d49a4133a5cedb52390c566529f11af"
+  },
+  "matrix": {
+    "path": "prog/.cache/messagebox-v4/MB4-085/console-20261212/matrix.md",
+    "sha256": "f427edc948833d59530b6654c13f49270a24c26dbca52c02a73267ad0c9b1f16"
+  },
+  "deferredCriteria": [
+    {
+      "criterion": "Итоговые API types, lint, общий make check и сборка",
+      "state": "DEFERRED",
+      "reason": "Действующий допуск только к статическим проверкам Web. Замечания api-02 исправлены по исходникам, результат сервера на новой версии не установлен."
+    },
+    {
+      "criterion": "B1, B2 и B3 на текущей сборке, FR-019, FR-021, INT-010, INT-011, QA-043",
+      "state": "DEFERRED",
+      "inputs": "Матрица, сверенные хеши, future, собственный Make/Docker профиль после разрешения. Проверить реальные права, выбор, администрирование, очистку, восстановление, WSS, микрофон, навигацию и все пять ширин."
+    },
+    {
+      "criterion": "Web fixtures и полный браузерный маршрут",
+      "state": "DEFERRED",
+      "inputs": "Существующий ui/View.spec.tsx и отдельный future/transport.spec.ts в тестовой копии. Chromium C01–C13, W1–W4 и R01–R02 подготовлены и не запускались."
+    },
+    {
+      "criterion": "Частота 409 и время ответа после изменений",
+      "state": "DEFERRED",
+      "inputs": "Два независимых контекста T2 и T1 с текущими соседями. Повторить профиль MB4-038 после разрешения и сверить p95, ACL, отзыв, назначения и причины каждого ожидания."
+    }
+  ],
+  "missingInputs": [
+    {
+      "path": "prog/docker/verification/dialog-ingress-b/inputs.mjs",
+      "method": "assets()",
+      "need": "Включить точный PCM worklet из JS текущего Web в assets.json и подтвердить SHA. Путь штатной фикстуры вне окна записи. Готовая замена для собственной копии находится в future/inputs.mjs. Пока не подключена, загрузка worklet в профиле может дать 404.",
+      "inspectedVersion": "304b6625c2cae5ec3522a83e330a6a7bce1f261641b2a71addc71f7356789e4f"
+    },
+    {
+      "path": "prog/apps/web/src/features/timeline-ui/index.ts",
+      "method": "TimelineViewProps.access.principal",
+      "need": "Публичный вариант full_iframe с проверенной сессией. Реализован просмотр своей ленты из допустимого DTO, без cookie.",
+      "inspectedVersion": "d7b247a02c556a02bd10ad401231e351116bac75498572c980f9abc642087661"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/dialog-sessions.ts",
+      "method": "DialogActionMutations.prepare, prepareRead, revalidate",
+      "need": "Подтвердить T2 для отдельных команд передачи, архивирования, удаления и отметки чтения с авторизацией владельца операции. Текущие start, takeover и close делегируют непосредственно DialogSessionsOperation.execute с прежними блокировками.",
+      "inspectedVersion": "28ebee2a359739b3ec0fc3a518f32826b6eb2e9ae18ed27ca96f21b8620b71fb"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/channel-consent-policy.ts",
+      "method": "ChannelConsentPolicy.context",
+      "need": "Точный T2-допуск для управления согласием на выбранном канале. Не подставлять локальные полномочия.",
+      "inspectedVersion": "edb103dcc51226d4242b64c175391b66a3ef5c0bfc44baf67434ae506d563aaf"
+    },
+    {
+      "path": "prog/apps/web/src/features/contacts-ui/api/requests.ts",
+      "method": "createContact, bindContact, resolveConversation",
+      "need": "Публичные команды с подтверждённым T2, владельцем соответствующей операции API и точными маршрутами шлюза.",
+      "inspectedVersion": "a5e7bf08f3c449f5beec63489a9bd87211a1e7da17c5119bee93e29e242d08f6"
+    },
+    {
+      "path": "prog/apps/web/src/features/session-ui/api/requests.ts",
+      "method": "sendSessionIntent, readDeletionPreview, readSessionOptions",
+      "need": "Отдельный разрешённый T2-контракт сложных действий и подтверждений.",
+      "inspectedVersion": "3916e2afa5643593c29f29ae6a2a85dd39ad96d712299772367d4387a9e35b4e"
+    },
+    {
+      "path": "prog/apps/web/src/features/timeline-ui/api/requests.ts",
+      "method": "markRead",
+      "need": "Авторизованная отметка прочтения T2 при видимости и в активной вкладке.",
+      "inspectedVersion": "303b6db7fb06b622229c381379deeddd122d6c28957fdd093382c7f804af1607"
+    },
+    {
+      "path": "prog/apps/web/src/features/composer-ui/api/requests.ts",
+      "method": "executeCommand, readOriginalSend",
+      "need": "Подтверждённый T2 для отправки и проверки неизвестного исхода до подключения редактора.",
+      "inspectedVersion": "34c8bd21ecd38d78842a84392ac61e88dc161f1325ff88e90590a9cd833c41d0"
+    },
+    {
+      "path": "prog/apps/web/src/features/media-ui/api/requests.ts",
+      "method": "mediaHttpTransport.upload",
+      "need": "T2 разрешение отправлять вложения и голос с текущими ограничениями. Для просмотра используются текущие адреса защищённых вложений.",
+      "inspectedVersion": "2020b8452dfe6ba48a5dde7b759656a5f2e080d94b67a6238d1c93ebfe3a9126"
+    },
+    {
+      "path": "prog/apps/web/src/features/community-ui/api/requests.ts",
+      "method": "readCabinetChannel, richRequest, readCabinetAvatar",
+      "need": "Разрешённое T2 чтение. В cabinet-ingress.conf обработчики stories и avatar сейчас принимают локальный cookie, переключение на него исключено.",
+      "inspectedVersion": "ca16c1176ad448a8011d8d0bdbb5267d20a61dc8af3d2679874a0e789ae23c1e"
+    },
+    {
+      "path": "prog/apps/web/src/features/client-admin-ui/api/requests.ts",
+      "method": "writeAdmin",
+      "need": "Отдельные подтверждённые T2 команды для настроек организации. Допуск этого этапа ограничен чтением.",
+      "inspectedVersion": "c40af465d080dbbfed7f64a5360b377a39ae65250558d9e75845bba7cc14e8c1"
+    },
+    {
+      "path": "prog/apps/web/src/features/accounts-ui/api/requests.ts",
+      "method": "readHealth, readLogs, updateAccount, changeAuthorization",
+      "need": "Для расширенной диагностики и записи требуются полномочия T2 на конкретном аккаунте. Platform grants не передавать.",
+      "inspectedVersion": "d325cbe7c6055cfad37ba08f9cac5c120eab433636dcd6beb33153a677af7c34"
+    }
+  ],
+  "coordination": {
+    "memory": "Общая память, реестр, карточка, выдача и закрытие терминала оставлены координатору. Изменения только в своём продуктовом окне и каталоге артефактов.",
+    "sharedMemoryChanges": [],
+    "commit": false,
+    "push": false,
+    "restore": false,
+    "live": "NOT_RUN",
+    "playbook": "the-playbook-v3.1.md отсутствует в корне и в prog. Подмена правилами стороннего проекта не выполнялась."
+  },
+  "artifactsDirectory": "prog/.cache/messagebox-v4/MB4-085/console-20261212",
+  "artifacts": [
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-085/console-20261212/commands.json",
+      "sha256": "98871ea8ba1b79162d4ce61612579f2a9ccbda029b16f39af2b21a8755e86d1e"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-085/console-20261212/applied.json",
+      "sha256": "6d5205c366f33f76e79201e780a4a277a4f0ca3fc6b506ac9f6b8219a4f25631"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-085/console-20261212/applied.sha256",
+      "sha256": "532433ab3d66194598aa25766c70124f3be03a55a5925f995cfd010cf984ca64"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-085/console-20261212/publication.json",
+      "sha256": "7cdee099f9760a98b6f4040865fcdde653c3a0e3823f5f23f3fe38dfe022e410"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-085/console-20261212/publication.patch",
+      "sha256": "8281b657be0fa2d4438fdfff6f6381b3d4eb3c088e148cac16a648cea084c642"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-085/console-20261212/changes.json",
+      "sha256": "56a6a73e625d5a97caea67379d14b0da138d93346ca4dc19acee0bf493bd23d9"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-085/console-20261212/before.json",
+      "sha256": "f6d2e439fce39490e6ca50f5b1281122b113d3f9da0fead13db25843354c4b19"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-085/console-20261212/resumed.json",
+      "sha256": "299a58a35b34deeca9adcae55806e29ec9069260cfa3e9a5be879c6b4b9a3616"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-085/console-20261212/parallel.json",
+      "sha256": "75c98356bcd07704bdde23d0e0a003f25c1c20a8eaad71c5796744b2ba11b3c8"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-085/console-20261212/prepublish.json",
+      "sha256": "44d93398165d5b60977396a9acf0ecc06785b0fffdde57420c995b73194e7307"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-085/console-20261212/final.json",
+      "sha256": "36317a4b1f477402057011f2f05b956c8660cb1e012c5677fb41f142a0fb7bbe"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-085/console-20261212/web-inputs.json",
+      "sha256": "21dc217a408aad2c0a7a90074aa2d9bdc8a7b334c3fffe63770d94949ef6bed4"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-085/console-20261212/after-inputs.log",
+      "sha256": "22afc7e78da73f6f57ac3fd0fbf47882c58e4324a824e4bbde1e2b12573d74f9"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-085/console-20261212/web04-refresh.txt",
+      "sha256": "ccc0ef848e8198f0a785bd81c454f652e8005528c0ef380930c71c94046f91d8"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-085/console-20261212/pre-front.sha256",
+      "sha256": "0780a7a8e94bcc7b62e562d9408bedc9ce276f31dbc549e696624274af4c93ad"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-085/console-20261212/static.mk",
+      "sha256": "25ae1cc35056e82e2486279a07613f9a0b1cff60a73743f15afe85d0bc579cb2"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-085/console-20261212/stages.mk",
+      "sha256": "d8c18beddea8f881bda5602d1884f3583015d33775ce37c7511d57aff6863460"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-085/console-20261212/web.txt",
+      "sha256": "da940c6192c60d15937836e5ddb526bbad6a2665b7a192bdea4ea90e254971b1"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-085/console-20261212/lint.txt",
+      "sha256": "0cdb2fba1dc34fe2ad167bb9b0fee452c3219c76223216e161650c987c8c8ba6"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-085/console-20261212/format.txt",
+      "sha256": "d19f13997110ba6acda500c60123549bd5ce6c14983f857cce216c02994c70f2"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-085/console-20261212/delta.txt",
+      "sha256": "65f668ba454efb075091c54aa223d14c963ae7c66746b1e91d0632762923a289"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-085/console-20261212/inputs.py",
+      "sha256": "172be8837b66f952a28355bc33beb7a889cfead81f226168705c2be9750c4c5f"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-085/console-20261212/publish.py",
+      "sha256": "1e65c314b3d15155f7dcd36180d73f39ed088c7f3ab395dd827a41b3e0d39672"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-085/console-20261212/sync.py",
+      "sha256": "e50a02085c938552297499073db55d231645a2066b71beceab509f92fe968c3f"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-085/console-20261212/tenant-reads.json",
+      "sha256": "bfb273fdad2cbba3389aa2675e724dcd7ef1626fe762a75e52bbb014c85dcfb8"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-085/console-20261212/matrix.md",
+      "sha256": "f427edc948833d59530b6654c13f49270a24c26dbca52c02a73267ad0c9b1f16"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-085/console-20261212/handoff.json",
+      "sha256": "f271ac6918fcd631e88e1e02d19ef8856d49a4133a5cedb52390c566529f11af"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-085/console-20261212/finalize.py",
+      "sha256": "aa3a5b85ec36eb6a68a14c39171659eeecffbddb06bf8a1b9eb94721006b0cd1"
+    }
+  ],
+  "questions": []
+}

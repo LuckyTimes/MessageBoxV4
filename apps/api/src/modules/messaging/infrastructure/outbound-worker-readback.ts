@@ -92,7 +92,7 @@ export function restoreWorkerRows(value: unknown, seed: OutboundWorkerSeed): Out
     status: row.status,
     claim: workerClaim(row, seed),
     committedDispatch:
-      row.committedDispatch === null ? null : dispatchRecord.parse(row.committedDispatch),
+      row.committedDispatch === null ? null : outboundDispatchRecord.parse(row.committedDispatch),
   });
   const bound = rows.committedDispatch?.payload;
   if (rows.attachmentIds.length === 0) requireWorkerPayload(rows, []);
@@ -100,7 +100,7 @@ export function restoreWorkerRows(value: unknown, seed: OutboundWorkerSeed): Out
     requireWorkerPayload(rows, [bound.attachmentId]);
   return rows;
 }
-const dispatchRecord = z.strictObject({
+export const outboundDispatchRecord = z.strictObject({
   protocol: z.literal('messaging-dispatch-readback-v1'),
   tenantId: z.uuid(),
   actorId: z.uuid(),

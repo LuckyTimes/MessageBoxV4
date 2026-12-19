@@ -167,6 +167,7 @@ const realtimeControlLimits = z
 
 export const EnvSchema = z
   .object({
+    MESSAGEBOX_RUNTIME_INVENTORY_FILE: z.string().startsWith('/').max(4096).optional(),
     MESSAGEBOX_PROVIDER_AUTH_STORAGE_ROOT: z.string().startsWith('/').max(4096).optional(),
     MESSAGEBOX_REALTIME_CONTROL_LIMITS: realtimeControlLimits,
     MESSAGEBOX_MEDIA_STORAGE_ROOT: z.string().startsWith('/').max(4096).optional(),

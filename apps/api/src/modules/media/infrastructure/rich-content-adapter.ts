@@ -5,6 +5,8 @@ import type { AvatarAuthority } from '../application/avatar-authority.js';
 import {
   StoryAuthority,
   CurrentRichContentSource,
+  type RichContentReadRegistration,
+  type RichContentReadSource,
   type RichContentRequest,
   isLocalId,
   matchesRichContentRequest,
@@ -17,7 +19,21 @@ import {
 } from '../application/rich-content.js';
 
 @Injectable()
-export class PostgresRichContentAuthority extends StoryAuthority implements AvatarAuthority {
+export class PostgresRichContentAuthority
+  extends StoryAuthority
+  implements AvatarAuthority, RichContentReadRegistration
+{
+  private reader: RichContentReadSource | undefined;
+
+  registerReader(reader: RichContentReadSource): void {
+    if (this.reader) throw new Error('Rich content reader already registered');
+    this.reader = reader;
+  }
+
+  private plan(request: RichContentRequest) {
+    if (request.operation !== 'ingress' && this.reader) return this.reader.transaction(request);
+    return this.source?.transaction(request);
+  }
   constructor(
     private readonly transactions: TransactionRunner,
     @Optional() private readonly source?: CurrentRichContentSource,
@@ -30,17 +46,17 @@ export class PostgresRichContentAuthority extends StoryAuthority implements Avat
     work: (scope: TransactionScope) => Promise<T>,
   ): Promise<T | null> {
     if (request.operation !== 'ingress' && !validTarget(request)) return null;
-    const transaction = await this.source?.transaction(request);
+    const transaction = await this.plan(request);
     return transaction ? this.transactions.run(transaction, work) : null;
   }
 
-  async publish(
+  override async publish(
     request: StoryReadRequest | AvatarReadRequest,
     check: (scope: TransactionScope) => Promise<boolean>,
     write: () => void,
   ): Promise<boolean> {
     if (!validTarget(request)) return false;
-    const transaction = await this.source?.transaction(request);
+    const transaction = await this.plan(request);
     if (!transaction) return false;
 
     // Keep the authority locks until publication, even after the read transaction commits.
@@ -57,7 +73,7 @@ export class PostgresRichContentAuthority extends StoryAuthority implements Avat
     scope: TransactionScope,
     request: StoryReadRequest | AvatarReadRequest,
   ): Promise<StoryReadAccess | null> {
-    const source = this.source;
+    const source = this.reader ?? this.source;
     if (!source || !validTarget(request)) return null;
     const tenantId = scope.tenantId;
     const { actorId } = this.tenant(scope);

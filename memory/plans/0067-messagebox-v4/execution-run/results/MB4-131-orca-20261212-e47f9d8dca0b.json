@@ -1,0 +1,1162 @@
+{
+  "task": "MB4-131",
+  "status": "DONE",
+  "taskDone": true,
+  "wholeCard": "DONE",
+  "syntheticOnly": true,
+  "stage": "Типизированная связь WhatsApp по CAP-108",
+  "stageStatus": "DONE",
+  "recordedAt": "2026-12-12T15:38:36.903920+00:00",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "shell": "/bin/sh",
+  "login": false,
+  "transport": "direct taskstree-local SSH",
+  "scopeBase": "/home/vladimir/Documents/MessageBoxV4+/prog",
+  "result": "Штатный приватный шлюз подтверждает группу и канал в одном дереве текущего аккаунта. При смене эпохи, отзыве или неполных доказательствах доступ закрывается. Три локальные сборки совпали побайтно, предыдущий образ сохранён.",
+  "live": "NOT_RUN",
+  "liveChecks": {
+    "status": "NOT_RUN",
+    "owner": "владелец",
+    "deferred": [
+      "Ответ реального WhatsApp со связью сообщества и канала, HistorySync, подписки и роли",
+      "Реальные учётные записи, отзыв и переподключение",
+      "Внешний сервер и production"
+    ]
+  },
+  "localOutstanding": [],
+  "limitations": [
+    "Проверена обработка синтетической комбинации типизированных полей на закреплённом SDK. Факт выдачи WhatsApp такого GroupLinkTarget и parentGroupID для реального канала в одной сессии не проверен. Неполные сведения о канале не дают доступа.",
+    "Проекция обратной связи хранится в памяти активного экземпляра. Для канала требуется согласованный HistorySync с progress=100 и две текущие проверки подписки. При перезапуске или смене эпохи до нового подтверждения канал закрыт.",
+    "Публичный контракт, схема, D08-r2, CAP-018 и входящий обработчик MB4-102 сохранены. Новое подтверждение относится к штатной приватной границе Go. Штатные API, PostgreSQL, signed selectors, scoped open/readback и UI этой ячейки принимает MB4-086.",
+    "Реальные учётные записи, доступ к WhatsApp, отправки, сервер, деплой и продакшен не использовались. Live-проверку выполняет владелец позднее."
+  ],
+  "authority": {
+    "task": {
+      "path": "prog/memory/plans/0067-messagebox-v4/tasks/MB4-131.md",
+      "sha256": "8b359e36c499b9f5f445ac57bb17a88f3470249b13e9541d773dce5c3956edd5",
+      "bytes": 7831
+    },
+    "admission": {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/admissions/MB4-131-native-child-20261212.json",
+      "sha256": "628e85fc59461ccdd10f8c7b2e14b1fe279c93038c9139a246ef23ff0cfda007",
+      "bytes": 11354
+    },
+    "policy": [
+      {
+        "path": "prog/memory/plans/0067-messagebox-v4/execution-run/brief.md",
+        "sha256": "72ecc1e4893cf2ad3ad32db5a974a29f43f1834609813c2bfc25a40b3632354b",
+        "bytes": 5434
+      },
+      {
+        "path": "prog/memory/plans/0067-messagebox-v4/execution-run/owner-rules.md",
+        "sha256": "f953a4ac70d23cbfffe2397e2d1d871192e6a35938d00ef96086722fd1ab8fa1",
+        "bytes": 20928
+      },
+      {
+        "path": "prog/memory/plans/0067-messagebox-v4/execution-run/owner-direct-orca-20261203.md",
+        "sha256": "0510e3ce3cf39f6cd68fde6cdd3099142642e4ff5efc33da24d3d560a0bbe739",
+        "bytes": 7154
+      },
+      {
+        "path": "prog/memory/plans/0067-messagebox-v4/execution-run/admissions/owner-executor-closure-20261212.json",
+        "sha256": "6d52c21f5fff88be3b4d2347e25b65b85a27822f391ad35ac070a20760ac070e",
+        "bytes": 1846
+      },
+      {
+        "path": "prog/memory/plans/0067-messagebox-v4/execution-run/admissions/owner-astra-five-synthetic-20261212.json",
+        "sha256": "b55e713590fba0d4b1fb7f2ae2672161c3941a85d49cb29cd813743ab0a69f2d",
+        "bytes": 2104
+      }
+    ],
+    "rules": {
+      "path": "prog/AGENTS.md",
+      "sha256": "8238291d5d17f7565f19b4fc86ba0f4ded887d0c81bcf617641dab54ee27c1a6",
+      "bytes": 6404
+    },
+    "writeScope": [
+      "docker/providers/whatsapp-community/",
+      "docker/providers/whatsapp.Dockerfile",
+      "docker/providers/runtime-compose.yaml",
+      "docker/providers/runtime-controller.sh",
+      ".cache/messagebox-v4/MB4-131/"
+    ],
+    "dependencies": {
+      "MB4-034": "done",
+      "MB4-044": "done",
+      "MB4-049": "done",
+      "MB4-102": "done"
+    },
+    "playbook": "the-playbook-v3.1.md absent at project root and prog, root AGENTS.md absent. Owner instructions supplied in session and owner-rules.md.",
+    "model": "Параметры запуска заданы координатором. Независимой аттестации модели нет."
+  },
+  "acceptance": [
+    {
+      "status": "PASS",
+      "criterion": "Штатный закреплённый образ объявляет group_hierarchy только при поддерживаемом опубликованном источнике. Для своего аккаунта подтверждаются корень, полнота ограниченного списка, точные связи и текущее членство в корне и детях.",
+      "proof": "TestCommunityWireLifecycle, Admission, FailClosed, ChannelSource. Проверены реальный SDK, типы group и channel, точные адресаты, дерево из двух детей и предел 256. Подтверждение членства отдельно для корня и каждого ребёнка."
+    },
+    {
+      "status": "PASS",
+      "criterion": "Смена членства, связей, эпохи или поколения обновляет или отзывает результат. Неполный ответ, неизвестное членство и чужой аккаунт не выдаются за полное пустое дерево.",
+      "proof": "TestCommunityWireChannelOrigin, Membership, Revoke, LateResponse, Restart, StorageFence. Смена связей, эпохи, поколения, поздний результат и недостоверный ответ. Просроченный запрос 409. Без подтверждения подписки 503. Чужой аккаунт 404."
+    },
+    {
+      "status": "PASS",
+      "criterion": "Закреплённый образ публикует доказательство через существующий приватный интерфейс. Проверены первичное дерево, отзыв членства, поздняя выдача и смена сессии на локальной синтетике. MB4-114 получает точный digest и воспроизводимый handoff.",
+      "proof": "Проверка точного бинарного файла, штатный Make/Docker на опубликованных байтах, приватный сокет и повторное создание контейнера с теми же томами. Новый digest и воспроизводимый источник переданы в handoff."
+    },
+    {
+      "status": "PASS",
+      "criterion": "CAP-108 WhatsApp channel до приватной границы Go",
+      "proof": "TestCommunityWireChannelSource и отдельный контроль epoch, tree, refresh, joined_pair, leave, sync с действующим ограничением запросов. Полные доказательства и свежий генератор для MB4-086 приведены в handoff."
+    }
+  ],
+  "inputs": {
+    "initial": {
+      "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-131-run_5df35875a275-7b05ec15.json": "70bbc6ca79bea121ea3425f307b1942d5c4c06682b6e82f1a2eef9aa3e489169",
+      "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-102-orca-20261212-208bbcd32244.json": "208bbcd32244fda0785c4b2d79d41b6ba953928d17372b9794969f27c60e5436",
+      "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-114-orca-20261205-d44cd223edd4.json": "d44cd223edd41c12270b1e1c51d0b3b4ba9a822274a3938638dd13f30bfa7985",
+      "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-134-community-snapshot-134_001.json": "0a05b24f673738e6e363544c86c87722b2c59c9951ca2b1d9e4cc5b1efc6c802",
+      "prog/.cache/messagebox-v4/MB4-057/operations-20261212/MB4-057-remaining-cells.json": "082941581bad4c8ba8f2c0d6032449208c316eb97ab40eef87c9d0fc9408513f",
+      "prog/.cache/messagebox-v4/MB4-086/dialog-page-20261212/cap-108.json": "74c0aa90f9298784613ce17a7b9d9dbc8c17583a84da1af24462ca721cc1111f",
+      "prog/.cache/messagebox-v4/MB4-086/dialog-page-20261212/go-work/src/community_metadata.go": "8d5f4f0e7680ab062fba0caa0ec2068ed83a44a58c933df324e8a8003eaf3a17",
+      "prog/.cache/messagebox-v4/MB4-086/dialog-page-20261212/go-work/src/dialog_channel_test.go": "f56d720f380661ce16db20adcd5550089bb47fbefccadf28c13d985277b04250",
+      "prog/.cache/messagebox-v4/MB4-086/dialog-page-20261212/native-1.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "prog/.cache/messagebox-v4/MB4-086/dialog-page-20261212/native-1.log": "08c34a2b30a77814427b72704a7371988638d0a6585f24a338f4d659868c303d",
+      "prog/.cache/messagebox-v4/MB4-086/dialog-page-20261212/native.mk": "56ef379aabb762bc64a9cfcfc3f9ee6fa1ae778dfe7bc0719c8770e8c6a0d6ad",
+      "prog/.cache/messagebox-v4/MB4-086/dialog-page-20261212/sdk-input.sha256": "e47e5d8deb0b4a6784977fcd095fee0a78bf046bf64142aad28b5b34660b2455",
+      "prog/apps/api/src/modules/connections/infrastructure/whatsapp-community-observer.ts": "e741698df88baf5fa39eebc16193a97ad8bdb6e682de146e80f65f230b96332e",
+      "prog/apps/api/src/modules/messaging/application/community-dialog-reader.ts": "f5a56b71b48c770e4f1231c5ae5771fd0173c50aa7b326660345dedb9f1dbafe",
+      "prog/apps/api/src/modules/messaging/infrastructure/persistence/community-dialog.query.ts": "2c54a6fe1eb4f5fdb21c36ded115e63593f5b2b1403d43f96314d18ab5382b75",
+      "prog/docker/providers/runtime-compose.yaml": "3eda7d55f1a72439bacba1cac2ad882939fa1ee67eb17b6b1e17e84442435586",
+      "prog/docker/providers/runtime-controller.sh": "ff211c6d2c31ee801e60938fe768b9f53749fe1ea6d7a73cbf5ec5d6ec533a46",
+      "prog/docker/providers/whatsapp-community/community_gateway.go": "d0367fb19efac988d388889f847ff7339bbb74242fdf1e3af5439727debf6a69",
+      "prog/docker/providers/whatsapp-community/community_membership.go": "0fe3ae55927e2497b754534c09590c332ef5503f38b34114ff519a3482bb36f1",
+      "prog/docker/providers/whatsapp-community/community_source.go": "f7cff8410919cc23b1cdcd3b9720e28eb0b0ca523f0e0e3965364f3463ddc031",
+      "prog/docker/providers/whatsapp-community/gateway.patch": "2d557f60e74021786c8b453c66f9fbc396e428bf522a83c2535e38764ea63e4a",
+      "prog/docker/providers/whatsapp-community/lookup.patch": "49187042feeaac3c7b6e1b16c3f551b580b2393e93c5c948e3e32a3b2494b628",
+      "prog/docker/providers/whatsapp-community/resolve_current.go": "06100cae0719565e17e577dd09510f05431a06b425b6504504dec4f86f81f5b9",
+      "prog/docker/providers/whatsapp-community/verify/community_gateway_test.go": "10a5df8a473ba4ed8d807e92369d4b34d4be3276cbca577e206928c9e68d5049",
+      "prog/docker/providers/whatsapp-community/verify/community_http_test.go": "c6b1eea6001301cec4ce575fb5859891d6ba7c84178e97736b75c8d46be137d2",
+      "prog/docker/providers/whatsapp-community/verify/community_session_test.go": "8e99197ff71e24ecd927a4ea695f8c412a09746abeb45c780d46aa67a2acb222",
+      "prog/docker/providers/whatsapp-community/verify/community_wire_test.go": "decfc979b2820b00694de4cf0e6141c913552f22775cb05ff37629f11f5b9a06",
+      "prog/docker/providers/whatsapp-community/verify/inbound_test.go": "cbf52f523a402226eaf48d9fc1858dc423506b6678362f7f1b7c9d073122c840",
+      "prog/docker/providers/whatsapp-community/verify/published.sh": "2207d49141f84a257374fe410e6bfb85db6e91da5f1b159e8b044f4573f5333c",
+      "prog/docker/providers/whatsapp.Dockerfile": "193efd1eb157e1bf9936274773c4bf3ff5f760bc86aed29e7c1a6cd9c5d0a7e5",
+      "prog/packages/contracts/src/messagebox/dialog-embed-api.ts": "4bfef3f7b852b7055ee946cba7f634135cbea4e7ef01ecbf937af432793ead7a",
+      "prog/memory/decisions/0067-messagebox-provider-support.md": "826efbe62046718f158d2906791ee88d1cbf4c63feaefad852248ffad3d00dc5",
+      "prog/memory/plans/0067-messagebox-v4/decision-records/parity-decisions.md": "c85fb6bef15e108877e4064d01846e1378a76c50e6a590dfd90b10f0c88849a3",
+      "prog/memory/plans/0067-messagebox-v4/decision-records/provider-support.md": "bf26ab5ff4f4e8089a25288078176fba055e65bc507935cd2e72614a8856e8e9",
+      "prog/memory/plans/0067-messagebox-v4/tasks/MB4-057.md": "e063643ef8529a1d60bd2982e983c3435167f1ac236724eafcbe66274dea12a6",
+      "prog/memory/plans/0067-messagebox-v4/execution-run/admissions/owner-astra-five-synthetic-20261212.json": "b55e713590fba0d4b1fb7f2ae2672161c3941a85d49cb29cd813743ab0a69f2d",
+      "prog/memory/plans/0067-messagebox-v4/execution-run/admissions/owner-done-local-timing-20261212.json": "08b3247b5a908f0166eadc13dc89eefd953880d7d880979fcc882e0569206dff"
+    },
+    "initialOther": {
+      "prog/memory/plans/0067-messagebox-v4/execution-run/admissions/MB4-131-native-child-20261212.json": "628e85fc59461ccdd10f8c7b2e14b1fe279c93038c9139a246ef23ff0cfda007",
+      "prog/memory/plans/0067-messagebox-v4/tasks/MB4-131.md": "8b359e36c499b9f5f445ac57bb17a88f3470249b13e9541d773dce5c3956edd5",
+      "prog/memory/plans/0067-messagebox-v4/execution-run/owner-rules.md": "f953a4ac70d23cbfffe2397e2d1d871192e6a35938d00ef96086722fd1ab8fa1",
+      "prog/Makefile": "de111139c1b68fab468f2c9b7f50f5b2d8edd6506e838954b8b17e2fa8df4773",
+      "prog/AGENTS.md": "8238291d5d17f7565f19b4fc86ba0f4ded887d0c81bcf617641dab54ee27c1a6"
+    },
+    "reviewedBeforeApply": {
+      "path": "prog/.cache/messagebox-v4/MB4-131/cap108-20261212/logs/preapply.log",
+      "sha256": "099ca5480b45019736675dd034ac4a9383bd3eb0370a823366ce4b37650dca48",
+      "bytes": 2818
+    },
+    "current": {
+      "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-131-run_5df35875a275-7b05ec15.json": "70bbc6ca79bea121ea3425f307b1942d5c4c06682b6e82f1a2eef9aa3e489169",
+      "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-102-orca-20261212-208bbcd32244.json": "208bbcd32244fda0785c4b2d79d41b6ba953928d17372b9794969f27c60e5436",
+      "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-114-orca-20261205-d44cd223edd4.json": "d44cd223edd41c12270b1e1c51d0b3b4ba9a822274a3938638dd13f30bfa7985",
+      "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-134-community-snapshot-134_001.json": "0a05b24f673738e6e363544c86c87722b2c59c9951ca2b1d9e4cc5b1efc6c802",
+      "prog/.cache/messagebox-v4/MB4-057/operations-20261212/MB4-057-remaining-cells.json": "082941581bad4c8ba8f2c0d6032449208c316eb97ab40eef87c9d0fc9408513f",
+      "prog/.cache/messagebox-v4/MB4-086/dialog-page-20261212/cap-108.json": "74c0aa90f9298784613ce17a7b9d9dbc8c17583a84da1af24462ca721cc1111f",
+      "prog/.cache/messagebox-v4/MB4-086/dialog-page-20261212/go-work/src/community_metadata.go": "8d5f4f0e7680ab062fba0caa0ec2068ed83a44a58c933df324e8a8003eaf3a17",
+      "prog/.cache/messagebox-v4/MB4-086/dialog-page-20261212/go-work/src/dialog_channel_test.go": "f56d720f380661ce16db20adcd5550089bb47fbefccadf28c13d985277b04250",
+      "prog/.cache/messagebox-v4/MB4-086/dialog-page-20261212/native-1.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "prog/.cache/messagebox-v4/MB4-086/dialog-page-20261212/native-1.log": "08c34a2b30a77814427b72704a7371988638d0a6585f24a338f4d659868c303d",
+      "prog/.cache/messagebox-v4/MB4-086/dialog-page-20261212/native.mk": "56ef379aabb762bc64a9cfcfc3f9ee6fa1ae778dfe7bc0719c8770e8c6a0d6ad",
+      "prog/.cache/messagebox-v4/MB4-086/dialog-page-20261212/sdk-input.sha256": "e47e5d8deb0b4a6784977fcd095fee0a78bf046bf64142aad28b5b34660b2455",
+      "prog/apps/api/src/modules/connections/infrastructure/whatsapp-community-observer.ts": "e741698df88baf5fa39eebc16193a97ad8bdb6e682de146e80f65f230b96332e",
+      "prog/apps/api/src/modules/messaging/application/community-dialog-reader.ts": "f5a56b71b48c770e4f1231c5ae5771fd0173c50aa7b326660345dedb9f1dbafe",
+      "prog/apps/api/src/modules/messaging/infrastructure/persistence/community-dialog.query.ts": "2c54a6fe1eb4f5fdb21c36ded115e63593f5b2b1403d43f96314d18ab5382b75",
+      "prog/docker/providers/runtime-compose.yaml": "7f58e15859ca430a1912a63ea112fb62004c1b8003eb9ded5c76a90f07e333c8",
+      "prog/docker/providers/runtime-controller.sh": "b5303cf518d8610f0b518a70429789427ba843741a302a929707e18aa871aa6c",
+      "prog/docker/providers/whatsapp-community/community_gateway.go": "01888e65fddce4eef31b987cd9e08a1dd18d669f767d17cf199d0798cf1ac660",
+      "prog/docker/providers/whatsapp-community/community_membership.go": "0fe3ae55927e2497b754534c09590c332ef5503f38b34114ff519a3482bb36f1",
+      "prog/docker/providers/whatsapp-community/community_source.go": "e42fc42a2620daf32fbe34e0be4dee0da492438fa7358d413f3eadbf18895f4f",
+      "prog/docker/providers/whatsapp-community/gateway.patch": "2d557f60e74021786c8b453c66f9fbc396e428bf522a83c2535e38764ea63e4a",
+      "prog/docker/providers/whatsapp-community/lookup.patch": "49187042feeaac3c7b6e1b16c3f551b580b2393e93c5c948e3e32a3b2494b628",
+      "prog/docker/providers/whatsapp-community/resolve_current.go": "06100cae0719565e17e577dd09510f05431a06b425b6504504dec4f86f81f5b9",
+      "prog/docker/providers/whatsapp-community/verify/community_gateway_test.go": "10a5df8a473ba4ed8d807e92369d4b34d4be3276cbca577e206928c9e68d5049",
+      "prog/docker/providers/whatsapp-community/verify/community_http_test.go": "c6b1eea6001301cec4ce575fb5859891d6ba7c84178e97736b75c8d46be137d2",
+      "prog/docker/providers/whatsapp-community/verify/community_session_test.go": "8e99197ff71e24ecd927a4ea695f8c412a09746abeb45c780d46aa67a2acb222",
+      "prog/docker/providers/whatsapp-community/verify/community_wire_test.go": "5430de6454943ec0f0da1b1b0bdb3268ed30df6f36c28ed94695636230e6001e",
+      "prog/docker/providers/whatsapp-community/verify/inbound_test.go": "cbf52f523a402226eaf48d9fc1858dc423506b6678362f7f1b7c9d073122c840",
+      "prog/docker/providers/whatsapp-community/verify/published.sh": "4862825e40a403027655ecb3f00539cd90a063d8f8268875187ff26a6f4ca334",
+      "prog/docker/providers/whatsapp.Dockerfile": "a229a759e22ba671a210174e80eb85b9c159a0e94df72998b6ed63fc3317c7e1",
+      "prog/packages/contracts/src/messagebox/dialog-embed-api.ts": "4bfef3f7b852b7055ee946cba7f634135cbea4e7ef01ecbf937af432793ead7a",
+      "prog/memory/decisions/0067-messagebox-provider-support.md": "826efbe62046718f158d2906791ee88d1cbf4c63feaefad852248ffad3d00dc5",
+      "prog/memory/plans/0067-messagebox-v4/decision-records/parity-decisions.md": "c85fb6bef15e108877e4064d01846e1378a76c50e6a590dfd90b10f0c88849a3",
+      "prog/memory/plans/0067-messagebox-v4/decision-records/provider-support.md": "bf26ab5ff4f4e8089a25288078176fba055e65bc507935cd2e72614a8856e8e9",
+      "prog/memory/plans/0067-messagebox-v4/tasks/MB4-057.md": "e063643ef8529a1d60bd2982e983c3435167f1ac236724eafcbe66274dea12a6",
+      "prog/memory/plans/0067-messagebox-v4/execution-run/admissions/owner-astra-five-synthetic-20261212.json": "b55e713590fba0d4b1fb7f2ae2672161c3941a85d49cb29cd813743ab0a69f2d",
+      "prog/memory/plans/0067-messagebox-v4/execution-run/admissions/owner-done-local-timing-20261212.json": "08b3247b5a908f0166eadc13dc89eefd953880d7d880979fcc882e0569206dff"
+    },
+    "manifests": [
+      {
+        "path": "prog/.cache/messagebox-v4/MB4-131/cap108-20261212/admission.sha256",
+        "sha256": "3640af146bdd86d255749e9c61088d52ec3b99d97381ec885642e99fae14bde0",
+        "bytes": 5112
+      },
+      {
+        "path": "prog/.cache/messagebox-v4/MB4-131/cap108-20261212/base.sha256",
+        "sha256": "e909debee7fbbbeb5d2ab03d904c73a8e9a8602d9ff8129b9b65979e47e746f2",
+        "bytes": 576
+      },
+      {
+        "path": "prog/.cache/messagebox-v4/MB4-131/cap108-20261212/build-inputs.sha256",
+        "sha256": "d108983060c72d812487b9886de11e53b66881ae304f9b0a536cee0940cf55dd",
+        "bytes": 987
+      },
+      {
+        "path": "prog/.cache/messagebox-v4/MB4-131/cap108-20261212/build-current.sha256",
+        "sha256": "fbe6cc0c206824423f544b3f5c1b1785c6a6a4ea8f9497b1f752dc8978c74038",
+        "bytes": 987
+      },
+      {
+        "path": "prog/.cache/messagebox-v4/MB4-131/cap108-20261212/quality-inputs.sha256",
+        "sha256": "b9d5ef894d1eb433142fa22a73ba43143afb6e306d581b401cdf7d6b82431128",
+        "bytes": 842
+      },
+      {
+        "path": "prog/.cache/messagebox-v4/MB4-131/cap108-20261212/sdk.sha256",
+        "sha256": "ca3a48646de60580da15b5f31de008fc495e4148681e4a595ad33c08be047fad",
+        "bytes": 3003
+      },
+      {
+        "path": "prog/.cache/messagebox-v4/MB4-131/cap108-20261212/stage.sha256",
+        "sha256": "093d23a38222c09e9930a8e55c345314d0f0419793e430b6d22449fa4b36897f",
+        "bytes": 2978
+      },
+      {
+        "path": "prog/.cache/messagebox-v4/MB4-131/cap108-20261212/fixture-inputs.sha256",
+        "sha256": "f9a17c50e76cf3169e1ad5c9c9fdfb76733d04949e2ad0bb13de910478ed09ea",
+        "bytes": 1523
+      },
+      {
+        "path": "prog/.cache/messagebox-v4/MB4-131/cap108-20261212/consumer-inputs.sha256",
+        "sha256": "a40539b5ce78886431857f78d6ed49e657f0fb21a0c425cbfae9473856352b6d",
+        "bytes": 549
+      },
+      {
+        "path": "prog/.cache/messagebox-v4/MB4-131/cap108-20261212/replay-inputs.sha256",
+        "sha256": "ac06a5d4188a436681962a99d029a39d7a9a156fbe447a5bfe219ee959ff3285",
+        "bytes": 529
+      }
+    ]
+  },
+  "verifiedPaths": [
+    {
+      "path": "prog/docker/providers/whatsapp-community/community_channel.go",
+      "before": null,
+      "sha256": "0025b2f9af32eb6ce7fe7f3fcd85b798cfa2d2c0270c45e4b40e1da950520e85"
+    },
+    {
+      "path": "prog/docker/providers/whatsapp-community/community_source.go",
+      "before": "f7cff8410919cc23b1cdcd3b9720e28eb0b0ca523f0e0e3965364f3463ddc031",
+      "sha256": "e42fc42a2620daf32fbe34e0be4dee0da492438fa7358d413f3eadbf18895f4f"
+    },
+    {
+      "path": "prog/docker/providers/whatsapp-community/community_gateway.go",
+      "before": "d0367fb19efac988d388889f847ff7339bbb74242fdf1e3af5439727debf6a69",
+      "sha256": "01888e65fddce4eef31b987cd9e08a1dd18d669f767d17cf199d0798cf1ac660"
+    },
+    {
+      "path": "prog/docker/providers/whatsapp-community/verify/community_channel_test.go",
+      "before": null,
+      "sha256": "0fc7f4f65bb0dfda89c06a95d7482113cae0a80c9654562ba168cc02091f0461"
+    },
+    {
+      "path": "prog/docker/providers/whatsapp-community/verify/community_channel_wire_test.go",
+      "before": null,
+      "sha256": "0042b40a1426a625949ffb850502a234e801fa7f05c6a270264ed4c24c39895e"
+    },
+    {
+      "path": "prog/docker/providers/whatsapp-community/verify/community_wire_test.go",
+      "before": "decfc979b2820b00694de4cf0e6141c913552f22775cb05ff37629f11f5b9a06",
+      "sha256": "5430de6454943ec0f0da1b1b0bdb3268ed30df6f36c28ed94695636230e6001e"
+    },
+    {
+      "path": "prog/docker/providers/whatsapp-community/verify/published.sh",
+      "before": "2207d49141f84a257374fe410e6bfb85db6e91da5f1b159e8b044f4573f5333c",
+      "sha256": "4862825e40a403027655ecb3f00539cd90a063d8f8268875187ff26a6f4ca334"
+    },
+    {
+      "path": "prog/docker/providers/whatsapp.Dockerfile",
+      "before": "193efd1eb157e1bf9936274773c4bf3ff5f760bc86aed29e7c1a6cd9c5d0a7e5",
+      "sha256": "a229a759e22ba671a210174e80eb85b9c159a0e94df72998b6ed63fc3317c7e1"
+    },
+    {
+      "path": "prog/docker/providers/runtime-controller.sh",
+      "before": "ff211c6d2c31ee801e60938fe768b9f53749fe1ea6d7a73cbf5ec5d6ec533a46",
+      "sha256": "b5303cf518d8610f0b518a70429789427ba843741a302a929707e18aa871aa6c"
+    },
+    {
+      "path": "prog/docker/providers/runtime-compose.yaml",
+      "before": "3eda7d55f1a72439bacba1cac2ad882939fa1ee67eb17b6b1e17e84442435586",
+      "sha256": "7f58e15859ca430a1912a63ea112fb62004c1b8003eb9ded5c76a90f07e333c8"
+    }
+  ],
+  "image": {
+    "published": "mb4-102-whatsapp@sha256:7a158f32f8fefcac2254a73f98484f7cf48a355bccc64514b5c817d305608290",
+    "previous": "mb4-102-whatsapp@sha256:e599fbb46826998d978425729cefa9c405326c1d12c655cf8a6501c39f659281",
+    "previousPreserved": true,
+    "previousBinary": {
+      "path": "prog/.cache/messagebox-v4/MB4-131/cap108-20261212/go-work/previous",
+      "sha256": "3594af3f281cfc29fbf8a37a1c36d2987721993e3fa612ff3885d79d30644698",
+      "bytes": 37427939
+    },
+    "binary": {
+      "path": "prog/.cache/messagebox-v4/MB4-131/cap108-20261212/oci1/published",
+      "sha256": "70df09e2893abbe24848de0c69f9af666fb5c147f01a07b17256431f044ecdc5",
+      "bytes": 37444735
+    },
+    "independent": {
+      "path": "prog/.cache/messagebox-v4/MB4-131/cap108-20261212/go-work/independent",
+      "sha256": "70df09e2893abbe24848de0c69f9af666fb5c147f01a07b17256431f044ecdc5",
+      "bytes": 37444735
+    },
+    "builds": [
+      {
+        "archive": {
+          "path": "prog/.cache/messagebox-v4/MB4-131/cap108-20261212/oci1/whatsapp.oci.tar",
+          "sha256": "1e8858a13aaec368cf3567f7e678775f2557ba90891b20ec41ee56baae7a1cf1",
+          "bytes": 19868672
+        },
+        "metadata": {
+          "path": "prog/.cache/messagebox-v4/MB4-131/cap108-20261212/oci1/whatsapp.json",
+          "sha256": "31a4f4c92bf4617ad8b4e24b0134a4a287bda0147d42237124f4bed5a155e969",
+          "bytes": 2406
+        }
+      },
+      {
+        "archive": {
+          "path": "prog/.cache/messagebox-v4/MB4-131/cap108-20261212/oci2/whatsapp.oci.tar",
+          "sha256": "1e8858a13aaec368cf3567f7e678775f2557ba90891b20ec41ee56baae7a1cf1",
+          "bytes": 19868672
+        },
+        "metadata": {
+          "path": "prog/.cache/messagebox-v4/MB4-131/cap108-20261212/oci2/whatsapp.json",
+          "sha256": "5c7f8b38f11c8038b145e77bb3765bfbed267890eb9bb9baf8eb930dc3e83a5d",
+          "bytes": 2406
+        }
+      },
+      {
+        "archive": {
+          "path": "prog/.cache/messagebox-v4/MB4-131/cap108-20261212/oci-published/whatsapp.oci.tar",
+          "sha256": "1e8858a13aaec368cf3567f7e678775f2557ba90891b20ec41ee56baae7a1cf1",
+          "bytes": 19868672
+        },
+        "metadata": {
+          "path": "prog/.cache/messagebox-v4/MB4-131/cap108-20261212/oci-published/whatsapp.json",
+          "sha256": "ebbd5af46541609f9c3cd2d0cda21a6825146d85278b01ed4eb452418d03f2fd",
+          "bytes": 2406
+        }
+      }
+    ],
+    "byteIdentical": true,
+    "offline": true,
+    "controller": {
+      "path": "prog/docker/providers/runtime-controller.sh",
+      "sha256": "b5303cf518d8610f0b518a70429789427ba843741a302a929707e18aa871aa6c",
+      "bytes": 43182
+    },
+    "compose": {
+      "path": "prog/docker/providers/runtime-compose.yaml",
+      "sha256": "7f58e15859ca430a1912a63ea112fb62004c1b8003eb9ded5c76a90f07e333c8",
+      "bytes": 7289
+    },
+    "reproduce": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && cd prog && d=.cache/messagebox-v4/MB4-131/cap108-20261212 && make SHELL=/bin/sh MB4_PROVIDER_NAME_whatsapp=mb4-102-whatsapp:community-131-20261212 MB4_PROVIDER_OUTPUT=\"$PWD/$d/rebuild\" mb4-provider-build-whatsapp && cmp \"$d/rebuild/whatsapp.oci.tar\" \"$d/oci1/whatsapp.oci.tar\"'"
+  },
+  "sdk": {
+    "name": "github.com/polymorfa/hypermeow",
+    "version": "v0.0.0-20260906031440-90f9e4ec2c88",
+    "go": "go1.26.5 linux/amd64",
+    "goImage": "docker.io/library/golang:1.26.5-bookworm@sha256:0d327c83532d3cdeeeebab56ce85962bf09cb89545355b10207c7771b0c3713f",
+    "manifest": {
+      "path": "prog/.cache/messagebox-v4/MB4-131/cap108-20261212/sdk.sha256",
+      "sha256": "ca3a48646de60580da15b5f31de008fc495e4148681e4a595ad33c08be047fad",
+      "bytes": 3003
+    },
+    "verified": true,
+    "baseline": {
+      "path": "prog/.cache/messagebox-v4/MB4-135/whatsapp-v3-01/inputs/whatsapp/INPUTS.sha256",
+      "sha256": "af1101cfa5c21e9bfbc7b8e6782ca08e5e3cbda821be3d7b604779a637bbb2e9",
+      "bytes": 50933
+    }
+  },
+  "source": [
+    "В HyperMeow group.go:604–625,863–878 GetSubGroups(community) читает sub_groups и сохраняет явный GroupLinkTarget.JID с исходным сервером. Резервный id создаёт только @g.us. В тесте один ответ обработан штатным методом. Рабочий шлюз дополнительно проверяет полный IQ, from корня, to при наличии, отсутствие продолжения и повторов, тип и точный JID. У канала запрещены bare id и default_sub_group.",
+    "В proto/waHistorySync/WAWebProtobufsHistorySync.proto идентификатор самой Conversation задан полем ID №1. Поле parentGroupID №37 указывает её родителя. Отдельны isParentGroup №35 и isDefaultSubgroup №36. message.go:994–1005 пропускает уведомления HistorySync только при IsFromMe. Цепочка handleHistorySyncNotificationLoop → DownloadHistorySync → events.HistorySync обрабатывает синтетический сжатый protobuf с идентификатором сообщения и уведомлением. Нужна запись дочернего @newsletter с точным parentGroupID, согласованным с текущим ответом корня. Одного исторического поля недостаточно.",
+    "На текущем клиенте для активного аккаунта требуется своё участие в свежем списке корня по PN/LID. Привязка HistorySync ограничена конкретной эпохой аккаунта, клиента и устройства. При наличии accountLid проверяется его совпадение с LID. Само поле не даёт прав. На момент проверки HyperMeow newsletter.go:241–275 запрашивает подписки своего пользователя без параметра чужого аккаунта и профиль по полному JID с fetch_viewer_metadata=true. Оба ответа должны совпасть по точному ID, заголовку, активному состоянию и роли viewer subscriber, admin либо owner. Guest, профиль без роли, неполные ответы и противоречия блокируют доказательство.",
+    "По message.go:163–166 адресатом сообщения @newsletter является сам чат. Совпадение маршрута проверено с входящей матрицей MB4-102. Входящий конверт не доказывает родство или членство. CAP-018 сохраняет unknown.",
+    "Два чтения ограниченного дерева до 256 детей сравниваются перед выдачей. Связи из HistorySync не объединяются между эпохами. Изменения сеанса, поколения, группы и события newsletter join/leave отзывают старую эпоху. После потери подтверждения нужны новые согласованные данные."
+  ],
+  "commands": [
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && hostname && pwd'",
+      "exitCode": 0,
+      "stdout": [
+        "vladimir-CompName",
+        "/home/vladimir/Documents/MessageBoxV4+"
+      ]
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && d=prog/.cache/messagebox-v4/MB4-131/cap108-20261212 && sha256sum --strict -c \"$d/admission.sha256\"'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-131/cap108-20261212/logs/preapply.log",
+        "sha256": "099ca5480b45019736675dd034ac4a9383bd3eb0370a823366ce4b37650dca48",
+        "bytes": 2818
+      }
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && cd prog && d=.cache/messagebox-v4/MB4-131/cap108-20261212 && make SHELL=/bin/sh -f \"$d/native.mk\" prepare'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-131/cap108-20261212/logs/prepare.log",
+        "sha256": "6bfea8fddcad859c5c135af1127bc7569972f60b8b545b801f349fccdf8511ad",
+        "bytes": 3306
+      }
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && cd prog && d=.cache/messagebox-v4/MB4-131/cap108-20261212 && make SHELL=/bin/sh -f \"$d/native.mk\" compile'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-131/cap108-20261212/logs/compile.log",
+        "sha256": "66d35e47767f18c979139cd5369b2c48e56eec3a4ba8855041f891cdc63b1800",
+        "bytes": 904
+      }
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && cd prog && d=.cache/messagebox-v4/MB4-131/cap108-20261212 && make SHELL=/bin/sh -f \"$d/native.mk\" format build'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-131/cap108-20261212/logs/build.log",
+        "sha256": "def14820f25bd57377879da828a2527bfe8cecfaa6b6321c9b1b9151123522b7",
+        "bytes": 3618
+      }
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && cd prog && d=.cache/messagebox-v4/MB4-131/cap108-20261212 && make SHELL=/bin/sh -f \"$d/native.mk\" OUT=oci1 candidate'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-131/cap108-20261212/logs/oci1.log",
+        "sha256": "8d9da2eb80a966540c82a53f5358bd93749ad2d61957e85932142d867253716d",
+        "bytes": 33553
+      }
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && cd prog && d=.cache/messagebox-v4/MB4-131/cap108-20261212 && make SHELL=/bin/sh -f \"$d/native.mk\" driver'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-131/cap108-20261212/logs/driver.log",
+        "sha256": "29034ce901c8bb9825886825f6300d229b686b8e2076e7a087166cbe8b27f80d",
+        "bytes": 1790
+      }
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && cd prog && d=.cache/messagebox-v4/MB4-131/cap108-20261212 && make SHELL=/bin/sh -f \"$d/native.mk\" OUT=oci1 load'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-131/cap108-20261212/logs/load.log",
+        "sha256": "ab4887e5ab69afb2f93fd3f463a17a59b4b566b976a58cef1ad3416ef8a7c3db",
+        "bytes": 610
+      }
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && cd prog && d=.cache/messagebox-v4/MB4-131/cap108-20261212 && make SHELL=/bin/sh -f \"$d/native.mk\" OUT=oci2 candidate'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-131/cap108-20261212/logs/oci2.log",
+        "sha256": "39e0c65d34af65065dcba56ab54a6eaf9e808b66f6d588b44595befada2657dc",
+        "bytes": 6997
+      }
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && cd prog && d=.cache/messagebox-v4/MB4-131/cap108-20261212 && make SHELL=/bin/sh -f \"$d/native.mk\" vet'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-131/cap108-20261212/logs/vet.log",
+        "sha256": "c280d8addaec0122d45955e6681d0ff9a59a47b30724b1c27503c08962201e43",
+        "bytes": 1075
+      }
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && cd prog && d=.cache/messagebox-v4/MB4-131/cap108-20261212 && make SHELL=/bin/sh -f \"$d/native.mk\" format'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-131/cap108-20261212/logs/format1.log",
+        "sha256": "8d93c70c9162f0a59173124657ad906e4abf2d44fba3b1573a496446980d0861",
+        "bytes": 2347
+      }
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && cd prog && d=.cache/messagebox-v4/MB4-131/cap108-20261212 && make SHELL=/bin/sh -f \"$d/native.mk\" recheck'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-131/cap108-20261212/logs/recheck.log",
+        "sha256": "cf4978cc675da8d109cb3aa41b9eb51b4e0784f2758d5aacc3368c3cee8d7d3c",
+        "bytes": 360
+      }
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && cd prog && d=.cache/messagebox-v4/MB4-131/cap108-20261212 && cmp \"$d/oci1/whatsapp.oci.tar\" \"$d/oci2/whatsapp.oci.tar\"'",
+      "exitCode": 0
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && cd prog && d=.cache/messagebox-v4/MB4-131/cap108-20261212 && flock .cache/messagebox-v4/dashboard-coordinator/builds make SHELL=/bin/sh check'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-131/cap108-20261212/logs/check.log",
+        "sha256": "82893b711c358334dfc962ec95f57d80bf641c76933e64f35bceb8cd5b69a385",
+        "bytes": 1437
+      },
+      "load": [
+        " 18:21:20 up 1 day,  6:03, 12 users,  load average: 9.04, 9.90, 9.41",
+        " 18:22:21 up 1 day,  6:04, 11 users,  load average: 14.90, 11.68, 10.06"
+      ]
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && cd prog && d=.cache/messagebox-v4/MB4-131/cap108-20261212 && flock .cache/messagebox-v4/dashboard-coordinator make SHELL=/bin/sh -f \"$d/native.mk\" verify'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-131/cap108-20261212/logs/verify1.log",
+        "sha256": "6d643cc15ccaa8ba441315ad74f8c4ce5a74a2fdddea0e5996aa9480dfadb415",
+        "bytes": 7579
+      },
+      "load": [
+        " 18:16:11 up 1 day,  5:57,  8 users,  load average: 8.30, 10.58, 9.32",
+        " 18:29:01 up 1 day,  6:10,  7 users,  load average: 8.82, 9.26, 9.43"
+      ]
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && cd prog && d=.cache/messagebox-v4/MB4-131/cap108-20261212 && flock .cache/messagebox-v4/dashboard-coordinator make SHELL=/bin/sh -f \"$d/native.mk\" RUN=c131a window'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-131/cap108-20261212/logs/window1.log",
+        "sha256": "e67c691e8f0e90fd52c843bf334a9446997e4bdf8dc637d3512c27e30373d7ca",
+        "bytes": 2107
+      },
+      "load": [
+        " 18:26:00 up 1 day,  6:07,  8 users,  load average: 10.29, 10.24, 9.77",
+        " 18:34:04 up 1 day,  6:15,  6 users,  load average: 7.05, 7.93, 8.81"
+      ]
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && cd prog && d=.cache/messagebox-v4/MB4-131/cap108-20261212 && git apply --check --whitespace=error \"$d/review/mb4-131.patch\"'",
+      "exitCode": 0
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && cd prog && d=.cache/messagebox-v4/MB4-131/cap108-20261212 && git apply --whitespace=error \"$d/review/mb4-131.patch\" && sha256sum --strict -c \"$d/review/candidate.sha256\"'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-131/cap108-20261212/logs/apply.log",
+        "sha256": "ffe9624d96cead91ee392133a62b960b602e0ec417ebb1236f0cf63bf304d695",
+        "bytes": 589
+      }
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && cd prog && d=.cache/messagebox-v4/MB4-131/cap108-20261212 && make SHELL=/bin/sh -f \"$d/native.mk\" inspect'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-131/cap108-20261212/logs/inspect.log",
+        "sha256": "be26b6d5bfdfe7fbd4e2e3a2547aea48117486c5d2c0a168b790beda7f7375af",
+        "bytes": 89
+      }
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && cd prog && d=.cache/messagebox-v4/MB4-131/cap108-20261212 && make SHELL=/bin/sh MB4_PROVIDER_NAME_whatsapp=mb4-102-whatsapp:community-131-20261212 MB4_PROVIDER_OUTPUT=\"$PWD/$d/oci-published\" mb4-provider-build-whatsapp && cmp \"$d/oci-published/whatsapp.oci.tar\" \"$d/oci1/whatsapp.oci.tar\"'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-131/cap108-20261212/logs/oci-published.log",
+        "sha256": "462355d4594cc1b340b529151d6dd7439d1050b57f5be5df114afc0a5ecea295",
+        "bytes": 6283
+      }
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && cd prog && d=.cache/messagebox-v4/MB4-131/cap108-20261212 && flock .cache/messagebox-v4/dashboard-coordinator make SHELL=/bin/sh MB4_WHATSAPP_VERIFY_OUTPUT=\"$PWD/$d\" mb4-whatsapp-community-verify'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-131/cap108-20261212/logs/published.log",
+        "sha256": "fa6f329b24e5bfb1ef7a4dfb107606e0c1d0283608d23516c6966781acc4008c",
+        "bytes": 17838
+      },
+      "load": [
+        " 18:34:18 up 1 day,  6:16,  7 users,  load average: 7.53, 7.98, 8.81",
+        " 18:38:29 up 1 day,  6:20,  6 users,  load average: 7.01, 8.68, 9.03"
+      ]
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && cd prog && d=.cache/messagebox-v4/MB4-131/cap108-20261212 && make SHELL=/bin/sh -f \"$d/handoff.mk\" TASK_ID=MB4-131 RUN_ID=cap108-replay-20261212 fixture'",
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-131/cap108-20261212/logs/replay.log",
+        "sha256": "fc38f3f423cd9f5d9d4be0d2957043d8fb1cae60270ce930a76e7d020c7b5247",
+        "bytes": 6171
+      }
+    }
+  ],
+  "windowSteps": {
+    "profile": {
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-131/cap108-20261212/logs/profile-c131a.log",
+        "sha256": "47397d5535778d04ba52afc589fb83bcb935c483849998a0bc61725c1198a77d",
+        "bytes": 16856
+      },
+      "load": [
+        " 18:32:58 up 1 day,  6:14,  6 users,  load average: 6.67, 8.04, 8.90",
+        " 18:33:17 up 1 day,  6:15,  5 users,  load average: 6.75, 7.97, 8.86"
+      ],
+      "childCommand": "make --no-print-directory SHELL=/bin/sh -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-131/cap108-20261212/native.mk RUN=c131a profile",
+      "replay": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && cd prog && d=.cache/messagebox-v4/MB4-131/cap108-20261212 && flock .cache/messagebox-v4/dashboard-coordinator make SHELL=/bin/sh -f \"$d/native.mk\" RUN=c131a profile'"
+    },
+    "incoming": {
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-131/cap108-20261212/logs/incoming-c131a.log",
+        "sha256": "59a58d1b3de5fe4b6e7a4442ee76daab7f3b66cb2d6988af4d077522d9c637ce",
+        "bytes": 2998
+      },
+      "load": [
+        " 18:33:17 up 1 day,  6:15,  5 users,  load average: 6.75, 7.97, 8.86",
+        " 18:33:24 up 1 day,  6:15,  5 users,  load average: 6.93, 7.98, 8.86"
+      ],
+      "childCommand": "make --no-print-directory SHELL=/bin/sh -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-131/cap108-20261212/native.mk RUN=c131a incoming",
+      "replay": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && cd prog && d=.cache/messagebox-v4/MB4-131/cap108-20261212 && flock .cache/messagebox-v4/dashboard-coordinator make SHELL=/bin/sh -f \"$d/native.mk\" RUN=c131a incoming'"
+    },
+    "regression": {
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-131/cap108-20261212/logs/regression-c131a.log",
+        "sha256": "f7c529d7449bf5ab8846b7b599576a276c6c84619d816a2353f023e623743a7a",
+        "bytes": 20600
+      },
+      "load": [
+        " 18:33:24 up 1 day,  6:15,  5 users,  load average: 6.93, 7.98, 8.86",
+        " 18:33:43 up 1 day,  6:15,  5 users,  load average: 7.64, 8.11, 8.89"
+      ],
+      "childCommand": "make --no-print-directory SHELL=/bin/sh -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-131/cap108-20261212/native.mk RUN=c131a regression",
+      "replay": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && cd prog && d=.cache/messagebox-v4/MB4-131/cap108-20261212 && flock .cache/messagebox-v4/dashboard-coordinator make SHELL=/bin/sh -f \"$d/native.mk\" RUN=c131a regression'"
+    },
+    "probe": {
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-131/cap108-20261212/logs/probe-c131a.log",
+        "sha256": "cfdba65f678933c60e6d42704ec7023ccf627d49ab75cae77917a2fcc48be690",
+        "bytes": 4656
+      },
+      "load": [
+        " 18:33:43 up 1 day,  6:15,  5 users,  load average: 7.64, 8.11, 8.89",
+        " 18:34:04 up 1 day,  6:15,  6 users,  load average: 7.05, 7.93, 8.81"
+      ],
+      "childCommand": "make --no-print-directory SHELL=/bin/sh -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-131/cap108-20261212/native.mk RUN=c131a probe",
+      "replay": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && cd prog && d=.cache/messagebox-v4/MB4-131/cap108-20261212 && flock .cache/messagebox-v4/dashboard-coordinator make SHELL=/bin/sh -f \"$d/native.mk\" RUN=c131a probe'"
+    }
+  },
+  "verification": {
+    "verify1": {
+      "topLevel": 4,
+      "subtests": 38,
+      "skipped": 0,
+      "passed": [
+        "TestCommunityWireChannelSource",
+        "TestCommunityWireChannelOrigin",
+        "TestCommunityWireChannelOrigin/wrong-parent",
+        "TestCommunityWireChannelOrigin/other-channel",
+        "TestCommunityWireChannelOrigin/duplicate",
+        "TestCommunityWireChannelOrigin/partial",
+        "TestCommunityWireChannelOrigin/terminated",
+        "TestCommunityWireChannelOrigin/suspended",
+        "TestCommunityWireChannelOrigin/foreign-lid",
+        "TestCommunityWireChannelOrigin/group",
+        "TestCommunityWireChannelOrigin/no-parent",
+        "TestCommunityWireChannelOrigin/default",
+        "TestCommunityWireChannelOrigin/new-jid",
+        "TestCommunityWireChannelOrigin/missing-account",
+        "TestCommunityWireChannelMembership",
+        "TestCommunityWireChannelMembership/wrong-target",
+        "TestCommunityWireChannelMembership/moved",
+        "TestCommunityWireChannelMembership/missing-issuer",
+        "TestCommunityWireChannelMembership/foreign-recipient",
+        "TestCommunityWireChannelMembership/default",
+        "TestCommunityWireChannelMembership/ambiguous",
+        "TestCommunityWireChannelMembership/duplicate",
+        "TestCommunityWireChannelMembership/absent",
+        "TestCommunityWireChannelMembership/other-subscription",
+        "TestCommunityWireChannelMembership/duplicate-subscription",
+        "TestCommunityWireChannelMembership/no-role",
+        "TestCommunityWireChannelMembership/mid-revoke",
+        "TestCommunityWireChannelMembership/guest",
+        "TestCommunityWireChannelMembership/invalid-role",
+        "TestCommunityWireChannelMembership/admin-mismatch",
+        "TestCommunityWireChannelMembership/suspended",
+        "TestCommunityWireChannelMembership/other-profile",
+        "TestCommunityWireChannelMembership/other-name",
+        "TestCommunityWireChannelMembership/invite",
+        "TestCommunityWireChannelMembership/partial",
+        "TestCommunityWireChannelMembership/null",
+        "TestCommunityWireChannelRevoke",
+        "TestCommunityWireChannelRevoke/leave",
+        "TestCommunityWireChannelRevoke/join",
+        "TestCommunityWireChannelRevoke/session",
+        "TestCommunityWireChannelRevoke/generation",
+        "TestCommunityWireChannelRevoke/group"
+      ],
+      "evidence": {
+        "path": "prog/.cache/messagebox-v4/MB4-131/cap108-20261212/logs/verify1.log",
+        "sha256": "6d643cc15ccaa8ba441315ad74f8c4ce5a74a2fdddea0e5996aa9480dfadb415",
+        "bytes": 7579
+      }
+    },
+    "regression-c131a": {
+      "topLevel": 34,
+      "subtests": 95,
+      "skipped": 0,
+      "passed": [
+        "TestDynamicOwnershipAndForeignTokens",
+        "TestProviderReceiptAndHistoryNormalization",
+        "TestProviderOrdinaryMessagesRemainNormalized",
+        "TestProviderOrdinaryMessagesRemainNormalized/s.whatsapp.net/live/inbound",
+        "TestProviderOrdinaryMessagesRemainNormalized/s.whatsapp.net/live/outbound",
+        "TestProviderOrdinaryMessagesRemainNormalized/s.whatsapp.net/history/inbound",
+        "TestProviderOrdinaryMessagesRemainNormalized/s.whatsapp.net/history/outbound",
+        "TestProviderOrdinaryMessagesRemainNormalized/lid/live/inbound",
+        "TestProviderOrdinaryMessagesRemainNormalized/lid/live/outbound",
+        "TestProviderOrdinaryMessagesRemainNormalized/lid/history/inbound",
+        "TestProviderOrdinaryMessagesRemainNormalized/lid/history/outbound",
+        "TestProviderOrdinaryMessagesRemainNormalized/g.us/live/inbound",
+        "TestProviderOrdinaryMessagesRemainNormalized/g.us/live/outbound",
+        "TestProviderOrdinaryMessagesRemainNormalized/g.us/history/inbound",
+        "TestProviderOrdinaryMessagesRemainNormalized/g.us/history/outbound",
+        "TestProviderOrdinaryMessagesRemainNormalized/unsupported_personal_message",
+        "TestCallHookPinnedAndFailClosed",
+        "TestCommunityWireLifecycle",
+        "TestCommunityWireFailClosed",
+        "TestCommunityWireFailClosed/partial",
+        "TestCommunityWireFailClosed/cursor",
+        "TestCommunityWireFailClosed/bytes",
+        "TestCommunityWireFailClosed/duplicate",
+        "TestCommunityWireFailClosed/oversized",
+        "TestCommunityWireFailClosed/unknown",
+        "TestCommunityWireFailClosed/root-unknown",
+        "TestCommunityWireFailClosed/pending",
+        "TestCommunityWireFailClosed/wrong-parent",
+        "TestCommunityWireFailClosed/missing-parent",
+        "TestCommunityWireFailClosed/not-found",
+        "TestCommunityWireFailClosed/ordinary",
+        "TestCommunityWireFailClosed/foreign-issuer",
+        "TestCommunityWireFailClosed/moving",
+        "TestCommunityWireFailClosed/mid-revoke",
+        "TestCommunityWireFailClosed/short-roster",
+        "TestCommunityWireFailClosed/partial-group",
+        "TestCommunityWireFailClosed/conflicting-self",
+        "TestCommunityWireAdmission",
+        "TestHierarchyRootResolutionAndUnknownMembership",
+        "TestHierarchyRootResolutionAndUnknownMembership/parent",
+        "TestHierarchyRootResolutionAndUnknownMembership/linked",
+        "TestHierarchyRootResolutionAndUnknownMembership/ordinary",
+        "TestHierarchyRejectsInvalidPartialAndStale",
+        "TestHierarchyRejectsInvalidPartialAndStale/invalid",
+        "TestHierarchyRejectsInvalidPartialAndStale/unverified-parent",
+        "TestHierarchyRejectsInvalidPartialAndStale/error",
+        "TestHierarchyRejectsInvalidPartialAndStale/stale",
+        "TestHierarchyRejectsInvalidPartialAndStale/timeout",
+        "TestHierarchyRejectsInvalidPartialAndStale/too-many",
+        "TestHierarchyRejectsInvalidPartialAndStale/duplicate",
+        "TestHierarchyEndpointAuthGenerationFenceAndNoEvents",
+        "TestHierarchyConfirmedChildrenAndSafeFields",
+        "TestHierarchyRejectsMalformedChildren",
+        "TestHierarchyRejectsMalformedChildren/self",
+        "TestHierarchyRejectsMalformedChildren/duplicate",
+        "TestHierarchyRejectsMalformedChildren/invalid-id",
+        "TestHierarchyRejectsMalformedChildren/empty-title",
+        "TestHierarchyRejectsMalformedChildren/oversized-title",
+        "TestHierarchyRejectsMalformedChildren/nil",
+        "TestHierarchyGenerationPersistsAndAccountsAreIndependent",
+        "TestHierarchyInFlightBlocksSameAccountOnly",
+        "TestHierarchyStorageWaitHonorsRequestDeadlineWithoutAccountLock",
+        "TestHierarchyRequestedAccessRequiresMatchingSelfPNOrLID",
+        "TestHierarchyRequestedAccessRequiresMatchingSelfPNOrLID/pn-jid",
+        "TestHierarchyRequestedAccessRequiresMatchingSelfPNOrLID/pn-field",
+        "TestHierarchyRequestedAccessRequiresMatchingSelfPNOrLID/lid-jid",
+        "TestHierarchyRequestedAccessRequiresMatchingSelfPNOrLID/lid-field",
+        "TestHierarchyRequestedAccessRequiresMatchingSelfPNOrLID/other",
+        "TestHierarchyRequestedAccessRequiresMatchingSelfPNOrLID/empty-self",
+        "TestHierarchyRequestedAccessRequiresMatchingSelfPNOrLID/pending",
+        "TestHierarchyRequestedAccessRequiresMatchingSelfPNOrLID/error",
+        "TestHierarchyRequestedAccessRequiresMatchingSelfPNOrLID/root-only",
+        "TestCommunityWireLateResponse",
+        "TestCommunityWireLateResponse/group-event",
+        "TestCommunityWireLateResponse/account-generation",
+        "TestCommunityWireLateResponse/sdk-epoch",
+        "TestCommunityWireRestart",
+        "TestCommunityWireStorageFence",
+        "TestIncomingMediaKindsAndDirections",
+        "TestIncomingMediaKindsAndDirections/documentlivepeer",
+        "TestIncomingMediaKindsAndDirections/documentliveown",
+        "TestIncomingMediaKindsAndDirections/documenthistorypeer",
+        "TestIncomingMediaKindsAndDirections/documenthistoryown",
+        "TestIncomingMediaKindsAndDirections/voicelivepeer",
+        "TestIncomingMediaKindsAndDirections/voiceliveown",
+        "TestIncomingMediaKindsAndDirections/voicehistorypeer",
+        "TestIncomingMediaKindsAndDirections/voicehistoryown",
+        "TestIncomingMediaKindsAndDirections/imagelivepeer",
+        "TestIncomingMediaKindsAndDirections/imageliveown",
+        "TestIncomingMediaKindsAndDirections/imagehistorypeer",
+        "TestIncomingMediaKindsAndDirections/imagehistoryown",
+        "TestIncomingMediaKindsAndDirections/videolivepeer",
+        "TestIncomingMediaKindsAndDirections/videoliveown",
+        "TestIncomingMediaKindsAndDirections/videohistorypeer",
+        "TestIncomingMediaKindsAndDirections/videohistoryown",
+        "TestIncomingMediaKindsAndDirections/audiolivepeer",
+        "TestIncomingMediaKindsAndDirections/audioliveown",
+        "TestIncomingMediaKindsAndDirections/audiohistorypeer",
+        "TestIncomingMediaKindsAndDirections/audiohistoryown",
+        "TestIncomingMediaKindsAndDirections/stickerlivepeer",
+        "TestIncomingMediaKindsAndDirections/stickerliveown",
+        "TestIncomingMediaKindsAndDirections/stickerhistorypeer",
+        "TestIncomingMediaKindsAndDirections/stickerhistoryown",
+        "TestWhatsAppOutboundIdentity",
+        "TestWhatsAppOutboundIdentity/history",
+        "TestWhatsAppOutboundIdentity/live",
+        "TestDialogCommunity",
+        "TestDialogCommunity/announcements",
+        "TestDialogCommunity/foreign",
+        "TestDialogCommunity/phone",
+        "TestDialogCommunity/newsletter",
+        "TestGroupMetadataAsyncOrderIdentityAndCooldown",
+        "TestGroupMetadataFailureHistoryAndSessionIsolation",
+        "TestGroupMetadataFailureHistoryAndSessionIsolation/failure",
+        "TestGroupMetadataFailureHistoryAndSessionIsolation/invalid",
+        "TestGroupMetadataFailureHistoryAndSessionIsolation/invalid-nul",
+        "TestGroupMetadataFailureHistoryAndSessionIsolation/stale",
+        "TestGroupMetadataFailureHistoryAndSessionIsolation/account-stale",
+        "TestGroupMetadataFailureHistoryAndSessionIsolation/history",
+        "TestGroupMetadataQueueBounds",
+        "TestGroupMetadataEndpointAuthorizationAndIsolation",
+        "TestGroupMetadataTimeoutAndCacheLimit",
+        "TestInboundConversationAndAuthor",
+        "TestPrivateUnixListenerPreservesRegularFiles",
+        "TestTerminalRecoveryDurableAcrossRestart",
+        "TestRecoveryDisablesProviderReconnect",
+        "TestStaleTerminalEventCannotRevokeCurrentClient",
+        "TestAuthenticationAndAccountBinding",
+        "TestVerifiedAliasRevokeMatchesExistingRawIdentity"
+      ],
+      "evidence": {
+        "path": "prog/.cache/messagebox-v4/MB4-131/cap108-20261212/logs/regression-c131a.log",
+        "sha256": "f7c529d7449bf5ab8846b7b599576a276c6c84619d816a2353f023e623743a7a",
+        "bytes": 20600
+      }
+    },
+    "published": {
+      "topLevel": 22,
+      "subtests": 84,
+      "skipped": 0,
+      "passed": [
+        "TestCommunityWireChannelSource",
+        "TestCommunityWireChannelOrigin",
+        "TestCommunityWireChannelOrigin/wrong-parent",
+        "TestCommunityWireChannelOrigin/other-channel",
+        "TestCommunityWireChannelOrigin/duplicate",
+        "TestCommunityWireChannelOrigin/partial",
+        "TestCommunityWireChannelOrigin/terminated",
+        "TestCommunityWireChannelOrigin/suspended",
+        "TestCommunityWireChannelOrigin/foreign-lid",
+        "TestCommunityWireChannelOrigin/group",
+        "TestCommunityWireChannelOrigin/no-parent",
+        "TestCommunityWireChannelOrigin/default",
+        "TestCommunityWireChannelOrigin/new-jid",
+        "TestCommunityWireChannelOrigin/missing-account",
+        "TestCommunityWireChannelMembership",
+        "TestCommunityWireChannelMembership/wrong-target",
+        "TestCommunityWireChannelMembership/moved",
+        "TestCommunityWireChannelMembership/missing-issuer",
+        "TestCommunityWireChannelMembership/foreign-recipient",
+        "TestCommunityWireChannelMembership/default",
+        "TestCommunityWireChannelMembership/ambiguous",
+        "TestCommunityWireChannelMembership/duplicate",
+        "TestCommunityWireChannelMembership/absent",
+        "TestCommunityWireChannelMembership/other-subscription",
+        "TestCommunityWireChannelMembership/duplicate-subscription",
+        "TestCommunityWireChannelMembership/no-role",
+        "TestCommunityWireChannelMembership/mid-revoke",
+        "TestCommunityWireChannelMembership/guest",
+        "TestCommunityWireChannelMembership/invalid-role",
+        "TestCommunityWireChannelMembership/admin-mismatch",
+        "TestCommunityWireChannelMembership/suspended",
+        "TestCommunityWireChannelMembership/other-profile",
+        "TestCommunityWireChannelMembership/other-name",
+        "TestCommunityWireChannelMembership/invite",
+        "TestCommunityWireChannelMembership/partial",
+        "TestCommunityWireChannelMembership/null",
+        "TestCommunityWireChannelRevoke",
+        "TestCommunityWireChannelRevoke/leave",
+        "TestCommunityWireChannelRevoke/join",
+        "TestCommunityWireChannelRevoke/session",
+        "TestCommunityWireChannelRevoke/generation",
+        "TestCommunityWireChannelRevoke/group",
+        "TestCommunityWireLifecycle",
+        "TestCommunityWireFailClosed",
+        "TestCommunityWireFailClosed/partial",
+        "TestCommunityWireFailClosed/cursor",
+        "TestCommunityWireFailClosed/bytes",
+        "TestCommunityWireFailClosed/duplicate",
+        "TestCommunityWireFailClosed/oversized",
+        "TestCommunityWireFailClosed/unknown",
+        "TestCommunityWireFailClosed/root-unknown",
+        "TestCommunityWireFailClosed/pending",
+        "TestCommunityWireFailClosed/wrong-parent",
+        "TestCommunityWireFailClosed/missing-parent",
+        "TestCommunityWireFailClosed/not-found",
+        "TestCommunityWireFailClosed/ordinary",
+        "TestCommunityWireFailClosed/foreign-issuer",
+        "TestCommunityWireFailClosed/moving",
+        "TestCommunityWireFailClosed/mid-revoke",
+        "TestCommunityWireFailClosed/short-roster",
+        "TestCommunityWireFailClosed/partial-group",
+        "TestCommunityWireFailClosed/conflicting-self",
+        "TestCommunityWireAdmission",
+        "TestHierarchyRootResolutionAndUnknownMembership",
+        "TestHierarchyRootResolutionAndUnknownMembership/parent",
+        "TestHierarchyRootResolutionAndUnknownMembership/linked",
+        "TestHierarchyRootResolutionAndUnknownMembership/ordinary",
+        "TestHierarchyRejectsInvalidPartialAndStale",
+        "TestHierarchyRejectsInvalidPartialAndStale/invalid",
+        "TestHierarchyRejectsInvalidPartialAndStale/unverified-parent",
+        "TestHierarchyRejectsInvalidPartialAndStale/error",
+        "TestHierarchyRejectsInvalidPartialAndStale/stale",
+        "TestHierarchyRejectsInvalidPartialAndStale/timeout",
+        "TestHierarchyRejectsInvalidPartialAndStale/too-many",
+        "TestHierarchyRejectsInvalidPartialAndStale/duplicate",
+        "TestHierarchyEndpointAuthGenerationFenceAndNoEvents",
+        "TestHierarchyConfirmedChildrenAndSafeFields",
+        "TestHierarchyRejectsMalformedChildren",
+        "TestHierarchyRejectsMalformedChildren/self",
+        "TestHierarchyRejectsMalformedChildren/duplicate",
+        "TestHierarchyRejectsMalformedChildren/invalid-id",
+        "TestHierarchyRejectsMalformedChildren/empty-title",
+        "TestHierarchyRejectsMalformedChildren/oversized-title",
+        "TestHierarchyRejectsMalformedChildren/nil",
+        "TestHierarchyGenerationPersistsAndAccountsAreIndependent",
+        "TestHierarchyInFlightBlocksSameAccountOnly",
+        "TestHierarchyStorageWaitHonorsRequestDeadlineWithoutAccountLock",
+        "TestHierarchyRequestedAccessRequiresMatchingSelfPNOrLID",
+        "TestHierarchyRequestedAccessRequiresMatchingSelfPNOrLID/pn-jid",
+        "TestHierarchyRequestedAccessRequiresMatchingSelfPNOrLID/pn-field",
+        "TestHierarchyRequestedAccessRequiresMatchingSelfPNOrLID/lid-jid",
+        "TestHierarchyRequestedAccessRequiresMatchingSelfPNOrLID/lid-field",
+        "TestHierarchyRequestedAccessRequiresMatchingSelfPNOrLID/other",
+        "TestHierarchyRequestedAccessRequiresMatchingSelfPNOrLID/empty-self",
+        "TestHierarchyRequestedAccessRequiresMatchingSelfPNOrLID/pending",
+        "TestHierarchyRequestedAccessRequiresMatchingSelfPNOrLID/error",
+        "TestHierarchyRequestedAccessRequiresMatchingSelfPNOrLID/root-only",
+        "TestCommunityWireLateResponse",
+        "TestCommunityWireLateResponse/group-event",
+        "TestCommunityWireLateResponse/account-generation",
+        "TestCommunityWireLateResponse/sdk-epoch",
+        "TestCommunityWireRestart",
+        "TestCommunityWireStorageFence",
+        "TestInboundConversationAndAuthor",
+        "TestPrivateUnixListenerPreservesRegularFiles",
+        "TestAuthenticationAndAccountBinding"
+      ],
+      "evidence": {
+        "path": "prog/.cache/messagebox-v4/MB4-131/cap108-20261212/logs/published.log",
+        "sha256": "fa6f329b24e5bfb1ef7a4dfb107606e0c1d0283608d23516c6966781acc4008c",
+        "bytes": 17838
+      }
+    }
+  },
+  "controller": {
+    "initial": {
+      "uid": "65532:65532",
+      "id": "76ea74c0571d6dd1c24c925d43da041b41c95e1759862bcd3d5bb85a9a84e000",
+      "mode": "none",
+      "caps": [
+        "ALL"
+      ],
+      "health": "healthy",
+      "image": "mb4-102-whatsapp@sha256:7a158f32f8fefcac2254a73f98484f7cf48a355bccc64514b5c817d305608290",
+      "mounts": [
+        {
+          "destination": "/api",
+          "rw": true,
+          "volume": "mb4-102-local-wac131a_api"
+        },
+        {
+          "destination": "/run/secrets/whatsapp-bindings.json",
+          "rw": false,
+          "volume": null
+        },
+        {
+          "destination": "/state",
+          "rw": true,
+          "volume": "mb4-102-local-wac131a_state"
+        }
+      ]
+    },
+    "recreated": {
+      "uid": "65532:65532",
+      "id": "d81ac975b2c3f4f8600788ec33b65dd0f5a49e9936ffdc54bdae753b663bc590",
+      "mode": "none",
+      "caps": [
+        "ALL"
+      ],
+      "health": "healthy",
+      "image": "mb4-102-whatsapp@sha256:7a158f32f8fefcac2254a73f98484f7cf48a355bccc64514b5c817d305608290",
+      "mounts": [
+        {
+          "destination": "/api",
+          "rw": true,
+          "volume": "mb4-102-local-wac131a_api"
+        },
+        {
+          "destination": "/run/secrets/whatsapp-bindings.json",
+          "rw": false,
+          "volume": null
+        },
+        {
+          "destination": "/state",
+          "rw": true,
+          "volume": "mb4-102-local-wac131a_state"
+        }
+      ]
+    },
+    "ownership": {
+      "path": "prog/.cache/messagebox-v4/MB4-131/cap108-20261212/wa-profile-c131a/owner.log",
+      "sha256": "a6f9cabbd05ac4e76b91c2c03dbd412ab096cd5d69eb6103e86d84a311361605",
+      "bytes": 191
+    },
+    "denied": {
+      "path": "prog/.cache/messagebox-v4/MB4-131/cap108-20261212/wa-profile-c131a/denied.log",
+      "sha256": "e2c8c095fb29b805035578582119f332620235123dfce0fde6c46abdd5b34c22",
+      "bytes": 19
+    },
+    "busy": {
+      "path": "prog/.cache/messagebox-v4/MB4-131/cap108-20261212/wa-profile-c131a/busy.log",
+      "sha256": "b26618970e4e70d5223ae1d409f361547b95b477f7df205c1ffa3c4f196bbde6",
+      "bytes": 560
+    },
+    "recovery": {
+      "path": "prog/.cache/messagebox-v4/MB4-131/cap108-20261212/wa-profile-c131a/recovery.log",
+      "sha256": "a6f9cabbd05ac4e76b91c2c03dbd412ab096cd5d69eb6103e86d84a311361605",
+      "bytes": 191
+    },
+    "cleanup": {
+      "path": "prog/.cache/messagebox-v4/MB4-131/cap108-20261212/wa-profile-c131a/remaining",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  },
+  "selfReview": {
+    "status": "PASS",
+    "author": "исполнитель MB4-131",
+    "diff": {
+      "path": "prog/.cache/messagebox-v4/MB4-131/cap108-20261212/review/scope.diff",
+      "sha256": "b996f55209a9ae04e9df268c0f4e543e0ae92e4d8bdba6ea15563e1611d36b51",
+      "bytes": 34859
+    },
+    "patch": {
+      "path": "prog/.cache/messagebox-v4/MB4-131/cap108-20261212/review/mb4-131.patch",
+      "sha256": "746885cdba6ac5dbbce2e384e6a88df6ced2de42ebf11448e156b3b863516b42",
+      "bytes": 31147
+    },
+    "manifest": {
+      "path": "prog/.cache/messagebox-v4/MB4-131/cap108-20261212/review/candidate.sha256",
+      "sha256": "3916b7400ead12b0a3dd4a6a6591584ab8ebe038b9575548cc90ffeff16097d7",
+      "bytes": 1209
+    },
+    "reviewed": [
+      "Точное совпадение текущих файлов с проверенным кандидатом, проверка области записи и входов перед применением.",
+      "Проверка двух направлений связи, привязки текущего пользователя, номера поколения и запрета повторного использования после смены эпохи.",
+      "Самостоятельная рассылка без родителя может соседствовать с подтверждённым дочерним каналом. В проверку добавлен этот случай.",
+      "Штатные сообщения MB4-102 и групповой путь остались отдельными проверками. Нет изменений D08, API, БД или архивных входов."
+    ],
+    "secondReview": false
+  },
+  "parallelWork": {
+    "makefileDelta": {
+      "path": "prog/.cache/messagebox-v4/MB4-131/cap108-20261212/parallel-Makefile.diff",
+      "sha256": "1afacb43a63a76d5d895367350100903e3146b257338d288b252c4f9f3a6cf96",
+      "bytes": 1025
+    },
+    "owner": "MB4-101",
+    "assessment": "Параллельное добавление целей обслуживания сохранило весь исходный префикс Makefile. Снимок для сборки обновлён. Исходные цели сборки WhatsApp и check не изменились. Чужие контейнеры, упомянутые в предупреждении Compose, не затрагивались."
+  },
+  "diagnostics": [
+    "Для поиска символов использован grep после отсутствия rg (127). Каталог артефактов MB4-131 создан заново внутри prog/.cache. Предыдущие решения прочитаны по неизменным адресам в execution-run/results.",
+    "Общий реестр, память и очередь ведёт координатор. Владелец позднее проверяет live."
+  ],
+  "artifacts": [
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-131/cap108-20261212/native.mk",
+      "sha256": "1bcb3bd78f53e9b02df9ce3dbea113964aadb0bd962bf1fea933b872e88643f0",
+      "bytes": 8339
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-131/cap108-20261212/go.mk",
+      "sha256": "f49f7b353d152c09237ecfa57233e9e6f497810c0bf4fa55f465629c64b04209",
+      "bytes": 876
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-131/cap108-20261212/handoff.mk",
+      "sha256": "4b68c4bf5552f94c46ef726712399b469afe7408c73ab15b6b21a0a587627493",
+      "bytes": 1749
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-131/cap108-20261212/inputs/record.py",
+      "sha256": "8cc2a64557b52b8b95635cd534eac7cbbbce86ce6b03aba494a975b3bb880f5e",
+      "bytes": 26531
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-131/cap108-20261212/inputs/channel_driver_test.go",
+      "sha256": "a5e0c2d8850974e0c88ffad817779c73bccabef4c0157ad26c5d96cbd9cf168b",
+      "bytes": 819
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-131/cap108-20261212/inputs/channel-probe.py",
+      "sha256": "5ca5ddd9d661e8a8544b6efe2b412cbf1b4657841798e9f139ab8444f5814a81",
+      "bytes": 3221
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-131/cap108-20261212/inputs/wa-probe.py",
+      "sha256": "188e5884a9f0d862d9b0ea4f44095231a2b1c4365eb2fbe12ad9ccc055a8e8bd",
+      "bytes": 2094
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-131/cap108-20261212/inputs/wa-profile.sh",
+      "sha256": "0f482d69c588ca09f0c32bdfdf0fed9610816766c8ccd5ebd753a0c4ca42b054",
+      "bytes": 3756
+    }
+  ],
+  "git": {
+    "head": "650b7b3c1634d75040f141d16178dd0c9e25e6ac",
+    "commit": false,
+    "push": false,
+    "restore": false
+  },
+  "record": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && cd prog && d=.cache/messagebox-v4/MB4-131/cap108-20261212 && make SHELL=/bin/sh -f \"$d/native.mk\" receipt'",
+  "receiptPath": "prog/.cache/messagebox-v4/MB4-131/cap108-20261212/receipt.json",
+  "deployment": false,
+  "production": false,
+  "externalConnections": false,
+  "handoff": {
+    "path": "prog/.cache/messagebox-v4/MB4-131/cap108-20261212/handoff.json",
+    "sha256": "31acafe64acc2e4f796d9a683ff72f076b05d64413cf3fc8741a1752d79da6d6",
+    "bytes": 21994
+  }
+}

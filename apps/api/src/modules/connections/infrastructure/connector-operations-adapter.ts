@@ -6,7 +6,12 @@ import {
   MessageBoxUuid,
 } from '@app/contracts';
 import { z } from 'zod';
-import type { AuditAccountLogReadQuery, AuditReadTuple } from '#modules/audit';
+import {
+  AuditAccountLogReadPort,
+  type AuditAccountLogReadQuery,
+  type AuditReadTuple,
+} from '#modules/audit';
+import { AppConfig } from '#platform/config/app-config';
 import type { TransactionScope } from '#platform/database/transaction-scope';
 import { ConnectorLogCursor, ConnectorLogJournal } from '../application/connector-operations.js';
 import {
@@ -44,16 +49,15 @@ const runtimeBinding = z.strictObject({
 });
 const runtimeReport = z.strictObject({
   binding: runtimeBinding,
-  runtimeEpoch: z.string().min(1).max(128),
+  runtimeEpoch: z.string().min(1).max(256),
   readiness: z.enum(['ready', 'unavailable']),
 });
 
+export type ConnectorRuntimeHealthBinding = Readonly<z.infer<typeof runtimeBinding>>;
+
 /** Composition supplies the admitted runtime's account-bound observation, authenticated at source. */
 export abstract class ConnectorRuntimeHealthSource {
-  abstract read(
-    binding: Readonly<z.infer<typeof runtimeBinding>>,
-    signal: AbortSignal,
-  ): Promise<unknown>;
+  abstract read(binding: ConnectorRuntimeHealthBinding, signal: AbortSignal): Promise<unknown>;
 }
 
 export class BoundConnectorRuntimeHealth extends ConnectorRuntimeHealth {
@@ -304,3 +308,18 @@ export class EncryptedConnectorLogCursor extends ConnectorLogCursor {
     return this.key;
   }
 }
+
+export const connectorLogProviders = [
+  {
+    provide: ConnectorLogJournal,
+    useFactory: (audit: AuditAccountLogReadPort, config: AppConfig): ConnectorLogJournal =>
+      new SafeConnectorLogJournal(config.listCursorKey === undefined ? undefined : audit),
+    inject: [AuditAccountLogReadPort, AppConfig],
+  },
+  {
+    provide: ConnectorLogCursor,
+    useFactory: (config: AppConfig): ConnectorLogCursor =>
+      new EncryptedConnectorLogCursor(config.listCursorKey),
+    inject: [AppConfig],
+  },
+];

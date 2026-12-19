@@ -1,0 +1,12 @@
+--- a/service.go
++++ b/service.go
+@@ -354,6 +354,9 @@
+ 		reply(w, 200, v)
+ 	case resource == "resolve" && r.Method == "POST":
++		if s.resolveCurrent(w, r, a, id) {
++			return
++		}
+ 		var in struct {
+ 			Kind    string `json:"address_kind"`
+ 			Address string `json:"address"`
+ 		}

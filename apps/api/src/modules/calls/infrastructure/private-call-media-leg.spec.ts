@@ -23,8 +23,6 @@ it('ends the media lease when confirmation arrives at its current expiry', async
       close,
     },
     driver: {
-      admitted: vi.fn(),
-      reservation: vi.fn(),
       connect: vi.fn(),
       renew,
     },

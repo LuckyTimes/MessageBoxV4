@@ -2,12 +2,12 @@ import type { QueryClient } from '@tanstack/react-query';
 import {
   MessageBoxHistoryParams,
   MessageBoxHistoryQuery,
-  MessageBoxHistoryResponse,
+  MessageBoxHistoryResponseWithCalls,
   MessageBoxMarkReadRequest,
   MessageBoxMarkReadResponse,
 } from '@app/contracts';
 import type {
-  MessageBoxHistoryEntry,
+  MessageBoxHistoryEntryWithCalls,
   MessageBoxHistoryMessage,
   MessageBoxHistoryOrderKey,
 } from '@app/contracts';
@@ -19,8 +19,8 @@ export type HistoryInput = Pick<TimelineViewProps, 'access' | 'current'> & {
   readonly messenger: MessengerFilter;
 };
 export type HistoryProjection = Readonly<{
-  head: MessageBoxHistoryResponse;
-  items: readonly MessageBoxHistoryEntry[];
+  head: MessageBoxHistoryResponseWithCalls;
+  items: readonly MessageBoxHistoryEntryWithCalls[];
   next: string | null;
   cursors: readonly string[];
 }>;
@@ -47,34 +47,36 @@ async function historyPage(
   { access, current, messenger }: HistoryInput,
   cursor: string | null,
   signal: AbortSignal,
-): Promise<MessageBoxHistoryResponse> {
+): Promise<MessageBoxHistoryResponseWithCalls> {
   const query = MessageBoxHistoryQuery.parse({
     messenger: messenger || undefined,
     cursor: cursor ?? undefined,
     direction: cursor === null ? undefined : 'older',
   });
-  const params = new URLSearchParams();
+  const params = new URLSearchParams({ include_calls: '1' });
   if (query.messenger) params.set('messenger', query.messenger);
-  if (query.cursor && query.direction) {
-    params.set('cursor', query.cursor);
-    params.set('direction', query.direction);
-  }
-  const path = subjectRoute(current.subject_id) + '/history';
+  if (query.cursor) params.set('cursor', query.cursor);
+  if (query.direction) params.set('direction', query.direction);
   const response = await requestJson({
-    endpoint: params.size ? path + '?' + params.toString() : path,
-    schema: MessageBoxHistoryResponse,
+    endpoint: subjectRoute(current.subject_id) + '/history?' + params.toString(),
+    schema: MessageBoxHistoryResponseWithCalls,
     scope: access.scope,
-    credentials: { mode: 'local' },
+    credentials: access.scope.cabinet?.credentials() ?? { mode: 'local' },
     signal,
   });
-  validateHistoryPage(response, current);
+  validateHistoryPage(response, current, access.scope.cabinet);
   return response;
 }
 
 function validateHistoryPage(
-  response: MessageBoxHistoryResponse,
+  response: MessageBoxHistoryResponseWithCalls,
   current: HistoryInput['current'],
+  cabinet: HistoryInput['access']['scope']['cabinet'],
 ): void {
+  if (cabinet && response.access_revision !== cabinet.revision) {
+    cabinet.revoke();
+    throw new HttpFailure('closed');
+  }
   if (response.subject_id !== current.subject_id.toLowerCase()) throw new HttpFailure('protocol');
   if (
     response.dialog_generation !== current.dialog_generation ||
@@ -85,7 +87,7 @@ function validateHistoryPage(
   if (response.has_more !== Boolean(response.older_cursor)) throw new HttpFailure('protocol');
 }
 
-function sameRevision(a: MessageBoxHistoryResponse, b: MessageBoxHistoryResponse): boolean {
+function sameRevision(a: HistoryProjection['head'], b: HistoryProjection['head']): boolean {
   return (
     a.access_revision === b.access_revision &&
     a.subject_version === b.subject_version &&
@@ -103,14 +105,14 @@ function compareOrder(a: MessageBoxHistoryOrderKey, b: MessageBoxHistoryOrderKey
   return 0;
 }
 
-export function entryKey(entry: MessageBoxHistoryEntry): string {
+export function entryKey(entry: MessageBoxHistoryEntryWithCalls): string {
   return entry.kind + ':' + entry.id;
 }
 
 function mergeEntries(
-  newest: readonly MessageBoxHistoryEntry[],
-  older: readonly MessageBoxHistoryEntry[],
-): MessageBoxHistoryEntry[] {
+  newest: readonly MessageBoxHistoryEntryWithCalls[],
+  older: readonly MessageBoxHistoryEntryWithCalls[],
+): MessageBoxHistoryEntryWithCalls[] {
   const entries = new Map(older.map((entry) => [entryKey(entry), entry]));
   for (const entry of newest) entries.set(entryKey(entry), entry);
   return [...entries.values()].sort((a, b) => compareOrder(a.order_key, b.order_key));
@@ -135,13 +137,13 @@ async function loadOlder(
 }
 
 function covers(
-  fresh: readonly MessageBoxHistoryEntry[],
-  previous: readonly MessageBoxHistoryEntry[],
+  fresh: readonly MessageBoxHistoryEntryWithCalls[],
+  previous: readonly MessageBoxHistoryEntryWithCalls[],
 ): boolean {
-  // The server paginates messages and session facts with independent boundaries.
-  const message = (entry: MessageBoxHistoryEntry): boolean => entry.kind === 'message';
-  const event = (entry: MessageBoxHistoryEntry): boolean => entry.kind !== 'message';
-  return [message, event].every((matches) => {
+  // The server paginates messages and the combined service facts independently.
+  return [true, false].every((isMessage) => {
+    const matches = (entry: MessageBoxHistoryEntryWithCalls) =>
+      (entry.kind === 'message') === isMessage;
     const before = previous.find(matches);
     const now = fresh.find(matches);
     return !before || (now !== undefined && compareOrder(now.order_key, before.order_key) <= 0);
@@ -184,7 +186,7 @@ export async function markRead(
     method: 'POST',
     schema: MessageBoxMarkReadResponse,
     scope: access.scope,
-    credentials: { mode: 'local', csrf: csrfToken },
+    credentials: access.scope.cabinet?.credentials() ?? { mode: 'local', csrf: csrfToken },
     body,
     signal,
   });

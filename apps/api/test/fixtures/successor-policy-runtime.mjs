@@ -78,6 +78,24 @@ export const successorPolicyProfiles = Object.freeze({
     migrations: 94,
     tables: 75,
   }),
+  '107_001': Object.freeze({
+    receipt: '013b622935166b1d4fd46e6c7c0b53915b19bec85a580bbf239552cde16b144b',
+    inventory: '5668b393daafa5cb04f3f34da3a3ef8efcb08505189fb7c7693bcdfe2dd9116a',
+    previous: '106_001',
+    priorReceiptSha: '728bcd6b2d4ddaba7543cc2f222c359459501809503c3ba51282448a662e04fc',
+    priorJournalSha: '6658a28550102cb4e7a8b39632452cc9ef9f4df25134fb682ff59a8e5fef6c11',
+    migrations: 96,
+    tables: 76,
+  }),
+  '052_003': Object.freeze({
+    receipt: '33dc86dd28383fb6d34fcf07c35e0a475f919e23e9ce41bedff43191190820e8',
+    inventory: 'e8bc30b1deeb6eaf67d4dc229c5721e522331cf4c32662455c54c1a253b2cdc3',
+    previous: '120_001',
+    priorReceiptSha: '67d47f375772314e978dacbcfca616a957f2b9d0f61f87767ab6336c2642f737',
+    priorJournalSha: '08229d44df0635a79a30a48585be01eb06f3c79f60dab1701c6ff7b8f322da1f',
+    migrations: 108,
+    tables: 83,
+  }),
 });
 
 export function isSuccessorPolicyBatch(batch) {

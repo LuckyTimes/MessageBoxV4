@@ -1,5 +1,5 @@
 import { isDeepStrictEqual } from 'node:util';
-import { Injectable } from '@nestjs/common';
+import { Injectable, Optional } from '@nestjs/common';
 import { z } from 'zod';
 import { bounded } from '#platform/database/transaction';
 import {
@@ -20,21 +20,32 @@ export type ProviderDirectResolveRoute = Readonly<{
   companyId: string;
   nativeAccountId: string;
   profile: string;
+  privateCredentialRef?: string;
 }>;
 type Address = Readonly<{ kind: 'phone' | 'username'; value: string }>;
 
+export type NativeResolveInput = Readonly<{
+  route: ProviderDirectResolveRoute;
+  address: Address;
+  runtimeEpoch: string;
+  signal: AbortSignal;
+}>;
+
 export interface ProviderDirectResolveBackend {
   readonly provider: AccountProvider;
-  /** Local read of account-bound runtime facts; performs no network calls. */
+  /** Reads local account-bound facts without network calls. */
   current(route: ProviderDirectResolveRoute, kind: Address['kind']): unknown;
-  lookup(
-    input: Readonly<{
-      route: ProviderDirectResolveRoute;
-      address: Address;
-      runtimeEpoch: string;
-      signal: AbortSignal;
-    }>,
+  lookup(input: NativeResolveInput): Promise<unknown>;
+}
+
+export abstract class NativeProviderDirectResolve {
+  abstract supports(provider: AccountProvider): boolean;
+  abstract observe(
+    route: ProviderDirectResolveRoute,
+    kind: Address['kind'],
+    signal: AbortSignal,
   ): Promise<unknown>;
+  abstract lookup(input: NativeResolveInput): Promise<unknown>;
 }
 
 const currentObservation = z.strictObject({
@@ -81,9 +92,57 @@ function checkedLookup(
   return reply.data.result;
 }
 
+function checkedCurrent(
+  raw: unknown,
+  route: ProviderDirectResolveRoute,
+  kind: Address['kind'],
+): DirectResolveState | null {
+  const observation = currentObservation.safeParse(raw);
+  if (
+    !observation.success ||
+    !isDeepStrictEqual(observation.data.route, route) ||
+    observation.data.addressKind !== kind
+  )
+    return null;
+  const { readiness, runtimeEpoch, resolve, startConversation } = observation.data;
+  return Object.freeze({
+    account: route.account,
+    addressKind: kind,
+    readiness,
+    runtimeEpoch,
+    resolve,
+    startConversation,
+  });
+}
+
 @Injectable()
 export class ProviderDirectResolve {
   private readonly backends = new Map<AccountProvider, ProviderDirectResolveBackend>();
+
+  constructor(@Optional() private readonly native?: NativeProviderDirectResolve) {}
+
+  usesNative(route: ProviderDirectResolveRoute): boolean {
+    const provider = route.account.provider;
+    return !this.backends.has(provider) && this.native?.supports(provider) === true;
+  }
+
+  async observeNative(
+    route: ProviderDirectResolveRoute,
+    kind: Address['kind'],
+    signal: AbortSignal,
+  ): Promise<DirectResolveState | null> {
+    if (!this.usesNative(route) || !this.native) return null;
+    const active = AbortSignal.any([signal, AbortSignal.timeout(2000)]);
+    try {
+      return checkedCurrent(
+        await bounded(this.native.observe(route, kind, active), active),
+        route,
+        kind,
+      );
+    } catch {
+      return null;
+    }
+  }
 
   register(backend: ProviderDirectResolveBackend): void {
     if (this.backends.has(backend.provider)) throw new ProviderAccountUnavailableError();
@@ -94,22 +153,7 @@ export class ProviderDirectResolve {
     const backend = this.backends.get(route.account.provider);
     if (backend?.provider !== route.account.provider) return null;
     try {
-      const observation = currentObservation.safeParse(backend.current(route, kind));
-      if (
-        !observation.success ||
-        !isDeepStrictEqual(observation.data.route, route) ||
-        observation.data.addressKind !== kind
-      )
-        return null;
-      const { readiness, runtimeEpoch, resolve, startConversation } = observation.data;
-      return Object.freeze({
-        account: route.account,
-        addressKind: kind,
-        readiness,
-        runtimeEpoch,
-        resolve,
-        startConversation,
-      });
+      return checkedCurrent(backend.current(route, kind), route, kind);
     } catch {
       return null;
     }
@@ -122,9 +166,10 @@ export class ProviderDirectResolve {
     signal: AbortSignal,
   ): Promise<unknown> {
     const backend = this.backends.get(route.account.provider);
+    const active = AbortSignal.any([signal, AbortSignal.timeout(2000)]);
+    if (!backend) return this.lookupNative({ route, address, runtimeEpoch, signal: active });
     const before = this.current(route, address.kind);
     if (
-      !backend ||
       before?.readiness !== 'ready' ||
       before.resolve !== true ||
       before.startConversation !== true ||
@@ -132,7 +177,6 @@ export class ProviderDirectResolve {
       signal.aborted
     )
       return { status: 'unavailable' };
-    const active = AbortSignal.any([signal, AbortSignal.timeout(2000)]);
     const raw = await bounded(
       backend.lookup({ route, address, runtimeEpoch, signal: active }),
       active,
@@ -140,5 +184,11 @@ export class ProviderDirectResolve {
     if (!isDeepStrictEqual(this.current(route, address.kind), before))
       return { status: 'invalid_observation' };
     return checkedLookup(raw, { route, address, runtimeEpoch });
+  }
+
+  private async lookupNative(input: NativeResolveInput): Promise<unknown> {
+    if (input.signal.aborted || !this.native?.supports(input.route.account.provider))
+      return { status: 'unavailable' };
+    return checkedLookup(await bounded(this.native.lookup(input), input.signal), input);
   }
 }

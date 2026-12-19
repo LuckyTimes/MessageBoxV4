@@ -37,13 +37,26 @@ export interface PreparedMediaDelivery {
   readonly mime: string;
   readonly disposition: 'inline' | 'attachment';
 }
+export type StickerPlayback = Readonly<{ bytes: number; sha256: string }> &
+  (
+    | Readonly<{ format: 'tgs' }>
+    | Readonly<{
+        format: 'was';
+        entry: Readonly<{ offset: number; length: number; compression: 'stored' | 'deflate-raw' }>;
+      }>
+  );
 export abstract class MediaDeliveryRepresentation {
+  abstract sticker(
+    format: StickerPlayback['format'],
+    content: PrivateAttachmentBytes,
+  ): Promise<StickerPlayback | null>;
   abstract prepare(
     content: PrivateAttachmentBytes,
     range: string | undefined,
   ): PreparedMediaDelivery;
 }
 export interface MediaDeliveryState {
+  readonly sticker?: StickerPlayback;
   readonly id: string;
   readonly state: 'pending' | 'available' | 'failed' | 'unsupported';
   readonly retry_at: string | null;

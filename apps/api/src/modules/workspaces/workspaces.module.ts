@@ -11,14 +11,17 @@ import { DrizzleWorkspaceLifecycleRepository } from './infrastructure/persistenc
 import { WorkspacesProvisioningFacade } from './application/platform-provisioning-ledger.js';
 import { PlatformProvisioningLedgerAdapter } from './infrastructure/platform-provisioning-adapter.js';
 
+import { WorkspacePrivacyIntents } from './application/privacy-intents.facade.js';
+import { PostgresWorkspacePrivacyIntents } from './infrastructure/privacy-intents.adapter.js';
 @Module({
   imports: [DatabaseModule, AuditModule, ConfigModule],
   providers: [
+    { provide: WorkspacePrivacyIntents, useClass: PostgresWorkspacePrivacyIntents },
     WorkspaceAuthorityFacade,
     { provide: WorkspacesProvisioningFacade, useClass: PlatformProvisioningLedgerAdapter },
     { provide: WorkspaceLifecycleRepository, useClass: DrizzleWorkspaceLifecycleRepository },
     { provide: WorkspaceFacade, useClass: WorkspaceLifecycleFacade },
   ],
-  exports: [WorkspaceFacade, WorkspacesProvisioningFacade],
+  exports: [WorkspacePrivacyIntents, WorkspaceFacade, WorkspacesProvisioningFacade],
 })
 export class WorkspacesModule {}

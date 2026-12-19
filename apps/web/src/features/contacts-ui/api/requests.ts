@@ -5,16 +5,24 @@ import {
   MessageBoxContactDetailsParams,
   MessageBoxContactListQuery,
   MessageBoxCreateContactRequest,
+  MessageBoxConversationResolveResponse,
+  MessageBoxResolveAccountsResponse,
 } from '@app/contracts';
-import type { MessageBoxSessionStateResponse } from '@app/contracts';
+import type {
+  MessageBoxConversationResolveRequest,
+  MessageBoxSessionStateResponse,
+} from '@app/contracts';
 import { HttpFailure, requestContactJson, requestJson } from '#shared/api';
 import type { AccessScope, Credentials, ContactResponse } from '#shared/api';
 
-export interface ContactsAccess {
-  readonly scope: AccessScope;
-  readonly credentials: Extract<Credentials, { mode: 'local' }>;
-  readonly onAccessLost: () => void;
-}
+export type ContactsAccess = Readonly<{ onAccessLost: () => void }> &
+  (
+    | Readonly<{ scope: AccessScope; credentials: Extract<Credentials, { mode: 'local' }> }>
+    | Readonly<{
+        scope: AccessScope & Required<Pick<AccessScope, 'cabinet'>>;
+        credentials: Extract<Credentials, { mode: 'bearer' }>;
+      }>
+  );
 export interface NewContact {
   readonly displayName: string;
   readonly phones: readonly string[];
@@ -185,4 +193,53 @@ export async function bindContact(
     throw new HttpFailure('protocol');
   }
   return subjectId;
+}
+
+export type ResolveAccount = MessageBoxResolveAccountsResponse['accounts'][number];
+export type ResolveAddressKind = MessageBoxConversationResolveRequest['address']['kind'];
+
+export async function listResolveAccounts(
+  access: ContactsAccess,
+  signal: AbortSignal,
+): Promise<MessageBoxResolveAccountsResponse> {
+  const result = await requestJson({
+    endpoint: '/v1/access/current?projection=resolve-accounts',
+    schema: MessageBoxResolveAccountsResponse,
+    ...access,
+    signal,
+  });
+  const cabinet = access.scope.cabinet;
+  if (cabinet && result.accessRevision !== cabinet.revision) {
+    cabinet.revoke();
+    throw new HttpFailure('closed');
+  }
+  return result;
+}
+
+export function resolveConversation(
+  access: ContactsAccess,
+  body: MessageBoxConversationResolveRequest,
+  signal: AbortSignal,
+): Promise<MessageBoxConversationResolveResponse> {
+  return requestJson({
+    endpoint: '/v1/conversations/resolve',
+    schema: MessageBoxConversationResolveResponse,
+    method: 'POST',
+    body,
+    ...access,
+    signal,
+  });
+}
+
+const resolveRefusals = new Map([
+  [404, 'Разговор недоступен для этого адреса и аккаунта.'],
+  [422, 'Аккаунт не поддерживает этот тип адреса.'],
+  [503, 'Подключение временно недоступно. Повторите поиск позже.'],
+]);
+
+export function resolveErrorMessage(error: unknown): string {
+  const status = error instanceof HttpFailure && error.kind === 'http' ? error.status : undefined;
+  return (
+    (status === undefined ? undefined : resolveRefusals.get(status)) ?? contactErrorMessage(error)
+  );
 }

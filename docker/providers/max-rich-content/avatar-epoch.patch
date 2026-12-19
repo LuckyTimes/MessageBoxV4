@@ -1,0 +1,133 @@
+--- a/service.py
++++ b/service.py
+@@ -212,6 +212,7 @@
+         self.account=account; self.store=state; self.factory=factory
+         self.client=None; self.task=None; self.password=None
+         self.epoch=0; self.running=False; self.password_attempts=0
++        self.avatar_session = None
+         company=state.db.execute("SELECT company FROM accounts WHERE id=?",(account,)).fetchone()
+         self.outgoing_device_id=state.outgoing_device(account)
+         call_options=dict(
+@@ -246,6 +247,7 @@
+         finally: self.password=None
+     async def close(self):
+         self.running=False; self.epoch+=1
++        self.avatar_session = None
+         await self.close_calls()
+         if self.task:
+             self.task.cancel()
+@@ -370,6 +372,7 @@
+                     if epoch!=self.epoch: return
+                     if not self.client.is_connected or not self.client.me: raise Failure("auth_failed")
+                     self.calls.enabled=calls_supported(self.client)
++                    self.avatar_session = (self.client, uuid.uuid4().hex)
+                     stamp=datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00","Z")
+                     self.store.db.execute("UPDATE accounts SET first_connected_at=COALESCE(first_connected_at,?) WHERE id=?",(stamp,self.account))
+                     self.store.db.commit()
+@@ -390,6 +393,7 @@
+                     return
+                 self.transport("reconnecting","provider_unavailable",state="disconnected",qr_data=None,expires_at=None,required_fields=[],error=error("provider_unavailable",retryable=True))
+             finally:
++                self.avatar_session = None
+                 await self.close_calls()
+                 if self.client:
+                     with contextlib.suppress(Exception): await self.client.close()
+@@ -792,30 +796,53 @@
+             self.store.db.execute("INSERT OR REPLACE INTO histories VALUES(?,?,?)",(self.account,key,json.dumps(result)));self.store.db.commit()
+         self.store.emit(self.account,"history",result)
+         return result
+-    async def avatar(self, data):
+-        chat=data.get("external_conversation_id")
+-        if not isinstance(chat,str) or not re.fullmatch(r"-?[0-9]{1,22}",chat): raise Failure("not_found",404)
+-        client=self.connected()
+-        if self.conversation(chat)[0]!="direct": raise Failure("not_found",404)
+-        peer=self.outbound_peer(chat)
+-        if peer==client.me.contact.id: raise Failure("not_found",404)
+-        cached=self.avatar_cache.get(str(peer))
+-        if cached and cached[0]>time.time(): return cached[1:]
+-        epoch=self.epoch
++    def avatar_epoch(self):
++        client = self.connected()
++        session = self.avatar_session
++        if session is None or session[0] is not client:
++            raise Failure("avatar_unavailable",503)
++        return session[1]
++
++    async def avatar(self, data, expected_stamp=None):
++        chat = data.get("external_conversation_id")
++        if not isinstance(chat, str) or not re.fullmatch(r"-?[0-9]{1,22}", chat):
++            raise Failure("not_found",404)
++        client = self.connected()
++        stamp = self.avatar_epoch()
++        if expected_stamp is not None and stamp != expected_stamp:
++            raise Failure("avatar_unavailable",409)
++        if self.conversation(chat)[0] != "direct":
++            raise Failure("not_found",404)
++        peer = self.outbound_peer(chat)
++        if peer == client.me.contact.id or (
++            expected_stamp is not None and data.get("external_peer_id") != str(peer)
++        ):
++            raise Failure("not_found",404)
++        key = (stamp, peer)
++        cached = self.avatar_cache.get(key)
++        if cached and cached[0] > time.monotonic():
++            return cached[1], cached[2], stamp
+         try:
+-            self.require_network()
+-            users=await asyncio.wait_for(client._app.api.users.fetch_users([peer]),15)
+-            user=next((u for u in users if u.id==peer),None)
+-            url=getattr(user,"base_url",None) or getattr(user,"base_raw_url",None)
+-            if not url: raise Failure("not_found",404)
+-            body,mime=await media_download.download(url,2*1024*1024,"avatar")
+-            if epoch!=self.epoch: raise Failure("avatar_unavailable",503)
+-            if mime not in ("image/png","image/jpeg"): raise Failure("avatar_unavailable",503)
+-            if len(self.avatar_cache)>=100: self.avatar_cache.pop(next(iter(self.avatar_cache)))
+-            self.avatar_cache[str(peer)]=(time.time()+30,body,mime)
+-            return body,mime
+-        except Failure: raise
+-        except Exception: raise Failure("avatar_unavailable",503)
++            users = await asyncio.wait_for(client._app.api.users.fetch_users([peer]), 15)
++            if client is not self.client or self.avatar_epoch() != stamp:
++                raise Failure("avatar_unavailable",503)
++            user = next((u for u in users if u.id == peer), None)
++            url = getattr(user, "base_url", None) or getattr(user, "base_raw_url", None)
++            if not url:
++                raise Failure("not_found",404)
++            body, mime = await media_download.download(url, 2 * 1024 * 1024, "avatar")
++            if client is not self.client or self.avatar_epoch() != stamp:
++                raise Failure("avatar_unavailable",503)
++            if mime not in ("image/png", "image/jpeg"):
++                raise Failure("avatar_unavailable",503)
++            if len(self.avatar_cache) >= 100:
++                self.avatar_cache.pop(next(iter(self.avatar_cache)))
++            self.avatar_cache[key] = (time.monotonic() + 30, body, mime)
++            return body, mime, stamp
++        except Failure:
++            raise
++        except Exception:
++            raise Failure("avatar_unavailable",503) from None
+     async def resolve(self, data):
+         client=self.connected()
+         if data.get("address_kind")!="phone":raise Failure("unsupported_capability",422)
+@@ -924,9 +951,18 @@
+                 await adapter.calls.close()
+             return web.json_response(await adapter.calls.control(route[6:] if route.startswith("calls/") else "",request.method,data))
+         if route=="auth":return web.json_response(adapter.auth if request.method=="GET" else await adapter.command(data))
+-        if route=="avatar" and request.method=="POST":
+-            body,mime=await adapter.avatar(data)
+-            return web.Response(body=body,content_type=mime)
++        if route == "avatar-epoch" and request.method == "GET":
++            return web.Response(status=204, headers={
++                "X-MessageBox-Avatar-Epoch": adapter.avatar_epoch(),
++                "X-MessageBox-Native-Account": account,
++            })
++        if route == "avatar" and request.method == "POST":
++            expected = request.headers.get("X-MessageBox-Avatar-Epoch")
++            body, mime, stamp = await adapter.avatar(data, expected)
++            return web.Response(body=body, content_type=mime, headers={
++                "X-MessageBox-Avatar-Epoch": stamp,
++                "X-MessageBox-Native-Account": account,
++            })
+         if route=="resolve" and request.method=="POST":return web.json_response(await adapter.resolve(data))
+         if route=="messages" and request.method=="POST":return web.json_response(await adapter.send(data),status=202)
+         if route.startswith("messages/by-key/") and request.method=="GET":

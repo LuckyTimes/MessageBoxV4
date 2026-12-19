@@ -1,6 +1,15 @@
 import { createHash, randomUUID } from 'node:crypto';
 import { Injectable } from '@nestjs/common';
-import { LocalMutationSessionFacade, type LocalMutationHeaders } from '#modules/identity';
+import {
+  DialogActionCredentials,
+  type PrivateDeliveryMutationHeaders,
+} from './private-delivery-credentials.js';
+import type { TransactionScope, TrustedTenantBinding } from '#platform/database/transaction-scope';
+import {
+  LocalReadMutationSessionFacade,
+  type LocalMutationHeaders,
+  type LocalReadMutationPreparation,
+} from '#modules/identity';
 import { TransactionRunner } from '#platform/database/transaction-runner';
 import { DialogSessionsOperation, type StagedSessionCommand } from './dialog-sessions.operation.js';
 import {
@@ -35,9 +44,50 @@ function capture(input: SessionCommand): StagedSessionCommand {
   });
 }
 @Injectable()
+export class DialogActionMutations implements LocalReadMutationSessionFacade {
+  constructor(
+    readonly credentials: DialogActionCredentials,
+    private readonly local: LocalReadMutationSessionFacade,
+  ) {}
+
+  prepare(headers: PrivateDeliveryMutationHeaders): Promise<object> {
+    return headers.authorization === undefined
+      ? this.local.prepare(headers)
+      : this.credentials.prepare(headers);
+  }
+
+  async prepareRead(
+    headers: PrivateDeliveryMutationHeaders,
+  ): Promise<LocalReadMutationPreparation> {
+    if (headers.authorization === undefined) return this.local.prepareRead(headers);
+    return { kind: 'prepared', intent: await this.credentials.prepare(headers) };
+  }
+
+  proof(intent: unknown): object {
+    return this.credentials.owns(intent) ? intent : this.local.proof(intent);
+  }
+
+  resolve(intent: unknown): TrustedTenantBinding {
+    return this.credentials.owns(intent)
+      ? this.credentials.resolve(intent)
+      : this.local.resolve(intent);
+  }
+
+  revalidate(scope: TransactionScope, intent: unknown): Promise<void> {
+    return this.credentials.owns(intent)
+      ? this.credentials.revalidate(scope, intent)
+      : this.local.revalidate(scope, intent);
+  }
+
+  finish(intent: unknown): void {
+    if (!this.credentials.owns(intent)) this.local.finish(intent);
+  }
+}
+
+@Injectable()
 export class DialogSessionsUseCase extends DialogSessionsFacade {
   constructor(
-    private readonly mutations: LocalMutationSessionFacade,
+    private readonly mutations: DialogActionMutations,
     private readonly transactions: TransactionRunner,
     private readonly operation: DialogSessionsOperation,
   ) {
@@ -89,7 +139,12 @@ export class DialogSessionsUseCase extends DialogSessionsFacade {
         ],
       },
       async (scope) => {
-        const result = await this.operation.execute(scope, proof, command);
+        const principal = await this.mutations.credentials.principal(
+          scope,
+          proof,
+          command.subjectId,
+        );
+        const result = await this.operation.execute(scope, principal, command);
         await this.mutations.revalidate(scope, intent);
         return result;
       },

@@ -18,7 +18,7 @@ import {
   MessageBoxContactDetailsParams,
   MessageBoxContactDetailsQuery,
 } from '@app/contracts';
-import { LocalCookieAuthenticationFacade } from '#modules/identity';
+import { actionHeaders, DialogActionCredentials } from '../application/private-delivery-credentials.js';
 import { readHttpCorrelation } from '#platform/http/errors';
 import { GetContactDetailsUseCase } from '../application/get-contact-details.use-case.js';
 import { ListContactsUseCase } from '../application/list-contacts.use-case.js';
@@ -33,22 +33,20 @@ import {
 @Controller({ path: 'contacts', version: '1' })
 export class ContactsController {
   constructor(
-    @Inject(LocalCookieAuthenticationFacade)
-    private readonly authentication: LocalCookieAuthenticationFacade,
+    @Inject(DialogActionCredentials)
+    private readonly authentication: DialogActionCredentials,
     @Inject(CreateContactUseCase) private readonly createContact: CreateContactUseCase,
     @Inject(ListContactsUseCase) private readonly listContacts: ListContactsUseCase,
     @Inject(GetContactDetailsUseCase) private readonly contactDetails: GetContactDetailsUseCase,
   ) {}
 
   @Get()
+  @Header('Cache-Control', 'no-store')
   @Header('Content-Type', 'application/json')
   async list(@Req() request: IncomingMessage, @Query() query: unknown): Promise<string> {
     const parsed = MessageBoxContactListQuery.safeParse(query);
     if (!parsed.success) throw new BadRequestException();
-    const proof = await this.authentication.verify({
-      cookie: request.headers.cookie,
-      authorization: request.headers.authorization,
-    });
+    const proof = await this.authentication.verifyWorkspace(request);
     const result = await this.listContacts.execute(proof, {
       q: parsed.data.q,
       queue: parsed.data.queue,
@@ -74,14 +72,12 @@ export class ContactsController {
       (request.headers['content-length'] !== undefined && request.headers['content-length'] !== '0')
     )
       throw new BadRequestException();
-    const proof = await this.authentication.verify({
-      cookie: request.headers.cookie,
-      authorization: request.headers.authorization,
-    });
+    const proof = await this.authentication.verifyWorkspace(request);
     return contactDetailsJson(await this.contactDetails.execute(proof, target.data.id));
   }
 
   @Post()
+  @Header('Cache-Control', 'no-store')
   @Header('Content-Type', 'application/json')
   async create(@Req() request: IncomingMessage, @Body() body: unknown): Promise<string> {
     const correlationId = readHttpCorrelation(request);
@@ -89,12 +85,7 @@ export class ContactsController {
     const parsed = MessageBoxCreateContactRequest.safeParse(body);
     if (!parsed.success) throw new BadRequestException();
     const phones = readContactRequestPhones(request, body, parsed.data.phones);
-    const headers = Object.freeze({
-      cookie: request.headers.cookie,
-      authorization: request.headers.authorization,
-      origin: request.headers.origin,
-      csrfToken: request.headers['x-csrf-token'],
-    });
+    const headers = actionHeaders(request);
     const group = parsed.data.group_id === undefined ? {} : { groupId: parsed.data.group_id };
     const contact = await this.createContact.execute(
       headers,

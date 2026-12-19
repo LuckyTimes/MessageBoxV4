@@ -280,6 +280,8 @@ it('navigates to metadata-only imagery without generating network media or histo
   expect(host.querySelector('dialog img,dialog video,dialog a')).toBeNull();
   expect(f.readMetadata.mock.calls.map(([id]) => id)).toEqual([textStory.id, imageStory.id]);
   expect(f.read).not.toHaveBeenCalled();
+  await press('Назад');
+  expect(f.readMetadata.mock.calls.at(-1)?.[0]).toBe(textStory.id);
   expect(f.open).not.toHaveBeenCalled();
 });
 
@@ -315,3 +317,4 @@ it('treats metadata denial as terminal for the displayed list', async () => {
   expect(host.textContent).toContain('Доступ к истории закрыт.');
   expect(button('Открыть истории')).toBeUndefined();
 });
+

@@ -1,4 +1,8 @@
-import { NativeAccountServiceAdmission } from './native-account-service.js';
+import {
+  NativeAccountServiceAdmission,
+  runtimeControllerLocks,
+  type RuntimeControllerVerifier,
+} from './native-account-service.js';
 import { normalizeLocks, type EncodedLock } from './advisory-lock.adapter.js';
 import {
   DatabaseUnavailableError,
@@ -26,9 +30,107 @@ export abstract class OriginalSessionAdmissionVerifier {
   abstract revalidate(scope: TransactionScope, proof: unknown): Promise<void>;
 }
 
+function privacyLock(
+  lock: TransactionRequest['locks'][number],
+  tenantId: string,
+  mode: 'shared' | 'exclusive',
+) {
+  return (
+    lock.rank === 10 &&
+    lock.namespace === 'tenant-authority' &&
+    lock.resourceId === tenantId &&
+    lock.tenantId === tenantId &&
+    lock.mode === mode
+  );
+}
+
 /** Registered once by the owning identity module after dependency construction. */
 export class TenantAdmissionRegistry {
   constructor(private readonly nativeAccounts?: NativeAccountServiceAdmission) {}
+
+  private controllers?: RuntimeControllerVerifier;
+  registerRuntimeController(verifier: RuntimeControllerVerifier): void {
+    if (this.controllers) throw new DatabaseUnavailableError();
+    this.controllers = verifier;
+  }
+
+  private privacyRegistered = false;
+  private readonly privacyProofs = new WeakMap<object, TrustedTenantBinding>();
+
+  /** Trusted worker composition fixes its partitions at startup. No client or session proof is accepted. */
+  registerRealtimePrivacyWorker(tenants: readonly string[]): (tenantId: string) => object {
+    if (this.privacyRegistered || !tenants.length || tenants.some((id) => !uuid.test(id)))
+      throw new DatabaseUnavailableError();
+    const partitions = new Map<string, object>();
+    for (const tenantId of tenants) {
+      const proof = Object.freeze({});
+      partitions.set(tenantId, proof);
+      this.privacyProofs.set(
+        proof,
+        Object.freeze({ tenantId, actorId: 'realtime-privacy-worker' }),
+      );
+    }
+    this.privacyRegistered = true;
+    return (tenantId) => {
+      const proof = partitions.get(tenantId);
+      if (!proof) throw new DatabaseUnavailableError();
+      return proof;
+    };
+  }
+
+  private privacyBinding(proof: unknown) {
+    return typeof proof === 'object' && proof !== null ? this.privacyProofs.get(proof) : undefined;
+  }
+
+  private requireControllerPlan(
+    proof: unknown,
+    plan: Pick<TransactionRequest, 'operationId' | 'locks'>,
+  ): boolean {
+    const controller = this.controllers?.binding(proof);
+    if (controller) {
+      const expected = runtimeControllerLocks(controller);
+      if (
+        plan.operationId !== controller.operationId ||
+        plan.locks.length !== expected.length ||
+        !expected.every((required, index) => {
+          const actual = plan.locks[index];
+          return (
+            actual?.rank === required.rank &&
+            actual.namespace === required.namespace &&
+            actual.resourceId === required.resourceId &&
+            actual.tenantId === required.tenantId &&
+            actual.mode === required.mode
+          );
+        })
+      )
+        throw new DatabaseUnavailableError();
+      return true;
+    }
+    if (plan.operationId === 'native-runtime:open' || plan.operationId === 'native-runtime:require')
+      throw new DatabaseUnavailableError();
+    return false;
+  }
+
+  requirePermittedPlan(
+    proof: unknown,
+    plan: Pick<TransactionRequest, 'operationId' | 'locks'>,
+  ): void {
+    if (this.requireControllerPlan(proof, plan)) return;
+    const binding = this.privacyBinding(proof);
+    const mode =
+      plan.operationId === 'realtime:privacy:scan'
+        ? 'shared'
+        : plan.operationId === 'realtime:privacy:settle'
+          ? 'exclusive'
+          : undefined;
+    if (!binding) {
+      if (mode) throw new DatabaseUnavailableError();
+      return;
+    }
+    const [lock] = plan.locks;
+    if (!mode || plan.locks.length !== 1 || !lock || !privacyLock(lock, binding.tenantId, mode))
+      throw new DatabaseUnavailableError();
+  }
 
   private verifier: IdentityTenantAdmissionVerifier | undefined;
   private originalSessions: OriginalSessionAdmissionVerifier | undefined;
@@ -61,35 +163,41 @@ export class TenantAdmissionRegistry {
     return this.nativeAccounts?.owns(proof) ? 256 : 128;
   }
   resolve(proof: unknown): TrustedTenantBinding {
+    const privacy = this.privacyBinding(proof);
+    if (privacy) return privacy;
+    const controller = this.controllers?.binding(proof);
+    if (controller)
+      return Object.freeze({ tenantId: controller.tenantId, actorId: controller.actorId });
     if (this.nativeAccounts?.admits(proof)) return this.nativeAccounts.admissionBinding(proof);
-    if (this.integration?.owns(proof)) return Object.freeze({ ...this.integration.resolve(proof) });
-    if (this.providerReceipts?.owns(proof))
-      return Object.freeze({ ...this.providerReceipts.resolve(proof) });
-    if (this.originalSessions?.owns(proof))
-      return Object.freeze({ ...this.originalSessions.resolve(proof) });
-    if (!this.verifier) throw new DatabaseUnavailableError();
-    return Object.freeze({ ...this.verifier.resolve(proof) });
+    return Object.freeze({ ...this.sessionVerifier(proof).resolve(proof) });
   }
 
   async revalidate(scope: TransactionScope, proof: unknown): Promise<void> {
+    const privacy = this.privacyBinding(proof);
+    this.requirePermittedPlan(proof, scope);
+    const controllers = this.controllers;
+    const controller = controllers?.binding(proof);
+    if (controllers && controller) {
+      if (scope.tenantId !== controller.tenantId) throw new DatabaseUnavailableError();
+      await controllers.revalidate(proof);
+      return;
+    }
+    if (privacy) {
+      if (scope.tenantId !== privacy.tenantId) throw new DatabaseUnavailableError();
+      return;
+    }
     if (this.nativeAccounts?.admits(proof)) {
       await this.nativeAccounts.revalidateAdmission(scope, proof);
       return;
     }
-    if (this.integration?.owns(proof)) {
-      await this.integration.revalidate(scope, proof);
-      return;
-    }
-    if (this.providerReceipts?.owns(proof)) {
-      await this.providerReceipts.revalidate(scope, proof);
-      return;
-    }
-    if (this.originalSessions?.owns(proof)) {
-      await this.originalSessions.revalidate(scope, proof);
-      return;
-    }
+    await this.sessionVerifier(proof).revalidate(scope, proof);
+  }
+  private sessionVerifier(proof: unknown): IdentityTenantAdmissionVerifier {
+    if (this.integration?.owns(proof)) return this.integration;
+    if (this.providerReceipts?.owns(proof)) return this.providerReceipts;
+    if (this.originalSessions?.owns(proof)) return this.originalSessions;
     if (!this.verifier) throw new DatabaseUnavailableError();
-    await this.verifier.revalidate(scope, proof);
+    return this.verifier;
   }
 }
 
@@ -101,6 +209,7 @@ export function admitTransactionRequest(
   input: TransactionRequest,
   admission: TenantAdmissionRegistry,
 ): AdmittedRequest {
+  admission.requirePermittedPlan(input.admission, input);
   const request = { ...input, binding: admission.resolve(input.admission) };
   if (!uuid.test(request.binding.tenantId) || !request.binding.actorId || !request.operationId)
     throw new DatabaseUnavailableError();

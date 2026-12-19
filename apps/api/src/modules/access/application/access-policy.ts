@@ -71,6 +71,7 @@ export interface AccessContextRequest {
 }
 
 export type AccessAdministrationOperation =
+  | 'community_create_unassigned'
   | 'provider_read_boundary'
   | 'group_list'
   | 'membership_list'

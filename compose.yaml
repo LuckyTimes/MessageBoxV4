@@ -55,6 +55,68 @@ x-dialog-nginx: &dialog-nginx
   tmpfs: [/var/run, /var/cache/nginx]
 
 services:
+  runtime-authority:
+    <<: *dialog-node
+    profiles: [provider-runtime-authority]
+    working_dir: /workspace/apps/api
+    network_mode: ${MB4_AUTHORITY_NETWORK:-none}
+    entrypoint: [/bin/sh, -ec, 'exec 9< /run/mb4-instance; exec node dist/runtime-controller-main.js "$$@"', authority]
+    environment:
+      NODE_ENV: production
+      DATABASE_URL:
+      MESSAGEBOX_PROVIDER_CAPABILITY_CONNECTORS:
+      MESSAGEBOX_RUNTIME_INVENTORY_FILE: /run/mb4-owner/${MB4_INVENTORY_NAME:-inventory.json}
+    volumes:
+      - ./node_modules:/workspace/node_modules:ro
+      - ./packages/contracts/package.json:/workspace/packages/contracts/package.json:ro
+      - ./packages/contracts/node_modules:/workspace/packages/contracts/node_modules:ro
+      - ${MB4_AUTHORITY_CONTRACTS_DIST:-./packages/contracts/dist}:/workspace/packages/contracts/dist:ro
+      - ./apps/api/package.json:/workspace/apps/api/package.json:ro
+      - ./apps/api/node_modules:/workspace/apps/api/node_modules:ro
+      - ${MB4_AUTHORITY_API_DIST:-./apps/api/dist}:/workspace/apps/api/dist:ro
+      - type: bind
+        source: ${MB4_AUTHORITY_INSTANCE:-./.provider-input-required}
+        target: /run/mb4-instance
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ${MB4_INVENTORY_DIRECTORY:-./.provider-input-required}
+        target: /run/mb4-owner
+        read_only: true
+        bind: {create_host_path: false}
+
+  whatsapp:
+    extends: { file: ./docker/providers/runtime-compose.yaml, service: whatsapp }
+    profiles: [provider-controller]
+
+  telegram:
+    extends: { file: ./docker/providers/runtime-compose.yaml, service: telegram }
+    profiles: [telegram-deny]
+
+  max:
+    extends: { file: ./docker/providers/runtime-compose.yaml, service: max }
+    profiles: [max-deny]
+
+  telegram-relay-init:
+    extends: { file: ./docker/providers/runtime-compose.yaml, service: telegram-relay-init }
+
+  telegram-inner-relay:
+    extends: { file: ./docker/providers/runtime-compose.yaml, service: telegram-inner-relay }
+
+  telegram-outer-relay:
+    extends: { file: ./docker/providers/runtime-compose.yaml, service: telegram-outer-relay }
+
+  telegram-tunnel:
+    extends: { file: ./docker/providers/runtime-compose.yaml, service: telegram-tunnel }
+
+  telegram-local:
+    extends: { file: ./docker/providers/runtime-compose.yaml, service: telegram-local }
+    profiles: [telegram-local]
+
+  max-local:
+    extends: { file: ./docker/providers/runtime-compose.yaml, service: max-local }
+    profiles: [max-local]
+
   dialog-gateway:
     <<: *dialog-nginx
     volumes:
@@ -284,6 +346,21 @@ services:
       - web
 
 volumes:
+  state:
+  api:
+  max_status:
+    external: true
+    name: ${MB4_MAX_STATUS:-mb4-max-unavailable}
+  max_state:
+  max_api:
+  telegram_relay_ipc:
+    external: true
+    name: ${MB4_TELEGRAM_RELAY_IPC:-mb4-telegram-relay-unavailable}
+  telegram_status:
+    external: true
+    name: ${MB4_TELEGRAM_STATUS:-mb4-telegram-unavailable}
+  telegram_state:
+
   dialog-db-data: {}
 
   db-data:

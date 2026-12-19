@@ -23,9 +23,10 @@ import { outgoingOutbox, sendAttempts } from './persistence/outgoing-command.tab
 import { subjects } from './persistence/subjects.table.js';
 
 const operation = 'historical_outbox_import';
-const databaseMarker = 'messagebox-fixture:mb4020_mb4047_j_078';
-
-async function requireSyntheticTarget(db: DatabaseConnection): Promise<void> {
+async function requireSyntheticTarget(
+  db: DatabaseConnection,
+  databaseMarker: string,
+): Promise<void> {
   const identity = await db.execute<{ allowed: boolean }>(sql`
     SELECT current_database() = 'mb4_synthetic_verify'
       AND current_user = 'mb4_runtime'
@@ -162,8 +163,7 @@ async function insertMessage(
     author: graph.message.author,
     text: graph.message.text,
     status: row.state,
-    // This projection supplies the first attempt timestamp as the only historical time for the message.
-    occurredAt: graph.initialAttemptAt,
+    occurredAt: graph.occurredAt,
   });
 }
 
@@ -206,7 +206,7 @@ export class PostgresHistoricalOutboxImport {
     request: HistoricalOutboxImportRequest,
     mode: 'apply' | 'readback',
   ): Promise<HistoricalOutboxImportReceipt | null> {
-    const { tenantId, batch, graphs } = prepareHistoricalOutboxImport(request);
+    const { tenantId, batch, databaseMarker, graphs } = prepareHistoricalOutboxImport(request);
     const locks = historicalOutboxLocks(tenantId, graphs);
     return this.transactions.run(
       {
@@ -217,7 +217,7 @@ export class PostgresHistoricalOutboxImport {
       },
       async (scope) => {
         const db = this.connection(scope, tenantId);
-        await requireSyntheticTarget(db);
+        await requireSyntheticTarget(db, databaseMarker);
         let committed = 0;
         for (const graph of graphs) {
           if (await hasCommittedCommand(db, graph.receipt)) committed += 1;

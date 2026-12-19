@@ -1,3 +1,4 @@
+import type { DeliveryAttemptSnapshot } from '#modules/connections';
 import type { CheckedAccessReadPlan } from '#modules/access';
 import type { TransactionScope } from '#platform/database/transaction-scope';
 import type { DialogCommandIdentity } from '../domain/dialog-command.js';
@@ -22,6 +23,7 @@ export type DeliveryLocation = Pick<
   'messageId' | 'subjectId' | 'accountId' | 'conversationId'
 >;
 export interface OriginalDeliveryOutcomeQuery extends OutgoingOutcomeQuery {
+  readonly proof: unknown;
   readonly sessionId: string;
   readonly groupId: string;
   readonly assignmentVersion: number;
@@ -61,10 +63,12 @@ export interface DeliveryOrigin {
   readonly consentVersion: number | null;
   readonly consentAuthorityStamp: string | null;
   readonly currentAttemptId: string;
+  readonly originalSessionReference: string | null;
 }
 export interface CurrentDelivery {
   readonly origin: DeliveryOrigin;
   readonly initialAttemptId: string;
+  readonly dispatchOrigin: DeliveryAttemptSnapshot['dispatchOrigin'];
   readonly attempts: readonly DeliveryAttempt[];
   readonly projection: DeliveryProjection;
 }
@@ -105,5 +109,10 @@ export abstract class DeliveryRecoveryRepository {
 /** Fixed D owning implementation; validates private authorization, never trusts a DTO flag. */
 export abstract class DeliveryRetryAuthorization {
   abstract checkedRead(scope: TransactionScope, plan: unknown): Promise<CheckedAccessReadPlan>;
+  abstract requireOriginalRead(
+    scope: TransactionScope,
+    reference: string | null,
+    proof: unknown,
+  ): Promise<void>;
   abstract authorizeRetry(scope: TransactionScope, input: AcceptedDeliveryRetry): Promise<void>;
 }

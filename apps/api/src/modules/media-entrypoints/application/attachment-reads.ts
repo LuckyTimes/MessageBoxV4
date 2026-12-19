@@ -78,12 +78,14 @@ export class AttachmentReads {
     scope: TransactionScope,
     context: unknown,
     target: MessageResourceTarget,
+    stickerAttachmentId?: string,
   ): Promise<CheckedDeliveryRead> {
     const plan = await this.reads.create(scope, context);
     const reference = await this.references.load(scope, plan, {
       subjectId: target.subjectId,
       expectedGeneration: target.expectedGeneration,
       messageId: target.messageId,
+      ...(stickerAttachmentId && { stickerAttachmentId }),
     });
     const current = await this.references.revalidate(scope, reference);
     const permission = await this.resources.authorizeReplay(

@@ -38,11 +38,10 @@ export class CurrentCallMediaIngressTransport extends CallMediaIngressTransport 
   };
 
   readonly confirm = async (
-    scope: TransactionScope,
+    _scope: TransactionScope,
     current: CurrentCallMedia,
     lease: CallMediaTransportLease,
   ): Promise<number> => {
-    await this.admit(scope, current);
     const leg = this.legs.get(lease.leaseId);
     if (leg === undefined) throw new CallUnavailableError();
     return leg.confirm(Math.min(current.call.leaseUntil, lease.expiresAt));
@@ -73,7 +72,7 @@ export class CurrentCallMediaIngressTransport extends CallMediaIngressTransport 
       this.transport.open(lease, (_confirmed, lifetime) => {
         const leg = new PrivateCallMediaLeg({
           browser,
-          driver,
+          driver: reservation.transport ?? driver,
           guard,
           lifetime,
           offer,

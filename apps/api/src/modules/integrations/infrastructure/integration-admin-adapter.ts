@@ -210,6 +210,8 @@ export class DrizzleIntegrationAdmin
         tenantId: intents.tenantId,
         integrationId: intents.integrationId,
         actorId: intents.actorId,
+        targetKind: intents.targetKind,
+        targetKey: intents.targetKey,
         revision: intents.revision,
       })
       .from(intents)

@@ -1,0 +1,1105 @@
+{
+  "schemaVersion": 1,
+  "task": "MB4-057",
+  "stage": "cap187Local20261212",
+  "status": "BLOCKED",
+  "stageStatus": "PUBLISHED_SYNTHETIC_EVIDENCE_WITH_OPEN_BEHAVIOR",
+  "taskDone": false,
+  "recordedAtUtc": "2026-12-12T03:26:10.730341+00:00",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "gitRoot": "/home/vladimir/Documents/MessageBoxV4+/prog",
+  "sshAlias": "taskstree-local",
+  "shell": "/bin/sh",
+  "login": false,
+  "verificationOfHostAndCwd": [
+    {
+      "command": "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && hostname && pwd'",
+      "exitCode": 255,
+      "stderr": "Bad owner or permissions on /etc/ssh/ssh_config.d/20-systemd-ssh-proxy.conf"
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && hostname && pwd'",
+      "exitCode": 0,
+      "stdout": "vladimir-CompName\n/home/vladimir/Documents/MessageBoxV4+\n"
+    }
+  ],
+  "requestedLaunch": {
+    "model": "gpt-6.2-sol",
+    "reasoning": "max",
+    "runtimeAttestation": "unavailable"
+  },
+  "playbookV31Present": false,
+  "checkout": {
+    "head": "650b7b3c1634d75040f141d16178dd0c9e25e6ac",
+    "branch": "feat/ui-functional-reaudit-2026-11-03",
+    "sourceManifest": {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/checkout-source.sha256",
+      "bytes": 304828,
+      "sha256": "841473b2402949db9cb0fed4e468c7540adbe57ed216a365d0dd39ee3ac8c783"
+    }
+  },
+  "taskDescription": {
+    "path": "prog/memory/plans/0067-messagebox-v4/tasks/MB4-057.md",
+    "bytes": 42588,
+    "sha256": "e4314aba1a39a08316a5a807d7699aa4801e076a27cf0037938abfda8b786457"
+  },
+  "publication": {
+    "destination": "/home/vladimir/Documents/MessageBoxV4+/prog",
+    "mode": "working checkout",
+    "changed": [
+      {
+        "path": "prog/docs/acceptance/capability-matrix.md",
+        "bytes": 88147,
+        "sha256": "bc8ff7ebd619c71928353473cb55e091fff0182d84026a2dfa277102f9604474"
+      },
+      {
+        "path": "prog/docs/acceptance/capability-matrix-evidence.json",
+        "bytes": 2356918,
+        "sha256": "7ac2d60272ad219301c84c71af537c8467633196ed235bea863f2d37f7448b0c"
+      }
+    ],
+    "retainedSpec": {
+      "path": "prog/apps/api/test/acceptance/capability-matrix.spec.ts",
+      "bytes": 11856,
+      "sha256": "7f9f3e3fdb6a8b1bd7a38053a26fa837794a727185a321c0f730759e4e2d2646"
+    },
+    "outerCommand": {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/publish.sh'",
+      "exitCode": 0
+    },
+    "steps": [
+      {
+        "step": "before",
+        "command": "/bin/sh -c 'cd prog && sha256sum --quiet -c \"$1\"' check-before /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/checkout-source.sha256",
+        "exitCode": 0
+      },
+      {
+        "step": "review",
+        "command": "env PYTHONDONTWRITEBYTECODE=1 python3 /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/review.py",
+        "exitCode": 0
+      },
+      {
+        "step": "apply-check",
+        "command": "git -C prog apply --check --whitespace=error -- /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/reviewed.patch",
+        "exitCode": 0
+      },
+      {
+        "step": "apply",
+        "command": "git -C prog apply --whitespace=error -- /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/reviewed.patch",
+        "exitCode": 0
+      },
+      {
+        "step": "readback-capability-matrix.md",
+        "command": "cmp -- prog/docs/acceptance/capability-matrix.md /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/proposed/capability-matrix.md",
+        "exitCode": 0
+      },
+      {
+        "step": "readback-capability-matrix-evidence.json",
+        "command": "cmp -- prog/docs/acceptance/capability-matrix-evidence.json /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/proposed/capability-matrix-evidence.json",
+        "exitCode": 0
+      },
+      {
+        "step": "unchanged",
+        "command": "/bin/sh -c 'cd prog && sha256sum --quiet -c \"$1\"' check-after /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/checkout-source-unchanged.sha256",
+        "exitCode": 0
+      }
+    ]
+  },
+  "coverage": {
+    "capabilities": 187,
+    "cells": 365,
+    "projectionChecksExpected": 365,
+    "wireProjectionCells": 329,
+    "otherMatrixChecksExpected": 36,
+    "previouslyCoveredSynthetic": 196,
+    "newlyCoveredSynthetic": 22,
+    "coveredSynthetic": 218,
+    "openLocal": 147,
+    "negativeAudioPassed": 12,
+    "maxCleanupPassed": 1,
+    "browserPassed": 9,
+    "browserCases": 9,
+    "callListFailed": 3,
+    "callHintsOpen": 3,
+    "videoNotRun": 18,
+    "projectionChecksPassed": 365
+  },
+  "projection": {
+    "expected": 365,
+    "report": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/matrix01/capability-matrix.json",
+    "verificationReceipt": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/MB4-057-final.json",
+    "status": "PASS",
+    "executed": 365,
+    "failed": 0,
+    "skipped": 0,
+    "reportArtifact": {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/matrix01/capability-matrix.json",
+      "bytes": 116847,
+      "sha256": "677a38c305b6b9f5fc6e49b40497d25b5db364167ffcc3772996ff2e5d5f0fa2"
+    }
+  },
+  "quality": {
+    "status": "PASS",
+    "makeCheck": {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/quality01/check.log",
+      "bytes": 1043,
+      "sha256": "e840b89c8b550b83a7f84ba4670d124a0d814a1af57587a8b8be2c8b9e08f79c"
+    },
+    "specLintFormatTypes": {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/quality01/matrix-types.log",
+      "bytes": 941,
+      "sha256": "882fcfdd6e6f8206f47b32bf59531326e852ff5251ec4a06c40a7ef3fdd1800b"
+    }
+  },
+  "max187": [
+    {
+      "layer": "CURRENT_STOCK_HTTP_POSTGRES",
+      "report": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/max01/cap187-observations.json",
+        "bytes": 2510,
+        "sha256": "3df7100f5d4a87005081db24d14fdc2e9245aad4a0dabebb4e95727bd6ef3a0a"
+      },
+      "case": "CAP-187:max:direct:not_applicable:application.call_readiness_loss_cleanup"
+    },
+    {
+      "layer": "CURRENT_STOCK_HTTP_POSTGRES",
+      "report": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/max01/cap187-fences.json",
+        "bytes": 2839,
+        "sha256": "12cc400164226c0226f0c47209c319c5a99c25d3a0bcd51a37f88ba80be4200c"
+      },
+      "case": "native_connected=false, client/scope"
+    },
+    {
+      "layer": "VERIFIED_UPSTREAM_RECEIPT",
+      "report": {
+        "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-063-orca-20261212-15539a8c1c2b.json",
+        "bytes": 98198,
+        "sha256": "15539a8c1c2bedd887dab13aefa41ddc1b5cfb19e8fc067f9fc09e5ead9c9fb9"
+      },
+      "case": "CAP-187:max:direct:not_applicable:application.call_readiness_loss_cleanup"
+    }
+  ],
+  "directedCallCases": {
+    "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/calls01/directed-call-cases.json",
+    "bytes": 9465,
+    "sha256": "5f969430ecb55e0fd299ee4002e8fab35f5ff8897217e9ee48eb31348f5c49ad"
+  },
+  "observedOpenCriteria": {
+    "CAP-167–169": "Selected-empty reader with dialog ACL received HTTP 409 OWNERSHIP_CHANGED.",
+    "CAP-170–172": "Current response omits can_claim/mine. Changed client sees no handle. Stale Answer was blocked.",
+    "CAP-131–133 and CAP-140–142": {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/call-video-inputs.json",
+      "bytes": 5034,
+      "sha256": "d9ccd1e4810061bbc14d126a27c259bcf284ca96f36a68841272343a5ec224af"
+    },
+    "CAP-108:whatsapp:channel": "MB4-062/086 require provider-confirmed child kind=channel and scoped open/readback."
+  },
+  "browser": {
+    "caseReport": {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/browser-inputs/reads07/browser/cases.json",
+      "bytes": 9517,
+      "sha256": "d0408c38d542a196ebb0ab3dec9c7a202bf39f44951f9ecf4c1c463a08f8564e"
+    },
+    "vitest": {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/browser-inputs/reads07/browser/vitest.json",
+      "bytes": 3938,
+      "sha256": "cb1c3125faf40ea537053a9c8bcbdb02c123c55089935cb0b079de4f1644fd1f"
+    },
+    "sandboxedChromium": "156.0.8078.80",
+    "method": "Использован штатный кабинет. Отключена эмуляция фокуса Playwright. Высота панели и строк задана для одновременной видимости 105 ID. Измерение использует события Chromium, реальный POST и строки PostgreSQL.",
+    "runs": [
+      {
+        "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/browser-inputs/stand.sh reads01'",
+        "exitCode": 2,
+        "steps": {
+          "postgres": 0,
+          "boot": 2
+        },
+        "recordedCommands": {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/browser-inputs/reads01/commands.jsonl",
+          "bytes": 146,
+          "sha256": "7b56069aa3d7896b84465dafabb4a130afa2098b8a6a69ea539b6551d3e031e2"
+        },
+        "logs": [
+          {
+            "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/browser-inputs/reads01/boot.log",
+            "bytes": 1022,
+            "sha256": "0359972453374482a99663e74e61b2d7d95b561650ac48294442c6fe365fd31c"
+          }
+        ],
+        "outcomes": [],
+        "retainedFixture": [
+          {
+            "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/browser-inputs/reads01/integration/cabinet.ts",
+            "bytes": 7523,
+            "sha256": "db0547c903a28cecb792e0a9a781236242273029c67d96c316193040bb4187e5"
+          },
+          {
+            "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/browser-inputs/reads01/integration/visible-reads-browser.spec.ts",
+            "bytes": 11258,
+            "sha256": "b198ee748aa91dfafd7d16ec0898548f997aa91a25694f3a65bdbf12d7488df6"
+          }
+        ]
+      },
+      {
+        "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/browser-inputs/stand.sh reads02'",
+        "exitCode": 2,
+        "steps": {
+          "postgres": 0,
+          "boot": 2
+        },
+        "recordedCommands": {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/browser-inputs/reads02/commands.jsonl",
+          "bytes": 146,
+          "sha256": "7b56069aa3d7896b84465dafabb4a130afa2098b8a6a69ea539b6551d3e031e2"
+        },
+        "logs": [
+          {
+            "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/browser-inputs/reads02/boot.log",
+            "bytes": 1228,
+            "sha256": "d2a7b5db0c394041bc63022f521713703a98a9babed30c2c43451a830fa682a1"
+          }
+        ],
+        "outcomes": [],
+        "retainedFixture": [
+          {
+            "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/browser-inputs/reads02/integration/cabinet.ts",
+            "bytes": 7523,
+            "sha256": "db0547c903a28cecb792e0a9a781236242273029c67d96c316193040bb4187e5"
+          },
+          {
+            "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/browser-inputs/reads02/integration/visible-reads-browser.spec.ts",
+            "bytes": 11258,
+            "sha256": "b198ee748aa91dfafd7d16ec0898548f997aa91a25694f3a65bdbf12d7488df6"
+          }
+        ]
+      },
+      {
+        "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/browser-inputs/stand.sh reads03'",
+        "exitCode": 2,
+        "steps": {
+          "postgres": 0,
+          "boot": 0,
+          "empty-bootstrap-schemas": 0,
+          "migrate": 0,
+          "migration-count": 0,
+          "postgres-version": 0,
+          "build": 0,
+          "tls": 2
+        },
+        "recordedCommands": {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/browser-inputs/reads03/commands.jsonl",
+          "bytes": 705,
+          "sha256": "f54cf2e6073566b2f17785932b3b2082354c2bf509c66b5045ee6874dc0cc1dc"
+        },
+        "logs": [
+          {
+            "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/browser-inputs/reads03/tls.log",
+            "bytes": 166,
+            "sha256": "5a3d36e626c5e0f105e93128281f7ace7960a00a05e4c83f5d4b45b6496e119b"
+          }
+        ],
+        "outcomes": [],
+        "retainedFixture": [
+          {
+            "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/browser-inputs/reads03/integration/cabinet.ts",
+            "bytes": 7523,
+            "sha256": "db0547c903a28cecb792e0a9a781236242273029c67d96c316193040bb4187e5"
+          },
+          {
+            "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/browser-inputs/reads03/integration/visible-reads-browser.spec.ts",
+            "bytes": 11258,
+            "sha256": "b198ee748aa91dfafd7d16ec0898548f997aa91a25694f3a65bdbf12d7488df6"
+          }
+        ]
+      },
+      {
+        "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/browser-inputs/stand.sh reads04'",
+        "exitCode": 2,
+        "steps": {
+          "postgres": 0,
+          "boot": 0,
+          "empty-bootstrap-schemas": 0,
+          "migrate": 0,
+          "migration-count": 0,
+          "postgres-version": 0,
+          "build": 0,
+          "tls": 0,
+          "browser-start": 0,
+          "chromium": 2
+        },
+        "recordedCommands": {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/browser-inputs/reads04/commands.jsonl",
+          "bytes": 1062,
+          "sha256": "3d48188c365f092e506ea62be8634ab50df490a01920fdaa565feafc98f07f9e"
+        },
+        "logs": [
+          {
+            "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/browser-inputs/reads04/chromium.log",
+            "bytes": 6869,
+            "sha256": "1ec5beea1f67adb2e2fe9f4768b1d24bad9fd5bd0d98d774147f214f4d18cf8a"
+          }
+        ],
+        "outcomes": [
+          {
+            "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/browser-inputs/reads04/browser/vitest.json",
+            "bytes": 9991,
+            "sha256": "bb873caee97d687b100085326abfebe3fefdb5856d14d5f552b598ff295921d8"
+          },
+          {
+            "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/browser-inputs/reads04/browser/runtime.json",
+            "bytes": 250,
+            "sha256": "cf03b9d2c1ab8a43f27e4e6e2cdaf88c09067ed6970a1287e4dcb15ce127e08a"
+          },
+          {
+            "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/browser-inputs/reads04/browser/cases.json",
+            "bytes": 2814,
+            "sha256": "d762fbbd50e660deb6f70d751a86e08797fc92112ed5780f6f92588025628e85"
+          }
+        ],
+        "retainedFixture": [
+          {
+            "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/browser-inputs/reads04/integration/cabinet.ts",
+            "bytes": 7523,
+            "sha256": "db0547c903a28cecb792e0a9a781236242273029c67d96c316193040bb4187e5"
+          },
+          {
+            "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/browser-inputs/reads04/integration/visible-reads-browser.spec.ts",
+            "bytes": 11258,
+            "sha256": "b198ee748aa91dfafd7d16ec0898548f997aa91a25694f3a65bdbf12d7488df6"
+          }
+        ]
+      },
+      {
+        "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/browser-inputs/stand.sh reads05'",
+        "exitCode": 2,
+        "steps": {
+          "postgres": 0,
+          "boot": 0,
+          "empty-bootstrap-schemas": 0,
+          "migrate": 0,
+          "migration-count": 0,
+          "postgres-version": 0,
+          "build": 0,
+          "tls": 0,
+          "browser-start": 0,
+          "chromium": 2
+        },
+        "recordedCommands": {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/browser-inputs/reads05/commands.jsonl",
+          "bytes": 1062,
+          "sha256": "3d48188c365f092e506ea62be8634ab50df490a01920fdaa565feafc98f07f9e"
+        },
+        "logs": [
+          {
+            "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/browser-inputs/reads05/chromium.log",
+            "bytes": 8544,
+            "sha256": "ac16b988001ab664e6ae727538231aa92d47780ca13bef5d37f7c0709a30d60d"
+          }
+        ],
+        "outcomes": [
+          {
+            "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/browser-inputs/reads05/browser/vitest.json",
+            "bytes": 10207,
+            "sha256": "7c4be4e85347c65564cac7fcc6536420801cc681fb8295d74d4f46779fbc1923"
+          },
+          {
+            "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/browser-inputs/reads05/browser/runtime.json",
+            "bytes": 250,
+            "sha256": "cf03b9d2c1ab8a43f27e4e6e2cdaf88c09067ed6970a1287e4dcb15ce127e08a"
+          },
+          {
+            "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/browser-inputs/reads05/browser/cases.json",
+            "bytes": 2814,
+            "sha256": "d762fbbd50e660deb6f70d751a86e08797fc92112ed5780f6f92588025628e85"
+          }
+        ],
+        "retainedFixture": [
+          {
+            "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/browser-inputs/reads05/integration/cabinet.ts",
+            "bytes": 7523,
+            "sha256": "db0547c903a28cecb792e0a9a781236242273029c67d96c316193040bb4187e5"
+          },
+          {
+            "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/browser-inputs/reads05/integration/visible-reads-browser.spec.ts",
+            "bytes": 11532,
+            "sha256": "c5500f8795ff0d94d73977b9c40d9aa96d058ff9dcbe0acff60d79420d0e08d5"
+          }
+        ]
+      },
+      {
+        "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/browser-inputs/stand.sh reads06'",
+        "exitCode": 2,
+        "steps": {
+          "postgres": 0,
+          "boot": 0,
+          "empty-bootstrap-schemas": 0,
+          "migrate": 0,
+          "migration-count": 0,
+          "postgres-version": 0,
+          "build": 0,
+          "tls": 0,
+          "browser-start": 0,
+          "chromium": 2
+        },
+        "recordedCommands": {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/browser-inputs/reads06/commands.jsonl",
+          "bytes": 1062,
+          "sha256": "3d48188c365f092e506ea62be8634ab50df490a01920fdaa565feafc98f07f9e"
+        },
+        "logs": [
+          {
+            "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/browser-inputs/reads06/chromium.log",
+            "bytes": 6807,
+            "sha256": "0a449f1fac391743ddd07a3835236f7b1bda1011957192271c728737d43c6dc2"
+          }
+        ],
+        "outcomes": [
+          {
+            "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/browser-inputs/reads06/browser/vitest.json",
+            "bytes": 9927,
+            "sha256": "4ed970cc10541d58926a4b8cecab3aff748f4cdb33ccaa0cc8a92f1f368b3f58"
+          },
+          {
+            "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/browser-inputs/reads06/browser/runtime.json",
+            "bytes": 250,
+            "sha256": "cf03b9d2c1ab8a43f27e4e6e2cdaf88c09067ed6970a1287e4dcb15ce127e08a"
+          },
+          {
+            "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/browser-inputs/reads06/browser/cases.json",
+            "bytes": 4218,
+            "sha256": "10b35b08eac3eb23ef2a143b0fbdda0c3b0aa0e1e97e6f095268b66a36dd1714"
+          }
+        ],
+        "retainedFixture": [
+          {
+            "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/browser-inputs/reads06/integration/cabinet.ts",
+            "bytes": 7523,
+            "sha256": "db0547c903a28cecb792e0a9a781236242273029c67d96c316193040bb4187e5"
+          },
+          {
+            "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/browser-inputs/reads06/integration/visible-reads-browser.spec.ts",
+            "bytes": 11711,
+            "sha256": "e4210def9d318cff28dd6e209b195ac6124c0243c4e68c56020430d0a6405576"
+          }
+        ]
+      },
+      {
+        "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/browser-inputs/stand.sh reads07'",
+        "exitCode": 0,
+        "steps": {
+          "postgres": 0,
+          "boot": 0,
+          "empty-bootstrap-schemas": 0,
+          "migrate": 0,
+          "migration-count": 0,
+          "postgres-version": 0,
+          "build": 0,
+          "tls": 0,
+          "browser-start": 0,
+          "chromium": 0
+        },
+        "recordedCommands": {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/browser-inputs/reads07/commands.jsonl",
+          "bytes": 1062,
+          "sha256": "3d48188c365f092e506ea62be8634ab50df490a01920fdaa565feafc98f07f9e"
+        },
+        "logs": [
+          {
+            "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/browser-inputs/reads07/chromium.log",
+            "bytes": 2929,
+            "sha256": "00d81f7befe93d21d9fe27027ef4b66e02db2632273c7ec167e903b0347559c9"
+          }
+        ],
+        "outcomes": [
+          {
+            "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/browser-inputs/reads07/browser/vitest.json",
+            "bytes": 3938,
+            "sha256": "cb1c3125faf40ea537053a9c8bcbdb02c123c55089935cb0b079de4f1644fd1f"
+          },
+          {
+            "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/browser-inputs/reads07/browser/runtime.json",
+            "bytes": 250,
+            "sha256": "cf03b9d2c1ab8a43f27e4e6e2cdaf88c09067ed6970a1287e4dcb15ce127e08a"
+          },
+          {
+            "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/browser-inputs/reads07/browser/cases.json",
+            "bytes": 9517,
+            "sha256": "d0408c38d542a196ebb0ab3dec9c7a202bf39f44951f9ecf4c1c463a08f8564e"
+          }
+        ],
+        "retainedFixture": [
+          {
+            "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/browser-inputs/reads07/integration/cabinet.ts",
+            "bytes": 7701,
+            "sha256": "41ef09f73b40138ecc7d563b7c79dc0c319d67b87ab9c775b971d8c1d25187f7"
+          },
+          {
+            "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/browser-inputs/reads07/integration/visible-reads-browser.spec.ts",
+            "bytes": 12046,
+            "sha256": "3a3d69d713aae3a861f78f6a29674ec1255cb594e6f78a2f1f6738dfbac1ae56"
+          }
+        ]
+      }
+    ]
+  },
+  "evidenceBuild": {
+    "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/stage-projection.sh reads07'",
+    "exitCode": 0
+  },
+  "runs": [
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/run-calls.sh max01 cap187'",
+      "exitCode": 0,
+      "steps": [
+        {
+          "step": "contracts",
+          "command": "make --no-print-directory -C /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/snapshot SHELL=/bin/sh 'TOOLS_COMPOSE=docker compose --env-file /dev/null --project-name mb4057-cap187-max01-offline -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/inputs/offline.yaml' mb4-contracts-build",
+          "exitCode": 0,
+          "log": {
+            "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/max01/contracts.log",
+            "bytes": 289,
+            "sha256": "0ba510321e4cb68f2c7f226cb7c7a715063a83d74c39d8eac20206899872ff0a"
+          }
+        },
+        {
+          "step": "api-build",
+          "command": "make --no-print-directory -C /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/snapshot SHELL=/bin/sh 'TOOLS_COMPOSE=docker compose --env-file /dev/null --project-name mb4057-cap187-max01-offline -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/inputs/offline.yaml' mb4-api-build",
+          "exitCode": 0,
+          "log": {
+            "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/max01/api-build.log",
+            "bytes": 287,
+            "sha256": "cd3af6da40da010f202d93de4fe3b52363cd4f809b9d2750322f02054ef2d43c"
+          }
+        },
+        {
+          "step": "db-up",
+          "command": "docker compose --env-file /dev/null --project-name mb4057-cap187-max01 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/inputs/offline.yaml -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/inputs/synthetic.yaml -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/inputs/results.yaml up --wait -d --wait-timeout 60 db",
+          "exitCode": 0,
+          "log": {
+            "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/max01/db-up.log",
+            "bytes": 272,
+            "sha256": "85d0429e91c544391febb6096d6a511389fdbe1354a249b1ff9261c01ad9d0c3"
+          }
+        },
+        {
+          "step": "postgres-version",
+          "command": "docker compose --env-file /dev/null --project-name mb4057-cap187-max01 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/inputs/offline.yaml -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/inputs/synthetic.yaml -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/inputs/results.yaml exec -T db psql -X -p 15433 -U mb4_fixture_admin -d mb4_synthetic_verify -v ON_ERROR_STOP=1 -Atc 'SHOW server_version'",
+          "exitCode": 0,
+          "log": {
+            "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/max01/postgres-version.log",
+            "bytes": 30,
+            "sha256": "01491b0db046beeef789de329e17e4ab4d177033a0e0813371416c493a4613b0"
+          }
+        },
+        {
+          "step": "bootstrap",
+          "command": "make --no-print-directory -C /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/snapshot SHELL=/bin/sh 'TOOLS_COMPOSE=docker compose --env-file /dev/null --project-name mb4057-cap187-max01 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/inputs/offline.yaml -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/inputs/synthetic.yaml -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/inputs/results.yaml' mb4-db-fixture-bootstrap",
+          "exitCode": 0,
+          "log": {
+            "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/max01/bootstrap.log",
+            "bytes": 710,
+            "sha256": "d24d1bf1ddf1ae32d2f75f802c862eb121b50b9ba8881e744b2d8e694720afe4"
+          }
+        },
+        {
+          "step": "bootstrap-schemas",
+          "command": "docker compose --env-file /dev/null --project-name mb4057-cap187-max01 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/inputs/offline.yaml -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/inputs/synthetic.yaml -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/inputs/results.yaml exec -T db psql -X -p 15433 -U mb4_fixture_admin -d mb4_synthetic_verify -v ON_ERROR_STOP=1 -c 'DROP SCHEMA identity,media,realtime RESTRICT'",
+          "exitCode": 0,
+          "log": {
+            "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/max01/bootstrap-schemas.log",
+            "bytes": 12,
+            "sha256": "5fd4dd983ae182329483d342c600c771914d0dccac3ac4e65f1978d5f8ab0a35"
+          }
+        },
+        {
+          "step": "migrate",
+          "command": "make --no-print-directory -C /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/snapshot SHELL=/bin/sh 'TOOLS_COMPOSE=docker compose --env-file /dev/null --project-name mb4057-cap187-max01 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/inputs/offline.yaml -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/inputs/synthetic.yaml -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/inputs/results.yaml' mb4-call-db-migrate",
+          "exitCode": 0,
+          "log": {
+            "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/max01/migrate.log",
+            "bytes": 654,
+            "sha256": "30e537b600fb8ae7a4fd32af306395e7a061978e040d4d75709a2ed4395f24bf"
+          }
+        },
+        {
+          "step": "migration-ledger",
+          "command": "docker compose --env-file /dev/null --project-name mb4057-cap187-max01 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/inputs/offline.yaml -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/inputs/synthetic.yaml -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/inputs/results.yaml exec -T db psql -X -p 15433 -U mb4_fixture_admin -d mb4_synthetic_verify -v ON_ERROR_STOP=1 -Atc 'SELECT id,hash,created_at FROM drizzle.__drizzle_migrations ORDER BY id'",
+          "exitCode": 0,
+          "log": {
+            "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/max01/migration-ledger.log",
+            "bytes": 8856,
+            "sha256": "2fff7eca3dc3ef11c255b89e327c1951d07533be4774136c6d2dd744704680f1"
+          }
+        },
+        {
+          "step": "cap187-original",
+          "command": "make --no-print-directory -C /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/snapshot SHELL=/bin/sh 'TOOLS_COMPOSE=docker compose --env-file /dev/null --project-name mb4057-cap187-max01 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/inputs/offline.yaml -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/inputs/synthetic.yaml -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/inputs/results.yaml' -f Makefile -f .cache/messagebox-v4/MB4-063/verification.mk mb4063-http PROBE=mb4057-cap187.mjs",
+          "exitCode": 0,
+          "log": {
+            "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/max01/cap187-original.log",
+            "bytes": 2654,
+            "sha256": "8b0fd42b0bff545c83aca28af112fe94dc8bbeee3feac156583a0da4699b44d3"
+          }
+        },
+        {
+          "step": "cap187-fences",
+          "command": "make --no-print-directory -C /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/snapshot SHELL=/bin/sh 'TOOLS_COMPOSE=docker compose --env-file /dev/null --project-name mb4057-cap187-max01 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/inputs/offline.yaml -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/inputs/synthetic.yaml -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/inputs/results.yaml' -f Makefile -f .cache/messagebox-v4/MB4-063/verification.mk mb4063-http PROBE=mb4063-stock-fences.mjs",
+          "exitCode": 0,
+          "log": {
+            "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/max01/cap187-fences.log",
+            "bytes": 2905,
+            "sha256": "9eb191f2d91f51aa13a99fdc0276dc727ba6ac1551ba92e8396cee173b9b1594"
+          }
+        }
+      ],
+      "cleanup": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/max01/cleanup.log",
+        "bytes": 317,
+        "sha256": "3a7130ff8d15e84c5ea8e3759692562c71d02040bc0459dab50dd9e80f3c60fb"
+      }
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/run-calls.sh calls01 calls'",
+      "exitCode": 0,
+      "steps": [
+        {
+          "step": "contracts",
+          "command": "make --no-print-directory -C /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/snapshot SHELL=/bin/sh 'TOOLS_COMPOSE=docker compose --env-file /dev/null --project-name mb4057-cap187-calls01-offline -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/inputs/offline.yaml' mb4-contracts-build",
+          "exitCode": 0,
+          "log": {
+            "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/calls01/contracts.log",
+            "bytes": 291,
+            "sha256": "7746eb4384912faf78718b1cb5870aa23e822118946d8ad6e543e027dc56ac8f"
+          }
+        },
+        {
+          "step": "api-build",
+          "command": "make --no-print-directory -C /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/snapshot SHELL=/bin/sh 'TOOLS_COMPOSE=docker compose --env-file /dev/null --project-name mb4057-cap187-calls01-offline -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/inputs/offline.yaml' mb4-api-build",
+          "exitCode": 0,
+          "log": {
+            "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/calls01/api-build.log",
+            "bytes": 289,
+            "sha256": "efaaf316b7880af2cf3565d37019e6636219b3d4c93499c7d56e39f657e4d9c1"
+          }
+        },
+        {
+          "step": "db-up",
+          "command": "docker compose --env-file /dev/null --project-name mb4057-cap187-calls01 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/inputs/offline.yaml -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/inputs/synthetic.yaml -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/inputs/results.yaml up --wait -d --wait-timeout 60 db",
+          "exitCode": 0,
+          "log": {
+            "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/calls01/db-up.log",
+            "bytes": 284,
+            "sha256": "7aaa56e36412378485be0eb8fd14b96822b2df3d40169e51e39a5e4482211a12"
+          }
+        },
+        {
+          "step": "postgres-version",
+          "command": "docker compose --env-file /dev/null --project-name mb4057-cap187-calls01 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/inputs/offline.yaml -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/inputs/synthetic.yaml -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/inputs/results.yaml exec -T db psql -X -p 15433 -U mb4_fixture_admin -d mb4_synthetic_verify -v ON_ERROR_STOP=1 -Atc 'SHOW server_version'",
+          "exitCode": 0,
+          "log": {
+            "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/calls01/postgres-version.log",
+            "bytes": 30,
+            "sha256": "01491b0db046beeef789de329e17e4ab4d177033a0e0813371416c493a4613b0"
+          }
+        },
+        {
+          "step": "bootstrap",
+          "command": "make --no-print-directory -C /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/snapshot SHELL=/bin/sh 'TOOLS_COMPOSE=docker compose --env-file /dev/null --project-name mb4057-cap187-calls01 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/inputs/offline.yaml -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/inputs/synthetic.yaml -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/inputs/results.yaml' mb4-db-fixture-bootstrap",
+          "exitCode": 0,
+          "log": {
+            "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/calls01/bootstrap.log",
+            "bytes": 712,
+            "sha256": "3ee8ab87560588b40bffa8b0a45b0b7de9299db93ace46c0e51f6c6937839444"
+          }
+        },
+        {
+          "step": "bootstrap-schemas",
+          "command": "docker compose --env-file /dev/null --project-name mb4057-cap187-calls01 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/inputs/offline.yaml -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/inputs/synthetic.yaml -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/inputs/results.yaml exec -T db psql -X -p 15433 -U mb4_fixture_admin -d mb4_synthetic_verify -v ON_ERROR_STOP=1 -c 'DROP SCHEMA identity,media,realtime RESTRICT'",
+          "exitCode": 0,
+          "log": {
+            "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/calls01/bootstrap-schemas.log",
+            "bytes": 12,
+            "sha256": "5fd4dd983ae182329483d342c600c771914d0dccac3ac4e65f1978d5f8ab0a35"
+          }
+        },
+        {
+          "step": "migrate",
+          "command": "make --no-print-directory -C /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/snapshot SHELL=/bin/sh 'TOOLS_COMPOSE=docker compose --env-file /dev/null --project-name mb4057-cap187-calls01 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/inputs/offline.yaml -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/inputs/synthetic.yaml -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/inputs/results.yaml' mb4-call-db-migrate",
+          "exitCode": 0,
+          "log": {
+            "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/calls01/migrate.log",
+            "bytes": 656,
+            "sha256": "74159e10ac7c48479cb280b4f2ee12e6a5939b0886ebd6145b8fa75fc3bd2a80"
+          }
+        },
+        {
+          "step": "migration-ledger",
+          "command": "docker compose --env-file /dev/null --project-name mb4057-cap187-calls01 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/inputs/offline.yaml -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/inputs/synthetic.yaml -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/inputs/results.yaml exec -T db psql -X -p 15433 -U mb4_fixture_admin -d mb4_synthetic_verify -v ON_ERROR_STOP=1 -Atc 'SELECT id,hash,created_at FROM drizzle.__drizzle_migrations ORDER BY id'",
+          "exitCode": 0,
+          "log": {
+            "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/calls01/migration-ledger.log",
+            "bytes": 8856,
+            "sha256": "2fff7eca3dc3ef11c255b89e327c1951d07533be4774136c6d2dd744704680f1"
+          }
+        },
+        {
+          "step": "directed-calls",
+          "command": "make --no-print-directory -C /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/snapshot SHELL=/bin/sh 'TOOLS_COMPOSE=docker compose --env-file /dev/null --project-name mb4057-cap187-calls01 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/inputs/offline.yaml -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/inputs/synthetic.yaml -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/inputs/results.yaml' -f Makefile -f .cache/messagebox-v4/MB4-063/verification.mk mb4063-http PROBE=mb4057-call-cases.mjs",
+          "exitCode": 0,
+          "log": {
+            "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/calls01/directed-calls.log",
+            "bytes": 839,
+            "sha256": "7daa6157e67aad8736cb23a1888e6f0f54d6b4cf0179a03c8991f4076c088407"
+          }
+        }
+      ],
+      "cleanup": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/calls01/cleanup.log",
+        "bytes": 327,
+        "sha256": "2c14184b2fb0cf9c61097162f1e2a38c01253dc04c8869e354e87852337cf26a"
+      }
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/run-matrix.sh quality01 check'",
+      "exitCode": 0,
+      "steps": [
+        {
+          "step": "check",
+          "command": "make --no-print-directory -C /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/snapshot SHELL=/bin/sh 'TOOLS_COMPOSE=docker compose --env-file /dev/null --project-name mb4057-final-quality01-offline -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/inputs/offline.yaml' check",
+          "exitCode": 0,
+          "log": {
+            "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/quality01/check.log",
+            "bytes": 1043,
+            "sha256": "e840b89c8b550b83a7f84ba4670d124a0d814a1af57587a8b8be2c8b9e08f79c"
+          }
+        },
+        {
+          "step": "matrix-types",
+          "command": "make --no-print-directory -C /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/snapshot SHELL=/bin/sh 'TOOLS_COMPOSE=docker compose --env-file /dev/null --project-name mb4057-final-quality01-offline -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/inputs/offline.yaml' -f Makefile -f .cache/messagebox-v4/MB4-057/verification.mk mb4057-spec-quality",
+          "exitCode": 0,
+          "log": {
+            "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/quality01/matrix-types.log",
+            "bytes": 941,
+            "sha256": "882fcfdd6e6f8206f47b32bf59531326e852ff5251ec4a06c40a7ef3fdd1800b"
+          }
+        }
+      ],
+      "cleanup": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/quality01/cleanup.log",
+        "bytes": 268,
+        "sha256": "8fba0805dc4db135528878005ec6fa529f9dcc6fb27be48a9bb47fe9e30bc297"
+      }
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/run-matrix.sh matrix01 matrix'",
+      "exitCode": 0,
+      "steps": [
+        {
+          "step": "contracts",
+          "command": "make --no-print-directory -C /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/snapshot SHELL=/bin/sh 'TOOLS_COMPOSE=docker compose --env-file /dev/null --project-name mb4057-final-matrix01-offline -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/inputs/offline.yaml' mb4-contracts-build",
+          "exitCode": 0,
+          "log": {
+            "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/matrix01/contracts.log",
+            "bytes": 291,
+            "sha256": "2f4bb432cea141a1de1c22ad60b1c17d1e97bd58a7956fbe523315577636a436"
+          }
+        },
+        {
+          "step": "db-up",
+          "command": "docker compose --env-file /dev/null --project-name mb4057-final-matrix01 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/inputs/offline.yaml -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/inputs/synthetic.yaml -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/inputs/results.yaml up --wait -d --wait-timeout 60 db",
+          "exitCode": 0,
+          "log": {
+            "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/matrix01/db-up.log",
+            "bytes": 284,
+            "sha256": "4e55e8ba6411060597e7c5024ca84e58d64a106a08bcc63f1eb3a896c676e2d3"
+          }
+        },
+        {
+          "step": "postgres-version",
+          "command": "docker compose --env-file /dev/null --project-name mb4057-final-matrix01 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/inputs/offline.yaml -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/inputs/synthetic.yaml -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/inputs/results.yaml exec -T db psql -X -p 15433 -U mb4_fixture_admin -d mb4_synthetic_verify -v ON_ERROR_STOP=1 -Atc 'SHOW server_version'",
+          "exitCode": 0,
+          "log": {
+            "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/matrix01/postgres-version.log",
+            "bytes": 30,
+            "sha256": "01491b0db046beeef789de329e17e4ab4d177033a0e0813371416c493a4613b0"
+          }
+        },
+        {
+          "step": "bootstrap",
+          "command": "make --no-print-directory -C /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/snapshot SHELL=/bin/sh 'TOOLS_COMPOSE=docker compose --env-file /dev/null --project-name mb4057-final-matrix01 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/inputs/offline.yaml -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/inputs/synthetic.yaml -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/inputs/results.yaml' mb4-db-fixture-bootstrap",
+          "exitCode": 0,
+          "log": {
+            "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/matrix01/bootstrap.log",
+            "bytes": 712,
+            "sha256": "8afd08dc77c058e5101cd2cdbf47d72073dba3f80a84ed62586df89359cf8456"
+          }
+        },
+        {
+          "step": "bootstrap-schemas",
+          "command": "docker compose --env-file /dev/null --project-name mb4057-final-matrix01 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/inputs/offline.yaml -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/inputs/synthetic.yaml -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/inputs/results.yaml exec -T db psql -X -p 15433 -U mb4_fixture_admin -d mb4_synthetic_verify -v ON_ERROR_STOP=1 -c 'DROP SCHEMA identity,media,realtime RESTRICT'",
+          "exitCode": 0,
+          "log": {
+            "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/matrix01/bootstrap-schemas.log",
+            "bytes": 12,
+            "sha256": "5fd4dd983ae182329483d342c600c771914d0dccac3ac4e65f1978d5f8ab0a35"
+          }
+        },
+        {
+          "step": "migrate",
+          "command": "make --no-print-directory -C /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/snapshot SHELL=/bin/sh 'TOOLS_COMPOSE=docker compose --env-file /dev/null --project-name mb4057-final-matrix01 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/inputs/offline.yaml -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/inputs/synthetic.yaml -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/inputs/results.yaml' mb4-call-db-migrate",
+          "exitCode": 0,
+          "log": {
+            "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/matrix01/migrate.log",
+            "bytes": 656,
+            "sha256": "3bc029381313d84ba5e81dc0d3c72e12375dca3c310ce4466685d819091036d8"
+          }
+        },
+        {
+          "step": "migration-ledger",
+          "command": "docker compose --env-file /dev/null --project-name mb4057-final-matrix01 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/inputs/offline.yaml -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/inputs/synthetic.yaml -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/inputs/results.yaml exec -T db psql -X -p 15433 -U mb4_fixture_admin -d mb4_synthetic_verify -v ON_ERROR_STOP=1 -Atc 'SELECT id,hash,created_at FROM drizzle.__drizzle_migrations ORDER BY id'",
+          "exitCode": 0,
+          "log": {
+            "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/matrix01/migration-ledger.log",
+            "bytes": 8856,
+            "sha256": "2fff7eca3dc3ef11c255b89e327c1951d07533be4774136c6d2dd744704680f1"
+          }
+        },
+        {
+          "step": "capability-matrix",
+          "command": "make --no-print-directory -C /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/snapshot SHELL=/bin/sh 'TOOLS_COMPOSE=docker compose --env-file /dev/null --project-name mb4057-final-matrix01 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/inputs/offline.yaml -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/inputs/synthetic.yaml -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/inputs/results.yaml' -f Makefile -f .cache/messagebox-v4/MB4-057/verification.mk mb4057-verify F=apps/api/test/acceptance/capability-matrix.spec.ts RUN_ID=capability-matrix PATTERN=",
+          "exitCode": 0,
+          "log": {
+            "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/matrix01/capability-matrix.log",
+            "bytes": 74511,
+            "sha256": "ca39d42eb09ba57734ff1128e5f8e27c61ca655743a574e1899b249d4ff0c641"
+          }
+        }
+      ],
+      "cleanup": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/matrix01/cleanup.log",
+        "bytes": 327,
+        "sha256": "718edfa32e1954791cb41831826177fbfc938edbc75908cc90bb965186a375a6"
+      }
+    }
+  ],
+  "inputAndRunnerArtifacts": [
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/prepare.sh",
+      "bytes": 2945,
+      "sha256": "c7923363c0521a44b2241f4a5beef7230dd72325b869011cfaeb4938ac1a18d6"
+    },
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/verified-inputs.json",
+      "bytes": 4095,
+      "sha256": "33327ec7bf44b3b9b877bf4c9382696e2ebd61922d779dfac2c8e143b1911598"
+    },
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/checkout-source.sha256",
+      "bytes": 304828,
+      "sha256": "841473b2402949db9cb0fed4e468c7540adbe57ed216a365d0dd39ee3ac8c783"
+    },
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/checkout-source-unchanged.sha256",
+      "bytes": 304607,
+      "sha256": "59f6565ed544954dbef9d9dd44ce42bf3c8f54f49ac787fbb26a0a7a3808bbbf"
+    },
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/published.sha256",
+      "bytes": 349,
+      "sha256": "ad6ad419cc0691e9defcfd47f02bd738c681892365f39ed754b69a5d225045ab"
+    },
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/reviewed.patch",
+      "bytes": 242359,
+      "sha256": "1088a283c1a43ef5e5388e965453238a06fcfcfa66ebf5fc1114a7635e5b70fb"
+    },
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/build.py",
+      "bytes": 23335,
+      "sha256": "93d59275afeae01a263813779dbc59ca470064e7b0fad81dcdf17a10ff3b2aef"
+    },
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/review.py",
+      "bytes": 5177,
+      "sha256": "2cc07422dca28ca2ad11675f59ad10986efe20470d5e8b07c2fd6c16490e1b86"
+    },
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/stage-projection.sh",
+      "bytes": 681,
+      "sha256": "4840d8f9929ebf356158951e8f228aa54fd27c8638cc60696fc329ece6d92071"
+    },
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/projection-input.sha256",
+      "bytes": 361,
+      "sha256": "f50f6a55d8549a176d63c1c5fb0e07cd68274db77432acd25c4ba7e4ef0cd2a4"
+    },
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/publish.sh",
+      "bytes": 1667,
+      "sha256": "de0d0f23d91888ffac570912e17e55dc102b7745e3a76a3f3905b8fc98c54c85"
+    },
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/write-receipt.py",
+      "bytes": 7509,
+      "sha256": "d3f74858faad05eecef20ca34d2903e1acfb4f25b3b576616a6b52fb880e1105"
+    },
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/self-review.json",
+      "bytes": 838,
+      "sha256": "50aef2d215d64c648b41a859291ee3524f68b40a2ae4e335db16c323d1ffcdc6"
+    },
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/run-calls.sh",
+      "bytes": 5087,
+      "sha256": "cb01c60cfc98933a8c1ecbdaa445850391d42b2e93b6375a01ec9c7ea306e3dd"
+    },
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/run-matrix.sh",
+      "bytes": 4794,
+      "sha256": "e4bf37716e2d8813d6b0e4ed12f73ce6e5787abb0ad2c0db4a32593a2d8154c0"
+    },
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/verification.mk",
+      "bytes": 1010,
+      "sha256": "7407cd9e9c8c99a170192e568bdb62a7a26ac4955d7f89b1ed6b200460dd8887"
+    },
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/verification-063.mk",
+      "bytes": 762,
+      "sha256": "daf757a46c4290d52f48ee8b5d0ccc97ca294da8a5631fe8f2a752e3fd5018ef"
+    },
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/inputs/offline.yaml",
+      "bytes": 457,
+      "sha256": "397694f92f19396bd8520573a9c3231e2745204fd505ea2b68b529a109ea97cb"
+    },
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/inputs/synthetic.yaml",
+      "bytes": 792,
+      "sha256": "31e8255c710d1b19bdc1f67975a716ced0c56e51e3660cbad04639c77994cb8b"
+    },
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/inputs/results.yaml",
+      "bytes": 109,
+      "sha256": "47abe4ad32b77266f878c2f71f059e60c9fca17b91302a48ac986bd857bfb7f9"
+    },
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/inputs/generated-batch-052_003.json",
+      "bytes": 37211,
+      "sha256": "33dc86dd28383fb6d34fcf07c35e0a475f919e23e9ce41bedff43191190820e8"
+    },
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/inputs/mb4057-call-seed.mjs",
+      "bytes": 12001,
+      "sha256": "a5dec6e37716190cacdec40846652da92d0eef73ac84aaa4131edfd1c3a5f086"
+    },
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/inputs/mb4057-cap187.mjs",
+      "bytes": 9421,
+      "sha256": "d6641155c9635bf813a86bafeec5e2af060fbef02c953063db0124ad7f8ca7e2"
+    },
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/inputs/mb4063-stock-fences.mjs",
+      "bytes": 11570,
+      "sha256": "8f92a9b7c5050b878535f3d5f0d562582864a745d9ca86ce091114e0a10b48ce"
+    },
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/inputs/mb4057-call-cases.mjs",
+      "bytes": 10404,
+      "sha256": "0588d93f9c3b72cbeefde37545616f5a2f7710826b1496747d26aa66690989b0"
+    },
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/browser-inputs/stand.sh",
+      "bytes": 5782,
+      "sha256": "d712716c11c24c720862686098417152f86407c4b3d98238c9df65ab62bbbef8"
+    },
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/browser-inputs/stand.yaml",
+      "bytes": 3201,
+      "sha256": "a68dcd3e1919572e44fdf06b01b4cd5edb3d4368ad8cb19ae9e5daeb7f98f0e4"
+    },
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/browser-inputs/verification.mk",
+      "bytes": 1145,
+      "sha256": "45d5d0c36b9f1b331f6725018487a4df9392451171ba277922ca37646de488be"
+    },
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/browser-inputs/api.config.mts",
+      "bytes": 1507,
+      "sha256": "e9467569edd6adc8c20dfcd4e0074fe568b7ffc6d58f18b2c9219a504f95fcd7"
+    },
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/browser-inputs/launch-browser.mjs",
+      "bytes": 1455,
+      "sha256": "24c78ad75fcc5545dbc0d171c798e5ab5e9d7ff5e702eb569c8e451a02543b07"
+    },
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/browser-inputs/generated-batch-052_003.json",
+      "bytes": 37211,
+      "sha256": "33dc86dd28383fb6d34fcf07c35e0a475f919e23e9ce41bedff43191190820e8"
+    },
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/browser-inputs/cabinet.ts",
+      "bytes": 7701,
+      "sha256": "41ef09f73b40138ecc7d563b7c79dc0c319d67b87ab9c775b971d8c1d25187f7"
+    },
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/browser-inputs/visible-reads-browser.spec.ts",
+      "bytes": 12046,
+      "sha256": "3a3d69d713aae3a861f78f6a29674ec1255cb594e6f78a2f1f6738dfbac1ae56"
+    },
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/max01/database-network.txt",
+      "bytes": 7,
+      "sha256": "c5eddf4f36318a9b8b5674c4b9f9805429160b154e6054c625bc47789a2f40b5"
+    },
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/calls01/database-network.txt",
+      "bytes": 7,
+      "sha256": "c5eddf4f36318a9b8b5674c4b9f9805429160b154e6054c625bc47789a2f40b5"
+    },
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/max01/migration-ledger.log",
+      "bytes": 8856,
+      "sha256": "2fff7eca3dc3ef11c255b89e327c1951d07533be4774136c6d2dd744704680f1"
+    },
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/calls01/migration-ledger.log",
+      "bytes": 8856,
+      "sha256": "2fff7eca3dc3ef11c255b89e327c1951d07533be4774136c6d2dd744704680f1"
+    },
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/browser-inputs/reads07/topology.txt",
+      "bytes": 82,
+      "sha256": "b3372dcc6412f861b9b4081afa6f7c20d004a62320c8d1c69f040095091ae28e"
+    }
+  ],
+  "remaining": {
+    "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-057/cap187-local-20261212/MB4-057-remaining-cells.json",
+    "bytes": 158601,
+    "sha256": "5dbe9cbb3210e396a0e5094ba65f0baa9a1a6258017e796a6b433075929c28ca"
+  },
+  "handoff": {
+    "consumers": [
+      "MB4-066",
+      "MB4-098"
+    ],
+    "ownerChecks": {
+      "status": "NOT_RUN_OWNER",
+      "gates": [
+        "MB4-103",
+        "MB4-100"
+      ],
+      "covers": [
+        "real accounts and credentials",
+        "real provider delivery and read",
+        "live duplex audio",
+        "production and cutover"
+      ]
+    }
+  },
+  "coordinationFilesUpdated": []
+}

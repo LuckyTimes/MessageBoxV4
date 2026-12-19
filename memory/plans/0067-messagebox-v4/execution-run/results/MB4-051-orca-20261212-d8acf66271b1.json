@@ -1,0 +1,2955 @@
+{
+  "schemaVersion": 1,
+  "task": "MB4-051",
+  "stage": "CAP-097 MAX bounded recovery",
+  "status": "done",
+  "taskDone": true,
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "sshHost": "taskstree-local",
+  "terminalShell": "/bin/sh",
+  "login": false,
+  "requestedModel": "gpt-6.2-sol",
+  "requestedReasoning": "max",
+  "actualModelAttestation": "not_available",
+  "recordedAt": "2026-12-11T23:11:39.352545+00:00",
+  "rootPlaybook": "absent",
+  "receiptPath": "prog/.cache/messagebox-v4/MB4-051/cap-097/CAP-097-acceptance.json",
+  "checkout": {
+    "branch": "feat/ui-functional-reaudit-2026-11-03",
+    "head": "650b7b3c1634d75040f141d16178dd0c9e25e6ac",
+    "sourceManifest": {
+      "path": "prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a02/source.sha256",
+      "sha256": "c57d88923400ed0395b381883692c3214e7c11a13497d040efd76d82e4c8c814",
+      "bytes": 303687
+    },
+    "publication": "Local fixture files in the scoped git-ignored directory"
+  },
+  "commands": [
+    {
+      "command": "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && hostname && pwd'",
+      "exitCode": 255,
+      "stderr": "Bad owner or permissions on /etc/ssh/ssh_config.d/20-systemd-ssh-proxy.conf"
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && hostname && pwd'",
+      "exitCode": 0,
+      "stdout": "vladimir-CompName\n/home/vladimir/Documents/MessageBoxV4+\n"
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -C prog SHELL=/bin/sh -f .cache/messagebox-v4/MB4-051/cap-097/acceptance.mk format-fixtures'",
+      "exitCode": 0
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -C prog SHELL=/bin/sh -f .cache/messagebox-v4/MB4-051/cap-097/acceptance.mk window RUN_ID=a02'",
+      "exitCode": 0,
+      "steps": [
+        {
+          "step": "input-hashes",
+          "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+          "command": "sha256sum --strict --check /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-051/cap-097/window-a02/inputs.sha256",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-051/cap-097/window-a02/input-hashes.log",
+            "sha256": "ab4f7d1fe0b5551f5a2527b7b2ac039b33c29ccdd61f6fc22eb951ffd0fa1aaf",
+            "bytes": 1302
+          }
+        },
+        {
+          "step": "runtime-image",
+          "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+          "command": "docker image inspect --format '{{.Id}}' mb4-135-max@sha256:bd153f6e1df45b0d21160bae5990b1ea826dac89573ca7b1597f5da6c86f9801",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-051/cap-097/window-a02/runtime-image.log",
+            "sha256": "18309e31ccccd52654106d63bdf2bfd58004ceeb03b72b916a2b9cc35ec10803",
+            "bytes": 72
+          }
+        },
+        {
+          "step": "window-initial",
+          "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+          "command": "docker run --rm --pull=never --platform linux/amd64 --network none --read-only --cap-drop ALL --security-opt no-new-privileges --pids-limit 128 --memory 256m --user 1000:1000 -e CONNECTOR_TUNNEL_STATUS_FILE= --mount type=bind,src=/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-051/cap-097/max-history.py,dst=/lab/max-history.py,readonly --mount type=bind,src=/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-051/cap-097/max_upstream.py,dst=/lab/max_upstream.py,readonly --mount type=bind,src=/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-051/cap-097/window-a02/native,dst=/results --entrypoint /usr/local/bin/python3 mb4-135-max@sha256:bd153f6e1df45b0d21160bae5990b1ea826dac89573ca7b1597f5da6c86f9801 -IB /lab/max-history.py window initial /results",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-051/cap-097/window-a02/window-initial.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        },
+        {
+          "step": "window-reopened",
+          "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+          "command": "docker run --rm --pull=never --platform linux/amd64 --network none --read-only --cap-drop ALL --security-opt no-new-privileges --pids-limit 128 --memory 256m --user 1000:1000 -e CONNECTOR_TUNNEL_STATUS_FILE= --mount type=bind,src=/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-051/cap-097/max-history.py,dst=/lab/max-history.py,readonly --mount type=bind,src=/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-051/cap-097/max_upstream.py,dst=/lab/max_upstream.py,readonly --mount type=bind,src=/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-051/cap-097/window-a02/native,dst=/results --entrypoint /usr/local/bin/python3 mb4-135-max@sha256:bd153f6e1df45b0d21160bae5990b1ea826dac89573ca7b1597f5da6c86f9801 -IB /lab/max-history.py window reopened /results",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-051/cap-097/window-a02/window-reopened.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        }
+      ]
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -C prog SHELL=/bin/sh -f .cache/messagebox-v4/MB4-051/cap-097/acceptance.mk stock RUN_ID=a02'",
+      "exitCode": 0,
+      "steps": [
+        {
+          "step": "input-hashes",
+          "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+          "command": "sha256sum --strict --check /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a02/inputs.sha256",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a02/input-hashes.log",
+            "sha256": "ab4f7d1fe0b5551f5a2527b7b2ac039b33c29ccdd61f6fc22eb951ffd0fa1aaf",
+            "bytes": 1302
+          }
+        },
+        {
+          "step": "runtime-image",
+          "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+          "command": "docker image inspect --format '{{.Id}}' mb4-135-max@sha256:bd153f6e1df45b0d21160bae5990b1ea826dac89573ca7b1597f5da6c86f9801",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a02/runtime-image.log",
+            "sha256": "18309e31ccccd52654106d63bdf2bfd58004ceeb03b72b916a2b9cc35ec10803",
+            "bytes": 72
+          }
+        },
+        {
+          "step": "stock-inputs",
+          "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+          "command": "sha256sum --strict --check /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a02/stock-inputs.sha256",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a02/stock-inputs.log",
+            "sha256": "8eae79cfc91d53bd7c08be8a23956c0424d155bca219da608913a664ba33f3d9",
+            "bytes": 382
+          }
+        },
+        {
+          "step": "published-ingest",
+          "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+          "command": "sha256sum --strict --check /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-102/inbound-journals-20261211/published.sha256",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a02/published-ingest.log",
+            "sha256": "e9de5827646df06925b3c3c1af9b748fd024439c640ca33b3fbab4245befc546",
+            "bytes": 576
+          }
+        },
+        {
+          "step": "checkout-head",
+          "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+          "command": "git -C /home/vladimir/Documents/MessageBoxV4+/prog rev-parse HEAD",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a02/checkout-head.log",
+            "sha256": "aa1e01bd2a02e9d6823f2076ad97647ee04f9cfc67e1dcbb99ededddba7c19bf",
+            "bytes": 41
+          }
+        },
+        {
+          "step": "checkout-branch",
+          "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+          "command": "git -C /home/vladimir/Documents/MessageBoxV4+/prog branch --show-current",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a02/checkout-branch.log",
+            "sha256": "92e0a2e032660f2790866cb2659c7766ab9af9613af50846ace3840e7cec73dc",
+            "bytes": 38
+          }
+        },
+        {
+          "step": "snapshot",
+          "cwd": "/home/vladimir/Documents/MessageBoxV4+/prog",
+          "command": "rsync -a --exclude=.cache --exclude=node_modules --exclude=dist '--exclude=*.tsbuildinfo' '--exclude=.env*' '--exclude=.vite*' --exclude=.vitest-cache --relative Makefile compose.yaml package.json pnpm-lock.yaml pnpm-workspace.yaml .gitignore .prettierignore prettier.config.js eslint.config.js tsconfig.base.json tsconfig.json vitest.config.ts apps docker migration packages scripts /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a02/checkout/",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a02/snapshot.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        },
+        {
+          "step": "source-before",
+          "cwd": "/home/vladimir/Documents/MessageBoxV4+/prog",
+          "command": "sha256sum --strict --quiet --check /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a02/source.sha256",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a02/source-before.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        },
+        {
+          "step": "dependencies",
+          "cwd": "/home/vladimir/Documents/MessageBoxV4+/prog",
+          "command": "rsync -a --exclude=.vite --exclude=.vitest-cache --relative node_modules apps/api/node_modules apps/web/node_modules packages/contracts/node_modules packages/messagebox-sdk/node_modules /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a02/checkout/",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a02/dependencies.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        },
+        {
+          "step": "db-up",
+          "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+          "command": "docker compose --env-file /dev/null --project-name mb4051-cap097-a02 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a02/offline.yaml up --wait -d --wait-timeout 60 db",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a02/db-up.log",
+            "sha256": "0df0e9b5349650705e89efed028f9a84630a26779b0dac936257c764693e0f28",
+            "bytes": 260
+          }
+        },
+        {
+          "step": "db-topology",
+          "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+          "command": "docker inspect --format '{{.HostConfig.NetworkMode}}/{{len .HostConfig.PortBindings}}' 8866314071d68683e98361ae217db001dad48c393d556cb77ae7fb496952f5e5",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a02/db-topology.log",
+            "sha256": "c5eddf4f36318a9b8b5674c4b9f9805429160b154e6054c625bc47789a2f40b5",
+            "bytes": 7
+          }
+        },
+        {
+          "step": "tools-topology",
+          "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+          "command": "docker compose --env-file /dev/null --project-name mb4051-cap097-a02 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a02/offline.yaml run --rm --no-deps tools /bin/sh -ec 'test \"$(ls /sys/class/net)\" = lo; ls /sys/class/net'",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a02/tools-topology.log",
+            "sha256": "c6c7524e2111f22a9f7577211232d89a9e68cf5b9ed4a41ba77957c9771380a5",
+            "bytes": 3
+          }
+        },
+        {
+          "step": "postgres-version",
+          "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+          "command": "docker compose --env-file /dev/null --project-name mb4051-cap097-a02 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a02/offline.yaml exec -T db psql -X -p 15433 -U mb4_fixture_admin -d mb4_synthetic_verify -v ON_ERROR_STOP=1 -Atc 'SHOW server_version'",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a02/postgres-version.log",
+            "sha256": "01491b0db046beeef789de329e17e4ab4d177033a0e0813371416c493a4613b0",
+            "bytes": 30
+          }
+        },
+        {
+          "step": "bootstrap",
+          "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+          "command": "make --no-print-directory -C /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a02/checkout SHELL=/bin/sh 'TOOLS_COMPOSE=docker compose --env-file /dev/null --project-name mb4051-cap097-a02 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a02/offline.yaml' -f Makefile -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-051/cap-097/acceptance.mk mb4-db-fixture-bootstrap",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a02/bootstrap.log",
+            "sha256": "db9227acb60c996667a33806ad483289e74d8527e4246e1a4e64f46f250258b0",
+            "bytes": 459
+          }
+        },
+        {
+          "step": "bootstrap-schemas",
+          "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+          "command": "docker compose --env-file /dev/null --project-name mb4051-cap097-a02 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a02/offline.yaml exec -T db psql -X -p 15433 -U mb4_fixture_admin -d mb4_synthetic_verify -v ON_ERROR_STOP=1 -c 'DROP SCHEMA identity,media,realtime RESTRICT'",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a02/bootstrap-schemas.log",
+            "sha256": "5fd4dd983ae182329483d342c600c771914d0dccac3ac4e65f1978d5f8ab0a35",
+            "bytes": 12
+          }
+        },
+        {
+          "step": "migrate",
+          "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+          "command": "make --no-print-directory -C /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a02/checkout SHELL=/bin/sh 'TOOLS_COMPOSE=docker compose --env-file /dev/null --project-name mb4051-cap097-a02 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a02/offline.yaml' -f Makefile -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-051/cap-097/acceptance.mk mb4-call-db-migrate",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a02/migrate.log",
+            "sha256": "a4f87b91466db413719563494d902d62d8f19221e0e29c84f83a74ecc12a4142",
+            "bytes": 403
+          }
+        },
+        {
+          "step": "migration-count",
+          "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+          "command": "docker compose --env-file /dev/null --project-name mb4051-cap097-a02 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a02/offline.yaml exec -T db psql -X -p 15433 -U mb4_fixture_admin -d mb4_synthetic_verify -v ON_ERROR_STOP=1 -Atc 'SELECT count(*) FROM drizzle.__drizzle_migrations'",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a02/migration-count.log",
+            "sha256": "ce678067b339bdf19e0ed36e1f3a8c007439b2135a412cfda3ea1169e32dd1fc",
+            "bytes": 4
+          }
+        },
+        {
+          "step": "migration-ledger",
+          "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+          "command": "docker compose --env-file /dev/null --project-name mb4051-cap097-a02 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a02/offline.yaml exec -T db psql -X -p 15433 -U mb4_fixture_admin -d mb4_synthetic_verify -v ON_ERROR_STOP=1 -Atc 'SELECT id,hash,created_at FROM drizzle.__drizzle_migrations ORDER BY id'",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a02/migration-ledger.log",
+            "sha256": "2fff7eca3dc3ef11c255b89e327c1951d07533be4774136c6d2dd744704680f1",
+            "bytes": 8856
+          }
+        },
+        {
+          "step": "build",
+          "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+          "command": "make --no-print-directory -C /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a02/checkout SHELL=/bin/sh 'TOOLS_COMPOSE=docker compose --env-file /dev/null --project-name mb4051-cap097-a02 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a02/offline.yaml' -f Makefile -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-051/cap-097/acceptance.mk mb4-contracts-build mb4-api-build",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a02/build.log",
+            "sha256": "ddc8182055307c890c0de6ba8fa3db9238d26b6fdb9e92b10ed59ac30308fda2",
+            "bytes": 534
+          }
+        },
+        {
+          "step": "compiled-controller",
+          "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+          "command": "sha256sum --strict --check /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a02/compiled.sha256",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a02/compiled-controller.log",
+            "sha256": "9148cb83b0726dd6132412456661f7d5e8992936d6a5aaaa6030a7326c6bdb58",
+            "bytes": 337
+          }
+        },
+        {
+          "step": "fixture-format",
+          "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+          "command": "make --no-print-directory -C /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a02/checkout SHELL=/bin/sh 'TOOLS_COMPOSE=docker compose --env-file /dev/null --project-name mb4051-cap097-a02 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a02/offline.yaml' -f Makefile -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-051/cap-097/acceptance.mk format-stock",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a02/fixture-format.log",
+            "sha256": "16690081678befb8889f215d0702fd64f01f18d5853b663873f1ee74ee436f88",
+            "bytes": 468
+          }
+        },
+        {
+          "step": "worker-up",
+          "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+          "command": "docker compose --env-file /dev/null --project-name mb4051-cap097-a02 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a02/offline.yaml up -d --no-deps max",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a02/worker-up.log",
+            "sha256": "d4beab712bf01fa54eeb5535d70fb8dab6fb1559385aa97806d17e557533e504",
+            "bytes": 178
+          }
+        },
+        {
+          "step": "worker-topology",
+          "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+          "command": "docker inspect --format '{{.HostConfig.NetworkMode}}/{{len .HostConfig.PortBindings}}' f01b0727373aeec5598031e87eb69f79b1bdd1198f966a930098a5c4eb098683",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a02/worker-topology.log",
+            "sha256": "c5eddf4f36318a9b8b5674c4b9f9805429160b154e6054c625bc47789a2f40b5",
+            "bytes": 7
+          }
+        },
+        {
+          "step": "worker-ready",
+          "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+          "command": "timeout 15s /bin/sh -ec 'until test -S \"$1\" && test -f \"$2\"; do sleep 0.1; done' wait /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a02/native/stock-initial.sock /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a02/native/worker-initial-started.json",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a02/worker-ready.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        },
+        {
+          "step": "stock-acceptance",
+          "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+          "command": "make --no-print-directory -C /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a02/checkout SHELL=/bin/sh 'TOOLS_COMPOSE=docker compose --env-file /dev/null --project-name mb4051-cap097-a02 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a02/offline.yaml' -f Makefile -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-051/cap-097/acceptance.mk verify-stock",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a02/stock-acceptance.log",
+            "sha256": "ea873d3a899dd7af6ddeeddf061aa49da837aeb8e7c2677a79f0b42fef34c519",
+            "bytes": 1032
+          }
+        },
+        {
+          "step": "worker-exit",
+          "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+          "command": "timeout 20s docker wait f01b0727373aeec5598031e87eb69f79b1bdd1198f966a930098a5c4eb098683",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a02/worker-exit.log",
+            "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+            "bytes": 2
+          }
+        },
+        {
+          "step": "stock-worker-evidence",
+          "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+          "command": "jq --exit-status -s '\n        .[0] as $initial | .[1] as $reopened | .[2] as $stock |\n        $initial.status == \"PASS\" and $reopened.status == \"PASS\" and $stock.status == \"PASS\" and\n        $initial.cutoff == $reopened.cutoff and $reopened.cutoff == $stock.cutoff and\n        $initial.ackPosition == $stock.baselinePosition and $reopened.ackPosition == $stock.finalPosition and\n        ($initial.historyRequests | length) == 1 and\n        $initial.historyRequests[0] == {\n            opcode:\"CHAT_HISTORY\", chatId:\"453\", backward:100, forward:0, available:5, count:5,\n            newestId:\"9007199254740996\", oldestId:\"9007199254740992\", status:\"returned\"\n        } and\n        $initial.restoredIds == [\"9007199254740993\", \"9007199254740994\"] and\n        $reopened.restoredIds == $initial.restoredIds and\n        $reopened.chatRequests == [] and $reopened.historyRequests == [] and $reopened.loginClocks == []\n    ' /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a02/native/worker-initial-finished.json /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a02/native/worker-reopened-finished.json /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a02/observations.json",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a02/stock-worker-evidence.log",
+            "sha256": "a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74",
+            "bytes": 5
+          }
+        },
+        {
+          "step": "make-check",
+          "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+          "command": "make --no-print-directory -C /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a02/checkout SHELL=/bin/sh 'TOOLS_COMPOSE=docker compose --env-file /dev/null --project-name mb4051-cap097-a02 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a02/offline.yaml' -f Makefile -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-051/cap-097/acceptance.mk check",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a02/make-check.log",
+            "sha256": "85bea211be314ad9304ad55b4f4fbaced0660432497bacfc53f00b45259b8ad3",
+            "bytes": 995
+          }
+        },
+        {
+          "step": "source-after",
+          "cwd": "/home/vladimir/Documents/MessageBoxV4+/prog",
+          "command": "sha256sum --strict --quiet --check /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a02/source.sha256",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a02/source-after.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        },
+        {
+          "step": "source-tested",
+          "cwd": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a02/checkout",
+          "command": "sha256sum --strict --quiet --check /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a02/source.sha256",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a02/source-tested.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        },
+        {
+          "step": "checkout-scope",
+          "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+          "command": "git -C /home/vladimir/Documents/MessageBoxV4+/prog check-ignore .cache/messagebox-v4/MB4-051/cap-097",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a02/checkout-scope.log",
+            "sha256": "a7f2b44cde0324a0c5a1e3ad80fb11ea7ab825464bd292318e418c58e3ae5433",
+            "bytes": 37
+          }
+        },
+        {
+          "step": "worker-logs",
+          "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+          "command": "docker compose --env-file /dev/null --project-name mb4051-cap097-a02 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a02/offline.yaml logs --no-color max",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a02/worker-logs.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        },
+        {
+          "step": "cleanup",
+          "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+          "command": "docker compose --env-file /dev/null --project-name mb4051-cap097-a02 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a02/offline.yaml down --volumes",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a02/cleanup.log",
+            "sha256": "d5175b3d44b0b193bcc70abd03f922960ea361ba8598e30c3fd1944935f6d78c",
+            "bytes": 352
+          }
+        }
+      ]
+    }
+  ],
+  "inputs": {
+    "files": [
+      {
+        "path": "prog/memory/plans/0067-messagebox-v4/tasks/MB4-051.md",
+        "sha256": "9c9eea3686ebd8b7d6df64c1853d9308e89691d6a4917c4bc02c0ac94919f131",
+        "bytes": 41432
+      },
+      {
+        "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-051-synthetic-closeout-20261128.json",
+        "sha256": "963cd623527d4b4fea74332869dc11012d46d456e514a1e17e2e23b52dd30be1",
+        "bytes": 915
+      },
+      {
+        "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-135-orca-20261206-e4fae84b9dd1.json",
+        "sha256": "e4fae84b9dd1986717ee1b38870168b6a1ac277c7a212781a9706f93a9674128",
+        "bytes": 26493
+      },
+      {
+        "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-135-orca-20261206-399e6ed797ca.json",
+        "sha256": "399e6ed797cacea5da9d48d4196845fc7b0525f73971963ccf0f5b8afea5e1fa",
+        "bytes": 29423
+      },
+      {
+        "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-102-orca-20261211-8b1db9ea0553.json",
+        "sha256": "8b1db9ea0553c5acaf658d43180525b3fcfc73e2dee1ce013e69a732e565dbaf",
+        "bytes": 111651
+      },
+      {
+        "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-050-orca-20261212-ab65354c81ae.json",
+        "sha256": "ab65354c81aeb1fbb451a749d1140dc843d84c1242d0a94c4b47a7e9d97d6595",
+        "bytes": 78094
+      },
+      {
+        "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-057-orca-20261211-6f9970f4023d.json",
+        "sha256": "6f9970f4023d1f8048f98ce88a0c88cc4939a2cb91b79e43b4595c74dded484e",
+        "bytes": 217403
+      },
+      {
+        "path": "prog/.cache/messagebox-v4/MB4-135/native-recovery-01/primary/max.oci.tar",
+        "sha256": "0717fdba44aa63799ba1f3a0d4749cfb8a2e0bcedec02e9d1eeb431fbaa87e4c",
+        "bytes": 102982144
+      },
+      {
+        "path": "prog/.cache/messagebox-v4/MB4-135/native-recovery-01/primary/max.json",
+        "sha256": "00fa26ed1a2fae61c84cfc187ed3e11b6b569bcc64912b2515519daffe4daa6b",
+        "bytes": 1893
+      },
+      {
+        "path": "prog/.cache/messagebox-v4/MB4-135/native-recovery-01/primary/context/service.py",
+        "sha256": "a24801b1610ce93563ba48c764aa44f281f9aafd61456b446d21e33b4d2d440c",
+        "bytes": 68592
+      },
+      {
+        "path": "prog/.cache/messagebox-v4/MB4-020/generated-batch-052_003.json",
+        "sha256": "33dc86dd28383fb6d34fcf07c35e0a475f919e23e9ce41bedff43191190820e8",
+        "bytes": 37211
+      },
+      {
+        "path": "prog/.cache/messagebox-v4/MB4-102/inbound-journals-20261211/snapshot/.cache/messagebox-v4/MB4-102/api.config.mts",
+        "sha256": "bba476ac671f4ad6f17fc9c81fa7deaa55a47641034d11344b99feac979b78ab",
+        "bytes": 1572
+      },
+      {
+        "path": "prog/.cache/messagebox-v4/MB4-102/inbound-journals-20261211/published.sha256",
+        "sha256": "e661046542d6a4b5cc2b0584197109dbb68d540e1b3ec08c234173f1685aa7d6",
+        "bytes": 1072
+      }
+    ],
+    "oci": {
+      "image": "mb4-135-max@sha256:bd153f6e1df45b0d21160bae5990b1ea826dac89573ca7b1597f5da6c86f9801",
+      "archive": {
+        "path": "prog/.cache/messagebox-v4/MB4-135/native-recovery-01/primary/max.oci.tar",
+        "sha256": "0717fdba44aa63799ba1f3a0d4749cfb8a2e0bcedec02e9d1eeb431fbaa87e4c",
+        "bytes": 102982144
+      },
+      "metadata": {
+        "path": "prog/.cache/messagebox-v4/MB4-135/native-recovery-01/primary/max.json",
+        "sha256": "00fa26ed1a2fae61c84cfc187ed3e11b6b569bcc64912b2515519daffe4daa6b",
+        "bytes": 1893
+      },
+      "configDigest": "sha256:9031254906b0615694ef1a99b75540f691fbcb2e9280b06c6a42bfe7c7771cf1",
+      "manifestDigest": "sha256:bd153f6e1df45b0d21160bae5990b1ea826dac89573ca7b1597f5da6c86f9801",
+      "verifiedLayerDigests": 16,
+      "service": {
+        "path": "prog/.cache/messagebox-v4/MB4-135/native-recovery-01/primary/context/service.py",
+        "sha256": "a24801b1610ce93563ba48c764aa44f281f9aafd61456b446d21e33b4d2d440c",
+        "bytes": 68592
+      },
+      "embeddedServiceSha256": "a24801b1610ce93563ba48c764aa44f281f9aafd61456b446d21e33b4d2d440c"
+    },
+    "compiledController": {
+      "path": "prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a02/compiled.sha256",
+      "sha256": "08eafd6db6127c257db89c08245d0a987f4a813993525fae2fd7395e5f541721",
+      "bytes": 461
+    }
+  },
+  "layers": {
+    "fullWindow": {
+      "report": {
+        "path": "prog/.cache/messagebox-v4/MB4-051/cap-097/window-a02/native/window-initial.json",
+        "sha256": "542987668295b010b7e3bc7e40fb76ebf8d7d09f5a01dd2977d1451445f394d4",
+        "bytes": 34587
+      },
+      "reopenedReport": {
+        "path": "prog/.cache/messagebox-v4/MB4-051/cap-097/window-a02/native/window-reopened.json",
+        "sha256": "38e9ae2a53b2b7224e3fdaddb3925e94e0f8b331a572220faba67259183c9340",
+        "bytes": 280
+      },
+      "observed": {
+        "cutoff": "2026-03-01T00:00:00Z",
+        "finalProjectionSha256": "1ae32f65c0ff6ab008d3a018b06c3691a47b675957c68c8c983c0e88b3be7c0b",
+        "status": "PASS",
+        "totalRestored": 10001,
+        "window": {
+          "availableChatIds": [
+            "401339",
+            "401313",
+            "401287",
+            "401261",
+            "401235",
+            "401209",
+            "401183",
+            "401157",
+            "401131",
+            "401105",
+            "401079",
+            "401053",
+            "401027",
+            "401001",
+            "400975",
+            "400949",
+            "400923",
+            "400897",
+            "400871",
+            "400845",
+            "400819",
+            "400793",
+            "400767",
+            "400741",
+            "400715",
+            "400689",
+            "400663",
+            "400637",
+            "400611",
+            "400585",
+            "400559",
+            "400533",
+            "400507",
+            "400481",
+            "400455",
+            "400429",
+            "400403",
+            "400377",
+            "400351",
+            "400325",
+            "400299",
+            "400273",
+            "400247",
+            "400221",
+            "400195",
+            "400169",
+            "400143",
+            "400117",
+            "400091",
+            "400065",
+            "400039",
+            "400013",
+            "401326",
+            "401300",
+            "401274",
+            "401248",
+            "401222",
+            "401196",
+            "401170",
+            "401144",
+            "401118",
+            "401092",
+            "401066",
+            "401040",
+            "401014",
+            "400988",
+            "400962",
+            "400936",
+            "400910",
+            "400884",
+            "400858",
+            "400832",
+            "400806",
+            "400780",
+            "400754",
+            "400728",
+            "400702",
+            "400676",
+            "400650",
+            "400624",
+            "400598",
+            "400572",
+            "400546",
+            "400520",
+            "400494",
+            "400468",
+            "400442",
+            "400416",
+            "400390",
+            "400364",
+            "400338",
+            "400312",
+            "400286",
+            "400260",
+            "400234",
+            "400208",
+            "400182",
+            "400156",
+            "400130",
+            "400104",
+            "400078",
+            "400052",
+            "400026",
+            "400000"
+          ],
+          "boundary": [
+            {
+              "id": "9007199254863099",
+              "offsetMs": -1,
+              "restored": false
+            },
+            {
+              "id": "9007199254863098",
+              "offsetMs": 0,
+              "restored": true
+            },
+            {
+              "id": "9007199254863097",
+              "offsetMs": 1,
+              "restored": true
+            }
+          ],
+          "limitGapRows": 100,
+          "partialFailure": {
+            "added": 2,
+            "first": {
+              "error": {
+                "code": "history_gap",
+                "details": {},
+                "message": "Операция MAX недоступна.",
+                "retryable": true
+              },
+              "limitation": "Окно восстановления: до 100 диалогов и 100 сообщений в каждом; полнота не подтверждена.",
+              "state": "partial"
+            },
+            "requests": [
+              {
+                "available": 1,
+                "backward": 100,
+                "chatId": "992",
+                "forward": 0,
+                "opcode": "CHAT_HISTORY",
+                "status": "timeout"
+              },
+              {
+                "available": 1,
+                "backward": 100,
+                "chatId": "991",
+                "count": 1,
+                "forward": 0,
+                "newestId": "10",
+                "oldestId": "10",
+                "opcode": "CHAT_HISTORY",
+                "status": "returned"
+              },
+              {
+                "available": 1,
+                "backward": 100,
+                "chatId": "992",
+                "count": 1,
+                "forward": 0,
+                "newestId": "11",
+                "oldestId": "11",
+                "opcode": "CHAT_HISTORY",
+                "status": "returned"
+              },
+              {
+                "available": 1,
+                "backward": 100,
+                "chatId": "991",
+                "count": 1,
+                "forward": 0,
+                "newestId": "10",
+                "oldestId": "10",
+                "opcode": "CHAT_HISTORY",
+                "status": "returned"
+              }
+            ],
+            "retry": {
+              "error": null,
+              "limitation": "Окно восстановления: до 100 диалогов и 100 сообщений в каждом; полнота не подтверждена.",
+              "state": "partial"
+            }
+          },
+          "projectionSha256": "55241a929269e2e0c6af2a60a68a5138c4ac38a734d14875c856c0c788560089",
+          "relogin": {
+            "clocks": [
+              "2026-03-01T00:00:00Z",
+              "2026-03-01T00:01:00Z"
+            ],
+            "cutoff": "2026-03-01T00:00:00Z",
+            "duplicates": 0
+          },
+          "requests": [
+            {
+              "available": 104,
+              "backward": 100,
+              "chatId": "400000",
+              "count": 100,
+              "forward": 0,
+              "newestId": "9007199254863000",
+              "oldestId": "9007199254863099",
+              "opcode": "CHAT_HISTORY",
+              "status": "returned"
+            },
+            {
+              "available": 104,
+              "backward": 100,
+              "chatId": "400013",
+              "count": 100,
+              "forward": 0,
+              "newestId": "9007199254862000",
+              "oldestId": "9007199254862099",
+              "opcode": "CHAT_HISTORY",
+              "status": "returned"
+            },
+            {
+              "available": 104,
+              "backward": 100,
+              "chatId": "400026",
+              "count": 100,
+              "forward": 0,
+              "newestId": "9007199254861000",
+              "oldestId": "9007199254861099",
+              "opcode": "CHAT_HISTORY",
+              "status": "returned"
+            },
+            {
+              "available": 104,
+              "backward": 100,
+              "chatId": "400039",
+              "count": 100,
+              "forward": 0,
+              "newestId": "9007199254860000",
+              "oldestId": "9007199254860099",
+              "opcode": "CHAT_HISTORY",
+              "status": "returned"
+            },
+            {
+              "available": 104,
+              "backward": 100,
+              "chatId": "400052",
+              "count": 100,
+              "forward": 0,
+              "newestId": "9007199254859000",
+              "oldestId": "9007199254859099",
+              "opcode": "CHAT_HISTORY",
+              "status": "returned"
+            },
+            {
+              "available": 104,
+              "backward": 100,
+              "chatId": "400065",
+              "count": 100,
+              "forward": 0,
+              "newestId": "9007199254858000",
+              "oldestId": "9007199254858099",
+              "opcode": "CHAT_HISTORY",
+              "status": "returned"
+            },
+            {
+              "available": 104,
+              "backward": 100,
+              "chatId": "400078",
+              "count": 100,
+              "forward": 0,
+              "newestId": "9007199254857000",
+              "oldestId": "9007199254857099",
+              "opcode": "CHAT_HISTORY",
+              "status": "returned"
+            },
+            {
+              "available": 104,
+              "backward": 100,
+              "chatId": "400091",
+              "count": 100,
+              "forward": 0,
+              "newestId": "9007199254856000",
+              "oldestId": "9007199254856099",
+              "opcode": "CHAT_HISTORY",
+              "status": "returned"
+            },
+            {
+              "available": 104,
+              "backward": 100,
+              "chatId": "400104",
+              "count": 100,
+              "forward": 0,
+              "newestId": "9007199254855000",
+              "oldestId": "9007199254855099",
+              "opcode": "CHAT_HISTORY",
+              "status": "returned"
+            },
+            {
+              "available": 104,
+              "backward": 100,
+              "chatId": "400117",
+              "count": 100,
+              "forward": 0,
+              "newestId": "9007199254854000",
+              "oldestId": "9007199254854099",
+              "opcode": "CHAT_HISTORY",
+              "status": "returned"
+            },
+            {
+              "available": 104,
+              "backward": 100,
+              "chatId": "400130",
+              "count": 100,
+              "forward": 0,
+              "newestId": "9007199254853000",
+              "oldestId": "9007199254853099",
+              "opcode": "CHAT_HISTORY",
+              "status": "returned"
+            },
+            {
+              "available": 104,
+              "backward": 100,
+              "chatId": "400143",
+              "count": 100,
+              "forward": 0,
+              "newestId": "9007199254852000",
+              "oldestId": "9007199254852099",
+              "opcode": "CHAT_HISTORY",
+              "status": "returned"
+            },
+            {
+              "available": 104,
+              "backward": 100,
+              "chatId": "400156",
+              "count": 100,
+              "forward": 0,
+              "newestId": "9007199254851000",
+              "oldestId": "9007199254851099",
+              "opcode": "CHAT_HISTORY",
+              "status": "returned"
+            },
+            {
+              "available": 104,
+              "backward": 100,
+              "chatId": "400169",
+              "count": 100,
+              "forward": 0,
+              "newestId": "9007199254850000",
+              "oldestId": "9007199254850099",
+              "opcode": "CHAT_HISTORY",
+              "status": "returned"
+            },
+            {
+              "available": 104,
+              "backward": 100,
+              "chatId": "400182",
+              "count": 100,
+              "forward": 0,
+              "newestId": "9007199254849000",
+              "oldestId": "9007199254849099",
+              "opcode": "CHAT_HISTORY",
+              "status": "returned"
+            },
+            {
+              "available": 104,
+              "backward": 100,
+              "chatId": "400195",
+              "count": 100,
+              "forward": 0,
+              "newestId": "9007199254848000",
+              "oldestId": "9007199254848099",
+              "opcode": "CHAT_HISTORY",
+              "status": "returned"
+            },
+            {
+              "available": 104,
+              "backward": 100,
+              "chatId": "400208",
+              "count": 100,
+              "forward": 0,
+              "newestId": "9007199254847000",
+              "oldestId": "9007199254847099",
+              "opcode": "CHAT_HISTORY",
+              "status": "returned"
+            },
+            {
+              "available": 104,
+              "backward": 100,
+              "chatId": "400221",
+              "count": 100,
+              "forward": 0,
+              "newestId": "9007199254846000",
+              "oldestId": "9007199254846099",
+              "opcode": "CHAT_HISTORY",
+              "status": "returned"
+            },
+            {
+              "available": 104,
+              "backward": 100,
+              "chatId": "400234",
+              "count": 100,
+              "forward": 0,
+              "newestId": "9007199254845000",
+              "oldestId": "9007199254845099",
+              "opcode": "CHAT_HISTORY",
+              "status": "returned"
+            },
+            {
+              "available": 104,
+              "backward": 100,
+              "chatId": "400247",
+              "count": 100,
+              "forward": 0,
+              "newestId": "9007199254844000",
+              "oldestId": "9007199254844099",
+              "opcode": "CHAT_HISTORY",
+              "status": "returned"
+            },
+            {
+              "available": 104,
+              "backward": 100,
+              "chatId": "400260",
+              "count": 100,
+              "forward": 0,
+              "newestId": "9007199254843000",
+              "oldestId": "9007199254843099",
+              "opcode": "CHAT_HISTORY",
+              "status": "returned"
+            },
+            {
+              "available": 104,
+              "backward": 100,
+              "chatId": "400273",
+              "count": 100,
+              "forward": 0,
+              "newestId": "9007199254842000",
+              "oldestId": "9007199254842099",
+              "opcode": "CHAT_HISTORY",
+              "status": "returned"
+            },
+            {
+              "available": 104,
+              "backward": 100,
+              "chatId": "400286",
+              "count": 100,
+              "forward": 0,
+              "newestId": "9007199254841000",
+              "oldestId": "9007199254841099",
+              "opcode": "CHAT_HISTORY",
+              "status": "returned"
+            },
+            {
+              "available": 104,
+              "backward": 100,
+              "chatId": "400299",
+              "count": 100,
+              "forward": 0,
+              "newestId": "9007199254840000",
+              "oldestId": "9007199254840099",
+              "opcode": "CHAT_HISTORY",
+              "status": "returned"
+            },
+            {
+              "available": 104,
+              "backward": 100,
+              "chatId": "400312",
+              "count": 100,
+              "forward": 0,
+              "newestId": "9007199254839000",
+              "oldestId": "9007199254839099",
+              "opcode": "CHAT_HISTORY",
+              "status": "returned"
+            },
+            {
+              "available": 104,
+              "backward": 100,
+              "chatId": "400325",
+              "count": 100,
+              "forward": 0,
+              "newestId": "9007199254838000",
+              "oldestId": "9007199254838099",
+              "opcode": "CHAT_HISTORY",
+              "status": "returned"
+            },
+            {
+              "available": 104,
+              "backward": 100,
+              "chatId": "400338",
+              "count": 100,
+              "forward": 0,
+              "newestId": "9007199254837000",
+              "oldestId": "9007199254837099",
+              "opcode": "CHAT_HISTORY",
+              "status": "returned"
+            },
+            {
+              "available": 104,
+              "backward": 100,
+              "chatId": "400351",
+              "count": 100,
+              "forward": 0,
+              "newestId": "9007199254836000",
+              "oldestId": "9007199254836099",
+              "opcode": "CHAT_HISTORY",
+              "status": "returned"
+            },
+            {
+              "available": 104,
+              "backward": 100,
+              "chatId": "400364",
+              "count": 100,
+              "forward": 0,
+              "newestId": "9007199254835000",
+              "oldestId": "9007199254835099",
+              "opcode": "CHAT_HISTORY",
+              "status": "returned"
+            },
+            {
+              "available": 104,
+              "backward": 100,
+              "chatId": "400377",
+              "count": 100,
+              "forward": 0,
+              "newestId": "9007199254834000",
+              "oldestId": "9007199254834099",
+              "opcode": "CHAT_HISTORY",
+              "status": "returned"
+            },
+            {
+              "available": 104,
+              "backward": 100,
+              "chatId": "400390",
+              "count": 100,
+              "forward": 0,
+              "newestId": "9007199254833000",
+              "oldestId": "9007199254833099",
+              "opcode": "CHAT_HISTORY",
+              "status": "returned"
+            },
+            {
+              "available": 104,
+              "backward": 100,
+              "chatId": "400403",
+              "count": 100,
+              "forward": 0,
+              "newestId": "9007199254832000",
+              "oldestId": "9007199254832099",
+              "opcode": "CHAT_HISTORY",
+              "status": "returned"
+            },
+            {
+              "available": 104,
+              "backward": 100,
+              "chatId": "400416",
+              "count": 100,
+              "forward": 0,
+              "newestId": "9007199254831000",
+              "oldestId": "9007199254831099",
+              "opcode": "CHAT_HISTORY",
+              "status": "returned"
+            },
+            {
+              "available": 104,
+              "backward": 100,
+              "chatId": "400429",
+              "count": 100,
+              "forward": 0,
+              "newestId": "9007199254830000",
+              "oldestId": "9007199254830099",
+              "opcode": "CHAT_HISTORY",
+              "status": "returned"
+            },
+            {
+              "available": 104,
+              "backward": 100,
+              "chatId": "400442",
+              "count": 100,
+              "forward": 0,
+              "newestId": "9007199254829000",
+              "oldestId": "9007199254829099",
+              "opcode": "CHAT_HISTORY",
+              "status": "returned"
+            },
+            {
+              "available": 104,
+              "backward": 100,
+              "chatId": "400455",
+              "count": 100,
+              "forward": 0,
+              "newestId": "9007199254828000",
+              "oldestId": "9007199254828099",
+              "opcode": "CHAT_HISTORY",
+              "status": "returned"
+            },
+            {
+              "available": 104,
+              "backward": 100,
+              "chatId": "400468",
+              "count": 100,
+              "forward": 0,
+              "newestId": "9007199254827000",
+              "oldestId": "9007199254827099",
+              "opcode": "CHAT_HISTORY",
+              "status": "returned"
+            },
+            {
+              "available": 104,
+              "backward": 100,
+              "chatId": "400481",
+              "count": 100,
+              "forward": 0,
+              "newestId": "9007199254826000",
+              "oldestId": "9007199254826099",
+              "opcode": "CHAT_HISTORY",
+              "status": "returned"
+            },
+            {
+              "available": 104,
+              "backward": 100,
+              "chatId": "400494",
+              "count": 100,
+              "forward": 0,
+              "newestId": "9007199254825000",
+              "oldestId": "9007199254825099",
+              "opcode": "CHAT_HISTORY",
+              "status": "returned"
+            },
+            {
+              "available": 104,
+              "backward": 100,
+              "chatId": "400507",
+              "count": 100,
+              "forward": 0,
+              "newestId": "9007199254824000",
+              "oldestId": "9007199254824099",
+              "opcode": "CHAT_HISTORY",
+              "status": "returned"
+            },
+            {
+              "available": 104,
+              "backward": 100,
+              "chatId": "400520",
+              "count": 100,
+              "forward": 0,
+              "newestId": "9007199254823000",
+              "oldestId": "9007199254823099",
+              "opcode": "CHAT_HISTORY",
+              "status": "returned"
+            },
+            {
+              "available": 104,
+              "backward": 100,
+              "chatId": "400533",
+              "count": 100,
+              "forward": 0,
+              "newestId": "9007199254822000",
+              "oldestId": "9007199254822099",
+              "opcode": "CHAT_HISTORY",
+              "status": "returned"
+            },
+            {
+              "available": 104,
+              "backward": 100,
+              "chatId": "400546",
+              "count": 100,
+              "forward": 0,
+              "newestId": "9007199254821000",
+              "oldestId": "9007199254821099",
+              "opcode": "CHAT_HISTORY",
+              "status": "returned"
+            },
+            {
+              "available": 104,
+              "backward": 100,
+              "chatId": "400559",
+              "count": 100,
+              "forward": 0,
+              "newestId": "9007199254820000",
+              "oldestId": "9007199254820099",
+              "opcode": "CHAT_HISTORY",
+              "status": "returned"
+            },
+            {
+              "available": 104,
+              "backward": 100,
+              "chatId": "400572",
+              "count": 100,
+              "forward": 0,
+              "newestId": "9007199254819000",
+              "oldestId": "9007199254819099",
+              "opcode": "CHAT_HISTORY",
+              "status": "returned"
+            },
+            {
+              "available": 104,
+              "backward": 100,
+              "chatId": "400585",
+              "count": 100,
+              "forward": 0,
+              "newestId": "9007199254818000",
+              "oldestId": "9007199254818099",
+              "opcode": "CHAT_HISTORY",
+              "status": "returned"
+            },
+            {
+              "available": 104,
+              "backward": 100,
+              "chatId": "400598",
+              "count": 100,
+              "forward": 0,
+              "newestId": "9007199254817000",
+              "oldestId": "9007199254817099",
+              "opcode": "CHAT_HISTORY",
+              "status": "returned"
+            },
+            {
+              "available": 104,
+              "backward": 100,
+              "chatId": "400611",
+              "count": 100,
+              "forward": 0,
+              "newestId": "9007199254816000",
+              "oldestId": "9007199254816099",
+              "opcode": "CHAT_HISTORY",
+              "status": "returned"
+            },
+            {
+              "available": 104,
+              "backward": 100,
+              "chatId": "400624",
+              "count": 100,
+              "forward": 0,
+              "newestId": "9007199254815000",
+              "oldestId": "9007199254815099",
+              "opcode": "CHAT_HISTORY",
+              "status": "returned"
+            },
+            {
+              "available": 104,
+              "backward": 100,
+              "chatId": "400637",
+              "count": 100,
+              "forward": 0,
+              "newestId": "9007199254814000",
+              "oldestId": "9007199254814099",
+              "opcode": "CHAT_HISTORY",
+              "status": "returned"
+            },
+            {
+              "available": 104,
+              "backward": 100,
+              "chatId": "400650",
+              "count": 100,
+              "forward": 0,
+              "newestId": "9007199254813000",
+              "oldestId": "9007199254813099",
+              "opcode": "CHAT_HISTORY",
+              "status": "returned"
+            },
+            {
+              "available": 104,
+              "backward": 100,
+              "chatId": "400663",
+              "count": 100,
+              "forward": 0,
+              "newestId": "9007199254812000",
+              "oldestId": "9007199254812099",
+              "opcode": "CHAT_HISTORY",
+              "status": "returned"
+            },
+            {
+              "available": 104,
+              "backward": 100,
+              "chatId": "400676",
+              "count": 100,
+              "forward": 0,
+              "newestId": "9007199254811000",
+              "oldestId": "9007199254811099",
+              "opcode": "CHAT_HISTORY",
+              "status": "returned"
+            },
+            {
+              "available": 104,
+              "backward": 100,
+              "chatId": "400689",
+              "count": 100,
+              "forward": 0,
+              "newestId": "9007199254810000",
+              "oldestId": "9007199254810099",
+              "opcode": "CHAT_HISTORY",
+              "status": "returned"
+            },
+            {
+              "available": 104,
+              "backward": 100,
+              "chatId": "400702",
+              "count": 100,
+              "forward": 0,
+              "newestId": "9007199254809000",
+              "oldestId": "9007199254809099",
+              "opcode": "CHAT_HISTORY",
+              "status": "returned"
+            },
+            {
+              "available": 104,
+              "backward": 100,
+              "chatId": "400715",
+              "count": 100,
+              "forward": 0,
+              "newestId": "9007199254808000",
+              "oldestId": "9007199254808099",
+              "opcode": "CHAT_HISTORY",
+              "status": "returned"
+            },
+            {
+              "available": 104,
+              "backward": 100,
+              "chatId": "400728",
+              "count": 100,
+              "forward": 0,
+              "newestId": "9007199254807000",
+              "oldestId": "9007199254807099",
+              "opcode": "CHAT_HISTORY",
+              "status": "returned"
+            },
+            {
+              "available": 104,
+              "backward": 100,
+              "chatId": "400741",
+              "count": 100,
+              "forward": 0,
+              "newestId": "9007199254806000",
+              "oldestId": "9007199254806099",
+              "opcode": "CHAT_HISTORY",
+              "status": "returned"
+            },
+            {
+              "available": 104,
+              "backward": 100,
+              "chatId": "400754",
+              "count": 100,
+              "forward": 0,
+              "newestId": "9007199254805000",
+              "oldestId": "9007199254805099",
+              "opcode": "CHAT_HISTORY",
+              "status": "returned"
+            },
+            {
+              "available": 104,
+              "backward": 100,
+              "chatId": "400767",
+              "count": 100,
+              "forward": 0,
+              "newestId": "9007199254804000",
+              "oldestId": "9007199254804099",
+              "opcode": "CHAT_HISTORY",
+              "status": "returned"
+            },
+            {
+              "available": 104,
+              "backward": 100,
+              "chatId": "400780",
+              "count": 100,
+              "forward": 0,
+              "newestId": "9007199254803000",
+              "oldestId": "9007199254803099",
+              "opcode": "CHAT_HISTORY",
+              "status": "returned"
+            },
+            {
+              "available": 104,
+              "backward": 100,
+              "chatId": "400793",
+              "count": 100,
+              "forward": 0,
+              "newestId": "9007199254802000",
+              "oldestId": "9007199254802099",
+              "opcode": "CHAT_HISTORY",
+              "status": "returned"
+            },
+            {
+              "available": 104,
+              "backward": 100,
+              "chatId": "400806",
+              "count": 100,
+              "forward": 0,
+              "newestId": "9007199254801000",
+              "oldestId": "9007199254801099",
+              "opcode": "CHAT_HISTORY",
+              "status": "returned"
+            },
+            {
+              "available": 104,
+              "backward": 100,
+              "chatId": "400819",
+              "count": 100,
+              "forward": 0,
+              "newestId": "9007199254800000",
+              "oldestId": "9007199254800099",
+              "opcode": "CHAT_HISTORY",
+              "status": "returned"
+            },
+            {
+              "available": 104,
+              "backward": 100,
+              "chatId": "400832",
+              "count": 100,
+              "forward": 0,
+              "newestId": "9007199254799000",
+              "oldestId": "9007199254799099",
+              "opcode": "CHAT_HISTORY",
+              "status": "returned"
+            },
+            {
+              "available": 104,
+              "backward": 100,
+              "chatId": "400845",
+              "count": 100,
+              "forward": 0,
+              "newestId": "9007199254798000",
+              "oldestId": "9007199254798099",
+              "opcode": "CHAT_HISTORY",
+              "status": "returned"
+            },
+            {
+              "available": 104,
+              "backward": 100,
+              "chatId": "400858",
+              "count": 100,
+              "forward": 0,
+              "newestId": "9007199254797000",
+              "oldestId": "9007199254797099",
+              "opcode": "CHAT_HISTORY",
+              "status": "returned"
+            },
+            {
+              "available": 104,
+              "backward": 100,
+              "chatId": "400871",
+              "count": 100,
+              "forward": 0,
+              "newestId": "9007199254796000",
+              "oldestId": "9007199254796099",
+              "opcode": "CHAT_HISTORY",
+              "status": "returned"
+            },
+            {
+              "available": 104,
+              "backward": 100,
+              "chatId": "400884",
+              "count": 100,
+              "forward": 0,
+              "newestId": "9007199254795000",
+              "oldestId": "9007199254795099",
+              "opcode": "CHAT_HISTORY",
+              "status": "returned"
+            },
+            {
+              "available": 104,
+              "backward": 100,
+              "chatId": "400897",
+              "count": 100,
+              "forward": 0,
+              "newestId": "9007199254794000",
+              "oldestId": "9007199254794099",
+              "opcode": "CHAT_HISTORY",
+              "status": "returned"
+            },
+            {
+              "available": 104,
+              "backward": 100,
+              "chatId": "400910",
+              "count": 100,
+              "forward": 0,
+              "newestId": "9007199254793000",
+              "oldestId": "9007199254793099",
+              "opcode": "CHAT_HISTORY",
+              "status": "returned"
+            },
+            {
+              "available": 104,
+              "backward": 100,
+              "chatId": "400923",
+              "count": 100,
+              "forward": 0,
+              "newestId": "9007199254792000",
+              "oldestId": "9007199254792099",
+              "opcode": "CHAT_HISTORY",
+              "status": "returned"
+            },
+            {
+              "available": 104,
+              "backward": 100,
+              "chatId": "400936",
+              "count": 100,
+              "forward": 0,
+              "newestId": "9007199254791000",
+              "oldestId": "9007199254791099",
+              "opcode": "CHAT_HISTORY",
+              "status": "returned"
+            },
+            {
+              "available": 104,
+              "backward": 100,
+              "chatId": "400949",
+              "count": 100,
+              "forward": 0,
+              "newestId": "9007199254790000",
+              "oldestId": "9007199254790099",
+              "opcode": "CHAT_HISTORY",
+              "status": "returned"
+            },
+            {
+              "available": 104,
+              "backward": 100,
+              "chatId": "400962",
+              "count": 100,
+              "forward": 0,
+              "newestId": "9007199254789000",
+              "oldestId": "9007199254789099",
+              "opcode": "CHAT_HISTORY",
+              "status": "returned"
+            },
+            {
+              "available": 104,
+              "backward": 100,
+              "chatId": "400975",
+              "count": 100,
+              "forward": 0,
+              "newestId": "9007199254788000",
+              "oldestId": "9007199254788099",
+              "opcode": "CHAT_HISTORY",
+              "status": "returned"
+            },
+            {
+              "available": 104,
+              "backward": 100,
+              "chatId": "400988",
+              "count": 100,
+              "forward": 0,
+              "newestId": "9007199254787000",
+              "oldestId": "9007199254787099",
+              "opcode": "CHAT_HISTORY",
+              "status": "returned"
+            },
+            {
+              "available": 104,
+              "backward": 100,
+              "chatId": "401001",
+              "count": 100,
+              "forward": 0,
+              "newestId": "9007199254786000",
+              "oldestId": "9007199254786099",
+              "opcode": "CHAT_HISTORY",
+              "status": "returned"
+            },
+            {
+              "available": 104,
+              "backward": 100,
+              "chatId": "401014",
+              "count": 100,
+              "forward": 0,
+              "newestId": "9007199254785000",
+              "oldestId": "9007199254785099",
+              "opcode": "CHAT_HISTORY",
+              "status": "returned"
+            },
+            {
+              "available": 104,
+              "backward": 100,
+              "chatId": "401027",
+              "count": 100,
+              "forward": 0,
+              "newestId": "9007199254784000",
+              "oldestId": "9007199254784099",
+              "opcode": "CHAT_HISTORY",
+              "status": "returned"
+            },
+            {
+              "available": 104,
+              "backward": 100,
+              "chatId": "401040",
+              "count": 100,
+              "forward": 0,
+              "newestId": "9007199254783000",
+              "oldestId": "9007199254783099",
+              "opcode": "CHAT_HISTORY",
+              "status": "returned"
+            },
+            {
+              "available": 104,
+              "backward": 100,
+              "chatId": "401053",
+              "count": 100,
+              "forward": 0,
+              "newestId": "9007199254782000",
+              "oldestId": "9007199254782099",
+              "opcode": "CHAT_HISTORY",
+              "status": "returned"
+            },
+            {
+              "available": 104,
+              "backward": 100,
+              "chatId": "401066",
+              "count": 100,
+              "forward": 0,
+              "newestId": "9007199254781000",
+              "oldestId": "9007199254781099",
+              "opcode": "CHAT_HISTORY",
+              "status": "returned"
+            },
+            {
+              "available": 104,
+              "backward": 100,
+              "chatId": "401079",
+              "count": 100,
+              "forward": 0,
+              "newestId": "9007199254780000",
+              "oldestId": "9007199254780099",
+              "opcode": "CHAT_HISTORY",
+              "status": "returned"
+            },
+            {
+              "available": 104,
+              "backward": 100,
+              "chatId": "401092",
+              "count": 100,
+              "forward": 0,
+              "newestId": "9007199254779000",
+              "oldestId": "9007199254779099",
+              "opcode": "CHAT_HISTORY",
+              "status": "returned"
+            },
+            {
+              "available": 104,
+              "backward": 100,
+              "chatId": "401105",
+              "count": 100,
+              "forward": 0,
+              "newestId": "9007199254778000",
+              "oldestId": "9007199254778099",
+              "opcode": "CHAT_HISTORY",
+              "status": "returned"
+            },
+            {
+              "available": 104,
+              "backward": 100,
+              "chatId": "401118",
+              "count": 100,
+              "forward": 0,
+              "newestId": "9007199254777000",
+              "oldestId": "9007199254777099",
+              "opcode": "CHAT_HISTORY",
+              "status": "returned"
+            },
+            {
+              "available": 104,
+              "backward": 100,
+              "chatId": "401131",
+              "count": 100,
+              "forward": 0,
+              "newestId": "9007199254776000",
+              "oldestId": "9007199254776099",
+              "opcode": "CHAT_HISTORY",
+              "status": "returned"
+            },
+            {
+              "available": 104,
+              "backward": 100,
+              "chatId": "401144",
+              "count": 100,
+              "forward": 0,
+              "newestId": "9007199254775000",
+              "oldestId": "9007199254775099",
+              "opcode": "CHAT_HISTORY",
+              "status": "returned"
+            },
+            {
+              "available": 104,
+              "backward": 100,
+              "chatId": "401157",
+              "count": 100,
+              "forward": 0,
+              "newestId": "9007199254774000",
+              "oldestId": "9007199254774099",
+              "opcode": "CHAT_HISTORY",
+              "status": "returned"
+            },
+            {
+              "available": 104,
+              "backward": 100,
+              "chatId": "401170",
+              "count": 100,
+              "forward": 0,
+              "newestId": "9007199254773000",
+              "oldestId": "9007199254773099",
+              "opcode": "CHAT_HISTORY",
+              "status": "returned"
+            },
+            {
+              "available": 104,
+              "backward": 100,
+              "chatId": "401183",
+              "count": 100,
+              "forward": 0,
+              "newestId": "9007199254772000",
+              "oldestId": "9007199254772099",
+              "opcode": "CHAT_HISTORY",
+              "status": "returned"
+            },
+            {
+              "available": 104,
+              "backward": 100,
+              "chatId": "401196",
+              "count": 100,
+              "forward": 0,
+              "newestId": "9007199254771000",
+              "oldestId": "9007199254771099",
+              "opcode": "CHAT_HISTORY",
+              "status": "returned"
+            },
+            {
+              "available": 104,
+              "backward": 100,
+              "chatId": "401209",
+              "count": 100,
+              "forward": 0,
+              "newestId": "9007199254770000",
+              "oldestId": "9007199254770099",
+              "opcode": "CHAT_HISTORY",
+              "status": "returned"
+            },
+            {
+              "available": 104,
+              "backward": 100,
+              "chatId": "401222",
+              "count": 100,
+              "forward": 0,
+              "newestId": "9007199254769000",
+              "oldestId": "9007199254769099",
+              "opcode": "CHAT_HISTORY",
+              "status": "returned"
+            },
+            {
+              "available": 104,
+              "backward": 100,
+              "chatId": "401235",
+              "count": 100,
+              "forward": 0,
+              "newestId": "9007199254768000",
+              "oldestId": "9007199254768099",
+              "opcode": "CHAT_HISTORY",
+              "status": "returned"
+            },
+            {
+              "available": 104,
+              "backward": 100,
+              "chatId": "401248",
+              "count": 100,
+              "forward": 0,
+              "newestId": "9007199254767000",
+              "oldestId": "9007199254767099",
+              "opcode": "CHAT_HISTORY",
+              "status": "returned"
+            },
+            {
+              "available": 104,
+              "backward": 100,
+              "chatId": "401261",
+              "count": 100,
+              "forward": 0,
+              "newestId": "9007199254766000",
+              "oldestId": "9007199254766099",
+              "opcode": "CHAT_HISTORY",
+              "status": "returned"
+            },
+            {
+              "available": 104,
+              "backward": 100,
+              "chatId": "401274",
+              "count": 100,
+              "forward": 0,
+              "newestId": "9007199254765000",
+              "oldestId": "9007199254765099",
+              "opcode": "CHAT_HISTORY",
+              "status": "returned"
+            },
+            {
+              "available": 104,
+              "backward": 100,
+              "chatId": "401287",
+              "count": 100,
+              "forward": 0,
+              "newestId": "9007199254764000",
+              "oldestId": "9007199254764099",
+              "opcode": "CHAT_HISTORY",
+              "status": "returned"
+            }
+          ],
+          "restoredMessages": 9999,
+          "result": {
+            "error": null,
+            "limitation": "Окно восстановления: до 100 диалогов и 100 сообщений в каждом; полнота не подтверждена.",
+            "state": "partial"
+          },
+          "sameKeyReplay": {
+            "additionalSdkRequests": 0,
+            "additionalSqliteChanges": 0
+          },
+          "selectedChatIds": [
+            "400000",
+            "400013",
+            "400026",
+            "400039",
+            "400052",
+            "400065",
+            "400078",
+            "400091",
+            "400104",
+            "400117",
+            "400130",
+            "400143",
+            "400156",
+            "400169",
+            "400182",
+            "400195",
+            "400208",
+            "400221",
+            "400234",
+            "400247",
+            "400260",
+            "400273",
+            "400286",
+            "400299",
+            "400312",
+            "400325",
+            "400338",
+            "400351",
+            "400364",
+            "400377",
+            "400390",
+            "400403",
+            "400416",
+            "400429",
+            "400442",
+            "400455",
+            "400468",
+            "400481",
+            "400494",
+            "400507",
+            "400520",
+            "400533",
+            "400546",
+            "400559",
+            "400572",
+            "400585",
+            "400598",
+            "400611",
+            "400624",
+            "400637",
+            "400650",
+            "400663",
+            "400676",
+            "400689",
+            "400702",
+            "400715",
+            "400728",
+            "400741",
+            "400754",
+            "400767",
+            "400780",
+            "400793",
+            "400806",
+            "400819",
+            "400832",
+            "400845",
+            "400858",
+            "400871",
+            "400884",
+            "400897",
+            "400910",
+            "400923",
+            "400936",
+            "400949",
+            "400962",
+            "400975",
+            "400988",
+            "401001",
+            "401014",
+            "401027",
+            "401040",
+            "401053",
+            "401066",
+            "401079",
+            "401092",
+            "401105",
+            "401118",
+            "401131",
+            "401144",
+            "401157",
+            "401170",
+            "401183",
+            "401196",
+            "401209",
+            "401222",
+            "401235",
+            "401248",
+            "401261",
+            "401274",
+            "401287"
+          ]
+        }
+      },
+      "reopened": {
+        "chatRequests": [],
+        "cutoff": "2026-03-01T00:00:00Z",
+        "historyRequests": [],
+        "loginClocks": [],
+        "projectionSha256": "1ae32f65c0ff6ab008d3a018b06c3691a47b675957c68c8c983c0e88b3be7c0b",
+        "restoredMessages": 10001,
+        "sameKeyWithoutUpstream": true,
+        "status": "PASS"
+      }
+    },
+    "assignedController": {
+      "entrypoint": "apps/api/dist/runtime-controller-main.js with an owner directory at fd 9",
+      "postgresVersion": "18.6 (Debian 18.6-1.pgdg13+2)",
+      "migrationBatch": "052_003",
+      "migrationCount": 108,
+      "migrationLedger": {
+        "path": "prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a02/migration-ledger.log",
+        "sha256": "2fff7eca3dc3ef11c255b89e327c1951d07533be4774136c6d2dd744704680f1",
+        "bytes": 8856
+      },
+      "report": {
+        "path": "prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a02/observations.json",
+        "sha256": "362f0f9815e66cf7cbcc388d51dcaffa0b7ee30b8d38ebe625a9d332e201465f",
+        "bytes": 15147
+      },
+      "vitest": {
+        "path": "prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a02/vitest.json",
+        "sha256": "0f5bdd4deabab5588f5670deb546c37bce484379ebcaf6a6b2f466a2cc2efdef",
+        "bytes": 984
+      },
+      "initialWorker": {
+        "path": "prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a02/native/worker-initial-finished.json",
+        "sha256": "3fe2ca4696b6677437a62858c1127c4f363298f43381b26ce799f4805640ff9e",
+        "bytes": 731
+      },
+      "reopenedWorker": {
+        "path": "prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a02/native/worker-reopened-finished.json",
+        "sha256": "0b02fdee1752de9cee39d334883bf70f2b1c1789f46ce99a360ab5dd010c77b7",
+        "bytes": 218
+      },
+      "observed": {
+        "status": "PASS",
+        "cutoff": "2026-03-01T00:00:00Z",
+        "refresh": {
+          "status": 202,
+          "body": {
+            "state": "partial",
+            "limitation": "Окно восстановления: до 100 диалогов и 100 сообщений в каждом; полнота не подтверждена.",
+            "error": null
+          }
+        },
+        "baselinePosition": 4,
+        "finalPosition": 7,
+        "nativePage": {
+          "data": {
+            "items": [
+              {
+                "schema_version": "1",
+                "event_id": "5",
+                "account_id": "05100000-0000-4000-8000-000000000001",
+                "occurred_at": "2026-12-11T23:08:43.792928+00:00",
+                "kind": "message",
+                "payload": {
+                  "external_conversation_id": "453",
+                  "external_message_id": "9007199254740993",
+                  "identity": {
+                    "messenger": "max",
+                    "external_peer_id": "453",
+                    "phone": null,
+                    "username": null
+                  },
+                  "direction": "inbound",
+                  "source": "history",
+                  "occurred_at": "2026-03-01T00:00:00+00:00",
+                  "text": "CAP-097 message 9007199254740993",
+                  "documents": [],
+                  "unsupported_type": null,
+                  "idempotency_key": null,
+                  "conversation_kind": "group",
+                  "conversation_title": "CAP-097 group 453",
+                  "sender": {
+                    "messenger": "max",
+                    "external_peer_id": "11",
+                    "phone": null,
+                    "username": null
+                  }
+                }
+              },
+              {
+                "schema_version": "1",
+                "event_id": "6",
+                "account_id": "05100000-0000-4000-8000-000000000001",
+                "occurred_at": "2026-12-11T23:08:43.797066+00:00",
+                "kind": "message",
+                "payload": {
+                  "external_conversation_id": "453",
+                  "external_message_id": "9007199254740994",
+                  "identity": {
+                    "messenger": "max",
+                    "external_peer_id": "453",
+                    "phone": null,
+                    "username": null
+                  },
+                  "direction": "inbound",
+                  "source": "history",
+                  "occurred_at": "2026-03-01T00:00:00.001000+00:00",
+                  "text": "CAP-097 message 9007199254740994",
+                  "documents": [],
+                  "unsupported_type": null,
+                  "idempotency_key": null,
+                  "conversation_kind": "group",
+                  "conversation_title": "CAP-097 group 453",
+                  "sender": {
+                    "messenger": "max",
+                    "external_peer_id": "11",
+                    "phone": null,
+                    "username": null
+                  }
+                }
+              },
+              {
+                "schema_version": "1",
+                "event_id": "7",
+                "account_id": "05100000-0000-4000-8000-000000000001",
+                "occurred_at": "2026-12-11T23:08:43.821910+00:00",
+                "kind": "history",
+                "payload": {
+                  "state": "partial",
+                  "limitation": "Окно восстановления: до 100 диалогов и 100 сообщений в каждом; полнота не подтверждена.",
+                  "error": null
+                }
+              }
+            ],
+            "next_cursor": "6300ab101366c3aa.7",
+            "has_more": false
+          },
+          "sha256": "a7921032e52b3b3583927fc004110e236e20c519203c04943e3f5b156b8fdc3d"
+        },
+        "committed": {
+          "messages": [
+            {
+              "id": "9007199254740993",
+              "source": "history",
+              "subject": "02f8ef91-3957-58ca-a216-12ec3ea731ec",
+              "text": "CAP-097 message 9007199254740993",
+              "at": "2026-03-01T00:00:00.000Z"
+            },
+            {
+              "id": "9007199254740994",
+              "source": "history",
+              "subject": "02f8ef91-3957-58ca-a216-12ec3ea731ec",
+              "text": "CAP-097 message 9007199254740994",
+              "at": "2026-03-01T00:00:00.001Z"
+            }
+          ],
+          "inbox": [
+            {
+              "id": "5",
+              "kind": "message",
+              "disposition": "persisted",
+              "source": "history",
+              "limitation": null
+            },
+            {
+              "id": "6",
+              "kind": "message",
+              "disposition": "persisted",
+              "source": "history",
+              "limitation": null
+            },
+            {
+              "id": "7",
+              "kind": "history",
+              "disposition": "persisted",
+              "source": null,
+              "limitation": "Окно восстановления: до 100 диалогов и 100 сообщений в каждом; полнота не подтверждена."
+            }
+          ],
+          "stream": {
+            "sourceId": "max-native-102",
+            "checkpoint": "6300ab101366c3aa.7",
+            "origin": {
+              "profile": "mb4102-journal",
+              "provider": "max",
+              "tenantId": "cb98b4fe-02e3-441a-9cd1-0565289ce1a0",
+              "accountId": "1361d579-9d99-4a0a-9458-dcfe65949be8",
+              "companyId": "mb4051-synthetic",
+              "connectorId": "max",
+              "configVersion": 1,
+              "effectiveCutoff": "2026-03-01T00:00:00.000000+00:00",
+              "nativeAccountId": "05100000-0000-4000-8000-000000000001",
+              "resourceRevision": 1,
+              "accountGeneration": 1,
+              "nativeIdentityFingerprint": "aca6e133d6bd31194456ba86a40ad276b0d7379d4837b3edd9bb7bb0aba0caf9"
+            },
+            "history": {
+              "state": "partial",
+              "binding": "59666464224e9a6105020f1a5e79b7ac342f61a8623d96b8ddf2c8e6625598de",
+              "observedAt": "2026-12-11T23:08:43.821910+00:00"
+            }
+          },
+          "cutoff": "2026-03-01T00:00:00.000Z"
+        },
+        "relay": [
+          {
+            "method": "GET",
+            "path": "/v1/accounts/05100000-0000-4000-8000-000000000001/capabilities",
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "path": "/v1/accounts/05100000-0000-4000-8000-000000000001/events",
+            "status": 200,
+            "pageSha256": "a7921032e52b3b3583927fc004110e236e20c519203c04943e3f5b156b8fdc3d"
+          },
+          {
+            "method": "POST",
+            "path": "/v1/accounts/05100000-0000-4000-8000-000000000001/events/ack",
+            "forwarded": false,
+            "cursor": "6300ab101366c3aa.7",
+            "committed": {
+              "messages": [
+                {
+                  "id": "9007199254740993",
+                  "source": "history",
+                  "subject": "02f8ef91-3957-58ca-a216-12ec3ea731ec",
+                  "text": "CAP-097 message 9007199254740993",
+                  "at": "2026-03-01T00:00:00.000Z"
+                },
+                {
+                  "id": "9007199254740994",
+                  "source": "history",
+                  "subject": "02f8ef91-3957-58ca-a216-12ec3ea731ec",
+                  "text": "CAP-097 message 9007199254740994",
+                  "at": "2026-03-01T00:00:00.001Z"
+                }
+              ],
+              "inbox": [
+                {
+                  "id": "5",
+                  "kind": "message",
+                  "disposition": "persisted",
+                  "source": "history",
+                  "limitation": null
+                },
+                {
+                  "id": "6",
+                  "kind": "message",
+                  "disposition": "persisted",
+                  "source": "history",
+                  "limitation": null
+                },
+                {
+                  "id": "7",
+                  "kind": "history",
+                  "disposition": "persisted",
+                  "source": null,
+                  "limitation": "Окно восстановления: до 100 диалогов и 100 сообщений в каждом; полнота не подтверждена."
+                }
+              ],
+              "stream": {
+                "sourceId": "max-native-102",
+                "checkpoint": "6300ab101366c3aa.7",
+                "origin": {
+                  "profile": "mb4102-journal",
+                  "provider": "max",
+                  "tenantId": "cb98b4fe-02e3-441a-9cd1-0565289ce1a0",
+                  "accountId": "1361d579-9d99-4a0a-9458-dcfe65949be8",
+                  "companyId": "mb4051-synthetic",
+                  "connectorId": "max",
+                  "configVersion": 1,
+                  "effectiveCutoff": "2026-03-01T00:00:00.000000+00:00",
+                  "nativeAccountId": "05100000-0000-4000-8000-000000000001",
+                  "resourceRevision": 1,
+                  "accountGeneration": 1,
+                  "nativeIdentityFingerprint": "aca6e133d6bd31194456ba86a40ad276b0d7379d4837b3edd9bb7bb0aba0caf9"
+                },
+                "history": {
+                  "state": "partial",
+                  "binding": "59666464224e9a6105020f1a5e79b7ac342f61a8623d96b8ddf2c8e6625598de",
+                  "observedAt": "2026-12-11T23:08:43.821910+00:00"
+                }
+              },
+              "cutoff": "2026-03-01T00:00:00.000Z"
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/v1/accounts/05100000-0000-4000-8000-000000000001/events?cursor=6300ab101366c3aa.7",
+            "status": 200,
+            "pageSha256": "09af441f6ef8443441c2a860c153a5d51efdd4d5f76cac0f4b44e09f0b99b4b8"
+          },
+          {
+            "method": "POST",
+            "path": "/v1/accounts/05100000-0000-4000-8000-000000000001/events/ack",
+            "status": 200,
+            "forwarded": true,
+            "cursor": "6300ab101366c3aa.7",
+            "committed": {
+              "messages": [
+                {
+                  "id": "9007199254740993",
+                  "source": "history",
+                  "subject": "02f8ef91-3957-58ca-a216-12ec3ea731ec",
+                  "text": "CAP-097 message 9007199254740993",
+                  "at": "2026-03-01T00:00:00.000Z"
+                },
+                {
+                  "id": "9007199254740994",
+                  "source": "history",
+                  "subject": "02f8ef91-3957-58ca-a216-12ec3ea731ec",
+                  "text": "CAP-097 message 9007199254740994",
+                  "at": "2026-03-01T00:00:00.001Z"
+                }
+              ],
+              "inbox": [
+                {
+                  "id": "5",
+                  "kind": "message",
+                  "disposition": "persisted",
+                  "source": "history",
+                  "limitation": null
+                },
+                {
+                  "id": "6",
+                  "kind": "message",
+                  "disposition": "persisted",
+                  "source": "history",
+                  "limitation": null
+                },
+                {
+                  "id": "7",
+                  "kind": "history",
+                  "disposition": "persisted",
+                  "source": null,
+                  "limitation": "Окно восстановления: до 100 диалогов и 100 сообщений в каждом; полнота не подтверждена."
+                }
+              ],
+              "stream": {
+                "sourceId": "max-native-102",
+                "checkpoint": "6300ab101366c3aa.7",
+                "origin": {
+                  "profile": "mb4102-journal",
+                  "provider": "max",
+                  "tenantId": "cb98b4fe-02e3-441a-9cd1-0565289ce1a0",
+                  "accountId": "1361d579-9d99-4a0a-9458-dcfe65949be8",
+                  "companyId": "mb4051-synthetic",
+                  "connectorId": "max",
+                  "configVersion": 1,
+                  "effectiveCutoff": "2026-03-01T00:00:00.000000+00:00",
+                  "nativeAccountId": "05100000-0000-4000-8000-000000000001",
+                  "resourceRevision": 1,
+                  "accountGeneration": 1,
+                  "nativeIdentityFingerprint": "aca6e133d6bd31194456ba86a40ad276b0d7379d4837b3edd9bb7bb0aba0caf9"
+                },
+                "history": {
+                  "state": "partial",
+                  "binding": "59666464224e9a6105020f1a5e79b7ac342f61a8623d96b8ddf2c8e6625598de",
+                  "observedAt": "2026-12-11T23:08:43.821910+00:00"
+                }
+              },
+              "cutoff": "2026-03-01T00:00:00.000Z"
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/v1/accounts/05100000-0000-4000-8000-000000000001/capabilities",
+            "status": 200
+          }
+        ],
+        "workerRestart": true,
+        "controller": {
+          "initial": {
+            "poll": "unknown",
+            "exitCode": 0
+          },
+          "reopened": {
+            "poll": "acknowledged",
+            "exitCode": 0
+          }
+        },
+        "http": {
+          "status": 200,
+          "health": {
+            "freshness": "current",
+            "state": "partial",
+            "observedAt": "2026-12-11T23:08:43.821910+00:00"
+          },
+          "history": {
+            "subject_id": "02f8ef91-3957-58ca-a216-12ec3ea731ec",
+            "subject_version": 2,
+            "assignment_version": 0,
+            "dialog_generation": 0,
+            "access_revision": 1,
+            "items": [
+              {
+                "kind": "message",
+                "id": "11cb15d9-98b7-56ac-ab6b-bceb9b661144",
+                "order_key": [
+                  "2026-03-01T00:00:00.000000+00:00",
+                  "2026-03-01T00:00:00.000000+00:00",
+                  "",
+                  "1",
+                  "11cb15d9-98b7-56ac-ab6b-bceb9b661144"
+                ],
+                "occurred_at": "2026-03-01T00:00:00.000000+00:00",
+                "session_id": null,
+                "conversation_id": "b861fcd2-3407-5842-a865-9209ad6dd19a",
+                "external_message_id": "9007199254740993",
+                "source": "history",
+                "conversation_kind": "group",
+                "account": {
+                  "id": "1361d579-9d99-4a0a-9458-dcfe65949be8",
+                  "messenger": "max",
+                  "name": "Synthetic MAX history"
+                },
+                "direction": "inbound",
+                "author": {
+                  "kind": "peer",
+                  "user_id": null,
+                  "display_name": "11"
+                },
+                "sender": {
+                  "external_peer_id": "11",
+                  "username": null,
+                  "phone": null
+                },
+                "status": null,
+                "provider_read": null,
+                "content": {
+                  "text": "CAP-097 message 9007199254740993",
+                  "kind": "text"
+                },
+                "attachments": []
+              },
+              {
+                "kind": "message",
+                "id": "76eccc67-5a8d-5a2c-acdd-b92f099cd9cc",
+                "order_key": [
+                  "2026-03-01T00:00:00.001000+00:00",
+                  "2026-03-01T00:00:00.001000+00:00",
+                  "",
+                  "1",
+                  "76eccc67-5a8d-5a2c-acdd-b92f099cd9cc"
+                ],
+                "occurred_at": "2026-03-01T00:00:00.001000+00:00",
+                "session_id": null,
+                "conversation_id": "b861fcd2-3407-5842-a865-9209ad6dd19a",
+                "external_message_id": "9007199254740994",
+                "source": "history",
+                "conversation_kind": "group",
+                "account": {
+                  "id": "1361d579-9d99-4a0a-9458-dcfe65949be8",
+                  "messenger": "max",
+                  "name": "Synthetic MAX history"
+                },
+                "direction": "inbound",
+                "author": {
+                  "kind": "peer",
+                  "user_id": null,
+                  "display_name": "11"
+                },
+                "sender": {
+                  "external_peer_id": "11",
+                  "username": null,
+                  "phone": null
+                },
+                "status": null,
+                "provider_read": null,
+                "content": {
+                  "text": "CAP-097 message 9007199254740994",
+                  "kind": "text"
+                },
+                "attachments": []
+              }
+            ],
+            "older_cursor": null,
+            "newer_cursor": "hc1.history.2F2FBtU0IlBOiKpp.tmFRbzBcILnV8nfqrMFksR7sh2zwdojoJ9p1lJaOK75UfeRGVl5BAsJU1vnDs94RGCmTTF_lwvXP1kxs8gF-7jEYNCXNgLDwAelyajmGlI3wSI9Ky--KfnrQ-azjz3Lnu_tO6F_UdArWkX9I9Prs9Xxa8Rsv6XlXT4AM9ntGbBbEV0MpZDRwjw3sIgNqTXPA1xbYtsoRd2Rdk7sA81SWi6e9YvTEBK23iCTyUgGGz6yieptG1j-ZWhQz_qBaBFB5OmGvDFUfziTd_yzifxErlOJdQFtRKoBpgLePFj4Ja34Kpi_DfuDMD3w4qr_RbBzSBvOLO4gMEpLfI8yzuks1GvMq82xyfgx1rD1AMMqJ_S35FVTGPNKBgypVx7RQRIuvp6-Nd9t8XEGPf3MMskKgJQ-thuMhouEf304PHbW2D5G8XiqTS5h73v4VO7VTACMcUaxEE3tI5A8VAfWksRxTesm3qbxdI0kpZUMDbHaaSlsruMCXOXFkCCYphKgrs24X1bmTI8X5nsdHdpVcm2RuJV5tv-1KX6z6Us9OHZPDuN76dYrQ1SvT0zRDZhjERSj1szdITb8CxZfx4cx-0Wph7MNCxmaqGfX0BGTvsv9GD2olzN4WTs7cj3ipZvNGp3NK.9iRXCGzI-P8CjJ2XKi2sCw",
+            "has_more": false
+          }
+        }
+      }
+    }
+  },
+  "recoveredAttempts": [
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -C prog SHELL=/bin/sh -f .cache/messagebox-v4/MB4-051/cap-097/acceptance.mk window RUN_ID=a01'",
+      "exitCode": 2,
+      "steps": [
+        {
+          "step": "input-hashes",
+          "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+          "command": "sha256sum --strict --check /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-051/cap-097/window-a01/inputs.sha256",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-051/cap-097/window-a01/input-hashes.log",
+            "sha256": "ab4f7d1fe0b5551f5a2527b7b2ac039b33c29ccdd61f6fc22eb951ffd0fa1aaf",
+            "bytes": 1302
+          }
+        },
+        {
+          "step": "runtime-image",
+          "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+          "command": "docker image inspect --format '{{.Id}}' mb4-135-max@sha256:bd153f6e1df45b0d21160bae5990b1ea826dac89573ca7b1597f5da6c86f9801",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-051/cap-097/window-a01/runtime-image.log",
+            "sha256": "18309e31ccccd52654106d63bdf2bfd58004ceeb03b72b916a2b9cc35ec10803",
+            "bytes": 72
+          }
+        },
+        {
+          "step": "window-initial",
+          "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+          "command": "docker run --rm --pull=never --platform linux/amd64 --network none --read-only --cap-drop ALL --security-opt no-new-privileges --pids-limit 128 --memory 256m --user 1000:1000 -e CONNECTOR_TUNNEL_STATUS_FILE= --mount type=bind,src=/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-051/cap-097/max-history.py,dst=/lab/max-history.py,readonly --mount type=bind,src=/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-051/cap-097/max_upstream.py,dst=/lab/max_upstream.py,readonly --mount type=bind,src=/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-051/cap-097/window-a01/native,dst=/results --entrypoint /usr/local/bin/python3 mb4-135-max@sha256:bd153f6e1df45b0d21160bae5990b1ea826dac89573ca7b1597f5da6c86f9801 -IB /lab/max-history.py window initial /results",
+          "exitCode": 1,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-051/cap-097/window-a01/window-initial.log",
+            "sha256": "2f0d5dc929d13e135e0c6e1c59719db4a500cda7f38b4631eabc6ef259cc54e5",
+            "bytes": 1261
+          }
+        }
+      ],
+      "cause": "SQLite used a temporary sort for the fixture observer on the read-only container root.",
+      "resolution": "The fixture reads the event journal directly in rowid order."
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -C prog SHELL=/bin/sh -f .cache/messagebox-v4/MB4-051/cap-097/acceptance.mk stock RUN_ID=a01'",
+      "exitCode": 2,
+      "steps": [
+        {
+          "step": "input-hashes",
+          "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+          "command": "sha256sum --strict --check /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a01/inputs.sha256",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a01/input-hashes.log",
+            "sha256": "ab4f7d1fe0b5551f5a2527b7b2ac039b33c29ccdd61f6fc22eb951ffd0fa1aaf",
+            "bytes": 1302
+          }
+        },
+        {
+          "step": "runtime-image",
+          "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+          "command": "docker image inspect --format '{{.Id}}' mb4-135-max@sha256:bd153f6e1df45b0d21160bae5990b1ea826dac89573ca7b1597f5da6c86f9801",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a01/runtime-image.log",
+            "sha256": "18309e31ccccd52654106d63bdf2bfd58004ceeb03b72b916a2b9cc35ec10803",
+            "bytes": 72
+          }
+        },
+        {
+          "step": "stock-inputs",
+          "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+          "command": "sha256sum --strict --check /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a01/stock-inputs.sha256",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a01/stock-inputs.log",
+            "sha256": "8eae79cfc91d53bd7c08be8a23956c0424d155bca219da608913a664ba33f3d9",
+            "bytes": 382
+          }
+        },
+        {
+          "step": "published-ingest",
+          "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+          "command": "sha256sum --strict --check /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-102/inbound-journals-20261211/published.sha256",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a01/published-ingest.log",
+            "sha256": "e9de5827646df06925b3c3c1af9b748fd024439c640ca33b3fbab4245befc546",
+            "bytes": 576
+          }
+        },
+        {
+          "step": "checkout-head",
+          "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+          "command": "git -C /home/vladimir/Documents/MessageBoxV4+/prog rev-parse HEAD",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a01/checkout-head.log",
+            "sha256": "aa1e01bd2a02e9d6823f2076ad97647ee04f9cfc67e1dcbb99ededddba7c19bf",
+            "bytes": 41
+          }
+        },
+        {
+          "step": "checkout-branch",
+          "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+          "command": "git -C /home/vladimir/Documents/MessageBoxV4+/prog branch --show-current",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a01/checkout-branch.log",
+            "sha256": "92e0a2e032660f2790866cb2659c7766ab9af9613af50846ace3840e7cec73dc",
+            "bytes": 38
+          }
+        },
+        {
+          "step": "snapshot",
+          "cwd": "/home/vladimir/Documents/MessageBoxV4+/prog",
+          "command": "rsync -a --exclude=.cache --exclude=node_modules --exclude=dist '--exclude=*.tsbuildinfo' '--exclude=.env*' '--exclude=.vite*' --exclude=.vitest-cache --relative Makefile compose.yaml package.json pnpm-lock.yaml pnpm-workspace.yaml .gitignore .prettierignore prettier.config.js eslint.config.js tsconfig.base.json tsconfig.json vitest.config.ts apps docker migration packages scripts /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a01/checkout/",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a01/snapshot.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        },
+        {
+          "step": "source-before",
+          "cwd": "/home/vladimir/Documents/MessageBoxV4+/prog",
+          "command": "sha256sum --strict --quiet --check /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a01/source.sha256",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a01/source-before.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        },
+        {
+          "step": "dependencies",
+          "cwd": "/home/vladimir/Documents/MessageBoxV4+/prog",
+          "command": "rsync -a --exclude=.vite --exclude=.vitest-cache --relative node_modules apps/api/node_modules apps/web/node_modules packages/contracts/node_modules packages/messagebox-sdk/node_modules /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a01/checkout/",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a01/dependencies.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        },
+        {
+          "step": "db-up",
+          "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+          "command": "docker compose --env-file /dev/null --project-name mb4051-cap097-a01 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a01/offline.yaml up --wait -d --wait-timeout 60 db",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a01/db-up.log",
+            "sha256": "097946033b1815699ca97f61e52a8655ea281f77fc3deb82cfc1cb9d3b1fd8d6",
+            "bytes": 260
+          }
+        },
+        {
+          "step": "db-topology",
+          "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+          "command": "docker inspect --format '{{.HostConfig.NetworkMode}}/{{len .HostConfig.PortBindings}}' 01cb2a0c3f8b3d00f8060daa1a7de30c9e406d439df21ecf4591ee01a4552aee",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a01/db-topology.log",
+            "sha256": "c5eddf4f36318a9b8b5674c4b9f9805429160b154e6054c625bc47789a2f40b5",
+            "bytes": 7
+          }
+        },
+        {
+          "step": "tools-topology",
+          "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+          "command": "docker compose --env-file /dev/null --project-name mb4051-cap097-a01 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a01/offline.yaml run --rm --no-deps tools /bin/sh -ec 'test \"$(ls /sys/class/net)\" = lo; ls /sys/class/net'",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a01/tools-topology.log",
+            "sha256": "c6c7524e2111f22a9f7577211232d89a9e68cf5b9ed4a41ba77957c9771380a5",
+            "bytes": 3
+          }
+        },
+        {
+          "step": "postgres-version",
+          "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+          "command": "docker compose --env-file /dev/null --project-name mb4051-cap097-a01 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a01/offline.yaml exec -T db psql -X -p 15433 -U mb4_fixture_admin -d mb4_synthetic_verify -v ON_ERROR_STOP=1 -Atc 'SHOW server_version'",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a01/postgres-version.log",
+            "sha256": "01491b0db046beeef789de329e17e4ab4d177033a0e0813371416c493a4613b0",
+            "bytes": 30
+          }
+        },
+        {
+          "step": "bootstrap",
+          "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+          "command": "make --no-print-directory -C /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a01/checkout SHELL=/bin/sh 'TOOLS_COMPOSE=docker compose --env-file /dev/null --project-name mb4051-cap097-a01 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a01/offline.yaml' -f Makefile -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-051/cap-097/acceptance.mk mb4-db-fixture-bootstrap",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a01/bootstrap.log",
+            "sha256": "6dad334224e46fcb7c94cb8db608eff451dcca3ea4b2ca7d192be5d37160c210",
+            "bytes": 459
+          }
+        },
+        {
+          "step": "bootstrap-schemas",
+          "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+          "command": "docker compose --env-file /dev/null --project-name mb4051-cap097-a01 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a01/offline.yaml exec -T db psql -X -p 15433 -U mb4_fixture_admin -d mb4_synthetic_verify -v ON_ERROR_STOP=1 -c 'DROP SCHEMA identity,media,realtime RESTRICT'",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a01/bootstrap-schemas.log",
+            "sha256": "5fd4dd983ae182329483d342c600c771914d0dccac3ac4e65f1978d5f8ab0a35",
+            "bytes": 12
+          }
+        },
+        {
+          "step": "migrate",
+          "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+          "command": "make --no-print-directory -C /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a01/checkout SHELL=/bin/sh 'TOOLS_COMPOSE=docker compose --env-file /dev/null --project-name mb4051-cap097-a01 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a01/offline.yaml' -f Makefile -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-051/cap-097/acceptance.mk mb4-call-db-migrate",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a01/migrate.log",
+            "sha256": "905caafb39771ff00de5f28013631d9dc42abd66b9b20ba4923f9ba8105771c5",
+            "bytes": 403
+          }
+        },
+        {
+          "step": "migration-count",
+          "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+          "command": "docker compose --env-file /dev/null --project-name mb4051-cap097-a01 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a01/offline.yaml exec -T db psql -X -p 15433 -U mb4_fixture_admin -d mb4_synthetic_verify -v ON_ERROR_STOP=1 -Atc 'SELECT count(*) FROM drizzle.__drizzle_migrations'",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a01/migration-count.log",
+            "sha256": "ce678067b339bdf19e0ed36e1f3a8c007439b2135a412cfda3ea1169e32dd1fc",
+            "bytes": 4
+          }
+        },
+        {
+          "step": "migration-ledger",
+          "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+          "command": "docker compose --env-file /dev/null --project-name mb4051-cap097-a01 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a01/offline.yaml exec -T db psql -X -p 15433 -U mb4_fixture_admin -d mb4_synthetic_verify -v ON_ERROR_STOP=1 -Atc 'SELECT id,hash,created_at FROM drizzle.__drizzle_migrations ORDER BY id'",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a01/migration-ledger.log",
+            "sha256": "2fff7eca3dc3ef11c255b89e327c1951d07533be4774136c6d2dd744704680f1",
+            "bytes": 8856
+          }
+        },
+        {
+          "step": "build",
+          "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+          "command": "make --no-print-directory -C /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a01/checkout SHELL=/bin/sh 'TOOLS_COMPOSE=docker compose --env-file /dev/null --project-name mb4051-cap097-a01 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a01/offline.yaml' -f Makefile -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-051/cap-097/acceptance.mk mb4-contracts-build mb4-api-build",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a01/build.log",
+            "sha256": "2e42c0ca96e400ef1c82c9ed8f0792349bc8bb886b6f9611f0c75bd33ef040c7",
+            "bytes": 534
+          }
+        },
+        {
+          "step": "compiled-controller",
+          "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+          "command": "sha256sum --strict --check /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a01/compiled.sha256",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a01/compiled-controller.log",
+            "sha256": "0162a239714e4e84743470061e6440e930ce71c1af4a7d940cb5ddf83063ce2d",
+            "bytes": 337
+          }
+        },
+        {
+          "step": "fixture-format",
+          "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+          "command": "make --no-print-directory -C /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a01/checkout SHELL=/bin/sh 'TOOLS_COMPOSE=docker compose --env-file /dev/null --project-name mb4051-cap097-a01 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a01/offline.yaml' -f Makefile -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-051/cap-097/acceptance.mk format-stock",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a01/fixture-format.log",
+            "sha256": "462cfee98268ceac6c9ed047175db51ef9b483b6e812f1d462575f8c2bfa8fc2",
+            "bytes": 411
+          }
+        },
+        {
+          "step": "worker-up",
+          "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+          "command": "docker compose --env-file /dev/null --project-name mb4051-cap097-a01 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a01/offline.yaml up -d --no-deps max",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a01/worker-up.log",
+            "sha256": "55de2d5553c4c1552480018516daee8cb189ad09551edd968806794a1ca90c3e",
+            "bytes": 178
+          }
+        },
+        {
+          "step": "worker-topology",
+          "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+          "command": "docker inspect --format '{{.HostConfig.NetworkMode}}/{{len .HostConfig.PortBindings}}' c1fcaa24cf46869b28a54a60dbd9f0b2338f822c3ba2aa1d9ba6acee862498cd",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a01/worker-topology.log",
+            "sha256": "c5eddf4f36318a9b8b5674c4b9f9805429160b154e6054c625bc47789a2f40b5",
+            "bytes": 7
+          }
+        },
+        {
+          "step": "worker-ready",
+          "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+          "command": "timeout 15s /bin/sh -ec 'until test -S \"$1\" && test -f \"$2\"; do sleep 0.1; done' wait /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a01/native/stock-initial.sock /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a01/native/worker-initial-started.json",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a01/worker-ready.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        },
+        {
+          "step": "stock-acceptance",
+          "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+          "command": "make --no-print-directory -C /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a01/checkout SHELL=/bin/sh 'TOOLS_COMPOSE=docker compose --env-file /dev/null --project-name mb4051-cap097-a01 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a01/offline.yaml' -f Makefile -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-051/cap-097/acceptance.mk verify-stock",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a01/stock-acceptance.log",
+            "sha256": "3bc6b10ce8cb819d07fb65ed975ab54ae50cad69bf1fde4462dc032bbad2e8f3",
+            "bytes": 1032
+          }
+        },
+        {
+          "step": "worker-exit",
+          "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+          "command": "timeout 20s docker wait c1fcaa24cf46869b28a54a60dbd9f0b2338f822c3ba2aa1d9ba6acee862498cd",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a01/worker-exit.log",
+            "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+            "bytes": 2
+          }
+        },
+        {
+          "step": "stock-worker-evidence",
+          "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+          "command": "jq --exit-status -s '\n        .[0] as $initial | .[1] as $reopened | .[2] as $stock |\n        $initial.status == \"PASS\" and $reopened.status == \"PASS\" and $stock.status == \"PASS\" and\n        $initial.cutoff == $reopened.cutoff and $reopened.cutoff == $stock.cutoff and\n        $initial.ackPosition == $stock.baselinePosition and $reopened.ackPosition == $stock.finalPosition and\n        ($initial.historyRequests | length) == 1 and\n        $initial.historyRequests[0] == {\n            opcode:\"CHAT_HISTORY\", chatId:\"453\", backward:100, forward:0, available:5, count:5,\n            newestId:\"9007199254740996\", oldestId:\"9007199254740992\", status:\"returned\"\n        } and\n        $initial.restoredIds == [\"9007199254740993\", \"9007199254740994\"] and\n        $reopened.restoredIds == $initial.restoredIds and\n        $reopened.chatRequests == [] and $reopened.historyRequests == [] and $reopened.loginClocks == []\n    ' /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a01/native/worker-initial-finished.json /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a01/native/worker-reopened-finished.json /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a01/observations.json",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a01/stock-worker-evidence.log",
+            "sha256": "a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74",
+            "bytes": 5
+          }
+        },
+        {
+          "step": "make-check",
+          "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+          "command": "make --no-print-directory -C /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a01/checkout SHELL=/bin/sh 'TOOLS_COMPOSE=docker compose --env-file /dev/null --project-name mb4051-cap097-a01 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a01/offline.yaml' -f Makefile -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-051/cap-097/acceptance.mk check",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a01/make-check.log",
+            "sha256": "2f6a273b0cf891578c9ecf4f5afdc96d250bfe0d24f0a7600449e60d5cf2cedf",
+            "bytes": 995
+          }
+        },
+        {
+          "step": "source-after",
+          "cwd": "/home/vladimir/Documents/MessageBoxV4+/prog",
+          "command": "sha256sum --strict --quiet --check /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a01/source.sha256",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a01/source-after.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        },
+        {
+          "step": "source-tested",
+          "cwd": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a01/checkout",
+          "command": "sha256sum --strict --quiet --check /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a01/source.sha256",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a01/source-tested.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        },
+        {
+          "step": "checkout-scope",
+          "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+          "command": "git -C /home/vladimir/Documents/MessageBoxV4+/prog check-ignore .cache/messagebox-v4/MB4-051/cap-097",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a01/checkout-scope.log",
+            "sha256": "a7f2b44cde0324a0c5a1e3ad80fb11ea7ab825464bd292318e418c58e3ae5433",
+            "bytes": 37
+          }
+        },
+        {
+          "step": "worker-logs",
+          "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+          "command": "docker compose --env-file /dev/null --project-name mb4051-cap097-a01 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a01/offline.yaml logs --no-color max",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a01/worker-logs.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        },
+        {
+          "step": "cleanup",
+          "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+          "command": "docker compose --env-file /dev/null --project-name mb4051-cap097-a01 -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a01/offline.yaml down --volumes",
+          "exitCode": 0,
+          "log": {
+            "path": "prog/.cache/messagebox-v4/MB4-051/cap-097/stock-a01/cleanup.log",
+            "sha256": "b331897a2a7a4bd60519b13bb4811b9507ad276df2a903f814a14d929287fc8c",
+            "bytes": 352
+          }
+        }
+      ],
+      "cause": "The POSIX runner was edited while its first invocation was still active.",
+      "stderr": "run.sh: 267: Syntax error: \";;\" unexpected",
+      "resolution": "Reran the fully prepared fixture without edits during its execution."
+    }
+  ],
+  "publishedFiles": [
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-051/cap-097/acceptance.mk",
+      "sha256": "b51e93f01e4f2128d10909f0b3914cc05106383c97348daf348984d89a2ab2e3",
+      "bytes": 1458
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-051/cap-097/run.sh",
+      "sha256": "bb4cda294b3c2f54fd95647014e779da7f274731ec7b10a40cc25055abf0978e",
+      "bytes": 12859
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-051/cap-097/max-history.py",
+      "sha256": "89059e34cdb8285b8a78c0b1336141719fe0cbb95bddbeb871ebb66a539b55b1",
+      "bytes": 12052
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-051/cap-097/max_upstream.py",
+      "sha256": "da75fdf6b8df7c98e1156c7943a39316db0aede49044b96337c2199819821830",
+      "bytes": 5123
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-051/cap-097/stock-max.ts",
+      "sha256": "4ef9c81133013bc6a1431d45544761e821a374507a9d4a6d20259dbb6b91e6ce",
+      "bytes": 7677
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-051/cap-097/stock-max-controller.ts",
+      "sha256": "50743861f1f5c67d8b21e72f59cc1be14f2e21e5bcc61344d8a119ecea349179",
+      "bytes": 6689
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-051/cap-097/stock-max.spec.ts",
+      "sha256": "325316498969ca21b41a8b08e02a4f1f4a6c5e90f3728e5797b259ea844d794f",
+      "bytes": 10811
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-051/cap-097/receipt.py",
+      "sha256": "7ee0c12a30eee75c6601c7e4ba67c7a30b6e3d92fbb8908f1f03628e7fc5d944",
+      "bytes": 13596
+    }
+  ],
+  "selfReview": [
+    "The pinned production Service, Adapter, PyMax chat/history methods and wire models were exercised.",
+    "The synthetic upstream honored the SDK backward limit and supplied reverse-order typed messages.",
+    "The first login wrote the fixed cutoff through the native auth path, and the later login used a clock advanced by 60 seconds.",
+    "MB4-102 source hashes and both compiled entrypoint/transport hashes matched their accepted provenance.",
+    "An independent PostgreSQL read observed the complete committed page in both ACK attempts.",
+    "The isolated fixture used only loopback and Unix IPC, and its temporary Docker resources were removed.",
+    "Post-run source verification matched the snapshot against the current checkout."
+  ],
+  "matrixHandoff": {
+    "consumer": "MB4-057",
+    "cell": "CAP-097:max:not_applicable:not_applicable:history.bounded_recovery",
+    "result": "PASS_SYNTHETIC",
+    "nativeLimitation": "Окно восстановления: до 100 диалогов и 100 сообщений в каждом; полнота не подтверждена."
+  },
+  "liveChecks": "deferred_to_owner",
+  "creationOrderAfterDeletion": "MB4-125",
+  "remainingLocalBlockers": [],
+  "reproduction": {
+    "freshRunIds": "Use a fresh lowercase RUN_ID for each invocation.",
+    "commands": [
+      "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -C prog SHELL=/bin/sh -f .cache/messagebox-v4/MB4-051/cap-097/acceptance.mk window RUN_ID=replay'",
+      "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -C prog SHELL=/bin/sh -f .cache/messagebox-v4/MB4-051/cap-097/acceptance.mk stock RUN_ID=replay'",
+      "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && python3 prog/.cache/messagebox-v4/MB4-051/cap-097/receipt.py replay replay CAP-097-replay.json'"
+    ]
+  }
+}

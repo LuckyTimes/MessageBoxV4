@@ -32,6 +32,8 @@ export function deliveryAttemptSnapshot(
 ): DeliveryAttemptSnapshot {
   const attempt = current.attempts.find((entry) => entry.id === current.origin.currentAttemptId);
   if (!attempt?.nativeIdentityFingerprint) throw new DeliveryEvidenceUnavailableError();
+  if ((attempt.status === 'sending' || attempt.status === 'unknown') && !current.dispatchOrigin)
+    throw new DeliveryEvidenceUnavailableError();
   return Object.freeze({
     operationId,
     purpose: command === null ? 'reconcile' : 'retry',
@@ -47,6 +49,7 @@ export function deliveryAttemptSnapshot(
     accountGeneration: current.origin.accountGeneration,
     attemptRevision: attempt.revision,
     commandKey: command?.idempotencyKey ?? null,
+    ...(command === null ? { dispatchOrigin: current.dispatchOrigin } : {}),
   });
 }
 /** Registered once by composition; each load uses real server rows and fresh owning permission. */
@@ -81,6 +84,7 @@ export class DeliveryAttemptOwner implements DeliveryAttemptProducer, OnModuleIn
     grant.activeScope = scope;
     const context = { scope, proof: grant.proof, binding: grant.binding };
     const loaded = await this.operation.read(context, grant.expected, grant.command);
+    await this.operation.requireOriginalMutation(context, loaded.current);
     const snapshot = deliveryAttemptSnapshot(
       loaded.current,
       grant.binding,

@@ -38,18 +38,19 @@ export class OutgoingCommandOperation {
       bound.tenantId !== staged.identity.tenantId
     )
       throw new SessionResourceUnavailableError();
-    await this.policy.current(scope, bound, staged.command.subjectId);
+    const scoped = staged.originalSessionReference.purpose === 'original_dialog_session';
+    if (scoped) await this.policy.requireNew(scope, bound, staged.command);
+    else await this.policy.current(scope, bound, staged.command.subjectId);
     await this.requireRoute(scope, staged);
-    await this.accounts.current(scope, staged.command.accountId);
     const stored = await this.policy.find(scope, staged.identity);
+    const exactReplay =
+      stored?.operation === 'send' &&
+      stored.requestHash === staged.requestHash &&
+      stored.subjectId === staged.command.subjectId &&
+      stored.result.kind === 'outgoing';
+    await this.accounts.current(scope, staged.command.accountId, exactReplay);
     if (stored !== null) {
-      if (
-        stored.operation !== 'send' ||
-        stored.requestHash !== staged.requestHash ||
-        stored.subjectId !== staged.command.subjectId ||
-        stored.result.kind !== 'outgoing'
-      )
-        throw new DialogCommandConflictError();
+      if (!exactReplay) throw new DialogCommandConflictError();
       await this.requireAttachmentPlan(scope, staged, stored.result.messageId);
       const result = await this.outcome(scope, bound, staged, stored.result);
       await this.replayPayload(scope, proof, { bound, staged, origin: stored.result });
@@ -155,8 +156,14 @@ export class OutgoingCommandOperation {
     }>,
   ): Promise<void> {
     const { bound, staged, origin } = input;
-    if (staged.command.attachmentIds.length === 0) return;
-    const account = await this.accounts.current(scope, staged.command.accountId);
+    const scoped = staged.originalSessionReference.purpose === 'original_dialog_session';
+    if (staged.command.attachmentIds.length === 0) {
+      if (scoped) await this.accounts.requireNew(scope, bound, staged.command);
+      return;
+    }
+    const account = scoped
+      ? (await this.accounts.requireNew(scope, bound, staged.command)).account
+      : await this.accounts.current(scope, staged.command.accountId);
     const token = await this.payload.prepare(
       scope,
       {
@@ -194,6 +201,7 @@ export class OutgoingCommandOperation {
     const account = await this.accounts.current(scope, staged.command.accountId);
     const result = await this.repository.outcome(scope, bound.readPlan, {
       origin,
+      presentedOrigin: staged.originalSessionReference,
       accountId: staged.command.accountId,
       conversationId: staged.command.conversationId,
       effectiveCutoff: account.effectiveCutoff,

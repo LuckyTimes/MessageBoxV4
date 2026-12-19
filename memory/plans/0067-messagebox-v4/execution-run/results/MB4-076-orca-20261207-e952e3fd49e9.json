@@ -1,0 +1,722 @@
+{
+  "task": "MB4-076",
+  "status": "BLOCKED",
+  "taskDone": false,
+  "recordedAt": "2026-12-07T12:26:24.161028+00:00",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "gitHead": "650b7b3c1634d75040f141d16178dd0c9e25e6ac",
+  "projectRootPlaybookPresent": false,
+  "hostVerification": {
+    "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && hostname && pwd'",
+    "exitCode": 0,
+    "result": [
+      "vladimir-CompName",
+      "/home/vladimir/Documents/MessageBoxV4+"
+    ],
+    "shell": "/bin/sh",
+    "login": false
+  },
+  "previousReceipt": {
+    "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-076/MB4-076-orca-20261207-cabinet.json",
+    "sha256": "1d086c22394be3dc5ec405f21b903d02d37a2544d37fe767f865084c166f845f",
+    "bytes": 40713
+  },
+  "newProductEdits": [],
+  "readyParts": [
+    {
+      "area": "Кабинетный UI дерева, аватара и существующего child",
+      "status": "PASS_SYNTHETIC",
+      "notes": "Сохраняются кабинетные discover/refresh, отложенная загрузка, фильтры, child за первой страницей, back/forward, поздние ответы, аватар и регрессия timeline. Девять SHA-256 совпали с предыдущей квитанцией, где зафиксированы make check, 37 профильных тестов и 11 отдельных проверок Chromium."
+    },
+    {
+      "area": "Scoped HTTP community open",
+      "status": "PASS_SYNTHETIC",
+      "notes": "Один POST с неизменной парой accountId/rootId/rootRevision/childId переводит root → child → root при scopeRevision 1 → 2 → 3. rootRevision — dialog_generation корня. GET current/snapshot восстанавливают состояние после отброшенного результата. Устаревший scope/history получает 409; неверная корневая ревизия не меняет текущий scope; после отзыва current закрыт."
+    },
+    {
+      "area": "Внутреннее чтение stories",
+      "status": "PASS_INTERNAL_ONLY",
+      "notes": "Media ReadStoryMetadata.execute(operation=list) выбирает активные записи и ограничивает выборку 100. Проверены tenant/account/author/generation, отказы и expiry на PostgreSQL. Внешний список и cursor отсутствуют. PrivateRichContent.matchesResource принимает только avatar или open конкретной истории."
+    },
+    {
+      "area": "Приватная story metadata/content по известному ID",
+      "status": "PASS_SYNTHETIC_IN_ACCEPTED_INPUT",
+      "notes": "Оба транспорта зарегистрированы для одной истории. Входы MB4-113, MB4-135 и предыдущий Chromium дают проверку. DTO history, realtime и snapshot не поставляют список story IDs."
+    }
+  ],
+  "correctionToPreviousReceipt": "Двусторонняя серверная мутация scoped уже опубликована и подтверждена заново. Отсутствует серверное предоставление параметров разрешённой пары для UI. Кабинетный child open остаётся проверенной навигацией между разрешёнными кабинетными диалогами.",
+  "verification": {
+    "publishedHttps": {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-076/continuation-CabyMNoU/replay.sh'",
+      "exitCode": 0,
+      "steps": [
+        {
+          "step": "db-up",
+          "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-076/continuation-CabyMNoU/https/verify.sh mb4135-isolated-db'",
+          "exitCode": 0,
+          "log": {
+            "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-076/continuation-CabyMNoU/https/logs/db-up.log",
+            "sha256": "3aadee24909c56e4e32ea8111ac10542cd7e102e184befe1dc10353f8faaefe2",
+            "bytes": 678
+          }
+        },
+        {
+          "step": "dbsetup",
+          "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-076/continuation-CabyMNoU/https/gate.sh dbsetup'",
+          "exitCode": 0,
+          "log": {
+            "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-076/continuation-CabyMNoU/https/logs/dbsetup.log",
+            "sha256": "04c6fd4e57688825b54bd57ccae1416def018af1a79337589e3eace5806bde77",
+            "bytes": 687
+          }
+        },
+        {
+          "step": "cert",
+          "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-076/continuation-CabyMNoU/https/verify.sh mb4135-cert'",
+          "exitCode": 0,
+          "log": {
+            "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-076/continuation-CabyMNoU/https/logs/cert.log",
+            "sha256": "10e8ea09da35c32637804da8d4bf940348ff26178ff7f670f43e1be96e6c4a2e",
+            "bytes": 1825
+          }
+        },
+        {
+          "step": "nginx",
+          "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-076/continuation-CabyMNoU/https/verify.sh mb4135-nginx'",
+          "exitCode": 0,
+          "log": {
+            "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-076/continuation-CabyMNoU/https/logs/nginx.log",
+            "sha256": "f91efb0b53f883e1fc50e1065d069e2b273fdef6c591e25b46ce33dc927ac8e5",
+            "bytes": 479
+          }
+        },
+        {
+          "step": "gateway",
+          "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-076/continuation-CabyMNoU/https/verify.sh mb4135-gateway'",
+          "exitCode": 0,
+          "log": {
+            "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-076/continuation-CabyMNoU/https/logs/gateway.log",
+            "sha256": "791da5b2ae850cf7a41438c7c5bf14cfe25ac42c6a5d0118f57fd80d0aa88d71",
+            "bytes": 604
+          }
+        },
+        {
+          "step": "build",
+          "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-076/continuation-CabyMNoU/https/verify.sh mb4-contracts-build mb4-api-build'",
+          "exitCode": 0,
+          "log": {
+            "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-076/continuation-CabyMNoU/https/logs/build.log",
+            "sha256": "bf1bd15d57f724dabd2d96c949adb4dffad4c4854d0fbf7c6018e833c2e01c14",
+            "bytes": 824
+          }
+        },
+        {
+          "step": "mb4119-contract-probe",
+          "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-076/continuation-CabyMNoU/https/verify.sh mb4119-contract-probe'",
+          "exitCode": 0,
+          "log": {
+            "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-076/continuation-CabyMNoU/https/logs/mb4119-contract-probe.log",
+            "sha256": "497d604ac01698d6031fd4dcdd4bae1708dcb63e14f8178374247f1f93dea1ef",
+            "bytes": 370
+          }
+        },
+        {
+          "step": "down",
+          "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-076/continuation-CabyMNoU/https/verify.sh mb4135-final-down'",
+          "exitCode": 0,
+          "log": {
+            "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-076/continuation-CabyMNoU/https/logs/down.log",
+            "sha256": "af076478537cc98f831670feb7eb476f07536434c0a4d0baad0e519eb425b1df",
+            "bytes": 789
+          }
+        }
+      ],
+      "runner": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-076/continuation-CabyMNoU/replay.sh",
+        "sha256": "6c508fcd5ecc81f99c5f81c6c564a834cddef6f723f583b0783de3e7b8b3bebf",
+        "bytes": 857
+      },
+      "probe": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-076/continuation-CabyMNoU/https/recovery.mjs",
+        "sha256": "489cc500071e017e4415e596b45ad05b9c8049341207fd5e698693903c97aeed",
+        "bytes": 13515
+      },
+      "evidence": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-076/continuation-CabyMNoU/https/out/contract.json",
+        "sha256": "39abef0f53dbd99ae4bba8c73bc8b32b7c9906124c4bba7ae4a663f69b6fb075",
+        "bytes": 2504
+      },
+      "observations": [
+        {
+          "label": "cabinet story collection",
+          "gateway": 404,
+          "upstream": 404
+        },
+        {
+          "label": "scoped story collection",
+          "gateway": 404,
+          "upstream": 404
+        },
+        {
+          "label": "scoped community tree lookup",
+          "gateway": 404,
+          "upstream": 404
+        },
+        {
+          "label": "valid direct-dialog session for collection probes",
+          "status": 200
+        },
+        {
+          "label": "dialog bearer rejected by authorized cabinet discover boundary",
+          "status": 403
+        },
+        {
+          "label": "root initial snapshot",
+          "status": 200
+        },
+        {
+          "label": "strict scoped snapshot has no tree or open pair",
+          "fields": [
+            "candidates",
+            "current",
+            "expiresAt",
+            "history",
+            "requiresAck",
+            "scopeRevision",
+            "subjectId",
+            "targets"
+          ]
+        },
+        {
+          "label": "unknown community child",
+          "status": 404
+        },
+        {
+          "label": "cabinet cookie has no dialog community mutation rights",
+          "status": 403
+        },
+        {
+          "label": "community root to child current after discarded response",
+          "status": 200
+        },
+        {
+          "label": "community root to child snapshot",
+          "status": 200
+        },
+        {
+          "label": "community rejects old scope after transition",
+          "status": 409
+        },
+        {
+          "label": "root history revision no longer authorized",
+          "status": 409
+        },
+        {
+          "label": "authorized child history",
+          "status": 200
+        },
+        {
+          "label": "changed root generation cannot authorize return",
+          "status": 404
+        },
+        {
+          "label": "refusal keeps current child and revision",
+          "status": 200
+        },
+        {
+          "label": "community child back to exact root with the same pair",
+          "status": 200
+        },
+        {
+          "label": "snapshot after community return",
+          "status": 200
+        },
+        {
+          "label": "authorized root history after return",
+          "status": 200
+        },
+        {
+          "label": "child history revision no longer authorized",
+          "status": 409
+        },
+        {
+          "label": "mapping revocation closes current scope",
+          "status": 403
+        },
+        {
+          "label": "scope revisions root to child to root",
+          "revisions": [
+            1,
+            2,
+            3
+          ],
+          "rootRevision": 7,
+          "sameOpenPair": true
+        }
+      ]
+    },
+    "internalStory": {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-076/continuation-CabyMNoU/run-story.sh'",
+      "exitCode": 0,
+      "steps": [
+        {
+          "step": "up",
+          "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-076/continuation-CabyMNoU/story/gate.sh up'",
+          "exitCode": 0,
+          "log": {
+            "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-076/continuation-CabyMNoU/story/logs/up.log",
+            "sha256": "025ad6ab19e12e7b3e0a63ca3a1a33d0f9e5033506ab311374937b2cd0eeda48",
+            "bytes": 362
+          }
+        },
+        {
+          "step": "dbsetup",
+          "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-076/continuation-CabyMNoU/story/gate.sh dbsetup'",
+          "exitCode": 0,
+          "log": {
+            "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-076/continuation-CabyMNoU/story/logs/dbsetup.log",
+            "sha256": "cb01c9e57c9efccb32745d1d3a34b87085f4cbf1ee7272f7c2e8138fbd624433",
+            "bytes": 699
+          }
+        },
+        {
+          "step": "build",
+          "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-076/continuation-CabyMNoU/story/gate.sh mb4-contracts-build'",
+          "exitCode": 0,
+          "log": {
+            "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-076/continuation-CabyMNoU/story/logs/build.log",
+            "sha256": "22723f0f2e70e789e033f1b7503aa18d510a6dae3b03fa0f314358cadce3b196",
+            "bytes": 296
+          }
+        },
+        {
+          "step": "story-read-proof",
+          "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-076/continuation-CabyMNoU/story/gate.sh story-read-proof'",
+          "exitCode": 0,
+          "log": {
+            "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-076/continuation-CabyMNoU/story/logs/story-read-proof.log",
+            "sha256": "c65bd6210100b40844c703a73b2cbd8272aebe1facc67ba2e2356cfe41ded25b",
+            "bytes": 473
+          }
+        },
+        {
+          "step": "down",
+          "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-076/continuation-CabyMNoU/story/gate.sh down'",
+          "exitCode": 0,
+          "log": {
+            "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-076/continuation-CabyMNoU/story/logs/down.log",
+            "sha256": "0b0d68371f5dcb2baade6f2d27033d83a079c74abcbaed14b1a590799ae4e98f",
+            "bytes": 242
+          }
+        }
+      ],
+      "runner": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-076/continuation-CabyMNoU/run-story.sh",
+        "sha256": "9538796c32017123f6671daa91ec8dae1eb215b5cb25bf33dd1e9ad50c477b43",
+        "bytes": 604
+      },
+      "passed": 10,
+      "failed": 0,
+      "skipped": 0,
+      "evidence": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-076/continuation-CabyMNoU/story/out/story-postgres.json",
+        "sha256": "9620781018e67afefeb7ea3be1791fb61d55bfa1d5f72822583eb9583be220ef",
+        "bytes": 4538
+      }
+    },
+    "productReadback": {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && sha256sum --strict -c prog/.cache/messagebox-v4/MB4-076/current-cJMSwOf9/product.sha256 && git -C prog diff --check -- apps/web/src/features/community-ui apps/web/src/pages/community-ui apps/web/src/app/router.tsx'",
+      "exitCode": 0,
+      "evidence": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-076/continuation-CabyMNoU/source-readback.log",
+        "sha256": "249aa228d86028598d0aaf8775b65de21b154ebe6a972b4d6d0f6008a6a15572",
+        "bytes": 493
+      }
+    },
+    "sourceInventory": [
+      {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/packages/contracts/src/messagebox/rich-content.ts",
+        "sha256": "51cef497deda71e79c135ed0c3e42bd635819df083d9c116a92d4e00d541fe85",
+        "bytes": 2075
+      },
+      {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/packages/contracts/src/messagebox/dialog-embed-api.ts",
+        "sha256": "9cdaa92bbfd44be7ceac05be6af38474a4fd18cf9429b2bdecd9ddc0d4c87e39",
+        "bytes": 6087
+      },
+      {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/packages/contracts/src/messagebox/communities.ts",
+        "sha256": "444cfa0e78d1da87143c4107d56fc6849ccad55df9a2e25a2402c3b69015132b",
+        "bytes": 2088
+      },
+      {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/apps/api/src/modules/media/application/rich-content.ts",
+        "sha256": "ecf2d07d88909915e57dab5b602b6eee911d862098bd2f57d1e441ad067519d6",
+        "bytes": 12996
+      },
+      {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/apps/api/src/modules/media/infrastructure/persistence/drizzle-story-metadata.repository.ts",
+        "sha256": "7f8092c5e92b1f07b34a202752fe25a2aee6f8565c9bb7bfe989a52992707b6f",
+        "bytes": 8922
+      },
+      {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/apps/api/src/modules/media-entrypoints/application/private-rich-content.ts",
+        "sha256": "0522c2cbd4f6e3b4a52b8f51e2d35be3763d5cc6ec8b37b4ae284d60af392036",
+        "bytes": 9984
+      },
+      {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/apps/api/src/modules/media-entrypoints/presentation/private-rich-content.controller.ts",
+        "sha256": "a39fb5a360c6d9b5763ac876daae868c556d629c7c8eb37eebddc9633addcc60",
+        "bytes": 5906
+      },
+      {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/apps/api/src/modules/integration-entrypoints/presentation/dialog-private-rich-content.controller.ts",
+        "sha256": "51535c239c94d82560894128483177f535423cee6e22499e99ff510db3139588",
+        "bytes": 3455
+      },
+      {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/apps/api/src/modules/integration-entrypoints/presentation/dialog-embed-api.controller.ts",
+        "sha256": "b97b6cd53bec5d0bbd9407745898b9ad46cd1a44941eb413daae5b45250f08b7",
+        "bytes": 7585
+      },
+      {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/apps/api/src/modules/integration-entrypoints/application/dialog-community-open.ts",
+        "sha256": "049aee9447cf4ef53c081b8260150266b235b68bfaa03c0838f998bd187be408",
+        "bytes": 5008
+      },
+      {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/apps/api/src/modules/media-entrypoints/application/community-pair-ownership.ts",
+        "sha256": "0263c1629b7c6bfc2808dd21feddac444e6b3f027b9e4d5d5634044451d074e7",
+        "bytes": 6489
+      },
+      {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/apps/api/src/modules/messaging/infrastructure/persistence/community-dialog.query.ts",
+        "sha256": "e48ded3605a86c10adb7e2137d0f4dfea680f1cacf816216ba40b0d156379b98",
+        "bytes": 5914
+      },
+      {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/apps/api/test/integration/rich-content-postgres.spec.ts",
+        "sha256": "9080f4f73f8c0debc051780012e0eafee9977f2f4771b366ac71bc701d5ed0c5",
+        "bytes": 13392
+      },
+      {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/docker/gateway/cabinet-ingress.conf",
+        "sha256": "55424be179959db83768205a2add1dd543466dc4a062f88996c1b22e99871b50",
+        "bytes": 7709
+      },
+      {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/docker/gateway/dialog-ingress.conf",
+        "sha256": "8f0f3580a71d44814b76e752ad2da9a5884bb26418556371b901f26d93214289",
+        "bytes": 14752
+      }
+    ]
+  },
+  "remainingCardCriteria": [
+    {
+      "id": "storyCollection",
+      "reason": "Обе story collections отсутствуют на HTTPS-шлюзе и в собранном NestJS. Внутренний список не имеет cursor, partial с записями или опубликованной точки входа.",
+      "owner": "MB4-061 — Media / MediaEntrypoints; IntegrationEntrypoints для scoped-допуска",
+      "criteria": [
+        "P2",
+        "R3",
+        "R5",
+        "UI-027"
+      ],
+      "draft": "Минимум для согласования владельцем. Маршрут не назначается. Выдача отдельных stories остаётся по существующему контракту.",
+      "request": {
+        "subject_id": "UUID из уже выбранного cabinet subject или derived active subject для dialog bearer",
+        "account_id": "UUID текущего канала",
+        "conversation_id": "UUID привязанного direct диалога",
+        "dialog_generation": "текущее поколение диалога, safe integer ≥ 0",
+        "cursor": "необязательная непрозрачная строка сервера",
+        "scoped": "Текущий dialog bearer и X-MessageBox-Scope-Revision. Tenant и actor выводятся на сервере. Выбора произвольного автора или participant нет."
+      },
+      "completeOrPartial": {
+        "status": "complete | partial",
+        "author": "{id: UUID, display_name: string|null}; null допустим только при пустом списке",
+        "stories": "До 100 элементов существующего DTO. id, published_at, expires_at, kind. Для text — text; для image/video — caption и media_status=metadata_only.",
+        "next_cursor": "opaque string|null. Partial несёт доступные записи; cursor выдаётся только для подтверждённого продолжения."
+      },
+      "otherStates": "unsupported / unknown / denied различимы, без чужих ID, counts и внутренних причин; транспортная ошибка, отзыв и недоступность не дают complete.",
+      "behavior": [
+        "Сохранить порядок published_at DESC, id DESC. Cursor связывает положение и текущие tenant, actor/access, subject, account, conversation, dialog_generation и scoped revision. Устаревший cursor требует начать с первой страницы. UUID на соседних страницах не повторяется.",
+        "Повторно проверить ACL, account binding, capability и срок перед выдачей. Не возвращать revoked/expired, включая повтор cursor. TTL не продлевается, медиа при list не загружается, history/unread/preview не меняются.",
+        "UI сохраняет допустимые записи при partial и показывает предупреждение. При отзыве/смене контекста удаляет selection, media и cursor; при возврате вкладки проверяет expiry."
+      ]
+    },
+    {
+      "id": "scopedTreeProjection",
+      "reason": "Параметров пары нет в current/snapshot. Предложенная ранее scoped tree lookup отсутствует на обеих границах. Кабинетный discover с dialog bearer возвращает 403.",
+      "owner": "MB4-062 — owning projection и ACL. MB4-119 / IntegrationEntrypoints — одно scoped HTTP/gateway wiring. MB4-086 — реальный iframe.",
+      "criteria": [
+        "R2",
+        "QA-028",
+        "UI-028"
+      ],
+      "draft": "Вход для существующего scoped open. Новый mutation и публичный API не реализованы.",
+      "admission": "Текущий dialog bearer, точный origin policy и X-MessageBox-Scope-Revision. accountId — только селектор среди каналов, уже разрешённых для текущего subject.",
+      "complete": {
+        "status": "complete",
+        "subjectId": "UUID текущего scope",
+        "scopeRevision": "positive safe integer",
+        "accountId": "UUID разрешённого канала",
+        "rootId": "WA group JID доказанного корня",
+        "rootRevision": "dialog_generation корневого subject, safe integer ≥ 0",
+        "treeGeneration": "поколение опубликованного snapshot; не используется как rootRevision",
+        "rootTitle": "string|null",
+        "currentChildId": "null из root, иначе точный WA group JID текущего child",
+        "children": "До 256 разрешённых строк {childId, title, canOpen}. Из child достаточно его точной пары с корнем, без проекции соседей за scope.",
+        "returnToRoot": "boolean при текущем child; отражает подтверждённую доступность корня. POST проверяет её повторно."
+      },
+      "otherStates": "unknown / partial / stale / unsupported / denied / error различимы. Неизвестный или неоднозначный родитель не даёт пары для open.",
+      "behavior": [
+        "Выводить пару из фактов текущего subject, account, native joined membership, ACL, epoch и snapshot. Complete с children=[] означает подтверждённо пустой результат. Отказ не раскрывает чужой идентификатор.",
+        "Forward использует childId разрешённой строки. Reverse передаёт currentChildId в тот же childId, оставляя accountId, rootId и rootRevision. Общий POST повторно проверяет пару, поколение корня и revision.",
+        "После 409 или потерянного ответа прочитать current/snapshot и сверить subject/revision; не повторять POST автоматически. При переходе убрать прежнее дерево, viewer, media URL и курсоры до принятия подтверждённого контекста."
+      ]
+    }
+  ],
+  "executionSplit": {
+    "finding": "В формальном DAG нет цикла. Есть цикл приёмки. MB4-076 — единственный незакрытый формальный предшественник MB4-061 и MB4-062. Эти карточки должны поставить серверные входы для MB4-076 и используют его как источник финальной браузерной приёмки.",
+    "coordinatorAction": "Требование результата MB4-076 применить к финальной браузерной приёмке MB4-061/062. Допуск их отдельных серверных этапов привязать к уже готовым backend-предшественникам. Реестр, очередь и дашборд этим прогоном не менялись.",
+    "stages": [
+      {
+        "stage": "Текущий кабинетный срез MB4-076",
+        "output": "Зафиксировать уже принятые части. Полный DONE остаётся за отдельной проверкой после поставки двух входов."
+      },
+      {
+        "stage": "MB4-061 серверный вход",
+        "output": "Story list. Достаточны принятые backend-зависимости карточки. Передать утверждённые поля, хеши и HTTPS/PG evidence для active/partial/cursor/denied/expiry."
+      },
+      {
+        "stage": "MB4-062 и MB4-119 серверный вход",
+        "output": "MB4-062 поставляет owning scoped-проекцию и ACL. MB4-119 один публикует HTTP/gateway wiring по согласованию владельца, используя уже проверенный open. Полный DONE MB4-119/086 для выдачи входа не требуется."
+      },
+      {
+        "stage": "MB4-076 итоговая UI приёмка",
+        "output": "После двух серверных квитанций подключить проекции через существующие seams и проверить реальный браузер: страницы и partial; text/image/video/expiry/revoke; обе стороны open, readback и foreground read."
+      },
+      {
+        "stage": "MB4-061 и MB4-062 финальная приёмка",
+        "output": "Принять браузерный результат MB4-076, сверить остальные собственные критерии. MB4-086 подключает consumer iframe в своей области; это не блокирует выдачу серверной проекции."
+      }
+    ],
+    "currentGraph": [
+      {
+        "artifact": {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/memory/plans/0067-messagebox-v4/tasks.json",
+          "sha256": "fd0321ae0acc4951e3b2119817070933cf53f52c8adefb0d705ae2f2325aa9d1",
+          "bytes": 3803324
+        },
+        "taskCount": 136,
+        "acyclic": true,
+        "nodes": {
+          "MB4-076": {
+            "phase": "in_progress",
+            "dependencies": [
+              "MB4-067",
+              "MB4-070",
+              "MB4-073",
+              "MB4-108",
+              "MB4-113",
+              "MB4-114"
+            ]
+          },
+          "MB4-119": {
+            "phase": "blocked",
+            "dependencies": [
+              "MB4-037",
+              "MB4-059",
+              "MB4-108",
+              "MB4-112",
+              "MB4-113",
+              "MB4-114",
+              "MB4-115"
+            ]
+          },
+          "MB4-061": {
+            "phase": "planned",
+            "dependencies": [
+              "MB4-044",
+              "MB4-049",
+              "MB4-050",
+              "MB4-051",
+              "MB4-059",
+              "MB4-076",
+              "MB4-113"
+            ]
+          },
+          "MB4-062": {
+            "phase": "planned",
+            "dependencies": [
+              "MB4-034",
+              "MB4-044",
+              "MB4-049",
+              "MB4-050",
+              "MB4-051",
+              "MB4-076",
+              "MB4-108",
+              "MB4-114"
+            ]
+          },
+          "MB4-086": {
+            "phase": "planned",
+            "dependencies": [
+              "MB4-071",
+              "MB4-072",
+              "MB4-073",
+              "MB4-074",
+              "MB4-075",
+              "MB4-076",
+              "MB4-077",
+              "MB4-079",
+              "MB4-087",
+              "MB4-109",
+              "MB4-119"
+            ]
+          }
+        }
+      },
+      {
+        "artifact": {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/memory/plans/0067-messagebox-v4/execution-run/queue.json",
+          "sha256": "caef5c3762cdf27be0b9bf6b98d688b8f26c9db901164197986deb67ffd422fc",
+          "bytes": 991877
+        },
+        "taskCount": 136,
+        "acyclic": true,
+        "nodes": {
+          "MB4-076": {
+            "phase": "in_progress",
+            "dependencies": [
+              "MB4-067",
+              "MB4-070",
+              "MB4-073",
+              "MB4-108",
+              "MB4-113",
+              "MB4-114"
+            ]
+          },
+          "MB4-119": {
+            "phase": "blocked",
+            "dependencies": [
+              "MB4-037",
+              "MB4-059",
+              "MB4-108",
+              "MB4-112",
+              "MB4-113",
+              "MB4-114",
+              "MB4-115"
+            ]
+          },
+          "MB4-061": {
+            "phase": "planned",
+            "dependencies": [
+              "MB4-044",
+              "MB4-049",
+              "MB4-050",
+              "MB4-051",
+              "MB4-059",
+              "MB4-076",
+              "MB4-113"
+            ]
+          },
+          "MB4-062": {
+            "phase": "planned",
+            "dependencies": [
+              "MB4-034",
+              "MB4-044",
+              "MB4-049",
+              "MB4-050",
+              "MB4-051",
+              "MB4-076",
+              "MB4-108",
+              "MB4-114"
+            ]
+          },
+          "MB4-086": {
+            "phase": "planned",
+            "dependencies": [
+              "MB4-071",
+              "MB4-072",
+              "MB4-073",
+              "MB4-074",
+              "MB4-075",
+              "MB4-076",
+              "MB4-077",
+              "MB4-079",
+              "MB4-087",
+              "MB4-109",
+              "MB4-119"
+            ]
+          }
+        }
+      }
+    ],
+    "doneGateReadiness": {
+      "MB4-061": {
+        "MB4-044": "done",
+        "MB4-049": "done",
+        "MB4-050": "done",
+        "MB4-051": "done",
+        "MB4-059": "done",
+        "MB4-076": "in_progress",
+        "MB4-113": "done"
+      },
+      "MB4-062": {
+        "MB4-034": "done",
+        "MB4-044": "done",
+        "MB4-049": "done",
+        "MB4-050": "done",
+        "MB4-051": "done",
+        "MB4-076": "in_progress",
+        "MB4-108": "done",
+        "MB4-114": "done"
+      }
+    }
+  },
+  "publishedInputs": [
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-119-orca-20261207-f440150be215.json",
+      "sha256": "f440150be2153805a243d2b82679b9472345fbba0c11ca2564f0ddaf922752ad",
+      "bytes": 23517
+    },
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-113-orca-20261207-c1f33e687fb2.json",
+      "sha256": "c1f33e687fb2ae07e4c63ce1b0f86f913d16d4c5a7abcc9bdbb77e7272a42ead",
+      "bytes": 60122
+    },
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-114-orca-20261205-d44cd223edd4.json",
+      "sha256": "d44cd223edd41c12270b1e1c51d0b3b4ba9a822274a3938638dd13f30bfa7985",
+      "bytes": 56966
+    },
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-135-orca-20261206-e4fae84b9dd1.json",
+      "sha256": "e4fae84b9dd1986717ee1b38870168b6a1ac277c7a212781a9706f93a9674128",
+      "bytes": 26493
+    }
+  ],
+  "cleanup": {
+    "projects": [
+      "mb4076-continuation-cabymnou",
+      "mb4076-continuation-cabymnou-story"
+    ],
+    "zeroContainersNetworksVolumes": true,
+    "evidence": {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-076/continuation-CabyMNoU/cleanup.log",
+      "sha256": "fb7cc796183b572a0194748b1b3b75c26b69479e7145e2a5beee361b44ce1193",
+      "bytes": 142
+    }
+  },
+  "ownerChecks": {
+    "status": "OWNER_DEFERRED",
+    "scope": [
+      "реальные подключения",
+      "реальные аккаунты и данные",
+      "production",
+      "cutover"
+    ]
+  }
+}

@@ -148,6 +148,9 @@ describe('browser SDK public lifecycle', () => {
     await expect(pending).resolves.toEqual({ status: 'ready' });
     await vi.advanceTimersByTimeAsync(1_001);
     expect(container.querySelectorAll('iframe')).toHaveLength(1);
+    expect(container.querySelector('iframe')?.getAttribute('allow')).toBe(
+      'microphone https://messagebox.test',
+    );
     send({ type: 'revoked' });
     send();
     expect([...container.children]).toEqual([sibling]);

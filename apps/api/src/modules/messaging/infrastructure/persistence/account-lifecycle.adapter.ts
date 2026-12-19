@@ -1,3 +1,4 @@
+import { CabinetSsoFacade } from '#modules/integrations';
 import { Inject, Injectable } from '@nestjs/common';
 import { and, eq } from 'drizzle-orm';
 import { AccessFacade } from '#modules/access';
@@ -10,6 +11,7 @@ import { messages } from './messages.table.js';
 
 @Injectable()
 export class PostgresAccountLifecycle extends AccountLifecycleFacade {
+  @Inject(CabinetSsoFacade) private readonly cabinet: CabinetSsoFacade | null = null;
   constructor(
     private readonly transactions: TransactionRunner,
     @Inject(DATABASE) private readonly database: TenantDatabase,
@@ -20,7 +22,8 @@ export class PostgresAccountLifecycle extends AccountLifecycleFacade {
   }
   async cancelQueued(scope: TransactionScope, proof: unknown, accountId: string): Promise<void> {
     const db = this.connection(scope, accountId);
-    const context = await this.access.resolveCurrentContext(scope, { kind: 'local_cookie', proof });
+    const kind = this.cabinet?.owns(proof) ? 'full_iframe' : 'local_cookie';
+    const context = await this.access.resolveCurrentContext(scope, { kind, proof });
     await this.check(scope, context, accountId);
     await db
       .update(messages)

@@ -1,3 +1,15 @@
+import { CabinetPrivateRichContentController } from './presentation/private-rich-content.controller.js';
+import { PrivateRichContent } from './application/private-rich-content.js';
+import { ConfigModule } from '#platform/config/config.module';
+import { ScopedCommunityTree } from './application/scoped-community-tree.js';
+import { ScopedCommunityTreeOwnership } from './application/scoped-community-tree-ownership.js';
+import { StoryPageCursors } from './application/story-page-cursor.js';
+import { CommunityMetadataController } from './presentation/community-metadata.controller.js';
+import { ReadCurrentCommunity } from './application/community-metadata.use-case.js';
+import {
+  CommunityMetadataOwnership,
+  CommunityMetadataSessions,
+} from './application/community-metadata-authority.js';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { DocumentPayloadSource } from './application/document-payload-source.js';
 import {
@@ -10,7 +22,11 @@ import { VoiceInitialAuthority } from './application/voice-recording-initial.js'
 import { VoiceRecordingRegistration } from './application/voice-recording-registration.js';
 import { VoiceRecordingBinding } from './application/voice-recording-binding.js';
 import { VoiceAttachedAuthority } from './application/voice-recording-attached.js';
-import { ConnectionsModule } from '#modules/connections';
+import { ConnectionsModule, PrivateRichContentFacade } from '#modules/connections';
+import {
+  ScopedVoiceRecordings,
+  DialogVoiceUploadAuthority,
+} from './application/scoped-voice-recordings.js';
 import { DurablePrepareVoiceRecording } from './application/voice-recording-durable.js';
 import { VoicePreparationStages } from './application/voice-recording-stages.js';
 import { VoicePreparationAuthority } from './application/voice-recording-authority.js';
@@ -29,7 +45,7 @@ import {
 } from './presentation/media-delivery.controller.js';
 import { MediaDeliveryResponse } from './presentation/media-delivery-response.js';
 import { Module, RequestMethod, type MiddlewareConsumer, type NestModule } from '@nestjs/common';
-import { AccessModule } from '#modules/access';
+import { AccessModule, AccessReadFacade } from '#modules/access';
 import { IntegrationsModule } from '#modules/integrations';
 import {
   CommunityOpenAuthority,
@@ -41,8 +57,15 @@ import {
   CommunityPairOwnership,
 } from './application/community-pair-ownership.js';
 import { IdentityModule } from '#modules/identity';
-import { MessagingModule } from '#modules/messaging';
-import { MediaModule } from '#modules/media';
+import { MessagingModule, RichContentPeerFacade } from '#modules/messaging';
+import {
+  CheckAvatarAuthority,
+  MediaModule,
+  ReadStoryMedia,
+  ReadStoryMetadata,
+  ReadStoryPage,
+  RichContentReadRegistration,
+} from '#modules/media';
 import { WorkspacesModule } from '#modules/workspaces';
 import { DatabaseModule } from '#platform/database/database.module';
 import { AttachmentAuthority } from './application/attachment-authority.js';
@@ -52,7 +75,6 @@ import { AttachmentUseCase } from './application/attachments.use-case.js';
 import { AttachmentSessions, AttachmentOperation } from './application/attachment-sessions.js';
 import { AttachmentReads } from './application/attachment-reads.js';
 import { AttachmentsController } from './presentation/attachments.controller.js';
-import { VoiceRecordingController } from './presentation/voice-recording.controller.js';
 import {
   CommunityChildAuthority,
   CommunityChildReads,
@@ -60,6 +82,7 @@ import {
 } from './application/community-child-reads.js';
 @Module({
   imports: [
+    ConfigModule,
     ConnectionsModule,
     AccessModule,
     IntegrationsModule,
@@ -70,6 +93,50 @@ import {
     DatabaseModule,
   ],
   providers: [
+    StoryPageCursors,
+    ScopedCommunityTree,
+    ScopedCommunityTreeOwnership,
+    {
+      provide: PrivateRichContent,
+      useFactory: (
+        ...[registration, plans, peers, provider, metadata, page, story, avatar, cursors]: [
+          RichContentReadRegistration,
+          AccessReadFacade,
+          RichContentPeerFacade,
+          PrivateRichContentFacade,
+          ReadStoryMetadata,
+          ReadStoryPage,
+          ReadStoryMedia,
+          CheckAvatarAuthority,
+          StoryPageCursors,
+        ]
+      ) =>
+        new PrivateRichContent({
+          registration,
+          plans,
+          peers,
+          provider,
+          metadata,
+          page,
+          story,
+          avatar,
+          cursors,
+        }),
+      inject: [
+        RichContentReadRegistration,
+        AccessReadFacade,
+        RichContentPeerFacade,
+        PrivateRichContentFacade,
+        ReadStoryMetadata,
+        ReadStoryPage,
+        ReadStoryMedia,
+        CheckAvatarAuthority,
+        StoryPageCursors,
+      ],
+    },
+    CommunityMetadataSessions,
+    CommunityMetadataOwnership,
+    ReadCurrentCommunity,
     CommunityPairCredential,
     CommunityPairOwnership,
     { provide: CurrentCommunityJoinedAuthority, useClass: StockCommunityJoinedAuthority },
@@ -85,6 +152,8 @@ import {
     VoiceRecordingBinding,
     VoiceAttachedAuthority,
     DurablePrepareVoiceRecording,
+    DialogVoiceUploadAuthority,
+    ScopedVoiceRecordings,
     VoicePreparationStages,
     VoicePreparationAuthority,
     StoredPreparedVoiceSource,
@@ -101,8 +170,18 @@ import {
     AttachmentReads,
     AttachmentSessions,
   ],
-  controllers: [AttachmentsController, MediaDeliveryController, VoiceRecordingController],
+  controllers: [
+    AttachmentsController,
+    CommunityMetadataController,
+    CabinetPrivateRichContentController,
+  ],
   exports: [
+    DurablePrepareVoiceRecording,
+    ScopedCommunityTree,
+    PrivateRichContent,
+    DeliverMedia,
+    MediaDeliveryResponse,
+    ScopedVoiceRecordings,
     CommunityOpenAuthority,
     CurrentCommunityJoinedAuthority,
     CommunityChildReads,

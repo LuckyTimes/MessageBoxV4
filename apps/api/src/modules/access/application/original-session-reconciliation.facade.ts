@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { LocalOriginalSessionFacade } from '#modules/identity';
+import { DeliverySessionOrigin } from './delivery-session-origin.js';
 import type { TransactionScope } from '#platform/database/transaction-scope';
 import { AccessContextResolver } from './access-context.js';
 import { AccessDeniedError } from './access-policy.js';
@@ -66,7 +66,7 @@ export class CurrentOriginalSessionReconciliation
     private readonly contexts: AccessContextResolver,
     private readonly resources: SessionResourceAuthorityFacade,
     private readonly facts: SendEligibilityFactsReader,
-    private readonly origins: LocalOriginalSessionFacade,
+    private readonly origins: DeliverySessionOrigin,
   ) {
     super();
   }
@@ -136,6 +136,7 @@ export class CurrentOriginalSessionReconciliation
     if (before.actor.userId !== attempt.actorId || before.actor.tenantId !== attempt.tenantId)
       throw new AccessDeniedError();
     const initial = this.current(scope, resource, attempt);
+    await this.contexts.requireSubject(scope, context, initial.subjectId);
     const projection = await this.facts.load(
       scope,
       attempt.actorId,

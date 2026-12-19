@@ -3,11 +3,11 @@ import { Injectable } from '@nestjs/common';
 import { TransactionRunner } from '#platform/database/transaction-runner';
 import type { TransactionScope, TrustedTenantBinding } from '#platform/database/transaction-scope';
 import { CabinetSsoFacade, CabinetSsoRepository } from './cabinet-sso.port.js';
-import type { IntegrationMapping, IntegrationState } from '../domain/integration-admin.js';
 import { IntegrationAdminRepository } from './integration-admin.port.js';
 import {
   requireLifetime,
   sameLocal,
+  requireCabinetConfiguration,
   CabinetDenied,
   CabinetLaunchUnavailable,
   type CabinetState,
@@ -15,7 +15,7 @@ import {
 } from '../domain/cabinet-sso.js';
 import { CabinetRuntime } from './cabinet-local-authority.js';
 type ProofEntry = Readonly<{
-  kind: 'launch' | 'revoke' | 'code' | 'bearer' | 'logout';
+  kind: 'reference' | 'launch' | 'revoke' | 'code' | 'bearer' | 'logout';
   state: CabinetState;
   raw?: string;
 }>;
@@ -34,8 +34,29 @@ export class CurrentCabinetSso extends CabinetSsoFacade {
   ) {
     super();
   }
-  bootstrap(reference: string): Promise<unknown> {
-    return this.repository.bootstrap(reference);
+  async bootstrap(reference: string): Promise<unknown> {
+    const candidate = await this.repository.lookupReference(reference);
+    const { tenantId } = candidate;
+    const proof = this.proof({ kind: 'reference', state: candidate });
+    return this.runner.run(
+      {
+        admission: proof,
+        operationId: randomUUID(),
+        locks: [
+          {
+            rank: 10,
+            namespace: 'tenant-authority',
+            tenantId,
+            resourceId: tenantId,
+            mode: 'shared',
+          },
+        ],
+      },
+      async (scope) => {
+        const { id, parentOrigin, expiresAt } = await this.revalidate(scope, proof);
+        return { reference: id, parentOrigin, expiresAt, purpose: 'cabinet' };
+      },
+    );
   }
   async launch(
     credentialValue: string,
@@ -162,9 +183,18 @@ export class CurrentCabinetSso extends CabinetSsoFacade {
     this.exchanged.set(scope, proof);
     if (state.predecessorId) {
       await this.repository.retire(scope, state.predecessorId);
-      await this.repository.invalidate(scope, state);
+      await this.repository.invalidate(scope, state, { kind: 'session', key: state.predecessorId });
     }
     return { bearer: raw, expiresAt, purpose: 'cabinet', sessionId: state.id };
+  }
+  async requireOriginal(scope: TransactionScope, id: string): Promise<CabinetState> {
+    const state = await this.repository.find(scope, id);
+    this.binding(scope, state);
+    await this.requireConfiguration(scope, state);
+    if (!sameLocal(await this.currentLocal(scope, state.userId), state.local))
+      throw new CabinetDenied();
+    await this.requireLive(scope, state, 'bearer');
+    return state;
   }
   async requireSession(scope: TransactionScope, proof: unknown): Promise<CabinetState> {
     const entry = this.entry(proof);
@@ -190,7 +220,7 @@ export class CurrentCabinetSso extends CabinetSsoFacade {
     });
     if (this.entry(proof).kind === 'logout') {
       await this.repository.revokeLineage(scope, state.lineageId);
-      await this.repository.invalidate(scope, state);
+      await this.repository.invalidate(scope, state, { kind: 'lineage', key: state.lineageId });
       return;
     }
     await this.repository.revoke(
@@ -199,57 +229,25 @@ export class CurrentCabinetSso extends CabinetSsoFacade {
       state.externalHash,
       state.integrationRevision,
     );
-    await this.repository.invalidate(scope, state);
+    await this.repository.invalidate(scope, state, { kind: 'external', key: state.externalHash });
   }
   private async requireConfiguration(scope: TransactionScope, state: CabinetState): Promise<void> {
     const config = await this.admin.find(scope, state.integrationId);
     const mapping = await this.admin.mapping(scope, state.integrationId, state.mappingId);
-    this.requireIntegration(config, state);
-    this.requireMapping(mapping, state);
-  }
-  private requireIntegration(config: IntegrationState | null, state: CabinetState): void {
-    if (
-      !config?.enabled ||
-      config.deleted ||
-      config.revision !== state.integrationRevision ||
-      !config.config.cabinetAudience ||
-      !config.config.logoutMode ||
-      !config.config.origins.includes(state.parentOrigin)
-    )
-      throw new CabinetDenied();
-  }
-  private requireMapping(mapping: IntegrationMapping | null, state: CabinetState): void {
-    if (
-      !mapping?.enabled ||
-      mapping.deleted ||
-      mapping.revision !== state.mappingRevision ||
-      mapping.userId !== state.userId ||
-      mapping.subject !== state.subject
-    )
-      throw new CabinetDenied();
+    requireCabinetConfiguration(state, config, mapping);
   }
   private async requireLive(
     scope: TransactionScope,
     state: CabinetState,
-    kind: 'launch' | 'code' | 'bearer',
+    kind: 'reference' | 'launch' | 'code' | 'bearer',
     exchanged = false,
   ): Promise<void> {
-    if (
-      state.revoked ||
-      Date.parse(state.expiresAt) <= Date.now() ||
-      Date.parse(state.assertionExpiresAt) <= Date.now()
-    )
+    if (state.revoked) throw new CabinetLaunchUnavailable();
+    requireLifetime(state);
+    if ((kind === 'reference' || (kind === 'code' && !exchanged)) && state.consumed)
       throw new CabinetLaunchUnavailable();
-    this.requireConsumption(state, kind, exchanged);
+    if (kind === 'bearer' && !state.consumed) throw new CabinetLaunchUnavailable();
     if (await this.repository.isRevoked(scope, state)) throw new CabinetLaunchUnavailable();
-  }
-  private requireConsumption(
-    state: CabinetState,
-    kind: 'launch' | 'code' | 'bearer',
-    exchanged: boolean,
-  ): void {
-    if ((kind === 'code' && state.consumed && !exchanged) || (kind === 'bearer' && !state.consumed))
-      throw new CabinetLaunchUnavailable();
   }
   private async lineage(scope: TransactionScope, state: CabinetState): Promise<CabinetState> {
     if (!state.predecessorId) throw new CabinetDenied();

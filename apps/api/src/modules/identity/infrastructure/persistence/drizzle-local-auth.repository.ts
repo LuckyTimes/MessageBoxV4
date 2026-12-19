@@ -270,11 +270,19 @@ export class DrizzleLocalAuthRepository extends LocalSessionReader {
     input: Readonly<{ binding: TrustedTenantBinding; credentialHash: string }>,
   ): Promise<void> {
     await this.database.resolve(scope, input.binding).execute(sql`
-      UPDATE identity.local_auth_sessions SET revoked_at = clock_timestamp(),
+      WITH retired AS (UPDATE identity.local_auth_sessions SET revoked_at = clock_timestamp(),
         updated_at = clock_timestamp(), row_version = row_version + 1
       WHERE tenant_id = ${input.binding.tenantId}::uuid
         AND token_hash = ${Buffer.from(input.credentialHash, 'hex')}::bytea
         AND revoked_at IS NULL
+        RETURNING tenant_id, user_id, id, membership_revision, credential_revision, auth_revision)
+      INSERT INTO identity.change_intents
+        (id, tenant_id, actor_user_id, user_id, session_id, reason, config_version,
+         membership_revision, credential_revision, auth_revision)
+      SELECT gen_random_uuid(), r.tenant_id, ${input.binding.actorId}::uuid, r.user_id, r.id,
+        'session_revoked',
+        (SELECT config_version FROM identity.memberships WHERE tenant_id=r.tenant_id AND user_id=r.user_id),
+        r.membership_revision, r.credential_revision, r.auth_revision FROM retired r
     `);
   }
 

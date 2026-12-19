@@ -9,7 +9,8 @@ import type {
 export type CallMediaNativeReservation = Omit<
   NativeCallMediaReservation,
   'origin' | 'browserTicketDigest'
->;
+> &
+  Readonly<{ transport?: Pick<CallMediaNativeBindings, 'connect' | 'renew'> }>;
 export type CallMediaNativeOpen = Pick<PrivateMediaOffer, 'path' | 'headers'>;
 export type CallMediaNativeRenew = Pick<PrivateMediaOffer['lease'], 'path' | 'owner'>;
 

@@ -1,10 +1,50 @@
+import { createHash } from 'node:crypto';
 import type { TransactionScope, TrustedTenantBinding } from '#platform/database/transaction-scope';
 import type {
   MessageBoxDialogSdkConfirmAssertionV1,
   MessageBoxDialogSdkLaunchAssertionV1,
 } from '@app/contracts';
-import type { DialogAssertionReplay, DialogState } from '../domain/dialog-embed-api.js';
+import {
+  DialogDenied,
+  type DialogAssertionReplay,
+  type DialogState,
+} from '../domain/dialog-embed-api.js';
 import type { IntegrationTrust } from './integration-admin.port.js';
+export function hasExclusiveDialogAuthority(scope: TransactionScope): boolean {
+  return scope.locks.some(
+    (key) =>
+      key.rank === 10 &&
+      key.namespace === 'tenant-authority' &&
+      key.tenantId === scope.tenantId &&
+      key.resourceId === scope.tenantId &&
+      key.mode === 'exclusive',
+  );
+}
+
+interface DialogAccessProducer {
+  dialogAccessVersion(scope: TransactionScope): Promise<number>;
+}
+
+export abstract class DialogAccessRegistration {
+  abstract register(producer: DialogAccessProducer): void;
+}
+
+export class DialogAccessAuthority extends DialogAccessRegistration {
+  private producer: DialogAccessProducer | undefined;
+
+  register(producer: DialogAccessProducer): void {
+    if (this.producer) throw new DialogDenied();
+    this.producer = producer;
+  }
+
+  async current(scope: TransactionScope): Promise<number> {
+    if (!this.producer) throw new DialogDenied();
+    const version = await this.producer.dialogAccessVersion(scope);
+    if (!Number.isSafeInteger(version) || version < 1) throw new DialogDenied();
+    return version;
+  }
+}
+
 export abstract class DialogRepository {
   abstract lookup(
     credential: string,
@@ -31,6 +71,40 @@ export abstract class DialogAssertionVerifier {
     trust: IntegrationTrust,
   ): MessageBoxDialogSdkConfirmAssertionV1;
 }
+export type DialogCallMediaSession = Readonly<{
+  tenantId: string;
+  actorId: string;
+  dialogSessionId: string;
+  subjectId: string;
+  scopeRevision: number;
+  loginSessionHash: string;
+  expiresAt: number;
+}>;
+
+/** The Calls owner binds loginSessionHash at acquisition. A new D03 revision has a distinct binding. */
+export function dialogCallMediaSession(s: DialogState): DialogCallMediaSession {
+  const loginSessionHash = createHash('sha256')
+    .update(
+      JSON.stringify([
+        'messagebox/dialog/call_media/v1',
+        s.id,
+        s.tokenHash,
+        s.subjectId,
+        s.scopeRevision,
+      ]),
+    )
+    .digest('hex');
+  return Object.freeze({
+    tenantId: s.tenantId,
+    actorId: s.userId,
+    dialogSessionId: s.id,
+    subjectId: s.subjectId,
+    scopeRevision: s.scopeRevision,
+    loginSessionHash,
+    expiresAt: Math.min(Date.parse(s.expiresAt), Date.parse(s.assertionExpiresAt)),
+  });
+}
+
 export abstract class DialogEmbedFacade {
   abstract launch(
     input: Readonly<{ credential: string; assertion: string; origin: string; subjectId: string }>,
@@ -41,6 +115,11 @@ export abstract class DialogEmbedFacade {
   abstract owns(proof: unknown): boolean;
   abstract resolve(proof: unknown): TrustedTenantBinding;
   abstract revalidateAdmission(scope: TransactionScope, proof: unknown): Promise<void>;
+  abstract current(
+    scope: TransactionScope,
+    proof: unknown,
+    use: 'call_media',
+  ): Promise<DialogCallMediaSession>;
   abstract current(scope: TransactionScope, proof: unknown): Promise<DialogState>;
   abstract issue(scope: TransactionScope, proof: unknown): Promise<unknown>;
   abstract exchange(scope: TransactionScope, proof: unknown, reference: string): Promise<unknown>;

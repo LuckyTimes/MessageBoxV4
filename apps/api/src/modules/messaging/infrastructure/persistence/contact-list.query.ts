@@ -1,5 +1,5 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { and, eq, ilike, inArray, isNull, or, sql, type SQL } from 'drizzle-orm';
+import { and, eq, gt, ilike, inArray, isNull, ne, or, sql, type SQL } from 'drizzle-orm';
 import { AccessReadFacade, type CheckedAccessReadPlan } from '#modules/access';
 import { DATABASE, TenantDatabase } from '#platform/database/transaction';
 import { DatabaseUnavailableError, TransactionRunner } from '#platform/database/transaction-runner';
@@ -7,6 +7,8 @@ import type { TransactionScope } from '#platform/database/transaction-scope';
 import {
   ContactListRepository,
   type ContactListSnapshot,
+  type BindingCandidateSearch,
+  type BindingCandidate,
 } from '../../application/contact-list.repository.js';
 import { contacts } from './contacts.table.js';
 import { subjects } from './subjects.table.js';
@@ -56,6 +58,50 @@ export class PostgresContactListRepository extends ContactListRepository {
     private readonly access: AccessReadFacade,
   ) {
     super();
+  }
+
+  async bindingCandidates(
+    scope: TransactionScope,
+    plan: unknown,
+    search: BindingCandidateSearch,
+  ): Promise<readonly BindingCandidate[]> {
+    const facts = await this.access.revalidate(scope, plan);
+    const binding = this.transactions.assertActive(scope, {
+      rank: 10,
+      namespace: 'tenant-authority',
+      tenantId: scope.tenantId,
+      resourceId: scope.tenantId,
+      mode: 'shared',
+    });
+    const pattern = '%' + search.query.replace(/[\\%_]/gu, '\\$&') + '%';
+    const group =
+      search.sourceGroupId === null
+        ? isNull(subjects.currentGroupId)
+        : eq(subjects.currentGroupId, search.sourceGroupId);
+    const rows = await this.database
+      .resolve(scope, binding)
+      .select({ id: subjects.id, displayName: subjects.displayName })
+      .from(subjects)
+      .innerJoin(
+        contacts,
+        and(eq(contacts.tenantId, subjects.tenantId), eq(contacts.id, subjects.id)),
+      )
+      .where(
+        and(
+          eq(subjects.tenantId, facts.tenantId),
+          eq(subjects.kind, 'contact'),
+          ne(subjects.id, search.sourceId),
+          isNull(subjects.archivedAt),
+          ilike(subjects.displayName, pattern),
+          search.after === undefined ? undefined : gt(subjects.id, search.after),
+          facts.isTenantAdmin ? undefined : group,
+          currentSubjectAccess(facts),
+        ),
+      )
+      .orderBy(subjects.id)
+      .limit(search.limit);
+    await this.access.revalidate(scope, plan);
+    return rows;
   }
 
   async snapshot(

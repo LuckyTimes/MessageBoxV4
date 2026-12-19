@@ -1,5 +1,7 @@
+import { PrivateDeliveryCredentials } from '../application/private-delivery-credentials.js';
+import { workspaceKind } from '../application/cabinet-credentials.js';
 import { createHash } from 'node:crypto';
-import { Injectable } from '@nestjs/common';
+import { Inject, Injectable } from '@nestjs/common';
 import { AccessReadFacade, type CheckedAccessReadPlan } from '#modules/access';
 import {
   ConnectionFacade,
@@ -174,6 +176,7 @@ class CurrentOutgoingPolicySource {
 @Injectable()
 class OutgoingPolicyAuthorityAdapter extends ScopedOutboundPolicyAuthority {
   private readonly admissions = new WeakMap<OutboundPolicySelection, object>();
+  @Inject(PrivateDeliveryCredentials) private readonly credentials: PrivateDeliveryCredentials | null = null;
 
   constructor(
     private readonly cookies: LocalCookieAuthenticationFacade,
@@ -192,8 +195,11 @@ class OutgoingPolicyAuthorityAdapter extends ScopedOutboundPolicyAuthority {
     if (!(selection instanceof OutboundPolicySelection) || signal.aborted)
       throw new SessionResourceUnavailableError();
     const original = this.admissions.get(selection);
-    const proof = await this.cookies.verify(selection.headers, signal);
-    const { tenantId } = this.authentication.resolve(proof);
+    const full = workspaceKind(selection.headers) === 'full_iframe';
+    const session = full ? await this.credentials?.integration(selection.headers, false) : undefined;
+    if (full && !session) throw new SessionResourceUnavailableError();
+    const proof = session?.proof ?? (await this.cookies.verify(selection.headers, signal));
+    const { tenantId } = session?.binding ?? this.authentication.resolve(proof);
     const timeoutMs = selection.validUntilMs - Date.now();
     if (timeoutMs <= 0) throw new SessionResourceUnavailableError();
     this.admissions.set(selection, original ?? proof);
@@ -207,8 +213,11 @@ class OutgoingPolicyAuthorityAdapter extends ScopedOutboundPolicyAuthority {
       },
       async (scope) => {
         const source = await this.sources.load(scope, proof, selection);
-        // Revalidate the initial cookie proof too, keeping its original session and expiry.
-        if (original !== undefined) await this.authentication.revalidate(scope, original);
+        if (session) {
+          await session.revalidate(scope);
+          if (original !== undefined && this.credentials)
+            await this.credentials.cabinet.requireSession(scope, original);
+        } else if (original !== undefined) await this.authentication.revalidate(scope, original);
         return project(source);
       },
     );

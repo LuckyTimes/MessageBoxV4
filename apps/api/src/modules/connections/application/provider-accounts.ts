@@ -53,6 +53,11 @@ export abstract class ConnectionFacade {
     proof: unknown,
     request: AccountCatalogRequest,
   ): Promise<readonly ProviderAccount[]>;
+  /** Resolve uses owning catalog facts under T10X and checks operator eligibility separately. */
+  abstract catalogForResolve(
+    scope: TransactionScope,
+    request: AccountCatalogRequest,
+  ): Promise<readonly ProviderAccount[]>;
   /** Internal batches of at most 100 IDs; requires the live tenant-authority exclusive fence. */
   abstract findPolicyAccounts(
     scope: TransactionScope,

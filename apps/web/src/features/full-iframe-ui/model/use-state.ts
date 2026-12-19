@@ -2,8 +2,13 @@ import { useSyncExternalStore } from 'react';
 import { MessageBoxCurrentAccessResponse } from '@app/contracts';
 import { HttpFailure } from '#shared/api';
 import type { AccessScope } from '#shared/api';
-import { createCabinetRequests, exchangeCabinet, takeCabinetLaunch } from '../api/requests';
-import type { CabinetPrincipal } from '../api/requests';
+import {
+  cabinetScope,
+  createCabinetRequests,
+  exchangeCabinet,
+  takeCabinetLaunch,
+} from '../api/requests';
+import type { CabinetPrincipal, WorkspaceScope } from '../api/requests';
 import type { MessageBoxCabinetExchangeRequest } from '@app/contracts';
 
 const confirmationInterval = 5_000;
@@ -12,16 +17,18 @@ type EndReason =
   'launch_required' | 'denied' | 'expired' | 'revoked' | 'error' | 'unknown' | 'disposed';
 type LogoutState = 'logging_out' | 'logged_out' | 'logout_unknown';
 type Requests = ReturnType<typeof createCabinetRequests>;
+export type { WorkspaceScope } from '../api/requests';
 interface IssuedCabinet {
+  workspace: WorkspaceScope;
   principal: CabinetPrincipal;
   expiresAt: number;
   requests: Requests;
 }
-type Projection = Readonly<{
+export type Projection = Readonly<{
   principal: CabinetPrincipal;
   access: Readonly<MessageBoxCurrentAccessResponse>;
   expiresAt: number;
-  scope: AccessScope;
+  scope: WorkspaceScope;
   canDispatch: () => boolean;
 }>;
 type CabinetState =
@@ -161,10 +168,13 @@ class CabinetLifecycle {
         this.finish('expired');
         return;
       }
+      const requests = createCabinetRequests(result.bearer, this.scope);
+      const cabinet = cabinetScope(requests, result.principal, this.revoke);
       this.issued = {
+        workspace: { ...this.scope, cabinet },
         principal: Object.freeze(result.principal),
         expiresAt,
-        requests: createCabinetRequests(result.bearer, this.scope),
+        requests,
       };
       this.armDeadline(Math.min(this.deadline, expiresAt));
       this.poll = window.setInterval(this.refresh, confirmationInterval);
@@ -227,7 +237,7 @@ class CabinetLifecycle {
         principal: issued.principal,
         access: access.data,
         expiresAt: issued.expiresAt,
-        scope: this.scope,
+        scope: issued.workspace,
         canDispatch: () =>
           this.confirmed &&
           this.listeners.size > 0 &&
@@ -255,6 +265,7 @@ class CabinetLifecycle {
   private finish(status: EndReason | 'logging_out'): void {
     if (this.scope.signal.aborted) return;
     const started = this.started;
+    const scope = this.issued?.workspace ?? this.scope;
     this.lifetime.abort();
     this.launch = null;
     this.issued = null;
@@ -264,7 +275,7 @@ class CabinetLifecycle {
     window.removeEventListener('focus', this.refresh);
     document.removeEventListener('visibilitychange', this.onVisibility);
     this.publish({ status });
-    if (started) this.options.onCleanup?.(this.scope, status);
+    if (started) this.options.onCleanup?.(scope, status);
   }
 
   private publish(state: CabinetState): void {

@@ -1,0 +1,598 @@
+{
+  "task": "MB4-117",
+  "status": "blocked",
+  "executorOutcome": "BLOCKED",
+  "taskDone": false,
+  "recordedAt": "2026-12-05T10:33:59.135036+00:00",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "progCwd": "/home/vladimir/Documents/MessageBoxV4+/prog",
+  "gitHead": "650b7b3c1634d75040f141d16178dd0c9e25e6ac",
+  "revisionNote": "Исходники V4+/PROG проверены по байтам рабочего дерева. Каталоги Connections и Messaging в текущем checkout не отслеживаются этим Git HEAD, поэтому ревизия проверяемого кода определяется SHA-256 в run-manifest.json и native-audit-02.log.",
+  "playbookV31": "Отсутствует в корне проекта и в prog.",
+  "receiptPath": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-117/receipt.json",
+  "card": {
+    "path": "/home/vladimir/Documents/MessageBoxV4+/prog/memory/plans/0067-messagebox-v4/tasks/MB4-117.md",
+    "sha256": "6dd486f3e6ad74fd872344e9429aba8a6389f82f9a98fc9ae1d8b2cbc141f235"
+  },
+  "dependencies": {
+    "MB4-044": {
+      "status": "done",
+      "evidence": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-044-scoped-voice-provider-limits-correction-20261129.json",
+        "sha256": "211b7591b2a5a9c7bca491b06b042cff5ba81abdcfa1a5245ce5eda1a27cd7be"
+      }
+    },
+    "MB4-049": {
+      "status": "done",
+      "evidence": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-049-synthetic-closeout-20261128.json",
+        "sha256": "f5a7c6a8a21940acd76cdc85c092f23877c4b826c85b5e00f749c1d6d4291227"
+      }
+    },
+    "MB4-050": {
+      "status": "done",
+      "evidence": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-050-synthetic-closeout-20261128.json",
+        "sha256": "1ade511bf764c2ae68ad7f07f8bfc2731227e58549b938bb738775eabd52c555"
+      }
+    },
+    "MB4-051": {
+      "status": "done",
+      "evidence": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-051-synthetic-closeout-20261128.json",
+        "sha256": "963cd623527d4b4fea74332869dc11012d46d456e514a1e17e2e23b52dd30be1"
+      }
+    },
+    "MB4-102": {
+      "status": "done",
+      "evidence": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-102-run_5df35875a275-5fd0225b.json",
+        "sha256": "47e99f2e73dcf6a5a55ffea9e56d73b139a84bd2be55a1c55c2c93b614655c36"
+      }
+    }
+  },
+  "sourceEvidence": [
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-054-full-owning-stock-20261202.json",
+      "sha256": "0ee503cc4062e200d45ed0b4db0935a67dc74c737c9d989006102582aeb6b4b9"
+    },
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-054-stock-native-registration-source-blockers-20261201.json",
+      "sha256": "789ee3d34ecc51e3a859e357325fa30469bfb9d5f592c1073b58cc02599ef791"
+    },
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/memory/plans/0067-messagebox-v4/execution-run/owner-direct-orca-20261203.md",
+      "sha256": "0510e3ce3cf39f6cd68fde6cdd3099142642e4ff5efc33da24d3d560a0bbe739"
+    },
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/memory/plans/0067-messagebox-v4/execution-run/owner-executor-self-review-20261129.md",
+      "sha256": "4901b0f71db938a19c2bae3bb08a377488c858008750955809deb98ad60284d9"
+    }
+  ],
+  "verification": [
+    {
+      "name": "Проверка SSH",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && hostname && pwd'",
+      "exitCode": 0,
+      "result": [
+        "vladimir-CompName",
+        "/home/vladimir/Documents/MessageBoxV4+"
+      ]
+    },
+    {
+      "name": "make check",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && mkdir -p prog/.cache/messagebox-v4/MB4-117 && env -i PATH=/usr/bin:/bin make -C prog SHELL=/bin/sh check > prog/.cache/messagebox-v4/MB4-117/make-check.log 2>&1'",
+      "exitCode": 0,
+      "log": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-117/make-check.log",
+        "sha256": "d80423ce2abc61b27556451b5a99e28050014167f665cd49911b389bee3e321d"
+      },
+      "result": "PASS: типизация и линт PROG"
+    },
+    {
+      "name": "Сверка штатной композиции и байтов нативных образов",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && env -i PATH=/usr/bin:/bin /bin/sh prog/.cache/messagebox-v4/MB4-117/audit-native.sh > prog/.cache/messagebox-v4/MB4-117/native-audit-02.log 2>&1'",
+      "exitCode": 0,
+      "log": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-117/native-audit-02.log",
+        "sha256": "282e9f6ed2ba687c51c184ec430c4d2c8d79873f50df5956f8d9fe631641f9df"
+      },
+      "result": "В штатной композиции для Resolve нет зарегистрированных бэкендов. Нативные lookup-ответы не содержат требуемого доказательства сессии."
+    },
+    {
+      "name": "HTTP-матрица на синтетическом PostgreSQL 18.6 без сетевого egress",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && env -i PATH=/usr/bin:/bin /bin/sh prog/.cache/messagebox-v4/MB4-117/verify.sh resolve-03 > prog/.cache/messagebox-v4/MB4-117/resolve-03.log 2>&1'",
+      "exitCode": 0,
+      "log": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-117/resolve-03.log",
+        "sha256": "02471457b23f6d78545ed9b545fcbab9178526c823f1bbfd75f805176489b629"
+      },
+      "result": "13/13 PASS",
+      "setup": {
+        "batch": "134_001",
+        "migrations": 104,
+        "forceRLSTables": 83,
+        "evidence": {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-117/resolve-03/cache/messagebox-v4/MB4-020/migration-verification-134_001.json",
+          "sha256": "eee0f89b58ec7fb604840161b65249af87e00ded519bfc7ccb47ea5f44d25089"
+        }
+      },
+      "testedCases": [
+        {
+          "title": "stock HTTP WA phone fails closed before lookup",
+          "status": "passed"
+        },
+        {
+          "title": "stock HTTP TG phone fails closed before lookup",
+          "status": "passed"
+        },
+        {
+          "title": "stock HTTP TG username fails closed before lookup",
+          "status": "passed"
+        },
+        {
+          "title": "stock HTTP MAX phone fails closed before lookup",
+          "status": "passed"
+        },
+        {
+          "title": "synthetic WA phone: match, missing recipient, service failure and no Send",
+          "status": "passed"
+        },
+        {
+          "title": "synthetic TG phone: match, missing recipient, service failure and no Send",
+          "status": "passed"
+        },
+        {
+          "title": "synthetic TG username: match, missing recipient, service failure and no Send",
+          "status": "passed"
+        },
+        {
+          "title": "synthetic MAX phone: match, missing recipient, service failure and no Send",
+          "status": "passed"
+        },
+        {
+          "title": "synthetic WA phone discards a late result after epoch change",
+          "status": "passed"
+        },
+        {
+          "title": "synthetic TG phone discards a late result after epoch change",
+          "status": "passed"
+        },
+        {
+          "title": "synthetic TG username discards a late result after epoch change",
+          "status": "passed"
+        },
+        {
+          "title": "synthetic MAX phone discards a late result after epoch change",
+          "status": "passed"
+        },
+        {
+          "title": "synthetic WA rejects a one-way PN/LID association",
+          "status": "passed"
+        }
+      ],
+      "runnerSummary": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-117/resolve-03/cache/messagebox-v4/MB4-117/mb4117-resolve-03/summary.json",
+        "sha256": "8bbd235f3a9b525db16ed8a6a670f3dc8470ced158fea690d3266e763528e455"
+      },
+      "runnerResults": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-117/resolve-03/cache/messagebox-v4/MB4-117/mb4117-resolve-03/results.json",
+        "sha256": "0ee4e14b17eef5bac5685c859c9ae2a1b36aef57b0de62852905873b1971e191"
+      },
+      "runnerManifest": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-117/resolve-03/cache/messagebox-v4/MB4-117/mb4117-resolve-03/run-manifest.json",
+        "sha256": "9b765b4f3ffdeaa0742ec7cce81b0fdb5353db44f854eef0ab68e30eaebe3563"
+      },
+      "checkedSourceAndConfigHashes": 918,
+      "sourceMismatches": [],
+      "cleanup": "Ноль контейнеров, сетей и томов испытательного стенда."
+    }
+  ],
+  "earlierAttempts": [
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && env -i PATH=/usr/bin:/bin /bin/sh prog/.cache/messagebox-v4/MB4-117/verify.sh resolve-01 > prog/.cache/messagebox-v4/MB4-117/resolve-01.log 2>&1'",
+      "exitCode": 2,
+      "log": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-117/resolve-01.log",
+        "sha256": "3834c2bec05a7874ea0e252d39f4f887f7f1c11d7a547ad57ab8a6501112b5e4"
+      },
+      "failure": "Vitest не мог создать временную конфигурацию web-проекта на read-only mount."
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && env -i PATH=/usr/bin:/bin /bin/sh prog/.cache/messagebox-v4/MB4-117/verify.sh resolve-02 > prog/.cache/messagebox-v4/MB4-117/resolve-02.log 2>&1'",
+      "exitCode": 2,
+      "log": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-117/resolve-02.log",
+        "sha256": "5b46458ab6b7122bdc2f5907596392eaa3d22a9c3e9c70e46cf0e4d79ecd9898"
+      },
+      "failure": "Штатный runner очищает DATABASE_URL. Инициализация Nest завершилась до HTTP-сценариев."
+    }
+  ],
+  "replayArtifacts": [
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-117/verify.sh",
+      "sha256": "36d5b81562ad62629c12d1d4439fc016db029d40aba92cad607a5f99606413a4"
+    },
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-117/stand.yaml",
+      "sha256": "10d2e1316feb09a47786784d26a7285501ff7e8da23499ad34145f007795897c"
+    },
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-117/resolve-matrix.spec.ts",
+      "sha256": "93989c835b127e587021e9e8d8654e7457487d4a6dc7208b9d1ab947603b7fd3"
+    },
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-117/audit-native.sh",
+      "sha256": "5d846a99332ef9f0144193378624451b8abe8e91cbe2ccacefc345ed5af39d98"
+    }
+  ],
+  "criteria": {
+    "synthetic": "Для WA phone, TG phone/username и MAX phone подстановка в существующий порт проверила 200 при совпадении, 404 при отсутствии и 503 при отказе. Смена epoch закрыла поздние ответы всех четырёх вариантов. WA принял взаимное PN/LID и отклонил одностороннее. Девять наборов строк проверены на отсутствие отправки, outbox и открытия рабочей сессии.",
+    "stock": "AppModule со штатным ConnectionsModule возвращает 503 DEPENDENCY_UNAVAILABLE для всех четырёх вариантов даже после отдельного успешного GET capabilities. Продуктовая регистрация ждёт нативный вход из followUp.handoff."
+  },
+  "blockers": [
+    {
+      "provider": "whatsapp",
+      "dependencyOwners": [
+        "MB4-049",
+        "MB4-102"
+      ],
+      "detail": "В штатном Resolve требуется привязать IsOnWhatsApp к захваченному активному SDK-клиенту, разделить отсутствие и ошибку SDK, вернуть подтверждение epoch и двустороннее локальное PN/LID. Патч MB4-131 даёт epoch маршруту conversation-hierarchy."
+    },
+    {
+      "provider": "telegram",
+      "dependencyOwners": [
+        "MB4-050",
+        "MB4-102"
+      ],
+      "detail": "В образе штатного Compose worker.py:505–532 и :865–866 Resolve использует require(), который вызывает connect(), и не связывает результат с epoch той же сессии после await. Пути creation-order принадлежат отдельным операциям."
+    },
+    {
+      "provider": "max",
+      "dependencyOwners": [
+        "MB4-051",
+        "MB4-102"
+      ],
+      "detail": "В образе штатного Compose service.py:819–826 и :930 проверка connected() только до search_by_phone; в результате есть chat и peer, но отсутствует подтверждение epoch после await."
+    },
+    {
+      "provider": "composition",
+      "dependencyOwners": [
+        "MB4-044",
+        "MB4-102",
+        "MB4-117"
+      ],
+      "detail": "Требуется воспроизводимый приватный контракт от нативных runtime, после чего Connections может зарегистрировать три бэкенда и повторить штатную матрицу. Публикация изменённых нативных runtime выходит за пределы выданной области записи Connections и Messaging."
+    }
+  ],
+  "changedProductPaths": [],
+  "sharedCoordinationFilesUpdated": false,
+  "liveChecks": {
+    "owner": "владелец",
+    "started": false
+  },
+  "previousReceipt": {
+    "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-117/receipt-before-interface-follow-up.json",
+    "sha256": "caed0b2c57208b24b8bf9efb73ad09380b05a91e14b3562b109ea160ee2515fe"
+  },
+  "followUp": {
+    "verification": [
+      {
+        "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && hostname && pwd'",
+        "exitCode": 0,
+        "result": [
+          "vladimir-CompName",
+          "/home/vladimir/Documents/MessageBoxV4+"
+        ]
+      },
+      {
+        "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && env -i PATH=/usr/bin:/bin /bin/sh prog/.cache/messagebox-v4/MB4-117/audit-private-interfaces.sh > prog/.cache/messagebox-v4/MB4-117/private-interfaces.log 2>&1'",
+        "exitCode": 0,
+        "log": {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-117/private-interfaces.log",
+          "sha256": "07c15fdacfcb91c3f0c7f5ef92040314056bfddc1814cc34e42f0412fbc9fdd0"
+        }
+      },
+      {
+        "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && env -i PATH=/usr/bin:/bin make -C prog SHELL=/bin/sh check > prog/.cache/messagebox-v4/MB4-117/make-check-follow-up.log 2>&1'",
+        "exitCode": 0,
+        "log": {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-117/make-check-follow-up.log",
+          "sha256": "860d95d79830f757512a152c375e7f4a95eb7a52543685a22bec87cc33f6069e"
+        },
+        "result": "PASS"
+      },
+      {
+        "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && env -i PATH=/usr/bin:/bin /bin/sh prog/.cache/messagebox-v4/MB4-117/verify-configured.sh resolve-05 > prog/.cache/messagebox-v4/MB4-117/resolve-05.log 2>&1'",
+        "exitCode": 0,
+        "log": {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-117/resolve-05.log",
+          "sha256": "6e47d214ed26fec6b65f0b7a5cb7fbf9839a0d2f1def1d00628f88883a7f91af"
+        },
+        "runnerManifest": {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-117/resolve-05/cache/messagebox-v4/MB4-117/mb4117-resolve-05/run-manifest.json",
+          "sha256": "d4b33aa9a115baad2372aeb6a1b79f7c6970f2ba8bbb513b3c9dee0f1848bc94"
+        },
+        "runnerSummary": {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-117/resolve-05/cache/messagebox-v4/MB4-117/mb4117-resolve-05/summary.json",
+          "sha256": "0817a10bfa2956b2c111297170e0f6423ec51400e2603c762ce02826605c1a60"
+        },
+        "runnerResults": {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-117/resolve-05/cache/messagebox-v4/MB4-117/mb4117-resolve-05/results.json",
+          "sha256": "935e151878d86784636a46f529930ea75d86fd9aa99f4dae0f969f2d96049e86"
+        },
+        "cases": [
+          {
+            "title": "stock HTTP WA phone fails closed despite successful configured capability GET",
+            "status": "passed"
+          },
+          {
+            "title": "stock HTTP TG phone fails closed despite successful configured capability GET",
+            "status": "passed"
+          },
+          {
+            "title": "stock HTTP TG username fails closed despite successful configured capability GET",
+            "status": "passed"
+          },
+          {
+            "title": "stock HTTP MAX phone fails closed despite successful configured capability GET",
+            "status": "passed"
+          },
+          {
+            "title": "synthetic WA phone: match, missing recipient, service failure and no Send",
+            "status": "passed"
+          },
+          {
+            "title": "synthetic TG phone: match, missing recipient, service failure and no Send",
+            "status": "passed"
+          },
+          {
+            "title": "synthetic TG username: match, missing recipient, service failure and no Send",
+            "status": "passed"
+          },
+          {
+            "title": "synthetic MAX phone: match, missing recipient, service failure and no Send",
+            "status": "passed"
+          },
+          {
+            "title": "synthetic WA phone discards a late result after epoch change",
+            "status": "passed"
+          },
+          {
+            "title": "synthetic TG phone discards a late result after epoch change",
+            "status": "passed"
+          },
+          {
+            "title": "synthetic TG username discards a late result after epoch change",
+            "status": "passed"
+          },
+          {
+            "title": "synthetic MAX phone discards a late result after epoch change",
+            "status": "passed"
+          },
+          {
+            "title": "synthetic WA rejects a one-way PN/LID association",
+            "status": "passed"
+          }
+        ],
+        "checkedSourceAndConfigHashes": 918,
+        "productionSourceDriftFromResolve03": [],
+        "migration": {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-117/resolve-05/cache/messagebox-v4/MB4-020/migration-verification-134_001.json",
+          "sha256": "eee0f89b58ec7fb604840161b65249af87e00ded519bfc7ccb47ea5f44d25089"
+        },
+        "result": "13/13 PASS; четыре штатных отказа 503 после отдельного GET capabilities с HTTP 200 и подтверждённым private bearer на тот же nativeAccountId. Коннектор видел только GET capabilities. Синтетическая матрица использовала тестовую регистрацию через существующий порт.",
+        "cleanup": "Ноль контейнеров, сетей и томов испытательного стенда."
+      }
+    ],
+    "priorConfiguredTrial": {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && env -i PATH=/usr/bin:/bin /bin/sh prog/.cache/messagebox-v4/MB4-117/verify-configured.sh resolve-04 > prog/.cache/messagebox-v4/MB4-117/resolve-04.log 2>&1'",
+      "exitCode": 0,
+      "log": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-117/resolve-04.log",
+        "sha256": "5494964af2569f48d8a491c6533ec557c5ec4e0176489ece62ce223347d3ad64"
+      },
+      "runnerManifest": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-117/resolve-04/cache/messagebox-v4/MB4-117/mb4117-resolve-04/run-manifest.json",
+        "sha256": "8782a79dbde7df22e6354bca41f736a5a663ca32e5ecedede3de3decc5ac0097"
+      },
+      "runnerSummary": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-117/resolve-04/cache/messagebox-v4/MB4-117/mb4117-resolve-04/summary.json",
+        "sha256": "cc7947cd6860c8f83c6df7f6d733100adbe0046f31e6499a37cf4b9660aa0985"
+      },
+      "fixture": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-117/resolve-04/integration/resolve-matrix.spec.ts",
+        "sha256": "c2c4f2346091ba6a7fb51dde10615fe9bbe247548f987144db77a785d95bfb89"
+      },
+      "result": "13/13 PASS. В resolve-05 уточнены допустимые операции и формы nativeAccountId для каждого провайдера."
+    },
+    "replayArtifacts": [
+      {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-117/audit-private-interfaces.sh",
+        "sha256": "25d8e4b5530a4f75075d205b07c76ca3eb0f604a80de453c4133835a0e6ec340"
+      },
+      {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-117/verify-configured.sh",
+        "sha256": "68d3ba532a5a856283f1453c290513566e0e05e45b6971a59032ceccabe69213"
+      },
+      {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-117/configured-resolve-matrix.spec.ts",
+        "sha256": "954f78c5afa2c51fde91e9181925efc2f88b8af67d4e449d63a7eec17e739f9a"
+      },
+      {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-117/stand.yaml",
+        "sha256": "10d2e1316feb09a47786784d26a7285501ff7e8da23499ad34145f007795897c"
+      }
+    ],
+    "handoff": {
+      "status": "BLOCKED",
+      "scope": {
+        "allowedProductPaths": [
+          "prog/apps/api/src/modules/connections/",
+          "prog/apps/api/src/modules/messaging/"
+        ],
+        "conclusion": "Проверенные приватные операции позволяют выбрать и проверить коннектор и его рекламируемое покрытие. Для штатного Resolve отсутствует ответ от конкретного SDK-клиента, который сохранил допуск текущей сессии после lookup. Саму сессию и авторитетный исход SDK может подтвердить нативный процесс. Регистрация поверх имеющегося wire-ответа не выполнит критерий.",
+        "outsideWriteScope": [
+          "Нативные worker/service/adapter в исходном офлайн-контексте образов",
+          "prog/docker/providers/"
+        ]
+      },
+      "commonRequiredInput": {
+        "accountSelection": "Разрешённая серверная привязка tenant/account/provider/connector/company/nativeAccount/profile и текущие accountGeneration/configVersion/resourceRevision. Служебный bearer серверного коннектора и проверка выбора через PlatformConnectorRuntime. Передавать в приватный вызов только поля согласованного wire-контракта.",
+        "runtimeObservation": "Нужны наблюдение текущей авторизованной SDK-сессии для preflight и подтверждение после операции. При сохранении ProviderDirectResolveBackend.current источник должен давать свежие локальные сведения без сетевого I/O. Утрата допуска закрывает чтение. Нативный ответ сопоставляется с адресом, аккаунтом и ожидаемым epoch; при смене SDK, reconnect, revoke или неизвестном epoch поздний found отбрасывается.",
+        "results": "Раздельно вернуть подтверждённое обнаружение прямого пользователя, авторитетное отсутствие и отказ/таймаут провайдера. Сохранить строковые opaque ID. Отрицательный ответ из одной лишь неоднозначной ошибки не принимается за отсутствие.",
+        "safeSideEffects": "Запуск Resolve на синтетике не вызывает Send, Outbox, Start, Claim, переключение аккаунта или reconnect. Ошибки и логи не раскрывают адрес, ключ, сессию и чужой аккаунт."
+      },
+      "providers": [
+        {
+          "provider": "whatsapp",
+          "addresses": [
+            "phone"
+          ],
+          "nativeOwner": "MB4-049",
+          "imageOwner": "MB4-102; MB4-131 владеет уже опубликованным патчем communities",
+          "approvedOperations": [
+            {
+              "operation": "POST /v1/accounts/{native_account_id}/resolve",
+              "input": "{address_kind:'phone', address:E.164}",
+              "observed": "Legacy WA возвращает JID. Проверяет Connected отдельно от чтения SDK-клиента для IsOnWhatsApp. Ошибка peer_unavailable не различает отсутствие и сбой."
+            },
+            {
+              "operation": "POST /v1/accounts/{native_account_id}/conversation-hierarchy",
+              "input": "{operation:'epoch'} или {operation:'joined_pair', external_conversation_id, child_external_id, runtime_epoch}",
+              "observed": "Epoch привязан к активному аккаунту. joined_pair доказывает участие собственного устройства в группах, не соответствие PN/LID искомого получателя."
+            },
+            {
+              "operation": "GET /v1/accounts/{native_account_id}/auth",
+              "observed": "Может вызвать resumeStoredSession; для read-only preflight Resolve не подходит."
+            }
+          ],
+          "missingOperations": [
+            "В нативном обработчике Resolve захватывать ровно один активный авторизованный SDK-клиент, привязанный к native account и epoch. На этом же клиенте вызвать IsOnWhatsApp и после await перепроверить клиента и epoch; повторить проверку после чтения пары. При несовпадении вернуть stale/unavailable без идентификатора.",
+            "Разделить достоверное отрицание регистрации и ошибку/таймаут IsOnWhatsApp. При наличии пары прочитать PN→LID и LID→PN из хранилища этого же SDK-аккаунта и выдать результат только при взаимном совпадении. Для LID доказательство обязательно; точный PN без заявленной пары обрабатывается существующим потребителем."
+          ],
+          "nativeSourcePaths": [
+            "solutions/whatsapp/adapter.go:85–91,317–326",
+            "solutions/whatsapp/service.go:350–368",
+            "solutions/whatsapp/recovery.go:368; сброс SDK",
+            "prog/docker/providers/whatsapp.Dockerfile",
+            "prog/docker/providers/whatsapp-community/gateway.patch",
+            "prog/docker/providers/whatsapp-community/community_gateway.go:92–159"
+          ],
+          "currentImage": "sha256:c0af8d3351347ba7af9115dedb2a31d6848de1046fb32ee9e236c81697ea2b6c",
+          "inScopeInputs": [
+            "prog/apps/api/src/modules/connections/infrastructure/whatsapp-community-pair.ts",
+            "prog/apps/api/src/modules/connections/infrastructure/whatsapp-adapter-adapter.ts",
+            "prog/apps/api/src/modules/messaging/application/conversation-resolve-observation.ts"
+          ]
+        },
+        {
+          "provider": "telegram",
+          "addresses": [
+            "phone",
+            "username"
+          ],
+          "nativeOwner": "MB4-050",
+          "imageOwner": "MB4-102; MB4-125 владеет опубликованным источником creation-order",
+          "approvedOperations": [
+            {
+              "operation": "POST /v1/accounts/{native_account_id}/resolve",
+              "input": "{address_kind:'phone'|'username', address}",
+              "observed": "Phone использует ResolvePhoneRequest после require()→connect(). Username вызывает get_input_entity, который может вернуть кэш. Legacy HTTP ответ не подтверждает epoch и не даёт отдельного гарантированного результата для provider not-found."
+            },
+            {
+              "operation": "POST /v1/accounts/{native_account_id}/creation-order/{boundary|verify}",
+              "input": "Доверенный inbound binding с уже установленными subject/conversation/peer и курсором для verify.",
+              "observed": "OrderAdapter.current_stream проверяет клиента и MTProto session ID внутри нативного worker. HTTP-маршруты проверяют порядок входящего сообщения и не ищут адресата."
+            }
+          ],
+          "missingOperations": [
+            "Захватывать текущего авторизованного Telethon-клиента без require()/connect(). Делать подтверждаемое свежее чтение phone и username у того же клиента. Для username исключить положительный ответ, основанный на одном кэше get_input_entity.",
+            "Перепроверять тот же клиент и session stamp после await, учитывая автоматический reconnect; использовать механизм current_stream из точной версии OrderAdapter как кодовый вход для нативного решения. На wire различить авторитетный not-found, отказ/таймаут и устаревший epoch; вернуть только положительный opaque user ID прямого пользователя."
+          ],
+          "nativeSourcePaths": [
+            "solutions/telegram/worker.py:505–532,858–866",
+            "prog/docker/providers/telegram_creation_order.py:87–102,243–251",
+            "prog/docker/providers/telegram.Dockerfile"
+          ],
+          "installedEvidence": [
+            "/opt/telegram/worker.py",
+            "/opt/telegram/telegram_creation_order.py",
+            "telethon/client/users.py:354–436"
+          ],
+          "currentImage": "sha256:c3964b11d2ae7c5a37c58043e2f7bc19a9b803e0f3ce538ed0f8c2b46797ef4d",
+          "inScopeInputs": [
+            "prog/apps/api/src/modules/connections/infrastructure/telegram-adapter-adapter.ts",
+            "prog/apps/api/src/modules/connections/infrastructure/provider-inbound-bootstrap.ts"
+          ]
+        },
+        {
+          "provider": "max",
+          "addresses": [
+            "phone"
+          ],
+          "nativeOwner": "MB4-051",
+          "imageOwner": "MB4-102; MB4-133 владеет опубликованным патчем Calls",
+          "approvedOperations": [
+            {
+              "operation": "POST /v1/accounts/{native_account_id}/resolve",
+              "input": "{address_kind:'phone', address:E.164}",
+              "observed": "connected() проверяет сеть и клиента перед search_by_phone, затем вычисляются chat и peer. Ответ не связывает результат с тем же SDK-клиентом после await."
+            },
+            {
+              "operation": "GET /v1/accounts/{native_account_id}/auth",
+              "observed": "Отдаёт состояние auth; не является доказательством выполнения lookup на том же клиенте."
+            },
+            {
+              "operation": "POST /v1/accounts/{native_account_id}/calls/prepare",
+              "observed": "Обрабатывает уже известный direct chat и call generation, предназначен для резервирования звонка."
+            }
+          ],
+          "missingOperations": [
+            "Захватить конкретный connected PyMax-клиент и идентификатор его сессии до search_by_phone. После await перепроверить идентичность client, допуска сети и epoch. Одного Adapter.epoch недостаточно: managed reconnect может заменить клиент в существующем цикле epoch.",
+            "Дать подтверждённый код или тип отсутствия для ответа CONTACT_INFO_BY_PHONE и синтетическую фикстуру этого результата. Пустое/невалидное тело require_payload_item_model и общий provider_unavailable не доказывают отсутствие. При совпадении сохранить отдельные строковые chat_id и peer_id от текущего SDK, без пересчёта по непроверенному владельцу."
+          ],
+          "nativeSourcePaths": [
+            "solutions/max/service.py:354–403,819–826,905–931,973–987 в соответствующем исходном контексте",
+            "solutions/max/network.py:8–19",
+            "prog/docker/providers/max.Dockerfile",
+            "prog/docker/providers/max-calls/direct-address.patch"
+          ],
+          "installedEvidence": [
+            "/app/service.py:354–403,819–826,905–931,973–987",
+            "/usr/local/lib/python3.12/site-packages/pymax/api/users/service.py:77–90"
+          ],
+          "currentImage": "sha256:7969bfdcf180879044289a0808536875393da11c578c9744dc618f70c14c3582",
+          "inScopeInputs": [
+            "prog/apps/api/src/modules/connections/infrastructure/max-adapter-adapter.ts",
+            "prog/apps/api/src/modules/messaging/application/conversation-resolve-observation.ts"
+          ]
+        }
+      ],
+      "runtimePublication": {
+        "owner": "MB4-102; владелец/координатор выделяет эти пути отдельной карточке",
+        "paths": [
+          "prog/docker/providers/whatsapp.Dockerfile",
+          "prog/docker/providers/telegram.Dockerfile",
+          "prog/docker/providers/max.Dockerfile",
+          "prog/docker/providers/runtime-compose.yaml",
+          "prog/docker/providers/runtime-controller.sh"
+        ],
+        "deliverable": "Обновлённые закреплённые контексты/патчи, три штатных OCI с digest и синтетические стенды с активным SDK без внешнего трафика. Compose и controller должны выбирать одинаковые digest, штатное приватное подключение использует те же account/registry/socket или TCP границы."
+      },
+      "connectionsRegistrationAfterInput": {
+        "owner": "MB4-117",
+        "paths": [
+          "prog/apps/api/src/modules/connections/application/provider-direct-resolve.ts",
+          "prog/apps/api/src/modules/connections/connections.module.ts",
+          "prog/apps/api/src/modules/connections/infrastructure/platform-connector-runtime.ts",
+          "prog/apps/api/src/modules/messaging/infrastructure/conversation-resolve-adapter.ts",
+          "prog/apps/api/src/modules/messaging/application/conversation-resolve-observation.ts"
+        ],
+        "deliverable": "Зарегистрировать три владельческих реализации ProviderDirectResolveBackend. Сопоставить строго account/address/epoch и текущий выбор коннектора, держать I/O вне транзакции с БД и сохранить повторные ACL/revision проверки. Повторить штатный HTTP прогон без подстановки backend: четыре поддерживаемые пары × found/not_found/unavailable и reconnect, взаимное и невзаимное PN/LID, отсутствие побочных эффектов Send."
+      },
+      "writtenAt": "2026-12-05T10:33:59.135036+00:00"
+    }
+  }
+}

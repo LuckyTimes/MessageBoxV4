@@ -1,3 +1,4 @@
+import type { IntegrationMapping, IntegrationState } from './integration-admin.js';
 import { DomainError } from '#shared/domain/domain-error';
 export class CabinetDenied extends DomainError {
   readonly code = 'ACCESS_DENIED';
@@ -67,4 +68,32 @@ export function sameLocal(a: CabinetLocalAuthority, b: CabinetLocalAuthority): b
     a.lifecycleRevision === b.lifecycleRevision &&
     a.role === b.role
   );
+}
+
+export function requireCabinetConfiguration(
+  state: CabinetState,
+  config: IntegrationState | null,
+  mapping: IntegrationMapping | null,
+): void {
+  requireCabinetIntegration(state, config);
+  if (
+    !mapping?.enabled ||
+    mapping.deleted ||
+    mapping.revision !== state.mappingRevision ||
+    mapping.userId !== state.userId ||
+    mapping.subject !== state.subject
+  )
+    throw new CabinetDenied();
+}
+
+function requireCabinetIntegration(state: CabinetState, config: IntegrationState | null): void {
+  if (
+    !config?.enabled ||
+    config.deleted ||
+    config.revision !== state.integrationRevision ||
+    !config.config.cabinetAudience ||
+    !config.config.logoutMode ||
+    !config.config.origins.includes(state.parentOrigin)
+  )
+    throw new CabinetDenied();
 }

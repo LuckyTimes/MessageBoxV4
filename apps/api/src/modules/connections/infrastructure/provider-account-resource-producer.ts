@@ -1,4 +1,5 @@
-import { Injectable } from '@nestjs/common';
+import { CabinetSsoFacade } from '#modules/integrations';
+import { Inject, Injectable } from '@nestjs/common';
 import { MessageBoxUuid } from '@app/contracts';
 import {
   AccessFacade,
@@ -44,6 +45,8 @@ function sameOwner(before: OwnerSnapshot, after: OwnerSnapshot): boolean {
 }
 @Injectable()
 export class ProviderAccountResourceReader {
+  private readonly cabinetSessions = new WeakMap<object, string>();
+  @Inject(CabinetSsoFacade) private readonly cabinet: CabinetSsoFacade | null = null;
   constructor(
     private readonly transactions: TransactionRunner,
     private readonly access: AccessFacade,
@@ -52,11 +55,15 @@ export class ProviderAccountResourceReader {
   ) {}
   async context(scope: TransactionScope, admission: unknown, accountId: string): Promise<object> {
     this.binding(scope, accountId);
+    const full = this.cabinet?.owns(admission)
+      ? await this.cabinet.requireSession(scope, admission)
+      : null;
     const context = await this.access.resolveCurrentContext(scope, {
-      kind: 'local_cookie',
+      kind: full ? 'full_iframe' : 'local_cookie',
       proof: admission,
     });
     this.binding(scope, accountId);
+    if (full) this.cabinetSessions.set(context, full.id);
     return context;
   }
   async load(scope: TransactionScope, context: object, accountId: string): Promise<OwnerSnapshot> {
@@ -78,6 +85,7 @@ export class ProviderAccountResourceReader {
       workspace.tenantId !== binding.tenantId
     )
       throw new ProviderAccountUnavailableError();
+    const sessionId = this.cabinetSessions.get(context);
     return Object.freeze({
       account,
       authority: JSON.stringify({ workspace, access: after }),
@@ -91,7 +99,9 @@ export class ProviderAccountResourceReader {
         accountGeneration: account.accountGeneration,
         configRevision: account.configVersion,
         resourceRevision: account.resourceRevision,
-        projectionScope: 'local-cookie-tenant-admin-capabilities-v1',
+        projectionScope: sessionId
+          ? 'full-iframe-tenant-admin-capabilities-v1-' + sessionId
+          : 'local-cookie-tenant-admin-capabilities-v1',
       }),
     });
   }

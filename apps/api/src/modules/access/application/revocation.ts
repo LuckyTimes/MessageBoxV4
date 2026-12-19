@@ -67,3 +67,9 @@ export abstract class IntegrationRevocationFacade {
   ): Promise<CheckedIntegrationRevocationAuthority>;
   abstract retire(continuation: unknown): void;
 }
+
+export abstract class SubscriptionAuthorityReader {
+  abstract load(
+    scope: TransactionScope,
+  ): Promise<import('../domain/revocation.js').RevocationLocalState>;
+}

@@ -1,11 +1,10 @@
-import { Injectable } from '@nestjs/common';
 import {
-  LocalMutationSessionFacade,
-  LocalCookieAuthenticationFacade,
-  LocalAuthenticationFacade,
-  type LocalMutationHeaders,
-  type LocalCookieHeaders,
-} from '#modules/identity';
+  PrivateDeliveryCredentials,
+  type PrivateDeliveryHeaders,
+  type PrivateDeliveryMutationHeaders,
+} from './private-delivery-credentials.js';
+import { Injectable } from '@nestjs/common';
+import { LocalCookieAuthenticationFacade, LocalAuthenticationFacade } from '#modules/identity';
 import { TransactionRunner } from '#platform/database/transaction-runner';
 import type {
   TransactionScope,
@@ -25,18 +24,16 @@ export interface DeliveryScopePlan {
 @Injectable()
 export class DeliveryMutationScope {
   constructor(
-    private readonly mutations: LocalMutationSessionFacade,
+    private readonly credentials: PrivateDeliveryCredentials,
     private readonly transactions: TransactionRunner,
   ) {}
   async run<T>(
-    headers: LocalMutationHeaders,
+    headers: PrivateDeliveryMutationHeaders,
     plan: DeliveryScopePlan,
     work: (context: DeliveryScopeContext) => Promise<T>,
   ): Promise<T> {
-    const intent = await this.mutations.prepare(headers);
-    try {
-      const binding = this.mutations.resolve(intent),
-        proof = this.mutations.proof(intent);
+    return this.credentials.mutate(headers, async (session) => {
+      const { binding, proof } = session;
       return await this.transactions.run(
         {
           admission: proof,
@@ -46,13 +43,11 @@ export class DeliveryMutationScope {
         },
         async (scope) => {
           const result = await work({ scope, proof, binding });
-          await this.mutations.revalidate(scope, intent);
+          await session.revalidate(scope);
           return result;
         },
       );
-    } finally {
-      this.mutations.finish(intent);
-    }
+    });
   }
 }
 @Injectable()
@@ -60,15 +55,17 @@ export class DeliveryReadScope {
   constructor(
     private readonly cookies: LocalCookieAuthenticationFacade,
     private readonly authentication: LocalAuthenticationFacade,
+    private readonly credentials: PrivateDeliveryCredentials,
     private readonly transactions: TransactionRunner,
   ) {}
   async run<T>(
-    headers: LocalCookieHeaders,
+    headers: PrivateDeliveryHeaders,
     plan: DeliveryScopePlan,
     work: (context: DeliveryScopeContext) => Promise<T>,
   ): Promise<T> {
-    const proof = await this.cookies.verify(headers);
-    const binding = this.authentication.resolve(proof);
+    const integration = await this.credentials.integration(headers, false);
+    const proof = integration?.proof ?? (await this.cookies.verify(headers));
+    const binding = integration?.binding ?? this.authentication.resolve(proof);
     return this.transactions.run(
       {
         admission: proof,
@@ -76,7 +73,12 @@ export class DeliveryReadScope {
         locks: plan.locks(binding),
         dbOnlyAttempts: 1,
       },
-      (scope) => work({ scope, proof, binding }),
+      async (scope) => {
+        await integration?.revalidate(scope);
+        const result = await work({ scope, proof, binding });
+        await integration?.revalidate(scope);
+        return result;
+      },
     );
   }
 }

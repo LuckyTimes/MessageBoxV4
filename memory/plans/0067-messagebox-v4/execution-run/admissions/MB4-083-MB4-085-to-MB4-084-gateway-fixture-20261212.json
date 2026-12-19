@@ -1,0 +1,87 @@
+{
+  "task": "MB4-084",
+  "producers": [
+    "MB4-083",
+    "MB4-085"
+  ],
+  "gate": "artifact_ready",
+  "status": "ACCEPTED",
+  "recordedAt": "2026-12-12T07:45:45.211788+00:00",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "receiptInputs": [
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-083-orca-20261212-9e91c5a0b0d9.json",
+      "sha256": "9e91c5a0b0d98f7181fb1e9793fdbbe0464c3d44c028d5e1748b9dda7ee94c0b"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-083-server-stage-acceptance-20261212.json",
+      "sha256": "2fb8177c9853c969568eb70c837d718b1391b1c4a4a3e5b070d9f942cf27f378"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-085-orca-20261212-3117d98f2134.json",
+      "sha256": "3117d98f213416042006e9c1c4a9d3c07f5580d52fc0f2a5f8d467c5b1c9ac52"
+    }
+  ],
+  "verifiedRuntimeInputs": [
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-083/server-acceptance-20261212/probe-reviewed.diff",
+      "sha256": "6675138e9adb5e5efa0f5d25347e6f1a5603335b3e81354f4e5565de8ae73be8"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-083/server-acceptance-20261212/mb4-dialog-ingress-b.YcmNk6Ky/checks/owning.json",
+      "sha256": "b4a690e51a58047f7797c204c2f7aa19069ff22dea81459b5f58a26abdb31aef"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-085/full-cabinet-20261212/runs/mb4-dialog-ingress-b.sEcBS623/checks/mb4-085-acceptance.json",
+      "sha256": "60eb05887cb877a822c0f5141550f7fb677c0937d0d8a5f897274ded46bada24"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-085/full-cabinet-20261212/runs/mb4-dialog-ingress-b.sEcBS623/checks/local.json",
+      "sha256": "7a3d5af802348f4284a931b09f874e61f43a38a5bc186acedc138b69325d52ce"
+    }
+  ],
+  "publishedSourcePins": [
+    {
+      "path": "prog/docker/gateway/dialog-ingress.conf",
+      "sha256": "edf41eca46bcc9d2f8688419980cea1028f43230d5a0cbf65e94434b54e0ce2d"
+    },
+    {
+      "path": "prog/docker/gateway/cabinet-ingress.conf",
+      "sha256": "391a010656a4f61b87402587dd895cb8f2bea6806245acd1c3e816bae9e03000"
+    },
+    {
+      "path": "prog/docker/gateway/cabinet-entry.js",
+      "sha256": "3eac3c76a2e025d2cc893a484f3ddd699465a25520aaf4a36d532f062b9827cc"
+    },
+    {
+      "path": "prog/docker/gateway/cabinet-view.mjs",
+      "sha256": "f0fe23034177855f993f6662d852770b474dd31f50c8de6909b0cb51b67f1544"
+    },
+    {
+      "path": "prog/docker/verification/dialog-ingress-b/probe.mjs",
+      "sha256": "80029f95d68cc0cefa1d04eefe655acd478c5f35e7d32202429ee461e59ec322"
+    },
+    {
+      "path": "prog/docker/verification/dialog-ingress-b/compose.yaml",
+      "sha256": "417f538c6818f26435e6ca882c0cfea4137ae9e60cd4cd7bd18590494c4aec6d"
+    },
+    {
+      "path": "prog/docker/verification/dialog-ingress-b/local-gateway.compose.yaml",
+      "sha256": "6bfc8d6de653108ea0214527bc18296132042fe3e6a3e54b9dd5d4c27714fcbd"
+    },
+    {
+      "path": "prog/docker/verification/dialog-ingress-b/run.sh",
+      "sha256": "9a4a636117cfee9b716066568ee50f3ffe8fc119950cc605c778d8a26f9ec265"
+    }
+  ],
+  "scope": [
+    "Существующая локальная HTTPS граница двух входов и исправление устаревшего ожидания в её тесте.",
+    "Dialog stock GET history include_calls=1 даёт 200 на текущей сборке; точная рабочая поправка ранее жила в отдельной копии runner MB4-083.",
+    "Full Page уже подключена к принятой SSO сессии, browser proof по двум tenant, revoke и lifecycle передан."
+  ],
+  "remaining": [
+    "Не расширять серверные полномочия full bearer или набор public routes. Штатные full read/WSS, D03 relaunch и Calls имеют отдельные gates.",
+    "Боевые подключения, DNS/сертификаты выпуска и deployment в этот локальный этап не входят."
+  ]
+}

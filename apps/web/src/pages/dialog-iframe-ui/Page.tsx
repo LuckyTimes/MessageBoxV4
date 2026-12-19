@@ -1,73 +1,143 @@
-import {
-  MessageBoxDialogExchangeRequest,
-  MessageBoxDialogSdkFrameMetadataV1,
-  type MessageBoxFrameEvent,
-} from '@app/contracts';
-import { useEffect, useLayoutEffect, useRef, useState, type ReactElement } from 'react';
+import { MessageBoxHistoryQuery, type MessageBoxFrameEvent } from '@app/contracts';
+import { Fragment, useEffect, useLayoutEffect, useRef, useState, type ReactElement } from 'react';
 import { useLocation } from 'react-router';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { CommunityView } from '#features/community-ui';
 import {
-  createDialogIframeSession,
+  readLaunch,
+  useBind,
+  useDialogBranch,
+  useRichContent,
+  type DialogEntryState,
+} from './index';
+import { ChannelActions as ReplyActions } from './Calls';
+import { Session, HistoryItem } from './Session';
+import { sessionFence } from '#features/composer-ui';
+import {
   DialogIframeView,
+  historyCursor,
+  mergeDialogHistory,
+  useDialogHistory,
   useDialogIframe,
+  ScopedBind,
+  type DialogProjection,
   type DialogIframeModel,
   type DialogIframeSession,
-  type DialogProjection,
+  type ProjectedChannel,
+  scopedChannels,
 } from '#features/dialog-iframe-ui';
 
-const SdkFrame = MessageBoxDialogSdkFrameMetadataV1.omit({ reference: true });
-type SdkFrame = Omit<MessageBoxDialogSdkFrameMetadataV1, 'reference'>;
+type Messenger = MessageBoxHistoryQuery['messenger'];
+type HistoryProps = Readonly<{
+  projection: DialogProjection;
+  session: DialogIframeSession;
+}>;
 
-type DialogEntryState = Readonly<{ session: DialogIframeSession; frame: SdkFrame | null }>;
-
-function readLaunch(): DialogEntryState {
-  const sdkLaunch: { frame?: unknown; pair?: unknown } = {};
-  document.dispatchEvent(new CustomEvent('messagebox:dialog-sdk-frame', { detail: sdkLaunch }));
-  if ('frame' in sdkLaunch || 'pair' in sdkLaunch) {
-    const parsed = SdkFrame.safeParse(sdkLaunch.frame);
-    const frame =
-      parsed.success &&
-      window.parent !== window &&
-      new URL(parsed.data.parentOrigin).origin === parsed.data.parentOrigin
-        ? parsed.data
-        : null;
-    const pair = MessageBoxDialogExchangeRequest.safeParse(sdkLaunch.pair);
-    return {
-      frame,
-      session: createDialogIframeSession(frame && pair.success ? pair.data : null, 'scrubbed'),
-    };
-  }
-
-  const launch: { pair?: unknown } = {};
-  document.dispatchEvent(new CustomEvent('messagebox:dialog-launch', { detail: launch }));
-  const parsed = MessageBoxDialogExchangeRequest.safeParse(launch.pair);
-  return {
-    frame: null,
-    session: createDialogIframeSession(
-      parsed.success ? parsed.data : null,
-      parsed.success ? 'scrubbed' : 'url',
-    ),
-  };
+function HistoryResults({
+  filter,
+  paging,
+  ...props
+}: HistoryProps & {
+  filter: MessageBoxHistoryQuery;
+  paging: ReturnType<typeof useDialogHistory>;
+}) {
+  const { page, feedback, load } = paging;
+  const history = props.projection.data.history;
+  const items = mergeDialogHistory(history, page, filter.messenger);
+  const cursor = historyCursor(filter, page, history.older_cursor);
+  return (
+    <>
+      {cursor && (
+        <button
+          type="button"
+          disabled={feedback === 'loading'}
+          onClick={() => void load({ ...filter, cursor, direction: 'older' })}
+        >
+          Загрузить более ранние сообщения
+        </button>
+      )}
+      {feedback === 'loading' && <p role="status">Загружаем историю…</p>}
+      {feedback === 'failed' && (
+        <div role="status">
+          Не удалось загрузить историю.{' '}
+          {!page && (
+            <button type="button" onClick={() => void load(filter)}>
+              Повторить чтение
+            </button>
+          )}
+        </div>
+      )}
+      {items.length > 0 ? (
+        <ol>
+          {items.map((item) => (
+            <HistoryItem key={item.id} item={item} {...props} />
+          ))}
+        </ol>
+      ) : (
+        feedback === null && <p>В диалоге пока нет сообщений.</p>
+      )}
+    </>
+  );
 }
+
+function DialogHistory(props: HistoryProps): ReactElement {
+  const [query, setQuery] = useState<MessageBoxHistoryQuery>({});
+  const paging = useDialogHistory(props);
+  const { messenger } = query;
+  const includeCalls = !!query.include_calls;
+  function filter(value: Messenger, calls: boolean) {
+    paging.reset();
+    const next = { messenger: value, include_calls: calls ? ('1' as const) : undefined };
+    setQuery(next);
+    if (value || calls) void paging.load(next);
+  }
+  return (
+    <section aria-label="История диалога">
+      <h1>История диалога</h1>
+      <label>
+        Мессенджер{' '}
+        <select
+          value={messenger ?? ''}
+          onChange={(event) => {
+            const value = event.currentTarget.value;
+            const query = MessageBoxHistoryQuery.safeParse(value ? { messenger: value } : {});
+            if (query.success) filter(query.data.messenger, includeCalls);
+          }}
+        >
+          <option value="">Все</option>
+          <option value="telegram">Telegram</option>
+          <option value="whatsapp">WhatsApp</option>
+          <option value="max">MAX</option>
+        </select>
+      </label>
+      <label>
+        <input
+          type="checkbox"
+          checked={includeCalls}
+          onChange={(event) => {
+            filter(messenger, event.currentTarget.checked);
+          }}
+        />
+        Показывать звонки
+      </label>
+      <HistoryResults filter={query} {...props} paging={paging} />
+    </section>
+  );
+}
+
+export type DialogActionsProps = HistoryProps & { disabled: boolean };
 
 function lifecycleEvent(
   status: DialogIframeModel['status'],
-  correlation: SdkFrame['correlation'],
+  correlation: NonNullable<DialogEntryState['frame']>['correlation'],
 ): MessageBoxFrameEvent | null {
-  switch (status) {
-    case 'ready':
-    case 'expired':
-      return { ...correlation, type: status };
-    case 'denied':
-      return { ...correlation, type: 'revoked' };
-    case 'error':
-      return { ...correlation, type: 'error', errorCode: 'LAUNCH_UNAVAILABLE' };
-    default:
-      return null;
-  }
+  if (status === 'denied') return { ...correlation, type: 'revoked' };
+  if (status === 'error') return { ...correlation, type: 'error', errorCode: 'LAUNCH_UNAVAILABLE' };
+  return status === 'ready' || status === 'expired' ? { ...correlation, type: status } : null;
 }
 
 function useSdkLifecycle(
-  frame: SdkFrame | null,
+  frame: DialogEntryState['frame'],
   session: DialogIframeSession,
   { status, projection }: DialogIframeModel,
 ): void {
@@ -84,42 +154,26 @@ function useSdkLifecycle(
   }, [frame, projection, session, status]);
 }
 
-function DialogHistory({ data }: DialogProjection): ReactElement {
-  const { items } = data.history;
-  return (
-    <section aria-label="История диалога">
-      <h1>История диалога</h1>
-      {items.length === 0 ? (
-        <p>В диалоге пока нет сообщений.</p>
-      ) : (
-        <ol>
-          {items.map((item) => (
-            <li key={item.id}>
-              <time dateTime={item.occurred_at}>
-                {new Date(item.occurred_at).toLocaleString('ru-RU')}
-              </time>{' '}
-              <span>
-                {item.kind === 'message'
-                  ? (item.content.text ?? 'Сообщение без текста')
-                  : item.kind === 'session_started'
-                    ? 'Сессия началась'
-                    : 'Сессия завершилась'}
-              </span>
-            </li>
-          ))}
-        </ol>
-      )}
-    </section>
-  );
-}
-
 function MountedDialog({ session, frame }: DialogEntryState): ReactElement {
-  const model = useDialogIframe(session);
+  const [queryClient] = useState(() => new QueryClient());
+  const model = useDialogIframe(session, () => {
+    queryClient.clear();
+  });
   useSdkLifecycle(frame, session, model);
   return (
     <DialogIframeView
       model={model}
-      renderDialog={(projection) => <DialogHistory {...projection} />}
+      renderDialog={(projection) => (
+        <QueryClientProvider client={queryClient}>
+          <Session projection={projection} session={session} disabled={model.status !== 'ready'} />
+          <DialogHistory projection={projection} session={session} />
+          <DialogActions
+            projection={projection}
+            session={session}
+            disabled={model.status !== 'ready'}
+          />
+        </QueryClientProvider>
+      )}
     />
   );
 }
@@ -141,4 +195,89 @@ export function Page(): ReactElement | null {
   return pathname === '/embed/launch' ? (
     <DialogEntry key={JSON.stringify([key, search, hash])} />
   ) : null;
+}
+
+type ChannelActions = DialogActionsProps & { channel: ProjectedChannel };
+
+function DialogBind(props: ChannelActions) {
+  return <ScopedBind {...useBind(props)} />;
+}
+
+function DialogCommunity(props: ChannelActions) {
+  const {
+    projection: { scope },
+    channel: { accountId, conversationId, kind },
+  } = props;
+  const [loadRich, setLoadRich] = useState(false);
+  const branch = useDialogBranch(props);
+  const rich = useRichContent(props, kind === 'direct' && loadRich);
+  return (
+    <>
+      {kind === 'direct' && !loadRich && (
+        <button
+          type="button"
+          onClick={() => {
+            setLoadRich(true);
+          }}
+        >
+          Загрузить истории и фото
+        </button>
+      )}
+      <CommunityView
+        scope={scope.accessScope}
+        tenantId={scope.accessScope.identity}
+        subjectId={scope.subjectId}
+        accountId={accountId}
+        conversationId={conversationId}
+        branch={branch}
+        chatKind={kind === 'direct' && loadRich ? 'direct' : 'group'}
+        stories={loadRich ? rich.stories : undefined}
+        storyCapability={null}
+        privateAvatar={rich.avatar}
+      />
+    </>
+  );
+}
+
+function DialogActions(props: DialogActionsProps) {
+  const [selected, select] = useState('');
+  const channels = scopedChannels(props.projection);
+  const channel =
+    channels.find(({ conversationId }) => conversationId === selected) ??
+    (channels.length === 1 ? channels[0] : undefined);
+  const version = props.projection.data.current.subject_version;
+  return (
+    <>
+      {channels.length > 1 && (
+        <select
+          aria-label="Канал диалога"
+          value={channel?.conversationId ?? ''}
+          disabled={props.disabled}
+          onChange={(event) => {
+            select(event.currentTarget.value);
+          }}
+        >
+          <option value="">Выберите канал</option>
+          {channels.map(({ conversationId, name }, index) => (
+            <option key={conversationId} value={conversationId}>
+              {name} {index + 1}
+            </option>
+          ))}
+        </select>
+      )}
+      {channel && (
+        <Fragment key={JSON.stringify([channel.accountId, channel.conversationId])}>
+          <ReplyActions
+            {...props}
+            channel={channel}
+            key={sessionFence(props.projection.data.current)}
+          />
+          {channel.kind !== 'group' && channel.kind !== 'channel' && (
+            <DialogBind {...props} channel={channel} key={version} />
+          )}
+          <DialogCommunity {...props} channel={channel} />
+        </Fragment>
+      )}
+    </>
+  );
 }

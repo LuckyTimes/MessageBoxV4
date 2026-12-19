@@ -1,13 +1,13 @@
+import { NativeCallConnector } from './application/native-call-connector.js';
 import { ProviderDirectResolve } from './application/provider-direct-resolve.js';
+import { PrivateRichContentFacade } from './application/private-rich-content.facade.js';
+import { PrivateRichContentTransport } from './infrastructure/private-rich-content-transport.js';
 import { whatsAppCommunityProviders } from './whatsapp-community.providers.js';
 import { WhatsAppCommunityObservationFacade } from './application/whatsapp-community-observation.facade.js';
 import { InboundGatewayServicePolicy } from './infrastructure/inbound-gateway-service-policy.js';
 import { NativeAccountServiceAdmission } from '#platform/database/native-account-service';
-import {
-  ProviderInboundSourceFacade,
-  ProviderInboundSourceRegistration,
-} from './application/provider-inbound-source.facade.js';
-import { CurrentProviderInboundSource } from './infrastructure/provider-inbound-source.js';
+import * as InboundSource from './application/provider-inbound-source.facade.js';
+import { inboundSourceProviders } from './infrastructure/provider-inbound-source.js';
 import { MediaModule } from '#modules/media';
 import {
   ProviderInboundFacade,
@@ -27,11 +27,7 @@ import { CurrentProviderOutboundRegistration } from './infrastructure/provider-o
 import { CurrentOutboundAccounts } from './infrastructure/provider-outbound-accounts.js';
 import { CurrentOutboundSupport } from './infrastructure/provider-outbound-support.js';
 import { CurrentProviderDispatchGateway } from './infrastructure/provider-dispatch-gateway.js';
-import {
-  ProviderAuthUseCase,
-  ProviderAuthRepository,
-  ProviderAuthEffects,
-} from './application/provider-auth.js';
+import * as Auth from './application/provider-auth.js';
 import { telegramCompanyProviders } from './infrastructure/telegram-company-settings.storage.js';
 import { TelegramCompanySettingsController } from './presentation/telegram-company-settings.controller.js';
 import { ProviderAuthScope } from './application/provider-auth-scope.js';
@@ -85,19 +81,17 @@ import {
   LocalAuthenticationFacade,
   LocalCookieAuthenticationFacade,
 } from '#modules/identity';
-import { AppConfig } from '#platform/config/app-config';
 import { TransactionRunner } from '#platform/database/transaction-runner';
-import { AuditAccountLogReadPort, AuditModule } from '#modules/audit';
+import { AuditModule } from '#modules/audit';
 import {
+  AccountHistoryDiagnosticsRegistration,
   ConnectorLogCursor,
   ConnectorLogJournal,
   ReadConnectorOperations,
+  RegisteredAccountHistoryDiagnostics,
 } from './application/connector-operations.js';
 import { ConnectorRuntimeHealth } from './domain/connector-operations.js';
-import {
-  EncryptedConnectorLogCursor,
-  SafeConnectorLogJournal,
-} from './infrastructure/connector-operations-adapter.js';
+import { connectorLogProviders } from './infrastructure/connector-operations-adapter.js';
 import { ConnectorOperationsController } from './presentation/connector-operations.controller.js';
 import { ConfigModule } from '#platform/config/config.module';
 import { ProviderPort, ProviderCapabilityTransport } from './domain/provider-contract.js';
@@ -115,8 +109,11 @@ import {
 import { HistoryAccountsFacade } from './application/history-accounts.facade.js';
 import { CurrentSendAccounts } from './infrastructure/current-send-accounts.js';
 import { Module } from '@nestjs/common';
+import { HttpMaxOutboundRuntime, StockMaxOutbound } from './infrastructure/max-outbound-http.js';
 import { platformConnectorProviders } from './infrastructure/platform-connector.providers.js';
 import { PlatformConnectorConfigurationController } from './presentation/platform-connector-configuration.controller.js';
+import { CabinetSsoFacade, IntegrationsModule } from '#modules/integrations';
+import { AppConfig } from '#platform/config/app-config';
 import { AccessFacade, AccessModule } from '#modules/access';
 import { WorkspacesModule } from '#modules/workspaces';
 import { DatabaseModule } from '#platform/database/database.module';
@@ -124,6 +121,7 @@ import { ConnectionFacade } from './application/provider-accounts.js';
 
 @Module({
   imports: [
+    IntegrationsModule,
     MediaModule,
     AccessModule,
     AuditModule,
@@ -140,13 +138,12 @@ import { ConnectionFacade } from './application/provider-accounts.js';
     PlatformConnectorConfigurationController,
   ],
   providers: [
+    { provide: PrivateRichContentFacade, useClass: PrivateRichContentTransport },
     ...platformConnectorProviders,
     ProviderDirectResolve,
     InboundGatewayServicePolicy,
     CurrentInboundAccounts,
-    CurrentProviderInboundSource,
-    { provide: ProviderInboundSourceFacade, useExisting: CurrentProviderInboundSource },
-    { provide: ProviderInboundSourceRegistration, useExisting: CurrentProviderInboundSource },
+    ...inboundSourceProviders,
     ProviderInboundAuthority,
     CurrentProviderInboundRegistration,
     { provide: ProviderInboundRegistration, useExisting: CurrentProviderInboundRegistration },
@@ -159,16 +156,18 @@ import { ConnectionFacade } from './application/provider-accounts.js';
       useExisting: CurrentProviderOutboundRegistration,
     },
     CurrentOutboundAccounts,
+    HttpMaxOutboundRuntime,
+    StockMaxOutbound,
     CurrentOutboundSupport,
     { provide: ProviderDispatchFacade, useClass: CurrentProviderDispatchGateway },
-    ProviderAuthUseCase,
+    Auth.ProviderAuthUseCase,
     ...telegramCompanyProviders,
     ProviderAuthScope,
     ProviderAuthAccess,
     ...providerAuthRuntimeProviders,
     { provide: ProviderAuthPrivateStorage, useClass: PrivateProviderAuthStorage },
-    { provide: ProviderAuthEffects, useClass: ProviderAuthAdapter },
-    { provide: ProviderAuthRepository, useClass: PostgresProviderAuthRepository },
+    { provide: Auth.ProviderAuthEffects, useClass: ProviderAuthAdapter },
+    { provide: Auth.ProviderAuthRepository, useClass: PostgresProviderAuthRepository },
     ProviderOperationRegistration,
     ProviderOperationReader,
     {
@@ -191,62 +190,56 @@ import { ConnectionFacade } from './application/provider-accounts.js';
     { provide: ProviderStopExecutor, useClass: CurrentProviderStopExecutor },
     ProviderStopDispatch,
     ReadProviderCapabilities,
+    RegisteredAccountHistoryDiagnostics,
     {
-      provide: ConnectorLogJournal,
-      useFactory: (audit: AuditAccountLogReadPort, config: AppConfig): ConnectorLogJournal =>
-        new SafeConnectorLogJournal(config.listCursorKey === undefined ? undefined : audit),
-      inject: [AuditAccountLogReadPort, AppConfig],
+      provide: AccountHistoryDiagnosticsRegistration,
+      useExisting: RegisteredAccountHistoryDiagnostics,
     },
-    {
-      provide: ConnectorLogCursor,
-      useFactory: (config: AppConfig): ConnectorLogCursor =>
-        new EncryptedConnectorLogCursor(config.listCursorKey),
-      inject: [AppConfig],
-    },
+    ...connectorLogProviders,
     {
       provide: ReadConnectorOperations,
       useFactory: (
         ...[
-          cookies,
-          authentication,
+          cookies, authentication, cabinet, config,
           transactions,
           accounts,
           capabilities,
           access,
           runtime,
+          history,
           journal,
           cursors,
         ]: [
-          LocalCookieAuthenticationFacade,
-          LocalAuthenticationFacade,
+          LocalCookieAuthenticationFacade, LocalAuthenticationFacade, CabinetSsoFacade, AppConfig,
           TransactionRunner,
           ConnectionFacade,
           ProviderCapabilitiesFacade,
           AccessFacade,
           ConnectorRuntimeHealth,
+          RegisteredAccountHistoryDiagnostics,
           ConnectorLogJournal,
           ConnectorLogCursor,
         ]
       ): ReadConnectorOperations =>
         new ReadConnectorOperations({
-          cookies,
-          authentication,
+          cookies, authentication, cabinet, config,
           transactions,
           accounts,
           capabilities,
           access,
           runtime,
+          history,
           journal,
           cursors,
         }),
       inject: [
-        LocalCookieAuthenticationFacade,
-        LocalAuthenticationFacade,
+        LocalCookieAuthenticationFacade, LocalAuthenticationFacade, CabinetSsoFacade, AppConfig,
         TransactionRunner,
         ConnectionFacade,
         ProviderCapabilitiesFacade,
         AccessFacade,
         ConnectorRuntimeHealth,
+        RegisteredAccountHistoryDiagnostics,
         ConnectorLogJournal,
         ConnectorLogCursor,
       ],
@@ -265,11 +258,14 @@ import { ConnectionFacade } from './application/provider-accounts.js';
     ...whatsAppCommunityProviders,
   ],
   exports: [
+    AccountHistoryDiagnosticsRegistration,
+    PrivateRichContentFacade,
+    NativeCallConnector,
     WhatsAppCommunityObservationFacade,
     ProviderDirectResolve,
     ProviderCapabilityTransport,
-    ProviderInboundSourceFacade,
-    ProviderInboundSourceRegistration,
+    InboundSource.ProviderInboundSourceFacade,
+    InboundSource.ProviderInboundSourceRegistration,
     ProviderInboundRegistration,
     ProviderInboundFacade,
     ProviderOutboundRegistration,
@@ -292,7 +288,7 @@ export class ConnectionsModule {
   constructor(
     authority: CurrentProviderReceiptAuthority,
     admission: TenantAdmissionRegistry,
-    source: ProviderInboundSourceFacade,
+    source: InboundSource.ProviderInboundSourceFacade,
     native: NativeAccountServiceAdmission,
   ) {
     native.register(source);

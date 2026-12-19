@@ -1,11 +1,15 @@
 import type { TransactionScope } from '#platform/database/transaction-scope';
 
+import type { NativeStickerSource } from '#modules/media';
+
 export interface MessageResourceTarget {
+  readonly stickerAttachmentId?: string;
   readonly subjectId: string;
   readonly messageId: string | null;
   readonly expectedGeneration: number;
 }
 export interface OwningMessageReference {
+  readonly sticker?: NativeStickerSource | null;
   readonly messageId: string;
   readonly conversationId: string;
   readonly accountId: string;

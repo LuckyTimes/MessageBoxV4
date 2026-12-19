@@ -1,0 +1,487 @@
+{
+  "task": "MB4-090",
+  "stage": "pinned_0073_synthetic_compatibility",
+  "status": "BLOCKED",
+  "taskDone": false,
+  "stageOutcome": "Compatibility changes published; historical admitted dry-run not executable.",
+  "recordedAt": "2026-12-12T01:11:06.038459+00:00",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "gitCwd": "/home/vladimir/Documents/MessageBoxV4+/prog",
+  "gitHead": "650b7b3c1634d75040f141d16178dd0c9e25e6ac",
+  "gitBranch": "feat/ui-functional-reaudit-2026-11-03",
+  "shell": "/bin/sh",
+  "login": false,
+  "requestedProfile": {
+    "model": "gpt-6.2-sol",
+    "reasoning": "max",
+    "actualAttestation": "No independent model attestation in this terminal."
+  },
+  "playbookV31": {
+    "the-playbook-v3.1.md": false,
+    "prog/the-playbook-v3.1.md": false
+  },
+  "sshHostProof": [
+    {
+      "command": "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && hostname && pwd'",
+      "exitCode": 255,
+      "result": "Bad owner or permissions on /etc/ssh/ssh_config.d/20-systemd-ssh-proxy.conf"
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && hostname && pwd'",
+      "exitCode": 0,
+      "result": "vladimir-CompName\n/home/vladimir/Documents/MessageBoxV4+",
+      "evidence": []
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && hostname && pwd && git -C prog rev-parse --show-toplevel HEAD && git -C prog symbolic-ref --short HEAD'",
+      "exitCode": 0,
+      "result": "vladimir-CompName\n/home/vladimir/Documents/MessageBoxV4+\n/home/vladimir/Documents/MessageBoxV4+/prog\n650b7b3c1634d75040f141d16178dd0c9e25e6ac\nfeat/ui-functional-reaudit-2026-11-03",
+      "evidence": []
+    }
+  ],
+  "publication": {
+    "scope": "current local checkout",
+    "files": {
+      "prog/migration/messagebox-v3/fixtures/inventory-0073/mapping.json": {
+        "sha256": "eeae697a83e89c13c9c3d94aeb29a432e95e92e8bd28f3178496f584c82360f4",
+        "bytes": 1025113
+      },
+      "prog/migration/messagebox-v3/fixtures/inventory-0073/data-inventory.md": {
+        "sha256": "338c6ba9bd00b3779e9f687b7eaa3724f72059acc15d2787c545fc71c2811393",
+        "bytes": 32880
+      },
+      "prog/migration/messagebox-v3/fixtures/inventory-0073/tenant-bootstrap.md": {
+        "sha256": "fa3ae165b521436e43a61ac3fe677acca6872c9466ba76a41efb09dab1654b06",
+        "bytes": 19416
+      },
+      "prog/migration/messagebox-v3/fixtures/inventory-0073/provider-state-manifest.json": {
+        "sha256": "6a898864a397cc978c1604fb1bfdbd48394e617f80a6d8e8c0d760c4156e1fa5",
+        "bytes": 28826
+      },
+      "prog/migration/messagebox-v3/backup.spec.ts": {
+        "sha256": "f3c0062a4a9dd5142e106d2363eb196337b4bec21500dff223d9061f5a91ec57",
+        "bytes": 10123
+      },
+      "prog/migration/messagebox-v3/import.spec.ts": {
+        "sha256": "dee6dafed4e6ef5444274a84242df3bc16178f794eb2589fecb7c4e4b9e41748",
+        "bytes": 11265
+      }
+    },
+    "beforeSpecs": {
+      "backup.spec.ts": {
+        "sha256": "0b625d6223a68d14b9daeb7dc16ba2350d19a248bbe4d7ab7dbfc308a0877e78",
+        "bytes": 10057
+      },
+      "import.spec.ts": {
+        "sha256": "f7de4253bda5b1a6dce3cb53b86e43ebefc04709088556616b2055c214802a74",
+        "bytes": 10934
+      }
+    },
+    "historicalBundle": {
+      "sha256": "15e5142deebf8d242516877e61936ebe29e1dc0fc031ea756854aefb897763bf",
+      "bytes": 344
+    },
+    "active0107": {
+      "mapping.json": {
+        "sha256": "b8d25c0b9b49175432d2d0de7f20ef724a29b3aa273c7a06f0daae8cd729197f",
+        "bytes": 1188193
+      },
+      "data-inventory.md": {
+        "sha256": "aed785a01fd9dd272aa54bcd3b9bd66f7290f241dd3804a744c453d5724fabac",
+        "bytes": 36454
+      },
+      "tenant-bootstrap.md": {
+        "sha256": "26158a794bd11da378fccd1d2d451e50c5169cda2de2ba69acd349937742fd5c",
+        "bytes": 22211
+      },
+      "provider-state-manifest.json": {
+        "sha256": "ee97b4a380fc6bb132cbef8a3a06360b51cf4339e7736400c1491a6e84b219a1",
+        "bytes": 62441
+      }
+    },
+    "targetSnapshots": {
+      "prog/apps/api/drizzle/meta/0073_snapshot.json": {
+        "sha256": "f7e5f02281d7dfb3d05ce3127cdde467b768580a7229a74caf22802583079d96",
+        "bytes": 320824
+      },
+      "prog/apps/api/drizzle/meta/0107_snapshot.json": {
+        "sha256": "1568883f21634ac12af608cb3eab10a761e76f520a15db1da152ee575a2996d8",
+        "bytes": 477686
+      }
+    },
+    "protectedFileCount": 28,
+    "scopeReport": {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-090/compat-0073-20261212/logs/scoped-status.txt",
+      "sha256": "99cd9def60ff109e05187cb014b6956e1fa026cdedfd55ccdf9a282b2501bf34",
+      "bytes": 368
+    },
+    "reviewDiff": {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-090/compat-0073-20261212/logs/candidate.diff",
+      "sha256": "c902e59ef0cd67968cb1f6d22d9ccb922b3b9cf4feed4eed22df5c5d1bb756b5",
+      "bytes": 3680
+    },
+    "priorResult": {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-090-orca-20261212-ae621d4a1c2d.json",
+      "sha256": "ae621d4a1c2db231cca439cde77180702c897ecc69202aff521a91e6a66ba4ef",
+      "bytes": 63153
+    }
+  },
+  "acceptance": {
+    "historical0073FixtureDigests": {
+      "mapping.json": {
+        "sha256": "eeae697a83e89c13c9c3d94aeb29a432e95e92e8bd28f3178496f584c82360f4",
+        "bytes": 1025113
+      },
+      "data-inventory.md": {
+        "sha256": "338c6ba9bd00b3779e9f687b7eaa3724f72059acc15d2787c545fc71c2811393",
+        "bytes": 32880
+      },
+      "tenant-bootstrap.md": {
+        "sha256": "fa3ae165b521436e43a61ac3fe677acca6872c9466ba76a41efb09dab1654b06",
+        "bytes": 19416
+      },
+      "provider-state-manifest.json": {
+        "sha256": "6a898864a397cc978c1604fb1bfdbd48394e617f80a6d8e8c0d760c4156e1fa5",
+        "bytes": 28826
+      }
+    },
+    "backup": {
+      "executed": 31,
+      "passed": 31,
+      "A04": "passed"
+    },
+    "importMetadataGate": {
+      "control": {
+        "readyForImport": false,
+        "activationAllowed": false,
+        "status": "FAIL",
+        "diagnostics": [
+          {
+            "code": "snapshot_drift"
+          }
+        ]
+      },
+      "rejected": [
+        {
+          "field": "mapping",
+          "path": "migration/messagebox-v3/mapping.json",
+          "readyForImport": false,
+          "activationAllowed": false,
+          "status": "FAIL",
+          "diagnostics": [
+            {
+              "code": "mapping_drift"
+            }
+          ]
+        },
+        {
+          "field": "providerState",
+          "path": "migration/messagebox-v3/provider-state-manifest.json",
+          "readyForImport": false,
+          "activationAllowed": false,
+          "status": "FAIL",
+          "diagnostics": [
+            {
+              "code": "provider_manifest_drift"
+            }
+          ]
+        },
+        {
+          "field": "targetSchema",
+          "path": "apps/api/drizzle/meta/0107_snapshot.json",
+          "readyForImport": false,
+          "activationAllowed": false,
+          "status": "FAIL",
+          "diagnostics": [
+            {
+              "code": "target_schema_drift"
+            }
+          ]
+        }
+      ]
+    },
+    "closed": {
+      "readyForImport": false,
+      "activationAllowed": false
+    },
+    "historicalDryRun": {
+      "status": "BLOCKED",
+      "executed": 0,
+      "vitestExitCode": 1,
+      "makeAndSshExitCode": 2,
+      "missingInputs": [
+        {
+          "sourceReceipt": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-091-offline-snapshot-preflight-milestone-a-20261129.json",
+          "absentOnLocal": "prog/.cache/messagebox-v4/MB4-091/offline-snapshot-preflight-milestone-a-20261128"
+        },
+        {
+          "sourceReceipt": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-091-admitted-restore-runbook-and-capacity-20261129.json",
+          "absentOnLocal": "prog/.cache/messagebox-v4/MB4-091/admitted-restore-runbook-and-capacity-20261128"
+        },
+        {
+          "sourceReceipt": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-092-offline-dry-run-import-plan-20261129.json",
+          "absentOnLocal": "prog/.cache/messagebox-v4/MB4-092/offline-dry-run-import-plan-20261128"
+        },
+        {
+          "requiredBy": "prog/docker/verification/restore-rehearsal/restore-profile.sh",
+          "absentOnLocal": "prog/.cache/messagebox-v4/MB4-091/offline-snapshot-preflight-milestone-a-20261128/deliverables.sha256"
+        },
+        {
+          "requiredBy": "prog/docker/verification/restore-rehearsal/restore-profile.sh",
+          "absentOnLocal": "prog/.cache/messagebox-v4/MB4-091/admitted-restore-runbook-and-capacity-20261128/accepted-a/backup.spec.ts"
+        }
+      ],
+      "required": {
+        "MB4_FIXTURE": [
+          "admitted.json",
+          "graph.json"
+        ],
+        "MB4_ACCEPTED": [
+          "backup/manifest.json",
+          "backup/schema.sql",
+          "backup/files",
+          "dest-a",
+          "dest-b"
+        ]
+      },
+      "responsibleInputTasks": [
+        "MB4-091",
+        "MB4-092"
+      ]
+    }
+  },
+  "verification": {
+    "toolsImage": "sha256:6d00ca9c1018b4f1cc45e11bb27439472e62c9fba9682a8a3b2f931b21c9fb53",
+    "scripts": [
+      {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-090/compat-0073-20261212/verify-inputs.py",
+        "sha256": "033aa61dc2955880e593c0f5127de976248f059a1c5ae6e7845b45df9c6bf761",
+        "bytes": 4928
+      },
+      {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-090/compat-0073-20261212/run-tooling.sh",
+        "sha256": "2e00ae0f27ee12c86a65c8dec9c0837236fd8e6404ac51c75b4406cd69f21cf2",
+        "bytes": 4722
+      },
+      {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-090/compat-0073-20261212/record.py",
+        "sha256": "2747ccc117cb45552f983c9366d646c17e3374b839746a73fe8ce17e4ebb391e",
+        "bytes": 10159
+      }
+    ],
+    "commands": [
+      {
+        "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && python3 prog/.cache/messagebox-v4/MB4-090/compat-0073-20261212/verify-inputs.py before'",
+        "exitCode": 0,
+        "result": "Historical and active inputs verified before publication.",
+        "evidence": [
+          {
+            "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-090/compat-0073-20261212/logs/inputs-before.json",
+            "sha256": "66fbe258663f9195a669e30d139ffc1b45037b053d2e46c50aa093b3b83b35ed",
+            "bytes": 6870
+          }
+        ]
+      },
+      {
+        "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh prog/.cache/messagebox-v4/MB4-090/compat-0073-20261212/run-tooling.sh before'",
+        "exitCode": 2,
+        "result": "Initial run with the pre-revision runner stopped on Vitest's writable data directory.",
+        "evidence": [
+          {
+            "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-090/compat-0073-20261212/logs/before-tool-init.log",
+            "sha256": "93f4ba8737d51553b568561287beb96aca45a462045b8abfe434cba5c254fc14",
+            "bytes": 2765
+          },
+          {
+            "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-090/compat-0073-20261212/logs/initial-runner.sha256",
+            "sha256": "ff1301464acfe7e5510a117932acd41cee4027e3f93151bcad4872a5bf9df626",
+            "bytes": 136
+          }
+        ]
+      },
+      {
+        "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh prog/.cache/messagebox-v4/MB4-090/compat-0073-20261212/run-tooling.sh before'",
+        "exitCode": 2,
+        "result": "Pre-publication A04 failed on the exact active 0107 mapping digest.",
+        "evidence": [
+          {
+            "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-090/compat-0073-20261212/logs/before.log",
+            "sha256": "0135358dc7081a917fb278d63d66165d74500b145520b72f9de94b683af7a84f",
+            "bytes": 6498
+          },
+          {
+            "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-090/compat-0073-20261212/logs/before-vitest.json",
+            "sha256": "9aec3165ff65c4d2f3ca66f75a1c3bf13daf11f784a8063ba5fc493322a0d7cc",
+            "bytes": 10995
+          }
+        ]
+      },
+      {
+        "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh prog/.cache/messagebox-v4/MB4-090/compat-0073-20261212/run-tooling.sh format'",
+        "exitCode": 0,
+        "result": "Candidate spec bytes matched Prettier output.",
+        "evidence": [
+          {
+            "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-090/compat-0073-20261212/logs/candidate-format.log",
+            "sha256": "7de10e5d7511eaf53a377c2a3466505fa11a4f6fc490b769a8cfd21f09e17155",
+            "bytes": 1098
+          }
+        ]
+      },
+      {
+        "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && python3 prog/.cache/messagebox-v4/MB4-090/compat-0073-20261212/verify-inputs.py after'",
+        "exitCode": 0,
+        "result": "Six published files verified. Active 0107, protected paths and snapshot digests verified.",
+        "evidence": [
+          {
+            "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-090/compat-0073-20261212/logs/inputs-after.json",
+            "sha256": "393338b37bb295a7b989ac3648a7803ee35f6a80fb7f3ba2a4ddf19d8c890f3f",
+            "bytes": 7709
+          }
+        ]
+      },
+      {
+        "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && git -C prog diff --no-index --check -- .cache/messagebox-v4/MB4-090/compat-0073-20261212/original/backup.spec.ts migration/messagebox-v3/backup.spec.ts'",
+        "exitCode": 1,
+        "result": "No whitespace diagnostics; no-index reports differing files.",
+        "evidence": [
+          {
+            "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-090/compat-0073-20261212/logs/backup.spec.ts.diff-check.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        ]
+      },
+      {
+        "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && git -C prog diff --no-index --check -- .cache/messagebox-v4/MB4-090/compat-0073-20261212/original/import.spec.ts migration/messagebox-v3/import.spec.ts'",
+        "exitCode": 1,
+        "result": "No whitespace diagnostics; no-index reports differing files.",
+        "evidence": [
+          {
+            "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-090/compat-0073-20261212/logs/import.spec.ts.diff-check.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        ]
+      },
+      {
+        "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && git -C prog diff --check -- migration/messagebox-v3/backup.spec.ts migration/messagebox-v3/import.spec.ts migration/messagebox-v3/fixtures/inventory-0073/'",
+        "exitCode": 0,
+        "result": "Scoped Git whitespace check passed.",
+        "evidence": []
+      },
+      {
+        "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh prog/.cache/messagebox-v4/MB4-090/compat-0073-20261212/run-tooling.sh backup'",
+        "exitCode": 0,
+        "result": "All 31 scoped backup tests passed, including A04.",
+        "evidence": [
+          {
+            "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-090/compat-0073-20261212/logs/backup.log",
+            "sha256": "f7b900cabbf7d2eb920de2c90eaa9df6d5137ecc7a6bbec94457760e2aca72c3",
+            "bytes": 5396
+          },
+          {
+            "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-090/compat-0073-20261212/logs/backup-vitest.json",
+            "sha256": "d8e049bdd16d84d232bd34c83da9ec0337e743629d7ca8a3668a2c4c1ece6f6c",
+            "bytes": 10129
+          },
+          {
+            "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-090/compat-0073-20261212/logs/backup.exit",
+            "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+            "bytes": 2
+          }
+        ]
+      },
+      {
+        "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh prog/.cache/messagebox-v4/MB4-090/compat-0073-20261212/run-tooling.sh gate'",
+        "exitCode": 0,
+        "result": "Compiled importer rejected each active 0107 byte stream under 0073 pins; pinned metadata reached snapshot validation.",
+        "evidence": [
+          {
+            "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-090/compat-0073-20261212/logs/gate.log",
+            "sha256": "5c17fbbd8de50c25852ba712a004433c62dc09e1b33e6aadd1c4432baa8a1bfd",
+            "bytes": 1793
+          },
+          {
+            "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-090/compat-0073-20261212/logs/gate.exit",
+            "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+            "bytes": 2
+          }
+        ]
+      },
+      {
+        "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh prog/.cache/messagebox-v4/MB4-090/compat-0073-20261212/run-tooling.sh check'",
+        "exitCode": 0,
+        "result": "make check passed using the pinned tools image and this card's ESLint cache.",
+        "evidence": [
+          {
+            "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-090/compat-0073-20261212/logs/check.log",
+            "sha256": "9ce8d23c7f127582423f2732b25eb864c6ba67f6141f0669186b0991dc3ba999",
+            "bytes": 2934
+          },
+          {
+            "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-090/compat-0073-20261212/logs/check.exit",
+            "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+            "bytes": 2
+          }
+        ]
+      },
+      {
+        "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh prog/.cache/messagebox-v4/MB4-090/compat-0073-20261212/run-tooling.sh import'",
+        "exitCode": 2,
+        "result": "Admitted synthetic inputs absent; fail at suite load, zero historical tests.",
+        "evidence": [
+          {
+            "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-090/compat-0073-20261212/logs/import.log",
+            "sha256": "29916f62ccdec9c385da975baccfd302d6c577512332bcadcb06240338dbff9a",
+            "bytes": 2042
+          },
+          {
+            "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-090/compat-0073-20261212/logs/import-vitest.json",
+            "sha256": "dd0891815c671161e59b155716a31f89e04db72bde1a5c7f6e33db2aecb3575c",
+            "bytes": 712
+          },
+          {
+            "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-090/compat-0073-20261212/logs/import.exit",
+            "sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3",
+            "bytes": 2
+          }
+        ]
+      },
+      {
+        "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && test -d prog/.cache/messagebox-v4/MB4-092/offline-dry-run-import-plan-20261128'",
+        "exitCode": 1,
+        "result": "Historical dry-run evidence directory absent.",
+        "evidence": [
+          {
+            "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-090/compat-0073-20261212/logs/historical-inputs.json",
+            "sha256": "2f82caa8f2a3e084f24dcd17862bfb3c699d3825a32e1ab6b5f8e6d33c4c957c",
+            "bytes": 1274
+          }
+        ]
+      },
+      {
+        "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && test -f prog/.cache/messagebox-v4/MB4-091/offline-snapshot-preflight-milestone-a-20261128/deliverables.sha256'",
+        "exitCode": 1,
+        "result": "Restore runner's pinned manifest absent.",
+        "evidence": []
+      },
+      {
+        "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && test -d prog/.cache/messagebox-v4/MB4-091/admitted-restore-runbook-and-capacity-20261128/accepted-a'",
+        "exitCode": 1,
+        "result": "Restore runner's accepted-a directory absent.",
+        "evidence": []
+      }
+    ],
+    "replayCommands": [
+      "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && python3 prog/.cache/messagebox-v4/MB4-090/compat-0073-20261212/verify-inputs.py after'",
+      "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh prog/.cache/messagebox-v4/MB4-090/compat-0073-20261212/run-tooling.sh backup'",
+      "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh prog/.cache/messagebox-v4/MB4-090/compat-0073-20261212/run-tooling.sh gate'",
+      "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh prog/.cache/messagebox-v4/MB4-090/compat-0073-20261212/run-tooling.sh check'",
+      "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh prog/.cache/messagebox-v4/MB4-090/compat-0073-20261212/run-tooling.sh import'"
+    ]
+  },
+  "coordination": "Shared memory, registry, queue and dashboard are maintained by the coordinator.",
+  "receiptPath": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-090/compat-0073-20261212/receipt.json"
+}

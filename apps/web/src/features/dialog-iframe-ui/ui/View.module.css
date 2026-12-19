@@ -37,3 +37,63 @@
   outline: 2px solid var(--mb-focus);
   outline-offset: 2px;
 }
+
+.view [data-dialog-attachment] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-block: 0.5rem;
+}
+
+.view [data-dialog-attachment] :is(img, video, audio) {
+  max-inline-size: 100%;
+  max-block-size: 20rem;
+}
+
+.view :is(fieldset, select, input, textarea, button) {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  box-sizing: border-box;
+}
+
+.view :is(input, select, textarea, button):focus-visible {
+  outline: 2px solid var(--mb-focus);
+  outline-offset: 2px;
+}
+
+.view details {
+  margin-block: 0.75rem;
+  padding: 0.75rem;
+  background: var(--mb-surface);
+  border: 1px solid var(--mb-line);
+  border-radius: 0.5rem;
+}
+
+.view summary {
+  cursor: pointer;
+}
+
+.view [data-dialog-reply] {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0.75rem 0;
+  padding: 0.75rem;
+  border: 1px solid var(--mb-line);
+  border-radius: 0.5rem;
+}
+
+.view textarea {
+  display: block;
+  width: 100%;
+  padding: 0.5rem;
+  resize: vertical;
+  font: inherit;
+  color: var(--mb-text);
+  background: var(--mb-surface);
+}
+
+.view [data-dialog-reply] button {
+  min-block-size: 2.75rem;
+  min-inline-size: 2.75rem;
+}

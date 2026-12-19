@@ -57,6 +57,15 @@ const resultSchema = z.discriminatedUnion('kind', [
     cleanup: z.literal('not_required'),
   }),
   z.strictObject({
+    kind: z.literal('purge'),
+    boundaryId: z.uuid(),
+    subjectId: z.uuid(),
+    subjectVersion: z.int().nonnegative(),
+    dialogGeneration: z.int().nonnegative(),
+    sendReconciliationRequired: z.boolean(),
+    cleanup: z.enum(['not_required', 'pending']),
+  }),
+  z.strictObject({
     kind: z.literal('delivery_retry'),
     subjectId: z.uuid(),
     subjectVersion: z.int().nonnegative().max(Number.MAX_SAFE_INTEGER),

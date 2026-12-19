@@ -1,5 +1,9 @@
 import { Injectable } from '@nestjs/common';
-import { AccessFacade, SessionResourceAuthorityFacade } from '#modules/access';
+import {
+  AccessFacade,
+  SessionResourceAuthorityFacade,
+  type AccessContextRequest,
+} from '#modules/access';
 import type { TransactionScope } from '#platform/database/transaction-scope';
 import { matchDialogCommand } from '../domain/dialog-command.js';
 import type {
@@ -61,10 +65,10 @@ export class DialogSessionsOperation {
   ) {}
   async execute(
     scope: TransactionScope,
-    proof: unknown,
+    principal: AccessContextRequest,
     command: StagedSessionCommand,
   ): Promise<SessionCommandResponse> {
-    const context = await this.access.resolveCurrentContext(scope, { kind: 'local_cookie', proof });
+    const context = await this.access.resolveCurrentContext(scope, principal);
     const loaded = await this.sessions.load(scope, command.subjectId);
     if (loaded === null) throw new SessionResourceUnavailableError();
     if (
@@ -77,10 +81,10 @@ export class DialogSessionsOperation {
         ...command,
         expectedAssignmentVersion: command.expectedAssignmentVersion,
       });
-      return this.response(scope, proof, version, command.subjectId);
+      return this.response(scope, context, version, command.subjectId);
     }
     const version = await this.executeCurrent(scope, context, loaded, command);
-    return this.response(scope, proof, version, command.subjectId);
+    return this.response(scope, context, version, command.subjectId);
   }
   private async executeCurrent(
     scope: TransactionScope,
@@ -165,11 +169,10 @@ export class DialogSessionsOperation {
    */
   async archive(
     scope: TransactionScope,
-    proof: unknown,
+    context: object,
     request: SessionArchiveRequest,
   ): Promise<SessionTransition> {
     const command = Object.freeze({ ...request });
-    const context = await this.access.resolveCurrentContext(scope, { kind: 'local_cookie', proof });
     if ((await this.access.currentProjection(scope, context)).role !== 'tenant_admin')
       throw new SessionResourceUnavailableError();
     const loaded = await this.sessions.load(scope, command.subjectId);
@@ -192,11 +195,11 @@ export class DialogSessionsOperation {
 
   private async response(
     scope: TransactionScope,
-    proof: unknown,
+    context: object,
     version: number,
     subjectId: string,
   ): Promise<SessionCommandResponse> {
-    const current = await this.states.findCurrent(scope, proof, subjectId);
+    const current = await this.states.findInContext(scope, context, subjectId);
     if (current === null) throw new SessionResourceUnavailableError();
     return Object.freeze({
       outcome: Object.freeze({ subjectId, version }),

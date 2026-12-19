@@ -274,7 +274,7 @@ export class PostgresAttachmentAvailability extends AttachmentAvailabilityFacade
       jobId: row.jobId,
       state: row.availabilityState,
       provenance,
-      retryAt: row.retryAt === null ? null : new Date(row.retryAt).toISOString(),
+      retryAt: row.retryAt === null ? null : attachmentTimestamp(row.retryAt),
       bytes: row.storedBytes,
       sha256: row.storedSha256,
     });

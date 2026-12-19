@@ -37,9 +37,12 @@ export type {
   TransferState,
   TransferResponse,
   ConsentResponse,
+  CallPeerRequest,
+  DirectCallPeer,
 } from './application/dialog-transfer.js';
 export type { ChannelSelection, ConsentReference } from './domain/dialog-transfer.js';
 
+export { ContactBindingTargets } from './application/contact-binding-targets.js';
 export { ContactBindingFacade } from './application/contact-binding.js';
 export type {
   ContactBindingCommand,
@@ -58,6 +61,7 @@ export {
   type ProviderReadObservation,
 } from './application/provider-receipts.js';
 
+export { dialogVoiceCredentialBinding } from './application/private-delivery-credentials.js';
 export { OutgoingCommandUseCase } from './application/outgoing-command.js';
 export {
   OutgoingPayloadParticipant,
@@ -82,6 +86,20 @@ export {
   type DeliveryReceiptResult,
 } from './application/delivery-recovery.facade.js';
 
+export { RealtimeControl } from './application/realtime.js';
+export type {
+  CabinetConnectionTicket,
+  CabinetTicketIssuer,
+} from './application/cabinet-realtime-subscriptions.js';
+export {
+  CentrifugoCapabilities,
+  issueRealtimeCapability,
+} from './infrastructure/centrifugo-capabilities.js';
+export {
+  RealtimeAccessDeniedError,
+  RealtimeBrokerUnavailableError,
+  type RealtimeControlGrant,
+} from './domain/realtime.js';
 export { MessageResourceReferencesFacade } from './application/message-resource-references.facade.js';
 export type {
   MessageResourceTarget,
@@ -105,3 +123,16 @@ export {
   type RealtimeWorkerConsumer,
   type RealtimeWorkerGrant,
 } from './application/realtime-worker-source.js';
+export {
+  RichContentPeerFacade,
+  type RichContentPeerTarget,
+  type RichContentPeer,
+} from './application/rich-content-peer.facade.js';
+
+export { maintenanceMessages } from './infrastructure/messagebox-maintenance-adapter.js';
+export type {
+  MaintenanceMessages,
+  MaintenanceMessage,
+  LegacyRoute,
+  LegacySelection,
+} from './application/messagebox-maintenance.js';

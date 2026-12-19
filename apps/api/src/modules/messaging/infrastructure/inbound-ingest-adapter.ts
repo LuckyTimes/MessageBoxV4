@@ -6,14 +6,15 @@ import type { InboundBatchView, InboundOrigin } from '#modules/connections';
 import {
   InboundIngestRepository,
   type InboundClaim,
+  type RecoverySource,
   type InboundWork,
   type InboundTarget,
 } from '../application/inbound-ingest.repository.js';
 import { InboundIdentityConflictError } from '../domain/inbound-ingest.js';
 import { InboundStore } from './inbound-store.js';
-import { InboundEvents, ignored } from './inbound-event-adapter.js';
+import { InboundEvents } from './inbound-event-adapter.js';
 import { InboundTargets } from './inbound-target-adapter.js';
-import { sameInbound, sameInboundSource } from './inbound-identity.js';
+import { sameInbound, sameInboundSource, ignored } from './inbound-identity.js';
 import { InboundCommittedInbox } from './inbound-committed-inbox.js';
 import { inboundStreams } from './persistence/inbound-ingest.table.js';
 function streamPredicate(scope: TransactionScope, accountId: string) {
@@ -93,7 +94,9 @@ export class PostgresInboundIngest extends InboundIngestRepository {
       claimId,
       revision,
       leaseExpiresAt,
-      cursor: row.checkpointCursor,
+      cursor: row.creationReplay ? row.creationReplay.cursor : row.checkpointCursor,
+      checkpoint: row.checkpointCursor,
+      replay: row.creationReplay?.eventIds ?? null,
     };
   }
   private async current(
@@ -124,7 +127,7 @@ export class PostgresInboundIngest extends InboundIngestRepository {
       revision: claim.revision,
       lease: Date.parse(claim.leaseExpiresAt),
       origin: view.origin,
-      cursor: committed ? view.page.next_cursor : claim.cursor,
+      cursor: committed ? view.page.next_cursor : claim.checkpoint,
     };
     if (!sameInbound(actual, expected) || Date.parse(row.leaseExpiresAt) <= Date.now())
       throw new InboundIdentityConflictError();
@@ -142,15 +145,17 @@ export class PostgresInboundIngest extends InboundIngestRepository {
     scope: TransactionScope,
     view: InboundBatchView,
     claim: InboundClaim,
+    source: RecoverySource,
   ): Promise<InboundWork> {
     await this.current(scope, view, claim, false);
+    const recovery = await this.committed.recovery(scope, view, claim, source);
     const targets: InboundTarget[] = [];
     for (const e of view.page.items) {
       const message = e.kind === 'message' ? e : null;
       if (message && !ignored(e, view.origin))
         targets.push(await this.targets.plan(scope, view.origin, message.payload));
     }
-    const locks: LockKey[] = targets.flatMap((t) => [
+    const locks: LockKey[] = [...targets, ...(recovery?.targets ?? [])].flatMap((t) => [
       {
         rank: 30,
         namespace: 'messaging-subject',
@@ -166,11 +171,14 @@ export class PostgresInboundIngest extends InboundIngestRepository {
         mode: 'exclusive',
       },
     ]);
+    const events = await this.events.plan(scope, view);
     return Object.freeze({
       view,
+      storyAuthors: events.storyAuthors,
       claim,
       targets: Object.freeze(targets),
-      locks: Object.freeze([...locks, ...(await this.events.locks(scope, view))]),
+      ...(recovery && { recovery }),
+      locks: Object.freeze([...locks, ...events.locks]),
     });
   }
   async persist(
@@ -179,6 +187,7 @@ export class PostgresInboundIngest extends InboundIngestRepository {
     check: () => Promise<void>,
   ): Promise<void> {
     await this.current(scope, work.view, work.claim, false);
+    await this.committed.verifyRecovery(scope, work, check);
     await check();
     for (const e of work.view.page.items) {
       await this.events.persist(scope, work, e, check);
@@ -188,6 +197,7 @@ export class PostgresInboundIngest extends InboundIngestRepository {
       .connection(scope, work.view.origin.accountId)
       .update(inboundStreams)
       .set({
+        creationReplay: replayAfterCommit(work),
         checkpointCursor: work.view.page.next_cursor,
         batchFingerprint: work.view.fingerprint,
       })
@@ -203,12 +213,15 @@ export class PostgresInboundIngest extends InboundIngestRepository {
     if (changed.length !== 1) throw new InboundIdentityConflictError();
     await check();
   }
-  async release(scope: TransactionScope, work: InboundWork): Promise<void> {
+  async release(scope: TransactionScope, work: InboundWork, acknowledged: boolean): Promise<void> {
     await this.current(scope, work.view, work.claim, true);
     await this.store
       .connection(scope, work.view.origin.accountId)
       .update(inboundStreams)
-      .set({ leaseExpiresAt: new Date(0).toISOString() })
+      .set({
+        leaseExpiresAt: new Date(0).toISOString(),
+        ...(acknowledged && { creationReplay: null }),
+      })
       .where(
         and(
           streamPredicate(scope, work.view.origin.accountId),
@@ -236,4 +249,15 @@ export class PostgresInboundIngest extends InboundIngestRepository {
       rows,
     };
   }
+}
+
+function replayAfterCommit(work: InboundWork) {
+  if (work.creations?.size)
+    return {
+      cursor: work.claim.cursor,
+      eventIds: work.view.page.items.map((event) => event.event_id),
+    };
+  if (work.recovery && work.view.page.items.length === 0)
+    return { cursor: null, eventIds: work.recovery.eventIds };
+  return null;
 }

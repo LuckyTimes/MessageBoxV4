@@ -1,4 +1,6 @@
+import { DrizzleCallHistory } from './persistence/drizzle-call-history.repository.js';
 import { InboundReceipts } from './inbound-receipt-adapter.js';
+import { InboundStories } from './inbound-stories.js';
 import { Injectable } from '@nestjs/common';
 import { and, eq, sql } from 'drizzle-orm';
 import type { NativeInboundEnvelope, InboundOrigin } from '#modules/connections';
@@ -8,23 +10,26 @@ import { conversations } from './persistence/conversations.table.js';
 import { subjects } from './persistence/subjects.table.js';
 import { messages } from './persistence/messages.table.js';
 import { inboundInbox } from './persistence/inbound-ingest.table.js';
+import { recordAccountHistory } from './account-history-diagnostics.js';
 @Injectable()
 export class InboundEventEffects {
   constructor(
     private readonly store: InboundStore,
     private readonly receipts: InboundReceipts,
+    readonly stories: InboundStories,
+    readonly calls: DrizzleCallHistory,
   ) {}
   private peer(e: NativeInboundEnvelope): string | null {
     switch (e.kind) {
       case 'status':
       case 'conversation':
+      case 'call':
       case 'read_receipt':
         return e.payload.external_conversation_id;
       case 'message':
       case 'account':
       case 'history':
       case 'contact_story':
-      case 'call':
         return null;
     }
   }
@@ -77,13 +82,22 @@ export class InboundEventEffects {
     }
     return result;
   }
-  async locks(
+  async plan(
     scope: TransactionScope,
     origin: InboundOrigin,
     events: readonly NativeInboundEnvelope[],
-  ): Promise<LockPlan> {
+  ): Promise<Readonly<{ locks: LockPlan; storyAuthors: ReadonlyMap<string, string> }>> {
     const locks: LockKey[] = [];
+    const storyAuthors = new Map<string, string>();
     for (const e of events) {
+      if (e.kind === 'contact_story') {
+        const planned = await this.stories.plan(scope, origin, e);
+        if (planned) {
+          storyAuthors.set(e.event_id, planned.authorId);
+          locks.push(...planned.locks);
+        }
+        continue;
+      }
       const peer = this.peer(e);
       if (peer === null) continue;
       locks.push(...(await this.peerLocks(scope, origin, peer, e)));
@@ -96,7 +110,7 @@ export class InboundEventEffects {
           mode: 'exclusive',
         });
     }
-    return locks;
+    return { locks, storyAuthors };
   }
   async reconcile(
     scope: TransactionScope,
@@ -137,9 +151,11 @@ export class InboundEventEffects {
       case 'read_receipt':
         await this.receipts.observe(scope, origin, e, check);
         return;
+      case 'history':
+        await recordAccountHistory(this.store.connection(scope, origin.accountId), origin, e);
+        return;
       case 'message':
       case 'account':
-      case 'history':
       case 'contact_story':
       case 'call':
         return;

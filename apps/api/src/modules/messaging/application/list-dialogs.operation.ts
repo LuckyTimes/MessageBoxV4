@@ -1,4 +1,6 @@
 import { Injectable } from '@nestjs/common';
+import type { CabinetState } from '#modules/integrations';
+import { workspaceRead } from './private-delivery-credentials.js';
 import { AccessFacade, AccessReadFacade, GroupsCatalogFacade } from '#modules/access';
 import type { TransactionScope } from '#platform/database/transaction-scope';
 import {
@@ -7,6 +9,20 @@ import {
   type DialogListQuery,
   type DialogListRead,
 } from './dialog-list.js';
+
+function cabinetCursorScope(session: CabinetState): string {
+  return JSON.stringify([
+    'full_iframe',
+    session.integrationId,
+    session.integrationRevision,
+    session.mappingId,
+    session.mappingRevision,
+    session.lineageId,
+    session.lineageGeneration,
+    session.id,
+    session.local.role,
+  ]);
+}
 
 @Injectable()
 export class ListDialogsOperation {
@@ -19,10 +35,12 @@ export class ListDialogsOperation {
 
   async execute(
     scope: TransactionScope,
-    proof: unknown,
+    credential: unknown,
     query: DialogListQuery,
-  ): Promise<DialogListRead> {
-    const context = await this.access.resolveCurrentContext(scope, { kind: 'local_cookie', proof });
+  ): Promise<DialogListRead & { readonly cursorScope: string | null }> {
+    const read = workspaceRead(credential);
+    const { kind, proof } = read;
+    const context = await this.access.resolveCurrentContext(scope, { kind, proof });
     const plan = await this.reads.create(scope, context);
     if (query.groupIds.length > 0) {
       const { isTenantAdmin } = await this.reads.revalidate(scope, plan);
@@ -30,7 +48,9 @@ export class ListDialogsOperation {
     }
     const snapshot = await this.dialogs.snapshot(scope, plan, query);
     const authority = await this.reads.revalidate(scope, plan);
-    return Object.freeze({ snapshot, plan, authority });
+    const cursorScope =
+      read.kind === 'full_iframe' ? cabinetCursorScope(await read.current(scope)) : null;
+    return Object.freeze({ snapshot, plan, authority, cursorScope });
   }
 
   async revalidate(scope: TransactionScope, plan: unknown): Promise<void> {

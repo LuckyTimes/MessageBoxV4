@@ -1,18 +1,32 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
-import { BadRequestException, Controller, Get, Head, Param, Query, Req, Res } from '@nestjs/common';
+import {
+  BadRequestException,
+  Controller,
+  Get,
+  Head,
+  Injectable,
+  Param,
+  Query,
+  Req,
+  Res,
+} from '@nestjs/common';
 import {
   MediaDeliveryParams,
   MediaDeliveryQuery,
   MediaDeliveryRangeError,
   MediaDeliveryStateResponse,
 } from '@app/contracts';
-import { sendMediaDelivery } from '#modules/media-entrypoints';
-import { DialogAttachmentDelivery } from '../application/dialog-attachment-delivery.js';
+import { sendMediaDelivery, type CabinetMediaDeliveryHttp } from '#modules/media-entrypoints';
+import { CabinetBrowserPolicy } from '../application/cabinet-browser-policy.js';
+import {
+  IframeAttachmentDelivery,
+  type IframeMediaTarget,
+} from '../application/dialog-attachment-delivery.js';
 
 const attachment = 'attachments/:attachmentId';
 const content = attachment + '/content';
 
-function readInput(request: IncomingMessage, id: unknown, query: unknown) {
+function dialogTarget(request: IncomingMessage, id: unknown, query: unknown): IframeMediaTarget {
   const attachmentId = MediaDeliveryParams.shape.attachmentId.safeParse(id);
   const input = MediaDeliveryQuery.safeParse(query);
   const entries = [...new URL(request.url ?? '/', 'http://media.invalid').searchParams.keys()];
@@ -27,8 +41,9 @@ function readInput(request: IncomingMessage, id: unknown, query: unknown) {
     throw new BadRequestException();
   return {
     attachmentId: attachmentId.data.toLowerCase(),
-    query: input.data,
-    headers: dialogHeaders(request),
+    subjectId: null,
+    expectedGeneration: input.data.dialog_generation,
+    messageId: input.data.message_id?.toLowerCase() ?? null,
   };
 }
 
@@ -65,18 +80,20 @@ async function untilClosed(response: ServerResponse, work: (signal: AbortSignal)
   }
 }
 
-@Controller({ path: 'dialog-embed', version: '1' })
-export class DialogAttachmentDeliveryController {
-  constructor(private readonly delivery: DialogAttachmentDelivery) {}
+@Injectable()
+export class IframeAttachmentHttp implements CabinetMediaDeliveryHttp {
+  constructor(
+    private readonly delivery: IframeAttachmentDelivery,
+    private readonly browser: CabinetBrowserPolicy,
+  ) {}
 
-  @Get(attachment)
   async describe(
-    @Req() request: IncomingMessage,
-    @Res() response: ServerResponse,
-    @Param('attachmentId') id: unknown,
-    @Query() query: unknown,
+    request: IncomingMessage,
+    response: ServerResponse,
+    target: IframeMediaTarget,
   ): Promise<void> {
-    const input = readInput(request, id, query);
+    if (target.subjectId !== null) this.browser.requireAttachmentRead(request);
+    const input = { target, headers: dialogHeaders(request) };
     await untilClosed(response, (signal) =>
       this.delivery.describe({ ...input, signal }, (state) => {
         response.setHeader('Content-Type', 'application/json');
@@ -85,24 +102,13 @@ export class DialogAttachmentDeliveryController {
     );
   }
 
-  @Head(content)
-  async head(
-    @Req() request: IncomingMessage,
-    @Res() response: ServerResponse,
-    @Param('attachmentId') id: unknown,
-    @Query() query: unknown,
-  ): Promise<void> {
-    return this.content(request, response, id, query);
-  }
-
-  @Get(content)
   async content(
-    @Req() request: IncomingMessage,
-    @Res() response: ServerResponse,
-    @Param('attachmentId') id: unknown,
-    @Query() query: unknown,
+    request: IncomingMessage,
+    response: ServerResponse,
+    target: IframeMediaTarget,
   ): Promise<void> {
-    const input = readInput(request, id, query);
+    if (target.subjectId !== null) this.browser.requireAttachmentRead(request);
+    const input = { target, headers: dialogHeaders(request) };
     const head = request.method === 'HEAD';
     await untilClosed(response, (signal) =>
       this.delivery.content(
@@ -127,5 +133,40 @@ export class DialogAttachmentDeliveryController {
         },
       ),
     );
+  }
+}
+
+@Controller({ path: 'dialog-embed', version: '1' })
+export class DialogAttachmentDeliveryController {
+  constructor(private readonly delivery: IframeAttachmentHttp) {}
+
+  @Get(attachment)
+  async describe(
+    @Req() request: IncomingMessage,
+    @Res() response: ServerResponse,
+    @Param('attachmentId') id: unknown,
+    @Query() query: unknown,
+  ): Promise<void> {
+    return this.delivery.describe(request, response, dialogTarget(request, id, query));
+  }
+
+  @Head(content)
+  async head(
+    @Req() request: IncomingMessage,
+    @Res() response: ServerResponse,
+    @Param('attachmentId') id: unknown,
+    @Query() query: unknown,
+  ): Promise<void> {
+    return this.content(request, response, id, query);
+  }
+
+  @Get(content)
+  async content(
+    @Req() request: IncomingMessage,
+    @Res() response: ServerResponse,
+    @Param('attachmentId') id: unknown,
+    @Query() query: unknown,
+  ): Promise<void> {
+    return this.delivery.content(request, response, dialogTarget(request, id, query));
   }
 }

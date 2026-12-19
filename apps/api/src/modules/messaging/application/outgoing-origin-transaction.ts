@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { LocalOriginalSessionFacade } from '#modules/identity';
+import { DeliverySessionOrigin } from '#modules/access';
 import { TransactionRunner } from '#platform/database/transaction-runner';
 import type { TransactionScope } from '#platform/database/transaction-scope';
 import {
@@ -13,7 +13,7 @@ import {
 export class OutgoingOriginTransaction {
   constructor(
     private readonly transactions: TransactionRunner,
-    private readonly originals: LocalOriginalSessionFacade,
+    private readonly originals: DeliverySessionOrigin,
   ) {}
   run<T>(
     proof: unknown,

@@ -1,4 +1,5 @@
-import { Injectable } from '@nestjs/common';
+import { DialogAccessRegistration } from '#modules/integrations';
+import { Injectable, type OnModuleInit } from '@nestjs/common';
 import type { TransactionScope } from '#platform/database/transaction-scope';
 import { AccessContextUnavailableError } from '../application/access-policy.js';
 import {
@@ -23,12 +24,19 @@ interface Continuation {
 @Injectable()
 export class CurrentIntegrationRevocation
   extends IntegrationRevocationFacade
-  implements IntegrationRevocationRegistration
+  implements IntegrationRevocationRegistration, OnModuleInit
 {
   private producer: IntegrationRevocationProducer | undefined;
   private readonly continuations = new WeakMap<object, Continuation>();
-  constructor(private readonly authority: IntegrationRevocationAuthority) {
+  constructor(
+    private readonly authority: IntegrationRevocationAuthority,
+    private readonly dialogs?: DialogAccessRegistration,
+  ) {
     super();
+  }
+  onModuleInit(): void {
+    if (!this.dialogs) throw new RevocationDeniedError();
+    this.dialogs.register(this.authority);
   }
   registerProducer(producer: IntegrationRevocationProducer): void {
     if (this.producer) throw new RevocationDeniedError();

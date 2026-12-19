@@ -11,7 +11,7 @@ import {
   Query,
   Req,
 } from '@nestjs/common';
-import { LocalCookieAuthenticationFacade } from '#modules/identity';
+import { actionHeaders, DialogActionCredentials } from '../application/private-delivery-credentials.js';
 import {
   DialogTransferFacade,
   ConfirmChannelConsentFacade,
@@ -20,7 +20,6 @@ import {
 import {
   transferTarget,
   assertTransferGetPayload,
-  transferHeaders,
   transferCommand,
   consentCommand,
   transferStateJson,
@@ -31,8 +30,8 @@ import {
 @Controller({ path: 'subjects/:id', version: '1' })
 export class DialogTransferController {
   constructor(
-    @Inject(LocalCookieAuthenticationFacade)
-    private readonly authentication: LocalCookieAuthenticationFacade,
+    @Inject(DialogActionCredentials)
+    private readonly authentication: DialogActionCredentials,
     @Inject(DialogTransferFacade) private readonly transfers: DialogTransferFacade,
     @Inject(ConfirmChannelConsentFacade) private readonly consents: ConfirmChannelConsentFacade,
     @Inject(TransferStateFacade) private readonly states: TransferStateFacade,
@@ -47,10 +46,7 @@ export class DialogTransferController {
   ): Promise<string> {
     const id = transferTarget(params, query);
     assertTransferGetPayload(request);
-    const proof = await this.authentication.verify({
-      cookie: request.headers.cookie,
-      authorization: request.headers.authorization,
-    });
+    const proof = await this.authentication.verifyWorkspace(request);
     return transferStateJson(await this.states.execute(proof, id));
   }
   @Post('transfers')
@@ -65,7 +61,7 @@ export class DialogTransferController {
   ): Promise<string> {
     const id = transferTarget(params, query);
     return transferResultJson(
-      await this.transfers.execute(transferHeaders(request), transferCommand(id, body)),
+      await this.transfers.execute(actionHeaders(request), transferCommand(id, body)),
     );
   }
   @Post('channel-consents')
@@ -80,7 +76,7 @@ export class DialogTransferController {
   ): Promise<string> {
     const id = transferTarget(params, query);
     return consentResultJson(
-      await this.consents.execute(transferHeaders(request), consentCommand(id, body)),
+      await this.consents.execute(actionHeaders(request), consentCommand(id, body)),
     );
   }
 }

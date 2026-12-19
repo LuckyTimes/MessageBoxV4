@@ -8,6 +8,11 @@ import type { TransactionScope } from '#platform/database/transaction-scope';
 import { AttachmentAuthority, type AttachmentAuthorization } from './attachment-authority.js';
 import { attachmentOwner } from './attachment-planning.js';
 import type { VoiceDurableInput } from './voice-recording-durable.js';
+import type { VoiceStageRequest } from './voice-recording-stages.js';
+
+export type VoiceDialogAuthorization = (
+  scope: TransactionScope,
+) => Promise<AttachmentAuthorization>;
 
 export function voiceAuthBinding(cookie: unknown): string {
   if (typeof cookie !== 'string') throw new VoiceRecordingError('unavailable');
@@ -30,18 +35,19 @@ export class VoicePreparationAuthority {
     scope: TransactionScope,
     proof: unknown,
     input: VoiceDurableInput,
+    authorizeDialog?: VoiceDialogAuthorization,
   ): Promise<readonly string[]> {
-    const authorization = await this.attachments.authorize(scope, proof, input.command);
+    const authorization = await this.attachment(scope, proof, input, authorizeDialog);
     return (await this.attachments.revalidate(scope, authorization)).permission.resource
       .conversationAccountIds;
   }
   async authorize(
     scope: TransactionScope,
     proof: unknown,
-    request: Readonly<{ input: VoiceDurableInput; authBindingHash: string }>,
+    request: VoiceStageRequest,
   ): Promise<AuthorizedVoicePreparation> {
     const input = request.input;
-    const authorization = await this.attachments.authorize(scope, proof, input.command);
+    const authorization = await this.attachment(scope, proof, input, request.authorizeDialog);
     const checked = await this.attachments.revalidate(scope, authorization);
     const accountIds = checked.permission.resource.conversationAccountIds;
     const state = await this.routes.executeInScope(scope, authorization.context, {
@@ -59,7 +65,8 @@ export class VoicePreparationAuthority {
     if (!account || account.archived || !account.enabled)
       throw new VoiceRecordingError('unavailable');
     const facts = await this.reads.revalidate(scope, authorization.plan);
-    await this.attachments.revalidate(scope, authorization);
+    // A scoped stage revalidates the same resource and read plan with its integration grant before commit.
+    if (!request.authorizeDialog) await this.attachments.revalidate(scope, authorization);
     return {
       authorization,
       context: {
@@ -84,5 +91,15 @@ export class VoicePreparationAuthority {
           .digest('hex'),
       },
     };
+  }
+  private attachment(
+    scope: TransactionScope,
+    proof: unknown,
+    input: VoiceDurableInput,
+    authorizeDialog?: VoiceDialogAuthorization,
+  ) {
+    return authorizeDialog
+      ? authorizeDialog(scope)
+      : this.attachments.authorize(scope, proof, input.command);
   }
 }

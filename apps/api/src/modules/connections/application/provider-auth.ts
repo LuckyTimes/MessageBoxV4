@@ -153,7 +153,7 @@ export class ProviderAuthUseCase {
         throw new ProviderAuthUnavailableError();
       this.requireAccountRevision(authority, state, request.command);
       if (!request.command) return { authority, state, noEffect: true, previousPhase: state.phase };
-      requireAuthCommand(state, request.command);
+      requireAuthCommand(state, request.command, authority.account.provider);
       if (state.phase === 'connected' && request.command.action === 'start')
         return { authority, state, noEffect: true, previousPhase: state.phase };
       const claimed = this.claim(authority, state, request.command);

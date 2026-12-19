@@ -67,15 +67,18 @@ import { AccountLifecycleFacade } from './application/account-lifecycle.js';
 import { PostgresAccountLifecycle } from './infrastructure/persistence/account-lifecycle.adapter.js';
 import { ConnectionsModule } from '#modules/connections';
 import { HistoryFacade } from './application/history.js';
+import { RichContentPeerFacade } from './application/rich-content-peer.facade.js';
+import { PostgresRichContentPeer } from './infrastructure/persistence/rich-content-peer.query.js';
 import { historyProviders } from './history.providers.js';
 import { HistoryController } from './presentation/history.controller.js';
-import { deletionPreviewProviders } from './infrastructure/dialog-delete-adapter.js';
+import { dialogPurgeProviders } from './dialog-purge.providers.js';
 import { DialogDeletionPreviewController } from './presentation/dialog-delete.controller.js';
 import { ContactBindingFacade, ContactBindingRepository } from './application/contact-binding.js';
 import { ContactBindingUseCase } from './application/contact-binding-use-case.js';
 import { ContactBindingOperation } from './application/contact-binding-operation.js';
 import { ContactBindingTransaction } from './application/contact-binding-transaction.js';
 import { ContactBindingPolicy } from './application/contact-binding-policy.js';
+import { ContactBindingTargets } from './application/contact-binding-targets.js';
 import { ContactBindingContacts } from './application/contact-binding-contacts.js';
 import { PostgresContactBinding } from './infrastructure/contact-binding-adapter.js';
 import { ContactBindingController } from './presentation/contact-binding.controller.js';
@@ -136,6 +139,9 @@ import { Module, type MiddlewareConsumer, type NestModule } from '@nestjs/common
 import { ConfigModule } from '#platform/config/config.module';
 import { DatabaseModule } from '#platform/database/database.module';
 import { IdentityModule } from '#modules/identity';
+import { IntegrationsModule } from '#modules/integrations';
+import { PrivateDeliveryCredentials } from './application/private-delivery-credentials.js';
+import { OutgoingRequestAccess } from './application/outgoing-command-policy.js';
 import { AccessModule } from '#modules/access';
 import { ContactRepository } from './application/contact.repository.js';
 import { CreateContactOperation } from './application/create-contact.operation.js';
@@ -144,12 +150,14 @@ import { DrizzleContactRepository } from './infrastructure/persistence/drizzle-c
 import { conversationResolveProviders } from './infrastructure/conversation-resolve-adapter.js';
 import { ConversationResolveController } from './presentation/conversation-resolve.controller.js';
 import * as Realtime from './realtime-control.providers.js';
+import { RealtimeControl } from './application/realtime.js';
 @Module({
   imports: [
     ConfigModule,
     DatabaseModule,
     IdentityModule,
     AccessModule,
+    IntegrationsModule,
     AuditModule,
     MediaModule,
     ConnectionsModule,
@@ -171,7 +179,9 @@ import * as Realtime from './realtime-control.providers.js';
     Realtime.RealtimeControlController,
   ],
   exports: [
+    RichContentPeerFacade,
     ...Realtime.realtimeControlExports,
+    RealtimeControl,
     OutboundWorker,
     InboundRuntimeRegistrationFacade,
     InboundRuntimeFacade,
@@ -182,6 +192,7 @@ import * as Realtime from './realtime-control.providers.js';
     AccountLifecycleFacade,
     HistoryFacade,
     ContactBindingFacade,
+    ContactBindingTargets,
     DialogTransferFacade,
     ConfirmChannelConsentFacade,
     TransferStateFacade,
@@ -192,6 +203,9 @@ import * as Realtime from './realtime-control.providers.js';
     ...SessionReads.sessionReadExports,
   ],
   providers: [
+    PrivateDeliveryCredentials,
+    OutgoingRequestAccess,
+    { provide: RichContentPeerFacade, useClass: PostgresRichContentPeer },
     ...inboundIngestProviders,
     ...Realtime.realtimeControlProviders,
     ...conversationResolveProviders,
@@ -235,13 +249,14 @@ import * as Realtime from './realtime-control.providers.js';
     { provide: MessageReadRepository, useClass: DrizzleMessageReadRepository },
     { provide: AccountLifecycleFacade, useClass: PostgresAccountLifecycle },
     ...historyProviders,
-    ...deletionPreviewProviders,
+    ...dialogPurgeProviders,
     { provide: ContactBindingFacade, useClass: ContactBindingUseCase },
     { provide: ContactBindingRepository, useClass: PostgresContactBinding },
     ContactBindingOperation,
     ContactBindingTransaction,
     ContactBindingPolicy,
     ContactBindingContacts,
+    ContactBindingTargets,
     { provide: DialogTransferFacade, useClass: TransferDialogUseCase },
     { provide: ConfirmChannelConsentFacade, useClass: ConfirmChannelConsentUseCase },
     { provide: TransferStateFacade, useClass: GetTransferStateUseCase },

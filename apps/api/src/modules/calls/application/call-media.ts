@@ -14,6 +14,7 @@ import {
   sameCallMediaTarget,
   sameCallMediaBinding,
   type CallMediaLease,
+  type CurrentCallMedia,
   type CallMediaTransport,
   type CallMediaTransportLease,
   type CallMediaLeaseCredential,
@@ -132,17 +133,21 @@ export class CallMedia {
   renewIngress(
     access: CallMediaAccess,
     expectedRevision: number,
-    ready: (target: CallMediaTarget) => CallMediaTransportLease | null,
+    ready: (
+      scope: TransactionScope,
+      current: CurrentCallMedia,
+    ) => Promise<CallMediaTransportLease | null>,
     confirm: CallMediaLeaseConfirmation,
   ): Promise<CallMediaTransportLease> {
     return this.fences.authorized(
       access,
       async (scope, current) => {
         this.requireRevision(current.call.revision, expectedRevision, true);
-        const lease = ready(current.target);
+        const previous = await this.read(scope, current.target);
+        if (previous?.kind === 'closed') throw new CallDeniedError();
+        const lease = await ready(scope, current);
         if (lease === null || !sameCallMediaTarget(current.target, lease.target))
           throw new CallDeniedError();
-        const previous = await this.read(scope, current.target);
         const change = stageCallMediaLease(
           current,
           previous,

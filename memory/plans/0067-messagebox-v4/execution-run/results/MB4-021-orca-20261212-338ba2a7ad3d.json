@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 3,
+  "task": "MB4-021",
+  "taskId": "MB4-021",
+  "status": "DONE",
+  "taskDone": true,
+  "stageDone": true,
+  "statusScope": "Весь разрешённый объём MB4-021 по заданию от 12 декабря. Адресный выбор, разбор отчётов, сверка входов, саморевью, применение и передача. Исполнение сценариев отложено по owner-front-code и owner-fast-minimal.",
+  "wholeCard": {"status":"DONE","taskDone":true,"statusScope":"Разрешённая разработка и разбор материалов","allExecutableCriteriaPassed":false,"productReadiness":"UNVERIFIED","live":"NOT_RUN"},
+  "appliedAt": "2026-12-12T19:31:45Z",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "shell": "/bin/sh",
+  "login": false,
+  "gitHead": "650b7b3c1634d75040f141d16178dd0c9e25e6ac",
+  "artifactRoot": "prog/.cache/messagebox-v4/MB4-021/static-selection-20261212",
+  "taskSha256": "6fbfc8512f6cf185ad891f83b26bd5164066fd16c2250b147e3fdabf70da62bd",
+  "admission": "prog/memory/plans/0067-messagebox-v4/execution-run/admissions/MB4-021-static-selection-20261212.json",
+  "admissionSha256": "0a8e104199d358424f4eed4b4dc5e590c0ae8324ef6efe0886adaee812603908",
+  "inputs": {
+    "inputs.sha256": "3bab4b589ca0e463f4753311685f00c723fb1d88e7856f99e4dfdb2a424d8ff2",
+    "current.sha256": "507dde454a87c3e19f7518c1d94c225677fac0ba65b20a548693882129bd779c",
+    "resolution": "Первая сверка остановила копирование. В MB4-093.md добавлены строки 11–12 про MB4-089. SHA без вставки совпал с исходным. Указанный путь migration-rehearsal.spec.ts остался прежним. Новая сверка всех входов перед применением дала код 0."
+  },
+  "changedPaths": [
+    {"path":"prog/apps/api/vitest.config.ts","beforeSha256":"e96f9917051dfa180d2aef55199e705b2df58c701e41aacc6a2b8a77f2c35d0d","sha256":"0119bb55a0b7252a53b5f0da907b8c8e78c7949e3ede7b5fbecd26074845e665","diff":"vitest.config.ts.diff","diffSha256":"23f1bac56c39593897606e46e6f1d5719d8fee0118752bcb53625ba5e4d51d02"},
+    {"path":"prog/docker/verification/messagebox-result.mjs","beforeSha256":"733b43b73e1e52f97d58911e4768ed4d69d72c442c68ccc30bbb6cf7a8b463db","sha256":"9bb399957efd12a8437b1f4643bfe2c8c51558b098d1488325a20f970f396fdd","diff":"messagebox-result.mjs.diff","diffSha256":"4ccddba9f3f7b36b038b400143b7884d9f03bd96092e104cba59da4e0ce9616f"}
+  ],
+  "selfReview": "Исполнитель просмотрел оба diff относительно фактических исходников, исправил кавычки черновика до применения. Публикация совпала с review/ по SHA. Для точного F конфигурация выбирает один обычный файл без симлинков. Два исходных пути приёмки по умолчанию сохранены. Список сверяется по файлу, проекту и уникальным именам до run. В отчёте сверяются имена, единственный файл, статусы и счётчики Vitest 5.0.5. Сохранены guardSynthetic, проверка дочернего процесса и контроль изменений. Спецификации, Web, продукт, диспетчер и Makefile не менялись.",
+  "commands": [
+    {"command":"ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && hostname && pwd'","exitCode":0},
+    {"command":"ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && wc -lc AGENTS.md prog/AGENTS.md the-playbook-v3.1.md && cat AGENTS.md prog/AGENTS.md the-playbook-v3.1.md'","exitCode":1,"note":"Корневые AGENTS.md и the-playbook-v3.1.md отсутствуют. Прочитаны prog/AGENTS.md и полные owner-rules.md."},
+    {"command":"ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && d=prog/.cache/messagebox-v4/MB4-021/static-selection-20261212 && mkdir -p \"$d\" && mkdir \"$d/before\" \"$d/review\" && cp -p prog/apps/api/vitest.config.ts prog/docker/verification/messagebox-result.mjs \"$d/before/\" && sha256sum \"$d/before/\"* && grep -nE \"^const (isAcceptanceSpec|isControllerSpec|spec =|project =|suites =|classification =|selection =|destination =)|^let selected|^let child|^write\\(.selection|^  exit: child|^const drift|^const gate|^  test:|^    include:|^    passWith\" \"$d/before/\"* && grep -n -E \"networkInterfaces|internal:\" prog/node_modules/@types/node/os.d.ts | head -6'","exitCode":0},
+    {"command":"ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && d=prog/.cache/messagebox-v4/MB4-021/static-selection-20261212 && sha256sum --strict --quiet -c \"$d/inputs.sha256\" && cp \"$d/review/vitest.config.ts\" prog/apps/api/vitest.config.ts && cp \"$d/review/messagebox-result.mjs\" prog/docker/verification/messagebox-result.mjs && sha256sum \"$d/inputs.sha256\" prog/apps/api/vitest.config.ts prog/docker/verification/messagebox-result.mjs prog/docker/verification/messagebox-runners.sh prog/Makefile && git -C prog rev-parse HEAD && ls -1 prog/apps/api/test/acceptance && date -u \"+%Y-%m-%dT%H:%M:%SZ\"'","exitCode":1,"applied":false},
+    {"command":"ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && p=prog/memory/plans/0067-messagebox-v4 && sed \"11,12d\" \"$p/tasks/MB4-093.md\" | sha256sum && sha256sum \"$p/execution-run/admissions/MB4-089-to-MB4-093-static-20261212.json\" && head -c 1120 \"$p/execution-run/admissions/MB4-089-to-MB4-093-static-20261212.json\" && ls -1 prog/apps/api/test/acceptance'","exitCode":0},
+    {"command":"ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && d=prog/.cache/messagebox-v4/MB4-021/static-selection-20261212 && sed \"s/^cd3b293bfea070e006dde5b1546acb683839b6b4c1c7a34b8529e2185bd63678 /ebf7054eeb7599aeee1bf37f12ba1b144c85a0e7c862a478c0d889ee0a766a0c /\" \"$d/inputs.sha256\" > \"$d/current.sha256\" && sha256sum --strict --quiet -c \"$d/current.sha256\" && cp \"$d/review/vitest.config.ts\" prog/apps/api/vitest.config.ts && cp \"$d/review/messagebox-result.mjs\" prog/docker/verification/messagebox-result.mjs && sha256sum \"$d/current.sha256\" prog/apps/api/vitest.config.ts prog/docker/verification/messagebox-result.mjs prog/docker/verification/messagebox-runners.sh prog/Makefile && git -C prog rev-parse HEAD && ls -1 prog/apps/api/test/acceptance && date -u \"+%Y-%m-%dT%H:%M:%SZ\"'","exitCode":0,"applied":true}
+  ],
+  "editingNotes": "Git-корень prog. Временная правка sed в review/ завершилась кодом 1, исправленная запись кодом 0. Оба diff -u вернули 1 при наличии различий.",
+  "history": [
+    {"task":"MB4-021","receiptSha256":"fed198e995dca30304004e95b374931098a198e5f1a5b268aadaac64c8c5f9b1","scope":"2026-11-29, прежняя версия, SDK 24/24, make check 0. Существовавшие ошибки ESLint сохранены в истории."},
+    {"task":"MB4-066","receiptSha256":"0ed335e77bc419d0c471cba918af4853aeb726561bedca90e1d7db6895f7c509","scope":"d59matrix66001 до правок, advanced-regressions 6/6, четыре отрицательных выбора с кодом 1. Источник формата списка и отчёта. Результат на новую версию не перенесён."}
+  ],
+  "handoff": {
+    "selectorsAtApply": {
+      "MB4-097":"apps/api/test/acceptance/nfr-acceptance.spec.ts",
+      "MB4-093":"apps/api/test/acceptance/migration-rehearsal.spec.ts",
+      "MB4-094":"apps/api/test/acceptance/rollback-rehearsal.spec.ts",
+      "MB4-096":"apps/api/test/acceptance/security-review.spec.ts",
+      "MB4-098":"apps/api/test/acceptance/final-parity.spec.ts"
+    },
+    "unavailable":"NOT_RUN. При применении отсутствовали все пять файлов. До публикации каждым владельцем соответствующий F должен отклоняться.",
+    "futureOnly":"После разрешения и публикации конкретного файла использовать отдельный синтетический профиль TOOLS_COMPOSE только с loopback, seed MB4-D10-1, свежий RUN_ID и TASK_ID владельца. Из-за network_mode host штатный tools для пяти путей отклоняется до list. Доступность изолированной среды не проверялась.",
+    "commandTemplate":"ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -C prog SHELL=/bin/sh TOOLS_COMPOSE=\"$fixture_compose\" test F=\"$exact_file\" TASK_ID=\"$task_id\" RUN_ID=\"$fresh_run_id\" SEED=MB4-D10-1'",
+    "matrix":[
+      {"status":"NOT_RUN","case":"Один разрешённый существующий F. Ровно один файл api, непустой уникальный список, совпадение имён независимо от порядка, все выполнены, нет дрейфа."},
+      {"status":"NOT_RUN","case":"Без F, маска, соседний файл, UI, обход пути, каталог, симлинк, неверный seed, URL/store или внешний интерфейс. Отказ до сбора. Никаких новых путей в наборе по умолчанию."},
+      {"status":"NOT_RUN","case":"Пустой или повреждённый список, неправильные проект или файл, дубль. Отказ до run."},
+      {"status":"NOT_RUN","case":"Отсутствующий или повреждённый отчёт, лишний файл, подмена имени при том же количестве, пропуск, сбой, сигнал, ненулевой выход или противоречивые счётчики. Итог FAIL."}
+    ],
+    "evidence":"run-manifest.json, selection.json, results.json, summary.json и коды дочерних процессов. Общую память и реестр ведёт координатор."
+  },
+  "checks":{"frontendStatic":"NOT_RUN — Web не менялся","server":"NOT_RUN","runnerAndSelfcheck":"NOT_RUN","makeCheck":"NOT_RUN","uiBrowserE2E":"NOT_RUN","load":"NOT_RUN","servicesBuildMigration":"NOT_RUN","externalLiveDeploy":"NOT_RUN","interrupted":[]},
+  "syntheticOnly":true,
+  "operationalAuthorization":false,
+  "production":false
+}

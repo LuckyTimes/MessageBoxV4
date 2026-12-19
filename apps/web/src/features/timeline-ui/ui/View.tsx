@@ -1,11 +1,18 @@
 import { useMemo, useRef } from 'react';
 import type { ReactElement } from 'react';
-import type { MessageBoxHistoryEntry, MessageBoxHistoryMessage } from '@app/contracts';
+import type { MessageBoxHistoryEntryWithCalls, MessageBoxHistoryMessage } from '@app/contracts';
 import { Badge, Button, Field, State } from '#shared/ui';
 import { entryKey, historyAuthor, historyText } from '../api/requests';
 import type { HistoryProjection, MessengerFilter } from '../api/requests';
 import { useScrollAnchor, type TimelineScrollRef } from '../model/use-scroll-anchor';
-import { useTimelineHistory, useTimelineReads } from '../model/use-state';
+import {
+  describeHistoryEvent,
+  rowsForAccount,
+  useTimelineHistory,
+  useTimelineReads,
+  useTimelineReplyHistory,
+  type TimelineServiceEvent,
+} from '../model/use-state';
 import type { TimelineViewProps } from '../index';
 import styles from './View.module.css';
 
@@ -93,14 +100,12 @@ function Message({ message, locallyRead, renderAttachments }: MessageProps) {
   );
 }
 
-type SessionFact = Exclude<MessageBoxHistoryEntry, MessageBoxHistoryMessage>;
-function SessionEvent({ event }: { event: SessionFact }) {
-  const label =
-    event.kind === 'session_started' ? 'Рабочая сессия начата' : 'Рабочая сессия завершена';
+function ServiceEvent({ event }: { event: TimelineServiceEvent }) {
+  const { label, detail } = describeHistoryEvent(event);
   return (
     <p className={styles['event']}>
       <strong>{label}</strong>
-      {event.actor && <span>{event.actor.display_name}</span>}
+      {detail && <span>{detail}</span>}
       <Time value={event.occurred_at} />
     </p>
   );
@@ -141,7 +146,7 @@ type ViewProps = TimelineViewProps & {
 
 type History = ReturnType<typeof useTimelineHistory>;
 type RowData = Pick<TimelineViewProps, 'renderAttachments' | 'renderRetry'> & {
-  row: MessageBoxHistoryEntry;
+  row: MessageBoxHistoryEntryWithCalls;
   confirmed: ReadonlySet<string>;
 };
 
@@ -156,7 +161,7 @@ function Entry({ row, renderAttachments, renderRetry, confirmed }: RowData) {
           renderAttachments={renderAttachments}
         />
       ) : (
-        <SessionEvent event={row} />
+        <ServiceEvent event={row} />
       )}
       {isMessage && row.direction === 'outbound' && renderRetry?.(row)}
     </li>
@@ -184,14 +189,6 @@ interface RowsProps {
   props: ViewProps;
   history: History;
   projection: HistoryProjection;
-}
-
-function rowsForAccount(
-  items: HistoryProjection['items'],
-  accountId: TimelineViewProps['accountId'],
-) {
-  if (!accountId) return items;
-  return items.filter((row) => row.kind !== 'message' || row.account.id === accountId);
 }
 
 function Rows({ props, history, projection }: RowsProps) {
@@ -270,6 +267,7 @@ function HistoryContent({ props }: { props: ViewProps }) {
   const history = useTimelineHistory(props, props.messenger, props.positionRef);
   const { projection } = history;
   const ready = history.state?.phase === 'ready' && !history.busy ? projection : null;
+  const replyHistory = useTimelineReplyHistory(history.state, ready);
   return (
     <>
       {projection && (
@@ -281,7 +279,7 @@ function HistoryContent({ props }: { props: ViewProps }) {
         />
       )}
       <HistoryNotice history={history} />
-      {props.renderReplyHistory?.(history.state?.phase === 'denied' ? 'denied' : ready)}
+      {props.renderReplyHistory?.(replyHistory)}
     </>
   );
 }

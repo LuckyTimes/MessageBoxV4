@@ -1,8 +1,9 @@
+import * as dialog from './http-dialog-revision';
 import { createEmbedExchanges } from './embed-exchange';
 import { decodeContactResponse } from './contact-json';
 import type { ContactResponse, ContactResponseKind } from './contact-json';
 import {
-  MessageBoxDialogRevision,
+  type MessageBoxCabinetExchangeResponse,
   MessageBoxLocalBootstrapResponse,
   MessageBoxLocalLoginRequest,
   MessageBoxLocalLogoutResponse,
@@ -28,6 +29,14 @@ export interface AccessScope {
   readonly identity: string;
   readonly signal: AbortSignal;
   readonly canMutate?: () => boolean;
+  readonly cabinet?: Readonly<{
+    revision: number;
+    principal: Readonly<z.infer<typeof MessageBoxCabinetExchangeResponse>['principal']>;
+    schedule: <T>(input: RequestOptions, read: () => Promise<T>) => Promise<T>;
+    validate: (input: DialogRequestOptions, media?: 'upload' | 'content') => void;
+    revoke: () => void;
+    credentials: () => { mode: 'bearer'; token: string };
+  }>;
 }
 export type Credentials = { mode: 'local'; csrf?: string } | { mode: 'bearer'; token: string };
 type Method = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
@@ -47,16 +56,6 @@ interface RequestOptions extends RequestLifetime {
 type DialogRequestOptions = RequestOptions & { scopeRevision?: number };
 type MediaRequestOptions = Omit<DialogRequestOptions, 'method' | 'body'>;
 type MediaRequestInit = { form: FormData } | { accept: string };
-
-const uuidPath = '[0-9A-Fa-f]{8}(?:-[0-9A-Fa-f]{4}){3}-[0-9A-Fa-f]{12}';
-const dialogRoutes: Partial<Record<Method | 'upload' | 'content', RegExp>> = {
-  GET: new RegExp('^/api/v1/dialog-embed/(?:history|attachments/' + uuidPath + ')$'),
-  POST: new RegExp(
-    '^/api/v1/dialog-embed/(?:bind|transfer|community/open|messages/' + uuidPath + '/attachments)$',
-  ),
-  upload: /^\/api\/v1\/dialog-embed\/attachments$/,
-  content: new RegExp('^/api/v1/dialog-embed/attachments/' + uuidPath + '/content$'),
-};
 
 function ensureCurrent({ scope, signal }: RequestLifetime, localAuth = false): void {
   if (localAuth && !(signal instanceof AbortSignal)) throw new HttpFailure('configuration');
@@ -80,7 +79,7 @@ function apiBaseUrl(override?: string): URL {
 }
 
 function requestUrl(options: RequestOptions): URL {
-  const base = apiBaseUrl(options.baseUrl);
+  const base = apiBaseUrl(options.scope?.cabinet ? '/api' : options.baseUrl);
   if (!options.endpoint.startsWith('/v1/') || options.endpoint.includes(String.fromCharCode(92)))
     throw new HttpFailure('configuration');
   const prefix = base.pathname.replace(/\/$/, '');
@@ -93,17 +92,19 @@ function requestUrl(options: RequestOptions): URL {
   return url;
 }
 
-function requestHeaders(options: RequestOptions, revision?: string): Headers {
+function requestHeaders(options: RequestOptions, url: URL, revision?: string): Headers {
   const headers = new Headers({ Accept: 'application/json' });
-  const { credentials, method = 'GET', endpoint, originalSendKey } = options;
+  const { credentials, method = 'GET', scope, originalSendKey } = options;
   if (credentials.mode === 'bearer') {
     if (!credentials.token) throw new HttpFailure('closed');
     headers.set('Authorization', 'Bearer ' + credentials.token);
   } else if (method !== 'GET') {
     if (!credentials.csrf) throw new HttpFailure('closed');
     headers.set('X-CSRF-Token', credentials.csrf);
-  } else if (originalSendKey && endpoint.split('?')[0] === '/v1/messages/outgoing-outcome')
-    headers.set('X-MessageBox-Original-Idempotency-Key', originalSendKey);
+  }
+  // The cabinet allowlist validates and requires a key on exactly three lookup routes.
+  const key = scope?.cabinet ? originalSendKey : dialog.originalKeyForRead(options, url, revision);
+  if (key) headers.set('X-MessageBox-Original-Idempotency-Key', key);
   if (revision !== undefined) headers.set('X-MessageBox-Scope-Revision', revision);
   return headers;
 }
@@ -112,24 +113,12 @@ function requestSignal({ scope, signal }: RequestLifetime): AbortSignal {
   return AbortSignal.any([scope?.signal, signal].filter((value) => value !== undefined));
 }
 
-function isDialogRevisionRoute(url: URL, method: Method, media?: MediaRequestInit): boolean {
-  const pattern = dialogRoutes[media ? ('form' in media ? 'upload' : 'content') : method];
-  if (!(pattern instanceof RegExp)) return false;
-  return pattern.test(url.pathname) && (method !== 'POST' || !url.search);
-}
-
-function dialogRevision(options: DialogRequestOptions, url: URL, media?: MediaRequestInit) {
-  const { credentials, method = 'GET', scopeRevision } = options;
-  if (scopeRevision === undefined && (!media || credentials.mode === 'local')) return undefined;
-  const revision = typeof scopeRevision === 'number' ? String(scopeRevision) : '';
-  if (credentials.mode !== 'bearer' || url.origin !== window.location.origin)
-    throw new HttpFailure('configuration');
-  if (
-    !isDialogRevisionRoute(url, method, media) ||
-    !MessageBoxDialogRevision.safeParse(revision).success
-  )
-    throw new HttpFailure('configuration');
-  return revision;
+function revisionFor(options: DialogRequestOptions, url: URL, media?: MediaRequestInit) {
+  const operation = media ? ('form' in media ? 'upload' : 'content') : undefined;
+  const cabinet = options.scope?.cabinet;
+  if (!cabinet) return dialog.dialogRevision(options, url, operation);
+  cabinet.validate(options, operation);
+  return undefined;
 }
 
 function receive(
@@ -139,10 +128,10 @@ function receive(
 ): Promise<Response> {
   const prepare = (): readonly [URL, RequestInit] => {
     const url = requestUrl(options);
-    const revision = dialogRevision(options, url, media);
+    const revision = revisionFor(options, url, media);
     const { method = 'GET' } = options;
     if (method !== 'GET' && options.scope?.canMutate?.() === false) throw new HttpFailure('closed');
-    const headers = requestHeaders(options, revision);
+    const headers = requestHeaders(options, url, revision);
     const init: RequestInit = {
       method,
       headers,
@@ -175,6 +164,7 @@ async function fetchCurrent(
     if (kind === 'exchange' && init.signal?.aborted)
       void response.body?.cancel().catch(() => undefined);
     ensureCurrent(options, localAuth);
+    if ([401, 403].includes(response.status)) options.scope?.cabinet?.revoke();
     return response;
   } catch (error) {
     ensureCurrent(options, localAuth);
@@ -209,15 +199,23 @@ async function readJson<T>(
 export async function requestJson<T>(
   options: DialogRequestOptions & { schema: z.ZodType<T> },
 ): Promise<T> {
-  return readJson(await receive(options), options);
+  const send = async () => readJson(await receive(options), options);
+  return options.scope?.cabinet?.schedule(options, send) ?? send();
 }
 
 export async function requestMultipartJson<T>(
   options: MediaRequestOptions & { body: FormData; schema: z.ZodType<T> },
 ): Promise<T> {
   if (!(options.body instanceof FormData)) throw new HttpFailure('configuration');
-  const response = await receive({ ...options, method: 'POST' }, { form: options.body });
-  return readJson(response, options);
+  try {
+    const response = await receive({ ...options, method: 'POST' }, { form: options.body });
+    return await readJson(response, options);
+  } catch (error) {
+    const scopeRevision = options.scope?.cabinet?.revision ?? options.scopeRevision;
+    const recovery = dialog.voicePreparationReadback({ ...options, scopeRevision }, error);
+    if (!recovery) throw error;
+    return requestJson({ ...options, ...recovery, method: 'GET', body: undefined });
+  }
 }
 
 export async function requestPrivateBlob(
@@ -245,7 +243,8 @@ const contactPaths = {
   details: /^\/v1\/contacts\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i,
 } as const;
 
-function assertContactRoute(options: RequestOptions & { responseKind: ContactResponseKind }) {
+type ContactRequest = RequestOptions & { responseKind: ContactResponseKind };
+function assertContactRoute(options: ContactRequest) {
   const { method = 'GET', body, endpoint, responseKind } = options;
   if (
     method !== contactMethods[responseKind] ||
@@ -265,9 +264,7 @@ function contactResponse(response: Response, text: string, kind: ContactResponse
   }
 }
 
-export async function requestContactJson(
-  options: RequestOptions & { responseKind: ContactResponseKind },
-): Promise<ContactResponse> {
+export async function requestContactJson(options: ContactRequest): Promise<ContactResponse> {
   assertContactRoute(options);
   const response = await receive(options);
   const text = await readText(response, options);

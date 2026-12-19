@@ -17,6 +17,7 @@ import {
 } from '@app/contracts';
 import { readHttpCorrelation } from '#platform/http/errors';
 import { InvalidReadRequestError } from '../domain/message-reads.js';
+import { actionHeaders } from '../application/private-delivery-credentials.js';
 import { MarkReadUseCase } from '../application/message-reads.js';
 
 @Controller({ path: 'subjects', version: '1' })
@@ -36,12 +37,7 @@ export class MessageReadsController {
     const correlationId = readHttpCorrelation(request);
     if (!correlationId) throw new InternalServerErrorException();
     const result = await this.markRead.execute(
-      Object.freeze({
-        cookie: request.headers.cookie,
-        authorization: request.headers.authorization,
-        origin: request.headers.origin,
-        csrfToken: request.headers['x-csrf-token'],
-      }),
+      actionHeaders(request),
       {
         subjectId: parsedSubject.data,
         sessionId: parsed.data.session_id,

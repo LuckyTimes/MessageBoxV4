@@ -1,7 +1,10 @@
 import { randomUUID } from 'node:crypto';
 import { Injectable } from '@nestjs/common';
 import { DomainError } from '#shared/domain/domain-error';
-import type { LocalMutationHeaders, LocalCookieHeaders } from '#modules/identity';
+import type {
+  PrivateDeliveryHeaders,
+  PrivateDeliveryMutationHeaders,
+} from './private-delivery-credentials.js';
 import type { LockPlan, TrustedTenantBinding } from '#platform/database/transaction-scope';
 import type { DeliveryAttemptSnapshot } from '#modules/connections';
 import {
@@ -37,7 +40,7 @@ export class DeliveryStatusUseCase {
     private readonly scopes: DeliveryReadScope,
     private readonly operation: DeliveryRecoveryOperation,
   ) {}
-  async execute(headers: LocalCookieHeaders, messageId: string): Promise<CurrentDelivery> {
+  async execute(headers: PrivateDeliveryHeaders, messageId: string): Promise<CurrentDelivery> {
     const location = await this.scopes.run(
       headers,
       {
@@ -126,7 +129,7 @@ export class DeliveryOriginalOutcomeUseCase {
   ) {}
 
   execute(
-    headers: LocalCookieHeaders,
+    headers: PrivateDeliveryHeaders,
     lookup: OriginalDeliveryLookup,
   ): Promise<CurrentOutgoingOutcome> {
     return this.scopes.run(
@@ -164,6 +167,7 @@ export class DeliveryOriginalOutcomeUseCase {
 
     const result = await this.repository.readOriginal(scope, access.readPlan, {
       origin: stored.result,
+      proof,
       accountId: lookup.accountId,
       conversationId: lookup.conversationId,
       effectiveCutoff: account.effectiveCutoff,
@@ -188,7 +192,7 @@ export class DeliveryRetryUseCase {
     private readonly evidence: DeliveryEvidenceOperation,
   ) {}
   async execute(
-    headers: LocalMutationHeaders,
+    headers: PrivateDeliveryMutationHeaders,
     input: DeliveryRetryCommand,
     signal: AbortSignal,
   ): Promise<DeliveryRetryView> {
@@ -221,7 +225,7 @@ export class DeliveryRetryUseCase {
     return this.observedRetry(headers, command, { snapshot, signal });
   }
   private async observedRetry(
-    headers: LocalMutationHeaders,
+    headers: PrivateDeliveryMutationHeaders,
     command: DeliveryRetryCommand,
     input: Readonly<{ snapshot: DeliveryAttemptSnapshot; signal: AbortSignal }>,
   ): Promise<DeliveryRetryView> {
@@ -255,7 +259,7 @@ export class DeliveryRetryUseCase {
       throw new DeliveryRecoveryConflictError();
   }
   private noInitiation(
-    headers: LocalMutationHeaders,
+    headers: PrivateDeliveryMutationHeaders,
     command: DeliveryRetryCommand,
   ): Promise<DeliveryRetryView> {
     return this.scopes.run(
@@ -274,7 +278,7 @@ export class DeliveryRetryUseCase {
     );
   }
   private async applyLookup(
-    headers: LocalMutationHeaders,
+    headers: PrivateDeliveryMutationHeaders,
     command: DeliveryRetryCommand,
     observed: Readonly<{ snapshot: DeliveryAttemptSnapshot; handle: object }>,
   ): Promise<DeliveryRetryView> {

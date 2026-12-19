@@ -1,3 +1,4 @@
+import { maxOriginSchema, maxNoInitiation } from './max-outbound-evidence.js';
 import { z } from 'zod';
 import type {
   EventResult,
@@ -78,22 +79,11 @@ const proofIdentity = {
   externalMessageId: maxId,
 };
 const ledger = z.strictObject({
-  origin: z.strictObject({
-    ...account,
-    conversationId: z.uuid(),
-    messageId: z.uuid(),
-    attemptId: z.uuid(),
-    providerKey: z.uuid(),
-    payloadFingerprint: digest,
-    nativeTargetFingerprint: digest,
-    nativeTarget: z.strictObject({
-      externalConversationId: maxId,
-      externalPeerId: maxId,
-      chatKind: z.enum(['direct', 'group', 'channel']),
-    }),
-  }),
+  origin: maxOriginSchema,
   target: z.strictObject(chat),
   cid,
+  runtimeEpoch: opaque.optional(),
+  dispatchAdmissionId: z.uuid().optional(),
   keysForCid: z.array(z.uuid()).max(2),
   evidence: z.array(
     z.discriminatedUnion('source', [
@@ -117,9 +107,10 @@ type MaxSendPayload = Readonly<{
   text: string | null;
   documents: readonly MaxDocument[];
 }>;
-type MaxSendRequest = Readonly<{
+export type MaxSendRequest = Readonly<{
   origin: MaxAttemptOrigin;
   expectedRuntimeEpoch: string;
+  dispatchAdmissionId: string;
   payload: MaxSendPayload;
 }>;
 
@@ -200,6 +191,25 @@ function documentPayload(record: ProviderDispatchInvocation): readonly MaxDocume
   return [{ ...document, kind: 'voice', duration_ms: Math.round(payload.durationSeconds * 1000) }];
 }
 
+function lookupResult(
+  route: NativeRoute,
+  snapshot: DeliveryAttemptSnapshot,
+  raw: unknown,
+): LookupResult {
+  if (raw === null) return { status: 'not_observed', reason: 'not_found' };
+  const row = captureLedger(raw);
+  if (!row) return { status: 'not_observed', reason: 'invalid_response' };
+  if (
+    row.dispatchAdmissionId &&
+    row.dispatchAdmissionId !== snapshot.dispatchOrigin?.dispatchAdmissionId
+  )
+    return { status: 'not_observed', reason: 'invalid_response' };
+  const outcome = observeMaxAcceptance(route, snapshot, row);
+  return outcome.status === 'observed'
+    ? projectMaxLookup(snapshot, row, outcome.externalId)
+    : outcome;
+}
+
 function isCancelled(signal: AbortSignal): boolean {
   return signal.aborted;
 }
@@ -264,6 +274,7 @@ export class MaxOutboundBackend implements ProviderOutboundBackend {
       const request: MaxSendRequest = {
         origin: maxAttemptOrigin(route, record),
         expectedRuntimeEpoch,
+        dispatchAdmissionId: record.dispatchAdmissionId,
         payload: {
           idempotency_key: record.providerKey,
           external_conversation_id: record.nativeTarget.externalConversationId,
@@ -273,8 +284,11 @@ export class MaxOutboundBackend implements ProviderOutboundBackend {
       };
       if (!(await this.currentTarget(route, request, signal)) || isCancelled(signal))
         return unconfirmed;
-      const row = captureLedger(await this.runtime.sendOnce(route, request, signal));
-      return isCancelled(signal) ? unconfirmed : projectMaxSend(route, request.origin, row);
+      const raw = await this.runtime.sendOnce(route, request, signal);
+      if (isCancelled(signal)) return unconfirmed;
+      return (
+        maxNoInitiation(raw, request) ?? projectMaxSend(route, request.origin, captureLedger(raw))
+      );
     } catch {
       return unconfirmed;
     }
@@ -291,13 +305,7 @@ export class MaxOutboundBackend implements ProviderOutboundBackend {
     try {
       const raw = await this.runtime.readByKey(route, snapshot.providerKey, signal);
       if (isCancelled(signal)) return { status: 'not_observed', reason: 'cancelled' };
-      if (raw === null) return { status: 'not_observed', reason: 'not_found' };
-      const row = captureLedger(raw);
-      if (!row) return { status: 'not_observed', reason: 'invalid_response' };
-      const outcome = observeMaxAcceptance(route, snapshot, row);
-      return outcome.status === 'observed'
-        ? projectMaxLookup(snapshot, row, outcome.externalId)
-        : outcome;
+      return lookupResult(route, snapshot, raw);
     } catch {
       return { status: 'not_observed', reason: isCancelled(signal) ? 'cancelled' : 'unavailable' };
     }

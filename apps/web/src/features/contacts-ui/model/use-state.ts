@@ -1,13 +1,25 @@
-import { useInfiniteQuery, useQuery } from '@tanstack/react-query';
-import type { InfiniteData } from '@tanstack/react-query';
+import { useId, useLayoutEffect, useRef } from 'react';
+import { useInfiniteQuery, useMutation, useQuery } from '@tanstack/react-query';
+import type { InfiniteData, UseQueryResult, UseMutationResult } from '@tanstack/react-query';
+import { MessageBoxConversationResolveRequest } from '@app/contracts';
+import type {
+  MessageBoxConversationResolveResponse,
+  MessageBoxResolveAccountsResponse,
+} from '@app/contracts';
 import { HttpFailure } from '#shared/api';
-import { listContacts, readContact } from '../api/requests';
+import {
+  listContacts,
+  listResolveAccounts,
+  readContact,
+  resolveConversation,
+} from '../api/requests';
 import type {
   ContactCard,
   ContactDetails,
   ContactPage,
   ContactsAccess,
   NewContact,
+  ResolveAccount,
 } from '../api/requests';
 import {
   isLive,
@@ -174,4 +186,80 @@ export function useContactsState(access: ContactsAccess): ContactsState {
     creationSucceeded: creation.succeeded,
     creationError: creation.error,
   };
+}
+
+function checkResolveAccess(access: ContactsAccess, error: unknown): void {
+  if (!access.scope.signal.aborted && error instanceof HttpFailure && error.status === 401)
+    access.onAccessLost();
+}
+
+export function useResolveAccounts(
+  access: ContactsAccess,
+): UseQueryResult<MessageBoxResolveAccountsResponse> {
+  const instance = useId();
+  return useQuery({
+    queryKey: [access.scope.identity, 'resolve-accounts', instance],
+    gcTime: 0,
+    retry: false,
+    refetchOnWindowFocus: false,
+    queryFn: async ({ signal }) => {
+      try {
+        return await listResolveAccounts(access, signal);
+      } catch (error) {
+        if (!signal.aborted) checkResolveAccess(access, error);
+        throw error;
+      }
+    },
+  });
+}
+
+type ResolveAttempt = Readonly<{ body: MessageBoxConversationResolveRequest; signal: AbortSignal }>;
+type ResolveState = Readonly<{
+  result: UseMutationResult<MessageBoxConversationResolveResponse, Error, ResolveAttempt>;
+  submit: (fields: FormData) => boolean;
+}>;
+
+function parseResolveAddress(accountId: string, fields: FormData) {
+  const value = fields.get('address');
+  return MessageBoxConversationResolveRequest.safeParse({
+    accountId,
+    address: { kind: fields.get('kind'), value: typeof value === 'string' ? value.trim() : value },
+  });
+}
+
+export function useResolveAddress(access: ContactsAccess, account: ResolveAccount): ResolveState {
+  const instance = useId();
+  const controller = useRef<AbortController | null>(null);
+  useLayoutEffect(() => () => controller.current?.abort(), []);
+  const result = useMutation({
+    mutationKey: [access.scope.identity, 'resolve-conversation', instance],
+    gcTime: 0,
+    retry: false,
+    mutationFn: async ({ body, signal }: ResolveAttempt) => {
+      try {
+        return await resolveConversation(access, body, signal);
+      } catch (error) {
+        if (!signal.aborted) checkResolveAccess(access, error);
+        throw error;
+      }
+    },
+  });
+  function submit(fields: FormData): boolean {
+    const request = parseResolveAddress(account.id, fields);
+    if (!request.success || !account.addressKinds.includes(request.data.address.kind)) return false;
+    const body = request.data;
+    if (access.scope.signal.aborted || controller.current) return true;
+    const attempt = new AbortController();
+    controller.current = attempt;
+    result.mutate(
+      { body, signal: attempt.signal },
+      {
+        onSettled: () => {
+          controller.current = null;
+        },
+      },
+    );
+    return true;
+  }
+  return { result, submit };
 }

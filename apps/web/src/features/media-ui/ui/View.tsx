@@ -12,6 +12,7 @@ import {
 } from '../model/use-state';
 import type { MediaDocumentDraft, MediaSendContext, MediaViewProps } from '..';
 import styles from './View.module.css';
+import { StickerFrame, VectorSticker } from './VectorSticker';
 
 type ComposerProps = Extract<MediaViewProps, { mode: 'compose' }> & {
   context: MediaSendContext;
@@ -222,38 +223,6 @@ export function VoiceControls(props: VoiceControlsProps): JSX.Element {
   );
 }
 
-function StickerFrame({ blob, failed }: { blob: Blob; failed?: () => void }) {
-  const ref = useCallback(
-    (canvas: HTMLCanvasElement | null) => {
-      const renderer = canvas?.getContext('bitmaprenderer');
-      if (!canvas) return undefined;
-      if (!renderer || typeof createImageBitmap !== 'function') {
-        failed?.();
-        return undefined;
-      }
-      let active = true;
-      void createImageBitmap(blob)
-        .then((frame) => {
-          if (!active) {
-            frame.close();
-            return;
-          }
-          canvas.width = frame.width;
-          canvas.height = frame.height;
-          renderer.transferFromImageBitmap(frame);
-        })
-        .catch(() => {
-          if (active) failed?.();
-        });
-      return () => {
-        active = false;
-      };
-    },
-    [blob, failed],
-  );
-  return <canvas ref={ref} className={styles['visual']} role="img" aria-label="Стикер" />;
-}
-
 type ReadyMedia = Extract<MediaContent, { phase: 'ready' }>;
 function Received({
   media,
@@ -278,6 +247,7 @@ function Received({
   if (kind === 'image') return <img {...props} alt={filename} />;
   if (kind === 'audio' || kind === 'voice') return <audio {...player} />;
   if (kind === 'video') return <video {...player} playsInline />;
+  if (media.animation) return <VectorSticker animation={media.animation} failed={failed} />;
   if (!animated) return <StickerFrame blob={blob} failed={failed} />;
   const limit = ({ currentTarget }: React.SyntheticEvent<HTMLVideoElement>) => {
     if (!Number.isFinite(currentTarget.duration) || currentTarget.duration > 10) failed?.();

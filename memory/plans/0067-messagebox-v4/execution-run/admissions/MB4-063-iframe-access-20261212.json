@@ -1,0 +1,294 @@
+{
+  "task": "MB4-063",
+  "stage": "Доступ к звонкам из двух видов iframe",
+  "recordedAt": "2026-12-12T15:30:08.380665+00:00",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "author": "Координатор, техническое решение в делегированной области",
+  "authority": {
+    "path": "prog/memory/plans/0067-messagebox-v4/execution-run/admissions/owner-astra-five-synthetic-20261212.json",
+    "sha256": "b55e713590fba0d4b1fb7f2ae2672161c3941a85d49cb29cd813743ab0a69f2d"
+  },
+  "status": "SYNTHETIC_HANDOFF",
+  "scope": "Актуальные MB4-063 и MB4-128 подтверждают чтение в обычном кабинете. Приёмка MB4-077 и MB4-086 выявила непройденный вход на сервере для Calls внутри обоих iframe. По FR-020, INT-009, D03, D12 ACL-013/014 разрешаю добавить адресный допуск в существующие POST /api/v1/calls/control/query и штатные команды управления при наличии текущих полномочий. Нужна синтетическая проверка двух раздельных назначений — bearer одного диалога и действующего full_iframe. В первом случае строго текущий Subject, scope revision и привязка всех вложенных объектов. Во втором случае текущий кабинет, разрешённый аккаунт и диалог. Контроль роли, отзыва, происхождения, одноразового WSS-билета и проверки конкретной сессии обязательны. Сохранить полномочия обычной cookie, запрет смешанных credentials и fallback, независимые направления, проверку чтения до первого claim, selected-empty, явные ответы и идемпотентность. Проверить синтетические разрешённые и запрещённые состояния на stock AppModule с реальными проверками полномочий, через локальную точку HTTPS и PostgreSQL. Отдельно доказать границу между просмотром и управлением, отзыв и очистку, потерю ответа, отсутствие чужого эффекта. При необходимости совместимых внутренних расширений использовать только указанные пути. Остальной интерфейс и исправления транспорта сохранить. В передаче MB4-077/085/086 и MB4-084 приложить примеры существующих запросов без секретов, доступные поля для актуальной ревизии и список проверок. Этот этап дополняет принятый кабинетный объём. Сверить прежние положительные результаты при итоговой приёмке по PROG. В MB4-083 идут дополнительные проверки отзыва. Общие файлы в details.busyElsewhere только для чтения. В приложенных входах есть воспроизведение E07 через административный API. Для утраты членства сверить результат MB4-083.",
+  "priorTask": {
+    "path": "prog/memory/plans/0067-messagebox-v4/tasks/MB4-063.md",
+    "sha256": "6c7655d2d297405d0f2509e0b39461449186c02f4799ff577d9805af32505cc7"
+  },
+  "receiptInputs": [
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-063-orca-20261212-c437199bda60.json",
+      "sha256": "c437199bda6090c530e645d69f70856ae07cc3e78591edb3c43b7e42909a496d"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-128-orca-20261212-d653ac5f9a33.json",
+      "sha256": "d653ac5f9a33be12ca5b6b189307b31be466b3c3b7508cc452fbeb004998d5b8"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-119-orca-20261207-98759485ce34.json",
+      "sha256": "98759485ce34f8b966aab4d1bdc8ef46ae3d0954ad93dc5282721b55b2ffa5d6"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/admissions/MB4-077-final-list-20261212.json",
+      "sha256": "d782508ba96272157b108fc5b2b552b7d230f15a4fdbad0b008e9b07894eff7d"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-064-orca-20261212-50ba2f39073a.json",
+      "sha256": "50ba2f39073a3e8bf5c507559dd686229d6eb62869643e6bda530b622cc05e64"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/admissions/MB4-086-dialog-page-20261212.json",
+      "sha256": "ab24e6fbfa85426c8a91842c16d2a505342d6d8144355c0002c2de2184f8ab13"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-082-owning-cabinet-current-browser-correction-20261129.json",
+      "sha256": "fb0a8701cc7f1ef9205c69ff69c64023c3a2989f03360b024a6cc1228951ca22"
+    }
+  ],
+  "currentInputs": [
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-063/call-list-20261212-df282afa/handoff-MB4-057-MB4-077.json",
+      "sha256": "a205a89e2333ec57e168472dd6655379b695212560331ce799176c35e4281008"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-077/final-20261212-1154/boundary.json",
+      "sha256": "96b8997b3191200c13a8a61f1ef0e2c0bc6aca91cf9de183333a6155a4f7fbfd"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-077/final-20261212-1154/handoff.json",
+      "sha256": "11131e1071626bc379491678d7086a72d0721703720dd426f29b07752979c0af"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-086/dialog-page-20261212/mb4-dialog-ingress-b.nQBBNXEH/checks/mb4-086-browser.json",
+      "sha256": "bbe3fc8a1f530dc24d6a786c8b435f23a9c0f7ec72d4ab70fe9eb3b348c62508"
+    },
+    {
+      "path": "prog/apps/api/src/modules/access/application/integration-scope.ts",
+      "sha256": "047a498b86ddc07efb633b48ec4dcf36781d51526fe27c8e87353f05b0d060ac"
+    },
+    {
+      "path": "prog/apps/api/src/modules/access/domain/integration-scope.ts",
+      "sha256": "1e0c45c4b0a73035a559fd10d11e87f13a98dbc5c9c45a3c0abae72bd46a15a8"
+    },
+    {
+      "path": "prog/apps/api/src/modules/access/infrastructure/integration-scope.adapter.ts",
+      "sha256": "b251a02635e71cf293d93c8da4291aa1cdf6c43b881defa8e7cd40dab5ee7283"
+    },
+    {
+      "path": "prog/apps/api/src/modules/calls/application/call-control-ports.ts",
+      "sha256": "0d84bafbea003a96948ce839fd8234e00419e5729be69592c84a89b4cbaede0a"
+    },
+    {
+      "path": "prog/apps/api/src/modules/calls/application/call-control.ts",
+      "sha256": "c5ea54540876c2f7c279d565a46fd9fe1fd6f41c7446a1174b0debc523918fcc"
+    },
+    {
+      "path": "prog/apps/api/src/modules/calls/application/call-media-cabinet.ts",
+      "sha256": "1395db7f104283b291632bb68b4fc444bf6402b3925894033799bf3007213cae"
+    },
+    {
+      "path": "prog/apps/api/src/modules/calls/application/call-media-dialog.ts",
+      "sha256": "90232946baf215d50fbfb4d311bb7e4362bf099e95fe23ac9fc2d99eae17ec70"
+    },
+    {
+      "path": "prog/apps/api/src/modules/calls/application/call-media-fences.ts",
+      "sha256": "81f1f163016dbf39b40fd9dc3694c621331a5a04db7fcfb8ab6e1ada40906a89"
+    },
+    {
+      "path": "prog/apps/api/src/modules/calls/application/call-media-ingress.ts",
+      "sha256": "8e4da2b72bc95b4eb641c455cf9165731edae582ff55b34feab98085360c4e00"
+    },
+    {
+      "path": "prog/apps/api/src/modules/calls/application/call-query.ts",
+      "sha256": "24929a5aa11c51b2ff17cb5d2022823a3fde1ba99bec88e8d9bdd22180c8fe53"
+    },
+    {
+      "path": "prog/apps/api/src/modules/calls/calls.module.ts",
+      "sha256": "2525f7758e52371456731544be637b0f3934bba8eb53dacc6e9482df64b0a183"
+    },
+    {
+      "path": "prog/apps/api/src/modules/calls/domain/call-control.ts",
+      "sha256": "a6c65b091f531f33669a0b15bc2d3f7ec658bfaccb75b9d6101e48d8b887e1bf"
+    },
+    {
+      "path": "prog/apps/api/src/modules/calls/index.ts",
+      "sha256": "bf2faec3ffc756b187164af739e32d8f1e339d175ddd12807adf296add877fb9"
+    },
+    {
+      "path": "prog/apps/api/src/modules/calls/infrastructure/account-bound-call-media.ts",
+      "sha256": "3158c4a17af066f0fdb04910b721b4e890a2dd911f34491df7ad6801812b2e14"
+    },
+    {
+      "path": "prog/apps/api/src/modules/calls/infrastructure/account-bound-calls.ts",
+      "sha256": "3392d56aec3958d87276b6f66c7767c294dce04d751d3e2a54008ee880dd4ae6"
+    },
+    {
+      "path": "prog/apps/api/src/modules/calls/infrastructure/call-control-adapter.ts",
+      "sha256": "c9680e6592cd79b95e11c22b1bedc99afd7dd278af45ad781166822c05b26131"
+    },
+    {
+      "path": "prog/apps/api/src/modules/calls/infrastructure/persistence/call-control.table.ts",
+      "sha256": "eb2a7a0487a13042d5c2be12481b63f47f95a0045816c2408db8aead7d52bb01"
+    },
+    {
+      "path": "prog/apps/api/src/modules/calls/presentation/call-control.controller.ts",
+      "sha256": "054edd70dd6623ba5ab13cc9f352b33b38492d3db0d3c8987e5f2d417f33caf2"
+    },
+    {
+      "path": "prog/apps/api/src/modules/integration-entrypoints/application/cabinet-authority.ts",
+      "sha256": "8ca8437fc71e06564cae60d4aec6d623f934bc13dec901698fdfc18d21f069da"
+    },
+    {
+      "path": "prog/apps/api/src/modules/integration-entrypoints/application/cabinet-browser-policy.ts",
+      "sha256": "17c4fc2af6d9afb2eae276398fd5adb72561bffe2b7cc514bbd3b5059c60880d"
+    },
+    {
+      "path": "prog/apps/api/src/modules/integration-entrypoints/application/dialog-scope.ts",
+      "sha256": "2f2d232ce3e3394402e433d5c15987af0f9a6673fde953ca596fa2b87fe975f1"
+    },
+    {
+      "path": "prog/apps/api/src/modules/integration-entrypoints/index.ts",
+      "sha256": "c18d944d96a7049444fc88eec22679d282b75e21e6a9a0bc1fdd46b420547b5e"
+    },
+    {
+      "path": "prog/apps/api/src/modules/integration-entrypoints/integration-entrypoints.module.ts",
+      "sha256": "b03e7a869fbe6045a281de9d66d0154e8462c85e5382577ecc56d29ced109ca5"
+    },
+    {
+      "path": "prog/apps/api/test/fixtures/call-control-http.ts",
+      "sha256": "6c10b7ac059377e364aee869ec820276734630fbdcedd6be12b2b02782e850bd"
+    },
+    {
+      "path": "prog/apps/api/test/integration/call-control-races.spec.ts",
+      "sha256": "763397b37ac973d552f9f8b7023c82097af20b110044a3fb7cf51334aba38c0f"
+    },
+    {
+      "path": "prog/apps/api/test/integration/call-control.spec.ts",
+      "sha256": "7987314faedbcd4e7203ef57f808de5ad226ba79151b03f8a25ed767139cf269"
+    },
+    {
+      "path": "prog/apps/api/test/integration/integration-scope-di.spec.ts",
+      "sha256": "75862757f64eeb296d72ba402e66e5af7fbce3bbefbad6075dd5da976b5cae36"
+    },
+    {
+      "path": "prog/apps/api/test/integration/integration-scope.spec.ts",
+      "sha256": "6df82b2485a5ecf64725b8812dd759604cf2be1a70aad5b600cd5c8b9ff86cdc"
+    },
+    {
+      "path": "prog/docker/gateway/cabinet-entry.js",
+      "sha256": "c7128cfdbc6f14d5cf86581985d5f8476f0d1919bc6c502ff0db3a872b8d738d"
+    },
+    {
+      "path": "prog/docker/gateway/cabinet-ingress.conf",
+      "sha256": "e65d84b05fab44246cd25fded90f0138560bbdda7103ac24fcf0d1bb18fb4a1d"
+    },
+    {
+      "path": "prog/docker/gateway/cabinet-view.mjs",
+      "sha256": "f0fe23034177855f993f6662d852770b474dd31f50c8de6909b0cb51b67f1544"
+    },
+    {
+      "path": "prog/docker/gateway/dialog-ingress.conf",
+      "sha256": "edf41eca46bcc9d2f8688419980cea1028f43230d5a0cbf65e94434b54e0ce2d"
+    },
+    {
+      "path": "prog/docker/gateway/dialog-request-admission.js",
+      "sha256": "b162fcd719c4813e081545672c1ae0943f50f059348e1274f35d6b9227e6adf6"
+    },
+    {
+      "path": "prog/packages/contracts/src/messagebox/call-control.ts",
+      "sha256": "d1c5d589a32b5069ba94fd7178373c632f87903525137a0477a0f66a00cec295"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/decision-records/parity-decisions.md",
+      "sha256": "c85fb6bef15e108877e4064d01846e1378a76c50e6a590dfd90b10f0c88849a3"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/decision-records/provider-support.md",
+      "sha256": "bf26ab5ff4f4e8089a25288078176fba055e65bc507935cd2e72614a8856e8e9"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/public-contracts-local-development-20261201.md",
+      "sha256": "c6f8574472c3016da448da4c476e9310f2efee2d96384639509add8c0b27ad53"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/tasks/MB4-083.md",
+      "sha256": "2e41b0d554b71cd947867cdf3835f9b4873e9b616531c9ebfcd1525b1ae5c8ea"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/tasks/MB4-085.md",
+      "sha256": "20b120a37731d29b3e40e92d2769f524439019ba1ec95d7884595ae9e42efc03"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/tasks/MB4-086.md",
+      "sha256": "29a318e4e473e83c7979f67f60fe0d7cbb0e6c0ec946916ad21f0d890d729086"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/tasks/MB4-119.md",
+      "sha256": "10b324ae4b942f48db632b5b56b0e05306bdb8837ff9cf7751bff7765d146879"
+    }
+  ],
+  "waitingFor": [],
+  "live": false,
+  "details": {
+    "originalWriteScope": [
+      "apps/api/src/modules/calls/domain/call-control.ts",
+      "apps/api/src/modules/calls/application/call-control.ts",
+      "apps/api/src/modules/calls/infrastructure/call-control-adapter.ts",
+      "apps/api/src/modules/calls/presentation/call-control.controller.ts",
+      "apps/api/test/integration/call-control.spec.ts",
+      "apps/api/src/modules/calls/index.ts",
+      "apps/api/src/modules/calls/calls.module.ts",
+      "apps/api/src/modules/calls/infrastructure/persistence/call-control.table.ts",
+      "packages/contracts/src/messagebox/call-control.ts",
+      "packages/contracts/src/index.ts",
+      "apps/api/src/app.module.ts",
+      "apps/api/drizzle/<tool-generated-SQL-for-MB4-063>",
+      "apps/api/drizzle/meta/<tool-generated-snapshot-for-MB4-063>",
+      "apps/api/drizzle/meta/_journal.json",
+      "apps/api/src/modules/calls/application/call-query.ts",
+      "apps/api/src/modules/calls/application/call-control-ports.ts",
+      "apps/api/src/modules/calls/infrastructure/account-bound-calls.ts"
+    ],
+    "writeCandidates": [
+      "prog/apps/api/src/modules/access/application/integration-scope.ts",
+      "prog/apps/api/src/modules/access/domain/integration-scope.ts",
+      "prog/apps/api/src/modules/access/infrastructure/integration-scope.adapter.ts",
+      "prog/apps/api/src/modules/calls/application/call-iframe-context.ts",
+      "prog/apps/api/src/modules/calls/application/call-media-cabinet.ts",
+      "prog/apps/api/src/modules/calls/application/call-media-dialog.ts",
+      "prog/apps/api/src/modules/calls/application/call-media-fences.ts",
+      "prog/apps/api/src/modules/calls/application/call-media-ingress.ts",
+      "prog/apps/api/src/modules/calls/infrastructure/account-bound-call-media.ts",
+      "prog/apps/api/src/modules/calls/infrastructure/call-iframe-authority.ts",
+      "prog/apps/api/src/modules/calls/presentation/call-iframe-credential.ts",
+      "prog/apps/api/src/modules/integration-entrypoints/application/cabinet-authority.ts",
+      "prog/apps/api/src/modules/integration-entrypoints/application/cabinet-browser-policy.ts",
+      "prog/apps/api/src/modules/integration-entrypoints/application/call-scope.ts",
+      "prog/apps/api/src/modules/integration-entrypoints/application/dialog-scope.ts",
+      "prog/apps/api/src/modules/integration-entrypoints/index.ts",
+      "prog/apps/api/src/modules/integration-entrypoints/integration-entrypoints.module.ts",
+      "prog/apps/api/test/fixtures/call-control-http.ts",
+      "prog/apps/api/test/integration/call-control-races.spec.ts",
+      "prog/apps/api/test/integration/call-iframe-scope.spec.ts",
+      "prog/apps/api/test/integration/integration-scope-di.spec.ts",
+      "prog/apps/api/test/integration/integration-scope.spec.ts",
+      "prog/docker/gateway/cabinet-entry.js",
+      "prog/docker/gateway/cabinet-ingress.conf",
+      "prog/docker/gateway/cabinet-view.mjs",
+      "prog/docker/gateway/dialog-ingress.conf",
+      "prog/docker/gateway/dialog-request-admission.js"
+    ],
+    "previouslyAccepted": {
+      "path": "execution-run/results/MB4-063-orca-20261212-c437199bda60.json",
+      "sha256": "c437199bda6090c530e645d69f70856ae07cc3e78591edb3c43b7e42909a496d"
+    },
+    "verificationWindow": {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/admissions/owner-done-local-timing-20261212.json",
+      "sha256": "08b3247b5a908f0166eadc13dc89eefd953880d7d880979fcc882e0569206dff"
+    },
+    "busyElsewhere": [
+      "apps/api/src/modules/integration-entrypoints/application/dialog-embed-api.ts",
+      "apps/api/src/modules/integration-entrypoints/presentation/dialog-credential-boundary.ts"
+    ]
+  }
+}

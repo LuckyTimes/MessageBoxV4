@@ -1,10 +1,17 @@
+import { IntegrationsModule } from '#modules/integrations';
+import { CallIframeContext, CallSessions } from './application/call-iframe-context.js';
 import { PrivateCallMediaHandshake } from './infrastructure/private-call-media-handshake.js';
 import { ConnectionFacade } from '#modules/connections';
 import { ConfigModule } from '#platform/config/config.module';
 import { CallMediaUpgradeListener } from './presentation/call-media-upgrade.js';
 import { CallMediaTicketIndex } from './application/call-media-ticket-index.js';
 import { CallMediaCabinetAdmission } from './application/call-media-cabinet.js';
-import { CallMediaIngress, CallMediaIngressTransport } from './application/call-media-ingress.js';
+import { CallMediaDialogRegistration } from './application/call-media-dialog.js';
+import {
+  CallMediaIngress,
+  CallMediaIngressDependencies,
+  CallMediaIngressTransport,
+} from './application/call-media-ingress.js';
 import { CurrentCallMediaIngressTransport } from './infrastructure/call-media-ingress-adapter.js';
 import { CallMediaController } from './presentation/call-media.controller.js';
 import { CallQuery } from './application/call-query.js';
@@ -23,8 +30,18 @@ import { CallUnavailableError } from './domain/call-control.js';
 import { TransactionRunner } from '#platform/database/transaction-runner';
 import { PostgresCallMediaStore } from './infrastructure/call-media-adapter.js';
 import { IdentityModule } from '#modules/identity';
-import { AccessModule } from '#modules/access';
-import { MessagingModule } from '#modules/messaging';
+import {
+  AccessFacade,
+  AccessModule,
+  AccessReadFacade,
+  SessionResourceAuthorityFacade,
+  SendEligibilityFacade,
+} from '#modules/access';
+import {
+  ChannelConsentFacade,
+  MessagingModule,
+  MessageResourceReferencesFacade,
+} from '#modules/messaging';
 import { ConnectionsModule } from '#modules/connections';
 import { DatabaseModule } from '#platform/database/database.module';
 import {
@@ -38,10 +55,12 @@ import {
 import {
   CurrentCallAuthorityAdapter,
   PostgresCallStore,
-  UnboundCallProvider,
   CurrentCallMediaReadiness,
   SystemCallClock,
 } from './infrastructure/call-control-adapter.js';
+import { AccountBoundCallProvider } from './infrastructure/account-bound-calls.js';
+import { AccountBoundCallMedia } from './infrastructure/account-bound-call-media.js';
+import { CallMediaNativeBindings } from './infrastructure/call-media-native-bindings.js';
 import { CallControlController } from './presentation/call-control.controller.js';
 
 @Module({
@@ -49,6 +68,7 @@ import { CallControlController } from './presentation/call-control.controller.js
     ConfigModule,
     DatabaseModule,
     IdentityModule,
+    IntegrationsModule,
     AccessModule,
     MessagingModule,
     ConnectionsModule,
@@ -56,6 +76,8 @@ import { CallControlController } from './presentation/call-control.controller.js
   controllers: [CallControlController, CallMediaController],
   providers: [
     CallControl,
+    CallIframeContext,
+    CallSessions,
     CallMediaCabinetAdmission,
     CallMediaTicketIndex,
     CallMediaUpgradeListener,
@@ -66,12 +88,61 @@ import { CallControlController } from './presentation/call-control.controller.js
       inject: [ConnectionFacade, CallClock],
     },
     CallMediaIngress,
-    { provide: CallMediaIngressTransport, useClass: CurrentCallMediaIngressTransport },
+    CallMediaIngressDependencies,
+    CallMediaDialogRegistration,
+    AccountBoundCallMedia,
+    {
+      provide: CallMediaIngressTransport,
+      useFactory: (
+        ...[transport, handshake, clock, stock, binding]: [
+          ManagedCallMediaTransport,
+          PrivateCallMediaHandshake,
+          CallClock,
+          AccountBoundCallMedia,
+          CallMediaNativeBindings?,
+        ]
+      ) => new CurrentCallMediaIngressTransport(transport, handshake, clock, binding ?? stock),
+      inject: [
+        ManagedCallMediaTransport,
+        PrivateCallMediaHandshake,
+        CallClock,
+        AccountBoundCallMedia,
+        { token: CallMediaNativeBindings, optional: true },
+      ],
+    },
     CallQuery,
     { provide: CallMediaStore, useClass: PostgresCallMediaStore },
-    { provide: CallAuthority, useClass: CurrentCallAuthorityAdapter },
+    {
+      provide: CallAuthority,
+      useFactory: (
+        ...[access, reads, channels, references, sessions, eligibility, connections]: [
+          AccessFacade,
+          AccessReadFacade,
+          ChannelConsentFacade,
+          MessageResourceReferencesFacade,
+          SessionResourceAuthorityFacade,
+          SendEligibilityFacade,
+          ConnectionFacade,
+        ]
+      ) =>
+        new CurrentCallAuthorityAdapter(
+          access,
+          reads,
+          { channels, references, sessions, eligibility },
+          connections,
+        ),
+      inject: [
+        AccessFacade,
+        AccessReadFacade,
+        ChannelConsentFacade,
+        MessageResourceReferencesFacade,
+        SessionResourceAuthorityFacade,
+        SendEligibilityFacade,
+        ConnectionFacade,
+      ],
+    },
     { provide: CallStore, useClass: PostgresCallStore },
-    { provide: CallProvider, useClass: UnboundCallProvider },
+    { provide: CallProvider, useClass: AccountBoundCallProvider },
     { provide: CallMediaReadiness, useClass: CurrentCallMediaReadiness },
     {
       provide: ManagedCallMediaTransport,
@@ -122,6 +193,6 @@ import { CallControlController } from './presentation/call-control.controller.js
       inject: [CallAuthority, CallProvider, CallMediaReadiness, CallStore, CallClock],
     },
   ],
-  exports: [CallControl],
+  exports: [CallControl, CallMediaDialogRegistration],
 })
 export class CallsModule {}

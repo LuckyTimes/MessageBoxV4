@@ -42,12 +42,26 @@ function rangeHeader(request: IncomingMessage): string | undefined {
   const value = request.headers.range;
   return Array.isArray(value) ? value.join(',') : value;
 }
+export abstract class CabinetMediaDeliveryHttp {
+  abstract describe(
+    request: IncomingMessage,
+    response: ServerResponse,
+    target: DeliveryTarget,
+  ): Promise<void>;
+  abstract content(
+    request: IncomingMessage,
+    response: ServerResponse,
+    target: DeliveryTarget,
+  ): Promise<void>;
+}
+
 @Controller({ path: 'subjects', version: '1' })
 export class MediaDeliveryController {
   constructor(
     private readonly authentication: LocalCookieAuthenticationFacade,
     private readonly delivery: DeliverMedia,
     private readonly response: MediaDeliveryResponse,
+    private readonly cabinet: CabinetMediaDeliveryHttp,
   ) {}
   @Get(mediaDeliveryDescribePath)
   async describe(
@@ -58,6 +72,8 @@ export class MediaDeliveryController {
   ): Promise<void> {
     setMediaDeliveryPrivacyHeaders(response);
     const input = target(request, params, query);
+    if (request.method === 'GET' && request.headersDistinct['authorization'] !== undefined)
+      return this.cabinet.describe(request, response, input);
     const proof = await this.authentication.verify({
       cookie: request.headers.cookie,
       authorization: request.headers.authorization,
@@ -87,6 +103,8 @@ export class MediaDeliveryController {
   ): Promise<void> {
     setMediaDeliveryPrivacyHeaders(response);
     const input = target(request, params, query);
+    if (request.headersDistinct['authorization'] !== undefined)
+      return this.cabinet.content(request, response, input);
     const abort = new AbortController();
     const close = () => {
       if (!response.writableFinished) abort.abort();

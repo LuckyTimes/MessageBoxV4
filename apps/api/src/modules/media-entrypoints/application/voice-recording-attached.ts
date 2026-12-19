@@ -1,10 +1,8 @@
-import { Injectable } from '@nestjs/common';
+import { mediaKind } from './cabinet-credentials.js';
+import { Inject, Injectable } from '@nestjs/common';
 import { AccessFacade } from '#modules/access';
-import {
-  MessageResourceReferencesFacade,
-  type OwningMessageReference,
-  type OutgoingPayloadContext,
-} from '#modules/messaging';
+import { CabinetSsoFacade, DialogEmbedFacade } from '#modules/integrations';
+import type { OwningMessageReference, OutgoingPayloadContext } from '#modules/messaging';
 import { HistoryAttachmentsFacade, VoiceRecordingError, type UploadMetadata } from '#modules/media';
 import type { TransactionScope } from '#platform/database/transaction-scope';
 import { type CheckedDeliveryRead, AttachmentReads } from './attachment-reads.js';
@@ -12,10 +10,11 @@ import { type CheckedDeliveryRead, AttachmentReads } from './attachment-reads.js
 /** Historical read authority deliberately does not require a fresh active send session. */
 @Injectable()
 export class VoiceAttachedAuthority {
+  @Inject(CabinetSsoFacade) private readonly cabinet: CabinetSsoFacade | null = null;
   constructor(
     private readonly access: AccessFacade,
+    private readonly dialog: DialogEmbedFacade,
     private readonly reads: AttachmentReads,
-    private readonly references: MessageResourceReferencesFacade,
     private readonly descriptors: HistoryAttachmentsFacade,
   ) {}
   async authorize(
@@ -35,7 +34,7 @@ export class VoiceAttachedAuthority {
     messageId: string,
   ): Promise<Readonly<{ checked: CheckedDeliveryRead; message: OwningMessageReference }>> {
     const principal = await this.access.resolveCurrentContext(scope, {
-      kind: 'local_cookie',
+      kind: mediaKind(proof, this.cabinet, this.dialog),
       proof,
     });
     const checked = await this.reads.authorizeDelivery(scope, principal, {
@@ -43,17 +42,16 @@ export class VoiceAttachedAuthority {
       messageId,
       expectedGeneration: context.dialogGeneration,
     });
-    const actual = await this.references.revalidate(scope, checked.reference);
-    const message = actual.message;
+    const { messageBinding, tenantId, uploaderId, attachmentIds } = checked.authority;
     if (
-      !message ||
-      actual.tenantId !== context.tenantId ||
-      actual.actorUserId !== context.actorId ||
-      message.accountId !== context.accountId ||
-      message.conversationId !== context.conversationId
+      !messageBinding ||
+      tenantId !== context.tenantId ||
+      uploaderId !== context.actorId ||
+      messageBinding.accountId !== context.accountId ||
+      messageBinding.conversationId !== context.conversationId
     )
       throw new VoiceRecordingError('unavailable');
-    return { checked, message };
+    return { checked, message: { ...messageBinding, messageId, attachmentIds } };
   }
   async verify(
     scope: TransactionScope,

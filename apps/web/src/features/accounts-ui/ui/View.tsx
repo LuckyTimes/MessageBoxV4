@@ -155,6 +155,17 @@ function Editor({ account, model, blocked }: DetailsProps): ReactElement | null 
   );
 }
 
+function StopRetry({ account, model, blocked }: DetailsProps) {
+  if (!model.repeatStop || !account.stop?.current || account.stop.state !== 'unknown') return null;
+  return (
+    <Action
+      disabled={blocked || model.isReadingDiagnostics}
+      text="Повторить остановку аккаунта"
+      onClick={model.repeatStop}
+    />
+  );
+}
+
 function Details(props: DetailsProps): ReactElement {
   const { account } = props;
   const lifecycle = account.archived ? 'В архиве' : account.enabled ? 'Включён' : 'Отключён';
@@ -163,6 +174,7 @@ function Details(props: DetailsProps): ReactElement {
       <h2>{account.name}</h2>
       <p>{[providers[account.provider], lifecycle].join(' · ')}</p>
       {account.stop?.current && <p>Остановка · {account.stop.state}</p>}
+      <StopRetry {...props} />
       <Editor {...props} blocked={props.blocked || props.model.isReadingDiagnostics} />
       <AccountAuthorization {...props} />
     </>
@@ -216,7 +228,15 @@ export function View({
   return (
     <div className={styles['layout']} aria-busy={model.ops.busy}>
       <Catalog model={model} accountId={id} onAccountChange={onAccountChange} />
-      {accountId === null && <TelegramCompanySettings lifetime={lifetime} />}
+      {accountId === null &&
+        (lifetime.access.scope.cabinet ? (
+          <p>
+            Общие настройки Telegram доступны только при локальном входе. Адресами коннекторов
+            управляет администратор платформы.
+          </p>
+        ) : (
+          <TelegramCompanySettings lifetime={lifetime} />
+        ))}
       {id && <AccountPanel key={id} catalog={model} id={id} diagnostics={diagnostics} />}
       {accountId && !id && <State kind="error" message={unavailable} />}
     </div>

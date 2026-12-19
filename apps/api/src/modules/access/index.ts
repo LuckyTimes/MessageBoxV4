@@ -1,7 +1,12 @@
 export { AccessModule } from './access.module.js';
 export {
+  ResolveAccountsProjection,
+  type ReadCurrentAccess,
+} from './application/current-access.use-case.js';
+export {
   AccessFacade,
   type AccessContextRequest,
+  type CurrentAccessProjection,
   type AccessAdministrationRequest,
   type AccessAdministrationOperation,
   type CheckedAdministrationFacts,
@@ -157,3 +162,12 @@ export {
   type NativeInboundServiceRequest,
   type CheckedNativeInboundServicePermission,
 } from './application/native-inbound-service.facade.js';
+
+export { AccessPrivacyIntents } from './application/privacy-intents.facade.js';
+export { SubscriptionAuthorityReader } from './application/revocation.js';
+
+export {
+  DeliverySessionOrigin,
+  type DeliverySessionReference,
+} from './application/delivery-session-origin.js';
+export { permitsExistingBinding } from './infrastructure/binding-resource-policy.js';

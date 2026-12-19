@@ -1,6 +1,12 @@
 import { Injectable } from '@nestjs/common';
 import type { TransactionScope } from '#platform/database/transaction-scope';
-import { ChannelConsentFacade, DialogTransferRepository } from './dialog-transfer.js';
+import {
+  ChannelConsentFacade,
+  DialogTransferRepository,
+  type CallPeerRequest,
+  type DirectCallPeer,
+} from './dialog-transfer.js';
+import { MessageResourceReferencesFacade } from './message-resource-references.facade.js';
 import { ChannelConsentPolicy } from './channel-consent-policy.js';
 import { SessionResourceUnavailableError } from './session-state.facade.js';
 import {
@@ -29,6 +35,7 @@ export class CurrentChannelConsent extends ChannelConsentFacade {
   constructor(
     private readonly policy: ChannelConsentPolicy,
     private readonly transfers: DialogTransferRepository,
+    private readonly references: MessageResourceReferencesFacade,
   ) {
     super();
   }
@@ -37,7 +44,52 @@ export class CurrentChannelConsent extends ChannelConsentFacade {
     context: unknown,
     input: ChannelSelection & Partial<ConsentReference>,
   ): Promise<void> {
+    return this.checkCurrent(scope, context, capture(input));
+  }
+  async requireCallReadTarget(
+    scope: TransactionScope,
+    reference: object,
+    selection: ChannelSelection,
+  ): Promise<DirectCallPeer> {
+    const wanted = capture(selection);
+    const current = await this.references.revalidate(scope, reference);
+    if (
+      current.tenantId !== scope.tenantId ||
+      current.subjectId !== wanted.subjectId ||
+      current.dialogGeneration !== wanted.expectedGeneration ||
+      current.assignmentVersion !== wanted.expectedAssignmentVersion ||
+      current.activeSessionId !== wanted.expectedSessionId
+    )
+      throw new SessionResourceUnavailableError();
+    const peer = await this.transfers.findDirectCallPeer(scope, wanted);
+    if (!peer) throw new SessionResourceUnavailableError();
+    return peer;
+  }
+  async requireCurrentCallPeer(
+    scope: TransactionScope,
+    context: unknown,
+    input: CallPeerRequest,
+  ): Promise<DirectCallPeer> {
     const wanted = capture(input);
+    const direction = input.direction;
+    const observed = direction === 'incoming' ? { ...input.observed } : null;
+    await this.checkCurrent(scope, context, wanted);
+    const peer = await this.transfers.findDirectCallPeer(scope, wanted);
+    if (
+      peer === null ||
+      (direction !== 'outgoing' &&
+        (observed?.tenantId !== scope.tenantId ||
+          observed.accountId !== wanted.accountId ||
+          observed.externalId !== peer.externalId))
+    )
+      throw new SessionResourceUnavailableError();
+    return peer;
+  }
+  private async checkCurrent(
+    scope: TransactionScope,
+    context: unknown,
+    wanted: ChannelSelection & Partial<ConsentReference>,
+  ): Promise<void> {
     if (typeof context !== 'object' || context === null)
       throw new SessionResourceUnavailableError();
     const bound = await this.policy.load(scope, context, wanted);

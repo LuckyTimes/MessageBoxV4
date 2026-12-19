@@ -1,5 +1,4 @@
 import { useLayoutEffect, useRef, type RefObject, type UIEvent } from 'react';
-import type { MessageBoxHistoryEntry } from '@app/contracts';
 
 interface Anchor {
   key: string;
@@ -47,7 +46,7 @@ interface ScrollAnchor {
 }
 
 export function useScrollAnchor(
-  rows: readonly MessageBoxHistoryEntry[],
+  rows: readonly unknown[],
   positionRef: TimelineScrollRef,
   accessRevision: number,
 ): ScrollAnchor {
@@ -80,4 +79,22 @@ export function useScrollAnchor(
         positionRef.current = { accessRevision, anchors: anchorsIn(currentTarget) };
     },
   };
+}
+
+export function onScreen(node: Element, viewport: HTMLElement): boolean {
+  const row = node.getBoundingClientRect();
+  const clip = viewport.getBoundingClientRect();
+  return (
+    Math.max(row.top, clip.top, 0) < Math.min(row.bottom, clip.bottom, window.innerHeight) &&
+    Math.max(row.left, clip.left, 0) < Math.min(row.right, clip.right, window.innerWidth) &&
+    getComputedStyle(node).visibility === 'visible'
+  );
+}
+
+export function activeViewport(): boolean {
+  return (
+    document.visibilityState === 'visible' &&
+    document.hasFocus() &&
+    !document.querySelector('dialog[open]')
+  );
 }

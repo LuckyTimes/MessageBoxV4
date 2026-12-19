@@ -9,10 +9,14 @@ import { conversations } from './persistence/conversations.table.js';
 import { subjects } from './persistence/subjects.table.js';
 import { contacts } from './persistence/contacts.table.js';
 type Message = Extract<NativeInboundEnvelope, { kind: 'message' }>['payload'];
+export type InboundConversationKind = (typeof conversations.$inferSelect)['kind'];
 @Injectable()
 export class InboundConversations {
   constructor(private readonly store: InboundStore) {}
-  async adopt(scope: TransactionScope, input: AcceptedInboundEvent): Promise<void> {
+  async adopt(
+    scope: TransactionScope,
+    input: AcceptedInboundEvent,
+  ): Promise<InboundConversationKind> {
     if (input.envelope.kind !== 'message') throw new InboundIdentityConflictError();
     const { target } = input,
       db = this.store.target(scope, target),
@@ -30,7 +34,7 @@ export class InboundConversations {
     this.requireMaxIdentity(input, m);
     if (!existing) {
       await this.create(scope, input);
-      return;
+      return kind;
     }
     this.requireExisting(input, m, existing);
     if (existing.kind === 'unknown' && kind !== 'unknown') {
@@ -41,6 +45,7 @@ export class InboundConversations {
     } else if (kind !== 'unknown' && existing.kind !== kind)
       throw new InboundIdentityConflictError();
     await this.title(scope, input, m);
+    return m.conversation_kind ?? existing.kind;
   }
   private requireMaxIdentity(input: AcceptedInboundEvent, m: Message): void {
     const kind = m.conversation_kind;
@@ -58,6 +63,7 @@ export class InboundConversations {
   ): void {
     if (
       existing.accountId !== input.target.accountId ||
+      existing.externalId !== input.target.externalConversationId ||
       existing.subjectId !== input.target.subjectId
     )
       throw new InboundIdentityConflictError();

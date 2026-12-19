@@ -1,3 +1,4 @@
+import { adminReadHeaders } from '../application/cabinet-credentials.js';
 import { AppConfig } from '#platform/config/app-config';
 import { ListMembershipsUseCase } from '../application/list-memberships.use-case.js';
 import type { IncomingMessage, ServerResponse } from 'node:http';
@@ -92,8 +93,7 @@ export class MembershipsController {
 }
 function headers(request: IncomingMessage) {
   return {
-    cookie: request.headers.cookie,
-    authorization: request.headers.authorization,
+    ...adminReadHeaders(request),
     origin: request.headers.origin,
     csrfToken: request.headers['x-csrf-token'],
   };

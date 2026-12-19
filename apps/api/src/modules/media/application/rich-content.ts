@@ -1,3 +1,4 @@
+import { projectStory, type AuthorMetadata, type StoryMetadata } from './story-read-projection.js';
 import type { TransactionRequest } from '#platform/database/transaction-runner';
 import type { LockKey, TransactionScope } from '#platform/database/transaction-scope';
 import {
@@ -69,7 +70,23 @@ export abstract class CurrentRichContentSource {
   ): Promise<StoryIngress | null>;
 }
 
+export type RichContentReadRequest = StoryReadRequest | AvatarReadRequest;
+
+export interface RichContentReadSource {
+  transaction(request: RichContentReadRequest): TransactionRequest | null;
+  read(scope: TransactionScope, request: RichContentReadRequest): Promise<StoryReadAccess | null>;
+}
+
+export abstract class RichContentReadRegistration {
+  abstract registerReader(reader: RichContentReadSource): void;
+}
+
 export abstract class StoryAuthority {
+  publish?(
+    request: StoryReadRequest,
+    check: (scope: TransactionScope) => Promise<boolean>,
+    write: () => void,
+  ): Promise<boolean>;
   // Hold current D13 authority and the common Media author fence until the callback returns.
   // Reads share the fence and ingress takes it exclusively to order publication and revocation.
   abstract withScope<T>(
@@ -107,7 +124,11 @@ export type StorySelection = Readonly<{
   storyId: string | null;
   at: number;
   limit: number;
+  before?: StoryPosition;
 }>;
+
+export type StoryPosition = Readonly<{ publishedAt: string; id: string }>;
+export type StorySelectionRecord = StoryRecord & Readonly<{ publishedKey: string }>;
 export abstract class StoryMetadataStore {
   // The Media adapter applies audience, active window, ordering and limit before returning rows.
   abstract selectActive(
@@ -120,16 +141,13 @@ export abstract class StoryMetadataStore {
     key: StoryKey,
     decide: (current: StoryEntry | null) => StoryChange,
   ): Promise<StoryDisposition>;
-  abstract findForReadback(scope: TransactionScope, key: StoryKey): Promise<StoryEntry | null>;
+  abstract findForReadback(
+    scope: TransactionScope,
+    key: StoryKey,
+  ): Promise<(StoryEntry & { readonly persistedId?: string }) | null>;
 }
 
 type Blocked = Exclude<StorySupport, 'supported'> | 'denied';
-type AuthorMetadata = Readonly<{ id: string; display_name: string | null }>;
-type StoryMetadata = Readonly<{ id: string; published_at: string; expires_at: string }> &
-  (
-    | Readonly<{ kind: 'text'; text: string }>
-    | Readonly<{ kind: 'image' | 'video'; caption: string | null; media_status: 'metadata_only' }>
-  );
 export type StoryReadResult =
   | Readonly<{ status: Blocked }>
   | Readonly<{
@@ -175,18 +193,6 @@ export function sameRichContentContext(before: StoryReadAccess, fresh: StoryRead
   );
 }
 
-function projectStory(record: StoryRecord): StoryMetadata {
-  const { content, lifetime } = record;
-  const fields = {
-    id: record.id,
-    published_at: new Date(lifetime.publishedAt).toISOString(),
-    expires_at: new Date(lifetime.expiresAt).toISOString(),
-  };
-  return content.kind === 'text'
-    ? { ...fields, kind: 'text', text: content.text }
-    : { ...fields, kind: content.kind, caption: content.caption, media_status: 'metadata_only' };
-}
-
 export function eligibleRichContentAuthor(
   access: StoryReadAccess,
   request: RichContentTarget,
@@ -196,7 +202,11 @@ export function eligibleRichContentAuthor(
   return request.participantId === undefined || request.participantId === author.id ? author : null;
 }
 
-function matchesSelection(story: StoryRecord, selection: StorySelection, at: number): boolean {
+export function matchesSelection(
+  story: StoryRecord,
+  selection: StorySelection,
+  at: number,
+): boolean {
   return (
     isLocalId(story.id) &&
     sameStoryAudience(selection.audience, story.audience) &&
@@ -225,6 +235,32 @@ export class ReadStoryMetadata {
     const stillActive = (story: StoryMetadata) => at < Date.parse(story.expires_at);
     if (result.status === 'available') return stillActive(result.story) ? result : denied;
     return { ...result, stories: result.stories.filter(stillActive) };
+  }
+
+  async publishOne(
+    target: Extract<StoryReadRequest, { operation: 'open' }>,
+    write: (result: Extract<StoryReadResult, { status: 'available' }>) => void,
+  ): Promise<boolean> {
+    const request = Object.freeze({ ...target });
+    if (!isLocalId(request.storyId) || !this.authority.publish) return false;
+    let available: Extract<StoryReadResult, { status: 'available' }> | undefined;
+    let written = false;
+    await this.authority.publish(
+      request,
+      async (scope) => {
+        const result = await this.read(scope, request);
+        if (result.status !== 'available') return false;
+        available = result;
+        return true;
+      },
+      () => {
+        if (available && this.now() < Date.parse(available.story.expires_at)) {
+          write(available);
+          written = true;
+        }
+      },
+    );
+    return written;
   }
 
   private async read(scope: TransactionScope, request: StoryReadRequest): Promise<StoryReadResult> {

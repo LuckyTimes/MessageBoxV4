@@ -41,7 +41,12 @@ export class MediaDeliverySessions {
     principal: IntegratedMediaPrincipal,
     request: IntegratedMediaRequest,
   ): Promise<Readonly<{ checked: CheckedDeliveryRead; permission: object }>> {
-    const checked = await this.reads.authorizeDelivery(scope, principal.context, request.target);
+    const checked = await this.reads.authorizeDelivery(
+      scope,
+      principal.context,
+      request.target,
+      request.surface === 'metadata' ? request.target.attachmentId : undefined,
+    );
     const pathTemplate =
       '/api/v1/subjects/:subjectId/attachments/:attachmentId' +
       (request.surface === 'content' ? '/content' : '');

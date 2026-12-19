@@ -1,3 +1,4 @@
+import { adminReadHeaders } from '../application/cabinet-credentials.js';
 import type { IncomingMessage } from 'node:http';
 import {
   BadRequestException,
@@ -32,8 +33,7 @@ export class DeleteGroupController {
     if (!correlationId) throw new InternalServerErrorException();
     await this.groups.execute(
       {
-        cookie: request.headers.cookie,
-        authorization: request.headers.authorization,
+        ...adminReadHeaders(request),
         origin: request.headers.origin,
         csrfToken: request.headers['x-csrf-token'],
       },

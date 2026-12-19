@@ -1,0 +1,881 @@
+{
+  "taskId": "MB4-056",
+  "status": "DONE",
+  "taskDone": true,
+  "scope": "synthetic_local",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "recordedAt": "2026-12-07T16:14:57.958618+00:00",
+  "hostVerification": {
+    "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && hostname && pwd'",
+    "ordinarySSH": "blocked_by_system_include_permissions",
+    "profile": "owner-approved direct SSH",
+    "exitCode": 0
+  },
+  "playbookV31": "ABSENT_AT_PROJECT_ROOT",
+  "receiptPath": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-03/MB4-056-final.json",
+  "priorReceipt": {
+    "path": "/home/vladimir/Documents/MessageBoxV4+/prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-056-orca-20261207-708d971ad30a.json",
+    "sha256": "708d971ad30a641eec5322c0f2169e8051b7570ad0d27e2788be6afbf928b4ce",
+    "bytes": 94325
+  },
+  "priorPublishedEvidence": {
+    "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-03/provider-faults-evidence-before.json",
+    "sha256": "708d971ad30a641eec5322c0f2169e8051b7570ad0d27e2788be6afbf928b4ce",
+    "bytes": 94325
+  },
+  "testedRevision": {
+    "head": "650b7b3c1634d75040f141d16178dd0c9e25e6ac",
+    "snapshot": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-03/snapshot",
+    "applicationInputsEqualToAppliedFiles": true,
+    "concurrentMB4071": {
+      "overlappingWritePaths": [],
+      "usedFrozenReadInputs": true
+    }
+  },
+  "protectiveChange": [
+    "Bind every native callback to the captured SDK object, account and monotonic admission generation.",
+    "Invalidate the generation on disconnect, stop, credential change and revocation. Detach handlers where possible.",
+    "Check generation and SDK identity on entry, again after awaited work, and just before durably appending SQLite events.",
+    "Old callback must produce zero receipt/watermark/ACK/cursor mutations. Current callback must still record its synthetic receipt once."
+  ],
+  "commands": [
+    {
+      "name": "host",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && hostname && pwd'",
+      "exitCode": 0
+    },
+    {
+      "name": "ociBuild",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -C prog -f docker/providers/telegram-generation/build.mk \"WORK=$PWD/prog/.cache/messagebox-v4/MB4-056/pf-20261207-03/published-05\" build > prog/.cache/messagebox-v4/MB4-056/pf-20261207-03/logs/build-published-05.log 2>&1'",
+      "exitCode": 0,
+      "log": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-03/logs/build-published-05.log",
+        "sha256": "cb795e1648064fc1af27623a80c09cc5f81453f97ee9584438b60a1981175387",
+        "bytes": 6050
+      }
+    },
+    {
+      "name": "telegramNative",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && docker run --rm --pull never --network none --read-only --cap-drop ALL --security-opt no-new-privileges --user \"$(id -u):$(id -g)\" --mount \"type=bind,src=/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-03/telegram-generation-fixture.py,dst=/generation.py,readonly\" --mount \"type=bind,src=/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-03/native-final-03,dst=/fixture\" --entrypoint python mb4-056-telegram@sha256:4d3410b162e1c9235117346f46b8bb61f0f3e739060ad7ab891c5264006e3547 -I -B /generation.py > /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-03/logs/native-final-03.log 2>&1'",
+      "exitCode": 0,
+      "log": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-03/logs/native-final-03.log",
+        "sha256": "6a818116f4c41c7cca7016cdd8a54f3c09d59c187355c17375fa67ea975d9a7d",
+        "bytes": 323
+      }
+    },
+    {
+      "name": "runtimeComposePins",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && docker compose --env-file /dev/null --project-name mb4056-image-pins -f prog/docker/providers/runtime-compose.yaml config --images telegram telegram-local whatsapp max max-local'",
+      "exitCode": 0,
+      "log": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-03/logs/runtime-pins-final.log",
+        "sha256": "cc77286a3404a35345d9e76c231c7f24c2a7cb69fe4858e2200752e03b60507b",
+        "bytes": 673
+      }
+    },
+    {
+      "name": "runtimeControllerPins",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh -n prog/docker/providers/runtime-controller.sh && for provider in telegram whatsapp max; do provider=\"$provider\" /bin/sh -eu -c '\"'\"'. ./prog/docker/providers/runtime-controller.sh; directory=/nonexistent; configure_provider; printf \"%s %s\\n\" \"$provider\" \"$image\"'\"'\"'; done'",
+      "exitCode": 0,
+      "log": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-03/logs/runtime-pins-final.log",
+        "sha256": "cc77286a3404a35345d9e76c231c7f24c2a7cb69fe4858e2200752e03b60507b",
+        "bytes": 673
+      }
+    },
+    {
+      "name": "runtimeDeny",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && docker compose --env-file /dev/null --project-name mb4056-pf3-deny -f prog/docker/providers/runtime-compose.yaml --profile telegram-deny run --pull never --rm --no-deps -T telegram > /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-03/logs/compose-deny-final.log 2>&1'",
+      "exitCode": 78,
+      "expectedExitCode": 78,
+      "log": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-03/logs/compose-deny-final.log",
+        "sha256": "65dd61ec9424496e10335630a8d46bd950cf6e7ee4af454680c9410a088c1e7a",
+        "bytes": 27
+      }
+    },
+    {
+      "name": "apiBuildAndCheck",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && export CARD_PROG=\"/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-03/snapshot\" HOST_UID=\"$(id -u)\" HOST_GID=\"$(id -g)\" && make -C \"$CARD_PROG\" SHELL=/bin/sh \"TOOLS_COMPOSE=docker compose --env-file /dev/null --project-name mb4056-pf3-offline -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-03/offline.yaml\" mb4-api-build check > /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-03/logs/build-check-exact.log 2>&1'",
+      "exitCode": 0,
+      "log": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-03/logs/build-check-exact.log",
+        "sha256": "3c7b397ec323a645afafff3a908683f36aa9ed6a1a1c79cf97e551cfaa51e588",
+        "bytes": 1502
+      }
+    },
+    {
+      "name": "apiCheck",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && export CARD_PROG=\"/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-03/snapshot\" HOST_UID=\"$(id -u)\" HOST_GID=\"$(id -g)\" && make -C \"$CARD_PROG\" SHELL=/bin/sh \"TOOLS_COMPOSE=docker compose --env-file /dev/null --project-name mb4056-pf3-offline -f /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-03/offline.yaml\" mb4-api-check > /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-03/logs/api-check-typed.log 2>&1'",
+      "exitCode": 0,
+      "log": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-03/logs/api-check-typed.log",
+        "sha256": "57bdb46ccfd5f15e70f5a731f0f18ca9fa0f9bd217b0dd2971458cd1abbb7222",
+        "bytes": 1012
+      }
+    },
+    {
+      "name": "inbound",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-03/run-inbound-02.sh apps/api/test/acceptance/provider-faults.spec.ts > /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-03/logs/inbound-run-exact.log 2>&1'",
+      "exitCode": 0,
+      "log": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-03/logs/inbound-run-exact.log",
+        "sha256": "5285ccfca84bb4c1cbbf16a8b2a79261f014f18544d1265e3316fb4d66e55273",
+        "bytes": 1174
+      },
+      "runner": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-03/run-inbound-02.sh",
+        "sha256": "5a49bedf4e162915f9badbf45d4105e9763f7cc35de9a44de70a529e7dc2ff61",
+        "bytes": 2894
+      }
+    },
+    {
+      "name": "archiveAndDelivery",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-03/run-stock-06.sh apps/api/test/integration/archive-stock.spec.ts apps/api/test/integration/delivery-stock.spec.ts > /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-03/logs/stock-run-06.log 2>&1'",
+      "exitCode": 0,
+      "log": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-03/logs/stock-run-06.log",
+        "sha256": "9dc05ae932b41a9e3bc3f840702cd07b516bd3418d8d7f60dd39908be9423ab7",
+        "bytes": 1713
+      },
+      "runner": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-03/run-stock-06.sh",
+        "sha256": "6765bdaac370789b93e6cf5beb97f0964e29fe804eb68479b6ae52847cd664f1",
+        "bytes": 3175
+      }
+    },
+    {
+      "name": "lifecycle",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-03/run-stock.sh apps/api/test/integration/origin-stock.spec.ts apps/api/test/integration/provider-account-lifecycle-races.spec.ts apps/api/test/integration/outbound-worker-races.spec.ts > /home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-03/logs/stock-run-01.log 2>&1'",
+      "exitCode": 1,
+      "log": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-03/logs/stock-run-01.log",
+        "sha256": "9dc05ae932b41a9e3bc3f840702cd07b516bd3418d8d7f60dd39908be9423ab7",
+        "bytes": 1713
+      },
+      "runner": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-03/run-stock.sh",
+        "sha256": "9da321c7a162b30b30183ca151b23c846466144b42eb775c6762de3f63bd1c63",
+        "bytes": 3161
+      },
+      "selectedLifecycleExitCode": 0,
+      "otherSelections": "The reused origin selection collided with an existing run ID. The worker-race selection used a stock MAX profile with no primed account. Earlier proper worker-race evidence is preserved."
+    }
+  ],
+  "profiles": {
+    "inbound": {
+      "profile": "owning HTTP/PostgreSQL",
+      "runId": "inbound-v4-provider-faults",
+      "selected": 11,
+      "passed": 11,
+      "sourceDrift": [],
+      "cases": [
+        "PF-01 commit before ACK and canonical replay",
+        "PF-01 rollback, ambiguous commit, lost ACK and lease recovery",
+        "PF-03 serialize account disable with the ACK fence",
+        "PF-04 ordering and PF-07 monotonic inbound Telegram read watermark",
+        "PF-05 schema denial, exact cutoff and live/history coalescing",
+        "PF-05 namespace isolation with literal IDs",
+        "PF-05 MAX identity promotion and WhatsApp source binding",
+        "PF-06 roll back after a partial Media transaction",
+        "PF-03 and PF-05 account/workspace fences and restart with the same cutoff",
+        "PF-04 own echo retains one local author and attachment job",
+        "PF-06 restrained replay, descriptor provenance and maximum batch"
+      ],
+      "exitCode": 0,
+      "summary": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-03/snapshot/.cache/messagebox-v4/MB4-056/inbound-v4-provider-faults/summary.json",
+        "sha256": "df1d0d5da5ff66995281ea8713bea642256a4f4cee081ffc636258b680099f42",
+        "bytes": 281962
+      },
+      "results": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-03/snapshot/.cache/messagebox-v4/MB4-056/inbound-v4-provider-faults/results.json",
+        "sha256": "670953ee0bc34318605617562b7cdc919b6b0eb51975fbdc584de43c9a397aa0",
+        "bytes": 3565
+      }
+    },
+    "archive": {
+      "profile": "owning HTTP/worker/PostgreSQL",
+      "runId": "pf03-pf04-stock-v6-archive-stock",
+      "selected": 1,
+      "passed": 1,
+      "sourceDrift": [],
+      "cases": [
+        "PF-03 archive requires admin CSRF, cancels only queued and fences exact send replay"
+      ],
+      "exitCode": 0,
+      "summary": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-03/snapshot/.cache/messagebox-v4/MB4-056/pf03-pf04-stock-v6-archive-stock/summary.json",
+        "sha256": "da41e7515ed76f66ee572e5c0fc86d06b8fa6fe9c10c406af4fc93c9015c8cd6",
+        "bytes": 155862
+      },
+      "results": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-03/snapshot/.cache/messagebox-v4/MB4-056/pf03-pf04-stock-v6-archive-stock/results.json",
+        "sha256": "80f66d3fb91edb1a60ed5a6f8bff239ec29d005aefa6be79a855239d2170bc9d",
+        "bytes": 976
+      }
+    },
+    "delivery": {
+      "profile": "owning HTTP/worker/PostgreSQL",
+      "runId": "pf03-pf04-stock-v6-delivery-stock",
+      "selected": 2,
+      "passed": 2,
+      "sourceDrift": [],
+      "cases": [
+        "PF-04 retry consults a persisted dispatch, projects late acceptance and never sends again",
+        "PF-04 terminal failed by-key admits one durable retry under concurrent keys"
+      ],
+      "exitCode": 0,
+      "summary": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-03/snapshot/.cache/messagebox-v4/MB4-056/pf03-pf04-stock-v6-delivery-stock/summary.json",
+        "sha256": "5384c1ac5f5c92c31462516d954e00444a015802c262ae2ff9c727ea4d5ac30a",
+        "bytes": 155867
+      },
+      "results": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-03/snapshot/.cache/messagebox-v4/MB4-056/pf03-pf04-stock-v6-delivery-stock/results.json",
+        "sha256": "f2ea8aae7b47c44d38fbed032f8b0f9c741b6838142339bb711bf38437589612",
+        "bytes": 1282
+      }
+    },
+    "lifecycle": {
+      "profile": "owning HTTP/PostgreSQL",
+      "runId": "stock-scope-provider-account-lifecycle-races",
+      "selected": 6,
+      "passed": 6,
+      "sourceDrift": [],
+      "cases": [
+        "L15 revocation waits for active egress; subsequent revoked retry cannot POST",
+        "R01 actual concurrent public rename CAS has one winner and one conflict without mixed state",
+        "R02 real queued cancellation then injected failure rolls back account and stop intent in same transaction",
+        "R03 public stop DTO distinguishes current pending, unknown and superseded generation after real timeout and late ACK",
+        "R04 public stop DTO records explicit unsupported without remote completion or POST",
+        "R05 expired genuine session with valid CSRF cannot observe or dispatch stop"
+      ],
+      "exitCode": 0,
+      "summary": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-03/snapshot/.cache/messagebox-v4/MB4-056/stock-scope-provider-account-lifecycle-races/summary.json",
+        "sha256": "e348298dffec0bd0e00607617ab5dae184920cb9d40a27c97816118c3368d6a4",
+        "bytes": 279031
+      },
+      "results": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-03/snapshot/.cache/messagebox-v4/MB4-056/stock-scope-provider-account-lifecycle-races/results.json",
+        "sha256": "3b23a160a63d81c958d706e45d9a10636080906ac88e3190c4fca9dae62e2d79",
+        "bytes": 2661
+      }
+    }
+  },
+  "environment": {
+    "postgres": "18.6",
+    "migrationBatch": "120_001",
+    "providerImages": [
+      "mb4-056-telegram@sha256:4d3410b162e1c9235117346f46b8bb61f0f3e739060ad7ab891c5264006e3547",
+      "mb4-120-max@sha256:20133e93c014e604e59a683af0c470400a94c8378032484f70933e7ca0216d4f",
+      "mb4-135-whatsapp@sha256:cf91baa9f8f07582e11b9cef3dacc71d719ffef8c9cdd3739747d6fdc2a5e796"
+    ],
+    "providerEgress": 0,
+    "production": false,
+    "liveAccountChecks": 0,
+    "realChecksOwnerGate": "MB4-103",
+    "cutover": false,
+    "brokerImage": "centrifugo/centrifugo@sha256:3cfded0eb9216882dcb2a77256a89d185654b4e32294934f8de2935fff3c70ec",
+    "liveProviderEgress": 0,
+    "nativePythonNetwork": "none",
+    "postgresNetwork": "none",
+    "registryLiveConnections": 0
+  },
+  "ociBuild": {
+    "base": "mb4-117-telegram@sha256:90477d4d366936741698904ae42b2f11c0151acf1e6cdea92d0b634c55602ea9",
+    "image": "mb4-056-telegram@sha256:4d3410b162e1c9235117346f46b8bb61f0f3e739060ad7ab891c5264006e3547",
+    "primary": {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-03/published-05/primary.oci.tar",
+      "sha256": "dcb5e2adf8a32044774f0625f3bec400130cd194f68b129aef7c5110efbe583d",
+      "bytes": 97792000
+    },
+    "replay": {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-03/published-05/replay.oci.tar",
+      "sha256": "dcb5e2adf8a32044774f0625f3bec400130cd194f68b129aef7c5110efbe583d",
+      "bytes": 97792000
+    },
+    "verifiedInheritedLayers": 16,
+    "newLayers": 1,
+    "compressedBlobsAndUncompressedDiffIdsVerified": true,
+    "identicalArchives": true,
+    "unchangedImageRuntimeConfig": true,
+    "metadata": {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-03/published-05/primary.json",
+      "sha256": "eee8ba9a367215ab2c2187c1fdfb1ce6ecc9fcf76eedc3288fcd75eda72ac330",
+      "bytes": 1876
+    }
+  },
+  "telegramNative": {
+    "image": "mb4-056-telegram@sha256:4d3410b162e1c9235117346f46b8bb61f0f3e739060ad7ab891c5264006e3547",
+    "runner": {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-03/telegram-generation-fixture.py",
+      "sha256": "67419e9ab3d4c0dce220f10796589ba4eab789e115c4a4ae5f1a62c24e53ec3e",
+      "bytes": 12153
+    },
+    "observations": {
+      "PF-07": {
+        "positiveReadEvents": 3,
+        "staleWrites": 0,
+        "max": 2147483647
+      },
+      "PF-08": {
+        "lifecycle": [
+          "revoked",
+          "replaced",
+          "reconnected",
+          "stopped"
+        ],
+        "staleSQLiteMutations": 0,
+        "durableReopen": true,
+        "qrCalls": 0,
+        "earlyAuthorizedMessageRetained": true,
+        "separateAccountQrCompleted": true,
+        "positiveSendByKeyHistory": true
+      }
+    },
+    "exitCode": 0
+  },
+  "runtimePins": {
+    "composeAndController": [
+      "mb4-056-telegram@sha256:4d3410b162e1c9235117346f46b8bb61f0f3e739060ad7ab891c5264006e3547",
+      "mb4-120-max@sha256:20133e93c014e604e59a683af0c470400a94c8378032484f70933e7ca0216d4f",
+      "mb4-135-whatsapp@sha256:cf91baa9f8f07582e11b9cef3dacc71d719ffef8c9cdd3739747d6fdc2a5e796",
+      "mb4-056-telegram@sha256:4d3410b162e1c9235117346f46b8bb61f0f3e739060ad7ab891c5264006e3547",
+      "mb4-120-max@sha256:20133e93c014e604e59a683af0c470400a94c8378032484f70933e7ca0216d4f",
+      "telegram sha256:4d3410b162e1c9235117346f46b8bb61f0f3e739060ad7ab891c5264006e3547",
+      "whatsapp sha256:cf91baa9f8f07582e11b9cef3dacc71d719ffef8c9cdd3739747d6fdc2a5e796",
+      "max sha256:20133e93c014e604e59a683af0c470400a94c8378032484f70933e7ca0216d4f"
+    ],
+    "deniedWithoutProvisioning": true,
+    "denyExitCode": 78
+  },
+  "historicalNonpassing": [
+    {
+      "log": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-03/logs/build-trial.log",
+        "sha256": "ad2fe97f671054db08ffb30c7105f927d1ddc763dc109001a72afc020fe1010a",
+        "bytes": 1408
+      }
+    },
+    {
+      "log": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-03/logs/build-published.log",
+        "sha256": "5ae32ccde3125b585f8d88ca12118511f3f232b206cd833ce43e2f248c44bb65",
+        "bytes": 3443
+      }
+    },
+    {
+      "log": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-03/logs/build-published-03.log",
+        "sha256": "55f8c60055ddc8de83cf1287797b37082cce5a53bccaaabf0410f5c616f35e98",
+        "bytes": 5946
+      }
+    },
+    {
+      "log": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-03/logs/stock03b-origin-stock.log",
+        "sha256": "8d8da8b45d23b373f1aca5df84a06c714b9e6cb5b96cee8ed88134fd08ee3a16",
+        "bytes": 66106
+      }
+    },
+    {
+      "log": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-03/logs/stock03c-origin-stock.log",
+        "sha256": "970fbb950843cdecdfa62d935c9b4b3c666fe584dcd04c73b68b59b439642807",
+        "bytes": 66106
+      }
+    },
+    {
+      "log": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-03/logs/stock03d-origin-stock.log",
+        "sha256": "974b048cab602c9b05d5a0389f53065c8ba028e7f5de65ba5b6a7cd7e3ca9f71",
+        "bytes": 66106
+      }
+    },
+    {
+      "log": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-03/logs/check-and-api.log",
+        "sha256": "7342c9483492ac187fb5f0022e6c59e15b5dc68e49d513df0241dd5bf371664d",
+        "bytes": 1587
+      }
+    },
+    {
+      "log": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-03/logs/check-and-api-02.log",
+        "sha256": "9807c1bab2f26807b4b9aaed88f18af2c0757d6e51c0e37ede44bdafe5108831",
+        "bytes": 1835
+      }
+    },
+    {
+      "log": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-03/logs/check-and-api-final.log",
+        "sha256": "36325f61df2e121a2c17c67d34f23433c43b3c5797c84110780bc197e2c79221",
+        "bytes": 1589
+      }
+    },
+    {
+      "profile": "inbound-v3-provider-faults",
+      "reason": "one source file changed during the profile",
+      "summary": {
+        "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-03/snapshot/.cache/messagebox-v4/MB4-056/inbound-v3-provider-faults/summary.json",
+        "sha256": "4b4f66b1d098a1ffaa7ee8979cdb4e0674ea18cb7c2defa7e54b703fcdb22eec",
+        "bytes": 282096
+      }
+    }
+  ],
+  "appliedFiles": [
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/apps/api/src/modules/messaging/application/outgoing-command-operation.ts",
+      "sha256": "98e64a3f1d43042c8deab7af05371728e2ee3920b875860119bbf9eda799c8de",
+      "bytes": 8349
+    },
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/apps/api/src/modules/messaging/application/outgoing-command-policy.ts",
+      "sha256": "cfff82ba90c276bb2eecc68c74f5969f519a68b9dfba3a7313c87184ec2bc275",
+      "bytes": 11572
+    },
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/docker/providers/runtime-compose.yaml",
+      "sha256": "40b79c8924a634fe386806187918dc8d609f6dba7bb2ca7321b397f1e6cbec8d",
+      "bytes": 7289
+    },
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/docker/providers/runtime-controller.sh",
+      "sha256": "e0269dcb8c3a00f670b281cb1c824425c5b94bc0910b67555ea3cd90b0252893",
+      "bytes": 41969
+    },
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/docker/providers/telegram-generation/Dockerfile",
+      "sha256": "d5b937c7a83915688a459d93153a60bf0d4e6113b43403830b3973d725391fb0",
+      "bytes": 96
+    },
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/docker/providers/telegram-generation/build.mk",
+      "sha256": "33d0e1eb2762e626d8e0572ce2c50362a6131e924c49f9e945ff5223b9ea6ad5",
+      "bytes": 3565
+    },
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/docker/providers/telegram-generation/updates.patch",
+      "sha256": "dee2b6b249b6f57d6d5e850fd495a31af2ae263dd33679100909b5c6dcc8f3cb",
+      "bytes": 29138
+    },
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/docs/acceptance/provider-faults.md",
+      "sha256": "7e56614b84be7fae51a93f6fef78b65c52a27bbd8fcc0b3501b325c9503989af",
+      "bytes": 17827
+    }
+  ],
+  "runnerInputs": [
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-03/archive-replay.diff",
+      "sha256": "7e330fc0e829e8b990ce7e0d64182e6d11566512aa9c1cfc86b65e726580dcc0",
+      "bytes": 3536
+    },
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-03/stock.yaml",
+      "sha256": "a52820babef421b01a4057f472076bad5106b3a325d64fe915feb5d7a1667486",
+      "bytes": 2223
+    },
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-03/db.yaml",
+      "sha256": "204912d1fa57a863a60470ff87686a0b07cc435e101cf523c5070c40b2c0ea2c",
+      "bytes": 1248
+    },
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-03/offline.yaml",
+      "sha256": "7e900fc739f1e3f385131fe90bfd6431aa367c97ea186733c5e692888d1fcb45",
+      "bytes": 477
+    },
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-03/stock-input/archive-stock.spec.ts",
+      "sha256": "c671905f3a71309a7d11a7ba42fff19b519dc53f40454e755089632410913a1c",
+      "bytes": 6645
+    },
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-03/stock-input/delivery-stock.spec.ts",
+      "sha256": "2c634722cdfcd857c1e97f235c32db1ab51d209e842b2df5011a6683fb509d41",
+      "bytes": 8321
+    },
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-03/stock-input/outbound-worker-child.mjs",
+      "sha256": "d8811b8c632bd24ec2a3a13b92541906207b6f84884dc2e9ef46e08fd3f465a8",
+      "bytes": 15651
+    },
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-03/stock-input/max-fixture.py",
+      "sha256": "535a90c126bfc89b8a2a889d18dd2ab50028e221188eba1409a0cb81c39d5293",
+      "bytes": 3325
+    },
+    {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-056/pf-20261207-03/snapshot/apps/api/test/fixtures/outbound-worker-transport.fixture.ts",
+      "sha256": "611c0f4cfaf7f04d927f7c6b30da9b3bf32b2a0e29e34098d9625829ee1317f0",
+      "bytes": 6612
+    }
+  ],
+  "caseResults": [
+    {
+      "caseId": "PF-01",
+      "auditIds": [
+        "BE-019",
+        "CH-012",
+        "QA-007",
+        "QA-038"
+      ],
+      "status": "PASS_LOCAL",
+      "layer": "api/native",
+      "expected": "Atomic commit before ACK with durable inbox/message/cursor/media work, safe replay and scoped cursor denial.",
+      "observed": "Inbound transaction, rollback, ACK/lease recovery preserved on the expanded current 11-case profile.",
+      "freshEvidence": [
+        "acceptance"
+      ],
+      "inheritedEvidenceRefs": [
+        "inbound02-provider-faults",
+        "telegram",
+        "maxRecovery",
+        "whatsapp"
+      ],
+      "source": "priorReceipt"
+    },
+    {
+      "caseId": "PF-02",
+      "auditIds": [
+        "BE-016",
+        "CH-013",
+        "QA-008"
+      ],
+      "status": "PASS_LOCAL",
+      "layer": "api/native",
+      "expected": "One dispatch across lease/crash transitions, conflicts rejected and uncertain attempt reconciled with original key.",
+      "observed": "Fresh stock cabinet/dialog/worker and pinned MAX run 3/3, plus named historical native/recovery evidence on identical inputs.",
+      "freshEvidence": [
+        "stockAuthorizationAndMax"
+      ],
+      "inheritedEvidenceRefs": [
+        "worker-outbound-worker-recovery",
+        "worker-outbound-worker-http",
+        "stock02-origin-stock",
+        "maxOutbound",
+        "telegram",
+        "whatsapp"
+      ],
+      "source": "priorReceipt"
+    },
+    {
+      "caseId": "PF-03",
+      "auditIds": [
+        "BE-016",
+        "QA-026"
+      ],
+      "status": "PASS_LOCAL",
+      "layer": "api/native",
+      "expected": "Current authorization and lifecycle fence before egress, serialized archive/delete with durable state preserved.",
+      "observed": "В архивировании подтверждены Admin и CSRF, безопасные 404, повтор архива, точный stale replay 409, queued→failed и сохранённый unknown без POST/lookup. История, Media, auth, cutoff и binding сохранены. L15 подтверждает 403 и 401.",
+      "inheritedEvidenceRefs": [
+        "inbound02-provider-faults",
+        "worker-outbound-worker-lifecycle",
+        "worker-outbound-worker-races",
+        "worker-provider-account-lifecycle",
+        "db-provider-account-lifecycle-recovery"
+      ],
+      "previousStatus": "PARTIAL_LOCAL",
+      "previousEvidence": [
+        "acceptance",
+        "stockAuthorizationAndMax"
+      ],
+      "previousRemaining": "Full channel delete matrix, stale replay and L15 HTTP 403/401 expectation.",
+      "freshEvidence": [
+        "archive",
+        "lifecycle",
+        "inbound"
+      ]
+    },
+    {
+      "caseId": "PF-04",
+      "auditIds": [
+        "BE-018",
+        "QA-008",
+        "UI-015"
+      ],
+      "status": "PASS_LOCAL",
+      "layer": "api/native",
+      "expected": "Monotonic ordered receipts and echo coalescence with scope and conflict notes.",
+      "observed": "Штатный журнал dispatch и реальная PostgreSQL-транзакция. Поздний accepted сохраняет конфликт и ту же попытку, delivered переживает поздний failed. Подтверждённый failed даёт один новый queued attempt под конкурентным Retry.",
+      "inheritedEvidenceRefs": [
+        "inbound02-provider-faults",
+        "maxOutbound",
+        "stock02-origin-stock"
+      ],
+      "previousStatus": "PARTIAL_LOCAL",
+      "previousEvidence": [
+        "acceptance",
+        "remainingDelivery",
+        "matrixDelivery",
+        "durabilityDelivery"
+      ],
+      "previousRemaining": "Positive by-key/retry in legacy delivery fixtures returned unavailable or failed assertions. Their old seeded dispatch path is not a stock fault result on 120_001.",
+      "freshEvidence": [
+        "delivery",
+        "inbound"
+      ]
+    },
+    {
+      "caseId": "PF-05",
+      "auditIds": [
+        "BE-019",
+        "QA-009",
+        "QA-010",
+        "QA-037"
+      ],
+      "status": "PASS_LOCAL",
+      "layer": "api/native",
+      "expected": "Exact immutable cutoff, bounded history, distinct namespaces and authoritative MAX promotion.",
+      "observed": "Exact cutoff/identity, preserved generation recovery and bounded partial history with native Telegram, WA and MAX. Ambiguous signed MAX IDs do not authorize a type and the SDK emits no media before durable cutoff.",
+      "freshEvidence": [
+        "acceptance",
+        "maxExtra",
+        "telegramHistory",
+        "whatsappHistory"
+      ],
+      "inheritedEvidenceRefs": [
+        "inbound02-provider-faults",
+        "component-inbound-ingest",
+        "maxRecovery",
+        "whatsapp"
+      ],
+      "source": "priorReceipt"
+    },
+    {
+      "caseId": "PF-06",
+      "auditIds": [
+        "CH-022",
+        "QA-015",
+        "BE-019"
+      ],
+      "status": "PASS_LOCAL",
+      "layer": "api/native",
+      "expected": "Durable deferred Media recovery, protected/cutoff provenance and no unsafe origin redirects.",
+      "observed": "Durable Media, protected/cutoff/provenance and origin checks. MAX preserved a sibling and caption, retried exactly 8 with exponential 2–256 second bounds, persisted unsupported after reopening, and made zero post-terminal downloads.",
+      "freshEvidence": [
+        "acceptance",
+        "maxExtra",
+        "maxUnsupported"
+      ],
+      "inheritedEvidenceRefs": [
+        "inbound02-provider-faults",
+        "maxRecovery",
+        "maxMediaPolicy"
+      ],
+      "source": "priorReceipt"
+    },
+    {
+      "caseId": "PF-07",
+      "auditIds": [
+        "QA-020",
+        "BE-018",
+        "UI-015"
+      ],
+      "status": "PASS_LOCAL",
+      "layer": "api/native",
+      "expected": "Only current direct Telegram recipient watermark, with no cross-generation state.",
+      "observed": "Действующее поколение записало три монотонные direct-квитанции. Максимум 2147483647 сохранён после reopen. Старая и чужая сессии изолированы. Входящий владелец подтверждает монотонную проекцию watermark.",
+      "inheritedEvidenceRefs": [
+        "inbound02-provider-faults",
+        "telegram",
+        "telegramStale"
+      ],
+      "previousStatus": "FAIL",
+      "previousEvidence": [
+        "priorTelegramDefect",
+        "acceptance",
+        "remainingDelivery"
+      ],
+      "previousRemaining": "Await new pinned Telegram image and confirm generation isolation plus owning read projection.",
+      "freshEvidence": [
+        "telegramNative",
+        "inbound"
+      ]
+    },
+    {
+      "caseId": "PF-08",
+      "auditIds": [
+        "CH-021",
+        "QA-038",
+        "CH-012",
+        "CH-013",
+        "CH-022"
+      ],
+      "status": "PASS_LOCAL",
+      "layer": "api/native",
+      "expected": "One owner, immutable cutoff and durable state, stale SDK callback denied and revocation reaches auth_required.",
+      "observed": "Старое поколение оставило ноль SQLite-изменений после revoke, замены, переподключения и stop. Сохранены раннее сообщение, положительные send/by-key/history и обычный QR второго аккаунта. Read-only auth показал auth_required/session_expired.",
+      "inheritedEvidenceRefs": [
+        "telegramStale",
+        "telegram",
+        "maxRecovery",
+        "whatsapp",
+        "controller-fences",
+        "nativeReadinessDeny"
+      ],
+      "previousStatus": "FAIL",
+      "previousEvidence": [
+        "priorTelegramDefect",
+        "maxExtra",
+        "telegramHistory",
+        "whatsappHistory"
+      ],
+      "previousRemaining": "Connector owner must guard SDK instance and generation before all callback I/O and at commit, and verify agreed revoked state projection.",
+      "freshEvidence": [
+        "telegramNative",
+        "ociBuild",
+        "runtimePins"
+      ]
+    },
+    {
+      "caseId": "PF-09",
+      "auditIds": [
+        "UI-035"
+      ],
+      "status": "PASS_LOCAL",
+      "layer": "api/native",
+      "expected": "Realtime/broker restart preserves committed work and privacy invalidation, with scoped diagnostics and browser reconnect.",
+      "observed": "Stock browser WSS through Centrifugo rejected spent tickets, reconnected with fresh ticket, recovered durable privacy invalidation after AppModule restart and drained the same broker subject. Fresh HTTP scope denied dialog bearer 403; outbound stayed accepted with 1 provider send and same hint key through 503 -> 200.",
+      "freshEvidence": [
+        "realtimeBrowserWSS",
+        "stockAuthorizationAndMax",
+        "realtimeOutbound",
+        "ui"
+      ],
+      "inheritedEvidenceRefs": [
+        "diagnostics-connector-operations",
+        "realtime-pf-realtime",
+        "realtime02-pf-realtime",
+        "realtime03-pf-realtime",
+        "prior-MB4-053"
+      ],
+      "source": "priorReceipt"
+    },
+    {
+      "caseId": "PF-10",
+      "auditIds": [
+        "UI-015",
+        "UI-017",
+        "UI-035"
+      ],
+      "status": "PASS_LOCAL_UI",
+      "layer": "browser/api",
+      "expected": "Browser matrix covering statuses, Retry eligibility, authors, diagnostics and capabilities.",
+      "observed": "7/7 named Chromium scenarios on current component build and exact synthetic HTTP wire fixtures, plus owning cabinet/dialog API and diagnostics evidence. Six status strings, sender/account/time/fallback, allowed attempt and 403/unknown/foreign/nonretryable denial, capability families and journal pagination/refresh.",
+      "freshEvidence": [
+        "ui",
+        "revokedRetry",
+        "stockAuthorizationAndMax"
+      ],
+      "inheritedEvidenceRefs": [
+        "browser-02",
+        "browser-03",
+        "prior-MB4-056-PF10",
+        "stock02-origin-stock"
+      ],
+      "source": "priorReceipt"
+    }
+  ],
+  "auditMapping": {
+    "BE-019": [
+      "PF-01",
+      "PF-05",
+      "PF-06"
+    ],
+    "CH-012": [
+      "PF-01",
+      "PF-08"
+    ],
+    "QA-007": [
+      "PF-01"
+    ],
+    "QA-038": [
+      "PF-01",
+      "PF-08"
+    ],
+    "BE-016": [
+      "PF-02",
+      "PF-03"
+    ],
+    "CH-013": [
+      "PF-02",
+      "PF-08"
+    ],
+    "QA-008": [
+      "PF-02",
+      "PF-04"
+    ],
+    "QA-026": [
+      "PF-03"
+    ],
+    "BE-018": [
+      "PF-04",
+      "PF-07"
+    ],
+    "UI-015": [
+      "PF-04",
+      "PF-07",
+      "PF-10"
+    ],
+    "QA-009": [
+      "PF-05"
+    ],
+    "QA-010": [
+      "PF-05"
+    ],
+    "QA-037": [
+      "PF-05"
+    ],
+    "CH-022": [
+      "PF-06",
+      "PF-08"
+    ],
+    "QA-015": [
+      "PF-06"
+    ],
+    "QA-020": [
+      "PF-07"
+    ],
+    "CH-021": [
+      "PF-08"
+    ],
+    "UI-035": [
+      "PF-09",
+      "PF-10"
+    ],
+    "UI-017": [
+      "PF-10"
+    ]
+  },
+  "documents": {
+    "spec": {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/apps/api/test/acceptance/provider-faults.spec.ts",
+      "sha256": "bd9a15839e7919ce90e5047459ec590177934ec3404187b08396bbf3f26b6a39",
+      "bytes": 2811
+    },
+    "report": {
+      "path": "/home/vladimir/Documents/MessageBoxV4+/prog/docs/acceptance/provider-faults.md",
+      "sha256": "7e56614b84be7fae51a93f6fef78b65c52a27bbd8fcc0b3501b325c9503989af",
+      "bytes": 17827
+    }
+  },
+  "ownerDeferred": {
+    "gate": "MB4-103",
+    "checks": [
+      "real Telegram, WhatsApp and MAX credentials and accounts",
+      "live readiness, reconnect and re-auth through real provider transports",
+      "real sends, delivery confirmation and recipient read",
+      "external integration and SSO connectivity with real accounts",
+      "production verification, activation, real migration and cutover"
+    ]
+  },
+  "remainingLocalBlockers": [],
+  "sharedRegistryUpdated": false
+}

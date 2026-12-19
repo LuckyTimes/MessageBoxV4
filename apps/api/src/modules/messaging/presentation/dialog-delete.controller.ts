@@ -20,15 +20,20 @@ import {
   MessageBoxDeletionPreviewQuery,
   MessageBoxDeletionPreviewResponse,
 } from '@app/contracts';
-import { LocalCookieAuthenticationFacade } from '#modules/identity';
-import { DialogArchive, DialogDeletionPreview } from '../application/dialog-delete.js';
+import {
+  DialogActionCredentials,
+  actionHeaders,
+} from '../application/private-delivery-credentials.js';
+import { DialogDeletionPreview } from '../application/dialog-delete.js';
 import { DialogArchiveOutcome } from '../application/dialog-archive-outcome.js';
-import type { ArchiveResponse } from '../domain/dialog-delete.js';
+import { DialogDeletionCommands } from '../application/dialog-deletion-commands.js';
+import type { DeletionResponse } from '../domain/dialog-delete.js';
 import { assertTransferGetPayload } from './dialog-transfer-mapper.js';
 
 function target(params: unknown, query: unknown): string {
   const parsed = MessageBoxDeletionPreviewParams.safeParse(params);
-  if (!parsed.success || !MessageBoxDeletionPreviewQuery.safeParse(query).success)
+  const checked = MessageBoxDeletionPreviewQuery.safeParse(query);
+  if (!parsed.success || !checked.success || checked.data.operation !== undefined)
     throw new BadRequestException();
   return parsed.data.id;
 }
@@ -51,7 +56,10 @@ function originalClientKey(request: IncomingMessage): string {
   return decoded.toString('utf8');
 }
 
-function archiveResponse({ outcome, current }: ArchiveResponse): MessageBoxDeletionCommandResponse {
+function commandResponse({
+  outcome,
+  current,
+}: DeletionResponse): MessageBoxDeletionCommandResponse {
   return MessageBoxDeletionCommandResponse.parse({
     outcome: {
       subject_id: outcome.subjectId,
@@ -72,9 +80,9 @@ function archiveResponse({ outcome, current }: ArchiveResponse): MessageBoxDelet
 @Controller({ path: 'subjects/:id', version: '1' })
 export class DialogDeletionPreviewController {
   constructor(
-    private readonly authentication: LocalCookieAuthenticationFacade,
+    private readonly authentication: DialogActionCredentials,
     private readonly preview: DialogDeletionPreview,
-    private readonly archive: DialogArchive,
+    private readonly commands: DialogDeletionCommands,
     private readonly outcome: DialogArchiveOutcome,
   ) {}
 
@@ -85,13 +93,15 @@ export class DialogDeletionPreviewController {
     @Param() params: unknown,
     @Query() query: unknown,
   ): Promise<MessageBoxDeletionPreviewResponse> {
-    const id = target(params, query);
+    const id = target(params, {});
+    const selection = MessageBoxDeletionPreviewQuery.safeParse(query);
+    if (!selection.success) throw new BadRequestException();
+    const purge = selection.data.operation === 'purge';
     assertTransferGetPayload(request);
-    const proof = await this.authentication.verify({
-      cookie: request.headers.cookie,
-      authorization: request.headers.authorization,
-    });
-    const { subject, channels, deletionVersion } = await this.preview.execute(proof, id);
+    const proof = await this.authentication.verifyRead(request);
+    const { subject, channels, deletionVersion } = await (purge
+      ? this.commands.purge.preview(proof, id)
+      : this.preview.execute(proof, id));
     return MessageBoxDeletionPreviewResponse.parse({
       subject_id: subject.id,
       subject_version: subject.version,
@@ -107,7 +117,7 @@ export class DialogDeletionPreviewController {
         platform: channel.platform,
         label: null,
       })),
-      available_operations: ['archive'],
+      available_operations: purge ? ['purge'] : ['archive'],
     });
   }
 
@@ -121,11 +131,8 @@ export class DialogDeletionPreviewController {
     const id = target(params, query);
     assertTransferGetPayload(request);
     const key = originalClientKey(request);
-    const proof = await this.authentication.verify({
-      cookie: request.headers.cookie,
-      authorization: request.headers.authorization,
-    });
-    return archiveResponse(await this.outcome.execute(proof, id, key));
+    const proof = await this.authentication.verifyRead(request);
+    return commandResponse(await this.outcome.execute(proof, id, key));
   }
 
   @Post('deletion-commands')
@@ -140,19 +147,15 @@ export class DialogDeletionPreviewController {
     const id = target(params, query);
     const parsed = MessageBoxDeletionCommandRequest.safeParse(body);
     if (!parsed.success) throw new BadRequestException();
-    const result = await this.archive.execute(
-      {
-        cookie: request.headers.cookie,
-        authorization: request.headers.authorization,
-        origin: request.headers.origin,
-        csrfToken: request.headers['x-csrf-token'],
-      },
+    const result = await this.commands.execute(
+      actionHeaders(request),
       {
         subjectId: id,
         idempotencyKey: parsed.data.idempotency_key,
         deletionVersion: parsed.data.deletion_version,
       },
+      parsed.data.operation,
     );
-    return archiveResponse(result);
+    return commandResponse(result);
   }
 }

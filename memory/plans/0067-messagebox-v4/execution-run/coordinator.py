@@ -31,10 +31,27 @@ def authorization_blocker(task, registry, queue):
     return None
 
 
+def pending_dependencies(task, tasks):
+    gates = task.get("execution", {}).get("dependencyGates", {})
+    pending = []
+    for dependency in task["dependencies"]:
+        producer = tasks[dependency]
+        if producer["status"] == "done":
+            continue
+        execution = producer.get("execution", {})
+        evidence = execution.get("artifactReadinessEvidence") or {}
+        if (gates.get(dependency) == "artifact_ready"
+                and execution.get("artifactReadyForDownstream") is True
+                and evidence.get("path") and evidence.get("sha256")):
+            continue
+        pending.append(dependency)
+    return pending
+
+
 def start_blocker(task, registry, queue, tasks):
     if reason := authorization_blocker(task, registry, queue):
         return reason
-    pending = [dep for dep in task["dependencies"] if tasks[dep]["status"] != "done"]
+    pending = pending_dependencies(task, tasks)
     if pending:
         return "Unresolved dependencies: " + ", ".join(pending)
     return None
@@ -54,8 +71,7 @@ def dispatch_order(registry, queue, tasks):
     candidates = [tasks[entry["id"]] for entry in queue["tasks"]
                   if tasks[entry["id"]]["status"] in {"ready", "planned"}
                   and not authorization_blocker(tasks[entry["id"]], registry, queue)]
-    missing = {task["id"]: {d for d in task["dependencies"] if tasks[d]["status"] != "done"}
-               for task in candidates}
+    missing = {task["id"]: set(pending_dependencies(task, tasks)) for task in candidates}
     eligible = [key for key, parents in missing.items() if not parents]
     paths = {key: write_paths(tasks[key]) for key in active + eligible}
     held = {key: [owner for owner in active if share_writes(paths[key], paths[owner])]
@@ -111,11 +127,7 @@ def transition(args, registry, queue, tasks):
             raise ValueError("Evidence must be an existing file within the planning package")
         evidence = {"path": args.evidence, "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
     if args.status == "done":
-        gates = task.get("execution", {}).get("dependencyGates", {})
-        unresolved = [item for item in task["dependencies"]
-                      if tasks[item]["status"] != "done" and not
-                      (gates.get(item) == "artifact_ready" and
-                       tasks[item].get("execution", {}).get("artifactReadyForDownstream") is True)]
+        unresolved = pending_dependencies(task, tasks)
         if unresolved:
             raise ValueError("Unresolved dependencies: " + ", ".join(unresolved))
         if not evidence:

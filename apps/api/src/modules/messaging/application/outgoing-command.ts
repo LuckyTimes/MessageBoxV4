@@ -1,4 +1,7 @@
-import { OutgoingOperationCapabilities } from './outgoing-operation-capabilities.js';
+import {
+  OutgoingOperationCapabilities,
+  type OutgoingOperationObservation,
+} from './outgoing-operation-capabilities.js';
 import { createHash } from 'node:crypto';
 import { Injectable } from '@nestjs/common';
 import type {
@@ -7,28 +10,47 @@ import type {
 } from '@app/contracts';
 import { ReadScopedOutboundPolicy } from '#modules/connections';
 import {
-  LocalMutationSessionFacade,
-  type LocalCookieHeaders,
-  type LocalMutationHeaders,
-} from '#modules/identity';
+  PrivateDeliveryCredentials,
+  type PrivateDeliveryMutationHeaders,
+  type PrivateDeliveryHeaders,
+} from './private-delivery-credentials.js';
 import { OutgoingOriginTransaction } from './outgoing-origin-transaction.js';
-import { captureOutgoingCommand, type OutgoingCommand } from '../domain/outgoing-command.js';
+import {
+  captureOutgoingCommand,
+  hasOutgoingText,
+  type OutgoingCommand,
+} from '../domain/outgoing-command.js';
 import { OutgoingAttachmentPlanChangedError } from './outgoing-command-planning.js';
+import { UnsupportedOutgoingPayloadError } from './outgoing-attachment-binding.js';
 import { OutgoingCommandOperation } from './outgoing-command-operation.js';
 import { planOutgoing } from './outgoing-command-planning.js';
 import type { CurrentOutgoingOutcome } from './outgoing-command.repository.js';
 import type { ChannelSelection, ConsentReference } from '../domain/dialog-transfer.js';
 
+function requireDialogPayload(
+  command: OutgoingCommand,
+  observation: OutgoingOperationObservation | undefined,
+): void {
+  if (command.attachmentIds.length === 0) {
+    if (!observation && hasOutgoingText(command.text)) return;
+  } else if (command.attachmentIds.length === 1) {
+    // The operation comes from the current upload and its owner, never from a browser hint.
+    if (observation?.operation === 'message.document') return;
+    if (observation?.operation === 'message.voice' && command.text === null) return;
+  }
+  throw new UnsupportedOutgoingPayloadError();
+}
+
 @Injectable()
 export class OutgoingCommandUseCase {
   constructor(
-    private readonly mutations: LocalMutationSessionFacade,
+    private readonly credentials: PrivateDeliveryCredentials,
     private readonly transactions: OutgoingOriginTransaction,
     private readonly operation: OutgoingCommandOperation,
     private readonly capabilities: OutgoingOperationCapabilities,
   ) {}
   async execute(
-    headers: LocalMutationHeaders,
+    headers: PrivateDeliveryMutationHeaders,
     input: OutgoingCommand,
   ): Promise<CurrentOutgoingOutcome> {
     const capturedHeaders = Object.freeze({ ...headers });
@@ -42,18 +64,19 @@ export class OutgoingCommandUseCase {
     }
   }
   private async attempt(
-    capturedHeaders: LocalMutationHeaders,
+    capturedHeaders: PrivateDeliveryMutationHeaders,
     command: OutgoingCommand,
   ): Promise<CurrentOutgoingOutcome> {
-    const intent = await this.mutations.prepare(capturedHeaders);
-    try {
-      const staged = planOutgoing(
-        this.mutations.resolve(intent),
-        command,
+    return this.credentials.mutate(capturedHeaders, async (session) => {
+      const { dialogVoiceBinding, proof } = session;
+      if (dialogVoiceBinding && command.attachmentIds.length > 1)
+        throw new UnsupportedOutgoingPayloadError();
+      const cookieHash =
         typeof capturedHeaders.cookie === 'string'
           ? createHash('sha256').update(capturedHeaders.cookie).digest('hex')
-          : null,
-      );
+          : null;
+      const bindingHash = dialogVoiceBinding ?? session.cabinetVoiceBinding ?? cookieHash;
+      const staged = planOutgoing(session.binding, command, bindingHash);
       const planned =
         command.attachmentIds.length === 0
           ? staged
@@ -61,24 +84,23 @@ export class OutgoingCommandUseCase {
               ...staged,
               attachmentPlan: await this.capabilities.discover(capturedHeaders, staged),
             });
-      const proof = this.mutations.proof(intent);
       const operationObservation = await this.capabilities.observe(capturedHeaders, proof, planned);
       try {
+        if (dialogVoiceBinding) requireDialogPayload(command, operationObservation);
         return await this.transactions.run(
           proof,
           { ...planned, operationObservation },
           async (scope, authenticated) => {
+            if (dialogVoiceBinding || session.cabinetVoiceBinding) await session.revalidate(scope);
             const result = await this.operation.execute(scope, proof, authenticated);
-            await this.mutations.revalidate(scope, intent);
+            await session.revalidate(scope);
             return result;
           },
         );
       } finally {
         this.capabilities.finish(operationObservation);
       }
-    } finally {
-      this.mutations.finish(intent);
-    }
+    });
   }
 }
 
@@ -88,11 +110,11 @@ export type OutgoingPolicyTarget = ChannelSelection &
   Readonly<{ expectedVersion: number }>;
 
 export class OutboundPolicySelection {
-  readonly headers: LocalCookieHeaders;
+  readonly headers: PrivateDeliveryHeaders;
   readonly target: OutgoingPolicyTarget;
   readonly validUntilMs = Date.now() + outboundPolicyTimeoutMs;
 
-  constructor(headers: LocalCookieHeaders, query: MessageBoxScopedOutboundPolicyQuery) {
+  constructor(headers: PrivateDeliveryHeaders, query: MessageBoxScopedOutboundPolicyQuery) {
     this.headers = Object.freeze({ ...headers });
     this.target = Object.freeze({
       subjectId: query.subject_id.toLowerCase(),
@@ -114,7 +136,7 @@ export class ReadOutgoingPolicyUseCase {
   constructor(private readonly policy: ReadScopedOutboundPolicy) {}
 
   execute(
-    headers: LocalCookieHeaders,
+    headers: PrivateDeliveryHeaders,
     query: MessageBoxScopedOutboundPolicyQuery,
     signal: AbortSignal,
   ): Promise<MessageBoxScopedOutboundPolicyResponse> {

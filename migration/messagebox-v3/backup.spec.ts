@@ -3,8 +3,15 @@ import { readFileSync } from 'node:fs';
 
 import { describe, expect, it } from 'vitest';
 
-import { inventoryPins, isRecord, sealManifest, sha256, storeClasses } from './backup-manifest.js';
-import { preflight } from './preflight.js';
+import {
+  inventoryPins,
+  isRecord,
+  recoveryHashes,
+  sealManifest,
+  sha256,
+  storeClasses,
+} from './backup-manifest.js';
+import { preflight, preflightRecovery } from './preflight.js';
 
 import {
   a,
@@ -42,7 +49,7 @@ describe('MB4-091 offline synthetic preflight', () => {
     });
   });
 
-  it('A02 repeats identically with zero changes to fixture bytes or filesystem metadata', () => {
+  it('A02 preserves the source and reconciles repeated restores including quarantine', () => {
     const before = diskState();
     const beforeMemory = sha256(manifest);
     const beforeFiles = files.map(({ bytes }) => sha256(bytes));
@@ -52,6 +59,25 @@ describe('MB4-091 offline synthetic preflight', () => {
     expect(diskState()).toEqual(before);
     expect(sha256(manifest)).toBe(beforeMemory);
     expect(files.map(({ bytes }) => sha256(bytes))).toEqual(beforeFiles);
+
+    const candidateId = sha256('candidate');
+    const quarantine = sha256('closed');
+    const target = { messages: { count: 1, sha256: sha256('row') } };
+    const streams = [{ ack: 1, checkpoint: 2, durable: 3 }];
+    const S0 = { target, streams, storage: sha256('B'), journal: sha256('J'), quarantine };
+    const updated = { messages: { count: 2, sha256: sha256('rows') } };
+    const S1 = { ...S0, target: updated, storage: sha256('B+'), journal: sha256('J+') };
+    const observed = { S0, S1, recovered: S1, repeat: S1 };
+    const start = { candidateId, status: 'PASS', ...recoveryHashes(S0) };
+    const end = { ...start, ...recoveryHashes(S1) };
+    const proof = { candidateId, copies: [start, start], S0: start, S1: end, recovered: end };
+    expect(preflightRecovery(candidateId, S0, observed, null)).toBe('BLOCKED');
+    expect(preflightRecovery(candidateId, S0, observed, proof)).toBe('MATCH');
+    const stale = { ...observed, recovered: S0 };
+    expect(preflightRecovery(candidateId, S0, stale, proof)).toBe('MISMATCH');
+    const changed = { ...S1, quarantine: sha256('other') };
+    const drift = { S0, S1: changed, recovered: changed, repeat: changed };
+    expect(preflightRecovery(candidateId, S0, drift, proof)).toBe('MISMATCH');
   });
 
   it('A03 blocks unknown source metadata and real carriers without reading a source', () => {
@@ -62,10 +88,11 @@ describe('MB4-091 offline synthetic preflight', () => {
   });
 
   it('A04 pins the exact accepted inventory files and scoped SQLite/store classes', () => {
-    const mapping = new URL('./mapping.json', import.meta.url);
-    const inventory = new URL('./data-inventory.md', import.meta.url);
-    const bootstrap = new URL('./tenant-bootstrap.md', import.meta.url);
-    const provider = readFileSync(new URL('./provider-state-manifest.json', import.meta.url));
+    const inventory0073 = new URL('./fixtures/inventory-0073/', import.meta.url);
+    const mapping = new URL('mapping.json', inventory0073);
+    const inventory = new URL('data-inventory.md', inventory0073);
+    const bootstrap = new URL('tenant-bootstrap.md', inventory0073);
+    const provider = readFileSync(new URL('provider-state-manifest.json', inventory0073));
     const providerDoc: unknown = JSON.parse(provider.toString('utf8'));
     const rules = storeClasses.map(([store, scope, snapshot]) => ({ id: store, scope, snapshot }));
 

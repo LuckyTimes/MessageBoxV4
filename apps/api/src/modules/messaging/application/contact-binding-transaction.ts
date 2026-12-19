@@ -1,5 +1,7 @@
+import { DialogActionMutations } from './dialog-sessions.js';
+import { workspaceKind } from './cabinet-credentials.js';
 import { randomUUID } from 'node:crypto';
-import { Injectable } from '@nestjs/common';
+import { Inject, Injectable } from '@nestjs/common';
 import { AccessFacade } from '#modules/access';
 import { LocalMutationSessionFacade, type LocalMutationHeaders } from '#modules/identity';
 import { TransactionRunner } from '#platform/database/transaction-runner';
@@ -75,7 +77,7 @@ type Operation = (
 @Injectable()
 export class ContactBindingTransaction {
   constructor(
-    private readonly mutations: LocalMutationSessionFacade,
+    @Inject(DialogActionMutations) private readonly mutations: LocalMutationSessionFacade,
     private readonly transactions: TransactionRunner,
     private readonly access: AccessFacade,
     private readonly sessions: DialogSessionRepository,
@@ -86,6 +88,7 @@ export class ContactBindingTransaction {
     operation: Operation,
   ): Promise<ContactBindingResponse> {
     const originalHeaders = Object.freeze({ ...headers });
+    workspaceKind(originalHeaders);
     return this.attempts(originalHeaders, captured, operation);
   }
   private async inMutation<Result>(
@@ -119,9 +122,14 @@ export class ContactBindingTransaction {
     throw new ContactBindingConflictError('VERSION_CONFLICT');
   }
   private discover(headers: LocalMutationHeaders, captured: BindingExecution): Promise<string> {
-    return this.inMutation(headers, (intent) => this.discoverCurrent(intent, captured));
+    const kind = workspaceKind(headers);
+    return this.inMutation(headers, (intent) => this.discoverCurrent(intent, captured, kind));
   }
-  private discoverCurrent(intent: object, captured: BindingExecution): Promise<string> {
+  private discoverCurrent(
+    intent: object,
+    captured: BindingExecution,
+    kind: ReturnType<typeof workspaceKind>,
+  ): Promise<string> {
     const binding = this.mutations.resolve(intent),
       proof = this.mutations.proof(intent);
     return this.transactions.run(
@@ -134,10 +142,7 @@ export class ContactBindingTransaction {
         ],
       },
       async (scope) => {
-        const context = await this.access.resolveCurrentContext(scope, {
-          kind: 'local_cookie',
-          proof,
-        });
+        const context = await this.access.resolveCurrentContext(scope, { kind, proof });
         await this.access.currentProjection(scope, context);
         const identity = {
           tenantId: scope.tenantId,
@@ -165,12 +170,14 @@ export class ContactBindingTransaction {
     execution: BindingExecution,
     operation: Operation,
   ): Promise<ContactBindingResponse> {
-    return this.inMutation(headers, (intent) => this.runCurrent(intent, execution, operation));
+    const kind = workspaceKind(headers);
+    return this.inMutation(headers, (intent) => this.runCurrent(intent, execution, operation, kind));
   }
   private runCurrent(
     intent: object,
     execution: BindingExecution,
     operation: Operation,
+    kind: ReturnType<typeof workspaceKind>,
   ): Promise<ContactBindingResponse> {
     const binding = this.mutations.resolve(intent),
       proof = this.mutations.proof(intent);
@@ -182,10 +189,7 @@ export class ContactBindingTransaction {
       },
       async (scope) => {
         assertBindingPlan(this.transactions, scope, execution);
-        const context = await this.access.resolveCurrentContext(scope, {
-          kind: 'local_cookie',
-          proof,
-        });
+        const context = await this.access.resolveCurrentContext(scope, { kind, proof });
         const result = await operation(scope, context, execution);
         await this.mutations.revalidate(scope, intent);
         return result;

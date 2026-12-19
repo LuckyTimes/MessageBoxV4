@@ -1,0 +1,235 @@
+{
+  "task": "MB4-053",
+  "stage": "Холодное подключение кабинета к Centrifugo по D05",
+  "recordedAt": "2026-12-12T17:16:07.035270+00:00",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "author": "Координатор, техническое решение в делегированной области",
+  "authority": {
+    "path": "prog/memory/plans/0067-messagebox-v4/execution-run/admissions/owner-astra-five-synthetic-20261212.json",
+    "sha256": "b55e713590fba0d4b1fb7f2ae2672161c3941a85d49cb29cd813743ab0a69f2d"
+  },
+  "status": "SYNTHETIC_HANDOFF",
+  "scope": "Точная серверная проверка D05 для UI-043 и QA-023. В Chromium MB4-080 двенадцать из четырнадцати ответов выдачи персонального допуска не уложились в 10 секунд и соединение не открылось. В MB4-079 задержка повторилась в отдельном окне. Измерить запрос POST /api/v1/realtime/subscriptions по этапам, включая очередь, авторизацию, транзакцию и broker. Отделить задержку окружения от продуктовой причины, устранить первопричину и предоставить повторяемое доказательство на штатном AppModule с реальным локальным Centrifugo, PostgreSQL и Chromium. Проверить холодный запуск на 320 и втором контексте 1440, остальные тестовые ширины, один допуск на активный контекст, WSS, потерю подсказки, разрыв, актуальный снимок, отзыв доступа. Не менять сроки продукта или прав доступа, не упрощать авторизацию. При ошибке стенда исправить воспроизведение в собственной области и передать точные условия. Соседняя MB4-079 отвечает за Web и повторное нажатие, её файлы только читать. Для сохранения результатов MB4-080 использовать её воспроизведение только для чтения. Дополнительные пути в details.writeCandidates. Самостоятельно закрыть по PROG на синтетике, дать MB4-079/080/085/089/098 длительности, причины и итоговые строки.",
+  "priorTask": {
+    "path": "prog/memory/plans/0067-messagebox-v4/tasks/MB4-053.md",
+    "sha256": "b9a76dbf9140515838f8edcec2597086ef73987f96b5a58d55c3cc738a1519b9"
+  },
+  "receiptInputs": [
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-053-run_bb9c93cf1779.json",
+      "sha256": "f880991ca54be48ba806186b86e194965ed289202c45cd6be0a9db566732bd3e"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/queue-historical-acceptance-reconciliation-20261129.json",
+      "sha256": "7b3e74212db93c20c36ec0dd018894e23b95e18a893d883cb3435d084f818b1c"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-048-orca-20261212-92305e5239d1.json",
+      "sha256": "92305e5239d186debb5b6c1aabf11a6d62f7f76e35f26d31dc19370065108a6e"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-109-orca-20261203-022149.json",
+      "sha256": "d4d2bd179f7a87c250416d8d9135c756b87969275595a2b4a890592627fef6d4"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-111-run_bb9c93cf1779.json",
+      "sha256": "c2bd92f4507c07db53136ca09a8a90e00bedc99d45ed4dcfb55acb27944f3c5c"
+    }
+  ],
+  "currentInputs": [
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-080/accept-1212/delta2/browser/cases.json",
+      "sha256": "1c381e9277c8da26397a0dda9b3adcceb97dafc4a8cfe451b9ba72df81e53186"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-080/accept-1212/delta2/browser/server-traffic.json",
+      "sha256": "40c7057b1fe7bdf311e26b74c5dd5e88b4cd5693d3471e920c2f23fba38acbda"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-080/accept-1212/delta2/browser/vitest.json",
+      "sha256": "36fd3b7fe7d9de19d3c0c10d35d81d74d825776e23a41cbde61dfb719aed5d1d"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-080/accept-1212/latency.mk",
+      "sha256": "258f2369ceda1ad1079b64f647df97afebfcddb167016e2f7a2d5df71c99a64c"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-080/accept-1212/pair3/browser/cases.json",
+      "sha256": "edd9dd46badaae0909970d4afa16f2d1487a05748a61a4013005a5de54d062b4"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-080/accept-1212/pair3/browser/server-traffic.json",
+      "sha256": "9d6463f2178c8f762a48156f4cc10f02856547fd8e45e036de1afc62c4903392"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-080/accept-1212/pair3/browser/vitest.json",
+      "sha256": "3a5f897e8d6e48e01963b85d8a2459d5bca07f42a3abc659f132444aa83210bf"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-080/accept-1212/verification.mk",
+      "sha256": "80d7e3f1176fde71dce4756f29d3e8a77859fdfbe38551a05e372ba8d55dbaf3"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/cabinet-realtime-subscriptions.ts",
+      "sha256": "4948008b55c5dce5a9fb640be22b9300054eb6757cba39266bbf2326c141bd51"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/realtime.ts",
+      "sha256": "a31249a483ce94976fd5177fc5bafe98d07d2bc3034ac8de5ef893d0f5ce306c"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/domain/realtime.ts",
+      "sha256": "ad9ce246f000ce73ffb713a86d0f17c0a14997eeb2a45313cb86186c91271476"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/infrastructure/realtime-adapter.ts",
+      "sha256": "1b87c973439c5ec4b1671663dbf169a9d949c36489d1e5b6a40d378bcaa1407d"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/presentation/realtime.controller.ts",
+      "sha256": "d157397e5fe19e9200027927a248351aa213c06e7a27ca06c2e8c80889ee83e6"
+    },
+    {
+      "path": "prog/apps/api/src/modules/realtime/application/broker-connect.ts",
+      "sha256": "d2b5436adb6bbc16580fe4f12e43f5c13a065d99bdfe984e822dc7cebd3c1fc6"
+    },
+    {
+      "path": "prog/apps/api/src/modules/realtime/infrastructure/cabinet-broker.adapter.ts",
+      "sha256": "cfcafe823a7c0448187181654f00c424738dcb693a2897a995338490b39c1e09"
+    },
+    {
+      "path": "prog/apps/api/src/modules/realtime/infrastructure/delivery-store.adapter.ts",
+      "sha256": "97ceee87b85c7208d3267a06bbe9ca849354d6429575d0b97ae60eea5c210c1f"
+    },
+    {
+      "path": "prog/apps/api/src/modules/realtime/infrastructure/privacy-journals.ts",
+      "sha256": "dd012eb291ab640275d492cbee6f11a24e60ec76b744e53312c4853e2dde12fc"
+    },
+    {
+      "path": "prog/apps/api/src/modules/realtime/infrastructure/privacy-targets.adapter.ts",
+      "sha256": "1952049f2103639b7741a8ab71df106f086e93015981679503e8ccfe48dc6239"
+    },
+    {
+      "path": "prog/apps/api/src/modules/realtime/infrastructure/subscription-bindings.adapter.ts",
+      "sha256": "deedbf67e0c647ef1582f593ec468292dd759496a3861577371e24a269459864"
+    },
+    {
+      "path": "prog/apps/api/src/modules/realtime/presentation/broker-connect.controller.ts",
+      "sha256": "d481792eaaf548d1b6daa85368823f9301b37c1047cc99e3dd948d8e093be753"
+    },
+    {
+      "path": "prog/apps/api/src/modules/realtime/realtime.module.ts",
+      "sha256": "784d64b19aa402266592b7491b394a2a786f04363ccc341149aec27b186c85aa"
+    },
+    {
+      "path": "prog/apps/api/src/platform/config/realtime-broker.ts",
+      "sha256": "f1e33fa311cd111c8904166fbb6222289500d95993cdc432241d6ac6d7614a8b"
+    },
+    {
+      "path": "prog/apps/api/test/integration/realtime.spec.ts",
+      "sha256": "eebe16e956ce0472b7fb4fae5e3be74f41c515417ac65b528d0874e780b15044"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/decision-records/parity-decisions.md",
+      "sha256": "c85fb6bef15e108877e4064d01846e1378a76c50e6a590dfd90b10f0c88849a3"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/decision-records/provider-support.md",
+      "sha256": "bf26ab5ff4f4e8089a25288078176fba055e65bc507935cd2e72614a8856e8e9"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/decision-records/transport.md",
+      "sha256": "68fe2f79b07c4e008b08495bfe7827f53d6ab05293d65e7c0c00e9bbdd7d80c4"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-080-orca-20261212-111636b8edb8.json",
+      "sha256": "111636b8edb88ba8cfe8ad67edf4be360c334e67df2eaf47d3063b696ab313c8"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/tasks/MB4-080.md",
+      "sha256": "464eb0d48f09d5831e5398b963738217bda03ac9b8adf56d75aec8d263185f7b"
+    }
+  ],
+  "waitingFor": [],
+  "live": false,
+  "details": {
+    "originalWriteScope": [
+      "apps/api/src/modules/messaging/domain/realtime.ts",
+      "apps/api/src/modules/messaging/application/realtime.ts",
+      "apps/api/src/modules/messaging/infrastructure/realtime-adapter.ts",
+      "apps/api/src/modules/messaging/presentation/realtime.controller.ts",
+      "apps/api/test/integration/realtime.spec.ts",
+      "apps/api/src/modules/messaging/index.ts",
+      "apps/api/src/modules/messaging/messaging.module.ts",
+      "apps/api/src/modules/messaging/infrastructure/persistence/realtime.table.ts",
+      "packages/contracts/src/messagebox/realtime.ts",
+      "packages/contracts/src/index.ts",
+      "apps/api/src/app.module.ts",
+      "apps/api/drizzle/<tool-generated-SQL-for-MB4-053>",
+      "apps/api/drizzle/meta/<tool-generated-snapshot-for-MB4-053>",
+      "apps/api/drizzle/meta/_journal.json",
+      "apps/api/src/platform/config/realtime-broker.ts",
+      "apps/api/src/modules/realtime/realtime.module.ts",
+      "apps/api/src/modules/realtime/infrastructure/cabinet-broker.adapter.ts",
+      "apps/api/src/modules/realtime/presentation/broker-connect.controller.ts",
+      "apps/api/src/modules/messaging/application/cabinet-realtime-subscriptions.ts",
+      "apps/api/src/modules/realtime/application/broker-connect.ts"
+    ],
+    "writeCandidates": [
+      "prog/apps/api/src/modules/realtime/infrastructure/delivery-store.adapter.ts",
+      "prog/apps/api/src/modules/realtime/infrastructure/privacy-journals.ts",
+      "prog/apps/api/src/modules/realtime/infrastructure/privacy-targets.adapter.ts",
+      "prog/apps/api/src/modules/realtime/infrastructure/subscription-bindings.adapter.ts",
+      "prog/apps/api/test/integration/realtime-subscription-latency.spec.ts"
+    ],
+    "previouslyAccepted": {
+      "path": "execution-run/results/MB4-053-run_bb9c93cf1779.json",
+      "sha256": "f880991ca54be48ba806186b86e194965ed289202c45cd6be0a9db566732bd3e"
+    },
+    "verificationWindow": {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/admissions/owner-done-local-timing-20261212.json",
+      "sha256": "08b3247b5a908f0166eadc13dc89eefd953880d7d880979fcc882e0569206dff"
+    },
+    "observations": {
+      "ids": [
+        "UI-043",
+        "QA-023"
+      ],
+      "owner": "MB4-079 / MB4-053",
+      "status": "FAIL",
+      "title": "Текущая холодная подписка D05 не дала рабочий WSS",
+      "evidence": [
+        "base1",
+        "delta2",
+        "pair3"
+      ],
+      "repro": "Поднять изолированный стенд pair3 с двумя синтетическими кабинетами и настоящим брокером. Открыть прямую ссылку на 320 и второй контекст на 1440. Сверить POST /api/v1/realtime/subscriptions, задержку HTTP, выдачу допуска и открытие WSS.",
+      "actual": {
+        "delta2": {
+          "subscriptions200": 14,
+          "deadlineMs": 10000,
+          "outside": 12,
+          "minMs": 9629,
+          "maxMs": 13775
+        },
+        "pair3": {
+          "grants": [
+            0,
+            0
+          ],
+          "sockets": [
+            0,
+            0
+          ],
+          "observed": "409 TRANSACTION_BUSY в одной попытке, отсутствуют завершённые допуски на обеих ширинах"
+        }
+      },
+      "next": "На изменённом входе измерить очередь и транзакцию выдачи допуска с учётом штатного срока ожидания 10000 мс в apps/web/src/features/freshness-ui/api/requests.ts. Проверить реальный WSS, потерю подсказки, разрыв, отзыв и один снимок. Установление причины задержки требует измерения сервера. Повторная потеря черновика этим стартом не доказана."
+    },
+    "proof": {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-080-orca-20261212-111636b8edb8.json",
+      "sha256": "111636b8edb88ba8cfe8ad67edf4be360c334e67df2eaf47d3063b696ab313c8"
+    }
+  }
+}

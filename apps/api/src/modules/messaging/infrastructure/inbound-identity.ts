@@ -1,6 +1,6 @@
-import type { InboundOrigin } from '#modules/connections';
+import type { InboundOrigin, NativeInboundEnvelope } from '#modules/connections';
 import type { InboundTarget } from '../application/inbound-ingest.repository.js';
-import { InboundIdentityConflictError } from '../domain/inbound-ingest.js';
+import { InboundIdentityConflictError, compareInboundTime } from '../domain/inbound-ingest.js';
 import { createHash } from 'node:crypto';
 import { isDeepStrictEqual } from 'node:util';
 export function inboundId(parts: readonly string[]): string {
@@ -64,5 +64,12 @@ export function sameInboundSource(left: InboundOrigin, right: InboundOrigin): bo
     right.accountGeneration >= left.accountGeneration &&
     right.configVersion >= left.configVersion &&
     right.resourceRevision >= left.resourceRevision
+  );
+}
+
+export function ignored(e: NativeInboundEnvelope, o: InboundOrigin): boolean {
+  return (
+    (e.kind === 'message' || e.kind === 'contact_story') &&
+    compareInboundTime(e.payload.occurred_at, o.effectiveCutoff) < 0
   );
 }

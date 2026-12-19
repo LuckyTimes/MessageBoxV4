@@ -23,7 +23,7 @@ import {
   originalDeliveryOutcomeStatement,
   restoreDelivery,
 } from './delivery-status-query.js';
-import { restoreOutgoingOutcome } from './outgoing-outcome-query.js';
+import { restoreOriginalOutgoingOutcome } from './outgoing-outcome-query.js';
 import { requireRetryCoherence, writeDeliveryRetry } from './delivery-retry-write.js';
 
 @Injectable()
@@ -93,9 +93,16 @@ export class PostgresDeliveryRecovery extends DeliveryRecoveryRepository {
     const checked = await this.authorization.checkedRead(scope, readPlan);
     try {
       const result = await database.execute(originalDeliveryOutcomeStatement(checked, query));
+      const original = restoreOriginalOutgoingOutcome(result.rows);
+      if (original === null) return null;
+      await this.authorization.requireOriginalRead(
+        scope,
+        original.originalSessionReference,
+        query.proof,
+      );
       const current = await this.authorization.checkedRead(scope, readPlan);
       this.connection(scope, selected);
-      return isDeepStrictEqual(checked, current) ? restoreOutgoingOutcome(result.rows) : null;
+      return isDeepStrictEqual(checked, current) ? original.outcome : null;
     } catch (error: unknown) {
       if (error instanceof DomainError) throw error;
       throw new DatabaseUnavailableError();

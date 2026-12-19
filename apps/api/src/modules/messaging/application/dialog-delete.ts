@@ -2,9 +2,14 @@ import { randomUUID } from 'node:crypto';
 import { Injectable } from '@nestjs/common';
 import { AccessFacade, AccessReadFacade, SessionResourceAuthorityFacade } from '#modules/access';
 import { HistoryAccountsFacade, type HistoryAccount } from '#modules/connections';
-import { LocalAuthenticationFacade, type LocalMutationHeaders } from '#modules/identity';
+import { DialogActionCredentials } from './private-delivery-credentials.js';
+import type { LocalMutationHeaders } from '#modules/identity';
 import { DatabaseUnavailableError, TransactionRunner } from '#platform/database/transaction-runner';
-import type { LockPlan, TransactionScope, TrustedTenantBinding } from '#platform/database/transaction-scope';
+import type {
+  LockPlan,
+  TransactionScope,
+  TrustedTenantBinding,
+} from '#platform/database/transaction-scope';
 import { matchDialogCommand, type ArchiveCommandResult } from '../domain/dialog-command.js';
 import {
   archiveFingerprint,
@@ -57,7 +62,7 @@ export function archiveCommandLocks(
   ];
 }
 
-type DeletionAuthority = Readonly<{ context: object; plan: object }>;
+export type DeletionAuthority = Readonly<{ context: object; plan: object }>;
 type DeletionTarget = Readonly<{ proof: unknown; tenantId: string; subjectId: string }>;
 type Preview = DeletionPreviewSnapshot<
   DeletionChannelRevision & { readonly platform: HistoryAccount['provider'] }
@@ -67,7 +72,7 @@ export class DeletionPreviewAuthority {
   constructor(
     private readonly access: AccessFacade,
     private readonly reads: AccessReadFacade,
-    private readonly authentication: LocalAuthenticationFacade,
+    private readonly authentication: DialogActionCredentials,
     private readonly subjects: SessionResourceAuthorityFacade,
   ) {}
 
@@ -75,8 +80,13 @@ export class DeletionPreviewAuthority {
     return this.authentication.resolve(proof);
   }
 
-  async authorize(scope: TransactionScope, proof: unknown): Promise<DeletionAuthority> {
-    const context = await this.access.resolveCurrentContext(scope, { kind: 'local_cookie', proof });
+  async authorize(
+    scope: TransactionScope,
+    proof: unknown,
+    subjectId: string,
+  ): Promise<DeletionAuthority> {
+    const principal = await this.authentication.principal(scope, proof, subjectId);
+    const context = await this.access.resolveCurrentContext(scope, principal);
     const plan = await this.reads.create(scope, context);
     await this.revalidate(scope, plan);
     return { context, plan };
@@ -115,6 +125,10 @@ export class DialogDeletionPreview {
     private readonly repository: DeletionPreviewRepository,
   ) {}
 
+  binding(proof: object): TrustedTenantBinding {
+    return this.authority.resolve(proof);
+  }
+
   discover(target: DeletionTarget, lockWait?: 'nowait'): Promise<readonly string[]> {
     const { proof, tenantId, subjectId } = target;
     return this.transactions.run(
@@ -125,7 +139,7 @@ export class DialogDeletionPreview {
         ...(lockWait === undefined ? {} : { lockWait }),
       },
       async (scope) => {
-        const { plan } = await this.authority.authorize(scope, proof);
+        const { plan } = await this.authority.authorize(scope, proof, subjectId);
         const accounts = await this.repository.discoverAccounts(scope, subjectId);
         await this.authority.revalidate(scope, plan);
         return accounts;
@@ -145,7 +159,10 @@ export class DialogDeletionPreview {
     return snapshot;
   }
 
-  private async channels(scope: TransactionScope, snapshot: DeletionPreviewSnapshot) {
+  async channels(
+    scope: TransactionScope,
+    snapshot: DeletionPreviewSnapshot,
+  ): Promise<Preview['channels']> {
     const accountFacts = await this.accounts.read(scope, { accountIds: accountIds(snapshot) });
     const byId = new Map(accountFacts.map((account) => [account.accountId, account]));
     return [...snapshot.channels].sort(compareDeletionChannels).map((channel) => {
@@ -182,7 +199,7 @@ export class DialogDeletionPreview {
         locks: historyReadLocks(tenantId, id, discovered),
       },
       async (scope) => {
-        const { plan } = await this.authority.authorize(scope, proof);
+        const { plan } = await this.authority.authorize(scope, proof, id);
         const snapshot = await this.find(scope, id, discovered);
         const { subject } = snapshot;
         const channels = await this.channels(scope, snapshot);
@@ -209,7 +226,7 @@ export class DialogArchiveOperation {
     discovered: readonly string[],
   ): Promise<ArchiveResponse> {
     const { subjectId, idempotencyKey } = command;
-    const authority = await this.authority.authorize(scope, proof);
+    const authority = await this.authority.authorize(scope, proof, subjectId);
     const loaded = await this.load(scope, subjectId);
     const actorUserId = await this.authority.authorizeSubject(scope, authority, loaded);
     const snapshot = await this.snapshots.find(scope, subjectId, discovered);
@@ -225,7 +242,7 @@ export class DialogArchiveOperation {
     const saved = await this.sessions.find(scope, wanted);
     let result: ArchiveCommandResult;
     if (saved === null) {
-      result = await this.archive(scope, proof, snapshot, command.deletionVersion);
+      result = await this.archive(scope, authority.context, snapshot, command.deletionVersion);
       await this.sessions.insert(scope, { ...wanted, result });
     } else {
       matchDialogCommand(saved, { ...saved, ...wanted });
@@ -245,7 +262,7 @@ export class DialogArchiveOperation {
 
   private async archive(
     scope: TransactionScope,
-    proof: unknown,
+    context: object,
     snapshot: DeletionPreviewSnapshot,
     confirmedVersion: string,
   ): Promise<ArchiveCommandResult> {
@@ -254,7 +271,7 @@ export class DialogArchiveOperation {
       snapshot,
       confirmedVersion,
     );
-    const { subject } = await this.lifecycle.archive(scope, proof, {
+    const { subject } = await this.lifecycle.archive(scope, context, {
       subjectId: snapshot.subject.id,
       expectedVersion: snapshot.subject.version,
       expectedAssignmentVersion: snapshot.subject.assignmentVersion,

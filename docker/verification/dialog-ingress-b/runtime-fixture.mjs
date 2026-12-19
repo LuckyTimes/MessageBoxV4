@@ -26,7 +26,7 @@ const { PasswordCodecAdapter } = await import(
 const directory = '.cache/messagebox-v4/MB4-020';
 const manifest = JSON.parse(await readFile(directory + '/runtime-fixture.json', 'utf8'));
 assert.equal(manifest.marker, 'messagebox-synthetic-database-v1');
-assert.match(manifest.runId, /^mb4-dialog-b-[a-z0-9]+-(stock|owning|rollback)$/);
+assert.match(manifest.runId, /^mb4-dialog-b-[a-z0-9]+-(stock|owning|rollback|local)$/);
 assert.equal(manifest.database, 'mb4_synthetic_verify');
 assert.match(manifest.generatedBatch, /^[0-9]+(_[0-9]+)+$/);
 const suffix = manifest.generatedBatch === '022_023_028' ? '' : '-' + manifest.generatedBatch;

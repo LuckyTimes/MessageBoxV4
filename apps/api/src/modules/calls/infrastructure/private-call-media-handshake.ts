@@ -1,6 +1,6 @@
 import { createHash, createHmac, randomBytes } from 'node:crypto';
 import { isDeepStrictEqual } from 'node:util';
-import { MessageBoxTimestamp, MessageBoxUuid } from '@app/contracts';
+import { MessageBoxUuid } from '@app/contracts';
 import { z } from 'zod';
 import type { ConnectionFacade, ProviderAccount } from '#modules/connections';
 import type { TransactionScope } from '#platform/database/transaction-scope';
@@ -133,7 +133,7 @@ const nativeLeaseResponse = z.object({
     direction: z.enum(['inbound', 'outbound']),
     state: z.enum(['prepared', 'ringing', 'connecting', 'active']),
     media_ready: z.literal(true),
-    lease_expires_at: MessageBoxTimestamp,
+    lease_expires_at: z.iso.datetime({ offset: true }),
   }),
 });
 

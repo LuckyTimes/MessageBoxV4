@@ -15,6 +15,8 @@ import { isRecord, sha256 } from './backup-manifest.js';
 import { dryRunImport } from './import.js';
 import type { DryRunInput } from './import.js';
 
+const inventory0073 = new URL('./fixtures/inventory-0073/', import.meta.url);
+const targetSnapshot0107 = '../../apps/api/drizzle/meta/0107_snapshot.json';
 const fixture = process.env['MB4_FIXTURE'];
 const accepted = process.env['MB4_ACCEPTED'];
 assert(fixture && accepted, 'The selected dry-run runner supplies the admitted synthetic inputs');
@@ -62,8 +64,8 @@ function baseline(index = 0, root = accepted ?? ''): DryRunInput {
       filesRoot: join(backup, 'files'),
     },
     metadata: {
-      mapping: readFileSync('migration/messagebox-v3/mapping.json'),
-      providerState: readFileSync('migration/messagebox-v3/provider-state-manifest.json'),
+      mapping: readFileSync(new URL('mapping.json', inventory0073)),
+      providerState: readFileSync(new URL('provider-state-manifest.json', inventory0073)),
       targetSchema: readFileSync('apps/api/drizzle/meta/0073_snapshot.json'),
     },
     target: {
@@ -231,18 +233,17 @@ it('closes on staged source graph drift with repeatable diagnostics', () => {
 });
 
 it.each([
-  ['snapshot', 'schema', 'source_schema_drift'],
-  ['snapshot', 'manifest', 'snapshot_drift'],
-  ['metadata', 'mapping', 'mapping_drift'],
-  ['metadata', 'providerState', 'provider_manifest_drift'],
-  ['metadata', 'targetSchema', 'target_schema_drift'],
-  ['target', 'probes', 'target_identity'],
-] as const)('rejects changed %s %s', (component, field, code) => {
+  ['snapshot', 'schema', 'source_schema_drift', undefined],
+  ['snapshot', 'manifest', 'snapshot_drift', undefined],
+  ['metadata', 'mapping', 'mapping_drift', './mapping.json'],
+  ['metadata', 'providerState', 'provider_manifest_drift', './provider-state-manifest.json'],
+  ['metadata', 'targetSchema', 'target_schema_drift', targetSnapshot0107],
+  ['target', 'probes', 'target_identity', undefined],
+] as const)('rejects changed %s %s', (component, field, code, file) => {
   const input = baseline();
-  expectRefusal(
-    { ...input, [component]: { ...input[component], [field]: Buffer.from('drift') } },
-    code,
-  );
+  const bytes = file ? readFileSync(new URL(file, import.meta.url)) : Buffer.from('drift');
+
+  expectRefusal({ ...input, [component]: { ...input[component], [field]: bytes } }, code);
 });
 
 it.each([

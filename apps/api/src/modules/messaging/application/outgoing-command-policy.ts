@@ -1,3 +1,4 @@
+import { PrivateDeliveryCredentials } from './private-delivery-credentials.js';
 import { Injectable } from '@nestjs/common';
 import { AccessFacade, AccessReadFacade, SessionResourceAuthorityFacade } from '#modules/access';
 import {
@@ -10,7 +11,11 @@ import { DatabaseUnavailableError } from '#platform/database/transaction-runner'
 import type { OutgoingCommand } from '../domain/outgoing-command.js';
 import type { OutgoingPayloadContext, OutgoingPayloadLimits } from './outgoing-command-payload.js';
 import { UnsupportedOutgoingPayloadError } from './outgoing-attachment-binding.js';
-import type { DialogCommandIdentity, DialogCommandOutcome } from '../domain/dialog-command.js';
+import {
+  DialogCommandConflictError,
+  type DialogCommandIdentity,
+  type DialogCommandOutcome,
+} from '../domain/dialog-command.js';
 import { SessionConflictError } from '../domain/dialog-sessions.js';
 import { requireConsentMatch, type ChannelConsent } from '../domain/dialog-transfer.js';
 import {
@@ -25,17 +30,20 @@ export interface OutgoingAccess {
   readonly readPlan: object;
   readonly actorId: string;
   readonly tenantId: string;
+  readonly requireSubject: (subjectId: string) => Promise<void>;
 }
 @Injectable()
-export class OutgoingCommandPolicy {
+export class OutgoingRequestAccess {
   constructor(
     private readonly access: AccessFacade,
     private readonly reads: AccessReadFacade,
-    private readonly sessions: DialogSessionRepository,
-    private readonly resources: SessionResourceAuthorityFacade,
+    private readonly credentials: PrivateDeliveryCredentials,
   ) {}
   async open(scope: TransactionScope, proof: unknown): Promise<OutgoingAccess> {
-    const context = await this.access.resolveCurrentContext(scope, { kind: 'local_cookie', proof });
+    const context = await this.access.resolveCurrentContext(scope, {
+      kind: this.credentials.kind(proof),
+      proof,
+    });
     const readPlan = await this.reads.create(scope, context);
     const checked = await this.reads.revalidate(scope, readPlan);
     return Object.freeze({
@@ -43,7 +51,21 @@ export class OutgoingCommandPolicy {
       readPlan,
       actorId: checked.actorUserId,
       tenantId: checked.tenantId,
+      requireSubject: (subjectId: string) =>
+        this.credentials.requireSubject(scope, proof, subjectId),
     });
+  }
+}
+@Injectable()
+export class OutgoingCommandPolicy {
+  constructor(
+    private readonly request: OutgoingRequestAccess,
+    private readonly reads: AccessReadFacade,
+    private readonly sessions: DialogSessionRepository,
+    private readonly resources: SessionResourceAuthorityFacade,
+  ) {}
+  open(scope: TransactionScope, proof: unknown): Promise<OutgoingAccess> {
+    return this.request.open(scope, proof);
   }
   find(
     scope: TransactionScope,
@@ -56,6 +78,7 @@ export class OutgoingCommandPolicy {
     bound: OutgoingAccess,
     subjectId: string,
   ): Promise<LoadedSessionResource> {
+    await bound.requireSubject(subjectId);
     const checked = await this.reads.revalidate(scope, bound.readPlan);
     const loaded = await this.sessions.load(scope, subjectId);
     if (
@@ -131,10 +154,12 @@ export class OutgoingAccountPolicy {
     private readonly channels: ChannelConsentFacade,
     private readonly transfers: DialogTransferRepository,
   ) {}
-  async current(scope: TransactionScope, accountId: string): Promise<OutgoingAccount> {
-    const account = await this.connections.findCurrent(scope, accountId);
-    if (account === null || account.archived || !account.enabled)
-      throw new SessionResourceUnavailableError();
+  async current(
+    scope: TransactionScope,
+    accountId: string,
+    replay = false,
+  ): Promise<OutgoingAccount> {
+    const account = await this.available(scope, accountId, replay);
     const metadata = (await this.histories.read(scope, { accountIds: [account.id] }))[0];
     if (
       metadata?.accountId !== account.id ||
@@ -151,6 +176,13 @@ export class OutgoingAccountPolicy {
       nativeConnected: account.nativeConnected,
       effectiveCutoff: metadata.effectiveCutoff,
     });
+  }
+  private async available(scope: TransactionScope, accountId: string, exactReplay: boolean) {
+    const account = await this.connections.findCurrent(scope, accountId);
+    if (account?.archived && exactReplay) throw new DialogCommandConflictError();
+    if (account === null || account.archived || !account.enabled)
+      throw new SessionResourceUnavailableError();
+    return account;
   }
   async currentForAttachment(
     scope: TransactionScope,
@@ -186,31 +218,27 @@ export class OutgoingAccountPolicy {
   ): Promise<OutgoingNewAccount> {
     const account = await this.current(scope, command.accountId);
     if (account.nativeConnected !== true) throw new SessionResourceUnavailableError();
+    const { subjectId, expectedAssignmentVersion, consent } = command;
+    const reference = consent && { consentId: consent.id, consentVersion: consent.version };
     const selection = {
-      subjectId: command.subjectId,
-      expectedAssignmentVersion: command.expectedAssignmentVersion,
+      subjectId,
+      expectedAssignmentVersion,
       expectedGeneration: command.dialogGeneration,
       expectedSessionId: command.sessionId,
       conversationId: command.conversationId,
       accountId: command.accountId,
-      ...(command.consent === null
-        ? {}
-        : { consentId: command.consent.id, consentVersion: command.consent.version }),
+      ...reference,
     };
     await this.channels.requireCurrent(scope, bound.context, selection);
-    const data = await this.transfers.load(
-      scope,
-      command.subjectId,
-      command.expectedAssignmentVersion,
-    );
-    if (!data.requiresAck) return Object.freeze({ account, consent: null });
-    const stored = await this.transfers.consent(scope, command.subjectId, bound.actorId);
-    if (command.consent === null) throw new SessionConflictError('CHANNEL_CHOICE_REQUIRED');
-    requireConsentMatch(stored, {
-      ...selection,
-      consentId: command.consent.id,
-      consentVersion: command.consent.version,
-    });
+    const data = await this.transfers.load(scope, subjectId, expectedAssignmentVersion);
+    if (!data.requiresAck) {
+      // The worker must reconstruct the same canonical command from the outbox.
+      if (reference) throw new SessionConflictError('CONSENT_SUPERSEDED');
+      return Object.freeze({ account, consent: null });
+    }
+    if (!reference) throw new SessionConflictError('CHANNEL_CHOICE_REQUIRED');
+    const stored = await this.transfers.consent(scope, subjectId, bound.actorId);
+    requireConsentMatch(stored, { ...selection, ...reference });
     if (stored === null) throw new DatabaseUnavailableError();
     return Object.freeze({ account, consent: stored });
   }

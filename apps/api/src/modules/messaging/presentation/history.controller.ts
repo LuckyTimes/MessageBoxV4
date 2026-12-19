@@ -6,6 +6,7 @@ import {
   MessageBoxHistoryResponse,
   MessageBoxHistoryResponseWithCalls,
 } from '@app/contracts';
+import { PrivateDeliveryCredentials } from '../application/private-delivery-credentials.js';
 import { LocalCookieAuthenticationFacade } from '#modules/identity';
 import { DomainError } from '#shared/domain/domain-error';
 import { ReadHistoryUseCase } from '../application/history-use-case.js';
@@ -47,6 +48,7 @@ function assertNoBody(request: IncomingMessage): void {
 @Controller({ path: 'subjects', version: '1' })
 export class HistoryController {
   constructor(
+    private readonly credentials: PrivateDeliveryCredentials,
     private readonly authentication: LocalCookieAuthenticationFacade,
     private readonly history: ReadHistoryUseCase,
     private readonly calls: CallHistoryTimelineReader,
@@ -71,10 +73,7 @@ export class HistoryController {
     if ((parsedQuery.data.include_calls !== undefined) !== includeCalls)
       throw new InvalidIncludeCallsError();
     assertNoBody(request);
-    const proof = await this.authentication.verify({
-      cookie: request.headers.cookie,
-      authorization: request.headers.authorization,
-    });
+    const proof = await this.credentials.verifyWorkspaceRead(request, this.authentication);
     const read = {
       subjectId: parsedParams.data.subjectId,
       messenger: parsedQuery.data.messenger ?? null,

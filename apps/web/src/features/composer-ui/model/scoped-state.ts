@@ -1,8 +1,10 @@
+import type { CommandLock } from '../api/requests';
+import type { DraftSelection } from './use-draft-selection';
 import { skipToken, useQuery, useQueryClient } from '@tanstack/react-query';
-import type { MessageBoxSessionStateResponse } from '@app/contracts';
+import { MessageBoxUuid, type MessageBoxSessionStateResponse } from '@app/contracts';
 import { useEffect, useEffectEvent, useLayoutEffect, useState } from 'react';
 import type {
-  ComposerAccess,
+  ComposerWorkspaceAccess,
   ComposerContext,
   ComposerReplyContext,
   ComposerViewProps,
@@ -11,7 +13,7 @@ import type {
 } from '..';
 
 export type ComposerDraft = Readonly<{ text: string; file: File | null }>;
-type Draft = ComposerDraft & { revision: symbol };
+type Draft = ComposerDraft & { revision: symbol; selection?: { current: DraftSelection | null } };
 export type DraftBinding = Readonly<{
   draft: Draft | undefined;
   replaceDraft: (revision: symbol | undefined, value: ComposerDraft | null) => void;
@@ -31,48 +33,77 @@ export function sessionFence(
     : null;
 }
 
-type Entry = Readonly<{ session: string; channel: string; draft: Draft }>;
+type Entry = Readonly<{ session: string; channel: string; consent: string; draft: Draft }>;
 
-function channelFence(reply: ComposerReplyContext | null, revision: number | undefined) {
-  return (
-    reply &&
-    JSON.stringify([
-      reply.accountId,
-      reply.conversationId,
-      reply.consent?.consent_id,
-      reply.consent?.consent_version,
-      revision,
-    ])
-  );
+export function useCabinetDrafts(signal: AbortSignal): {
+  signal: AbortSignal;
+  entries: Map<string, Entry>;
+  locks: Map<string, CommandLock>;
+} {
+  const [store] = useState(() => ({
+    signal,
+    entries: new Map<string, Entry>(),
+    locks: new Map<string, CommandLock>(),
+  }));
+  useLayoutEffect(() => {
+    const clear = () => {
+      store.entries.clear();
+      store.locks.clear();
+    };
+    signal.addEventListener('abort', clear, { once: true });
+    return () => {
+      signal.removeEventListener('abort', clear);
+      clear();
+    };
+  }, [signal, store]);
+  return store;
 }
 
 type DraftOwner = Pick<ComposerViewProps, 'context' | 'subjectId'> & {
   lost: boolean;
+  memory?: ReturnType<typeof useCabinetDrafts>;
   reply: ComposerReplyContext | null;
 };
+
+function channelFence(context: DraftOwner['context'], reply: ComposerReplyContext | null) {
+  const { channel, accessRevision } = context ?? {};
+  // Keep the draft visible after a confirmed history read while reply readiness is checked.
+  if (!channel || (!reply && accessRevision === undefined)) return null;
+  return JSON.stringify([channel.accountId, channel.conversationId, accessRevision]);
+}
 
 function selectedDraft({ context, subjectId, reply }: DraftOwner) {
   return {
     id: subjectId ?? context?.current.subject_id ?? '',
     session: sessionFence(context?.current),
-    channel: channelFence(reply, context?.accessRevision),
+    channel: channelFence(context, reply),
+    consent: reply && JSON.stringify([reply.consent?.consent_id, reply.consent?.consent_version]),
     denied: context === null,
   };
 }
 
 function invalidDraft(
   entry: Entry | undefined,
-  { session, channel, denied }: ReturnType<typeof selectedDraft>,
+  { session, channel, consent, denied }: ReturnType<typeof selectedDraft>,
 ) {
   if (!entry) return false;
   if (denied || (session !== null && session !== entry.session)) return true;
-  return channel !== null && channel !== entry.channel;
+  return (
+    (channel !== null && channel !== entry.channel) ||
+    (consent !== null && consent !== entry.consent)
+  );
 }
 
 export function useDrafts(input: DraftOwner): DraftBinding {
-  const [drafts, setDrafts] = useState(() => new Map<string, Entry>());
+  const { memory } = input;
+  const [drafts, setDrafts] = useState(() => new Map<string, Entry>(memory?.entries));
+  useLayoutEffect(() => {
+    if (!memory || memory.signal.aborted) return;
+    memory.entries.clear();
+    for (const [id, entry] of drafts) memory.entries.set(id, entry);
+  }, [drafts, memory]);
   const selection = selectedDraft(input);
-  const { id, session, channel } = selection;
+  const { id, session, channel, consent } = selection;
   const stored = drafts.get(id);
   const invalid = invalidDraft(stored, selection);
   const lost = input.lost || (selection.denied && !id);
@@ -83,15 +114,23 @@ export function useDrafts(input: DraftOwner): DraftBinding {
     setDrafts(next);
   }
   return {
-    // A pending read keeps the entry in memory and withholds it from the editor.
     draft: !lost && !invalid && channel ? stored?.draft : undefined,
     replaceDraft(revision, value) {
-      if (value && !channel) return;
+      if (value && (!channel || !consent)) return;
       setDrafts((previous) => {
         if (previous.get(id)?.draft.revision !== revision) return previous;
         const next = new Map(previous);
-        if (value && session && channel && (value.text || value.file))
-          next.set(id, { session, channel, draft: { ...value, revision: Symbol() } });
+        if (value && session && channel && consent && (value.text || value.file))
+          next.set(id, {
+            session,
+            channel,
+            consent,
+            draft: {
+              ...value,
+              revision: Symbol(),
+              ...(memory && { selection: { current: null } }),
+            },
+          });
         else next.delete(id);
         return next;
       });
@@ -139,10 +178,14 @@ function interruptedByWatchdog(signal: AbortSignal): boolean {
   );
 }
 
-export function useSendRecovery({ scope }: ComposerAccess, refresh: () => void): SendRecovery {
+export function useSendRecovery(
+  { scope }: ComposerWorkspaceAccess,
+  refresh: () => void,
+  subjectId?: string,
+): SendRecovery {
   const client = useQueryClient();
   const { identity, signal } = scope;
-  const queryKey = [identity, 'composer-original-send'];
+  const queryKey = [identity, 'composer-original-send', ...(subjectId ? [subjectId] : [])];
   const { data } = useQuery<PendingSend | null>({
     queryKey,
     queryFn: skipToken,
@@ -152,7 +195,7 @@ export function useSendRecovery({ scope }: ComposerAccess, refresh: () => void):
   });
 
   useLayoutEffect(() => {
-    const key = [identity, 'composer-original-send'];
+    const key = [identity, 'composer-original-send', ...(subjectId ? [subjectId] : [])];
     function releasePost() {
       if (!interruptedByWatchdog(signal)) return;
       const entry = client.getQueryData<PendingSend | null>(key);
@@ -165,7 +208,7 @@ export function useSendRecovery({ scope }: ComposerAccess, refresh: () => void):
     return () => {
       signal.removeEventListener('abort', releasePost);
     };
-  }, [client, identity, signal]);
+  }, [client, identity, signal, subjectId]);
 
   const owned = (entry: PendingSend | null | undefined) =>
     entry && (entry.signal === signal || interruptedByWatchdog(entry.signal)) ? entry : null;
@@ -207,4 +250,36 @@ function useReconnect(enabled: boolean, refresh: () => void) {
     window.addEventListener('online', online);
     return window.removeEventListener.bind(window, 'online', online);
   }, [enabled]);
+}
+
+export function retryTarget(
+  access: ComposerWorkspaceAccess,
+  retryMessage: ComposerViewProps['retryMessage'],
+  reply: ComposerReplyContext | null,
+): Pick<NonNullable<ComposerViewProps['retryMessage']>, 'id' | 'status'> | null {
+  if (!reply || !retryMessage || !MessageBoxUuid.safeParse(retryMessage.id).success) return null;
+  const {
+    id,
+    account,
+    author,
+    direction,
+    conversation_id: conversationId,
+    session_id: sessionId,
+    status,
+  } = retryMessage;
+  const sameChannel = account.id === reply.accountId && conversationId === reply.conversationId;
+  const sameActor = author.kind === 'user' && author.user_id === access.session.principal.userId;
+  return sameChannel && sameActor && direction === 'outbound' && sessionId === reply.sessionId
+    ? { id, status }
+    : null;
+}
+
+export function ownSession(
+  current: MessageBoxSessionStateResponse,
+  access: ComposerWorkspaceAccess,
+): Extract<MessageBoxSessionStateResponse['responsibility'], { state: 'active' }> | null {
+  const owner = current.responsibility;
+  return owner?.state === 'active' && owner.owner_user_id === access.session.principal.userId
+    ? owner
+    : null;
 }

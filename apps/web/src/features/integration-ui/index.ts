@@ -34,12 +34,9 @@ export function IntegrationView({ access, onAccessLost }: IntegrationViewProps):
     session.data.principal.role !== 'tenant_admin'
   )
     return h(State, { kind: 'error', message: closed });
-  const sessionKey = [
-    access.scope.identity,
-    access.session.principal,
-    access.session.expiresAt,
-    epoch,
-  ];
+  const { identity } = access.scope;
+  const { principal, expiresAt } = access.session;
+  const sessionKey = [identity, principal, expiresAt, epoch];
   return h(IntegrationPanel, { key: JSON.stringify(sessionKey), access, onAccessLost });
 }
 
@@ -168,32 +165,50 @@ function mappingFacts({ users, mappings, blocked }: IntegrationModel) {
   const ready = mappings.isSuccess && users.isSuccess;
   const rows = mappings.data?.pages.flatMap((page) => page.items) ?? [];
   const members = users.isSuccess ? users.data.pages.flatMap((page) => page.items) : [];
-  return { rows, members, ready, blocked: blocked || mappings.isFetching || users.isFetching };
+  const active = new Set(members.map(({ id }) => id));
+  const linked = rows.some((row) => row.enabled && active.has(row.userId));
+  const waitingForMembers = users.hasNextPage && rows.some((row) => row.enabled);
+  const partial = mappings.hasNextPage || waitingForMembers;
+  const waiting = blocked || mappings.isFetching || users.isFetching;
+  return { rows, members, ready, linked, partial, blocked: !ready || waiting };
 }
 
-function Mappings({
-  model,
-  integration,
-}: {
+function setupStatus(
+  { enabled, config }: MessageBoxIntegrationResponse,
+  facts: ReturnType<typeof mappingFacts>,
+): string {
+  if (facts.blocked) return 'Состояние сопоставлений для SSO пока не подтверждено.';
+  if (!facts.linked)
+    return facts.partial
+      ? 'Для проверки сопоставлений загрузите остальные страницы.'
+      : 'Включённых сопоставлений с активными сотрудниками нет.';
+  if (!enabled) return 'Сопоставление подтверждено. Для SSO включите интеграцию.';
+  const { cabinetAudience, dialogAudience, logoutMode } = config;
+  const purposes = [cabinetAudience && 'кабинета', dialogAudience && 'диалога'].filter(Boolean);
+  if (!purposes.length || !logoutMode) return 'Для SSO укажите audience и режим завершения сеанса.';
+  return 'Локальные условия SSO выполнены для ' + purposes.join(' и ') + '.';
+}
+
+interface DetailProps {
   model: IntegrationModel;
   integration: MessageBoxIntegrationResponse;
-}): ReactNode {
+}
+
+function Mappings({ model, integration }: DetailProps): ReactNode {
   const [editor, setEditor] = useState<MappingRow | null | undefined>(undefined);
-  const { rows, members, ready, blocked } = mappingFacts(model);
+  const facts = mappingFacts(model);
+  const { rows, members, ready, blocked } = facts;
+  const shared = { integration, users: members, blocked };
   const rowProps = {
-    integration,
+    ...shared,
     rows,
-    users: members,
-    blocked,
     edit: setEditor,
     confirm: (command: Parameters<typeof confirm>[1]) => {
       confirm(model, command);
     },
   };
   const formProps = {
-    integration,
-    users: members,
-    blocked,
+    ...shared,
     submit: model.submit,
     close: () => {
       setEditor(undefined);
@@ -213,21 +228,18 @@ function Mappings({
     'section',
     { className: styles['section'], 'aria-label': 'Сопоставления' },
     h('h3', null, 'Сопоставления пользователей'),
+    h('p', { role: 'status' }, setupStatus(integration, facts)),
     h(DirectoryStatus, { model }),
-    model.mappings.isSuccess && h(View, { mode: 'rows', ...rowProps }),
+    ready && h(View, { mode: 'rows', ...rowProps }),
     ready && editorView,
   );
 }
 
-function Details({
-  model,
-  integration,
-}: {
-  model: IntegrationModel;
-  integration: MessageBoxIntegrationResponse;
-}): ReactNode {
+function Details({ model, integration }: DetailProps): ReactNode {
   const { id, revision } = integration;
-  const input = { expectedRevision: revision };
+  const request = (kind: 'rotate' | 'delete') => (): void => {
+    confirm(model, { kind, id, input: { expectedRevision: revision } });
+  };
   const status = integration.enabled ? 'Включена' : 'Отключена';
   return h(
     'div',
@@ -236,20 +248,8 @@ function Details({
     h('p', null, `${status} · ревизия ${revision}`),
     h(View, { mode: 'settings', integration, blocked: model.blocked, submit: model.submit }),
     h('div', { className: styles['actions'] }, [
-      action(
-        'Ротировать секрет',
-        () => {
-          confirm(model, { kind: 'rotate', id, input });
-        },
-        model.blocked,
-      ),
-      action(
-        'Удалить интеграцию',
-        () => {
-          confirm(model, { kind: 'delete', id, input });
-        },
-        model.blocked,
-      ),
+      action('Ротировать секрет', request('rotate'), model.blocked),
+      action('Удалить интеграцию', request('delete'), model.blocked),
     ]),
     h(Mappings, { model, integration }),
   );

@@ -1,11 +1,11 @@
 "use strict";
 (() => {
-  function remainingWaves(model) {
+  function remainingWaves(model, progress) {
     const levels = new Map(), waves = [];
     function level(id) {
       const task = model.byId.get(id);
       if (task.status === "done") return 0;
-      if (!levels.has(id)) levels.set(id, 1 + Math.max(0, ...task.dependencies.map(level)));
+      if (!levels.has(id)) levels.set(id, 1 + Math.max(0, ...progress.pending(task).map(level)));
       return levels.get(id);
     }
     for (const task of model.tasks) {
@@ -67,7 +67,7 @@
     const review = task.execution?.readinessReview;
     if (!review || !progress.dispatchable(task)) return;
     const box = append(panel, "section", undefined, "readiness-review");
-    append(box, "h3", "Входы для полного выполнения проверены", "section-title");
+    append(box, "h3", "Проверенные входы", "section-title");
     append(box, "p", review.basis);
     append(box, "p", review.remaining);
     const link = append(box, "a", "Проверка от " + review.date + " ↗");
@@ -132,7 +132,7 @@
     const limit = model.plan.meta.currentExecutionPolicy?.maxConcurrent;
     const freeSlot = !Number.isInteger(limit) || active.length < limit;
     const primaryBlockers = !eligible.length && freeSlot && !model.plan.meta.ownerPause
-      ? blocked.filter(task => task.dependencies.every(id => model.byId.get(id).status === "done"))
+      ? blocked.filter(task => !progress.pending(task).length)
         .map(task => ({ task, opens: progress.openedBy([task]).length, links: progress.directLinks([task]) }))
         .sort((a, b) => b.opens - a.opens || b.links - a.links || a.task.id.localeCompare(b.task.id))
         .map(item => item.task)
@@ -162,7 +162,7 @@
       const list = append(section, "div", undefined, "queue-list");
       operations.forEach(task => taskButton(list, task));
     }
-    const waves = remainingWaves(model);
+    const waves = remainingWaves(model, progress);
     if (waves.length) {
       const section = disclosure("Порядок оставшихся задач · " + outstanding.length);
       section.id = "remaining-order";

@@ -3,11 +3,15 @@ import {
   MediaDeliveryRepresentation,
   deliveryRange,
   type PreparedMediaDelivery,
+  type StickerPlayback,
 } from '../domain/media-delivery.js';
 import {
   AttachmentStorageUnavailableError,
   type PrivateAttachmentBytes,
 } from '../domain/attachments.js';
+import { validateTgsSticker } from './tgs-sticker-validation.js';
+import { inspectWasSticker } from './was-sticker-validation.js';
+
 function starts(bytes: Uint8Array, prefix: readonly number[]): boolean {
   return prefix.every((value, index) => bytes[index] === value);
 }
@@ -33,6 +37,20 @@ function documentMime(content: PrivateAttachmentBytes): string {
 }
 @Injectable()
 export class BoundedMediaDeliveryRepresentation extends MediaDeliveryRepresentation {
+  async sticker(
+    format: StickerPlayback['format'],
+    content: PrivateAttachmentBytes,
+  ): Promise<StickerPlayback | null> {
+    const { bytes, sha256 } = content;
+    if (format === 'tgs') {
+      return (await validateTgsSticker(bytes)) === 'valid'
+        ? { format, bytes: bytes.length, sha256 }
+        : null;
+    }
+    const entry = await inspectWasSticker(bytes);
+    return entry ? { format, bytes: bytes.length, sha256, entry } : null;
+  }
+
   prepare(content: PrivateAttachmentBytes, range: string | undefined): PreparedMediaDelivery {
     if (content.bytes.byteLength > 52428800) throw new AttachmentStorageUnavailableError();
     const mime = safeMime(content);

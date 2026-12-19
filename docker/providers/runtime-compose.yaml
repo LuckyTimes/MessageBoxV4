@@ -1,4 +1,4 @@
-# MB4-102 local synthetic composition. Use runtime-controller.sh for WhatsApp lifecycle.
+# MB4-102 local synthetic composition. Use runtime-controller.sh to manage these services.
 x-restrictions: &restrictions
   platform: linux/amd64
   pull_policy: never
@@ -19,7 +19,7 @@ x-restrictions: &restrictions
       max-size: 64k
       max-file: '1'
       compress: 'false'
-  environment:
+  environment: &proxy-environment
     HTTP_PROXY: ''
     HTTPS_PROXY: ''
     ALL_PROXY: ''
@@ -29,16 +29,111 @@ x-restrictions: &restrictions
     all_proxy: ''
     no_proxy: ''
 
+# Platform supplies the two holder IDs, their live namespace identities and
+# the identity of the account/generation's external ciphertext volume.
+x-max-relay: &max-relay
+  <<: *restrictions
+  profiles: [max-transport]
+  image: mb4-126-max-relay@sha256:bc5ec97f511fdbdc19193b7710d48bb2794c1dbfe20eb4c47c8ad7fc06114392
+  user: '65534:65534'
+  environment:
+    <<: *proxy-environment
+    MAX_RELAY_IPC_ID: ${MB4_MAX_RELAY_IPC_ID:-}
+    MAX_RELAY_INNER_NETNS: ${MB4_MAX_INNER_NETNS:-}
+    MAX_RELAY_OUTER_NETNS: ${MB4_MAX_OUTER_NETNS:-}
+  volumes:
+    - type: volume
+      source: max_relay_ipc
+      target: /ipc/max112
+      volume: { nocopy: true }
+
+x-telegram-relay: &telegram-relay
+  <<: *restrictions
+  profiles: [telegram-transport]
+  image: mb4-102-telegram-relay@sha256:83a52b79db43172872792fdbf5b20355711bd6e5db9b98fe15e590480e293fee
+  user: '65534:65534'
+  environment:
+    <<: *proxy-environment
+    TELEGRAM_RELAY_IPC_ID: ${MB4_TELEGRAM_RELAY_IPC_ID:-}
+    TELEGRAM_RELAY_INNER_NETNS: ${MB4_TELEGRAM_INNER_NETNS:-}
+    TELEGRAM_RELAY_OUTER_NETNS: ${MB4_TELEGRAM_OUTER_NETNS:-}
+  volumes:
+    - type: volume
+      source: telegram_relay_ipc
+      target: /ipc/t107
+      volume: { nocopy: true }
+
 services:
+  telegram-relay-init:
+    <<: *telegram-relay
+    command: [init]
+    user: '0:0'
+    cap_add: [CHOWN]
+
+  telegram-inner-relay:
+    <<: *telegram-relay
+    command: [inner]
+    network_mode: container:${MB4_TELEGRAM_HOLDER:-unavailable}
+    depends_on:
+      telegram-relay-init: { condition: service_completed_successfully }
+
+  telegram-outer-relay:
+    <<: *telegram-relay
+    command: [outer]
+    network_mode: container:${MB4_TELEGRAM_OUTER_HOLDER:-unavailable}
+    depends_on:
+      telegram-relay-init: { condition: service_completed_successfully }
+
+  telegram-tunnel:
+    <<: *restrictions
+    profiles: [telegram-transport]
+    image: mb4-102-telegram-gateway@sha256:e4f60989431bfe71799c23397f7f3b4e2f37d1d9fc686647e8b0367b2fffd5a4
+    network_mode: container:${MB4_TELEGRAM_HOLDER:-unavailable}
+    user: '0:0'
+    cap_add: [NET_ADMIN]
+    depends_on:
+      telegram-inner-relay: { condition: service_started }
+      telegram-outer-relay: { condition: service_started }
+    environment:
+      <<: *proxy-environment
+      TG_WG_SERVER_PUBLIC_KEY: ${MB4_TELEGRAM_PEER_KEY:-}
+    volumes:
+      - telegram_status:/run/t107
+      - type: bind
+        source: ${MB4_RUNTIME_DIRECTORY:-./.provider-input-required}/telegram-wg-key
+        target: /run/secrets/telegram_wg_private
+        read_only: true
+        bind: { create_host_path: false }
+
+  max-relay-init:
+    <<: *max-relay
+    command: [init]
+    user: '0:0'
+    cap_add: [CHOWN]
+
+  max-inner-relay:
+    <<: *max-relay
+    command: [inner]
+    network_mode: container:${MB4_MAX_HOLDER:-unavailable}
+    depends_on:
+      max-relay-init: { condition: service_completed_successfully }
+
+  max-outer-relay:
+    <<: *max-relay
+    command: [outer]
+    network_mode: container:${MB4_MAX_OUTER_HOLDER:-unavailable}
+    depends_on:
+      max-relay-init: { condition: service_completed_successfully }
+
   whatsapp:
     <<: *restrictions
-    container_name: ${MB4_RUNTIME_PROJECT:?}-whatsapp
-    image: mb4-102-wa-runtime-stage-a@sha256:1dcec984b939abb9491cba6573eb1e64f5eded58bc8f94657b5e250158f3aced
+    container_name: ${MB4_RUNTIME_PROJECT:-mb4-runtime-unprovisioned}-whatsapp
+    image: mb4-102-whatsapp@sha256:7a158f32f8fefcac2254a73f98484f7cf48a355bccc64514b5c817d305608290
     volumes:
       - state:/state
       - api:/api
       - type: bind
-        source: ${MB4_RUNTIME_DIRECTORY:?}/bindings.json
+        source: ${MB4_RUNTIME_DIRECTORY:-./.provider-input-required}/bindings.json
         target: /run/secrets/whatsapp-bindings.json
         read_only: true
         bind:
@@ -48,9 +143,83 @@ services:
   max:
     <<: *restrictions
     profiles: [max-deny]
-    container_name: ${MB4_RUNTIME_PROJECT:?}-max
-    image: mb4-102-max-launcher@sha256:0f00c14b09333e653c497b8f647a0fbedf25b353a393b01cedbfcbd2c4d72e75
+    container_name: ${MB4_RUNTIME_PROJECT:-mb4-runtime-unprovisioned}-max
+    image: mb4-120-max@sha256:20133e93c014e604e59a683af0c470400a94c8378032484f70933e7ca0216d4f
+
+  telegram:
+    <<: *restrictions
+    profiles: [telegram-deny]
+    image: mb4-102-telegram@sha256:9796814e8b34b4e9633b8bb7184d5182f61180e6d1a6f7f6799d34de91a62ba0
+    user: '10001:10001'
+
+  max-local:
+    <<: *restrictions
+    profiles: [max-local]
+    container_name: ${MB4_RUNTIME_PROJECT:-mb4-runtime-unprovisioned}-max-local
+    image: mb4-120-max@sha256:20133e93c014e604e59a683af0c470400a94c8378032484f70933e7ca0216d4f
+    user: '65532:65532'
+    network_mode: container:${MB4_MAX_HOLDER:-unavailable}
+    environment:
+      <<: *proxy-environment
+      MAX_DNS_RESOLVER_IPV4: ${MB4_MAX_RESOLVER:-}
+      MAX_DNS_PROBE_FQDN: probe.mb4-055.test
+      CONNECTOR_SERVICE_TOKENS_FILE: /registry/tokens.json
+    volumes:
+      - max_status:/run/max-tunnel:ro
+      - max_state:/state
+      - max_api:/api
+      - type: bind
+        source: ${MB4_RUNTIME_DIRECTORY:-./.provider-input-required}/max-bindings.json
+        target: /registry/tokens.json
+        read_only: true
+        bind: { create_host_path: false }
+      - type: bind
+        source: ${MB4_RUNTIME_DIRECTORY:-./.provider-input-required}/max-resolv.conf
+        target: /etc/resolv.conf
+        read_only: true
+        bind: { create_host_path: false }
+
+  telegram-local:
+    <<: *restrictions
+    profiles: [telegram-local]
+    container_name: ${MB4_RUNTIME_PROJECT:-mb4-runtime-unprovisioned}-telegram-local
+    image: mb4-102-telegram@sha256:9796814e8b34b4e9633b8bb7184d5182f61180e6d1a6f7f6799d34de91a62ba0
+    user: '10001:10001'
+    network_mode: container:${MB4_TELEGRAM_HOLDER:-unavailable}
+    environment:
+      <<: *proxy-environment
+      TELEGRAM_DNS_RESOLVER_IPV4: ${MB4_TELEGRAM_RESOLVER:-}
+      TELEGRAM_DNS_PROBE_FQDN: probe.mb4-055.test
+      CONNECTOR_SERVICE_TOKENS_FILE: /registry/tokens.json
+    volumes:
+      - telegram_status:/run/t107:ro
+      - telegram_state:/state
+      - type: bind
+        source: ${MB4_RUNTIME_DIRECTORY:-./.provider-input-required}/telegram-bindings.json
+        target: /registry/tokens.json
+        read_only: true
+        bind: { create_host_path: false }
+      - type: bind
+        source: ${MB4_RUNTIME_DIRECTORY:-./.provider-input-required}/telegram-resolv.conf
+        target: /etc/resolv.conf
+        read_only: true
+        bind: { create_host_path: false }
 
 volumes:
+  telegram_relay_ipc:
+    external: true
+    name: ${MB4_TELEGRAM_RELAY_IPC:-mb4-telegram-relay-unavailable}
+  max_relay_ipc:
+    external: true
+    name: ${MB4_MAX_RELAY_IPC:-mb4-max-relay-unavailable}
   state:
   api:
+  max_status:
+    external: true
+    name: ${MB4_MAX_STATUS:-mb4-max-unavailable}
+  max_state:
+  max_api:
+  telegram_status:
+    external: true
+    name: ${MB4_TELEGRAM_STATUS:-mb4-telegram-unavailable}
+  telegram_state:

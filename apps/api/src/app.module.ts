@@ -6,6 +6,8 @@ import { ProviderReceiptEntrypointsModule } from '#modules/provider-receipt-entr
 import { AdministrationModule } from '#modules/administration';
 import { OutboundWorkerModule } from '#modules/messaging';
 import { Module } from '@nestjs/common';
+import { RealtimeModule } from '#modules/realtime';
+import { readRealtimeBroker } from '#platform/config/realtime-broker';
 import { ConfigModule } from '#platform/config/config.module';
 import { HealthController } from '#platform/health/health.controller';
 import { DatabaseModule } from '#platform/database/database.module';
@@ -25,6 +27,7 @@ import { AuditModule } from '#modules/audit';
     DatabaseModule,
     AuditModule,
     OutboundWorkerModule,
+    RealtimeModule.forCabinet(readRealtimeBroker()),
     AdministrationModule,
   ],
   controllers: [HealthController],

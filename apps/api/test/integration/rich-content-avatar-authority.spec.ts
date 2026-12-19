@@ -1,3 +1,5 @@
+import { createHash } from 'node:crypto';
+import jpeg from 'jpeg-js';
 import { describe, expect, it, vi } from 'vitest';
 import { storyPostgresFixture } from '../fixtures/rich-content-postgres.js';
 
@@ -18,6 +20,84 @@ describe.runIf(process.env['MB4_STORY_PG'] === 'admitted')('Media avatar authori
     }
     f.source.current = { ...authorize(), chatKind: 'group' };
     expect(await f.runtime.avatars.prepare(avatar)).toBeNull();
+  });
+
+  it('publishes only fully decoded, owner-bound MAX bytes after the final authorization check', async () => {
+    const avatar = { ...localRead, operation: 'avatar' } as const;
+    const max = authorize({ ...local, provider: 'max' });
+    const png = Buffer.from(
+      'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGPQadkLAAJNAW5vQiofAAAAAElFTkSuQmCC',
+      'base64',
+    );
+    const jpg = jpeg.encode({ width: 1, height: 1, data: Buffer.from([16, 32, 64, 255]) }).data;
+    const hash = (bytes: Uint8Array) => createHash('sha256').update(bytes).digest('hex');
+    const write = vi.fn();
+    async function prepare() {
+      f.source.current = max;
+      const pass = await f.runtime.avatars.prepare(avatar);
+      if (!pass) throw new Error('Expected MAX admission');
+      return pass;
+    }
+    for (const [mime, bytes] of [
+      ['image/png', png],
+      ['image/jpeg', jpg],
+    ] as const) {
+      const owned = Buffer.from(bytes);
+      const sha256 = hash(owned);
+      expect(
+        await f.runtime.avatars.publish(await prepare(), {
+          read: (owner) => Promise.resolve({ owner, mime, bytes: owned, sha256 }),
+          write: (image) => {
+            owned.fill(0);
+            expect(hash(image.bytes)).toBe(sha256);
+            expect([image.width, image.height]).toEqual([1, 1]);
+            write();
+          },
+        }),
+      ).toBe(true);
+    }
+    expect(write).toHaveBeenCalledTimes(2);
+    write.mockClear();
+    expect(await f.runtime.avatars.publish(await prepare(), write)).toBe(false);
+    for (const bytes of [
+      png.subarray(0, 12),
+      jpg.subarray(0, -2),
+      Buffer.alloc(2 * 1024 * 1024 + 1),
+    ]) {
+      expect(
+        await f.runtime.avatars.publish(await prepare(), {
+          read: (owner) =>
+            Promise.resolve({
+              owner,
+              mime: bytes[0] === 255 ? 'image/jpeg' : 'image/png',
+              bytes,
+              sha256: hash(bytes),
+            }),
+          write,
+        }),
+      ).toBe(false);
+    }
+    for (const failure of ['digest', 'author', 'epoch', 'revoke']) {
+      expect(
+        await f.runtime.avatars.publish(await prepare(), {
+          read: (owner) => {
+            if (failure === 'revoke') f.source.current = null;
+            return Promise.resolve({
+              owner: {
+                ...owner,
+                authorId: failure === 'author' ? 'other' : owner.authorId,
+                accountGeneration: owner.accountGeneration + (failure === 'epoch' ? 1 : 0),
+              },
+              mime: 'image/png',
+              bytes: png,
+              sha256: failure === 'digest' ? '0'.repeat(64) : hash(png),
+            });
+          },
+          write,
+        }),
+      ).toBe(false);
+    }
+    expect(write).not.toHaveBeenCalled();
   });
 
   it('publishes no avatar bytes if PostgreSQL loses the final readback commit acknowledgement', async () => {

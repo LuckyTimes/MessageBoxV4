@@ -12,6 +12,17 @@ export const VoiceRecordingCancelRequest = z.strictObject({
   assignment_version: z.int().nonnegative().max(Number.MAX_SAFE_INTEGER),
 });
 export type VoiceRecordingCancelRequest = z.infer<typeof VoiceRecordingCancelRequest>;
+const voiceQueryVersion = z
+  .string()
+  .regex(/^(0|[1-9][0-9]{0,15})$/u)
+  .transform(Number)
+  .pipe(z.int().nonnegative());
+export const VoiceRecordingReadQuery = z.strictObject({
+  session_id: VoiceRecordingCancelRequest.shape.session_id,
+  dialog_generation: voiceQueryVersion,
+  assignment_version: voiceQueryVersion,
+});
+export const VoiceRecordingOriginalKeyHeader = z.string().regex(/^[A-Za-z0-9_-]{48}$/u);
 export const VoiceRecordingResponse = z.strictObject({
   id: MessageBoxUuid,
   key: MessageBoxUuid,

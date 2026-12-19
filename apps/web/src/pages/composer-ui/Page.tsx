@@ -1,7 +1,7 @@
-import { MessageBoxHistoryResponse } from '@app/contracts';
-import type {
-  MessageBoxHistoryMessage,
-  MessageBoxScopedOutboundPolicyResponse,
+import {
+  MessageBoxHistoryResponse,
+  type MessageBoxHistoryMessage,
+  type MessageBoxScopedOutboundPolicyResponse,
 } from '@app/contracts';
 import { useQueryClient } from '@tanstack/react-query';
 import { useState, type ReactElement, type ReactNode } from 'react';
@@ -14,7 +14,7 @@ import {
   type PrepareDocument,
   sessionFence,
 } from '#features/composer-ui';
-import { prepareDocumentUpload, VoiceComposer } from '#features/media-ui';
+import { PdfPreview, prepareDocumentUpload, VoiceComposer } from '#features/media-ui';
 import type { SessionContext, SessionReplyContext } from '#features/session-ui';
 import type { TimelineReplyHistory, TimelineViewProps } from '#features/timeline-ui';
 import { Button } from '#shared/ui';
@@ -300,6 +300,7 @@ export function Page(props: PageProps): ReactElement {
           subjectId={subjectId}
           retryMessage={retryMessage}
           prepareDocument={prepareDocument}
+          documentPreview={PdfPreview}
           renderVoice={voiceSlot(access, context ?? null, policy)}
           recovery={recovery}
           canReadOriginal={canReadOriginal}

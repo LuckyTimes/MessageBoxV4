@@ -19,6 +19,10 @@ export interface SessionPersistenceChange {
 }
 export abstract class DialogSessionRepository extends DialogCommandRepository {
   abstract load(scope: TransactionScope, subjectId: string): Promise<LoadedSessionResource | null>;
+  abstract loadBindingTargets(
+    scope: TransactionScope,
+    subjectIds: readonly string[],
+  ): Promise<readonly LoadedSessionResource[]>;
   abstract loadTransferState(
     scope: TransactionScope,
     context: object,

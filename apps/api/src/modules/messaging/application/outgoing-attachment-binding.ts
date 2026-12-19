@@ -12,7 +12,7 @@ import type {
 export interface OutgoingAttachmentAuthority {
   readonly operationObservation?: OutgoingOperationObservation;
   readonly proof: unknown;
-  /** SHA256 of the admitted complete cookie header, matching durable preparation binding. */
+  /** Binding of the admitted cookie or D03 bearer and scope revision to the durable preparation. */
   readonly credentialBindingHash: string | null;
   readonly command: OutgoingCommand;
   readonly messageId: string | null;

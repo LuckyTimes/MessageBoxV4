@@ -1,5 +1,14 @@
 import { createHash } from 'node:crypto';
+import { isDeepStrictEqual } from 'node:util';
 import { Injectable } from '@nestjs/common';
+import {
+  PlatformRuntimeInventorySource,
+  runtimeAllocation,
+  type RuntimeAccountIdentity,
+  type RuntimeAllocation,
+} from '../application/provider-account-lifecycle.js';
+import { ProviderAccountUnavailableError } from '../domain/provider-accounts.js';
+import type { RuntimeControllerTransactions } from './platform-runtime-inventory.js';
 import { AppConfig } from '#platform/config/app-config';
 import type { ProviderCapabilityConnector } from '#platform/config/env.schema';
 import {
@@ -95,5 +104,75 @@ export class PlatformConnectorRuntime {
     if (approved?.digest !== selection.digest || approved.endpoint !== connector.origin)
       return undefined;
     return { connector, selectionVersion: selection.configVersion };
+  }
+}
+
+export function exclusiveProcessResources(allocation: RuntimeAllocation): readonly string[] {
+  const { route } = allocation;
+  const volumes = [allocation.stateVolume.id];
+  const roles: string[] = [];
+  if (route.provider !== 'telegram') {
+    volumes.push(route.socket.volume.id);
+    roles.push(route.socket.apiRelayId);
+  }
+  if (route.provider !== 'whatsapp') {
+    const { tunnel } = route;
+    volumes.push(tunnel.ipcVolume.id, tunnel.statusVolume.id);
+    roles.push(tunnel.holderId, tunnel.gatewayId, tunnel.innerRelayId, tunnel.outerRelayId);
+  }
+  const keys = [...volumes.map((id) => 'volume:' + id), ...roles.map((id) => 'container:' + id)];
+  if (route.provider !== 'whatsapp') keys.push('namespace:' + route.tunnel.namespaceId);
+  if (route.provider === 'telegram')
+    keys.push('endpoint:' + route.tcp.networkId + ':' + route.tcp.address);
+  keys.push('registry:' + allocation.registry.identity);
+  return keys;
+}
+
+/** Connector selection is shared by accounts. Only the independently authenticated owner
+ * can attest this controller's exact resources. No connector credential leaves this adapter. */
+export class PlatformProcessResources {
+  constructor(
+    private readonly runtime: PlatformConnectorRuntime,
+    private readonly inventory: PlatformRuntimeInventorySource,
+    readonly controllers: RuntimeControllerTransactions,
+  ) {}
+
+  async confirm(
+    controller: object,
+    expected: RuntimeAccountIdentity,
+    binding: Readonly<{ credentialRef: string; actorId: string }>,
+    signal: AbortSignal,
+  ): Promise<RuntimeAllocation> {
+    signal.throwIfAborted();
+    const key = Object.freeze({ tenantId: expected.tenantId, accountId: expected.accountId });
+    const read = async () => {
+      try {
+        const raw = await this.inventory.readCurrent(controller, key, signal);
+        signal.throwIfAborted();
+        return runtimeAllocation.parse(raw);
+      } catch {
+        throw new ProviderAccountUnavailableError();
+      }
+    };
+    const first = await read();
+    if (!isDeepStrictEqual(expected, first.account) || first.route.provider !== expected.provider)
+      throw new ProviderAccountUnavailableError();
+    const exclusive = exclusiveProcessResources(first);
+    if (first.controllerId !== binding.actorId || new Set(exclusive).size !== exclusive.length)
+      throw new ProviderAccountUnavailableError();
+    const selection = await this.runtime.resolve(
+      {
+        provider: expected.provider,
+        connectorId: expected.connectorId,
+        companyId: expected.companyId,
+        profile: expected.profile,
+        privateCredentialRef: binding.credentialRef,
+      },
+      signal,
+    );
+    if (selection?.selectionVersion !== first.connectorSelectionVersion)
+      throw new ProviderAccountUnavailableError();
+    if (!isDeepStrictEqual(first, await read())) throw new ProviderAccountUnavailableError();
+    return first;
   }
 }

@@ -1,0 +1,83 @@
+{
+  "task": "MB4-083",
+  "at": "2026-12-12T15:29:47.970097+00:00",
+  "scope": "Подтверждена проблема в Chromium MB4-086, E07-acl-administration. После утраты группы через штатный memberships API прежняя сессия правильно получает 404, после восстановления доступа тот же bearer снова активен (200). Это ошибка A14. Согласую устранение в текущей MB4-083. Сделать отзыв необратимым для прежнего разрешения, включая потерю и возврат прав без промежуточного чтения. У новой законной сессии доступ восстанавливается. Транзакция, смена ревизии, владение и остальные проверки доступа сохраняются. Учитывать смену пользователя, группы, workspace, интеграции и mapping. Повторить на штатных маршрутах с синтетическими субъектами и дать вход MB4-086. Без изменения контракта, генерации схем и подключения наружу.",
+  "source": {
+    "path": "prog/.cache/messagebox-v4/MB4-086/dialog-page-20261212/mb4-dialog-ingress-b.nQBBNXEH/checks/mb4-086-browser.json",
+    "sha256": "bbe3fc8a1f530dc24d6a786c8b435f23a9c0f7ec72d4ab70fe9eb3b348c62508"
+  },
+  "baseline": [
+    {
+      "path": "prog/apps/api/src/modules/integrations/application/dialog-embed-api.port.ts",
+      "sha256": "ad04b9955f7eb682497b76da3763b9b8f6a2f71def799af225e17270b76b1f0d"
+    },
+    {
+      "path": "prog/apps/api/src/modules/integration-entrypoints/application/dialog-embed-api.ts",
+      "sha256": "d1945c16dac81225b24a95ad0c86e729c4724f81591eff5679ef5c15e595bd57"
+    },
+    {
+      "path": "prog/apps/api/src/modules/integration-entrypoints/application/dialog-transaction.ts",
+      "sha256": "844adf5b962aeeaa14e033cd4f637335899771666f2e27fc279e73ab5b5d0350"
+    },
+    {
+      "path": "prog/apps/api/src/modules/access/application/revocation.ts",
+      "sha256": "849a557e9d68504067637754cdcb1c2dcef1be7197c8cae1591387c7c3d33762"
+    },
+    {
+      "path": "prog/apps/api/src/modules/access/infrastructure/integration-revocation-adapter.ts",
+      "sha256": "3f95c83960a3380919cb5bb2395fa94c793f6820df21bf43f80c77edfe273b55"
+    },
+    {
+      "path": "prog/apps/api/src/modules/access/infrastructure/integration-revocation-authority.ts",
+      "sha256": "787bc02d39910f2f6090d241553d8de7bf40747e5ddda8d18e70a9c3cbaba2f9"
+    },
+    {
+      "path": "prog/apps/api/src/modules/access/infrastructure/revocation-adapter.ts",
+      "sha256": "04b475a21312709f1315d10a372725845617ceb2dd18b9211dd34d89acea1888"
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/application/memberships.ts",
+      "sha256": "dee4f5ebcc07e861b7698962683e37756951e6d5ab69f6c11320c0f8c33e74a8"
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/domain/memberships.ts",
+      "sha256": "5376743a66d4a9fc3992bacb970a0aec97b5fc6f8318c9179bf586f1ae6f18db"
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/infrastructure/persistence/drizzle-memberships.repository.ts",
+      "sha256": "3e1a41c8de606fedc02c179c9bcfc993d68ea615c883f5eeed16129f5ee82b45"
+    },
+    {
+      "path": "prog/apps/api/src/modules/administration/application/manage-membership.use-case.ts",
+      "sha256": "0de3092e3cbbaee167129fd3951302346b919adeba5bf46736590217048adc02"
+    },
+    {
+      "path": "prog/apps/api/src/modules/administration/application/membership-mutation-routing.ts",
+      "sha256": "dc3aaae7591b02a523d979ed87dcd582c8a1e812d6a679baef0342b5551e9f3c"
+    },
+    {
+      "path": "prog/apps/api/test/integration/revocation.spec.ts",
+      "sha256": "0d1c5baca75753bc9ccf0786a67e4c7f78ebdcf99af1996e6514a60f1c348036"
+    }
+  ],
+  "previousOwner": {
+    "path": "execution-run/results/queue-historical-acceptance-reconciliation-20261129.json",
+    "sha256": "7b3e74212db93c20c36ec0dd018894e23b95e18a893d883cb3435d084f818b1c"
+  },
+  "writeCandidates": [
+    "prog/apps/api/src/modules/integrations/application/dialog-embed-api.port.ts",
+    "prog/apps/api/src/modules/integration-entrypoints/application/dialog-embed-api.ts",
+    "prog/apps/api/src/modules/integration-entrypoints/application/dialog-transaction.ts",
+    "prog/apps/api/src/modules/access/application/revocation.ts",
+    "prog/apps/api/src/modules/access/infrastructure/integration-revocation-adapter.ts",
+    "prog/apps/api/src/modules/access/infrastructure/integration-revocation-authority.ts",
+    "prog/apps/api/src/modules/access/infrastructure/revocation-adapter.ts",
+    "prog/apps/api/src/modules/identity/application/memberships.ts",
+    "prog/apps/api/src/modules/identity/domain/memberships.ts",
+    "prog/apps/api/src/modules/identity/infrastructure/persistence/drizzle-memberships.repository.ts",
+    "prog/apps/api/src/modules/administration/application/manage-membership.use-case.ts",
+    "prog/apps/api/src/modules/administration/application/membership-mutation-routing.ts",
+    "prog/apps/api/test/integration/revocation.spec.ts"
+  ],
+  "syntheticOnly": true
+}

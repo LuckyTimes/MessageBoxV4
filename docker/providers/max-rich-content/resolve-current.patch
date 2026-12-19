@@ -1,0 +1,76 @@
+--- a/service.py
++++ b/service.py
+@@ -843,6 +843,61 @@
+             raise
+         except Exception:
+             raise Failure("avatar_unavailable",503) from None
++    def resolve_session(self):
++        client = self.connected()
++        session = self.avatar_session
++        owner = self.store.db.execute("SELECT stopped FROM accounts WHERE id=?", (self.account,)).fetchone()
++        if session is None or session[0] is not client or owner != (0,) or not client.me:
++            raise Failure("provider_unavailable", 503)
++        own = client.me.contact.id
++        if type(own) is not int or own == 0:
++            raise Failure("provider_unavailable", 503)
++        return session[1], client, client._app, client._app.connection, own
++
++    async def resolve_current(self, data):
++        if data.get("address_kind") != "phone":
++            raise Failure("unsupported_capability", 422)
++        common = {"native_account_id": self.account, "address_kind": "phone"}
++        if data.get("operation") == "observe" and set(data) == {"operation", "address_kind"}:
++            epoch, *_ = self.resolve_session()
++            return dict(common, status="ready", runtime_epoch=epoch)
++        if data.get("operation") != "lookup" or set(data) != {
++            "operation", "address_kind", "address", "runtime_epoch"
++        }:
++            raise Failure("invalid_phone")
++        phone, expected = data["address"], data["runtime_epoch"]
++        if (not isinstance(phone, str) or not re.fullmatch(r"\+[1-9][0-9]{6,14}", phone)
++                or not isinstance(expected, str) or not re.fullmatch(r"[a-f0-9]{32}", expected)):
++            raise Failure("invalid_phone")
++
++        reply = dict(common, address=phone, runtime_epoch=expected)
++        before = self.resolve_session()
++        epoch, client, app, transport, own = before
++        if expected != epoch:
++            return dict(reply, status="stale")
++        try:
++            async with asyncio.timeout(1.6):
++                user = await client.search_by_phone(phone)
++        except Exception:
++            # The pinned SDK does not identify a definitive negative for this opcode.
++            raise Failure("provider_unavailable", 503) from None
++        try:
++            current_epoch, current_client, current_app, current_transport, current_own = self.resolve_session()
++        except Failure:
++            return dict(reply, status="stale")
++        if (current_epoch != epoch or current_client is not client or current_app is not app
++                or current_transport is not transport or current_own != own):
++            return dict(reply, status="stale")
++        peer = user.id
++        if type(peer) is not int or peer == 0:
++            raise Failure("provider_unavailable", 503)
++        if peer == own:
++            return dict(reply, status="not_found")
++        chat = client.get_chat_id(own, peer)
++        if type(chat) is not int or chat == 0 or chat == peer:
++            raise Failure("provider_unavailable", 503)
++        return dict(reply, status="found", identity={"peer_id": str(peer), "chat_id": str(chat)})
++
+     async def resolve(self, data):
+         client=self.connected()
+         if data.get("address_kind")!="phone":raise Failure("unsupported_capability",422)
+@@ -944,6 +999,11 @@
+             self.state.db.execute("INSERT OR IGNORE INTO accounts(id,company) VALUES(?,?)",(account,principal["company_id"]));self.state.db.commit()
+             owner=self.state.db.execute("SELECT company FROM accounts WHERE id=?",(account,)).fetchone()
+         if not owner or owner[0]!=principal["company_id"] or (allowed is not None and account not in allowed):raise Failure("not_found",404)
++        if route == "resolve" and request.method == "POST" and isinstance(data, dict) and "operation" in data:
++            active = self.adapters.get(account)
++            if active is None:
++                raise Failure("provider_unavailable", 503)
++            return web.json_response(await active.resolve_current(data))
+         adapter=self.adapter(account)
+         if route=="capabilities" and request.method=="GET":return web.json_response(CAPABILITIES)
+         if route=="calls" or route.startswith("calls/"):

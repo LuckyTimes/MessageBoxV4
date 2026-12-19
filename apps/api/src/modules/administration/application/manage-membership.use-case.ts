@@ -1,3 +1,4 @@
+import { adminPrincipal } from './cabinet-credentials.js';
 import { Injectable } from '@nestjs/common';
 import { AccessFacade } from '#modules/access';
 import { IdentityFacade, type IdentityUpdate, type MembershipState } from '#modules/identity';
@@ -28,10 +29,7 @@ export class ManageMembershipUseCase {
   ): Promise<MembershipState> {
     const command = Object.freeze({ ...input, patch: Object.freeze({ ...input.patch }) });
     const binding = this.requireScope(scope);
-    const context = await this.access.resolveCurrentContext(scope, {
-      kind: 'local_cookie',
-      proof: sessionProof,
-    });
+    const context = await this.access.resolveCurrentContext(scope, adminPrincipal(sessionProof));
     const permission = await this.access.authorizeAdministration(scope, context, {
       operation: 'membership_update',
       targetUserIds: [command.userId],

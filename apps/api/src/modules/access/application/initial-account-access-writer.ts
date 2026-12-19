@@ -1,4 +1,5 @@
-import { Injectable } from '@nestjs/common';
+import { CabinetSsoFacade } from '#modules/integrations';
+import { Inject, Injectable } from '@nestjs/common';
 import { MessageBoxUuid } from '@app/contracts';
 import { TransactionRunner } from '#platform/database/transaction-runner';
 import type { TransactionScope } from '#platform/database/transaction-scope';
@@ -7,6 +8,7 @@ import { AccessRecordIds, GrantsStateRepository } from './groups-policy.js';
 
 @Injectable()
 export class InitialAccountAccessWriter {
+  @Inject(CabinetSsoFacade) private readonly cabinet: CabinetSsoFacade | null = null;
   constructor(
     private readonly access: AccessFacade,
     private readonly grants: GrantsStateRepository,
@@ -16,7 +18,8 @@ export class InitialAccountAccessWriter {
   async initialize(scope: TransactionScope, proof: unknown, value: string): Promise<void> {
     const id = MessageBoxUuid.parse(value).toLowerCase();
     this.assertLocks(scope, id);
-    const context = await this.access.resolveCurrentContext(scope, { kind: 'local_cookie', proof });
+    const kind = this.cabinet?.owns(proof) ? 'full_iframe' : 'local_cookie';
+    const context = await this.access.resolveCurrentContext(scope, { kind, proof });
     const before = await this.access.currentProjection(scope, context);
     if (before.role !== 'tenant_admin') throw new AccessDeniedError();
     this.assertLocks(scope, id);

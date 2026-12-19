@@ -1,3 +1,4 @@
+import { resolveWorkspaceRead } from './cabinet-credentials.js';
 import { Injectable } from '@nestjs/common';
 import { LocalAuthenticationFacade } from '#modules/identity';
 import { TransactionRunner } from '#platform/database/transaction-runner';
@@ -17,11 +18,10 @@ export class GetContactDetailsUseCase {
   ) {}
   execute(proof: unknown, contactId: string): Promise<ContactDetailsSnapshot> {
     const id = canonicalContactDetailsId(contactId);
-    const binding = this.authentication.resolve(proof);
-    const tenantId = binding.tenantId;
+    const { read, tenantId } = resolveWorkspaceRead(proof, this.authentication);
     return this.transactions.run(
       {
-        admission: proof,
+        admission: read.proof,
         operationId: 'contacts:details',
         locks: [
           {

@@ -1,3 +1,5 @@
+import { randomUUID } from 'node:crypto';
+import { workspacePrivacyIntents } from './realtime-receipts.table.js';
 import { Inject, Injectable } from '@nestjs/common';
 import { and, eq } from 'drizzle-orm';
 import type { TransactionScope, TrustedTenantBinding } from '#platform/database/transaction-scope';
@@ -88,5 +90,10 @@ export class DrizzleWorkspaceLifecycleRepository extends WorkspaceLifecycleRepos
       )
       .returning({ id: workspaceLifecycleTable.id });
     if (rows.length !== 1) throw new WorkspaceVersionConflictError();
+    await this.database.resolve(scope, binding).insert(workspacePrivacyIntents).values({
+      id: randomUUID(),
+      tenantId: value.id,
+      lifecycleRevision: value.lifecycleRevision,
+    });
   }
 }

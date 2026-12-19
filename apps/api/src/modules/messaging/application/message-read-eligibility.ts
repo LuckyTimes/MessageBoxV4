@@ -3,6 +3,7 @@ import {
   AccessFacade,
   AccessReadFacade,
   SessionResourceAuthorityFacade,
+  type AccessContextRequest,
   type CheckedAccessReadPlan,
   type CheckedSessionResourcePermission,
 } from '#modules/access';
@@ -25,10 +26,10 @@ export class MessageReadEligibility {
   ) {}
   async authorize(
     scope: TransactionScope,
-    proof: unknown,
+    principal: AccessContextRequest,
     command: MarkReadCommand,
   ): Promise<MessageReadAuthorization> {
-    const context = await this.access.resolveCurrentContext(scope, { kind: 'local_cookie', proof });
+    const context = await this.access.resolveCurrentContext(scope, principal);
     const resource = await this.sessions.load(scope, command.subjectId);
     if (resource === null) throw new MessageReadUnavailableError();
     const permission = await this.authority.authorize(scope, context, resource.proof, {

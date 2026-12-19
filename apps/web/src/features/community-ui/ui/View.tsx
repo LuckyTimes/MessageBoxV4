@@ -1,19 +1,17 @@
-import { MessageBoxStoryListResponse } from '@app/contracts';
-import type { AccessScope } from '#shared/api';
-import { Button, Dialog } from '#shared/ui';
+import { Button } from '#shared/ui';
 import {
   useId,
   useLayoutEffect,
-  useMemo,
   useRef,
   useState,
   useSyncExternalStore,
   type RefObject,
   type JSX,
 } from 'react';
-import { useCommunity, useStories, useStoryFocus } from '../model/use-state';
-import type { CommunityBranch, CommunityViewProps, StoriesInput } from '../index';
+import { useCommunity } from '../model/use-state';
+import { PrivateVisual, type CommunityBranch, type CommunityViewProps } from '../index';
 import styles from './View.module.css';
+import { StorySection } from './StorySection';
 
 type Heading = RefObject<HTMLHeadingElement | null>;
 
@@ -82,7 +80,12 @@ function ScopedView({ props, heading }: { props: CommunityViewProps; heading: He
       {visible ? (
         <>
           {props.branch && <BranchView branch={props.branch} model={{ state, tree, open }} />}
-          <Avatar blob={props.privateAvatar} />
+          {!props.branch && props.communityCapability !== undefined && (
+            <p role="status">{communityAvailability(props.communityCapability)}</p>
+          )}
+          {props.chatKind === 'direct' && (
+            <PrivateVisual blob={props.privateAvatar} label="Фото контакта" kind="image" avatar />
+          )}
           {props.chatKind === 'direct' && <StorySection props={props} heading={heading} />}
         </>
       ) : (
@@ -93,6 +96,12 @@ function ScopedView({ props, heading }: { props: CommunityViewProps; heading: He
       )}
     </div>
   );
+}
+
+function communityAvailability(capability: boolean | null) {
+  if (capability === false) return branchMessages.unsupported;
+  if (capability === true) return 'Обновление сообщества временно недоступно.';
+  return branchMessages.unknown;
 }
 
 const openMessages = {
@@ -177,137 +186,5 @@ function BranchStatus({ branch, model }: BranchProps) {
         </li>
       ))}
     </ul>
-  );
-}
-
-function Avatar({ blob }: { blob: Blob | undefined }) {
-  const [object, setObject] = useState<{ blob: Blob; url: string } | null>(null);
-  const [failedUrl, setFailedUrl] = useState<string>();
-  useLayoutEffect(() => {
-    if (!blob || !['image/jpeg', 'image/png'].includes(blob.type) || blob.size === 0) return;
-    const url = URL.createObjectURL(blob);
-    const show = () => {
-      setObject({ blob, url });
-    };
-    show();
-    return () => {
-      URL.revokeObjectURL(url);
-    };
-  }, [blob]);
-  if (!object || object.blob !== blob || object.url === failedUrl)
-    return (
-      <span role="img" aria-label="Фото контакта недоступно">
-        Фото недоступно
-      </span>
-    );
-  return (
-    <img
-      className={styles['avatar']}
-      src={object.url}
-      alt="Фото контакта"
-      onError={() => {
-        setFailedUrl(object.url);
-      }}
-    />
-  );
-}
-
-function StorySection({ props, heading }: { props: CommunityViewProps; heading: Heading }) {
-  if (props.storyCapability === false) return <p role="status">Истории не поддерживаются.</p>;
-  if (props.storyCapability === null || !props.stories)
-    return <p role="status">Доступность историй неизвестна.</p>;
-  return <StoryViewer input={props.stories} scope={props.scope} heading={heading} />;
-}
-
-const storyMessages = {
-  denied: 'Доступ к истории закрыт.',
-  unsupported: 'Истории не поддерживаются.',
-  partial: 'Получены неполные данные историй.',
-  unknown: 'Доступность историй неизвестна.',
-  loading: 'Загрузка истории…',
-  failed: 'Не удалось загрузить историю.',
-};
-
-type StoryModel = ReturnType<typeof useStories>;
-
-interface ViewerProps {
-  input: StoriesInput;
-  scope: AccessScope;
-  heading: Heading;
-}
-function StoryViewer({ input, scope, heading }: ViewerProps) {
-  const list = useMemo(() => {
-    if (input.list === 'loading' || input.list === null) return input.list;
-    return MessageBoxStoryListResponse.safeParse(input.list).data ?? null;
-  }, [input.list]);
-  const model = useStories(scope, { ...input, list });
-  const status = typeof list === 'object' ? (list?.status ?? 'unknown') : list;
-  if (status !== 'complete') return <p role="status">{storyMessages[status]}</p>;
-  return <StoryControls model={model} heading={heading} />;
-}
-
-function StoryControls({ model, heading }: StoryProps) {
-  const {
-    current,
-    available: [first],
-    select,
-    notice,
-  } = model;
-  const message = notice === 'expired' ? 'Срок действия истории истёк.' : storyMessages.denied;
-  return (
-    <>
-      {!first && !notice && <p role="status">Нет активных историй.</p>}
-      {first && <Button onClick={select.bind(null, first)}>Открыть истории</Button>}
-      {notice && <p role="status">{message}</p>}
-      {current && <StoryDialog model={model} metadata={current.metadata} heading={heading} />}
-    </>
-  );
-}
-
-type StoryMetadata = NonNullable<StoryModel['current']>['metadata'];
-
-interface StoryProps {
-  model: StoryModel;
-  heading: Heading;
-}
-function StoryDialog({ model, metadata, heading }: StoryProps & { metadata: StoryMetadata }) {
-  const { available, index, close, select } = model;
-  const steps = [
-    { story: available[index - 1], label: 'Назад' },
-    { story: available[index + 1], label: 'Вперёд' },
-  ];
-  const ref = useStoryFocus(heading);
-  return (
-    <Dialog open title="История" onClose={close}>
-      <div ref={ref} className={styles['viewer']}>
-        <StoryContent metadata={metadata} />
-        <div className={styles['navigation']}>
-          {steps.map(({ story, label }) => (
-            <Button key={label} disabled={!story} onClick={select.bind(null, story)}>
-              {label}
-            </Button>
-          ))}
-        </div>
-      </div>
-    </Dialog>
-  );
-}
-
-function StoryContent({ metadata }: { metadata: StoryMetadata }) {
-  if (typeof metadata === 'string') return <p role="status">{storyMessages[metadata]}</p>;
-  if (metadata.status !== 'available') return <p role="status">{storyMessages[metadata.status]}</p>;
-  const { story, author } = metadata;
-  const text = story.kind === 'text' ? story.text : story.caption;
-  const placeholder = {
-    text: null,
-    image: 'Изображение недоступно. Доступны только сведения об истории.',
-    video: 'Видео недоступно. Доступны только сведения об истории.',
-  };
-  return (
-    <>
-      {author.display_name && <p>{author.display_name}</p>}
-      {text && <p className={styles['storyText']}>{text}</p>}
-      {placeholder[story.kind] && <p role="status">{placeholder[story.kind]}</p>}
-    </>
   );
 }

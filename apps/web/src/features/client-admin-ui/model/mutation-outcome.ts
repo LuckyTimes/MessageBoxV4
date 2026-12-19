@@ -99,7 +99,7 @@ export class AdminLifetime {
       client: input.client,
       prefix: ['client-admin', input.id, input.scope.identity, generation],
       access: {
-        scope: { identity: input.scope.identity, signal: controller.signal },
+        scope: { ...input.scope, signal: controller.signal },
         csrfToken: input.session.csrfToken,
       },
       externalSignal: input.scope.signal,

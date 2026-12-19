@@ -1,0 +1,123 @@
+{
+  "task": "MB4-086",
+  "at": "2026-12-12T15:40:09.901650+00:00",
+  "scope": "Для CAP-108 получен нативный типизированный источник из MB4-131. Исполнителю MB4-086 разрешены указанные дополнительные серверные файлы от Connections и Media до CommunityDialogReader включительно. Работать на актуальном digest из handoff.json в cap108-20261212. Описан локальный cap108-fixture с синтетическим трафиком через реальный private gateway и подтверждённые SDK типы, без Интернета. Проверить реальные discover/refresh, текущие роль, членство, эпоху, точное сопоставление parent и group/channel, штатный can_open, signed selector, scoped open/readback и возврат. Отказы после отзыва, смены эпохи или ревизии и у читателя другого диалога. Сохранить CAP-018 unknown и прежнюю группу. Дать воспроизводимый вход MB4-057 и MB4-066. Не менять согласованную схему, D08 и публичный API. Выпуск, внешние действия и provider подключения не выполнять.",
+  "source": {
+    "path": "prog/.cache/messagebox-v4/MB4-131/cap108-20261212/handoff.json",
+    "sha256": "31acafe64acc2e4f796d9a683ff72f076b05d64413cf3fc8741a1752d79da6d6"
+  },
+  "baseline": [
+    {
+      "path": "prog/apps/api/src/modules/connections/infrastructure/whatsapp-community-observer.ts",
+      "sha256": "e741698df88baf5fa39eebc16193a97ad8bdb6e682de146e80f65f230b96332e"
+    },
+    {
+      "path": "prog/apps/api/src/modules/connections/infrastructure/whatsapp-community-http.ts",
+      "sha256": "ef2e587db48c068142dce857140f48bfe97d5abfe4fb35bc7db14eda8a8c6f9b"
+    },
+    {
+      "path": "prog/apps/api/src/modules/connections/infrastructure/whatsapp-community-pair.ts",
+      "sha256": "6dc37328fee1057aea88514c336c550ff9eb91f0a87f2f6792a0f1c39a870812"
+    },
+    {
+      "path": "prog/apps/api/src/modules/connections/infrastructure/whatsapp-community-tree.ts",
+      "sha256": "44b5b3eaac1d2d99b1a0c7b858d0cd96049b9e0f33dafcaed88cef1ac03870ba"
+    },
+    {
+      "path": "prog/apps/api/src/modules/connections/application/whatsapp-community-observation.ts",
+      "sha256": "6c1523c94d2b79146ad51e8b8e36af1ce6c2f0d72e8ca8c30af5ef2f81b73415"
+    },
+    {
+      "path": "prog/apps/api/src/modules/connections/application/whatsapp-community-observation.facade.ts",
+      "sha256": "326bd0960900c2a1fb3bc4a36029cbed653d2984d1969b7923397d7bc0184ff7"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/community-dialog-reader.ts",
+      "sha256": "f5a56b71b48c770e4f1231c5ae5771fd0173c50aa7b326660345dedb9f1dbafe"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/community-dialog-binding.ts",
+      "sha256": "1265cb5a320cc4fe232d1340a7773d3c65b619459104106c84af0b6282ad7cab"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/infrastructure/persistence/community-dialog.query.ts",
+      "sha256": "2c54a6fe1eb4f5fdb21c36ded115e63593f5b2b1403d43f96314d18ab5382b75"
+    },
+    {
+      "path": "prog/apps/api/src/modules/media/domain/communities.ts",
+      "sha256": "95031296de14c69027b088bcc5b3e8ecd26708bcb3eaaab8ae6dbe674d19eab4"
+    },
+    {
+      "path": "prog/apps/api/src/modules/media/application/communities.ts",
+      "sha256": "e0d64f076ac717e9cb925ca4be6fbc6df500b98d05f8c230fd7a341fe8bacde7"
+    },
+    {
+      "path": "prog/apps/api/src/modules/media/application/community-ports.ts",
+      "sha256": "2219c7f362a8ccc3aafdbcafb0e963479fd6035510de59bbaa6021335dfd1046"
+    },
+    {
+      "path": "prog/apps/api/src/modules/media/infrastructure/communities-adapter.ts",
+      "sha256": "f827a5850f9ea2f5951c33e61ac3c3d7e28da48fdee175b355a00f7b6e144094"
+    },
+    {
+      "path": "prog/apps/api/src/modules/media-entrypoints/application/community-joined-authority.ts",
+      "sha256": "aff8d2cc0dff6a302a83647c114a37fdbc32f27b856c97ace1e70768b4496ad6"
+    },
+    {
+      "path": "prog/apps/api/src/modules/media-entrypoints/application/scoped-community-tree.ts",
+      "sha256": "010655a48925c5237ae3f68d7a938ebf1eae4f2a0ab9c9dac4b3e82e1f0b803b"
+    },
+    {
+      "path": "prog/apps/api/src/modules/media-entrypoints/application/community-pair-ownership.ts",
+      "sha256": "5b8eff52f8a83cdb18ea8605ec233b26331e9c7137e2f0bc7c33a015e62ef396"
+    },
+    {
+      "path": "prog/apps/api/src/modules/media-entrypoints/application/community-child-reads.ts",
+      "sha256": "0331a4def6d4819da08ec3453818abbd65e05efb5067b8ffc4bb36490f33bafe"
+    },
+    {
+      "path": "prog/apps/api/src/modules/media-entrypoints/application/community-open-authority.ts",
+      "sha256": "1eb8b66fea5d75b14ed13e8df5be578a072db3695ef9b86a8f87d51cb1cbc918"
+    },
+    {
+      "path": "prog/apps/api/src/modules/integration-entrypoints/application/dialog-community-open.ts",
+      "sha256": "c2d4635a4cc23b8f4c69ad73112bf8ed1f8e533836763d576a831d71a51b35ae"
+    },
+    {
+      "path": "prog/apps/api/test/integration/community-dialog-reader.spec.ts",
+      "sha256": "719ba207ee0e0ac58c3175d805cda932315ab089640e743452d3912b78ab5af3"
+    },
+    {
+      "path": "prog/apps/api/src/modules/connections/domain/whatsapp-adapter.ts",
+      "sha256": "b6f264a1e6c49d5b508f5e7ee45b8a3540d8b908d75053a0b00b989ad83ea486"
+    }
+  ],
+  "previousOwner": {
+    "path": "execution-run/results/MB4-131-orca-20261212-e47f9d8dca0b.json",
+    "sha256": "e47f9d8dca0bb6de21f2ea2954a46e586f5e468ab42f8e0974fad353188a0df4"
+  },
+  "writeCandidates": [
+    "prog/apps/api/src/modules/connections/infrastructure/whatsapp-community-observer.ts",
+    "prog/apps/api/src/modules/connections/infrastructure/whatsapp-community-http.ts",
+    "prog/apps/api/src/modules/connections/infrastructure/whatsapp-community-pair.ts",
+    "prog/apps/api/src/modules/connections/infrastructure/whatsapp-community-tree.ts",
+    "prog/apps/api/src/modules/connections/application/whatsapp-community-observation.ts",
+    "prog/apps/api/src/modules/connections/application/whatsapp-community-observation.facade.ts",
+    "prog/apps/api/src/modules/messaging/application/community-dialog-reader.ts",
+    "prog/apps/api/src/modules/messaging/application/community-dialog-binding.ts",
+    "prog/apps/api/src/modules/messaging/infrastructure/persistence/community-dialog.query.ts",
+    "prog/apps/api/src/modules/media/domain/communities.ts",
+    "prog/apps/api/src/modules/media/application/communities.ts",
+    "prog/apps/api/src/modules/media/application/community-ports.ts",
+    "prog/apps/api/src/modules/media/infrastructure/communities-adapter.ts",
+    "prog/apps/api/src/modules/media-entrypoints/application/community-joined-authority.ts",
+    "prog/apps/api/src/modules/media-entrypoints/application/scoped-community-tree.ts",
+    "prog/apps/api/src/modules/media-entrypoints/application/community-pair-ownership.ts",
+    "prog/apps/api/src/modules/media-entrypoints/application/community-child-reads.ts",
+    "prog/apps/api/src/modules/media-entrypoints/application/community-open-authority.ts",
+    "prog/apps/api/src/modules/integration-entrypoints/application/dialog-community-open.ts",
+    "prog/apps/api/test/integration/community-dialog-reader.spec.ts",
+    "prog/apps/api/src/modules/connections/domain/whatsapp-adapter.ts"
+  ],
+  "syntheticOnly": true
+}

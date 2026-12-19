@@ -1,12 +1,13 @@
 import { Logger, type BeforeApplicationShutdown } from '@nestjs/common';
 import { z } from 'zod';
-import type { MessagingRealtimeWorkerSource } from '#modules/messaging';
+import type { MessagingRealtimeWorkerSource, RealtimeWorkerGrant } from '#modules/messaging';
 
-const disconnectAck = z.object({ result: z.object({}), error: z.never().optional() });
+const disconnectAck = z.strictObject({ result: z.strictObject({}) });
 
 export class CentrifugoLocalRevocation implements BeforeApplicationShutdown {
   private readonly logger = new Logger(CentrifugoLocalRevocation.name);
   private readonly subjects = new WeakMap<object, string | null>();
+  private readonly grants = new WeakMap<object, RealtimeWorkerGrant>();
   private readonly pending = new Set<Promise<void>>();
   private readonly endpoint: URL;
   readonly #apiKey: string;
@@ -32,6 +33,7 @@ export class CentrifugoLocalRevocation implements BeforeApplicationShutdown {
         source.register({
           onGrant: (grant) => {
             consumer.onGrant(grant);
+            this.grants.set(grant.handle, grant);
             this.subjects.set(grant.handle, null);
           },
           onRetire: (handle) => {
@@ -46,6 +48,12 @@ export class CentrifugoLocalRevocation implements BeforeApplicationShutdown {
     };
   }
 
+  currentGrant(handle: object): RealtimeWorkerGrant {
+    const grant = this.grants.get(handle);
+    if (!grant || this.stopping) throw new Error('Realtime grant is unavailable.');
+    return grant;
+  }
+
   async beforeApplicationShutdown(): Promise<void> {
     this.stopping = true;
     await Promise.all(this.pending);
@@ -54,15 +62,20 @@ export class CentrifugoLocalRevocation implements BeforeApplicationShutdown {
   private retire(handle: object): void {
     const subject = this.subjects.get(handle);
     this.subjects.delete(handle);
+    this.grants.delete(handle);
     if (this.stopping || !subject) return;
 
-    const request = this.disconnect(subject).finally(() => {
-      this.pending.delete(request);
-    });
+    const request = this.disconnect(subject)
+      .then((acknowledged) => {
+        if (!acknowledged) this.logger.warn('Realtime broker disconnect was not acknowledged.');
+      })
+      .finally(() => {
+        this.pending.delete(request);
+      });
     this.pending.add(request);
   }
 
-  private async disconnect(subject: string): Promise<void> {
+  async disconnect(subject: string): Promise<boolean> {
     try {
       const response = await fetch(this.endpoint, {
         method: 'POST',
@@ -72,11 +85,9 @@ export class CentrifugoLocalRevocation implements BeforeApplicationShutdown {
         signal: AbortSignal.timeout(1800),
       });
       const payload: unknown = await response.json();
-      if (response.ok && disconnectAck.safeParse(payload).success) return;
+      return response.ok && disconnectAck.safeParse(payload).success;
     } catch {
-      this.logger.warn('Realtime broker disconnect was not acknowledged.');
-      return;
+      return false;
     }
-    this.logger.warn('Realtime broker disconnect was not acknowledged.');
   }
 }

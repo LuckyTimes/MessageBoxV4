@@ -84,7 +84,10 @@ build: app-inputs ## Build all packages
 sh: ## Shell inside the tools container
 	$(RUN) /bin/sh
 
-.PHONY: mb4-migration-typecheck mb4-restore-rehearsal
+.PHONY: mb4-migration-typecheck mb4-restore-rehearsal mb4-import-dry-run
+mb4-import-dry-run: ## Plan a sealed synthetic B import without target writes
+	@$(MAKE) --no-print-directory -f migration/messagebox-v3/mb4-122/import.mk SHELL=/bin/sh dry-run
+
 mb4-migration-typecheck: ## Typecheck the offline migration tooling
 	$(RUN) pnpm exec tsc --noEmit -p migration/messagebox-v3/tsconfig.json
 
@@ -390,3 +393,96 @@ mb4-dialog-route-audit:
 	$(RUN) node .cache/messagebox-v4/mb4-083/route-audit.mjs
 mb4-dialog-metadata:
 	$(RUN) node .cache/messagebox-v4/mb4-083/metadata.mjs
+# Offline provider bundles have one SHA-256 manifest per runtime. Base layouts contain
+# the selected linux/amd64 OCI children admitted by D09.
+MB4_PROVIDER_INPUTS ?= $(CURDIR)/.cache/messagebox-v4/MB4-102/inputs
+mb4-provider-build-max: MB4_PROVIDER_OUTPUT ?= $(CURDIR)/.cache/messagebox-v4/MB4-133/build
+MB4_WHATSAPP_BUNDLE := $(CURDIR)/.cache/messagebox-v4/MB4-135/whatsapp-v3-01
+mb4-provider-build-whatsapp: MB4_PROVIDER_OUTPUT ?= $(MB4_WHATSAPP_BUNDLE)/build
+mb4-provider-build-whatsapp mb4-whatsapp-community-verify: MB4_PROVIDER_INPUTS = $(MB4_WHATSAPP_BUNDLE)/inputs
+mb4-provider-build-whatsapp: MB4_GO_LAYOUT = $(MB4_WHATSAPP_BUNDLE)/../native-recovery-01/input/golang-layout
+MB4_PROVIDER_OUTPUT ?= $(CURDIR)/.cache/messagebox-v4/MB4-102/build
+MB4_PYTHON_LAYOUT ?= $(CURDIR)/.cache/messagebox-v4/MB4-102/max-runtime-package-stage-a-20261128/evidence/base-layout
+MB4_GO_LAYOUT ?= $(CURDIR)/.cache/messagebox-v4/MB4-102/whatsapp-runtime-package-stage-a-20261128/evidence/base-layout
+MB4_PYTHON_CHILD := sha256:2986c55feb36e6cae00fa1fefb454283e4b33f35e75ff8bdd123b134130be301
+MB4_GO_CHILD := sha256:0d327c83532d3cdeeeebab56ce85962bf09cb89545355b10207c7771b0c3713f
+MB4_PROVIDER_PIN_telegram := 43f76772a53e74c57469b2a743d879654bcfd19b5204e63cdce78ab1722d6ef4
+MB4_PROVIDER_PIN_max := 89696ae4088dc837238c0ca3755fe2d51efb3c8cfc745397fc60df827b0c90e1
+MB4_PROVIDER_PIN_whatsapp := af1101cfa5c21e9bfbc7b8e6782ca08e5e3cbda821be3d7b604779a637bbb2e9
+MB4_PROVIDER_NAME_max := mb4-133-max:calls
+MB4_PROVIDER_NAME_whatsapp := mb4-135-whatsapp:rich-content
+MB4_PROVIDER_BUILDS := mb4-provider-build-telegram mb4-provider-build-max mb4-provider-build-whatsapp
+
+.PHONY: $(MB4_PROVIDER_BUILDS)
+$(MB4_PROVIDER_BUILDS): mb4-provider-build-%:
+	@set -eu; cd "$(MB4_PROVIDER_INPUTS)/$*"; \
+	  printf '%s  INPUTS.sha256\n' "$(MB4_PROVIDER_PIN_$*)" | sha256sum -c --strict; \
+	  test -z "$$(find . ! -type d ! -type f -print)"; \
+	  test "$$(find . -type f | wc -l)" -eq "$$(($$(wc -l < INPUTS.sha256) + 1))"; \
+	  sha256sum -c --strict --quiet INPUTS.sha256
+	@mkdir -p "$(MB4_PROVIDER_OUTPUT)"
+	docker buildx build --platform linux/amd64 --network none --pull=false --progress=plain \
+	  --provenance=false --sbom=false --build-arg SOURCE_DATE_EPOCH=0 \
+	  --build-context "docker.io/library/python:3.12.12-slim-bookworm@$(MB4_PYTHON_CHILD)=oci-layout://$(MB4_PYTHON_LAYOUT)@$(MB4_PYTHON_CHILD)" \
+	  --build-context "docker.io/library/golang:1.26.5-bookworm@$(MB4_GO_CHILD)=oci-layout://$(MB4_GO_LAYOUT)@$(MB4_GO_CHILD)" \
+	  --build-context "provider-files=$(CURDIR)/docker/providers" \
+	  --output "type=oci,dest=$(MB4_PROVIDER_OUTPUT)/$*.oci.tar,name=$(or $(MB4_PROVIDER_NAME_$*),mb4-102-$*:d09),rewrite-timestamp=true" \
+	  --metadata-file "$(MB4_PROVIDER_OUTPUT)/$*.json" -f "docker/providers/$*.Dockerfile" "$(MB4_PROVIDER_INPUTS)/$*"
+
+.PHONY: mb4-provider-runtime-control
+mb4-provider-runtime-control: ## Supervise an allocated native SDK using the deployment owner's instance and account
+	@exec /bin/sh docker/providers/runtime-controller.sh assigned \
+	  "$${MB4_RUNTIME_ACTION:?set MB4_RUNTIME_ACTION}" "$${MB4_RUNTIME_DIRECTORY:?set MB4_RUNTIME_DIRECTORY}" \
+	  "$${MB4_RUNTIME_TENANT:?set MB4_RUNTIME_TENANT}" "$${MB4_RUNTIME_ACCOUNT:?set MB4_RUNTIME_ACCOUNT}"
+
+.PHONY: mb4-provider-runtime-verify mb4-provider-runtime-deny
+mb4-provider-runtime-deny: ## Check all three pinned images refuse absent private resources
+	@set -eu; for provider in telegram max whatsapp; do \
+	  image=$$(docker compose --env-file /dev/null --project-name mb4-102-verifier -f compose.yaml config --images "$$provider"); \
+	  test "$$(docker image inspect --format '{{.Id}}' "$$image")" = "$${image##*@}"; \
+	  case "$$provider" in \
+	    telegram|max) expected=network_unavailable:mount ;; \
+	    whatsapp) expected=runtime_unavailable:private_mount ;; \
+	  esac; \
+	  rc=0; output=$$(docker run --rm --pull=never --platform linux/amd64 --network none --read-only \
+	    --cap-drop ALL --security-opt no-new-privileges --pids-limit 64 --memory 256m "$$image" 2>&1) || rc=$$?; \
+	  test "$$rc" = 78 && test "$$output" = "$$expected" || { echo "$$provider unexpected gate result ($$rc)" >&2; exit 1; }; \
+	  printf '%s %s %s exit=%s\n' "$$provider" "$$image" "$$output" "$$rc"; \
+	done
+
+# Role-specific Make/Docker probes are supplied with the pinned local synthetic inputs.
+MB4_PROVIDER_PROBES := .cache/messagebox-v4/MB4-102/verification
+mb4-provider-runtime-verify: mb4-provider-runtime-deny ## Verify ABI, private mounts, generation and network faults offline
+	@set -eu; manifest="$(MB4_PROVIDER_PROBES)/VERIFICATION.sha256"; \
+	  printf '%s  %s\n' 'f7c5a933d85ed68ffcb7a7d0cba9c6ca0bd4827afc1dbcd04bfd73be372df640' "$$manifest" | sha256sum -c --strict; \
+	  sha256sum -c --quiet --strict "$$manifest"; \
+	  (cd .cache/messagebox-v4/MB4-102/inputs/whatsapp && sha256sum -c --quiet --strict INPUTS.sha256); \
+	  run=$${RUN_ID:-$$(date -u +%s%N)}; case "$$run" in ''|*[!0-9]*) exit 64 ;; esac; \
+	  for role in native go-abi network; do \
+	    $(MAKE) --no-print-directory -f "$(MB4_PROVIDER_PROBES)/role-checks.mk" SHELL=/bin/sh RUN_ID="$$run" "$$role"; \
+	  done
+
+include docker/providers/max-relay/targets.mk
+include docker/providers/telegram-relay/targets.mk
+
+.PHONY: mb4-whatsapp-community-verify
+mb4-whatsapp-community-verify: ## Compare the shipped WhatsApp executable and exercise its private community gateway on synthetic IQs
+	@/bin/sh docker/providers/whatsapp-community/verify/published.sh "$(MB4_PROVIDER_INPUTS)/whatsapp" "$(MB4_PROVIDER_PIN_whatsapp)" "$(MB4_GO_CHILD)" "$(MB4_WHATSAPP_VERIFY_OUTPUT)"
+
+.PHONY: mb4-max-call-address-verify
+mb4-max-call-address-verify: ## Exercise the pinned MAX Prepare route with synthetic direct and unsupported addresses
+	@set -eu; image=$$(docker compose --env-file /dev/null -f compose.yaml config --images max-local); \
+	  test "$$image" = "$$(docker compose --env-file /dev/null -f compose.yaml config --images max)"; \
+	  test "$$(docker image inspect --platform linux/amd64 --format '{{.Id}}' "$$image")" = "$${image##*@}"; \
+	  docker run --rm --init --pull=never --platform linux/amd64 --network none --read-only \
+	    --user 65532:65532 --cap-drop ALL --security-opt no-new-privileges --pids-limit 96 --memory 384m \
+	    --tmpfs /tmp:rw,nosuid,nodev,noexec,mode=1777,size=32m -e PYTHONDONTWRITEBYTECODE=1 -e PYTHONPATH=/app \
+	    -v "$(CURDIR)/docker/providers/max-calls/verify.py:/verify.py:ro" --entrypoint python "$$image" /verify.py
+
+# Isolated synthetic maintenance only. Authority is mounted by the operator.
+.PHONY: mb4-history-cleanup mb4-telegram-media-repair
+mb4-history-cleanup: ## Preview reviewed WhatsApp history by default
+	@$(TOOLS_COMPOSE) run --rm --pull never --no-deps -T tools node apps/api/dist/maintenance/maintenance-main.js whatsapp
+
+mb4-telegram-media-repair: ## Read metadata for verified Telegram resources
+	@$(TOOLS_COMPOSE) run --rm --pull never --no-deps -T tools node apps/api/dist/maintenance/maintenance-main.js telegram

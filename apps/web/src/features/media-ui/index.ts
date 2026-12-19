@@ -2,18 +2,16 @@ import { createElement, useCallback, useRef, useState, useSyncExternalStore } fr
 import type { JSX, ReactNode } from 'react';
 import { State } from '#shared/ui';
 import {
-  cancellationNotice,
   loadMedia,
   mediaContextKey,
   mediaLimit,
   mediaSendKey,
   outgoingLimit,
-  submitMedia,
 } from './api/requests';
-import type { MediaBinaryTransport, Submission } from './api/requests';
-import { View, VoiceControls } from './ui/View';
-import type { ViewerState } from './ui/View';
+import type { MediaBinaryTransport } from './api/requests';
+import { View, VoiceControls, type ViewerState } from './ui/View';
 import { useMediaSignal, useVoiceRecording } from './model/use-state';
+import { useVoicePreparation, type VoicePreparationLease } from './model/voice-preparation';
 import type {
   MessageBoxCapabilityReadiness,
   MessageBoxCapabilitySupport,
@@ -22,6 +20,7 @@ import type {
 } from '@app/contracts';
 import type { AccessScope, Credentials } from '#shared/api';
 
+export { PdfPreview } from './ui/PdfPreview';
 export { mediaHttpTransport, prepareDocumentUpload } from './api/requests';
 export type { MediaBinaryTransport } from './api/requests';
 
@@ -54,6 +53,7 @@ export type VoiceComposeContext = MediaContext &
     sessionId: string;
     assignmentVersion: number;
     voice: OutgoingMediaPolicy;
+    scopeRevision?: number;
   }>;
 export type MediaSendContext = VoiceComposeContext &
   Readonly<{
@@ -179,7 +179,6 @@ function ScopedAttachment(props: AuthorizedAttachment): JSX.Element {
   );
 }
 
-type VoiceDraft = Pick<MediaDocumentDraft, 'file' | 'key' | 'idempotencyKey'>;
 type SubmitVoice = (value: {
   uploadId: string;
   idempotencyKey: string;
@@ -189,7 +188,7 @@ type VoiceComposerProps = Readonly<{
   context: VoiceComposeContext;
   enabled: boolean;
   busy: boolean;
-  prepare: () => { signal: AbortSignal; finish: () => void } | null;
+  prepare: VoicePreparationLease;
   render: (voice?: {
     controls: ReactNode;
     active: boolean;
@@ -199,39 +198,11 @@ type VoiceComposerProps = Readonly<{
 
 function usePreparedVoice({ context, prepare }: VoiceComposerProps) {
   const lifetime = useMediaSignal(context.scope);
-  const [state, setState] = useState<Submission | null>(null);
+  const { state, setState, upload, discard } = useVoicePreparation(context, prepare, lifetime);
   const recording = useVoiceRecording(lifetime, outgoingLimit(context.voice));
   const clip = recording.voice.phase === 'preview' ? recording.voice.draft : null;
   const prepared = state?.key === clip?.key ? state : null;
 
-  async function run(work: (signal: AbortSignal) => Promise<void>) {
-    const owner = lifetime.current;
-    if (!owner || owner.aborted) return;
-    const flight = prepare();
-    if (!flight) return;
-    try {
-      await work(AbortSignal.any([flight.signal, owner]));
-    } finally {
-      flight.finish();
-    }
-  }
-
-  function upload(draft: VoiceDraft) {
-    return run(async (signal) => {
-      const result = await submitMedia(
-        { context },
-        { draft, signal, kind: 'voice', uploadId: null },
-      );
-      if (lifetime.current?.aborted === false) setState(result);
-    });
-  }
-  function discard(draft: VoiceDraft) {
-    if (state?.key !== draft.key) return Promise.resolve();
-    return run(async (signal) => {
-      const notice = await cancellationNotice(context, draft.key, signal);
-      if (!signal.aborted) setState({ ...state, notice });
-    });
-  }
   async function send(submit: SubmitVoice) {
     const signal = lifetime.current;
     if (!clip || !prepared?.uploadId || !signal) return;
@@ -247,7 +218,7 @@ function usePreparedVoice({ context, prepare }: VoiceComposerProps) {
   return { recording, state, prepared, upload, discard, send };
 }
 
-export function VoiceComposer(props: VoiceComposerProps): JSX.Element {
+function ScopedVoiceComposer(props: VoiceComposerProps): JSX.Element {
   const { context, enabled, busy, render } = props;
   const { recording, state, prepared, upload, discard, send } = usePreparedVoice(props);
   const hint = policyHint(context.voice, outgoingLimit(context.voice));
@@ -272,8 +243,7 @@ export function VoiceComposer(props: VoiceComposerProps): JSX.Element {
   });
 }
 
-export function MediaView(props: MediaViewProps): JSX.Element {
-  const signal = props.context?.scope.signal;
+function useMediaScopeRevision(signal: AbortSignal | undefined): number | null {
   const [owner, setOwner] = useState({ signal, revision: 0 });
   if (owner.signal !== signal) setOwner({ signal, revision: owner.revision + 1 });
   const closed = useSyncExternalStore(
@@ -284,16 +254,23 @@ export function MediaView(props: MediaViewProps): JSX.Element {
     () => !signal || signal.aborted,
     () => true,
   );
-  if (closed || !props.context)
+  return closed ? null : owner.revision;
+}
+
+export function VoiceComposer(props: VoiceComposerProps): JSX.Element {
+  const revision = useMediaScopeRevision(props.context.scope.signal);
+  if (revision === null) return props.render();
+  const key = JSON.stringify([revision, mediaSendKey(props.context), props.context.voice]);
+  return createElement(ScopedVoiceComposer, { ...props, key });
+}
+
+export function MediaView(props: MediaViewProps): JSX.Element {
+  const revision = useMediaScopeRevision(props.context?.scope.signal);
+  if (revision === null || !props.context)
     return createElement(State, { kind: 'empty', message: 'Вложения недоступны.' });
   if (props.mode === 'compose') {
     const { context } = props;
-    const key = JSON.stringify([
-      owner.revision,
-      mediaSendKey(context),
-      context.document,
-      context.voice,
-    ]);
+    const key = JSON.stringify([revision, mediaSendKey(context), context.document, context.voice]);
     const documentDraft = matchingDocument(props.documentDraft, context);
     return createElement(View, {
       ...props,
@@ -308,11 +285,7 @@ export function MediaView(props: MediaViewProps): JSX.Element {
     return createElement(State, { kind: 'empty', message: 'Формат вложения не поддерживается.' });
   if (props.incoming === null)
     return createElement(State, { kind: 'uncertain', message: 'Доступность вложения уточняется.' });
-  const key = JSON.stringify([
-    owner.revision,
-    mediaContextKey(props.context),
-    props.messageId,
-    props.attachment,
-  ]);
-  return createElement(ScopedAttachment, { ...props, context: props.context, key });
+  const { context, messageId, attachment } = props;
+  const key = JSON.stringify([revision, mediaContextKey(context), messageId, attachment]);
+  return createElement(ScopedAttachment, { ...props, context, key });
 }

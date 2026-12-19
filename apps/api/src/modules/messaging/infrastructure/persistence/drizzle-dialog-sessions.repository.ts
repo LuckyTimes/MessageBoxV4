@@ -13,6 +13,7 @@ import type {
 import type { DialogCommandIdentity, DialogCommandOutcome } from '../../domain/dialog-command.js';
 import { SessionConflictError } from '../../domain/dialog-sessions.js';
 import type { ResponsibilitySnapshot } from '../../domain/dialog-sessions.js';
+import { bindingTargetSnapshots } from './dialog-binding-target-snapshots.js';
 import { subjects } from './subjects.table.js';
 import { responsibilities } from './dialog-sessions.table.js';
 import { conversations } from './conversations.table.js';
@@ -71,10 +72,39 @@ export class DrizzleDialogSessionsRepository extends DialogSessionRepository {
         and(eq(conversations.tenantId, scope.tenantId), eq(conversations.subjectId, subjectId)),
       );
     this.connection(scope, subjectId, mode);
+    return this.issueResource(
+      scope,
+      { subject, active, accounts: routes.map(({ accountId }) => accountId) },
+      read,
+    );
+  }
+  async loadBindingTargets(
+    scope: TransactionScope,
+    subjectIds: readonly string[],
+  ): Promise<readonly LoadedSessionResource[]> {
+    if (subjectIds.length === 0) return [];
+    for (const id of subjectIds) this.connection(scope, id);
+    const candidates = await bindingTargetSnapshots(
+      this.authorityConnection(scope),
+      scope.tenantId,
+      subjectIds,
+    );
+    return Promise.all(candidates.map((candidate) => this.issueResource(scope, candidate)));
+  }
+  private async issueResource(
+    scope: TransactionScope,
+    input: Readonly<{
+      subject: typeof subjects.$inferSelect;
+      active: typeof responsibilities.$inferSelect | undefined;
+      accounts: readonly string[];
+    }>,
+    read?: Readonly<{ context: object }>,
+  ): Promise<LoadedSessionResource> {
     if (this.issuer === null) throw new DatabaseUnavailableError();
+    const { subject, active, accounts } = input;
     const facts = {
       tenantId: scope.tenantId,
-      subjectId,
+      subjectId: subject.id,
       kind: subject.kind,
       currentGroupId: subject.currentGroupId,
       subjectVersion: subject.version,
@@ -84,7 +114,7 @@ export class DrizzleDialogSessionsRepository extends DialogSessionRepository {
       activeSession: active
         ? { id: active.id, ownerUserId: active.ownerUserId, groupId: active.groupId }
         : null,
-      conversationAccountIds: routes.map((route) => route.accountId),
+      conversationAccountIds: accounts,
     };
     const proof =
       read === undefined

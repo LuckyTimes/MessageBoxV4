@@ -1,3 +1,4 @@
+import { adminReadHeaders } from '../application/tenant-admin-overview.use-case.js';
 import { ProviderAccountStopUseCase } from '../application/provider-account-stop.use-case.js';
 import type { IncomingMessage } from 'node:http';
 import {
@@ -45,11 +46,14 @@ export class ProviderAccountsController {
   ): Promise<{ accounts: MessageBoxProviderAccountResponse[] }> {
     const parsed = MessageBoxProviderAccountCatalogRequest.safeParse(query);
     if (!parsed.success) throw new BadRequestException();
-    const result = await this.accounts.execute(headers(request), {
-      operation: 'catalog',
-      limit: parsed.data.limit,
-      ...(parsed.data.after ? { after: parsed.data.after.toLowerCase() } : {}),
-    });
+    const result = await this.accounts.execute(
+      headers(request),
+      {
+        operation: 'catalog',
+        limit: parsed.data.limit,
+        ...(parsed.data.after ? { after: parsed.data.after.toLowerCase() } : {}),
+      },
+    );
     if (result.operation !== 'catalog') throw new InternalServerErrorException();
     return {
       accounts: result.accounts.map((account) => MessageBoxProviderAccountResponse.parse(account)),
@@ -135,8 +139,7 @@ export class ProviderAccountsController {
 }
 function headers(request: IncomingMessage) {
   return {
-    cookie: request.headers.cookie,
-    authorization: request.headers.authorization,
+    ...adminReadHeaders(request),
     origin: request.headers.origin,
     csrfToken: request.headers['x-csrf-token'],
   };

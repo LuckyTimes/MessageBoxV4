@@ -1,3 +1,4 @@
+import { AsyncLocalStorage } from 'node:async_hooks';
 import { WebSocket, type RawData } from 'ws';
 import { DomainError } from '#shared/domain/domain-error';
 import type { CallMediaBrowserLeg, CallMediaGuard } from '../application/call-media-ingress.js';
@@ -10,7 +11,7 @@ import type { PrivateMediaOffer } from './private-call-media-handshake.js';
 
 type Binding = Readonly<{
   browser: CallMediaBrowserLeg;
-  driver: CallMediaNativeBindings;
+  driver: Pick<CallMediaNativeBindings, 'connect' | 'renew'>;
   guard: CallMediaGuard;
   lifetime: CallMediaLegLifetime;
   offer: PrivateMediaOffer;
@@ -19,10 +20,12 @@ type Binding = Readonly<{
 }>;
 
 export class PrivateCallMediaLeg {
+  // Renew runs in a database checkout. Polls must start in the original socket context.
+  private readonly fromHandoff = AsyncLocalStorage.snapshot();
   private readonly terminal = new AbortController();
   private native?: WebSocket;
   private sendNative?: (frame: Buffer) => boolean;
-  private watch?: NodeJS.Timeout;
+  private watch: NodeJS.Timeout | undefined;
   private nativeCutoff?: NodeJS.Timeout;
   private nativeUntil?: number;
 
@@ -64,6 +67,14 @@ export class PrivateCallMediaLeg {
     const now = clock.now();
     this.requireBeforeCutoff(now, cutoff);
     if (expiry === null || expiry <= now || signal.aborted) throw new CallUnavailableError();
+    // A renewal already checked the current authority under the session locks.
+    // Time the next poll from that check, without moving either lease cutoff.
+    if (this.watch) {
+      clearTimeout(this.watch);
+      this.fromHandoff(() => {
+        this.scheduleGuard(now - sentAt);
+      });
+    }
     this.nativeUntil = expiry;
     clearTimeout(this.nativeCutoff);
     this.nativeCutoff = setTimeout(() => {
@@ -129,8 +140,10 @@ export class PrivateCallMediaLeg {
     });
   }
 
-  private scheduleGuard(): void {
+  private scheduleGuard(elapsed = 0): void {
+    const delay = Math.max(0, 750 - Math.max(0, elapsed));
     this.watch = setTimeout(() => {
+      this.watch = undefined;
       void this.binding.guard().then(
         () => {
           if (!this.terminal.signal.aborted) this.scheduleGuard();
@@ -139,7 +152,7 @@ export class PrivateCallMediaLeg {
           this.stop(closeCode(error));
         },
       );
-    }, 750).unref();
+    }, delay).unref();
   }
 
   private allowsPcm(): boolean {
@@ -197,7 +210,10 @@ async function awaitNativeAck(
 
 function closeCode(error: unknown): 1008 | 1011 {
   return error instanceof DomainError &&
-    (error.kind === 'not_found' || error.kind === 'forbidden' || error.kind === 'unauthorized')
+    (error.kind === 'not_found' ||
+      error.kind === 'forbidden' ||
+      error.kind === 'unauthorized' ||
+      error.kind === 'gone')
     ? 1008
     : 1011;
 }

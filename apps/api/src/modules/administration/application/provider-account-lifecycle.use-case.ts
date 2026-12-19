@@ -1,5 +1,8 @@
+import { adminRead, type AdminReadHeaders } from './cabinet-credentials.js';
+import { CabinetSsoFacade } from '#modules/integrations';
+import { AppConfig } from '#platform/config/app-config';
 import { randomUUID } from 'node:crypto';
-import { Injectable } from '@nestjs/common';
+import { Inject, Injectable } from '@nestjs/common';
 import { ConnectionFacade, type AccountMutation, type ProviderAccount } from '#modules/connections';
 import { AccountLifecycleFacade } from '#modules/messaging';
 import {
@@ -28,6 +31,8 @@ export class ProviderAccountLifecycleOperation {
 }
 @Injectable()
 export class ProviderAccountLifecycleUseCase {
+  @Inject(CabinetSsoFacade) private readonly cabinet: CabinetSsoFacade | null = null;
+  @Inject(AppConfig) private readonly config: AppConfig | null = null;
   constructor(
     private readonly cookies: LocalCookieAuthenticationFacade,
     private readonly authentication: LocalAuthenticationFacade,
@@ -35,12 +40,15 @@ export class ProviderAccountLifecycleUseCase {
     private readonly operation: ProviderAccountLifecycleOperation,
   ) {}
   async execute(
-    headers: LocalMutationHeaders,
+    headers: LocalMutationHeaders & AdminReadHeaders,
     input: Readonly<{ id: string; mutation: AccountMutation }>,
   ): Promise<ProviderAccount> {
     const command = Object.freeze({ id: input.id, mutation: Object.freeze({ ...input.mutation }) });
-    const proof = await this.cookies.verifyMutation(headers);
-    const binding = this.authentication.resolve(proof);
+    const full = headers.authorization === undefined
+      ? null
+      : await adminRead(headers, this.cabinet, this.config, true);
+    const proof = full?.proof ?? await this.cookies.verifyMutation(headers);
+    const binding = full?.binding ?? this.authentication.resolve(proof);
     return this.transactions.run(
       {
         admission: proof,

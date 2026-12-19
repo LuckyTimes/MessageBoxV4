@@ -1,3 +1,4 @@
+import { actionHeaders } from '../application/private-delivery-credentials.js';
 import type { IncomingMessage } from 'node:http';
 import { BadRequestException } from '@nestjs/common';
 import { z } from 'zod';
@@ -21,12 +22,7 @@ const contactMetadata = MessageBoxContactBindingResponse.options[1].shape.contac
 });
 
 export function bindingHeaders(request: IncomingMessage): LocalMutationHeaders {
-  return Object.freeze({
-    cookie: request.headers.cookie,
-    authorization: request.headers.authorization,
-    origin: request.headers.origin,
-    csrfToken: request.headers['x-csrf-token'],
-  });
+  return actionHeaders(request);
 }
 export function bindingCommand(
   request: IncomingMessage,

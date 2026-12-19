@@ -1,7 +1,40 @@
+import { realpathSync, statSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { defineConfig } from 'vitest/config';
 import ts from 'typescript';
 
-const integrationAcceptanceSpec = 'test/acceptance/integration-acceptance.spec.ts';
+const defaultAcceptanceSpecs = [
+  'test/acceptance/tenant-isolation.spec.ts',
+  'test/acceptance/domain-regressions.spec.ts',
+];
+const acceptanceSpecs = [
+  ...defaultAcceptanceSpecs,
+  'test/acceptance/integration-acceptance.spec.ts',
+  'test/acceptance/advanced-regressions.spec.ts',
+  'test/acceptance/nfr-acceptance.spec.ts',
+  'test/acceptance/migration-rehearsal.spec.ts',
+  'test/acceptance/rollback-rehearsal.spec.ts',
+  'test/acceptance/security-review.spec.ts',
+  'test/acceptance/final-parity.spec.ts',
+];
+
+function apiSpecs(): string[] {
+  const file = process.env['F'];
+  if (!file?.startsWith('apps/api/test/acceptance/'))
+    return [
+      'src/**/*.spec.ts',
+      'test/fixtures/**/*.spec.ts',
+      'test/integration/**/*.spec.ts',
+      ...defaultAcceptanceSpecs,
+    ];
+
+  const spec = acceptanceSpecs.find((candidate) => file === `apps/api/${candidate}`);
+  if (!spec) throw new Error('Exact acceptance spec required');
+  const path = resolve(import.meta.dirname, spec);
+  if (realpathSync(path) !== path || !statSync(path).isFile())
+    throw new Error('Expected a regular acceptance spec without symlinks');
+  return [spec];
+}
 
 export default defineConfig({
   plugins: [
@@ -50,16 +83,7 @@ export default defineConfig({
     name: 'api',
     root: import.meta.dirname,
     environment: 'node',
-    include: [
-      'src/**/*.spec.ts',
-      'test/fixtures/**/*.spec.ts',
-      'test/integration/**/*.spec.ts',
-      'test/acceptance/tenant-isolation.spec.ts',
-      'test/acceptance/domain-regressions.spec.ts',
-      ...(process.env['F'] === `apps/api/${integrationAcceptanceSpec}`
-        ? [integrationAcceptanceSpec]
-        : []),
-    ],
+    include: apiSpecs(),
     passWithNoTests: false,
     restoreMocks: true,
   },

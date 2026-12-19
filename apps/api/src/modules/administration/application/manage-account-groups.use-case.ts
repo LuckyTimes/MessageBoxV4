@@ -1,5 +1,8 @@
+import { CabinetSsoFacade } from '#modules/integrations';
+import { AppConfig } from '#platform/config/app-config';
+import { adminRead, prepareAdminMutation } from './cabinet-credentials.js';
 import { randomUUID } from 'node:crypto';
-import { Injectable } from '@nestjs/common';
+import { Inject, Injectable } from '@nestjs/common';
 import type { AccountGroupPolicyCommand, AccountGroupPolicySnapshot } from '#modules/access';
 import {
   LocalCookieAuthenticationFacade,
@@ -35,6 +38,8 @@ function lockPlan(binding: TrustedTenantBinding, accountId: string, mode: LockMo
 }
 @Injectable()
 export class AccountGroupPolicyQuery {
+  @Inject(CabinetSsoFacade) private readonly cabinet: CabinetSsoFacade | null = null;
+  @Inject(AppConfig) private readonly config: AppConfig | null = null;
   constructor(
     private readonly cookies: LocalCookieAuthenticationFacade,
     private readonly authentication: LocalAuthenticationFacade,
@@ -47,20 +52,25 @@ export class AccountGroupPolicyQuery {
   ): Promise<AccountGroupPolicySnapshot> {
     const rawHeaders = Object.freeze({ ...headers });
     const target = accountId;
-    const proof = await this.cookies.verify(rawHeaders);
-    const binding = this.authentication.resolve(proof);
+    const full = rawHeaders.authorization === undefined
+      ? null
+      : await adminRead(rawHeaders, this.cabinet, this.config);
+    const proof = full?.proof ?? (await this.cookies.verify(rawHeaders));
+    const binding = full?.binding ?? this.authentication.resolve(proof);
     return this.transactions.run(
       {
         admission: proof,
         operationId: randomUUID(),
         locks: lockPlan(binding, target, 'shared'),
       },
-      (scope) => this.operation.read(scope, proof, target),
+      (scope) => this.operation.read(scope, full ?? proof, target),
     );
   }
 }
 @Injectable()
 export class AccountGroupPolicyHttpUseCase {
+  @Inject(CabinetSsoFacade) private readonly cabinet: CabinetSsoFacade | null = null;
+  @Inject(AppConfig) private readonly config: AppConfig | null = null;
   constructor(
     private readonly sessions: LocalMutationSessionFacade,
     private readonly transactions: TransactionRunner,
@@ -78,10 +88,11 @@ export class AccountGroupPolicyHttpUseCase {
       groupIds: Object.freeze([...command.groupIds]),
     });
     const correlation = correlationId;
-    const intent = await this.sessions.prepare(rawHeaders);
+    const session = await prepareAdminMutation(
+      rawHeaders, this.sessions, this.cabinet, this.config,
+    );
     try {
-      const proof = this.sessions.proof(intent);
-      const binding = this.sessions.resolve(intent);
+      const { proof, binding, credential } = session;
       return await this.transactions.run(
         {
           admission: proof,
@@ -89,17 +100,17 @@ export class AccountGroupPolicyHttpUseCase {
           locks: lockPlan(binding, snapshot.accountId, 'exclusive'),
         },
         async (scope) => {
-          const result = await this.operation.change(scope, proof, {
+          const result = await this.operation.change(scope, credential, {
             command: snapshot,
             binding,
             correlationId: correlation,
           });
-          await this.sessions.revalidate(scope, intent);
+          await session.revalidate(scope);
           return result;
         },
       );
     } finally {
-      this.sessions.finish(intent);
+      session.finish();
     }
   }
 }

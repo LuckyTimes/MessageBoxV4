@@ -1,5 +1,5 @@
 import type { OutgoingOperationObservation } from './outgoing-operation-capabilities.js';
-import type { LocalOriginalSessionReference } from '#modules/identity';
+import type { DeliverySessionReference } from '#modules/access';
 import { DomainError } from '#shared/domain/domain-error';
 import { createHash, randomUUID } from 'node:crypto';
 import type { LockPlan, TrustedTenantBinding } from '#platform/database/transaction-scope';
@@ -33,7 +33,7 @@ export interface OutgoingExecution {
   readonly changeIntentId: string;
 }
 export interface AuthenticatedOutgoingExecution extends OutgoingExecution {
-  readonly originalSessionReference: LocalOriginalSessionReference;
+  readonly originalSessionReference: DeliverySessionReference;
 }
 export function planOutgoing(
   binding: TrustedTenantBinding,

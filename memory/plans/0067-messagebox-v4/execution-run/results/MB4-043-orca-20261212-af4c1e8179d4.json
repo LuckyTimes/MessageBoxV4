@@ -1,0 +1,1859 @@
+{
+  "schemaVersion": "mb4-043-recheck-1",
+  "task": "MB4-043",
+  "recordedAt": "2026-12-12T00:11:40.898877+00:00",
+  "status": "BLOCKED",
+  "taskDone": false,
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "checkoutHead": "650b7b3c1634d75040f141d16178dd0c9e25e6ac",
+  "branch": "feat/ui-functional-reaudit-2026-11-03",
+  "fixture": {
+    "seed": "MB4-D10-1",
+    "migrationBatch": "052_003",
+    "migrations": 108,
+    "providerTraffic": "no live traffic; the stock topology has no external network"
+  },
+  "binding": [
+    {
+      "command": "ssh taskstree-local 'cd -- /home/vladimir/Documents/MessageBoxV4+ && hostname && pwd'",
+      "exitCode": 255,
+      "error": "Bad owner or permissions on /etc/ssh/ssh_config.d/20-systemd-ssh-proxy.conf"
+    },
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && hostname && pwd'",
+      "exitCode": 0,
+      "output": [
+        "vladimir-CompName",
+        "/home/vladimir/Documents/MessageBoxV4+"
+      ]
+    }
+  ],
+  "requestedModel": "gpt-6.2-sol",
+  "requestedReasoning": "max",
+  "modelAttestation": null,
+  "shell": "/bin/sh",
+  "login": false,
+  "rootPlaybookV31": "absent",
+  "successes": [
+    {
+      "profile": "domain",
+      "runId": "domain02",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -C prog SHELL=/bin/sh -f .cache/messagebox-v4/MB4-043/dr0809-20261212/acceptance.mk verify PROFILE=domain RUN_ID=domain02'",
+      "exitCode": 0,
+      "stepExitCodes": {
+        "checkout-head": 0,
+        "checkout-branch": 0,
+        "snapshot": 0,
+        "source-before": 0,
+        "dependencies": 0,
+        "tools-pin": 0,
+        "fixture-pin": 0,
+        "db-pin": 0,
+        "db-up": 0,
+        "db-topology": 0,
+        "postgres-version": 0,
+        "bootstrap": 0,
+        "bootstrap-schemas": 0,
+        "migrate": 0,
+        "migration-ledger": 0,
+        "build": 0,
+        "api-up": 0,
+        "api-topology": 0,
+        "domain": 0,
+        "source-after": 0,
+        "teardown": 0
+      },
+      "stepCommands": {
+        "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/domain02/commands.jsonl",
+        "sha256": "6a34f7b246a0a0ff1ffe766ac60970571d4d7ec73b375e3e5c15aeb8a8ebc60e"
+      },
+      "sourceManifest": {
+        "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/domain02/source.sha256",
+        "sha256": "c57d88923400ed0395b381883692c3214e7c11a13497d040efd76d82e4c8c814"
+      },
+      "ownedDockerResourcesRemaining": 0,
+      "testRuns": {
+        "domain": {
+          "status": "PASS",
+          "file": "apps/api/test/acceptance/domain-regressions.spec.ts",
+          "specSha256": "01cc187d6bf1187ff7005f727271e451a42ef6c27b065e1948eaf7f515d28b12",
+          "selectedCases": 14,
+          "executedCases": 14,
+          "passedCases": 14,
+          "failedCases": 0,
+          "skippedCases": 0,
+          "rawChildExitCode": 0,
+          "reason": "",
+          "artifacts": [
+            {
+              "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/domain02/checkout/.cache/messagebox-v4/MB4-043/domain02-domain/selection.json",
+              "sha256": "86465df25abd6aad07bb17d0d854a73b2499715a13c84fcbb3494d9cc37f7b25"
+            },
+            {
+              "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/domain02/checkout/.cache/messagebox-v4/MB4-043/domain02-domain/summary.json",
+              "sha256": "174545ce9abb4e2eff2e9043d9f3fa97c16d0d1c904573217e7ac39fac65ba05"
+            },
+            {
+              "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/domain02/checkout/.cache/messagebox-v4/MB4-043/domain02-domain/results.json",
+              "sha256": "3334b2ea8ee7b7889c7b7fabaf374c9d800239be127d780052f792bafdb867f3"
+            },
+            {
+              "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/domain02/checkout/.cache/messagebox-v4/MB4-043/domain02-domain/stdout.log",
+              "sha256": "01b8e332ed16245ec1ac93fa63fc981ad3df759a7792261b79af20a097028013"
+            },
+            {
+              "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/domain02/checkout/.cache/messagebox-v4/MB4-043/domain02-domain/stderr.log",
+              "sha256": "56ae99d89301706d769e2bdb3b91edf3a5293c29bed9252291c92754e8047563"
+            },
+            {
+              "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/domain02/checkout/.cache/messagebox-v4/MB4-043/domain02-domain/selection.stderr.log",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ]
+        }
+      },
+      "postgresVersion": "18.6 (Debian 18.6-1.pgdg13+2)",
+      "migrationCount": 108,
+      "migrationLedger": {
+        "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/domain02/migration-ledger.log",
+        "sha256": "2fff7eca3dc3ef11c255b89e327c1951d07533be4774136c6d2dd744704680f1"
+      },
+      "compiledSources": {
+        "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/domain02/compiled.sha256",
+        "sha256": "d52a1c590bcf5f2a07ff36b665c1950232fe28caba5ab0880683ea7b6f321b6b"
+      },
+      "topology": {
+        "PostgreSQL": "none/0",
+        "api": "database loopback namespace, zero published ports"
+      }
+    },
+    {
+      "profile": "stock",
+      "runId": "stock02",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -C prog SHELL=/bin/sh -f .cache/messagebox-v4/MB4-043/dr0809-20261212/acceptance.mk verify PROFILE=stock RUN_ID=stock02'",
+      "exitCode": 0,
+      "stepExitCodes": {
+        "checkout-head": 0,
+        "checkout-branch": 0,
+        "snapshot": 0,
+        "source-before": 0,
+        "dependencies": 0,
+        "tools-pin": 0,
+        "fixture-pin": 0,
+        "db-pin": 0,
+        "db-up": 0,
+        "db-topology": 0,
+        "postgres-version": 0,
+        "bootstrap": 0,
+        "bootstrap-schemas": 0,
+        "migrate": 0,
+        "migration-ledger": 0,
+        "build": 0,
+        "api-up": 0,
+        "api-topology": 0,
+        "stock": 0,
+        "source-after": 0,
+        "teardown": 0
+      },
+      "stepCommands": {
+        "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/stock02/commands.jsonl",
+        "sha256": "92748519d8bd9cdaf637814f14d156c0a8c8d6412a9a19098964fcd33ad134ae"
+      },
+      "sourceManifest": {
+        "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/stock02/source.sha256",
+        "sha256": "c57d88923400ed0395b381883692c3214e7c11a13497d040efd76d82e4c8c814"
+      },
+      "ownedDockerResourcesRemaining": 0,
+      "testRuns": {
+        "stock": {
+          "status": "PASS",
+          "file": "apps/api/test/integration/mb4043-purge-repeat.spec.ts",
+          "specSha256": "51cc3562e8ec068dd97d8d5944c7daf1a7ddb6be482a88feb03726f9e8e29b6e",
+          "selectedCases": 3,
+          "executedCases": 3,
+          "passedCases": 3,
+          "failedCases": 0,
+          "skippedCases": 0,
+          "rawChildExitCode": 0,
+          "reason": "",
+          "artifacts": [
+            {
+              "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/stock02/checkout/.cache/messagebox-v4/MB4-043/stock02-stock/selection.json",
+              "sha256": "b6f9fec7f7188d8532bb7f5011b33315069bce5943147222d0496724d7c6a1a9"
+            },
+            {
+              "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/stock02/checkout/.cache/messagebox-v4/MB4-043/stock02-stock/summary.json",
+              "sha256": "d2e84dc8b83b0ea5dee506496adfc4c3ec23ba8d98a842ce25f9b0c1b109bf10"
+            },
+            {
+              "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/stock02/checkout/.cache/messagebox-v4/MB4-043/stock02-stock/results.json",
+              "sha256": "1723c5d68d87a1b180780a7913648acb6a1ad9b36725e8f2d37302045b0d1185"
+            },
+            {
+              "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/stock02/checkout/.cache/messagebox-v4/MB4-043/stock02-stock/stdout.log",
+              "sha256": "d378e65d7b395fa94dfcf666fab639f6818659430e2345d5837582a0355a5081"
+            },
+            {
+              "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/stock02/checkout/.cache/messagebox-v4/MB4-043/stock02-stock/stderr.log",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/stock02/checkout/.cache/messagebox-v4/MB4-043/stock02-stock/selection.stderr.log",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ]
+        }
+      },
+      "postgresVersion": "18.6 (Debian 18.6-1.pgdg13+2)",
+      "migrationCount": 108,
+      "migrationLedger": {
+        "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/stock02/migration-ledger.log",
+        "sha256": "2fff7eca3dc3ef11c255b89e327c1951d07533be4774136c6d2dd744704680f1"
+      },
+      "compiledSources": {
+        "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/stock02/compiled.sha256",
+        "sha256": "d52a1c590bcf5f2a07ff36b665c1950232fe28caba5ab0880683ea7b6f321b6b"
+      },
+      "topology": {
+        "PostgreSQL": "none/0",
+        "api": "database loopback namespace, zero published ports"
+      }
+    },
+    {
+      "profile": "edges",
+      "runId": "edges03",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -C prog SHELL=/bin/sh -f .cache/messagebox-v4/MB4-043/dr0809-20261212/acceptance.mk verify PROFILE=edges RUN_ID=edges03'",
+      "exitCode": 0,
+      "stepExitCodes": {
+        "checkout-head": 0,
+        "checkout-branch": 0,
+        "snapshot": 0,
+        "source-before": 0,
+        "dependencies": 0,
+        "tools-pin": 0,
+        "fixture-pin": 0,
+        "db-pin": 0,
+        "db-up": 0,
+        "db-topology": 0,
+        "postgres-version": 0,
+        "bootstrap": 0,
+        "bootstrap-schemas": 0,
+        "migrate": 0,
+        "migration-ledger": 0,
+        "build": 0,
+        "api-up": 0,
+        "api-topology": 0,
+        "edges": 0,
+        "creation": 0,
+        "source-after": 0,
+        "teardown": 0
+      },
+      "stepCommands": {
+        "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/edges03/commands.jsonl",
+        "sha256": "fed18a0f8c6355e0349b26f7e2ac81a68f66e61d9429d591b96f9e8067ef3ebb"
+      },
+      "sourceManifest": {
+        "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/edges03/source.sha256",
+        "sha256": "c57d88923400ed0395b381883692c3214e7c11a13497d040efd76d82e4c8c814"
+      },
+      "ownedDockerResourcesRemaining": 0,
+      "testRuns": {
+        "edges": {
+          "status": "PASS",
+          "file": "apps/api/test/integration/mb4043-command-followup.spec.ts",
+          "specSha256": "9063ed547b7fbe66e67f8b462fc1a26862e23b4f2442777c756f4e8954e48a12",
+          "selectedCases": 2,
+          "executedCases": 2,
+          "passedCases": 2,
+          "failedCases": 0,
+          "skippedCases": 0,
+          "rawChildExitCode": 0,
+          "reason": "",
+          "artifacts": [
+            {
+              "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/edges03/checkout/.cache/messagebox-v4/MB4-043/edges03-edges/selection.json",
+              "sha256": "971fb80eaa587bdcdda4fb7d948e317c16c7c3641fc2e816c8ee829ee62f8c2d"
+            },
+            {
+              "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/edges03/checkout/.cache/messagebox-v4/MB4-043/edges03-edges/summary.json",
+              "sha256": "b093e6dc31496d185e331abc390e8ca0e314dfccc8e5695bbc04957b49829558"
+            },
+            {
+              "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/edges03/checkout/.cache/messagebox-v4/MB4-043/edges03-edges/results.json",
+              "sha256": "38aaca63b4f0c5e4a131bd6b1de94e96e249824e0631e6446eb2d4b1535282f1"
+            },
+            {
+              "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/edges03/checkout/.cache/messagebox-v4/MB4-043/edges03-edges/stdout.log",
+              "sha256": "178784a2ccaeb931bc5c6c35e28bfc8bf1670c52fca57b12546fdd136927f50d"
+            },
+            {
+              "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/edges03/checkout/.cache/messagebox-v4/MB4-043/edges03-edges/stderr.log",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/edges03/checkout/.cache/messagebox-v4/MB4-043/edges03-edges/selection.stderr.log",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ]
+        },
+        "creation": {
+          "status": "PASS",
+          "file": "apps/api/test/integration/provider-inbound-creation-order.spec.ts",
+          "specSha256": "6fed9fdd143116e04549046671347030cb1e576328dee254378fc48a099884ac",
+          "selectedCases": 3,
+          "executedCases": 3,
+          "passedCases": 3,
+          "failedCases": 0,
+          "skippedCases": 0,
+          "rawChildExitCode": 0,
+          "reason": "",
+          "artifacts": [
+            {
+              "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/edges03/checkout/.cache/messagebox-v4/MB4-043/edges03-creation/selection.json",
+              "sha256": "ad7db5e6dfeb9bd9cdaff9cd5aab04f8392022a449891d30b350afe400374b0b"
+            },
+            {
+              "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/edges03/checkout/.cache/messagebox-v4/MB4-043/edges03-creation/summary.json",
+              "sha256": "ed10b097a80bdcd1d5aa2fbf4ec88f0e5d632782b30259a92f65ea96b269d9c8"
+            },
+            {
+              "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/edges03/checkout/.cache/messagebox-v4/MB4-043/edges03-creation/results.json",
+              "sha256": "178e9401f1c0d9e820b7918f708afa9b61944a5495a5ca140b2abc5389709f5c"
+            },
+            {
+              "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/edges03/checkout/.cache/messagebox-v4/MB4-043/edges03-creation/stdout.log",
+              "sha256": "7e20ad75500fd841ffa88040b65c092d6ce2f41f64b76eb65c57d9b4353865b6"
+            },
+            {
+              "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/edges03/checkout/.cache/messagebox-v4/MB4-043/edges03-creation/stderr.log",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/edges03/checkout/.cache/messagebox-v4/MB4-043/edges03-creation/selection.stderr.log",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ]
+        }
+      },
+      "postgresVersion": "18.6 (Debian 18.6-1.pgdg13+2)",
+      "migrationCount": 108,
+      "migrationLedger": {
+        "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/edges03/migration-ledger.log",
+        "sha256": "2fff7eca3dc3ef11c255b89e327c1951d07533be4774136c6d2dd744704680f1"
+      },
+      "compiledSources": {
+        "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/edges03/compiled.sha256",
+        "sha256": "d52a1c590bcf5f2a07ff36b665c1950232fe28caba5ab0880683ea7b6f321b6b"
+      },
+      "topology": {
+        "PostgreSQL": "none/0",
+        "api": "database loopback namespace, zero published ports"
+      }
+    },
+    {
+      "profile": "quality",
+      "runId": "quality01",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -C prog SHELL=/bin/sh -f .cache/messagebox-v4/MB4-043/dr0809-20261212/acceptance.mk verify PROFILE=quality RUN_ID=quality01'",
+      "exitCode": 0,
+      "stepExitCodes": {
+        "checkout-head": 0,
+        "checkout-branch": 0,
+        "snapshot": 0,
+        "source-before": 0,
+        "dependencies": 0,
+        "tools-pin": 0,
+        "check": 0,
+        "source-after": 0,
+        "teardown": 0
+      },
+      "stepCommands": {
+        "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/quality01/commands.jsonl",
+        "sha256": "3e0e8217eb2017a88546ea26470d2f55e9c132cacf4ca84764f98fe2be79e560"
+      },
+      "sourceManifest": {
+        "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/quality01/source.sha256",
+        "sha256": "c57d88923400ed0395b381883692c3214e7c11a13497d040efd76d82e4c8c814"
+      },
+      "ownedDockerResourcesRemaining": 0,
+      "testRuns": {},
+      "makeCheckLog": {
+        "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/quality01/check.log",
+        "sha256": "3d12c5821010d58cdcece04a86fbc3a02601f2e1a8a2556b36346601154c54c3"
+      }
+    }
+  ],
+  "earlierAttempts": [
+    {
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -C prog SHELL=/bin/sh -f .cache/messagebox-v4/MB4-043/dr0809-20261212/acceptance.mk verify PROFILE=domain RUN_ID=domain01'",
+      "exitCode": 0,
+      "underlyingMakeTestExitCode": 2,
+      "selected": 14,
+      "executed": 0,
+      "diagnosis": "Synthetic local auth rate key absent. The first wrapper overwrote the child exit.",
+      "summary": {
+        "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/domain01/checkout/.cache/messagebox-v4/MB4-043/domain01-domain/summary.json",
+        "sha256": "c5987ddf10bb8bca5c1c463425c724c8499f514e49d90bad962862a4c59f7206"
+      }
+    },
+    {
+      "profile": "stock",
+      "runId": "stock01",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -C prog SHELL=/bin/sh -f .cache/messagebox-v4/MB4-043/dr0809-20261212/acceptance.mk verify PROFILE=stock RUN_ID=stock01'",
+      "exitCode": 2,
+      "stepExitCodes": {
+        "checkout-head": 0,
+        "checkout-branch": 0,
+        "snapshot": 0,
+        "source-before": 0,
+        "dependencies": 0,
+        "tools-pin": 0,
+        "fixture-pin": 0,
+        "db-pin": 0,
+        "db-up": 0,
+        "db-topology": 0,
+        "postgres-version": 0,
+        "bootstrap": 0,
+        "bootstrap-schemas": 0,
+        "migrate": 0,
+        "migration-ledger": 0,
+        "build": 0,
+        "api-up": 0,
+        "api-topology": 0,
+        "stock": 2,
+        "source-after": 0,
+        "teardown": 0
+      },
+      "stepCommands": {
+        "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/stock01/commands.jsonl",
+        "sha256": "aad55951c2e2cbd2682e9baf1e1a9c073cd8c2f40aa949c866ffe5cec476af91"
+      },
+      "sourceManifest": {
+        "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/stock01/source.sha256",
+        "sha256": "c57d88923400ed0395b381883692c3214e7c11a13497d040efd76d82e4c8c814"
+      },
+      "ownedDockerResourcesRemaining": 0,
+      "testRuns": {
+        "stock": {
+          "status": "FAIL",
+          "file": "apps/api/test/integration/mb4043-purge-repeat.spec.ts",
+          "specSha256": "b5e352464ecf55b3cc83bec5272b7d4c1397c65fd73032e31e34b236130db343",
+          "selectedCases": 3,
+          "executedCases": 3,
+          "passedCases": 1,
+          "failedCases": 2,
+          "skippedCases": 0,
+          "rawChildExitCode": 1,
+          "reason": "Nonzero, incomplete, skipped or inconsistent execution",
+          "artifacts": [
+            {
+              "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/stock01/checkout/.cache/messagebox-v4/MB4-043/stock01-stock/selection.json",
+              "sha256": "b6f9fec7f7188d8532bb7f5011b33315069bce5943147222d0496724d7c6a1a9"
+            },
+            {
+              "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/stock01/checkout/.cache/messagebox-v4/MB4-043/stock01-stock/summary.json",
+              "sha256": "251c3b90c97f327d1d2f0c27de34b58814669924da96792dde2611b1fa6afb6f"
+            },
+            {
+              "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/stock01/checkout/.cache/messagebox-v4/MB4-043/stock01-stock/results.json",
+              "sha256": "748a09632d102f90df3989aeffcebc83d99c6bcc3ca49626b4c03d1a00eb5ee5"
+            },
+            {
+              "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/stock01/checkout/.cache/messagebox-v4/MB4-043/stock01-stock/stdout.log",
+              "sha256": "f86456aab0654339a4745b4c6ed2838d08719bb0c24fd0a7b8ed476f633ca214"
+            },
+            {
+              "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/stock01/checkout/.cache/messagebox-v4/MB4-043/stock01-stock/stderr.log",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/stock01/checkout/.cache/messagebox-v4/MB4-043/stock01-stock/selection.stderr.log",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ]
+        }
+      },
+      "postgresVersion": "18.6 (Debian 18.6-1.pgdg13+2)",
+      "migrationCount": 108,
+      "migrationLedger": {
+        "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/stock01/migration-ledger.log",
+        "sha256": "2fff7eca3dc3ef11c255b89e327c1951d07533be4774136c6d2dd744704680f1"
+      },
+      "compiledSources": {
+        "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/stock01/compiled.sha256",
+        "sha256": "d52a1c590bcf5f2a07ff36b665c1950232fe28caba5ab0880683ea7b6f321b6b"
+      },
+      "topology": {
+        "PostgreSQL": "none/0",
+        "api": "database loopback namespace, zero published ports"
+      },
+      "diagnosis": "Fixture supplied no required assignment on resume and expected a generic 5xx instead of the commit-unknown contract."
+    },
+    {
+      "profile": "support",
+      "runId": "support01",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -C prog SHELL=/bin/sh -f .cache/messagebox-v4/MB4-043/dr0809-20261212/acceptance.mk verify PROFILE=support RUN_ID=support01'",
+      "exitCode": 2,
+      "stepExitCodes": {
+        "checkout-head": 0,
+        "checkout-branch": 0,
+        "snapshot": 0,
+        "source-before": 0,
+        "dependencies": 0,
+        "tools-pin": 0,
+        "fixture-pin": 0,
+        "db-pin": 0,
+        "db-up": 0,
+        "db-topology": 0,
+        "postgres-version": 0,
+        "bootstrap": 0,
+        "bootstrap-schemas": 0,
+        "migrate": 0,
+        "migration-ledger": 0,
+        "build": 0,
+        "send": 2,
+        "recovery": 2,
+        "inbound": 2,
+        "timeline": 2,
+        "source-after": 0,
+        "teardown": 0
+      },
+      "stepCommands": {
+        "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/support01/commands.jsonl",
+        "sha256": "705524652762bb14d4a18eb89ec24460d006ba8c8d578d742db73c35e2237056"
+      },
+      "sourceManifest": {
+        "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/support01/source.sha256",
+        "sha256": "c57d88923400ed0395b381883692c3214e7c11a13497d040efd76d82e4c8c814"
+      },
+      "ownedDockerResourcesRemaining": 0,
+      "testRuns": {
+        "send": {
+          "status": "FAIL",
+          "file": "apps/api/test/integration/outgoing-command.spec.ts",
+          "specSha256": "de4a8739ce36f7c7cde88f1b08bd4f1b3232e0f2e5eb768941357b93717c61c1",
+          "selectedCases": 23,
+          "executedCases": 0,
+          "passedCases": 0,
+          "failedCases": 0,
+          "skippedCases": 23,
+          "rawChildExitCode": 1,
+          "reason": "Nonzero, incomplete, skipped or inconsistent execution",
+          "artifacts": [
+            {
+              "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/support01/checkout/.cache/messagebox-v4/MB4-043/support01-send/selection.json",
+              "sha256": "b8c7923baa677153d0403335263af3349fc84507af4dc07d2113306d94d9eb04"
+            },
+            {
+              "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/support01/checkout/.cache/messagebox-v4/MB4-043/support01-send/summary.json",
+              "sha256": "d0c8fab10920b2f4be4094ce99a1dc99222a5f4e129f3f75b205426baceb0edc"
+            },
+            {
+              "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/support01/checkout/.cache/messagebox-v4/MB4-043/support01-send/results.json",
+              "sha256": "451b34befdfe48544260312cb51b8b492dd01b3888c2f9957b4961c00e452e2d"
+            },
+            {
+              "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/support01/checkout/.cache/messagebox-v4/MB4-043/support01-send/stdout.log",
+              "sha256": "41c1de43bdc9de272531a7ed04204963bf95f3f812fe29eb24c0b3e8dc36727d"
+            },
+            {
+              "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/support01/checkout/.cache/messagebox-v4/MB4-043/support01-send/stderr.log",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/support01/checkout/.cache/messagebox-v4/MB4-043/support01-send/selection.stderr.log",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ]
+        },
+        "recovery": {
+          "status": "FAIL",
+          "file": "apps/api/test/integration/outbound-worker-recovery.spec.ts",
+          "specSha256": "4f43063cc7e7cb76bc31a51934267ec22bcce795577f896f28bde7eb8de1e4ad",
+          "selectedCases": 8,
+          "executedCases": 0,
+          "passedCases": 0,
+          "failedCases": 0,
+          "skippedCases": 8,
+          "rawChildExitCode": 1,
+          "reason": "Nonzero, incomplete, skipped or inconsistent execution",
+          "artifacts": [
+            {
+              "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/support01/checkout/.cache/messagebox-v4/MB4-043/support01-recovery/selection.json",
+              "sha256": "20f792db8360aebd01a2e5b610ef9e0b5e39648969fe671b8a5e01a8272f4df9"
+            },
+            {
+              "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/support01/checkout/.cache/messagebox-v4/MB4-043/support01-recovery/summary.json",
+              "sha256": "9dac4a0f697073c7e8c2529936957fd23a5ff8e652f92522c802a8a23cade0db"
+            },
+            {
+              "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/support01/checkout/.cache/messagebox-v4/MB4-043/support01-recovery/results.json",
+              "sha256": "4cb0753a233226e471437e7e20f150c8531a0f8ff80af0580f31359c5450e5ad"
+            },
+            {
+              "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/support01/checkout/.cache/messagebox-v4/MB4-043/support01-recovery/stdout.log",
+              "sha256": "5db3bb8dfd6d2b34452d60ba3a662d508991d909c26fde723d666f3eea261409"
+            },
+            {
+              "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/support01/checkout/.cache/messagebox-v4/MB4-043/support01-recovery/stderr.log",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/support01/checkout/.cache/messagebox-v4/MB4-043/support01-recovery/selection.stderr.log",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ]
+        },
+        "inbound": {
+          "status": "FAIL",
+          "file": "apps/api/test/integration/inbound-ingest.spec.ts",
+          "specSha256": "8fc84a412e4edac195191ff766ef99f62d3576d967b5b495884b8f7673b7ad51",
+          "selectedCases": 0,
+          "executedCases": 0,
+          "passedCases": 0,
+          "failedCases": 0,
+          "skippedCases": 0,
+          "rawChildExitCode": null,
+          "reason": "Invalid or empty case inventory",
+          "artifacts": [
+            {
+              "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/support01/checkout/.cache/messagebox-v4/MB4-043/support01-inbound/selection.json",
+              "sha256": "70ad15f8203c95062e9400bdf23c979aadfee0aee77c00e72dffe09b81a7bdbf"
+            },
+            {
+              "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/support01/checkout/.cache/messagebox-v4/MB4-043/support01-inbound/summary.json",
+              "sha256": "da448809a70f281ecdbde6f36d7f2e0a28d8c537364a88bd83f08577cffb24b6"
+            },
+            {
+              "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/support01/checkout/.cache/messagebox-v4/MB4-043/support01-inbound/stdout.log",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/support01/checkout/.cache/messagebox-v4/MB4-043/support01-inbound/stderr.log",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/support01/checkout/.cache/messagebox-v4/MB4-043/support01-inbound/selection.stderr.log",
+              "sha256": "73234ac898b2933f734d0746c5923a3471705426c0976487c5c2678bd9d713e4"
+            }
+          ]
+        },
+        "timeline": {
+          "status": "FAIL",
+          "file": "apps/api/test/integration/history-http-pagination.spec.ts",
+          "specSha256": "b3f077084451a3879e14edf6ec6cf34acdfef9c4faf1854f41377170cb2e9e36",
+          "selectedCases": 8,
+          "executedCases": 0,
+          "passedCases": 0,
+          "failedCases": 0,
+          "skippedCases": 8,
+          "rawChildExitCode": 1,
+          "reason": "Nonzero, incomplete, skipped or inconsistent execution",
+          "artifacts": [
+            {
+              "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/support01/checkout/.cache/messagebox-v4/MB4-043/support01-timeline/selection.json",
+              "sha256": "49702ed9ff1877d6aac236456db5a3d77c72a0819ead81c3989825f4b521fe1a"
+            },
+            {
+              "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/support01/checkout/.cache/messagebox-v4/MB4-043/support01-timeline/summary.json",
+              "sha256": "2d545f1e23f5b11b371a692bcd2ad67650f2046d5a80c30ed6da6be9b8e82654"
+            },
+            {
+              "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/support01/checkout/.cache/messagebox-v4/MB4-043/support01-timeline/results.json",
+              "sha256": "0b97b47ada7a7199c7aebd25b59175aa90ceb6f633e98d92938fa3e898599215"
+            },
+            {
+              "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/support01/checkout/.cache/messagebox-v4/MB4-043/support01-timeline/stdout.log",
+              "sha256": "18fd71588bfe16c784c44d33df61f98e6496d1a2d4f9d4c0210aa71389deb709"
+            },
+            {
+              "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/support01/checkout/.cache/messagebox-v4/MB4-043/support01-timeline/stderr.log",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/support01/checkout/.cache/messagebox-v4/MB4-043/support01-timeline/selection.stderr.log",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ]
+        }
+      },
+      "postgresVersion": "18.6 (Debian 18.6-1.pgdg13+2)",
+      "migrationCount": 108,
+      "migrationLedger": {
+        "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/support01/migration-ledger.log",
+        "sha256": "2fff7eca3dc3ef11c255b89e327c1951d07533be4774136c6d2dd744704680f1"
+      },
+      "compiledSources": {
+        "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/support01/compiled.sha256",
+        "sha256": "d52a1c590bcf5f2a07ff36b665c1950232fe28caba5ab0880683ea7b6f321b6b"
+      },
+      "topology": {
+        "PostgreSQL": "none/0"
+      },
+      "diagnosis": {
+        "send": "Historical child requires 060_001 and imports a prior scoped admission absent in the snapshot.",
+        "recovery": "Historical worker uses the earlier outgoing admission chain.",
+        "inbound": "Standard Vitest collection refused the selected source fixture with SyntaxError.",
+        "timeline": "Historical history closure refused batch 052_003."
+      }
+    },
+    {
+      "profile": "edges",
+      "runId": "edges01",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -C prog SHELL=/bin/sh -f .cache/messagebox-v4/MB4-043/dr0809-20261212/acceptance.mk verify PROFILE=edges RUN_ID=edges01'",
+      "exitCode": 2,
+      "stepExitCodes": {
+        "checkout-head": 0,
+        "checkout-branch": 0,
+        "snapshot": 0,
+        "source-before": 0,
+        "dependencies": 0,
+        "tools-pin": 0,
+        "fixture-pin": 0,
+        "db-pin": 0,
+        "db-up": 0,
+        "db-topology": 0,
+        "postgres-version": 0,
+        "bootstrap": 0,
+        "bootstrap-schemas": 0,
+        "migrate": 0,
+        "migration-ledger": 0,
+        "build": 0,
+        "api-up": 0,
+        "api-topology": 0,
+        "edges": 2,
+        "creation": 0,
+        "source-after": 0,
+        "teardown": 0
+      },
+      "stepCommands": {
+        "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/edges01/commands.jsonl",
+        "sha256": "726b33d00ff9924aff1bb755b2fac4285128bee01a0767e7d9d8ad1ff67b7d33"
+      },
+      "sourceManifest": {
+        "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/edges01/source.sha256",
+        "sha256": "c57d88923400ed0395b381883692c3214e7c11a13497d040efd76d82e4c8c814"
+      },
+      "ownedDockerResourcesRemaining": 0,
+      "testRuns": {
+        "edges": {
+          "status": "FAIL",
+          "file": "apps/api/test/integration/mb4043-command-followup.spec.ts",
+          "specSha256": "9a08c6bf25c61daadf832dbd6877cc5be95202f90289b773522b08092aee0d1a",
+          "selectedCases": 2,
+          "executedCases": 2,
+          "passedCases": 0,
+          "failedCases": 2,
+          "skippedCases": 0,
+          "rawChildExitCode": 1,
+          "reason": "Nonzero, incomplete, skipped or inconsistent execution",
+          "artifacts": [
+            {
+              "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/edges01/checkout/.cache/messagebox-v4/MB4-043/edges01-edges/selection.json",
+              "sha256": "7ee3253f33eaf7f25a991d0c0eccf192b36a16efda102047747b29e511a58316"
+            },
+            {
+              "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/edges01/checkout/.cache/messagebox-v4/MB4-043/edges01-edges/summary.json",
+              "sha256": "0b278c6ab6ac4b6966f2df67ea45f850f3a36d66d627ec952b08c0f3504eadb2"
+            },
+            {
+              "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/edges01/checkout/.cache/messagebox-v4/MB4-043/edges01-edges/results.json",
+              "sha256": "06a22ba545e750682790110313e5797010902fe5cac6cd9be617c1d80b69317b"
+            },
+            {
+              "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/edges01/checkout/.cache/messagebox-v4/MB4-043/edges01-edges/stdout.log",
+              "sha256": "28ba9d6c45472c42433eac4670a94671abfec7360c9a0e7f926014cd822b31f1"
+            },
+            {
+              "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/edges01/checkout/.cache/messagebox-v4/MB4-043/edges01-edges/stderr.log",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/edges01/checkout/.cache/messagebox-v4/MB4-043/edges01-edges/selection.stderr.log",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ]
+        },
+        "creation": {
+          "status": "PASS",
+          "file": "apps/api/test/integration/provider-inbound-creation-order.spec.ts",
+          "specSha256": "6fed9fdd143116e04549046671347030cb1e576328dee254378fc48a099884ac",
+          "selectedCases": 3,
+          "executedCases": 3,
+          "passedCases": 3,
+          "failedCases": 0,
+          "skippedCases": 0,
+          "rawChildExitCode": 0,
+          "reason": "",
+          "artifacts": [
+            {
+              "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/edges01/checkout/.cache/messagebox-v4/MB4-043/edges01-creation/selection.json",
+              "sha256": "ad7db5e6dfeb9bd9cdaff9cd5aab04f8392022a449891d30b350afe400374b0b"
+            },
+            {
+              "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/edges01/checkout/.cache/messagebox-v4/MB4-043/edges01-creation/summary.json",
+              "sha256": "f2c73d20185ee018f0e8ea544f7796e155d6ea4052f15c551a95e753964efd87"
+            },
+            {
+              "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/edges01/checkout/.cache/messagebox-v4/MB4-043/edges01-creation/results.json",
+              "sha256": "c5784f5f26f544a724ff4eda8580d7a354ad5c4cca1f85dd55089779d9ca77c7"
+            },
+            {
+              "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/edges01/checkout/.cache/messagebox-v4/MB4-043/edges01-creation/stdout.log",
+              "sha256": "41d2c29595db4bd15cbfee409f72db0023707159dad2c98e746ef221dae627fe"
+            },
+            {
+              "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/edges01/checkout/.cache/messagebox-v4/MB4-043/edges01-creation/stderr.log",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/edges01/checkout/.cache/messagebox-v4/MB4-043/edges01-creation/selection.stderr.log",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ]
+        }
+      },
+      "postgresVersion": "18.6 (Debian 18.6-1.pgdg13+2)",
+      "migrationCount": 108,
+      "migrationLedger": {
+        "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/edges01/migration-ledger.log",
+        "sha256": "2fff7eca3dc3ef11c255b89e327c1951d07533be4774136c6d2dd744704680f1"
+      },
+      "compiledSources": {
+        "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/edges01/compiled.sha256",
+        "sha256": "d52a1c590bcf5f2a07ff36b665c1950232fe28caba5ab0880683ea7b6f321b6b"
+      },
+      "topology": {
+        "PostgreSQL": "none/0",
+        "api": "database loopback namespace, zero published ports"
+      },
+      "diagnosis": "Timeline required the earliest fact on the first page. The unfenced worker held the stock purge preview lock."
+    },
+    {
+      "profile": "edges",
+      "runId": "edges02",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -C prog SHELL=/bin/sh -f .cache/messagebox-v4/MB4-043/dr0809-20261212/acceptance.mk verify PROFILE=edges RUN_ID=edges02'",
+      "exitCode": 2,
+      "stepExitCodes": {
+        "checkout-head": 0,
+        "checkout-branch": 0,
+        "snapshot": 0,
+        "source-before": 0,
+        "dependencies": 0,
+        "tools-pin": 0,
+        "fixture-pin": 0,
+        "db-pin": 0,
+        "db-up": 0,
+        "db-topology": 0,
+        "postgres-version": 0,
+        "bootstrap": 0,
+        "bootstrap-schemas": 0,
+        "migrate": 0,
+        "migration-ledger": 0,
+        "build": 0,
+        "api-up": 0,
+        "api-topology": 0,
+        "edges": 2,
+        "creation": 0,
+        "source-after": 0,
+        "teardown": 0
+      },
+      "stepCommands": {
+        "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/edges02/commands.jsonl",
+        "sha256": "86ea2dd465d07280fe0b388d3a3065766f44e98060488b0fba76dd44eaa94ad1"
+      },
+      "sourceManifest": {
+        "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/edges02/source.sha256",
+        "sha256": "c57d88923400ed0395b381883692c3214e7c11a13497d040efd76d82e4c8c814"
+      },
+      "ownedDockerResourcesRemaining": 0,
+      "testRuns": {
+        "edges": {
+          "status": "FAIL",
+          "file": "apps/api/test/integration/mb4043-command-followup.spec.ts",
+          "specSha256": "187e32e5a3528b292e1d5e29163b65d6017d0520110bfe127699afb7782c5e4b",
+          "selectedCases": 2,
+          "executedCases": 2,
+          "passedCases": 1,
+          "failedCases": 1,
+          "skippedCases": 0,
+          "rawChildExitCode": 1,
+          "reason": "Nonzero, incomplete, skipped or inconsistent execution",
+          "artifacts": [
+            {
+              "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/edges02/checkout/.cache/messagebox-v4/MB4-043/edges02-edges/selection.json",
+              "sha256": "971fb80eaa587bdcdda4fb7d948e317c16c7c3641fc2e816c8ee829ee62f8c2d"
+            },
+            {
+              "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/edges02/checkout/.cache/messagebox-v4/MB4-043/edges02-edges/summary.json",
+              "sha256": "b32e850b2ef90675413fd375831ebd6f6b360e21b4ce6f5443088aecf30159f4"
+            },
+            {
+              "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/edges02/checkout/.cache/messagebox-v4/MB4-043/edges02-edges/results.json",
+              "sha256": "c5988fd3d99f675c984758f98ea0e728010dafc00f37724648fbe77685549b5b"
+            },
+            {
+              "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/edges02/checkout/.cache/messagebox-v4/MB4-043/edges02-edges/stdout.log",
+              "sha256": "3d6d7bbb70fca6e2ca447bbafcb35772440284cffbe5c5f107d316db6739bc8b"
+            },
+            {
+              "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/edges02/checkout/.cache/messagebox-v4/MB4-043/edges02-edges/stderr.log",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/edges02/checkout/.cache/messagebox-v4/MB4-043/edges02-edges/selection.stderr.log",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ]
+        },
+        "creation": {
+          "status": "PASS",
+          "file": "apps/api/test/integration/provider-inbound-creation-order.spec.ts",
+          "specSha256": "6fed9fdd143116e04549046671347030cb1e576328dee254378fc48a099884ac",
+          "selectedCases": 3,
+          "executedCases": 3,
+          "passedCases": 3,
+          "failedCases": 0,
+          "skippedCases": 0,
+          "rawChildExitCode": 0,
+          "reason": "",
+          "artifacts": [
+            {
+              "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/edges02/checkout/.cache/messagebox-v4/MB4-043/edges02-creation/selection.json",
+              "sha256": "ad7db5e6dfeb9bd9cdaff9cd5aab04f8392022a449891d30b350afe400374b0b"
+            },
+            {
+              "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/edges02/checkout/.cache/messagebox-v4/MB4-043/edges02-creation/summary.json",
+              "sha256": "e0c8fc9e4896faa4f1969645b1ebdbf6ca958b060ad14a1bfdf9384f9fcf148b"
+            },
+            {
+              "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/edges02/checkout/.cache/messagebox-v4/MB4-043/edges02-creation/results.json",
+              "sha256": "bedde46485ef8214b7a86c3e4fd94b20cfb4c9586a6e8dfa8cff6b11a76ade6c"
+            },
+            {
+              "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/edges02/checkout/.cache/messagebox-v4/MB4-043/edges02-creation/stdout.log",
+              "sha256": "a40bc70aeceaedd4d281969cebe19632947e4afab19f7cc193e1e0d7b0b184d7"
+            },
+            {
+              "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/edges02/checkout/.cache/messagebox-v4/MB4-043/edges02-creation/stderr.log",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/edges02/checkout/.cache/messagebox-v4/MB4-043/edges02-creation/selection.stderr.log",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ]
+        }
+      },
+      "postgresVersion": "18.6 (Debian 18.6-1.pgdg13+2)",
+      "migrationCount": 108,
+      "migrationLedger": {
+        "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/edges02/migration-ledger.log",
+        "sha256": "2fff7eca3dc3ef11c255b89e327c1951d07533be4774136c6d2dd744704680f1"
+      },
+      "compiledSources": {
+        "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/edges02/compiled.sha256",
+        "sha256": "d52a1c590bcf5f2a07ff36b665c1950232fe28caba5ab0880683ea7b6f321b6b"
+      },
+      "topology": {
+        "PostgreSQL": "none/0",
+        "api": "database loopback namespace, zero published ports"
+      },
+      "diagnosis": "Send/retry and creation guard passed. Timeline exceeded the default 5-second fixture timeout."
+    }
+  ],
+  "quality": {
+    "status": "PASS",
+    "log": {
+      "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/quality01/check.log",
+      "sha256": "3d12c5821010d58cdcece04a86fbc3a02601f2e1a8a2556b36346601154c54c3"
+    }
+  },
+  "DR-08": {
+    "status": "PASS_STOCK_PURGE_AND_KEY_READBACK",
+    "current": [
+      {
+        "test": "DR-08 purge failure at COMMIT restores history, command journal, and private upload",
+        "fault": {
+          "status": 409,
+          "code": "COMMAND_OUTCOME_UNKNOWN",
+          "deferredTriggerReached": true
+        },
+        "unchanged": true,
+        "uploadKept": true,
+        "lookup": "RESOURCE_UNAVAILABLE"
+      },
+      {
+        "test": "DR-08 purge returns NOWAIT busy before commit and rejects the stale preview after commit",
+        "gate": 524,
+        "leader": 525,
+        "busy": "TRANSACTION_BUSY",
+        "stale": "VERSION_CONFLICT",
+        "outcome": {
+          "applied_subject_version": 1,
+          "applied_dialog_generation": 8,
+          "send_reconciliation_required": false,
+          "operation": "purge",
+          "cleanup": "not_required"
+        }
+      },
+      {
+        "test": "DR-08 stock purge keeps its original outcome, fenced history, other subjects and retryable private cleanup",
+        "saved": {
+          "outcome": {
+            "applied_subject_version": 1,
+            "applied_dialog_generation": 8,
+            "send_reconciliation_required": false,
+            "operation": "purge",
+            "cleanup": "pending"
+          },
+          "current": {
+            "archived": true,
+            "subject_version": 1,
+            "dialog_generation": 8
+          }
+        },
+        "readback": {
+          "outcome": {
+            "applied_subject_version": 1,
+            "applied_dialog_generation": 8,
+            "send_reconciliation_required": false,
+            "operation": "purge",
+            "cleanup": "pending"
+          },
+          "current": {
+            "archived": false,
+            "subject_version": 2,
+            "dialog_generation": 9
+          }
+        },
+        "purged": {
+          "messages": 0,
+          "contacts": 1,
+          "boundaries": 1,
+          "tombstones": 2,
+          "commands": 1
+        },
+        "oldUploadStatus": 404,
+        "cleanup": {
+          "failed": {
+            "exit": 1,
+            "body": {
+              "code": "DEPENDENCY_UNAVAILABLE"
+            }
+          },
+          "retried": {
+            "exit": 0,
+            "body": {
+              "result": 1
+            }
+          },
+          "again": 0
+        },
+        "preserved": [
+          "bound neighbor",
+          "tenant B file and messages"
+        ]
+      }
+    ],
+    "browser": {
+      "source": "accepted receipts, artifact hashes reproduced",
+      "MB4-072": {
+        "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-072-orca-20261211-9ab1a9f968de.json",
+        "sha256": "9ab1a9f968de29a6901950eca84ee844c428d6f24bc6b2df052b4a03310760b4"
+      },
+      "MB4-072Cases": {
+        "D1": {
+          "status": "PASS",
+          "observed": "Отдельные подтверждения archive/purge показывают три канала. Архив сохраняет историю, purge очищает; контакт сохранён, resume открывает поколение 9."
+        },
+        "D2": {
+          "status": "PASS",
+          "observed": "Кабинет потерял ответ на принятый сервером POST и показал неизвестный исход. Явное чтение с исходным ключом вернуло сохранённый purge одним GET."
+        },
+        "D3": {
+          "status": "PASS",
+          "observed": "HTTP 409 и 200; два явных подтверждения, разные версии и ключи."
+        },
+        "R2": {
+          "status": "PASS",
+          "observed": "Архивирование поколения 8 подтверждено при открытом поколении 9. Ответ HTTP 200, доставленный после отзыва, остался скрыт."
+        },
+        "A1": {
+          "status": "PASS",
+          "observed": "Менеджеру недоступно удаление, чужой tenant не раскрывается по прямой ссылке."
+        }
+      },
+      "MB4-073": {
+        "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-073-orca-20261212-6277d4aa3c96.json",
+        "sha256": "6277d4aa3c962e48af12e431b39763809a792f781bcbc3c41310f567fa5e5f76"
+      },
+      "MB4-073Acceptance": {
+        "forTask": "MB4-077",
+        "auditId": "UI-031",
+        "acceptedPart": "Подтверждённые Telegram start/end видны в общей ленте разрешённого диалога штатного кабинета.",
+        "checks": [
+          "include_calls=1 подтверждён для головы, курсора и фильтра",
+          "Серверный курсор переносится точно, смешанные строки упорядочены без дублей",
+          "Переключение мессенджера, переход между диалогами, чужой tenant, logout, assignment и поколение проверены",
+          "Ровно один видимый входящий ID совпал в POST, ответе и PostgreSQL. Сервисные события, исходящее и сообщение вне сессии исключены",
+          "Опору прокрутки проверили в Chromium при подгрузке предыдущей страницы"
+        ],
+        "handoffBoundary": "Доступность управления звонками и штатный WSS остаются в области MB4-077."
+      },
+      "artifacts": [
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-072/outcome-readback-20261211/rbweb3/browser/vitest.json",
+          "sha256": "704218cd1408e707d818a0f5e2aa943d18d4dcb35021817c6d181e9821a845da",
+          "expectedSha256": "704218cd1408e707d818a0f5e2aa943d18d4dcb35021817c6d181e9821a845da",
+          "state": "matched"
+        },
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-072/outcome-readback-20261211/rbweb3/browser/cases.json",
+          "sha256": "fa0dcd41f5dccf1c5920513e226ed75ab91bf1f76ac435c76a5a367fca9c07c6",
+          "expectedSha256": "fa0dcd41f5dccf1c5920513e226ed75ab91bf1f76ac435c76a5a367fca9c07c6",
+          "state": "matched"
+        },
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-072/outcome-readback-20261211/rbweb3/browser/runtime.json",
+          "sha256": "8dbab88a9dddaa7dfce47357d50c45bdce5d2df2ce7501d4223303c7220a6889",
+          "expectedSha256": "8dbab88a9dddaa7dfce47357d50c45bdce5d2df2ce7501d4223303c7220a6889",
+          "state": "matched"
+        },
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-072/outcome-readback-20261211/rbweb3/step-exits.tsv",
+          "sha256": "286df0d17451f870a28c2526873637307ed3c3a4905bb43d619d0f5afcb974bf",
+          "expectedSha256": "286df0d17451f870a28c2526873637307ed3c3a4905bb43d619d0f5afcb974bf",
+          "state": "matched"
+        },
+        {
+          "path": "/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-073/stock03/browser/cases.json",
+          "sha256": "fc9a26af8c10bbfc19de7ff59c104a5a9e01f1c13025d50f800d6e930d46d0af",
+          "expectedSha256": "fc9a26af8c10bbfc19de7ff59c104a5a9e01f1c13025d50f800d6e930d46d0af",
+          "state": "matched"
+        }
+      ]
+    },
+    "providerAndWorkerInputs": [
+      {
+        "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-107-orca-20261203-022824.json",
+        "sha256": "51d614d570970d248f5e2887a1ddf1e24fb7384c25eddbf5669fa450ff5be95b"
+      },
+      {
+        "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-127-run_5df35875a275-b60b1b79.json",
+        "sha256": "3a8e94ba9da945013d9d5587e68742fbcab6e6b9114fac6560c6800650de2dc4"
+      },
+      {
+        "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-050-orca-20261212-ab65354c81ae.json",
+        "sha256": "ab65354c81aeb1fbb451a749d1140dc843d84c1242d0a94c4b47a7e9d97d6595"
+      },
+      {
+        "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-051-orca-20261212-d8acf66271b1.json",
+        "sha256": "d8acf66271b1f5746fd0cda17553dee81d49d0887602ff3844dbf88d3fff03ec"
+      },
+      {
+        "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-041-synthetic-closeout-20261128.json",
+        "sha256": "c7b0735516af751e699fc6414ec6fffb83459604999160ab190632b6a248a198"
+      },
+      {
+        "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-047-owner-synthetic-closeout-20261202.json",
+        "sha256": "48345ba3920ed560762284393771a013105fa193b8106947f364852c5cc87fb1"
+      }
+    ],
+    "currentEdges": [
+      {
+        "test": "DR-08 and DR-09 purge suppresses the original Send replay and a retry without a new dispatch intent",
+        "before": {
+          "messages": "3",
+          "outgoing_outbox": "1",
+          "dialog_commands": "1",
+          "change_intents": "1",
+          "send_attempts": "1"
+        },
+        "after": {
+          "messages": "0",
+          "outgoing_outbox": "0",
+          "dialog_commands": "2",
+          "change_intents": "2",
+          "send_attempts": "0"
+        },
+        "appliedGeneration": 8,
+        "purgeDispositions": [
+          {
+            "disposition": "unsent"
+          }
+        ],
+        "workerSchedule": "synthetic queued request deferred before discovery",
+        "sameSendReplayBeforePurge": 202,
+        "replayAfterPurge": {
+          "status": 404,
+          "code": "RESOURCE_UNAVAILABLE"
+        },
+        "retryAfterPurge": {
+          "status": 404,
+          "code": "RESOURCE_UNAVAILABLE"
+        }
+      }
+    ],
+    "live": "deferred_to_owner"
+  },
+  "DR-09": {
+    "status": "BLOCKED",
+    "priorV3PublishedReceipt": {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-043-dr09-paired-races-20261130.json",
+      "sha256": "d93f3ff73ffd17930d441d319b5a53fe45d32ece98a1e1b1f818602093f303f6"
+    },
+    "priorV3Reference": "c5148946340d06c9549ea3a539daab723c88fad5",
+    "priorV4MigrationBatch": "052_001",
+    "missingExactPairArtifacts": [
+      {
+        "path": "prog/.cache/messagebox-v4/MB4-043/dr09-comparable-v3-v4-races-20261130/report.md",
+        "expectedSha256": "043f7e4d73bc976cae466dd10ee6883bab951a35a73f877b1b13e1a3a0d98538",
+        "state": "absent"
+      },
+      {
+        "path": "prog/.cache/messagebox-v4/MB4-043/dr09-comparable-v3-v4-races-20261130/compare-published/comparison.json",
+        "expectedSha256": "d031527bbd0365d067bcf3362246f1c0629f7f027aa81aab41331addbd9350be",
+        "state": "absent"
+      },
+      {
+        "path": "prog/.cache/messagebox-v4/MB4-043/dr09-comparable-v3-v4-races-20261130/v3-published/stdout",
+        "expectedSha256": "21e3436d9bb662960051d7403f19cd22756d318906682730353bc9743c03c7e4",
+        "state": "absent"
+      },
+      {
+        "path": "prog/.cache/messagebox-v4/MB4-043/dr09-comparable-v3-v4-races-20261130/compare-published/v4-inputs.sha256",
+        "expectedSha256": "066c9cde99bc8564c1e333fad304de6ee0c0c4252c6a7dfe01f438569377364c",
+        "state": "absent"
+      }
+    ],
+    "v4CurrentPairedSchedules": [
+      {
+        "case": "b-claim-a0",
+        "title": "DR-02 A claim/claim versus tenant B, reversed=false",
+        "v4Barrier": {
+          "gate": {
+            "pid": 658
+          },
+          "waitingCommit": 445,
+          "holder": {
+            "pid": 445,
+            "mode": "ExclusiveLock"
+          },
+          "attempt": {
+            "backend": 643,
+            "first": 1978242,
+            "second": 1868402630,
+            "acquired": false
+          },
+          "rank": 30
+        },
+        "v4SubjectCounters": [
+          1,
+          0,
+          7
+        ],
+        "v4Messages": 1,
+        "v4Outbox": 0,
+        "v4MessageReads": 0,
+        "v4ReplayHttp": 200,
+        "v4Loser": "VERSION_CONFLICT",
+        "v4Foreign": "RESOURCE_UNAVAILABLE",
+        "v4OldAuthorAndHistoryKept": true,
+        "v4ActiveOwners": 1
+      },
+      {
+        "case": "b-claim-a1",
+        "title": "DR-02 A claim/claim versus tenant B, reversed=true",
+        "v4Barrier": {
+          "gate": {
+            "pid": 687
+          },
+          "waitingCommit": 643,
+          "holder": {
+            "pid": 643,
+            "mode": "ExclusiveLock"
+          },
+          "attempt": {
+            "backend": 445,
+            "first": 1985805,
+            "second": 1427409827,
+            "acquired": false
+          },
+          "rank": 30
+        },
+        "v4SubjectCounters": [
+          1,
+          0,
+          7
+        ],
+        "v4Messages": 1,
+        "v4Outbox": 0,
+        "v4MessageReads": 0,
+        "v4ReplayHttp": 200,
+        "v4Loser": "VERSION_CONFLICT",
+        "v4Foreign": "RESOURCE_UNAVAILABLE",
+        "v4OldAuthorAndHistoryKept": true,
+        "v4ActiveOwners": 1
+      },
+      {
+        "case": "b-claim-b0",
+        "title": "DR-02 B claim/claim versus tenant A, reversed=false",
+        "v4Barrier": {
+          "gate": {
+            "pid": 710
+          },
+          "waitingCommit": 445,
+          "holder": {
+            "pid": 445,
+            "mode": "ExclusiveLock"
+          },
+          "attempt": {
+            "backend": 643,
+            "first": 2002666,
+            "second": -1743268704,
+            "acquired": false
+          },
+          "rank": 30
+        },
+        "v4SubjectCounters": [
+          1,
+          0,
+          7
+        ],
+        "v4Messages": 1,
+        "v4Outbox": 0,
+        "v4MessageReads": 0,
+        "v4ReplayHttp": 200,
+        "v4Loser": "VERSION_CONFLICT",
+        "v4Foreign": "RESOURCE_UNAVAILABLE",
+        "v4OldAuthorAndHistoryKept": true,
+        "v4ActiveOwners": 1
+      },
+      {
+        "case": "b-claim-b1",
+        "title": "DR-02 B claim/claim versus tenant A, reversed=true",
+        "v4Barrier": {
+          "gate": {
+            "pid": 733
+          },
+          "waitingCommit": 643,
+          "holder": {
+            "pid": 643,
+            "mode": "ExclusiveLock"
+          },
+          "attempt": {
+            "backend": 445,
+            "first": 2003078,
+            "second": -100712223,
+            "acquired": false
+          },
+          "rank": 30
+        },
+        "v4SubjectCounters": [
+          1,
+          0,
+          7
+        ],
+        "v4Messages": 1,
+        "v4Outbox": 0,
+        "v4MessageReads": 0,
+        "v4ReplayHttp": 200,
+        "v4Loser": "VERSION_CONFLICT",
+        "v4Foreign": "RESOURCE_UNAVAILABLE",
+        "v4OldAuthorAndHistoryKept": true,
+        "v4ActiveOwners": 1
+      },
+      {
+        "case": "b-bind-0",
+        "title": "DR-04 races existing/new bind, new first=false",
+        "v4Barrier": {
+          "gate": {
+            "pid": 755
+          },
+          "waitingCommit": 445,
+          "holder": {
+            "pid": 445,
+            "mode": "ExclusiveLock"
+          },
+          "attempt": {
+            "backend": 643,
+            "first": 1984265,
+            "second": -726245904,
+            "acquired": false
+          },
+          "rank": 30
+        },
+        "v4SubjectCounters": [
+          1,
+          1,
+          8
+        ],
+        "v4Messages": 1,
+        "v4Outbox": 0,
+        "v4MessageReads": 0,
+        "v4ReplayHttp": 200,
+        "v4Loser": "VERSION_CONFLICT",
+        "v4MessageMovedUnchanged": true,
+        "v4Target": "existing"
+      },
+      {
+        "case": "b-bind-1",
+        "title": "DR-04 races existing/new bind, new first=true",
+        "v4Barrier": {
+          "gate": {
+            "pid": 763
+          },
+          "waitingCommit": 643,
+          "holder": {
+            "pid": 643,
+            "mode": "ExclusiveLock"
+          },
+          "attempt": {
+            "backend": 445,
+            "first": 2008485,
+            "second": -1846447218,
+            "acquired": false
+          },
+          "rank": 30
+        },
+        "v4SubjectCounters": [
+          1,
+          1,
+          1
+        ],
+        "v4Messages": 1,
+        "v4Outbox": 0,
+        "v4MessageReads": 0,
+        "v4ReplayHttp": 200,
+        "v4Loser": "VERSION_CONFLICT",
+        "v4MessageMovedUnchanged": true,
+        "v4Target": "new"
+      },
+      {
+        "case": "b-transfer-0",
+        "title": "DR-03/07 races transfer with exact read, transfer first=false",
+        "v4Barrier": {
+          "gate": {
+            "pid": 778
+          },
+          "waitingCommit": 445,
+          "holder": {
+            "pid": 445,
+            "mode": "ExclusiveLock"
+          },
+          "attempt": {
+            "backend": 643,
+            "first": 1987781,
+            "second": 1461969556,
+            "acquired": false
+          },
+          "rank": 30
+        },
+        "v4SubjectCounters": [
+          1,
+          1,
+          7
+        ],
+        "v4Messages": 1,
+        "v4Outbox": 0,
+        "v4MessageReads": 1,
+        "v4Transfer": "access_revoked",
+        "v4LateRead": "RESOURCE_UNAVAILABLE",
+        "v4ExactRead": 200,
+        "v4NewGroupHistory": 0
+      },
+      {
+        "case": "b-transfer-1",
+        "title": "DR-03/07 races transfer with exact read, transfer first=true",
+        "v4Barrier": {
+          "gate": {
+            "pid": 807
+          },
+          "waitingCommit": 643,
+          "holder": {
+            "pid": 643,
+            "mode": "ExclusiveLock"
+          },
+          "attempt": {
+            "backend": 445,
+            "first": 1994386,
+            "second": -1575104036,
+            "acquired": false
+          },
+          "rank": 30
+        },
+        "v4SubjectCounters": [
+          1,
+          1,
+          7
+        ],
+        "v4Messages": 1,
+        "v4Outbox": 0,
+        "v4MessageReads": 0,
+        "v4Transfer": "access_revoked",
+        "v4LateRead": "RESOURCE_UNAVAILABLE",
+        "v4ExactRead": 404,
+        "v4NewGroupHistory": 0
+      },
+      {
+        "case": "b-archive-0",
+        "title": "DR-08 archives and resumes with generation fence in tenant B=false",
+        "v4Barrier": {
+          "gate": {
+            "pid": 829
+          },
+          "waitingCommit": 445,
+          "holder": {
+            "pid": 445,
+            "mode": "ExclusiveLock"
+          },
+          "attempt": {
+            "backend": 643,
+            "first": 2003948,
+            "second": 2029842867,
+            "acquired": false
+          },
+          "rank": 30
+        },
+        "v4SubjectCounters": [
+          2,
+          0,
+          9
+        ],
+        "v4Messages": 1,
+        "v4Outbox": 0,
+        "v4MessageReads": 0,
+        "v4Generations": [
+          7,
+          8,
+          9
+        ],
+        "v4Busy": "TRANSACTION_BUSY",
+        "v4Stale": "VERSION_CONFLICT",
+        "v4OldRead": [
+          "OWNERSHIP_CHANGED",
+          "GENERATION_CONFLICT"
+        ],
+        "v4ReplayAppliedGeneration": 8,
+        "v4ReplayCurrentGeneration": 9
+      },
+      {
+        "case": "b-archive-1",
+        "title": "DR-08 archives and resumes with generation fence in tenant B=true",
+        "v4Barrier": {
+          "gate": {
+            "pid": 852
+          },
+          "waitingCommit": 643,
+          "holder": {
+            "pid": 643,
+            "mode": "ExclusiveLock"
+          },
+          "attempt": {
+            "backend": 445,
+            "first": 2012048,
+            "second": 1996068681,
+            "acquired": false
+          },
+          "rank": 30
+        },
+        "v4SubjectCounters": [
+          2,
+          0,
+          9
+        ],
+        "v4Messages": 1,
+        "v4Outbox": 0,
+        "v4MessageReads": 0,
+        "v4Generations": [
+          7,
+          8,
+          9
+        ],
+        "v4Busy": "TRANSACTION_BUSY",
+        "v4Stale": "VERSION_CONFLICT",
+        "v4OldRead": [
+          "OWNERSHIP_CHANGED",
+          "GENERATION_CONFLICT"
+        ],
+        "v4ReplayAppliedGeneration": 8,
+        "v4ReplayCurrentGeneration": 9
+      }
+    ],
+    "currentEdges": [
+      {
+        "test": "DR-09 Timeline locates the historical start before and after archive and resume",
+        "v4Initial": {
+          "headHasOriginalStart": false,
+          "headKinds": [
+            "message"
+          ],
+          "combinedKinds": [
+            "session_started",
+            "message"
+          ],
+          "hasOlder": true
+        },
+        "v4AfterArchiveAndResume": {
+          "headHasOriginalStart": false,
+          "headKinds": [
+            "message",
+            "session_ended",
+            "session_started"
+          ],
+          "combinedKinds": [
+            "session_started",
+            "message",
+            "session_ended",
+            "session_started"
+          ],
+          "hasOlder": true
+        },
+        "historicalOnlyMessageHidden": true
+      },
+      {
+        "test": "DR-08 and DR-09 purge suppresses the original Send replay and a retry without a new dispatch intent",
+        "before": {
+          "messages": "3",
+          "outgoing_outbox": "1",
+          "dialog_commands": "1",
+          "change_intents": "1",
+          "send_attempts": "1"
+        },
+        "after": {
+          "messages": "0",
+          "outgoing_outbox": "0",
+          "dialog_commands": "2",
+          "change_intents": "2",
+          "send_attempts": "0"
+        },
+        "appliedGeneration": 8,
+        "purgeDispositions": [
+          {
+            "disposition": "unsent"
+          }
+        ],
+        "workerSchedule": "synthetic queued request deferred before discovery",
+        "sameSendReplayBeforePurge": 202,
+        "replayAfterPurge": {
+          "status": 404,
+          "code": "RESOURCE_UNAVAILABLE"
+        },
+        "retryAfterPurge": {
+          "status": 404,
+          "code": "RESOURCE_UNAVAILABLE"
+        }
+      }
+    ],
+    "approvedDecisions": [
+      {
+        "path": "prog/memory/plans/0067-messagebox-v4/decision-records/parity-decisions.md",
+        "sha256": "c85fb6bef15e108877e4064d01846e1378a76c50e6a590dfd90b10f0c88849a3"
+      },
+      {
+        "path": "prog/memory/plans/0067-messagebox-v4/decision-records/module-boundaries.md",
+        "sha256": "a9cd614c5e1c202e0a18007d8d760cbc5220fb3fd8ebde8b0a389f4fc63adc8d"
+      },
+      {
+        "path": "prog/memory/plans/0067-messagebox-v4/tasks/MB4-038.md",
+        "sha256": "11c3229c09547899f8b1e822e3e46df59924272ba31e0adb6a2ccb33636a4fc3"
+      },
+      {
+        "path": "prog/memory/decisions/0067-messagebox-outgoing-command-contract.md",
+        "sha256": "19448f231c3b04e3a71f66684fdc8231e05abe48c82fc506b261913738c214c4"
+      }
+    ],
+    "revokeLoginReceipt": {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-021-qa044-d12-revoke-login-20261127.json",
+      "sha256": "9d5d8a80f7c8df94916a92b3387e967e5b39dd79b3289cd6f153cd56c824a075"
+    },
+    "dispositions": [
+      {
+        "case": "claim/claim",
+        "v3": "Четыре сохранённых сравнения A/B в обеих очередностях: один активный владелец, история сохранялась.",
+        "v4": "Четыре текущих барьера T30; победитель получает 200, проигравший 409 VERSION_CONFLICT, чужой tenant 404, один ledger-effect.",
+        "basis": "D12 ACL-001/002/005; D13 W03",
+        "disposition": "invariant_reproduced",
+        "owner": "MB4-035"
+      },
+      {
+        "case": "transfer/exact read",
+        "v3": "Сохранённый итог: одна квитанция при read-first и ноль при transfer-first. Точные прежние коды в опубликованной сводке отсутствуют.",
+        "v4": "200 access_revoked для transfer, read-first 200 с одной квитанцией, transfer-first и поздний read 404 RESOURCE_UNAVAILABLE без выдачи старой истории новой группе.",
+        "basis": "D12 ACL-002/008; D13 §5 Exact read batch",
+        "disposition": "invariant_reproduced_exact_v3_codes_missing",
+        "owner": "MB4-039"
+      },
+      {
+        "case": "archive NOWAIT",
+        "v3": "В прежней паре конкурент ждал и получил 409 dialog_changed после commit.",
+        "v4": "В обеих очередностях 409 TRANSACTION_BUSY на T30 до commit, после commit 409 VERSION_CONFLICT на исходный fingerprint. Отдельная пара purge подтвердила ту же границу.",
+        "basis": "D12 ACL-011; D13 §4.2 и §5 Archive/purge",
+        "disposition": "current_contract_applies",
+        "owner": "MB4-042"
+      },
+      {
+        "case": "resume exact replay",
+        "v3": "Первый resume открывал поколение 9, точный повтор возвращал 409 dialog_changed.",
+        "v4": "Та же команда и actor+key возвращают 200 с исходом сохраняемой сессии, одно новое поколение 9 и один эффект resume.",
+        "basis": "D12 ACL-007; D13 W07",
+        "disposition": "current_contract_applies",
+        "owner": "MB4-035"
+      },
+      {
+        "case": "archive/purge outcome replay",
+        "v3": "Прежняя квитанция отмечает отличие проекции archive при повторе. Тело V3 и исход V3 purge по ключу отсутствуют.",
+        "v4": "Отдельно сохранён исход gen 8 и актуальная ACL-проекция gen 9. GET с исходным ключом не повторяет команду и закрыт для другого actor/tenant.",
+        "basis": "D13 W02/W07; принятый контракт MB4-107 → MB4-072",
+        "disposition": "current_contract_applies_exact_v3_projection_missing",
+        "owner": "MB4-042/107"
+      },
+      {
+        "case": "stale read and revoked login",
+        "v3": "Закреплённая приёмка MB4-021 подтвердила 403 csrf_invalid в обеих версиях для отдельного QA-044 revoke-login. Сырые коды старых DR-09 archive/read при старой сессии или поколении отсутствуют.",
+        "v4": "Старый session даёт 409 OWNERSHIP_CHANGED, текущий session со старым gen даёт 409 GENERATION_CONFLICT. После потери current group другой сценарий даёт 404 RESOURCE_UNAVAILABLE.",
+        "basis": "D12 ACL-002, QA-044/revoke-login от 26.11; D13 §5 Exact read batch",
+        "disposition": "separate_contract_prior_pair_pass_exact_archive_read_codes_missing",
+        "owner": "MB4-026/039"
+      },
+      {
+        "case": "bind existing/new",
+        "v3": "В сохранённых парах автор, маршрут и история сохранены. Зафиксировано отличие счётчиков target, исходные значения в сводке не приведены.",
+        "v4": "Existing target version/assignment/generation 1/1/8, new 1/1/1. Ровно одна привязка. Соперник 409 VERSION_CONFLICT, повтор 200, сообщение переносится без изменения.",
+        "basis": "D12 ACL-009/010; D13 W09",
+        "disposition": "exact_v3_counters_and_parity_decision_required",
+        "owner": "MB4-037"
+      },
+      {
+        "case": "Timeline initial vs older",
+        "v3": "В прежнем сравнении первоначальный session_started приходил через older.",
+        "v4": "В прежнем V4 052_001 отмечена первая страница. В текущем случае 052_003 старый session_started приходит через older и после resume. Объединённая история содержит четыре упорядоченных факта без повторов.",
+        "basis": "MB4-038 стыкует два потока в общем порядке с самостоятельными пределами; D12 ACL-002 и PAR-011 требуют доступности полной разрешённой истории",
+        "disposition": "current_projection_contract_applies_exact_same_fixture_missing",
+        "owner": "MB4-038/073"
+      },
+      {
+        "case": "Send with consent / transfer",
+        "v3": "Совместного прогона того же режима Send и старого account consent после bind/transfer в сохранённой паре нет.",
+        "v4": "Текущий Send/повтор, старый retry после purge и V4 browser-ветка согласия после transfer зафиксированы отдельно. Равный Send/transfer или bind/ingress график V3/V4 отсутствует.",
+        "basis": "D12 ACL-004/008/009; D13 W04/W05/W07",
+        "disposition": "paired_runtime_missing",
+        "owner": "MB4-040/048"
+      },
+      {
+        "case": "ingress / retry with process restart",
+        "v3": "Для этих порядков нет исходного совпадающего корпуса событий, provider attempts и ACK.",
+        "v4": "MB4-127 подтверждала безопасное восстановление Telegram после purge. MB4-050/051 фиксируют текущий вход событий. Прежняя MB4-041/047 подтверждала отдельный retry/reconciliation. Текущий post-purge retry не создаёт эффекта.",
+        "basis": "D13 W06/W08/W10; MB4-125 ведёт доказуемый порядок создания MAX/WhatsApp",
+        "disposition": "paired_runtime_missing",
+        "owner": "MB4-041/047/048; MB4-125 отдельно"
+      }
+    ],
+    "blocker": "Pinned V3 input and raw receipts for the same paired schedules are absent. Exact bind counters and legacy read/replay reason differences have no explicit disposition, and joined Send/ingress/retry has no paired V3 fixture."
+  },
+  "runnerInputs": [
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/acceptance.mk",
+      "sha256": "63e4ff76b2880e80355e0bdd57cc51e85428311dee1d1b3e9aaa88fa2a02adde"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/run.sh",
+      "sha256": "dddcb7f4ca1f6b1699c64c2782b530b5b83fcc1f0ddfe8fb3712ff8d44b0e610"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/observe.mjs",
+      "sha256": "7beb7d99cbc96419b30338d77654a90beff5262340225ea74ebf44d2f4d36831"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/cleanup-media.mjs",
+      "sha256": "ed86a2391b50a36b2b0148b0ac7e8dcacb53c1a8107bd443ec6206ed79624365"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/mb4043-purge-repeat.spec.ts",
+      "sha256": "51cc3562e8ec068dd97d8d5944c7daf1a7ddb6be482a88feb03726f9e8e29b6e"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/mb4043-command-followup.spec.ts",
+      "sha256": "9063ed547b7fbe66e67f8b462fc1a26862e23b4f2442777c756f4e8954e48a12"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/collect.py",
+      "sha256": "90019dfcbda6574037ca6f7f7de567ef1eeee2a888bdb71334e1a7d4e0d64483"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/recheck_proofs.py",
+      "sha256": "2e8b8fca6db68029e984e5b666bf35083ee6d7724ce2dfa097bd07bce142fcbf"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/dispositions.json",
+      "sha256": "e6f68649bd236b4b9d03772d57633b7a4e9dd78100d4e8116fffcc1c2ff0d122"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/append.md",
+      "sha256": "145d8cfe091481fb03074e69caf77848bcd2b1f46daf3a2fc768ae3431de5e82"
+    }
+  ],
+  "scope": {
+    "changedPaths": [
+      "prog/docs/acceptance/domain-regressions.md",
+      "prog/docs/acceptance/domain-regressions-evidence.json"
+    ],
+    "productionChanges": [],
+    "sharedMemoryUpdates": [],
+    "deferredLiveChecks": "owner"
+  },
+  "verificationRecord": {
+    "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/verification.json",
+    "sha256": "b2761b4f208dc12cf3093201cc61c965368d60dc4ad2d83a85ebec8ad3807696"
+  },
+  "publication": {
+    "mode": "current checkout, two named acceptance documents",
+    "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && python3 -B prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/publish.py publish'",
+    "exitCode": 0,
+    "files": [
+      {
+        "path": "prog/docs/acceptance/domain-regressions.md",
+        "sha256": "7be399f6b3b321a81d707f5e43150a8fdf1071004e9e19d1cc25b9ccaacfd8ee",
+        "beforeSha256": "73562d0c5acd4894cf0d10c8d235eda3888400c90e6aef0e298d1bcb8dd1de0c"
+      },
+      {
+        "path": "prog/docs/acceptance/domain-regressions-evidence.json",
+        "sha256": "927fe01b7c35d18de745d5e66246927f50ee53ba56cc51e1c496089d04ba7dfb",
+        "beforeSha256": "12453ff13ee1ef4f09b7572f74d93d8521384edd80b64473befb6c5df85f3248"
+      }
+    ],
+    "existingDomainSpec": {
+      "path": "prog/apps/api/test/acceptance/domain-regressions.spec.ts",
+      "sha256": "01cc187d6bf1187ff7005f727271e451a42ef6c27b065e1948eaf7f515d28b12"
+    },
+    "reviewedDiff": {
+      "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/publication/publication.diff",
+      "sha256": "a80fee0cbe90662fe8c471863141f78b34a7e0a962aebea80045ed046822b447"
+    },
+    "publicationScript": {
+      "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/publish.py",
+      "sha256": "19dc6166e5db4eb1709c772ff5854f47a8e659973b0ba7415d5bedacf04c0461"
+    },
+    "selfReview": [
+      "Pinned current source manifests were checked again against the checkout.",
+      "Markdown only gained the recheck section. Prior evidence JSON fields compare equal.",
+      "Published document hashes, the retained spec hash and the evidence-record link were checked.",
+      "All reported successful suites had a nonempty exact selection and zero failures or skips.",
+      "V3 historical evidence, current V4 runs and inherited provider/browser receipts retain provenance."
+    ]
+  },
+  "reproduction": {
+    "freshRunId": "Use a new lowercase RUN_ID for each profile instead of the recorded IDs.",
+    "commands": [
+      "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -C prog SHELL=/bin/sh -f .cache/messagebox-v4/MB4-043/dr0809-20261212/acceptance.mk verify PROFILE=domain RUN_ID=domain02'",
+      "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -C prog SHELL=/bin/sh -f .cache/messagebox-v4/MB4-043/dr0809-20261212/acceptance.mk verify PROFILE=stock RUN_ID=stock02'",
+      "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -C prog SHELL=/bin/sh -f .cache/messagebox-v4/MB4-043/dr0809-20261212/acceptance.mk verify PROFILE=edges RUN_ID=edges03'",
+      "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && make -C prog SHELL=/bin/sh -f .cache/messagebox-v4/MB4-043/dr0809-20261212/acceptance.mk verify PROFILE=quality RUN_ID=quality01'"
+    ],
+    "publishedInputDigest": {
+      "path": "prog/.cache/messagebox-v4/MB4-043/dr0809-20261212/domain02/source.sha256",
+      "sha256": "c57d88923400ed0395b381883692c3214e7c11a13497d040efd76d82e4c8c814"
+    }
+  }
+}

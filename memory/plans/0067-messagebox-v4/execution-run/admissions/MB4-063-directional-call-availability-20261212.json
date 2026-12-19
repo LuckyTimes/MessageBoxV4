@@ -1,0 +1,75 @@
+{
+  "task": "MB4-063",
+  "consumer": "MB4-077",
+  "status": "OWNER_APPROVED",
+  "recordedAt": "2026-12-12T08:35:06.597266+00:00",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "ownerDecision": {
+    "question": "Дополнить существующий запрос консоли звонков сведениями о доступности входящего и исходящего звонка для текущего диалога",
+    "answer": "Разрешаю дополнение API звонков",
+    "followup": "даю все разрешения тебе нужно доделать все задачи согласно прог"
+  },
+  "receiptInputs": [
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-063-orca-20261212-15539a8c1c2b.json",
+      "sha256": "15539a8c1c2bedd887dab13aefa41ddc1b5cfb19e8fc067f9fc09e5ead9c9fb9"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-077-orca-20261212-716e7490ba17.json",
+      "sha256": "716e7490ba175717782b2073bb4e338eb9bafaaf5d6a101ce9d3b04358723174"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-064-orca-20261212-af2db69b73ec.json",
+      "sha256": "af2db69b73ec149ff4020eb230e2df4ed74b746051ff5f9b6e29734f73c89e26"
+    }
+  ],
+  "currentSourcePins": [
+    {
+      "path": "prog/packages/contracts/src/messagebox/call-control.ts",
+      "sha256": "25b009decdcdb3d40364170640333f4a1d2acb9fe902a80505861f3b6925bb9d"
+    },
+    {
+      "path": "prog/packages/contracts/src/messagebox/capabilities.ts",
+      "sha256": "613d0a2761071e1dc6ced29f1e3bf33cc39d5fd052f1cc85eff5bec6543d03f6"
+    },
+    {
+      "path": "prog/apps/api/src/modules/calls/application/call-query.ts",
+      "sha256": "60a46b6bcf694a1cb10b290eedfbf4d5c345119b8a14d2fe4573cd338098e17e"
+    },
+    {
+      "path": "prog/apps/api/src/modules/calls/application/call-control-ports.ts",
+      "sha256": "d80b4b83675a2c38dd77769566f9295669f73236a9e2b15db4edeb6a72c3b8f1"
+    },
+    {
+      "path": "prog/apps/api/src/modules/calls/infrastructure/call-control-adapter.ts",
+      "sha256": "d33abc3ae6c702b582b52c88a1b7f40ae3e03bf82cf1d86d262fcd643b3491a8"
+    },
+    {
+      "path": "prog/apps/api/src/modules/calls/infrastructure/account-bound-calls.ts",
+      "sha256": "310af1e429847ad7a3b8bb3d5e6bad27d5e284fa73cd5b95172de64eaebeef4b"
+    },
+    {
+      "path": "prog/apps/api/src/modules/calls/presentation/call-control.controller.ts",
+      "sha256": "90a309bb7a51b5af751c3b99ac8249188cbc6e3978b77eaa6460707c629f536c"
+    },
+    {
+      "path": "prog/apps/api/src/modules/connections/infrastructure/native-call-connector.ts",
+      "sha256": "a24625e5a81859853f54fe40978fc7f86c096d811b27a0332f2509f2a8e3dc6f"
+    },
+    {
+      "path": "prog/apps/web/src/pages/composer-ui/Calls.tsx",
+      "sha256": "a1a4e16691e537b132336a84b6ab244c919b35a25be4bbd0f8f00c2223551526"
+    }
+  ],
+  "scope": [
+    "Совместимое opt-in дополнение POST /api/v1/calls/control/query для текущего кабинета и выбранного direct диалога.",
+    "Представить входящую и исходящую доступность отдельно, опираясь на существующий проверенный native источник и текущие полномочия.",
+    "Сохранить прежнее тело ответа без запроса дополнения, scoped actor/account/session/revision checks и закрытый допуск для неизвестного значения.",
+    "Сохранить ранее принятое поведение CAP-187 при отключении MAX. Боевые подключения и данные проверяет владелец."
+  ],
+  "handoff": [
+    "Контракт, точные запрос/ответ, коды и тесты для MB4-077.",
+    "Отдельные read-only список и подсказки can_claim/mine учитываются далее по исходным карточкам."
+  ]
+}

@@ -1,0 +1,344 @@
+{
+  "task": "MB4-102",
+  "status": "blocked",
+  "taskDone": false,
+  "recordedAt": "2026-12-03T14:26:55.477362+00:00",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "worker": {
+    "terminal": "term_6db5db12-6900-4b71-8575-be5bde55612c",
+    "model": "gpt-6.2-astra",
+    "reasoning": "max",
+    "run": "run_5df35875a275",
+    "transport": "local native Orca terminal API"
+  },
+  "result": "Штатный транспорт Telegram опубликован и проверен вместе с остановкой при отзыве, смене поколения и потере связи. Первый poll требует получать авторитетную границу приёма только после получения серверного tenant/account и входа в транзакцию T10/T20.",
+  "workerReport": {
+    "path": "prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-telegram.J3eeyBeq/MB4-102-receipt.json",
+    "sha256": "ba76c7189ea5d7457b2693e2ecb508b6412ff490f6f480c4dd6e2bfa2e021096"
+  },
+  "verification": [
+    {
+      "name": "build-final",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-telegram.J3eeyBeq/checks/run.sh build-final /bin/sh prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-telegram.J3eeyBeq/checks/build.sh'",
+      "steps": [
+        "make -C prog SHELL=/bin/sh mb4-telegram-transport-build MB4_TELEGRAM_TRANSPORT_OUTPUT=/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-telegram.J3eeyBeq/oci",
+        "docker load and inspect each exact manifest"
+      ],
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-telegram.J3eeyBeq/logs/build-final.log",
+        "sha256": "a499fffb7f65de1e2d4e96a5f5e08a870a44bd0eb4bff7f2b80108c5005e09a8"
+      }
+    },
+    {
+      "name": "repro-final",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-telegram.J3eeyBeq/checks/run.sh repro-final /bin/sh prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-telegram.J3eeyBeq/checks/repro.sh'",
+      "steps": [
+        "make -C prog SHELL=/bin/sh mb4-telegram-transport-build MB4_TELEGRAM_TRANSPORT_OUTPUT=/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-telegram.J3eeyBeq/oci-repeat",
+        "cmp both archives and check each OCI manifest, source and NOTICE bytes inside network-isolated pinned role images"
+      ],
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-telegram.J3eeyBeq/logs/repro-final.log",
+        "sha256": "81465f9a859983e45ad270f0ca34935f31e21cf7f9bf9e35ab4542e465d8b64c"
+      }
+    },
+    {
+      "name": "compile-published",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-telegram.J3eeyBeq/checks/run.sh compile-published /bin/sh prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-telegram.J3eeyBeq/checks/make.sh compile-api'",
+      "steps": [
+        "MB4_DB_RUN_ID=mb4102_j3eeybeq make -C prog SHELL=/bin/sh -f Makefile -f .cache/messagebox-v4/MB4-102/run_5df35875a275-telegram.J3eeyBeq/verify.mk 'TOOLS_COMPOSE=docker compose --env-file /dev/null -p mb4-102-j3eeybeq -f .cache/messagebox-v4/MB4-102/run_5df35875a275-telegram.J3eeyBeq/stand.yaml' compile-api"
+      ],
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-telegram.J3eeyBeq/logs/compile-published.log",
+        "sha256": "67845441ad86598ad8eeb1446a9d0cb8f35640b24277069ee9db3fdd8b2fb13c"
+      }
+    },
+    {
+      "name": "quality-published",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-telegram.J3eeyBeq/checks/run.sh quality-published /bin/sh prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-telegram.J3eeyBeq/checks/make.sh check'",
+      "steps": [
+        "MB4_DB_RUN_ID=mb4102_j3eeybeq make -C prog SHELL=/bin/sh -f Makefile -f .cache/messagebox-v4/MB4-102/run_5df35875a275-telegram.J3eeyBeq/verify.mk 'TOOLS_COMPOSE=docker compose --env-file /dev/null -p mb4-102-j3eeybeq -f .cache/messagebox-v4/MB4-102/run_5df35875a275-telegram.J3eeyBeq/stand.yaml' check"
+      ],
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-telegram.J3eeyBeq/logs/quality-published.log",
+        "sha256": "e8fc78205d61519920d710c66e820daaac5749a4c213e015ed41d419f1dc808b"
+      }
+    },
+    {
+      "name": "unit-published",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-telegram.J3eeyBeq/checks/run.sh unit-published /bin/sh prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-telegram.J3eeyBeq/checks/make.sh test F=docker/providers/runtime-controller.spec.ts TASK_ID=MB4-102 RUN_ID=j3ee-controller-published-c SEED=MB4-D10-1'",
+      "steps": [
+        "MB4_DB_RUN_ID=mb4102_j3eeybeq make -C prog SHELL=/bin/sh -f Makefile -f .cache/messagebox-v4/MB4-102/run_5df35875a275-telegram.J3eeyBeq/verify.mk 'TOOLS_COMPOSE=docker compose --env-file /dev/null -p mb4-102-j3eeybeq -f .cache/messagebox-v4/MB4-102/run_5df35875a275-telegram.J3eeyBeq/stand.yaml' test F=docker/providers/runtime-controller.spec.ts TASK_ID=MB4-102 RUN_ID=j3ee-controller-published-c SEED=MB4-D10-1"
+      ],
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-telegram.J3eeyBeq/logs/unit-published.log",
+        "sha256": "103b245078ad63f53151f2c6bf114ffc0a99fd044f31bde7dfd8b154ce4bb16b"
+      },
+      "evidence": [
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-telegram.J3eeyBeq/stand/workspace-cache/messagebox-v4/MB4-102/j3ee-controller-published-c/summary.json",
+          "sha256": "304e399a342dbf962d0c9c6afd61f97360d534f0810988aaac2c3a0771fde1b5"
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-telegram.J3eeyBeq/stand/workspace-cache/messagebox-v4/MB4-102/j3ee-controller-published-c/results.json",
+          "sha256": "aadbc6fe1a19823f4ca053ab88235b71292ab445a537b66d312305548f1f71ca"
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-telegram.J3eeyBeq/stand/workspace-cache/messagebox-v4/MB4-102/j3ee-controller-published-c/run-manifest.json",
+          "sha256": "0fdb0f9d71b35c71bb73403bac521cd1c2411ef0606c6a68fccb6f8f9388a2bf"
+        }
+      ]
+    },
+    {
+      "name": "native-final",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-telegram.J3eeyBeq/checks/run.sh native-final /bin/sh prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-telegram.J3eeyBeq/checks/native.sh'",
+      "steps": [
+        "make -C prog SHELL=/bin/sh mb4-provider-runtime-verify MB4_PROVIDER_PROBES=/home/vladimir/Documents/MessageBoxV4+/prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-telegram.J3eeyBeq/stand/probes RUN_ID=102617431",
+        "Pinned deny, native, go-abi and network targets, checksum-verified probes, offline GOPROXY."
+      ],
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-telegram.J3eeyBeq/logs/native-final.log",
+        "sha256": "df854cd9f40fdd5521dcb8d395c7f099442e5cdfa0911849263b7745ef3e1e99"
+      },
+      "evidence": [
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-telegram.J3eeyBeq/stand/probes/net-102617431/scenarios.log",
+          "sha256": "7cf466b685472da6ff86b163927a2e0d4997d68c7c322ac64cfb6dbe1c0ce76b"
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-telegram.J3eeyBeq/stand/probes/net-102617431/denials.log",
+          "sha256": "8edc10b76fe490df2e7b5e6de5e2ab4d0b92d1d1ada7cfeacdded95b82740a01"
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-telegram.J3eeyBeq/stand/probes/net-102617431/cleanup.log",
+          "sha256": "2c0ef9d3cfba6a13792c88d859d7fa10c078fc3b5bbc0f9496464a923488b05f"
+        }
+      ]
+    },
+    {
+      "name": "telegram-final",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-telegram.J3eeyBeq/checks/run.sh telegram-final /bin/sh prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-telegram.J3eeyBeq/checks/make.sh assigned-telegram PHASE=published3'",
+      "steps": [
+        "MB4_DB_RUN_ID=mb4102_j3eeybeq make -C prog SHELL=/bin/sh -f Makefile -f .cache/messagebox-v4/MB4-102/run_5df35875a275-telegram.J3eeyBeq/verify.mk 'TOOLS_COMPOSE=docker compose --env-file /dev/null -p mb4-102-j3eeybeq -f .cache/messagebox-v4/MB4-102/run_5df35875a275-telegram.J3eeyBeq/stand.yaml' assigned-telegram PHASE=published3"
+      ],
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-telegram.J3eeyBeq/logs/telegram-final.log",
+        "sha256": "8c9f60fed575509e0dd4389ffe99af6409ba90ebf02c90112ef2eeaa35027062"
+      },
+      "evidence": [
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-telegram.J3eeyBeq/tg-published3/scenarios.log",
+          "sha256": "22b38a8b6f31c1e6a83cddd7ed2cbfa1e81faa30a337b93bb93ae05c2f4fb9a6"
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-telegram.J3eeyBeq/tg-published3/wg-transfer.log",
+          "sha256": "cfcf5bbde39229a30887da18a6e062c56f7bdae19fba850402414b86a9c0ccc6"
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-telegram.J3eeyBeq/tg-published3/resources.json",
+          "sha256": "aaf299498e23b2edb68ef142a90722c02cacb7ad2d7ac503529aee28511ec407"
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-telegram.J3eeyBeq/tg-published3/observed-allocation.json",
+          "sha256": "dcb1508696246cceeff616c65725475abdec3a57384c933055fb9e00370dccb1"
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-telegram.J3eeyBeq/tg-published3/bootstrap.log",
+          "sha256": "8d646cdb29a7571ad42f201aab44b5d78c39801541fd4ea4fd5d01fc6b6d6b0f"
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-telegram.J3eeyBeq/tg-published3/cleanup.log",
+          "sha256": "ca4c3e4dcc3c7f9e790728211ac1d5a7a5d229086a54ba69cddc1d57b572e46e"
+        }
+      ]
+    },
+    {
+      "name": "whatsapp-final",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-telegram.J3eeyBeq/checks/run.sh whatsapp-final /bin/sh prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-telegram.J3eeyBeq/checks/make.sh assigned-whatsapp PHASE=published2'",
+      "steps": [
+        "MB4_DB_RUN_ID=mb4102_j3eeybeq make -C prog SHELL=/bin/sh -f Makefile -f .cache/messagebox-v4/MB4-102/run_5df35875a275-telegram.J3eeyBeq/verify.mk 'TOOLS_COMPOSE=docker compose --env-file /dev/null -p mb4-102-j3eeybeq -f .cache/messagebox-v4/MB4-102/run_5df35875a275-telegram.J3eeyBeq/stand.yaml' assigned-whatsapp PHASE=published2"
+      ],
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-telegram.J3eeyBeq/logs/whatsapp-final.log",
+        "sha256": "fadff199b1876429810c24d462e00903e69b4f1d42d441031b66a3237ae2f842"
+      },
+      "evidence": [
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-telegram.J3eeyBeq/published2/cleanup.log",
+          "sha256": "be75cf190057b7570d7cb303889555af2c1974ebc09c5a8a728b011af09b974c"
+        }
+      ]
+    },
+    {
+      "name": "max-final",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-telegram.J3eeyBeq/checks/run.sh max-final /bin/sh prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-telegram.J3eeyBeq/checks/make.sh assigned-max PHASE=published2'",
+      "steps": [
+        "MB4_DB_RUN_ID=mb4102_j3eeybeq make -C prog SHELL=/bin/sh -f Makefile -f .cache/messagebox-v4/MB4-102/run_5df35875a275-telegram.J3eeyBeq/verify.mk 'TOOLS_COMPOSE=docker compose --env-file /dev/null -p mb4-102-j3eeybeq -f .cache/messagebox-v4/MB4-102/run_5df35875a275-telegram.J3eeyBeq/stand.yaml' assigned-max PHASE=published2"
+      ],
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-telegram.J3eeyBeq/logs/max-final.log",
+        "sha256": "8361b7001de116e1def42f77233f6a90181272c959613835951242a880749d34"
+      },
+      "evidence": [
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-telegram.J3eeyBeq/max-published2/scenarios.log",
+          "sha256": "b5d8074f0eaad9403b22b8f679e81168bcca7325b6e256527b3e140fc703c4ed"
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-telegram.J3eeyBeq/max-published2/resources.json",
+          "sha256": "d74250a262f322192f7022a5f8b5ca9de4d6d4c61c6a9150eafbdbf82335e958"
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-telegram.J3eeyBeq/max-published2/wireguard.json",
+          "sha256": "abed5e246433c55a8383bc63884d677bdb327cd159c1ba62c0ccd0b9cbc1cb0d"
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-telegram.J3eeyBeq/max-published2/cleanup.log",
+          "sha256": "e14459b5de1039e9d918d141cd2cf7e102f5940c87fe556c243e4e2678952599"
+        }
+      ]
+    },
+    {
+      "name": "self-review-final",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-telegram.J3eeyBeq/checks/run.sh self-review-final /bin/sh prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-telegram.J3eeyBeq/checks/diff.sh'",
+      "steps": [
+        "diff -u for five pre-edit files and six new files, /bin/sh -n prog/docker/providers/runtime-controller.sh"
+      ],
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-telegram.J3eeyBeq/logs/self-review-final.log",
+        "sha256": "43a5b24a5789939aa2d17049656b440586a65b2ccac48c85a9c0383280f27fff"
+      },
+      "evidence": [
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-telegram.J3eeyBeq/self-review.diff",
+          "sha256": "7ef06a6f9536c06c354b29e3b89d7f234939656627737e48296851662be045fe"
+        },
+        {
+          "path": "prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-telegram.J3eeyBeq/self-review.md",
+          "sha256": "83062038e4be4829a2086281f4f5732696e16e9e2e8d582a77699113396bb2cd"
+        }
+      ]
+    },
+    {
+      "name": "stand-down",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-telegram.J3eeyBeq/checks/run.sh stand-down /bin/sh prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-telegram.J3eeyBeq/checks/make.sh stand-down'",
+      "steps": [
+        "MB4_DB_RUN_ID=mb4102_j3eeybeq make -C prog SHELL=/bin/sh -f Makefile -f .cache/messagebox-v4/MB4-102/run_5df35875a275-telegram.J3eeyBeq/verify.mk 'TOOLS_COMPOSE=docker compose --env-file /dev/null -p mb4-102-j3eeybeq -f .cache/messagebox-v4/MB4-102/run_5df35875a275-telegram.J3eeyBeq/stand.yaml' stand-down"
+      ],
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-telegram.J3eeyBeq/logs/stand-down.log",
+        "sha256": "73b5e55522339f1b5d56904e3dfa283ca8f53d7452bb27624b8cd1b82e4b8855"
+      }
+    },
+    {
+      "name": "stand-closure",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-telegram.J3eeyBeq/checks/run.sh stand-closure python3 prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-telegram.J3eeyBeq/checks/close-stand.py'",
+      "steps": [
+        "Inventory by eleven exact project labels, sentinel scan and deletion of generated synthetic secrets."
+      ],
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-telegram.J3eeyBeq/logs/stand-closure.log",
+        "sha256": "68ae5eafbed78d4a709971bb355d75813f7e90ad80c5c6d0c08f6f2cb227d279"
+      }
+    },
+    {
+      "name": "release-cache",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && /bin/sh prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-telegram.J3eeyBeq/checks/run.sh release-cache /bin/sh prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-telegram.J3eeyBeq/checks/release-cache.sh'",
+      "steps": [
+        "Remove only this run’s retired 717 MiB Go compiler/module cache."
+      ],
+      "exitCode": 0,
+      "log": {
+        "path": "prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-telegram.J3eeyBeq/logs/release-cache.log",
+        "sha256": "374ea72d767851c5764e259436d8d101e7866ea9d1fc1855f93ec2f0a25be2fb"
+      }
+    }
+  ],
+  "verifiedPaths": [
+    {
+      "path": "prog/Makefile",
+      "sha256": "3565fde3fa9631e26f25ab4c16f55dd93a7c05909b6f4e688c1de62db209b6ba"
+    },
+    {
+      "path": "prog/compose.yaml",
+      "sha256": "b4b9e74be66e652beb4bcccc9c755f06cde91daa14ae557f3a9b2c10a4fd6271"
+    },
+    {
+      "path": "prog/docker/providers/runtime-compose.yaml",
+      "sha256": "45f7d179124fc5c662d3b25c9df8a69336c745e703adb169cd271a4bf1b1b6c1"
+    },
+    {
+      "path": "prog/docker/providers/runtime-controller.sh",
+      "sha256": "af7ac138932a018770785e5606cb31dda8663c02c07468ef7bc32ace51a47ac7"
+    },
+    {
+      "path": "prog/docker/verification/messagebox-result.mjs",
+      "sha256": "322f9bcc27a6c234dd8f10b6bc31314f3de125752a85ce02f92b8993d280e5c1"
+    },
+    {
+      "path": "prog/docker/providers/telegram-relay/Dockerfile",
+      "sha256": "ed2f8e695a2686590f37596cb796972e46722d44c080e3054fee499666285b1e"
+    },
+    {
+      "path": "prog/docker/providers/telegram-relay/NOTICE.md",
+      "sha256": "4e711fc3f66521ac4de1365ea92ecbf73fc132bd6110f40fddc9773d0def2986"
+    },
+    {
+      "path": "prog/docker/providers/telegram-relay/check-listener.py",
+      "sha256": "e9a06a91555d3e76f6c38b8ffde6c79eb59c1db8ff8ccb213069130602145e6c"
+    },
+    {
+      "path": "prog/docker/providers/telegram-relay/entrypoint.py",
+      "sha256": "c0c3d3d6e99058d859527421c3e9959d03f64fcf88d33d144864fb858776f738"
+    },
+    {
+      "path": "prog/docker/providers/telegram-relay/relay.py",
+      "sha256": "e07ea2e54ddc4600ade2e99b0144b848110fe99072a89057c1de106957e6f0aa"
+    },
+    {
+      "path": "prog/docker/providers/telegram-relay/targets.mk",
+      "sha256": "372557d2cd53cf66bec4edcddeada98dff333dc20995a00ebbce75083d872598"
+    }
+  ],
+  "blockers": [
+    {
+      "owner": "Connections, владелец приватного источника MB4-125. Координатор оформляет точный резерв для повторной работы.",
+      "criterion": "Первый poll и регистрация журнала Telegram при штатном серверном запуске без заранее подставленного среза. Последующие проверки inbound при отзыве и смене поколения зависят от того же входа.",
+      "observed": "CurrentProviderInboundSource.register синхронно вызывает captureSourceSnapshot(source.resolve(reference)) до prepareInboundBootstrap. Схема требует origin.effectiveCutoff. RuntimeAllocation содержит назначение для native_process_lifecycle. Авторитетная граница хранится в connections.accounts.accept_messages_after и читается HistoryAccountsFacade.read под T10/T20. В первом poll доступ к этой транзакции ещё не получен.",
+      "location": {
+        "preTransactionCapture": "prog/apps/api/src/modules/connections/infrastructure/provider-inbound-source.ts:56",
+        "requiredField": "prog/apps/api/src/modules/connections/infrastructure/provider-inbound-validation.ts:36",
+        "databaseRead": "prog/apps/api/src/modules/connections/infrastructure/history-accounts.adapter.ts:106"
+      },
+      "ownerPaths": [
+        "prog/apps/api/src/modules/connections/infrastructure/provider-inbound-source.ts",
+        "prog/apps/api/src/modules/connections/application/provider-inbound-source.facade.ts"
+      ],
+      "remedy": "Владелец публикует двухэтапную приватную регистрацию. Сначала по удерживаемой нативной ссылке определить и перепроверить tenant/account и runtimeEpoch для выбора T10/T20. Внутри этих блокировок получить канонический origin через CurrentInboundAccounts.capture и актуальный private credentialRef через ConnectionFacade.findCurrent, сопоставить с назначением и зафиксировать полное значение для выдачи, повторной проверки и отзыва proof. Проверка полного origin и поколения сохраняется до COMMIT и при poll/ACK.",
+      "consumerPaths": [
+        "prog/apps/api/src/runtime-controller-main.ts",
+        "prog/apps/api/src/modules/connections/connections.module.ts",
+        "prog/apps/api/src/modules/connections/infrastructure/provider-inbound-bootstrap.ts",
+        "prog/apps/api/test/integration/provider-runtime-controller.spec.ts"
+      ],
+      "reaccept": "MB4-102 подключает источник и backend через InboundRuntimeRegistrationFacade.register и ProviderInboundRegistration.registerTelegram. На синтетике первый poll проходит по текущему назначению без cookie и входного cutoff. Устаревший epoch и отозванное назначение прекращают новые чтения и ACK.",
+      "evidence": {
+        "path": "prog/.cache/messagebox-v4/MB4-102/run_5df35875a275-telegram.J3eeyBeq/tg-published3/bootstrap.log",
+        "sha256": "8d646cdb29a7571ad42f201aab44b5d78c39801541fd4ea4fd5d01fc6b6d6b0f"
+      }
+    }
+  ],
+  "liveChecks": "owner"
+}

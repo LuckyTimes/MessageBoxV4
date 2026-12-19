@@ -14,12 +14,16 @@ import {
 } from '#modules/media';
 import type { TransactionScope } from '#platform/database/transaction-scope';
 import { AttachmentOperation } from './attachment-sessions.js';
-import { VoicePreparationAuthority } from './voice-recording-authority.js';
+import {
+  VoicePreparationAuthority,
+  type VoiceDialogAuthorization,
+} from './voice-recording-authority.js';
 import type { VoiceDurableInput } from './voice-recording-durable.js';
 
 export interface VoiceStageRequest {
   readonly input: VoiceDurableInput;
   readonly authBindingHash: string;
+  readonly authorizeDialog?: VoiceDialogAuthorization;
 }
 export function voiceContextHash(
   context: VoicePreparationContext,

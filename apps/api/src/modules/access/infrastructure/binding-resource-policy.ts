@@ -12,10 +12,29 @@ export function requireBinding(
   source: SessionResourceFacts,
   target: SessionResourceFacts | null,
 ): void {
-  if (!canAccess(plan, source)) throw new SessionResourceUnavailableError();
+  const failure = bindingFailure(plan, source, target);
+  if (failure === 'unavailable') throw new SessionResourceUnavailableError();
+  if (failure === 'denied') throw new AccessDeniedError();
+}
+
+export function permitsExistingBinding(
+  plan: CheckedAccessReadPlan,
+  source: SessionResourceFacts,
+  target: SessionResourceFacts,
+): boolean {
+  return bindingFailure(plan, source, target) === null;
+}
+
+function bindingFailure(
+  plan: CheckedAccessReadPlan,
+  source: SessionResourceFacts,
+  target: SessionResourceFacts | null,
+): 'unavailable' | 'denied' | null {
+  if (!canAccess(plan, source)) return 'unavailable';
   if (target !== null && (target.kind !== 'contact' || !canAccess(plan, target)))
-    throw new SessionResourceUnavailableError();
+    return 'unavailable';
   const targetGroupId = target === null ? source.currentGroupId : target.currentGroupId;
   if (!plan.isTenantAdmin && (source.kind === 'contact' || source.currentGroupId !== targetGroupId))
-    throw new AccessDeniedError();
+    return 'denied';
+  return null;
 }

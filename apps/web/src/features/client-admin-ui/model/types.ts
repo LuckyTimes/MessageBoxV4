@@ -14,14 +14,19 @@ import type {
 } from '@app/contracts';
 import type { AccessScope } from '#shared/api';
 
-export type TenantSession = Extract<MessageBoxLocalSessionResponse, { state: 'authenticated' }>;
+export type TenantSession =
+  | Extract<MessageBoxLocalSessionResponse, { state: 'authenticated' }>
+  | Readonly<{
+      principal: NonNullable<AccessScope['cabinet']>['principal'] & { hasOwnerGrant: boolean };
+      csrfToken?: never;
+    }>;
 export interface TenantAdminProps {
   readonly session: TenantSession;
   readonly scope: AccessScope;
 }
 export interface AdminAccess {
   readonly scope: AccessScope;
-  readonly csrfToken: string;
+  readonly csrfToken?: string;
 }
 export type AdminCommand =
   | AccessCommand

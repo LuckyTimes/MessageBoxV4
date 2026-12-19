@@ -1,0 +1,640 @@
+--- a/worker.py
++++ b/worker.py
+@@ -11,6 +11,7 @@
+ import re
+ import secrets
+ import sqlite3
++from dataclasses import dataclass
+ from datetime import datetime, timezone
+ from pathlib import Path
+ from uuid import uuid4, UUID
+@@ -67,6 +68,24 @@
+         return "group"
+     return "channel" if entity.broadcast else "unknown"
+ 
++def incoming_sender(message, conversation, kind):
++    if kind not in ("group", "channel") or message.out:
++        return None
++    peer = getattr(message, "peer_id", None)
++    if not isinstance(peer, (PeerChat, PeerChannel)) or str(utils.get_peer_id(peer)) != conversation:
++        return None
++    author = getattr(message, "from_id", None)
++    if isinstance(author, PeerUser):
++        raw = author.user_id
++    elif isinstance(author, PeerChannel):
++        raw = author.channel_id
++    else:
++        return None
++    if type(raw) is not int or not 0 < raw < 2**63:
++        return None
++    return {"messenger": "telegram", "external_peer_id": str(utils.get_peer_id(author)),
++            "phone": None, "username": None}
++
+ def validate_metadata_input(data):
+     if not isinstance(data,dict) or set(data) != {"conversation_ids","media_ids"}:
+         raise Fault("invalid_metadata_request")
+@@ -97,6 +116,7 @@
+             CREATE TABLE IF NOT EXISTS imports (key TEXT PRIMARY KEY, result TEXT);
+             CREATE TABLE IF NOT EXISTS checkpoints (token TEXT PRIMARY KEY, start INTEGER NOT NULL, position INTEGER NOT NULL, UNIQUE(start,position));
+             CREATE TABLE IF NOT EXISTS live_messages (conversation TEXT, message TEXT, PRIMARY KEY(conversation,message));
++            CREATE TABLE IF NOT EXISTS read_watermarks (conversation TEXT PRIMARY KEY, maximum INTEGER NOT NULL);
+         """)
+         self.db.commit()
+         (self.path / "worker.sqlite").chmod(0o600)
+@@ -139,6 +159,13 @@
+                 (payload["external_conversation_id"],payload["external_message_id"])).rowcount
+             if not inserted:
+                 return
++        if kind == "read_receipt":
++            updated = self.db.execute("""INSERT INTO read_watermarks VALUES(?,?)
++                ON CONFLICT(conversation) DO UPDATE SET maximum=excluded.maximum
++                WHERE read_watermarks.maximum<excluded.maximum""",
++                (payload["external_conversation_id"],payload["max_message_id"])).rowcount
++            if not updated:
++                return
+         event = {"schema_version":"1","event_id":str(uuid4()),"account_id":self.account,
+                  "occurred_at":occurred_at or now(),"kind":kind,"payload":payload}
+         self.db.execute("INSERT INTO events(body) VALUES(?)",(json.dumps(event),))
+@@ -194,11 +221,28 @@
+         self.db.commit()
+         return token
+ 
++AUTH_LOST = (errors.UnauthorizedError, errors.AuthKeyError, errors.AuthKeyNotFound)
++
++
++@dataclass(frozen=True)
++class UpdateAdmission:
++    client: TelegramClient
++    account_path: Path
++    generation: int
++    session: tuple
++
++
+ class Adapter:
+     def __init__(self, path, api_id, api_hash, emit):
+         self.path, self.emit = path, emit
+         self.client = None
+         self.qr_task = None
++        self.connect_lock = asyncio.Lock()
++        self.closed = False
++        self.update_generation = 0
++        self.update_admission = None
++        self.pending_updates = None
++        self.update_handlers = []
+         self.flow = {"state":"disconnected","qr_data":None,"expires_at":None,
+                      "required_fields":["api_id","api_hash"],"error":None}
+         self.credentials = None
+@@ -266,10 +310,7 @@
+ 
+     def call_authorized(self):
+         return (self.calls_authorized and self.flow["state"] == "connected"
+-                and self.client is not None and self.client.is_connected()
+-                and getattr(self.client, "_authorized", None) is not False
+-                and not isinstance(getattr(self.client, "_updates_error", None),
+-                                   (errors.UnauthorizedError, errors.AuthKeyError)))
++                and self.updates_current(self.update_admission))
+ 
+     def invalidate_calls(self, exc=None):
+         # Called synchronously before another native/MTProto/media action can run.
+@@ -281,9 +322,79 @@
+                 self.calls_store.calls.finish(call,"account_disconnected")
+ 
+     def note_rpc_error(self, exc):
+-        if isinstance(exc,(errors.UnauthorizedError,errors.AuthKeyError)):
+-            self.invalidate_calls(exc)
+-            self.flow["state"] = "disconnected"
++        if isinstance(exc, AUTH_LOST):
++            self.require_reauth("session_expired")
++
++    def require_reauth(self, code):
++        self.invalidate_updates()
++        self.invalidate_calls()
++        self.flow = {"state":"disconnected","qr_data":None,"expires_at":None,
++                     "required_fields":[],"error":None,
++                     "transport":{"state":"auth_required","code":code}}
++
++    @staticmethod
++    def update_session(client):
++        sender = client._sender
++        key = client.session.auth_key
++        return (key.key_id if key else None, sender._state.id)
++
++    def owns_updates(self, admission):
++        return (admission is not None and admission is self.update_admission
++                and admission.client is self.client and admission.account_path == self.path
++                and admission.generation == self.update_generation and not self.closed)
++
++    def updates_current(self, admission):
++        if not self.owns_updates(admission):
++            return False
++        client = admission.client
++        return (client.is_connected() and not client._sender._reconnecting
++                and getattr(client, "_authorized", None) is True
++                and not isinstance(getattr(client, "_updates_error", None), AUTH_LOST)
++                and self.update_session(client) == admission.session)
++
++    def invalidate_updates(self):
++        self.update_generation += 1
++        self.update_admission = None
++        pending, self.pending_updates = self.pending_updates, None
++        if pending is not None and not pending.done():
++            pending.set_result(None)
++        for client, callback in self.update_handlers:
++            client.remove_event_handler(callback)
++        self.update_handlers.clear()
++        self.known_direct_peers.clear()
++
++    def native_update_handlers(self):
++        return ((self.incoming, events.NewMessage()),
++                (self.read_receipt, events.Raw(types=UpdateReadHistoryOutbox)))
++
++    def stage_updates(self, client):
++        self.invalidate_updates()
++        generation, account_path = self.update_generation, self.path
++        ready = self.pending_updates = asyncio.get_running_loop().create_future()
++        for handler, event in self.native_update_handlers():
++            async def callback(update, handle=handler):
++                if (self.closed or client is not self.client or self.path != account_path
++                        or generation != self.update_generation):
++                    return
++                # Telethon can start dispatching before connect() returns to us.
++                # Preserve the event only if this exact session becomes authorized.
++                session = self.update_session(client)
++                admission = await asyncio.shield(ready)
++                if not self.updates_current(admission) or session != admission.session:
++                    return
++                try:
++                    await handle(update, admission)
++                except AUTH_LOST:
++                    if self.owns_updates(admission):
++                        self.require_reauth("session_expired")
++            client.add_event_handler(callback, event)
++            self.update_handlers.append((client, callback))
++        return ready
++
++    def emit_update(self, admission, kind, payload):
++        # The account-local emitter runs synchronously on this event loop.
++        if self.updates_current(admission):
++            self.emit(kind, payload)
+ 
+     def track_calls(self, coro):
+         task = asyncio.create_task(coro)
+@@ -363,12 +474,17 @@
+             # Recovery must complete before native provider construction.
+             if registry.quarantined:
+                 return
+-            provider = TelegramCallsProvider(self.client,self.calls_generation,
++            admission = self.update_admission
++            def authorization_lost(_exc):
++                if self.owns_updates(admission):
++                    self.require_reauth("session_expired")
++            provider = TelegramCallsProvider(admission.client,self.calls_generation,
+                 on_incoming=registry.on_incoming,on_active=registry.on_active,
+                 on_frame=registry.on_frame,on_ended=registry.on_ended,on_error=registry.on_error,
+                 on_offer_ended=registry.on_offer_ended,
+                 allowed_peer=lambda peer: peer in self.known_direct_peers,
+-                authorized=self.call_authorized,on_authorization_lost=self.invalidate_calls,
++                authorized=lambda: self.updates_current(admission) and self.call_authorized(),
++                on_authorization_lost=authorization_lost,
+                 gates_passed=TELEGRAM_CALLS_GATES_PASSED)
+             self.calls_provider = registry.provider = provider
+             self.calls_init_task = self.track_calls(
+@@ -394,49 +510,121 @@
+             row=db.execute("SELECT value FROM meta WHERE key=?",("first_connected_at",)).fetchone()
+             return row[0] if row else None
+     def status(self):
+-        result = dict(self.flow,first_connected_at=self.connection_stamp())
+-        if result["state"] == "connected" and (not self.client or not self.client.is_connected()):
+-            result["state"] = "disconnected"
+-            if self.calls_provider:
+-                self.calls_provider.disable()
+-                for call in list(self.calls_store.calls.calls.values()):
+-                    self.calls_store.calls.finish(call,"account_disconnected")
+-        return result
+-    async def connect(self):
++        client = self.client
++        if (client and isinstance(getattr(client, "_updates_error", None), AUTH_LOST)
++                and self.flow.get("transport", {}).get("state") != "auth_required"):
++            self.require_reauth("session_expired")
++        elif self.flow["state"] == "connected" and not self.updates_current(self.update_admission):
++            if client and getattr(client, "_authorized", None) is False:
++                self.require_reauth("session_expired")
++            else:
++                self.invalidate_updates()
++                self.invalidate_calls()
++                self.flow["state"] = "disconnected"
++        return dict(self.flow,first_connected_at=self.connection_stamp())
++
++    async def connect(self, *, authentication=False, qr_owner=None):
++        async with self.connect_lock:
++            if self.closed:
++                raise Fault("not_connected",409)
++            if qr_owner is not None:
++                client, generation = qr_owner
++                if client is not self.client or generation != self.update_generation:
++                    return
++            await self.connect_current(authentication)
++
++    async def connect_current(self, authentication):
+         if not self.credentials:
+             raise Fault("credentials_required")
+-        if self.calls_provider and (self.client is None or not self.client.is_connected()):
+-            await self.stop_calls()
++        state = self.status()
++        if state.get("transport", {}).get("state") == "auth_required":
++            if not authentication:
++                return
++            if self.client and (state["transport"]["code"] == "session_expired"
++                    and (getattr(self.client, "_authorized", None) is not False
++                         or isinstance(getattr(self.client, "_updates_error", None), AUTH_LOST))):
++                await self.disconnect_client()
++        if self.closed:
++            return
+         if self.client is None:
+             self.client = TelegramClient(str(self.path / "telegram"), **self.credentials,
+                 flood_sleep_threshold=0, request_retries=0, connection_retries=2, retry_delay=1,
+                 catch_up=True, sequential_updates=True)
+-            self.client.add_event_handler(self.incoming, events.NewMessage())
+-            self.client.add_event_handler(self.read_receipt, events.Raw(types=UpdateReadHistoryOutbox))
+-        connected_now = not self.client.is_connected()
+-        if connected_now:
+-            await asyncio.wait_for(self.client.connect(),20)
+-        if await self.client.is_user_authorized():
+-            self.connection_stamp(confirm=True)
+-            if connected_now:
+-                # Handlers are installed before connect; load persisted update state
+-                # through catch_up=True and queue a provider-native difference request.
+-                await self.client.catch_up()
+-            self.flow = {"state":"connected","qr_data":None,"expires_at":None,"required_fields":[],"error":None}
+-            self.calls_authorized = True
+-            await self.ensure_calls()
+-        else:
+-            self.invalidate_calls()
+-            if self.calls_provider:
++            self.bind_reconnect(self.client)
++        client = self.client
++        ready = None if self.updates_current(self.update_admission) else self.stage_updates(client)
++        generation = self.update_generation
++        try:
++            if ready is not None and self.calls_provider:
+                 await self.stop_calls()
+-            self.flow["state"] = "disconnected"
++            if self.closed or generation != self.update_generation:
++                return
++            if not client.is_connected():
++                await asyncio.wait_for(client.connect(),20)
++            authorized = await client.is_user_authorized()
++            if self.closed or generation != self.update_generation or client is not self.client:
++                return
++            if not authorized:
++                if self.flow["state"] not in {"waiting", "confirming", "expired"}:
++                    code = "session_expired" if self.connection_stamp() else "authentication_required"
++                    self.require_reauth(code)
++                return
++            if ready is not None:
++                admission = UpdateAdmission(client, self.path, generation, self.update_session(client))
++                self.update_admission = admission
++                if not self.updates_current(admission):
++                    return
++                self.connection_stamp(confirm=True)
++                self.flow = {"state":"connected","qr_data":None,"expires_at":None,"required_fields":[],"error":None}
++                self.calls_authorized = True
++                ready.set_result(admission)
++                await client.catch_up()
++                if not self.updates_current(admission):
++                    return
++        except AUTH_LOST as exc:
++            if not self.closed and client is self.client and generation == self.update_generation:
++                self.note_rpc_error(exc)
++            raise
++        finally:
++            if ready is not None and ready is self.pending_updates and not ready.done():
++                self.invalidate_updates()
++        self.calls_authorized = True
++        await self.ensure_calls()
++
++    def bind_reconnect(self, client):
++        reconnect = client._sender._auto_reconnect_callback
++
++        async def resume():
++            # SDK-initiated reconnect is a new MTProto session on the same client.
++            async with self.connect_lock:
++                if self.closed or client is not self.client:
++                    return
++                try:
++                    await self.connect_current(False)
++                    if reconnect and self.updates_current(self.update_admission):
++                        await reconnect()
++                except AUTH_LOST as exc:
++                    if client is self.client and not self.closed:
++                        self.note_rpc_error(exc)
++
++        client._sender._auto_reconnect_callback = resume
++
+     async def restore(self):
+         if self.credentials:
+             try:
+                 await self.connect()
+             except Exception as exc:
++                self.invalidate_updates()
+                 self.note_rpc_error(exc)
+                 self.flow["state"] = "disconnected"
++
++    async def disconnect_client(self):
++        self.invalidate_updates()
++        client, self.client = self.client, None
++        await self.stop_calls()
++        if client:
++            await client.disconnect()
++
+     async def cancel_qr(self):
+         if self.qr_task:
+             self.qr_task.cancel()
+@@ -453,60 +641,96 @@
+                 raise Fault("already_connected",409)
+             if not str(fields.get("api_id","")).isdigit() or int(fields["api_id"]) <= 0 or not re.fullmatch(r"[0-9a-fA-F]{32}",fields.get("api_hash","")):
+                 raise Fault("invalid_api_credentials")
+-            await self.cancel_qr()
+-            if self.client:
+-                await self.stop_calls()
+-                await self.client.disconnect()
+-                self.client = None
+-            self.credentials = {"api_id":int(fields["api_id"]), "api_hash":fields["api_hash"]}
+-            target = self.path / "credentials.tmp"
+-            target.write_text(json.dumps(self.credentials))
+-            target.chmod(0o600)
+-            target.replace(self.path / "credentials.json")
++            async with self.connect_lock:
++                if self.flow["state"] == "connected":
++                    raise Fault("already_connected",409)
++                if self.closed:
++                    raise Fault("not_connected",409)
++                self.invalidate_updates()
++                await self.cancel_qr()
++                await self.disconnect_client()
++                credentials = {"api_id":int(fields["api_id"]), "api_hash":fields["api_hash"]}
++                target = self.path / "credentials.tmp"
++                target.write_text(json.dumps(credentials))
++                target.chmod(0o600)
++                target.replace(self.path / "credentials.json")
++                self.credentials = credentials
++                self.flow = {"state":"disconnected","qr_data":None,"expires_at":None,
++                             "required_fields":[],"error":None}
+         if not self.credentials:
+             return self.status()
+-        await self.connect()
++        await self.connect(authentication=True)
+         if self.flow["state"] == "connected":
+             return self.status()
+         if action == "submit" and "password" in fields:
+             if self.flow["required_fields"] != ["password"]:
+                 raise Fault("password_not_requested")
+-            await self.client.sign_in(password=fields["password"])
+-            await self.connect()
++            client, generation = self.client, self.update_generation
++            await client.sign_in(password=fields["password"])
++            if self.closed or client is not self.client or generation != self.update_generation:
++                raise Fault("not_connected",409)
++            await self.connect(authentication=True)
+             return self.status()
+         if action == "submit":
+             raise Fault("unsupported_auth_step")
+         await self.cancel_qr()
+-        login = await self.client.qr_login()
++        client, generation = self.client, self.update_generation
++        login = await client.qr_login()
++        if self.closed or client is not self.client or generation != self.update_generation:
++            raise Fault("not_connected",409)
+         # qr_data uses the provider URL; rendering remains backend/UI responsibility.
+         # Generate once to validate support without persisting the token or SVG.
+         output = io.BytesIO()
+         qrcode.make(login.url,image_factory=qrcode.image.svg.SvgPathImage).save(output)
+         self.flow = {"state":"waiting","qr_data":login.url,"expires_at":login.expires.isoformat(),
+                      "required_fields":[],"error":None}
+-        self.qr_task = asyncio.create_task(self.wait_qr(login))
++        self.qr_task = asyncio.create_task(self.wait_qr(login, client, generation))
+         return self.status()
+-    async def wait_qr(self, login):
++    async def wait_qr(self, login, client, generation):
++        def current():
++            return not self.closed and client is self.client and generation == self.update_generation
+         try:
++            if not current():
++                return
+             await login.wait()
+-            await self.connect()
+         except asyncio.TimeoutError:
++            if not current():
++                return
+             self.flow = {"state":"expired","qr_data":None,"expires_at":None,"required_fields":[],"error":None}
+         except errors.SessionPasswordNeededError:
++            if not current():
++                return
+             self.flow = {"state":"confirming","qr_data":None,"expires_at":None,"required_fields":["password"],"error":None}
+         except asyncio.CancelledError:
+             raise
+         except Exception as exc:
++            if not current():
++                return
+             self.note_rpc_error(exc)
+-            self.flow = {"state":"error","qr_data":None,"expires_at":None,"required_fields":[],"error":error(safe_code(exc))}
++            if not isinstance(exc, AUTH_LOST):
++                self.flow = {"state":"error","qr_data":None,"expires_at":None,"required_fields":[],"error":error(safe_code(exc))}
++        else:
++            if not current():
++                return
++            try:
++                await self.connect(authentication=True, qr_owner=(client, generation))
++            except Exception as exc:
++                if current():
++                    self.note_rpc_error(exc)
++                return
++            admission = self.update_admission
++            if (not self.updates_current(admission) or client is not admission.client
++                    or admission.generation != generation + 1):
++                return
+         # Deliberately exclude QR and credentials from the durable event stream.
+-        safe = dict(self.status(),qr_data=None)
+-        self.emit("account",safe)
++        if not self.closed and client is self.client:
++            safe = dict(self.status(),qr_data=None)
++            self.emit("account",safe)
+     async def require(self):
+         await self.connect()
+-        if self.flow["state"] != "connected":
++        if not self.updates_current(self.update_admission):
+             raise Fault("not_connected",409)
+-        return self.client
++        return self.update_admission.client
+     async def peer(self, value):
+         client = await self.require()
+         if re.fullmatch(r"-?[0-9]+",value):
+@@ -568,14 +792,19 @@
+                 docs[0]["kind"]="voice"
+                 docs[0]["name"]=file.name or "voice.ogg"
+                 if voice.duration is not None: docs[0]["duration_ms"]=max(0,round(voice.duration*1000))
+-        return {"external_conversation_id":conversation,"conversation_kind":conversation_kind(entity,conversation),
++        kind = conversation_kind(entity, conversation)
++        payload = {"external_conversation_id":conversation,"conversation_kind":kind,
+                 "external_message_id":conversation + ":" + str(message.id),
+                 "identity":{"messenger":"telegram","external_peer_id":conversation,"phone":None,"username":None},
+                 "direction":"outbound" if message.out else "inbound","source":source,
+                 "occurred_at":message.date.isoformat(),"text":message.message or None,"documents":docs,
+                 "unsupported_type":type(message.media).__name__ if message.media and not document else None,
+                 "idempotency_key":None}
+-    async def read_receipt(self, update):
++        sender = incoming_sender(message, conversation, kind)
++        if sender is not None:
++            payload["sender"] = sender
++        return payload
++    async def read_receipt(self, update, admission):
+         # Only a native direct outbox range proves recipient reading. This does not
+         # acknowledge inbox messages or infer group readers/history snapshots.
+         if not isinstance(update, UpdateReadHistoryOutbox) or not isinstance(update.peer, PeerUser):
+@@ -584,34 +813,45 @@
+         if (type(peer) is not int or not 0 < peer < 2**63
+                 or type(maximum) is not int or not 0 < maximum <= 2147483647):
+             return
+-        self.emit("read_receipt", dict(external_conversation_id=str(utils.get_peer_id(update.peer)),
++        self.emit_update(admission, "read_receipt", dict(external_conversation_id=str(utils.get_peer_id(update.peer)),
+             max_message_id=maximum, receipt="read", scope="outgoing"))
+ 
+-    async def incoming(self, event):
++    async def incoming(self, event, admission):
++        if event.client is not admission.client or not self.updates_current(admission):
++            return
+         entity = None
+         if hasattr(event,"get_chat"):
+             try:
+                 entity = await event.get_chat()
+-            except asyncio.CancelledError:
++            except (asyncio.CancelledError, *AUTH_LOST):
+                 raise
+             except Exception:
+                 pass
++        if not self.updates_current(admission):
++            return
+         if entity is None:
+             for cached in (getattr(event,"_chat",None),getattr(event.message,"_chat",None),
+                            getattr(event.message,"_sender",None)):
+                 if isinstance(cached,(User,Chat,Channel)) and str(utils.get_peer_id(cached)) == str(event.chat_id):
+                     entity = cached
+                     break
+-        self.remember_call_peer(entity)
+-        self.emit("message",self.normalize(event.message,event.chat_id,"live",entity))
++        payload = self.normalize(event.message,event.chat_id,"live",entity)
++        if self.updates_current(admission):
++            self.remember_call_peer(entity)
++            self.emit_update(admission, "message", payload)
+     async def history(self):
+         client = await self.require()
++        admission = self.update_admission
+         # Fixed pre-existing demo limits; no pagination, offsets, backfill or new query parameters.
+         async for dialog in client.iter_dialogs(limit=100):
++            if not self.updates_current(admission):
++                raise Fault("not_connected",409)
+             self.remember_call_peer(getattr(dialog,"entity",None))
+             messages = await client.get_messages(dialog.input_entity,limit=100,offset_id=0)
++            if not self.updates_current(admission):
++                raise Fault("not_connected",409)
+             for message in reversed(messages):
+-                self.emit("message",self.normalize(message,dialog.id,"history",getattr(dialog,"entity",None)))
++                self.emit_update(admission, "message", self.normalize(message,dialog.id,"history",getattr(dialog,"entity",None)))
+     async def metadata_read(self, data):
+         validate_metadata_input(data)
+         # This maintenance read never connects, restores, registers or authenticates a session.
+@@ -662,15 +902,19 @@
+             raise Fault("media_unavailable",404)
+         return data
+     async def close(self):
++        self.closed = True
++        self.invalidate_updates()
++        self.invalidate_calls()
+         if self.calls_watch_task and self.calls_watch_task is not asyncio.current_task():
+             self.calls_watch_task.cancel()
+             with contextlib.suppress(asyncio.CancelledError):
+                 await self.calls_watch_task
+             self.calls_watch_task = None
+-        await self.stop_calls(replace=False)
+         await self.cancel_qr()
+-        if self.client:
+-            await self.client.disconnect()
++        async with self.connect_lock:
++            await self.stop_calls(replace=False)
++            if self.client:
++                await self.client.disconnect()
+ 
+ class Worker:
+     def __init__(self, root, bindings, factory):
+@@ -724,8 +968,8 @@
+         return self.accounts[account]
+     async def close(self):
+         for account in self.accounts.values():
+-            await account.calls.close()
+             await account.adapter.close()
++            await account.calls.close()
+             account.db.close()
+         self.registry.close()
+ 
+--- a/telegram_creation_order.py
++++ b/telegram_creation_order.py
+@@ -72,7 +72,7 @@
+         super().configure_calls(store, company)
+         self.store, self.company = store, company
+         self.emit = self.emit_observed
+-        self.stamp = self.stream = self.observed_client = None
++        self.stamp = self.stream = None
+         store.db.executescript("""
+             CREATE TABLE IF NOT EXISTS creation_cuts (
+                 route TEXT PRIMARY KEY, generation INTEGER NOT NULL, binding TEXT NOT NULL,
+@@ -164,18 +164,15 @@
+                 return stream
+         return None
+ 
+-    async def connect(self):
+-        await super().connect()
+-        client = self.client
+-        if client is not None and client is not self.observed_client:
+-            async def observe(raw):
+-                span = interval(raw)
+-                stream = self.ready_stream(client)
+-                if span and stream:
+-                    with self.store.db:
+-                        self.include_span(stream, *span)
+-            client.add_event_handler(observe, events.Raw())
+-            self.observed_client = client
++    def native_update_handlers(self):
++        return (*super().native_update_handlers(), (self.observe_update, events.Raw()))
++
++    async def observe_update(self, raw, admission):
++        span = interval(raw)
++        stream = self.ready_stream(admission.client)
++        if span and stream and self.updates_current(admission):
++            with self.store.db:
++                self.include_span(stream, *span)
+ 
+     def include_span(self, stream, lo, hi):
+         db = self.store.db
+@@ -189,9 +186,11 @@
+             lo, hi = min(lo, overlaps[0][0]), max(hi, overlaps[-1][1])
+         db.execute("INSERT INTO creation_spans VALUES(?,?,?)", (stream, lo, hi))
+ 
+-    async def incoming(self, event):
++    async def incoming(self, event, admission):
++        if event.client is not admission.client or not self.updates_current(admission):
++            return
+         raw = event.original_update
+-        stream = self.ready_stream(event.client)
++        stream = self.ready_stream(admission.client)
+         observed = None
+         creation = direct_creation(raw)
+         if stream and creation and raw.message is event.message:
+@@ -199,7 +198,7 @@
+             observed = (stream, peer, native_id, bytes(raw), span)
+         token = INCOMING.set(observed)
+         try:
+-            await super().incoming(event)
++            await super().incoming(event, admission)
+         finally:
+             INCOMING.reset(token)
+ 

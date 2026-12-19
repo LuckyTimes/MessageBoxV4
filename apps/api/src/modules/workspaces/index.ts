@@ -12,3 +12,5 @@ export {
   type ProvisionWorkspaceInput,
   type ProvisionWorkspaceOutcome,
 } from './application/platform-provisioning-ledger.js';
+
+export { WorkspacePrivacyIntents } from './application/privacy-intents.facade.js';

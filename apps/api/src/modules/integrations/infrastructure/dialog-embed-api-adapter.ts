@@ -7,7 +7,10 @@ import { TransactionRunner } from '#platform/database/transaction-runner';
 import { DatabaseRuntime } from '#platform/database/database.module';
 import { boundedRead } from '#platform/database/control-operation.adapter';
 import type { TransactionScope } from '#platform/database/transaction-scope';
-import { DialogRepository } from '../application/dialog-embed-api.port.js';
+import {
+  DialogRepository,
+  hasExclusiveDialogAuthority,
+} from '../application/dialog-embed-api.port.js';
 import {
   DialogDenied,
   DialogUnavailable,
@@ -29,6 +32,8 @@ const stateSchema = z.strictObject({
   parentOrigin: z.string(),
   subjectId: z.uuid(),
   scopeRevision: z.number().int().positive(),
+  accessConfigVersion: z.number().int().positive().optional(),
+  callMediaRevision: z.number().int().positive().optional(),
   codeHash: z.string(),
   tokenHash: z.string().nullable(),
   expiresAt: z.string(),
@@ -92,12 +97,14 @@ export class DrizzleDialogEmbed extends DialogRepository {
     return s;
   }
   async find(scope: TransactionScope, id: string): Promise<DialogState> {
-    const [row] = await this.db(scope)
+    const exclusive = hasExclusiveDialogAuthority(scope);
+    const query = this.db(scope, exclusive ? 'exclusive' : 'shared')
       .select()
       .from(table)
-      .where(and(eq(table.tenantId, scope.tenantId), eq(table.id, id)))
-      .for('update');
-    if (!row) throw new DialogUnavailable();
+      .where(and(eq(table.tenantId, scope.tenantId), eq(table.id, id)));
+    const [row] = await (exclusive ? query.for('update') : query);
+    if (row?.payload.id !== id || row.payload.tenantId !== scope.tenantId)
+      throw new DialogUnavailable();
     return row.payload.sdkGrant === undefined ? row.payload : stateSchema.parse(row.payload);
   }
   async hasSdkReplay(scope: TransactionScope, state: DialogState): Promise<boolean> {
@@ -155,13 +162,13 @@ export class DrizzleDialogEmbed extends DialogRepository {
       .returning({ id: table.id });
     if (rows.length !== 1) throw new DialogUnavailable();
   }
-  private db(scope: TransactionScope) {
+  private db(scope: TransactionScope, mode: 'shared' | 'exclusive' = 'exclusive') {
     const b = this.runner.assertActive(scope, {
       rank: 10,
       namespace: 'tenant-authority',
       tenantId: scope.tenantId,
       resourceId: scope.tenantId,
-      mode: 'exclusive',
+      mode,
     });
     return this.database.resolve(scope, b);
   }

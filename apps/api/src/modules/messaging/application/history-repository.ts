@@ -75,6 +75,7 @@ export interface HistoryServiceFact {
   readonly closeReason: string | null;
 }
 export interface HistoryReferenceQuery {
+  readonly sticker?: Readonly<{ id: string; generation: number }>;
   readonly subjectId: string;
   readonly messageId: string;
   readonly accounts: readonly HistoryCutoffAccount[];

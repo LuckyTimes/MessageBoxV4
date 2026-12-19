@@ -87,12 +87,15 @@ export class MembershipHttpUseCase {
           },
         ],
       },
-      (scope) =>
-        this.commands.execute(scope, proof, {
+      async (scope) => {
+        const result = await this.commands.execute(scope, route.full ?? proof, {
           command: route.command,
           binding,
           correlationId,
-        }),
+        });
+        await route.full?.revalidate(scope);
+        return result;
+      },
     );
     return Object.freeze({ member, expireSession: false });
   }

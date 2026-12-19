@@ -244,7 +244,7 @@ export class ReadWhatsAppCommunity implements Pick<WhatsAppCommunityObservationF
     if (!before.binding.enabled || !before.binding.connected)
       return communityUnavailable('provider_unavailable');
 
-    const support = await this.readSupport(before.binding, signal);
+    const support = await readWhatsAppCommunitySupport(this.capabilities, before.binding, signal);
     requireLive(signal, before.validUntilMs);
     const ready = await this.capture(request, signal);
     requireSameOwner(before, ready);
@@ -282,32 +282,33 @@ export class ReadWhatsAppCommunity implements Pick<WhatsAppCommunityObservationF
       return Object.freeze({ ...account, scope, target, validUntilMs: current.validUntilMs });
     });
   }
+}
 
-  private async readSupport(
-    binding: ServerBoundAccount,
-    signal: AbortSignal,
-  ): Promise<ReadSupport> {
-    try {
-      const result = await this.capabilities.readCapabilities(binding, signal);
-      if (result.status === 'cancelled') return communityUnavailable('cancelled');
-      if (result.status === 'unavailable') return communityUnavailable('provider_unavailable');
-      if (result.status !== 'observed') return communityUnknown('capability');
+export async function readWhatsAppCommunitySupport(
+  capabilities: ProviderPort,
+  binding: ServerBoundAccount,
+  signal: AbortSignal,
+): Promise<ReadSupport> {
+  try {
+    const result = await capabilities.readCapabilities(binding, signal);
+    if (result.status === 'cancelled') return communityUnavailable('cancelled');
+    if (result.status === 'unavailable') return communityUnavailable('provider_unavailable');
+    if (result.status !== 'observed') return communityUnknown('capability');
 
-      const matching = result.facts.filter(
-        (fact) =>
-          fact.operation === 'community.hierarchy' &&
-          fact.chatKind === 'group' &&
-          fact.direction === 'not_applicable',
-      );
-      const fact = matching[0];
-      if (matching.length !== 1 || fact?.presence !== 'explicit')
-        return communityUnknown('capability');
-      if (fact.support === true) return true;
-      return fact.support === false
-        ? communityUnavailable('unsupported')
-        : communityUnknown('capability');
-    } catch {
-      return communityUnavailable('provider_unavailable');
-    }
+    const matching = result.facts.filter(
+      (fact) =>
+        fact.operation === 'community.hierarchy' &&
+        fact.chatKind === 'group' &&
+        fact.direction === 'not_applicable',
+    );
+    const fact = matching[0];
+    if (matching.length !== 1 || fact?.presence !== 'explicit')
+      return communityUnknown('capability');
+    if (fact.support === true) return true;
+    return fact.support === false
+      ? communityUnavailable('unsupported')
+      : communityUnknown('capability');
+  } catch {
+    return communityUnavailable('provider_unavailable');
   }
 }

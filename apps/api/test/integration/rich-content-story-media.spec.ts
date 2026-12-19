@@ -11,6 +11,7 @@ import { BoundedMediaDeliveryRepresentation } from '../../src/modules/media/infr
 import { PostgresStoryMetadataStore } from '../../src/modules/media/infrastructure/persistence/drizzle-story-metadata.repository.js';
 import { PostgresRichContentAuthority } from '../../src/modules/media/infrastructure/rich-content-adapter.js';
 import {
+  author,
   hour,
   published,
   revoke,
@@ -208,6 +209,67 @@ describe.runIf(process.env['MB4_STORY_PG'] === 'admitted')('Media story private 
     expect(signal.aborted).toBe(true);
     bytes.resolve(png);
     await expect(reader.open(input)).resolves.toMatchObject({ content: { mime: 'image/png' } });
+  });
+
+  it('uses the committed revocation to acknowledge delayed media without reopening the story', async () => {
+    const targetStory = 'revoked-before-media';
+    await send(payload(targetStory, revoke));
+    const input = { ...payload(targetStory, image), media: descriptor };
+    const source = new PostgresRichContentAuthority(f.runtime.db.runner, f.source);
+    const writer = new ApplyStoryEvent(source, f.runtime.store, () => f.clock.now);
+    const inbound = writer.forInbound(() => Promise.resolve(input));
+    const request = f.requestFor(f.local, 'exclusive');
+
+    const stored = await f.runtime.db.runner.run(request, (scope) =>
+      inbound.applyInScope(scope, {}),
+    );
+    const committed = await f.runtime.db.runner.run(request, (scope) =>
+      inbound.describeInScope(scope, {}),
+    );
+
+    const result = await f.runtime.db.admin.query<{ id: string }>(
+      'SELECT id FROM media.story_metadata WHERE external_story_id=$1',
+      [targetStory],
+    );
+    expect(stored).toEqual({
+      status: 'revoked',
+      media: { mediaId: descriptor.mediaId, durableJobId: result.rows[0]?.id },
+    });
+    expect(committed).toEqual(stored);
+    expect(await f.runtime.reader.execute(localRead)).toMatchObject({
+      status: 'complete',
+      stories: [],
+    });
+  });
+
+  it('keeps the original microseconds when a live event expires an imported story', async () => {
+    const { admin } = f.runtime.db;
+    const begins = new Date(start).toISOString().replace('.000Z', '.123456Z');
+    const ends = new Date(start + 2 * hour).toISOString().replace('.000Z', '.654321Z');
+    await admin.query(
+      `INSERT INTO media.story_metadata
+        (id,tenant_id,account_id,author_id,external_story_id,state,account_generation,kind,body,
+         published_at,provider_expires_at,expires_at)
+       VALUES (gen_random_uuid(),$1,$2,$3,'imported','published',$4,'text','synthetic',$5,$6,$6)`,
+      [f.local.tenantId, f.local.accountId, author.id, f.local.accountGeneration, begins, ends],
+    );
+    f.clock.now = start + 2 * hour + 654;
+    expect(await f.runtime.reader.execute(localRead)).toMatchObject({
+      status: 'complete',
+      stories: [{ kind: 'text', text: 'synthetic' }],
+    });
+    expect(await send(payload('imported', published))).toEqual({ status: 'conflict' });
+    f.clock.now += 1;
+    expect(await send(payload('imported', published))).toEqual({ status: 'expired' });
+    expect(await send(payload('imported', revoke))).toEqual({ status: 'revoked' });
+    expect(await send(payload('imported', published))).toEqual({ status: 'revoked' });
+    const result = await admin.query(
+      `SELECT state, published_at=$1 AS original_start,
+              provider_expires_at=$2 AND expires_at=$2 AS original_end
+       FROM media.story_metadata WHERE external_story_id='imported'`,
+      [begins, ends],
+    );
+    expect(result.rows).toEqual([{ state: 'revoked', original_start: true, original_end: true }]);
   });
 
   it('resolves owning Media from the stock AppModule and denies unissued proofs without dispatch', async () => {

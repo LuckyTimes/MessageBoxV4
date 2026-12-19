@@ -1,3 +1,4 @@
+export { useCabinetRealtime } from './model/use-realtime';
 export { useFreshness } from './model/use-state';
 export type {
   FreshnessCleanup,

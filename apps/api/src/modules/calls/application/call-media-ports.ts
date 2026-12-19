@@ -1,5 +1,5 @@
 import type { TransactionScope } from '#platform/database/transaction-scope';
-import type { CallOwner } from '../domain/call-control.js';
+import type { CallRecord, CallOwner } from '../domain/call-control.js';
 import type {
   CallMediaCapability,
   CallMediaState,
@@ -28,6 +28,13 @@ export type CallMediaAccess = Readonly<{
   signal?: AbortSignal;
   revalidateMutation?: (scope: TransactionScope) => Promise<void>;
   context: CallMediaContext;
+  authorizeDialog?: (
+    scope: TransactionScope,
+    input: Readonly<{
+      call: CallRecord;
+      readPlan: unknown;
+    }>,
+  ) => Promise<void>;
 }>;
 
 export type CallMediaAdmission = (

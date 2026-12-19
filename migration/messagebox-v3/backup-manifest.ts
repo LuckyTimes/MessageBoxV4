@@ -313,3 +313,19 @@ export function supportedMethod(unit: SnapshotUnit): boolean {
   if (protocol === 'sqlite') return unit.method === 'closed' || unit.method === 'wal';
   return unit.method === protocol && unit.files.length > 0;
 }
+
+// MB4-094 R07 hashes the ordered JSON from the receipt. Quarantine is a separate R02 invariant.
+export interface RecoveryState
+  extends Readonly<Record<'storage' | 'journal' | 'quarantine', string>> {
+  readonly target: Readonly<Record<string, unknown>>;
+  readonly streams: readonly unknown[];
+}
+
+export function recoveryHashes(
+  state: RecoveryState,
+): Record<'projectionSha256' | 'ledgerSha256', string> {
+  return {
+    projectionSha256: sha256(JSON.stringify([state.target, state.storage])),
+    ledgerSha256: sha256(JSON.stringify([state.journal, state.streams])),
+  };
+}

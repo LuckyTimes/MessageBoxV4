@@ -1,7 +1,12 @@
 import { randomUUID } from 'node:crypto';
 import { Injectable } from '@nestjs/common';
-import type { CheckedAccessReadPlan, CheckedSessionResourcePermission } from '#modules/access';
-import { LocalReadMutationSessionFacade, type LocalMutationHeaders } from '#modules/identity';
+import type {
+  AccessContextRequest,
+  CheckedAccessReadPlan,
+  CheckedSessionResourcePermission,
+} from '#modules/access';
+import { DialogActionMutations } from './dialog-sessions.js';
+import type { LocalMutationHeaders } from '#modules/identity';
 import { HistoryAccountsFacade } from '#modules/connections';
 import { AuditFacade } from '#modules/audit';
 import { TransactionRunner, DatabaseUnavailableError } from '#platform/database/transaction-runner';
@@ -128,19 +133,19 @@ export class MarkReadOperation {
   ) {}
   async discover(
     scope: TransactionScope,
-    proof: unknown,
+    principal: AccessContextRequest,
     command: MarkReadCommand,
   ): Promise<readonly string[]> {
-    const authorization = await this.eligibility.authorize(scope, proof, command);
+    const authorization = await this.eligibility.authorize(scope, principal, command);
     const checked = await this.eligibility.revalidate(scope, authorization);
     return Object.freeze([...checked.permission.resource.conversationAccountIds]);
   }
   async execute(
     scope: TransactionScope,
-    proof: unknown,
+    principal: AccessContextRequest,
     input: MarkReadInput,
   ): Promise<MarkReadResult> {
-    const authorization = await this.eligibility.authorize(scope, proof, input.command);
+    const authorization = await this.eligibility.authorize(scope, principal, input.command);
     const checked = await this.eligibility.revalidate(scope, authorization);
     const accountIds = checked.permission.resource.conversationAccountIds;
     assertReadAccounts(this.transactions, scope, accountIds);
@@ -173,7 +178,7 @@ class ReadCsrfInvalidError extends DomainError {
 @Injectable()
 export class MarkReadUseCase {
   constructor(
-    private readonly mutations: LocalReadMutationSessionFacade,
+    private readonly mutations: DialogActionMutations,
     private readonly transactions: TransactionRunner,
     private readonly operation: MarkReadOperation,
   ) {}
@@ -218,7 +223,12 @@ export class MarkReadUseCase {
           locks: messageReadLocks(binding.tenantId, input.command.subjectId, []),
         },
         async (scope) => {
-          const ids = await this.operation.discover(scope, proof, input.command);
+          const principal = await this.mutations.credentials.principal(
+            scope,
+            proof,
+            input.command.subjectId,
+          );
+          const ids = await this.operation.discover(scope, principal, input.command);
           await this.mutations.revalidate(scope, intent);
           return ids;
         },
@@ -247,7 +257,12 @@ export class MarkReadUseCase {
           locks: messageReadLocks(binding.tenantId, input.command.subjectId, accounts),
         },
         async (scope) => {
-          const result = await this.operation.execute(scope, proof, current);
+          const principal = await this.mutations.credentials.principal(
+            scope,
+            proof,
+            input.command.subjectId,
+          );
+          const result = await this.operation.execute(scope, principal, current);
           await this.mutations.revalidate(scope, intent);
           return result;
         },

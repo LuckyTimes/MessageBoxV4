@@ -1,0 +1,899 @@
+{
+  "task": "MB4-082",
+  "stage": "Проверка прав полноценной сессии T2 в разрешённых операциях",
+  "recordedAt": "2026-12-12T19:27:11.242074+00:00",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "author": "Координатор, техническое решение в делегированной области",
+  "authority": {
+    "path": "prog/memory/plans/0067-messagebox-v4/execution-run/admissions/owner-astra-five-synthetic-20261212.json",
+    "sha256": "b55e713590fba0d4b1fb7f2ae2672161c3941a85d49cb29cd813743ab0a69f2d"
+  },
+  "status": "SYNTHETIC_HANDOFF",
+  "scope": "В приёмке MB4-085 зафиксированы конкретные отсутствующие входы T2. По FR-019, PAR-010 и D03 §3.3 у кабинета есть права сопоставленного сотрудника в своей организации в пределах действующих ограничений роли, текущего ресурса и разрешённого назначения. Подтверждаю техническое решение интегрировать серверный контекст full_iframe в существующие операции для уже допущенных полномочий этого сотрудника. Применяется D02/D03/D13, без выдачи новых ролей. В приоритете отправка, результат неизвестной отправки, согласие на канал, чтение и вложения с голосом, передача, архивирование, удаление. Закрыть по коду остальные входы из missingInputs MB4-085 для контактов, сообществ, аватаров, управления своей организацией и диагностики, где это допускает назначение. Сохранять отдельный отказ для возможностей, требующих иных полномочий по контракту. Использовать текущие методы, DTO, ревизии, идемпотентность, канонические серверные правила авторизации и проверку сессии в границах операции. Не превращать bearer в cookie, не выдавать локальный или платформенный доступ, не принимать T3 как T2, не ослаблять проверку Origin, CSRF, блокировок и отзыва. Не заменять проверку сервера скрытой кнопкой. Не менять согласованный launch/exchange, D03, маршруты локального входа и протокол. Никаких внешних действий. Пути в writeCandidates перечислены для выбора минимально необходимых файлов. Разрешены только относящиеся к этому исправлению изменения. Передать MB4-085 точные готовые методы и пути без секретов, допустимые роли и намеренные ограничения в handoff.json. Маршруты шлюза и клиент выполняет владелец MB4-085 после передачи. Без тестовых прогонов и запуска сервера. Проверить изменения саморевью, без повторного анализа принятых этапов.",
+  "priorTask": {
+    "path": "prog/memory/plans/0067-messagebox-v4/tasks/MB4-082.md",
+    "sha256": "7968263d655f82ed87ff1324a99eb0523cb3e32ffe739209a5bef5775011ce05"
+  },
+  "receiptInputs": [
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-082-owning-cabinet-current-browser-correction-20261129.json",
+      "sha256": "fb0a8701cc7f1ef9205c69ff69c64023c3a2989f03360b024a6cc1228951ca22"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-085-orca-20261212-f859d05cee5b.json",
+      "sha256": "f859d05cee5b94f70df579b2ce09e21db56df126ead0f0755b1e50319cad583a"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-086-orca-20261212-4cc21c71deec.json",
+      "sha256": "4cc21c71deec115799c8061edaf9e97531a8316079c67f4e195b20e271f71ca9"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-063-orca-20261212-9e3a29fe931b.json",
+      "sha256": "9e3a29fe931ba8c877f43db9459f5d11ad6bed13ed2dea2a9d961796f9ae35c4"
+    }
+  ],
+  "currentInputs": [
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-085/console-20261212/handoff.json",
+      "sha256": "f271ac6918fcd631e88e1e02d19ef8856d49a4133a5cedb52390c566529f11af"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-085/console-20261212/matrix.md",
+      "sha256": "f427edc948833d59530b6654c13f49270a24c26dbca52c02a73267ad0c9b1f16"
+    },
+    {
+      "path": "prog/apps/api/src/modules/access/application/access-authentication.ts",
+      "sha256": "2894c2be727b54d3b119ddb6420aa9c5e3f4374a87a4891665a4e36ef982c448"
+    },
+    {
+      "path": "prog/apps/api/src/modules/access/application/access-policy.ts",
+      "sha256": "58ff92a6d6b1215c6ac880cda32c1e995cca592b4b2aff0a233e56cb47c77e56"
+    },
+    {
+      "path": "prog/apps/api/src/modules/access/application/integration-scope.ts",
+      "sha256": "047a498b86ddc07efb633b48ec4dcf36781d51526fe27c8e87353f05b0d060ac"
+    },
+    {
+      "path": "prog/apps/api/src/modules/access/application/revocation.ts",
+      "sha256": "849a557e9d68504067637754cdcb1c2dcef1be7197c8cae1591387c7c3d33762"
+    },
+    {
+      "path": "prog/apps/api/src/modules/access/domain/integration-scope.ts",
+      "sha256": "1e0c45c4b0a73035a559fd10d11e87f13a98dbc5c9c45a3c0abae72bd46a15a8"
+    },
+    {
+      "path": "prog/apps/api/src/modules/access/domain/revocation.ts",
+      "sha256": "c146dd88b20fb91d6aaca29e035f026e6d9236bdf7f148894254cb55f8e5e68a"
+    },
+    {
+      "path": "prog/apps/api/src/modules/access/infrastructure/integration-scope.adapter.ts",
+      "sha256": "b251a02635e71cf293d93c8da4291aa1cdf6c43b881defa8e7cd40dab5ee7283"
+    },
+    {
+      "path": "prog/apps/api/src/modules/administration/application/account-group-policy-changes.ts",
+      "sha256": "0ba572ae8dff7365ae7bf9038aaa77466f9463aef97c95f7d8f785a226011b37"
+    },
+    {
+      "path": "prog/apps/api/src/modules/administration/application/account-group-policy.operation.ts",
+      "sha256": "a59533cb9785acd69e768727e4a8c582f760719e5810949980acedcfe1dccef2"
+    },
+    {
+      "path": "prog/apps/api/src/modules/administration/application/create-membership.use-case.ts",
+      "sha256": "b732cfe37248d7527485fe8d087c1e8e90dbd902339b1d9f5439fe182839daa2"
+    },
+    {
+      "path": "prog/apps/api/src/modules/administration/application/delete-group.operation.ts",
+      "sha256": "a6197dea4b880121920510d6225d76cbff9d45046b7b9813f9daa09dc57c837b"
+    },
+    {
+      "path": "prog/apps/api/src/modules/administration/application/delete-group.use-case.ts",
+      "sha256": "f950ff8a879a154399e8878b220991d83ca53aa45d322b99d067a8abdc42f843"
+    },
+    {
+      "path": "prog/apps/api/src/modules/administration/application/groups-http.use-case.ts",
+      "sha256": "77dd79fed22c27a003eb4ea294933147a638a00d625c4665c3fd8b27ffeb6b3a"
+    },
+    {
+      "path": "prog/apps/api/src/modules/administration/application/list-memberships.use-case.ts",
+      "sha256": "a227dd115ac6d68817cd91bb7ae3accfc4755ed52a468f1f4cb4b4d9280d8294"
+    },
+    {
+      "path": "prog/apps/api/src/modules/administration/application/list-tenant-audit.operation.ts",
+      "sha256": "7b3eedbbd3c4b6196e3c57feaad78cbbe3794eb07d933c9b3c0c5c8f8c4a8229"
+    },
+    {
+      "path": "prog/apps/api/src/modules/administration/application/list-tenant-audit.use-case.ts",
+      "sha256": "3daaee0bd02461636cf9cd34fb7618750b98e0924d6d03d3555ac33b134c4def"
+    },
+    {
+      "path": "prog/apps/api/src/modules/administration/application/manage-account-groups.use-case.ts",
+      "sha256": "c94689c94afcda2f7ccac4f8cf11b36793aa3ccc452bde0c3ac7c0f1ca854833"
+    },
+    {
+      "path": "prog/apps/api/src/modules/administration/application/manage-groups.use-case.ts",
+      "sha256": "4d8201c1001e01618f4fdf081f59d7cd010af712180b1caaf6eeca7408be89c3"
+    },
+    {
+      "path": "prog/apps/api/src/modules/administration/application/manage-membership.use-case.ts",
+      "sha256": "0de3092e3cbbaee167129fd3951302346b919adeba5bf46736590217048adc02"
+    },
+    {
+      "path": "prog/apps/api/src/modules/administration/application/manage-user-group-policy.use-case.ts",
+      "sha256": "c779b91c42ad184af8b3feed7b5e901e609d99163d66ba0cb0e4dc5c5b9fb310"
+    },
+    {
+      "path": "prog/apps/api/src/modules/administration/application/membership-http.use-case.ts",
+      "sha256": "8380491dcd406403a4acf0233bfa29e80d28f272c8790a63eaa945346a3457d5"
+    },
+    {
+      "path": "prog/apps/api/src/modules/administration/application/membership-mutation-routing.ts",
+      "sha256": "dc3aaae7591b02a523d979ed87dcd582c8a1e812d6a679baef0342b5551e9f3c"
+    },
+    {
+      "path": "prog/apps/api/src/modules/administration/application/provider-account-administration.use-case.ts",
+      "sha256": "9bf3a553a2ed74acf16249bed0f302fd3c1d565b5722810c15ae6ea2101b5f29"
+    },
+    {
+      "path": "prog/apps/api/src/modules/administration/application/tenant-admin-overview.operation.ts",
+      "sha256": "0657231307d815bc4cfa6ca4641a9624437b88659111916b262b5ad9d101dae6"
+    },
+    {
+      "path": "prog/apps/api/src/modules/administration/application/tenant-admin-overview.use-case.ts",
+      "sha256": "d7be5d442c9b09e3b92e08fd1fecb91f75e948cecf89ec638c0f887ab5f75ad5"
+    },
+    {
+      "path": "prog/apps/api/src/modules/administration/presentation/account-group-policy.controller.ts",
+      "sha256": "bde2e27acae2d12e0998c6ec614d8a99ee9d38aba14529dc2b5917e9bca485ba"
+    },
+    {
+      "path": "prog/apps/api/src/modules/administration/presentation/delete-group.controller.ts",
+      "sha256": "9675befa32059806877478c8f8ad147c6ebaf4734e598051b32bf6474b4a158a"
+    },
+    {
+      "path": "prog/apps/api/src/modules/administration/presentation/groups.controller.ts",
+      "sha256": "1bd60eefe530f8e9d2fbfa1774daf37476273dc12c9bc97075fc9491f8effecd"
+    },
+    {
+      "path": "prog/apps/api/src/modules/administration/presentation/memberships.controller.ts",
+      "sha256": "a1f53d5a975026b5db21bb15f080c45c11a6e388912fee0cff93949ca56dd3c8"
+    },
+    {
+      "path": "prog/apps/api/src/modules/administration/presentation/provider-accounts.controller.ts",
+      "sha256": "676a44f60987c7031ac963fe1bdbe19143eaf14aaf37139d12bb08f95700ff7d"
+    },
+    {
+      "path": "prog/apps/api/src/modules/administration/presentation/tenant-admin.controller.ts",
+      "sha256": "7e79046a39f0cb09f25f6c8235c07163478540160429e72cde65fbc4465d7ba9"
+    },
+    {
+      "path": "prog/apps/api/src/modules/administration/presentation/user-group-policy.controller.ts",
+      "sha256": "995e63c240931ae94c0be0b13df9060b5cdc1466f88e3647502714f816ebef71"
+    },
+    {
+      "path": "prog/apps/api/src/modules/integration-entrypoints/application/cabinet-authority.ts",
+      "sha256": "8ca8437fc71e06564cae60d4aec6d623f934bc13dec901698fdfc18d21f069da"
+    },
+    {
+      "path": "prog/apps/api/src/modules/integration-entrypoints/application/cabinet-browser-policy.ts",
+      "sha256": "17c4fc2af6d9afb2eae276398fd5adb72561bffe2b7cc514bbd3b5059c60880d"
+    },
+    {
+      "path": "prog/apps/api/src/modules/integration-entrypoints/presentation/dialog-credential-boundary.ts",
+      "sha256": "38fd3a8875c7283a77c51cf80cfc5d5b04bd89ae5d19801f64b881b79029b11a"
+    },
+    {
+      "path": "prog/apps/api/src/modules/integration-entrypoints/presentation/voice-recording.controller.ts",
+      "sha256": "8790b83e838efd52ad1fa897a866f8e7d88716047738c52ade2bd489fa471819"
+    },
+    {
+      "path": "prog/apps/api/src/modules/integrations/application/cabinet-sso.ts",
+      "sha256": "3b431eaaf7e62adfed875a9a8b00f66101a936096d9fce6a95057c5187de91e6"
+    },
+    {
+      "path": "prog/apps/api/src/modules/media-entrypoints/application/attachment-associations.ts",
+      "sha256": "21e5962c2c1e9171b6bb8890b6651758ec165fc22ef19637756eff5c1ba0bd33"
+    },
+    {
+      "path": "prog/apps/api/src/modules/media-entrypoints/application/attachment-authority.ts",
+      "sha256": "5dc9a74e4563cc1e2335bc27031a942383abc932a27585a0c920ba6f1d2e9372"
+    },
+    {
+      "path": "prog/apps/api/src/modules/media-entrypoints/application/attachment-planning.ts",
+      "sha256": "e2fd7630301b216f2685e069b37a0691c5dce49ed5c852cff87de06ec84b5b5e"
+    },
+    {
+      "path": "prog/apps/api/src/modules/media-entrypoints/application/attachment-reads.ts",
+      "sha256": "89adb805b461e76c789c8241512f271871de532f68076a4e7a4a1d81a018b000"
+    },
+    {
+      "path": "prog/apps/api/src/modules/media-entrypoints/application/attachment-sessions.ts",
+      "sha256": "93add68b5777141f501a7784002dac0f5758a8dad4a7ed16acd1f6b89936f025"
+    },
+    {
+      "path": "prog/apps/api/src/modules/media-entrypoints/application/attachment-storage-producer.ts",
+      "sha256": "f3e2f3029b115fb0f8645713459807fdc2ea7810b9bb0773f71e2541163f7633"
+    },
+    {
+      "path": "prog/apps/api/src/modules/media-entrypoints/application/attachments.use-case.ts",
+      "sha256": "5fa5b9a76b083037d446c27c02e4c8bb860e29aa3dcbf72913b0d822ec24e4d7"
+    },
+    {
+      "path": "prog/apps/api/src/modules/media-entrypoints/application/community-child-reads.ts",
+      "sha256": "0a5472cd8c93096f59abd0efd020ae42d9532739a9c3b98d8f4d6e5821089cd7"
+    },
+    {
+      "path": "prog/apps/api/src/modules/media-entrypoints/application/community-joined-authority.ts",
+      "sha256": "aff8d2cc0dff6a302a83647c114a37fdbc32f27b856c97ace1e70768b4496ad6"
+    },
+    {
+      "path": "prog/apps/api/src/modules/media-entrypoints/application/community-metadata-authority.ts",
+      "sha256": "9b43572631727e55900cacdf88822d209b82030cd94ead78a9d6d78827041081"
+    },
+    {
+      "path": "prog/apps/api/src/modules/media-entrypoints/application/community-metadata.use-case.ts",
+      "sha256": "ef97dc08d85e84f68de4cfe7ab187977b917e6473f45a32cf5ae80e4fc77bbf2"
+    },
+    {
+      "path": "prog/apps/api/src/modules/media-entrypoints/application/community-open-authority.ts",
+      "sha256": "1eb8b66fea5d75b14ed13e8df5be578a072db3695ef9b86a8f87d51cb1cbc918"
+    },
+    {
+      "path": "prog/apps/api/src/modules/media-entrypoints/application/community-pair-ownership.ts",
+      "sha256": "5b8eff52f8a83cdb18ea8605ec233b26331e9c7137e2f0bc7c33a015e62ef396"
+    },
+    {
+      "path": "prog/apps/api/src/modules/media-entrypoints/application/media-delivery-authority.ts",
+      "sha256": "7a310629f07c660ba5ce367dcd7f0aa5521e11af18bfcc84ee763136cc68484d"
+    },
+    {
+      "path": "prog/apps/api/src/modules/media-entrypoints/application/media-delivery-sessions.ts",
+      "sha256": "61afcd6858f2f4f96b55b9455762f5affbb61d856b01b5b64d1538600a1d2db6"
+    },
+    {
+      "path": "prog/apps/api/src/modules/media-entrypoints/application/media-delivery.ts",
+      "sha256": "d494216fdc54374ee2100a1add5254f6449b26330f197e0c22e99e36e1ed844f"
+    },
+    {
+      "path": "prog/apps/api/src/modules/media-entrypoints/application/private-rich-content-admission.ts",
+      "sha256": "95ab6071278225858f37f36e0c379974895701fb8a2c729c89eb3c1e2e610395"
+    },
+    {
+      "path": "prog/apps/api/src/modules/media-entrypoints/application/private-rich-content.ts",
+      "sha256": "3ce01928329a15058390fec6534e6671bed9f36e433bbcffa65fd03b407b9178"
+    },
+    {
+      "path": "prog/apps/api/src/modules/media-entrypoints/presentation/attachment-multipart.ts",
+      "sha256": "a148e2d7e30864ce315c4acd6e732ecb31c8a0fd7072dcd9bb136c1077cb52e7"
+    },
+    {
+      "path": "prog/apps/api/src/modules/media-entrypoints/presentation/attachments.controller.ts",
+      "sha256": "7afff096ed713aee0039452728820b8e8dad7361c827608bf0b5fbeef1fa3e05"
+    },
+    {
+      "path": "prog/apps/api/src/modules/media-entrypoints/presentation/community-metadata.controller.ts",
+      "sha256": "9438d215d5ea19b2260f3e2e3cbe65db6cb6271b27de006da384a79e663ad46b"
+    },
+    {
+      "path": "prog/apps/api/src/modules/media-entrypoints/presentation/media-delivery-response.ts",
+      "sha256": "559e2442b246563ffd8eef2034d37bf49876673378601fa8990208d7813075f1"
+    },
+    {
+      "path": "prog/apps/api/src/modules/media-entrypoints/presentation/media-delivery.controller.ts",
+      "sha256": "4357ade92bf1b498b7b634b200bfec57818e9636431427ba32e1d1d8457450b8"
+    },
+    {
+      "path": "prog/apps/api/src/modules/media-entrypoints/presentation/private-rich-content.controller.ts",
+      "sha256": "13108b6ce7f52e1685446d22c1279deaedae2bf9f3b6f28939a212ca6f41bece"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/channel-consent-operation.ts",
+      "sha256": "c0d320b77a85444f2ef17f3908267d2bbf53fa4149bc2d2a9ccd43ac6529267c"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/channel-consent-policy.ts",
+      "sha256": "edb103dcc51226d4242b64c175391b66a3ef5c0bfc44baf67434ae506d563aaf"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/community-dialog-binding.ts",
+      "sha256": "801af9975d9b6ec1ca4b71495f4a151906f088ccbe1245bbef497b723d48b192"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/community-dialog-reader.ts",
+      "sha256": "0a6af5600476753773512a4bc2d4aa0e202ab24b24fab9c066c6febf53dfa986"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/contact-binding-command.ts",
+      "sha256": "cdce53dae1c4f3b93584109009b923078429a40df0b77d5290e80dc399ae6700"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/contact-binding-contacts.ts",
+      "sha256": "4cbe5bca6898c4bb351b89f3401c2977612c562b09ca7cd3c5dfc9ef0c6c0243"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/contact-binding-operation.ts",
+      "sha256": "5ec09959e252a66455c2486925998311c61a3a0753f308da4935e65b7fa8c72c"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/contact-binding-policy.ts",
+      "sha256": "9fe2be7d456a5225432c2c5570586faeba357c772a4f2bc0e9dae40abbd80e7c"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/contact-binding-targets.ts",
+      "sha256": "addc7503b6595bbb20c506c2df9020e4df849ecfdf37b5c3846cccd1d88be54f"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/contact-binding-transaction.ts",
+      "sha256": "8aff6d94e7b3ee416526b8370a42e5bc73982247dc222847e0afcaaa9e97b653"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/contact-binding-use-case.ts",
+      "sha256": "65220da48ddb358419ecb5991f15957a3a71ab989c9da8d46399cbc9f0fa2c87"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/contact-binding.ts",
+      "sha256": "a142b1372bf7e9998b350379d89682580fa29c296543da8f5bcd9cc93daa800c"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/contact-details.ts",
+      "sha256": "519816655cabfa48eb0cf3a0651683305f67feee11446b3e566daee7cb1546b5"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/contact-list.repository.ts",
+      "sha256": "54d9d3dcc133fd387be39af08d28991811f8c56a1449a1469c459a89d431b93b"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/contact.facade.ts",
+      "sha256": "995ff0c485a7576a0a895fecddc701cadde0f66b9ab1015da547af5bd04ddc3b"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/contact.repository.ts",
+      "sha256": "f929f0140a3c4476163cea12f85d9fca8ef33df3a1d51f1cd350b510e5947dc3"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/conversation-resolve-accounts.ts",
+      "sha256": "7b46121af8fa52e37a902aa3bdfbbc7b245e66f2d7fd6793a5c80b6314c68cab"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/conversation-resolve-mutation.ts",
+      "sha256": "09ab952d22e18bb6739652e3b4dbcf2b3823bdbcdb5fcf4d4e5345637888af65"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/conversation-resolve-observation.ts",
+      "sha256": "36f0b2bf0640006a87dc9372099370f646d794d5d30d3048453c1038c0f9162b"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/conversation-resolve.ports.ts",
+      "sha256": "fd41ed6dfe4ab4355d0f7c4ba92b8fdbe8c54965ecefe3805ced06f759e45aa0"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/conversation-resolve.ts",
+      "sha256": "25392b64736b9c4d14a0b5afd75985279db77e4bbed5bd37cd803753795d8319"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/create-contact.operation.ts",
+      "sha256": "bed8a8a94e0bc8223497966a9db624d6e5bf5eb2158da3b47747c7b76884b913"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/create-contact.use-case.ts",
+      "sha256": "48b2102a753f0de1c8c81904f442ffaf9faa051e4cc277da96f5a9da1fa599c5"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/current-channel-consent.ts",
+      "sha256": "9a5cdc186c5d049a5c2a327415c33d1cb3f1a98452bbdeeb4c2a5fd7ddbdc952"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/delivery-recovery-lookup.ts",
+      "sha256": "5e5ef3649bb4928027712021366efe59cfaeae209c70b67911c4c84d7df317e9"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/delivery-recovery-operation.ts",
+      "sha256": "6f399275ebb2aa8d0875988760b4acb00e6685d49ffd6035c35f454cd260f3d7"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/delivery-recovery-planning.ts",
+      "sha256": "d0d4ddeb26f4133c3549a138daeb07bf6dc0e9653baaca25e80cad023098b744"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/delivery-recovery-policy.ts",
+      "sha256": "f9f41ae073fa26c6a7735546d5c0f4f19a7b939efa9c08cc0a6cdc1e0b5022cc"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/delivery-recovery-scope.ts",
+      "sha256": "f7b334d10bef8867ea4db72e443053748e5b10f7a73c7a57f7b74e29aab6d6c1"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/delivery-recovery.facade.ts",
+      "sha256": "8c368fcdaf40d3694e8570a07f88eae9235fb73dc38befa07b15ec24ecb56d4b"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/delivery-recovery.repository.ts",
+      "sha256": "796d90d4d9168259f1e95bbb81fc5862923a223189450884715711df788055c6"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/delivery-recovery.ts",
+      "sha256": "e1850aaab3ac5fe32c159db8f80dad1451d42592ba7c0440a4975b453504a3ab"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/dialog-archive-outcome.ts",
+      "sha256": "4d3eea9c6118b26c6a2b4569446bb709f69d6f0d5460bb6a6e62f6fb2a2e726e"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/dialog-delete.ts",
+      "sha256": "7acaa4748d41a9cc04525b83313d509037b68e91ce5ae2cb4ba4c0dcf6b2cfd9"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/dialog-purge-participant.ts",
+      "sha256": "75ae19c57b8c86a56c6e346edebff15c3f624ecf38712659426b5973c951982b"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/dialog-purge-planning.ts",
+      "sha256": "9f0aa4e842a071f20834cc78cd8a5c3f14d14d0eba83650a9c6bc1bd6eb965ea"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/dialog-purge.operation.ts",
+      "sha256": "6e9c2b951ea31359918232471f4a28bb8bbeb6beb9685909c7cbb93494ea7c22"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/dialog-sessions.facade.ts",
+      "sha256": "cb9d7bf249f5c54700257298fb4413f7b89e6e70ea4df82214f389dad287fe97"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/dialog-sessions.operation.ts",
+      "sha256": "8b018619dcf0767bdb3d650ebe53e318c18b74adc410b2e415d2d31d56382474"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/dialog-sessions.ts",
+      "sha256": "28ebee2a359739b3ec0fc3a518f32826b6eb2e9ae18ed27ca96f21b8620b71fb"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/dialog-transfer-operation.ts",
+      "sha256": "d537f31dca9d517b674357334d6995df786e8e4d4d0cfea444ea9d746c8fc341"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/dialog-transfer-transaction.ts",
+      "sha256": "2252c9404d5c752ad162334459505feda9e11100ead90d03c0a182770df3931d"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/dialog-transfer-use-cases.ts",
+      "sha256": "0b0aabddae9e8aa669f256d909ae33038a3c7b112d3a6f52f8f64f1c90021450"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/dialog-transfer.ts",
+      "sha256": "3a1387de01fc52da2e99a89527842805bf15660e5143955fdbb0771093006a65"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/get-contact-details.use-case.ts",
+      "sha256": "28d887bf7fd5c014766a76c32745cb63e54f0068eda23d642ebbf743e2e3bd38"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/get-transfer-state.ts",
+      "sha256": "70ed5adfad3214cfd82725d115d7ca145c5c7fddba93ed8db8f107b944220dde"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/list-contacts.operation.ts",
+      "sha256": "f5acd4456c98a551cda6c4293a5383f8e666caedbb59dff53f51fc0dc4635bae"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/list-contacts.use-case.ts",
+      "sha256": "9d13b44af78dfe69fc485597a108630f3a0ed147fe8084ec89bbda07b3e01d6a"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/message-read-eligibility.ts",
+      "sha256": "d8ceaa623b3531ec3c63abf4a86a6a436ff528ec7c1a42615634fc4ef7f3781e"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/message-read-planning.ts",
+      "sha256": "51bab855001652557ad749baeb7b72875de67c119edd86380201633a91e53d82"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/message-reads.ts",
+      "sha256": "61e7c7a20b17e79a4284ba5f187ce748efeb91288f581818927403994ab4856c"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/outgoing-attachment-binding.ts",
+      "sha256": "dda6a5bbe58a1296cce995e481d02dc12c4ae791d442b5494e001a2e8fe182a1"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/outgoing-attachment-planning.ts",
+      "sha256": "0869893fc7bc291d90eab618dd7e49132094f33ad487ac16779b89f32831aa40"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/outgoing-command-operation.ts",
+      "sha256": "9e6a5ca200c1ba88737fd6e7c5e7afa17c750134853f7a68b02341f33abafeb1"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/outgoing-command-payload.ts",
+      "sha256": "0f570339945e217d11a1836cafe57ce8f49353cdd4bff84a93043bc2ec898b24"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/outgoing-command-planning.ts",
+      "sha256": "c26f04d2cd3d590b72c21251ef9bcb879c4bf881da803de117cb2fc6184e6c6e"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/outgoing-command-policy.ts",
+      "sha256": "c9a69429a808877a2b8f9430c6e9fc936a100c579c7961976e7bff512598d982"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/outgoing-command.repository.ts",
+      "sha256": "b72a84191c6cbbd4baf4f134e8909edcfc48e469aece33d7c1c36fac2f2e2ef9"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/outgoing-command.ts",
+      "sha256": "9c1a80873004b64872a13441c1cd84c6b62f51824567829a5754c36440b199ac"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/outgoing-operation-capabilities.ts",
+      "sha256": "0bafacdcfffcc31f003c302bed1de9646585d9cb5cd34ec85149523e1e735793"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/outgoing-origin-transaction.ts",
+      "sha256": "ef22daa5a6a1c307fd282cb0d384cdccdc80e1ee805733de3f73e61ecc9f72bc"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/private-delivery-credentials.ts",
+      "sha256": "f84105fec423e68664b51a67e87314736a002d89796287b8e127abb424e42342"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/provider-read-boundaries.ts",
+      "sha256": "48bccba1edc56bb701f7f07d9b5063cd0f1fb47286e02c2ebfe75e0f5bb723a7"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/provider-read-boundary-authority.ts",
+      "sha256": "a575be91cfa0d31cff72bd4ef8fa852b977e14a7db4ce7c033e6e476527a1de9"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/read-contact-details.operation.ts",
+      "sha256": "96f1973d992fd13c30e8196dd533b982f10d87b67fc334cd8fc33a482eb668ba"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/presentation/contact-binding-mapper.ts",
+      "sha256": "ca90cf54febf39495f0da61591309c3e1cd507dc91c51878021bdea4102d237d"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/presentation/contact-binding.controller.ts",
+      "sha256": "b62b45f7ab7a38744ff0f07e6e2d31f34b03cf13ee0d2ef9ff7382127bfe8f7a"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/presentation/contact-body-parser.ts",
+      "sha256": "40677aa53a2f03a889d81ba064e00226dca596e86c69076fbce5e2f7be4b43be"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/presentation/contact-json-response.ts",
+      "sha256": "bba2986ca884e6fc97a151f2e4179bf23d73a26cc61a7c9e9ecc082c03cdec0f"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/presentation/contacts.controller.ts",
+      "sha256": "208b845c66309d172be6a702e1c835300499271e913699978646fc20e62387b1"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/presentation/conversation-resolve.controller.ts",
+      "sha256": "1d301b3916f603e9bf9d03257e83714f553e41cb8a82600d92b2771fd54e986e"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/presentation/delivery-recovery.controller.ts",
+      "sha256": "b930cdeb9759155a46e734e115a58362a1f8763f760ccfd0e60c3955e850c4af"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/presentation/dialog-delete.controller.ts",
+      "sha256": "00aaab15deafe830db1f6ea1b043ede7622fc149e6df5fbeab1df9373a6755d9"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/presentation/dialog-sessions.controller.ts",
+      "sha256": "e6d625a8b3c88295632e2ff1686e09b682134b89f0b995872c61e877f8547701"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/presentation/dialog-transfer-mapper.ts",
+      "sha256": "2885483581208735fba5e84febf9bd1dd8a44d6ebe380264c3ae70790e9544f7"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/presentation/dialog-transfer.controller.ts",
+      "sha256": "4e9932fb6572abc64db35dc67dc2bb2d8b959a22aac736d2da29fb787cea4c5c"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/presentation/message-reads.controller.ts",
+      "sha256": "f957d3b00c0d8f21e0721c78c33226469f56a5fe689c63acac85ff0686dc26aa"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/presentation/outgoing-command-body-parser.ts",
+      "sha256": "333b931a577bedb1da322ccd2e1cf981efad646ccf41796bac8bad043c96dd10"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/presentation/outgoing-command.controller.ts",
+      "sha256": "988f39a32a144ae56b5b8db40dc46551749caad0c3c51e665f7029b0dc5e8f62"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/presentation/private-delivery-headers.ts",
+      "sha256": "8a3e149d32088e1225c3bf12235a7cac48a36e2b95397d2f6c28c889e77f9fb3"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/presentation/provider-read-boundaries.controller.ts",
+      "sha256": "2b2e5a75b93d66a28c7e50b901b78ebee8bfc9b719cf9c8ebcfa3911cd12a65c"
+    },
+    {
+      "path": "prog/apps/api/test/integration/cabinet-sso.spec.ts",
+      "sha256": "0338b2d0677bb2c34cba30a619a03897a10cd63351b25b5c4432fb1957a0b44a"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/decision-records/module-boundaries.md",
+      "sha256": "a9cd614c5e1c202e0a18007d8d760cbc5220fb3fd8ebde8b0a389f4fc63adc8d"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/decision-records/parity-decisions.md",
+      "sha256": "c85fb6bef15e108877e4064d01846e1378a76c50e6a590dfd90b10f0c88849a3"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/decision-records/provider-support.md",
+      "sha256": "bf26ab5ff4f4e8089a25288078176fba055e65bc507935cd2e72614a8856e8e9"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/decision-records/role-scope.md",
+      "sha256": "0ceedf568586e599b30a2a9711d6d83713bb9c129900b90713c88078d708a29b"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/decision-records/sso-protocol.md",
+      "sha256": "60e32978dbf565839db1b51606d9c3d4fe51c1fc87a27a19f64b750c265a48e5"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/admissions/owner-fast-minimal-20261212.json",
+      "sha256": "f6f57ee8649f2c31c6ee7a6c9e0bbbda9a50faf454b04d6306ed52759f5f6f2e"
+    }
+  ],
+  "waitingFor": [],
+  "live": false,
+  "details": {
+    "originalWriteScope": [
+      "apps/api/src/modules/integrations/domain/cabinet-sso.ts",
+      "apps/api/src/modules/integrations/application/cabinet-sso.ts",
+      "apps/api/src/modules/integrations/infrastructure/cabinet-sso-adapter.ts",
+      "apps/api/src/modules/integrations/presentation/cabinet-sso.controller.ts",
+      "apps/api/test/integration/cabinet-sso.spec.ts",
+      "apps/api/src/modules/integrations/index.ts",
+      "apps/api/src/modules/integrations/integrations.module.ts",
+      "apps/api/src/modules/integrations/infrastructure/persistence/cabinet-sso.table.ts",
+      "packages/contracts/src/messagebox/cabinet-sso.ts",
+      "packages/contracts/src/index.ts",
+      "apps/api/src/app.module.ts",
+      "apps/api/drizzle/<tool-generated-SQL-for-MB4-082>",
+      "apps/api/drizzle/meta/<tool-generated-snapshot-for-MB4-082>",
+      "apps/api/drizzle/meta/_journal.json"
+    ],
+    "writeCandidates": [
+      "prog/apps/api/src/modules/access/application/access-authentication.ts",
+      "prog/apps/api/src/modules/access/application/access-policy.ts",
+      "prog/apps/api/src/modules/access/application/integration-scope.ts",
+      "prog/apps/api/src/modules/access/application/revocation.ts",
+      "prog/apps/api/src/modules/access/domain/integration-scope.ts",
+      "prog/apps/api/src/modules/access/domain/revocation.ts",
+      "prog/apps/api/src/modules/access/infrastructure/integration-scope.adapter.ts",
+      "prog/apps/api/src/modules/administration/application/account-group-policy-changes.ts",
+      "prog/apps/api/src/modules/administration/application/account-group-policy.operation.ts",
+      "prog/apps/api/src/modules/administration/application/cabinet-credentials.ts",
+      "prog/apps/api/src/modules/administration/application/create-membership.use-case.ts",
+      "prog/apps/api/src/modules/administration/application/delete-group.operation.ts",
+      "prog/apps/api/src/modules/administration/application/delete-group.use-case.ts",
+      "prog/apps/api/src/modules/administration/application/groups-http.use-case.ts",
+      "prog/apps/api/src/modules/administration/application/list-memberships.use-case.ts",
+      "prog/apps/api/src/modules/administration/application/list-tenant-audit.operation.ts",
+      "prog/apps/api/src/modules/administration/application/list-tenant-audit.use-case.ts",
+      "prog/apps/api/src/modules/administration/application/manage-account-groups.use-case.ts",
+      "prog/apps/api/src/modules/administration/application/manage-groups.use-case.ts",
+      "prog/apps/api/src/modules/administration/application/manage-membership.use-case.ts",
+      "prog/apps/api/src/modules/administration/application/manage-user-group-policy.use-case.ts",
+      "prog/apps/api/src/modules/administration/application/membership-http.use-case.ts",
+      "prog/apps/api/src/modules/administration/application/membership-mutation-routing.ts",
+      "prog/apps/api/src/modules/administration/application/provider-account-administration.use-case.ts",
+      "prog/apps/api/src/modules/administration/application/tenant-admin-overview.operation.ts",
+      "prog/apps/api/src/modules/administration/application/tenant-admin-overview.use-case.ts",
+      "prog/apps/api/src/modules/administration/presentation/account-group-policy.controller.ts",
+      "prog/apps/api/src/modules/administration/presentation/cabinet-credentials.ts",
+      "prog/apps/api/src/modules/administration/presentation/delete-group.controller.ts",
+      "prog/apps/api/src/modules/administration/presentation/groups.controller.ts",
+      "prog/apps/api/src/modules/administration/presentation/memberships.controller.ts",
+      "prog/apps/api/src/modules/administration/presentation/provider-accounts.controller.ts",
+      "prog/apps/api/src/modules/administration/presentation/tenant-admin.controller.ts",
+      "prog/apps/api/src/modules/administration/presentation/user-group-policy.controller.ts",
+      "prog/apps/api/src/modules/integration-entrypoints/application/cabinet-authority.ts",
+      "prog/apps/api/src/modules/integration-entrypoints/application/cabinet-browser-policy.ts",
+      "prog/apps/api/src/modules/integration-entrypoints/presentation/dialog-credential-boundary.ts",
+      "prog/apps/api/src/modules/integration-entrypoints/presentation/voice-recording.controller.ts",
+      "prog/apps/api/src/modules/integrations/application/cabinet-sso.ts",
+      "prog/apps/api/src/modules/media-entrypoints/application/attachment-associations.ts",
+      "prog/apps/api/src/modules/media-entrypoints/application/attachment-authority.ts",
+      "prog/apps/api/src/modules/media-entrypoints/application/attachment-planning.ts",
+      "prog/apps/api/src/modules/media-entrypoints/application/attachment-reads.ts",
+      "prog/apps/api/src/modules/media-entrypoints/application/attachment-sessions.ts",
+      "prog/apps/api/src/modules/media-entrypoints/application/attachment-storage-producer.ts",
+      "prog/apps/api/src/modules/media-entrypoints/application/attachments.use-case.ts",
+      "prog/apps/api/src/modules/media-entrypoints/application/cabinet-credentials.ts",
+      "prog/apps/api/src/modules/media-entrypoints/application/community-child-reads.ts",
+      "prog/apps/api/src/modules/media-entrypoints/application/community-joined-authority.ts",
+      "prog/apps/api/src/modules/media-entrypoints/application/community-metadata-authority.ts",
+      "prog/apps/api/src/modules/media-entrypoints/application/community-metadata.use-case.ts",
+      "prog/apps/api/src/modules/media-entrypoints/application/community-open-authority.ts",
+      "prog/apps/api/src/modules/media-entrypoints/application/community-pair-ownership.ts",
+      "prog/apps/api/src/modules/media-entrypoints/application/media-delivery-authority.ts",
+      "prog/apps/api/src/modules/media-entrypoints/application/media-delivery-sessions.ts",
+      "prog/apps/api/src/modules/media-entrypoints/application/media-delivery.ts",
+      "prog/apps/api/src/modules/media-entrypoints/application/private-rich-content-admission.ts",
+      "prog/apps/api/src/modules/media-entrypoints/application/private-rich-content.ts",
+      "prog/apps/api/src/modules/media-entrypoints/presentation/attachment-multipart.ts",
+      "prog/apps/api/src/modules/media-entrypoints/presentation/attachments.controller.ts",
+      "prog/apps/api/src/modules/media-entrypoints/presentation/cabinet-credentials.ts",
+      "prog/apps/api/src/modules/media-entrypoints/presentation/community-metadata.controller.ts",
+      "prog/apps/api/src/modules/media-entrypoints/presentation/media-delivery-response.ts",
+      "prog/apps/api/src/modules/media-entrypoints/presentation/media-delivery.controller.ts",
+      "prog/apps/api/src/modules/media-entrypoints/presentation/private-rich-content.controller.ts",
+      "prog/apps/api/src/modules/messaging/application/cabinet-credentials.ts",
+      "prog/apps/api/src/modules/messaging/application/channel-consent-operation.ts",
+      "prog/apps/api/src/modules/messaging/application/channel-consent-policy.ts",
+      "prog/apps/api/src/modules/messaging/application/community-dialog-binding.ts",
+      "prog/apps/api/src/modules/messaging/application/community-dialog-reader.ts",
+      "prog/apps/api/src/modules/messaging/application/contact-binding-command.ts",
+      "prog/apps/api/src/modules/messaging/application/contact-binding-contacts.ts",
+      "prog/apps/api/src/modules/messaging/application/contact-binding-operation.ts",
+      "prog/apps/api/src/modules/messaging/application/contact-binding-policy.ts",
+      "prog/apps/api/src/modules/messaging/application/contact-binding-targets.ts",
+      "prog/apps/api/src/modules/messaging/application/contact-binding-transaction.ts",
+      "prog/apps/api/src/modules/messaging/application/contact-binding-use-case.ts",
+      "prog/apps/api/src/modules/messaging/application/contact-binding.ts",
+      "prog/apps/api/src/modules/messaging/application/contact-details.ts",
+      "prog/apps/api/src/modules/messaging/application/contact-list.repository.ts",
+      "prog/apps/api/src/modules/messaging/application/contact.facade.ts",
+      "prog/apps/api/src/modules/messaging/application/contact.repository.ts",
+      "prog/apps/api/src/modules/messaging/application/conversation-resolve-accounts.ts",
+      "prog/apps/api/src/modules/messaging/application/conversation-resolve-mutation.ts",
+      "prog/apps/api/src/modules/messaging/application/conversation-resolve-observation.ts",
+      "prog/apps/api/src/modules/messaging/application/conversation-resolve.ports.ts",
+      "prog/apps/api/src/modules/messaging/application/conversation-resolve.ts",
+      "prog/apps/api/src/modules/messaging/application/create-contact.operation.ts",
+      "prog/apps/api/src/modules/messaging/application/create-contact.use-case.ts",
+      "prog/apps/api/src/modules/messaging/application/current-channel-consent.ts",
+      "prog/apps/api/src/modules/messaging/application/delivery-recovery-lookup.ts",
+      "prog/apps/api/src/modules/messaging/application/delivery-recovery-operation.ts",
+      "prog/apps/api/src/modules/messaging/application/delivery-recovery-planning.ts",
+      "prog/apps/api/src/modules/messaging/application/delivery-recovery-policy.ts",
+      "prog/apps/api/src/modules/messaging/application/delivery-recovery-scope.ts",
+      "prog/apps/api/src/modules/messaging/application/delivery-recovery.facade.ts",
+      "prog/apps/api/src/modules/messaging/application/delivery-recovery.repository.ts",
+      "prog/apps/api/src/modules/messaging/application/delivery-recovery.ts",
+      "prog/apps/api/src/modules/messaging/application/dialog-archive-outcome.ts",
+      "prog/apps/api/src/modules/messaging/application/dialog-delete.ts",
+      "prog/apps/api/src/modules/messaging/application/dialog-purge-participant.ts",
+      "prog/apps/api/src/modules/messaging/application/dialog-purge-planning.ts",
+      "prog/apps/api/src/modules/messaging/application/dialog-purge.operation.ts",
+      "prog/apps/api/src/modules/messaging/application/dialog-sessions.facade.ts",
+      "prog/apps/api/src/modules/messaging/application/dialog-sessions.operation.ts",
+      "prog/apps/api/src/modules/messaging/application/dialog-sessions.ts",
+      "prog/apps/api/src/modules/messaging/application/dialog-transfer-operation.ts",
+      "prog/apps/api/src/modules/messaging/application/dialog-transfer-transaction.ts",
+      "prog/apps/api/src/modules/messaging/application/dialog-transfer-use-cases.ts",
+      "prog/apps/api/src/modules/messaging/application/dialog-transfer.ts",
+      "prog/apps/api/src/modules/messaging/application/get-contact-details.use-case.ts",
+      "prog/apps/api/src/modules/messaging/application/get-transfer-state.ts",
+      "prog/apps/api/src/modules/messaging/application/list-contacts.operation.ts",
+      "prog/apps/api/src/modules/messaging/application/list-contacts.use-case.ts",
+      "prog/apps/api/src/modules/messaging/application/message-read-eligibility.ts",
+      "prog/apps/api/src/modules/messaging/application/message-read-planning.ts",
+      "prog/apps/api/src/modules/messaging/application/message-reads.ts",
+      "prog/apps/api/src/modules/messaging/application/outgoing-attachment-binding.ts",
+      "prog/apps/api/src/modules/messaging/application/outgoing-attachment-planning.ts",
+      "prog/apps/api/src/modules/messaging/application/outgoing-command-operation.ts",
+      "prog/apps/api/src/modules/messaging/application/outgoing-command-payload.ts",
+      "prog/apps/api/src/modules/messaging/application/outgoing-command-planning.ts",
+      "prog/apps/api/src/modules/messaging/application/outgoing-command-policy.ts",
+      "prog/apps/api/src/modules/messaging/application/outgoing-command.repository.ts",
+      "prog/apps/api/src/modules/messaging/application/outgoing-command.ts",
+      "prog/apps/api/src/modules/messaging/application/outgoing-operation-capabilities.ts",
+      "prog/apps/api/src/modules/messaging/application/outgoing-origin-transaction.ts",
+      "prog/apps/api/src/modules/messaging/application/private-delivery-credentials.ts",
+      "prog/apps/api/src/modules/messaging/application/provider-read-boundaries.ts",
+      "prog/apps/api/src/modules/messaging/application/provider-read-boundary-authority.ts",
+      "prog/apps/api/src/modules/messaging/application/read-contact-details.operation.ts",
+      "prog/apps/api/src/modules/messaging/presentation/cabinet-credentials.ts",
+      "prog/apps/api/src/modules/messaging/presentation/contact-binding-mapper.ts",
+      "prog/apps/api/src/modules/messaging/presentation/contact-binding.controller.ts",
+      "prog/apps/api/src/modules/messaging/presentation/contact-body-parser.ts",
+      "prog/apps/api/src/modules/messaging/presentation/contact-json-response.ts",
+      "prog/apps/api/src/modules/messaging/presentation/contacts.controller.ts",
+      "prog/apps/api/src/modules/messaging/presentation/conversation-resolve.controller.ts",
+      "prog/apps/api/src/modules/messaging/presentation/delivery-recovery.controller.ts",
+      "prog/apps/api/src/modules/messaging/presentation/dialog-delete.controller.ts",
+      "prog/apps/api/src/modules/messaging/presentation/dialog-sessions.controller.ts",
+      "prog/apps/api/src/modules/messaging/presentation/dialog-transfer-mapper.ts",
+      "prog/apps/api/src/modules/messaging/presentation/dialog-transfer.controller.ts",
+      "prog/apps/api/src/modules/messaging/presentation/message-reads.controller.ts",
+      "prog/apps/api/src/modules/messaging/presentation/outgoing-command-body-parser.ts",
+      "prog/apps/api/src/modules/messaging/presentation/outgoing-command.controller.ts",
+      "prog/apps/api/src/modules/messaging/presentation/private-delivery-headers.ts",
+      "prog/apps/api/src/modules/messaging/presentation/provider-read-boundaries.controller.ts",
+      "prog/apps/api/test/integration/cabinet-sso.spec.ts"
+    ],
+    "previouslyAccepted": {
+      "path": "execution-run/results/MB4-082-owning-cabinet-current-browser-correction-20261129.json",
+      "sha256": "fb0a8701cc7f1ef9205c69ff69c64023c3a2989f03360b024a6cc1228951ca22"
+    },
+    "verificationWindow": {
+      "path": "execution-run/admissions/owner-fast-minimal-20261212.json",
+      "sha256": "f6f57ee8649f2c31c6ee7a6c9e0bbbda9a50faf454b04d6306ed52759f5f6f2e"
+    },
+    "missingInputs": [
+      {
+        "path": "prog/docker/verification/dialog-ingress-b/inputs.mjs",
+        "method": "assets()",
+        "need": "Включить точный PCM worklet из JS текущего Web в assets.json и подтвердить SHA. Путь штатной фикстуры вне окна записи. Готовая замена для собственной копии находится в future/inputs.mjs. Пока не подключена, загрузка worklet в профиле может дать 404.",
+        "inspectedVersion": "304b6625c2cae5ec3522a83e330a6a7bce1f261641b2a71addc71f7356789e4f"
+      },
+      {
+        "path": "prog/apps/web/src/features/timeline-ui/index.ts",
+        "method": "TimelineViewProps.access.principal",
+        "need": "Публичный вариант full_iframe с проверенной сессией. Реализован просмотр своей ленты из допустимого DTO, без cookie.",
+        "inspectedVersion": "d7b247a02c556a02bd10ad401231e351116bac75498572c980f9abc642087661"
+      },
+      {
+        "path": "prog/apps/api/src/modules/messaging/application/dialog-sessions.ts",
+        "method": "DialogActionMutations.prepare, prepareRead, revalidate",
+        "need": "Подтвердить T2 для отдельных команд передачи, архивирования, удаления и отметки чтения с авторизацией владельца операции. Текущие start, takeover и close делегируют непосредственно DialogSessionsOperation.execute с прежними блокировками.",
+        "inspectedVersion": "28ebee2a359739b3ec0fc3a518f32826b6eb2e9ae18ed27ca96f21b8620b71fb"
+      },
+      {
+        "path": "prog/apps/api/src/modules/messaging/application/channel-consent-policy.ts",
+        "method": "ChannelConsentPolicy.context",
+        "need": "Точный T2-допуск для управления согласием на выбранном канале. Не подставлять локальные полномочия.",
+        "inspectedVersion": "edb103dcc51226d4242b64c175391b66a3ef5c0bfc44baf67434ae506d563aaf"
+      },
+      {
+        "path": "prog/apps/web/src/features/contacts-ui/api/requests.ts",
+        "method": "createContact, bindContact, resolveConversation",
+        "need": "Публичные команды с подтверждённым T2, владельцем соответствующей операции API и точными маршрутами шлюза.",
+        "inspectedVersion": "a5e7bf08f3c449f5beec63489a9bd87211a1e7da17c5119bee93e29e242d08f6"
+      },
+      {
+        "path": "prog/apps/web/src/features/session-ui/api/requests.ts",
+        "method": "sendSessionIntent, readDeletionPreview, readSessionOptions",
+        "need": "Отдельный разрешённый T2-контракт сложных действий и подтверждений.",
+        "inspectedVersion": "3916e2afa5643593c29f29ae6a2a85dd39ad96d712299772367d4387a9e35b4e"
+      },
+      {
+        "path": "prog/apps/web/src/features/timeline-ui/api/requests.ts",
+        "method": "markRead",
+        "need": "Авторизованная отметка прочтения T2 при видимости и в активной вкладке.",
+        "inspectedVersion": "303b6db7fb06b622229c381379deeddd122d6c28957fdd093382c7f804af1607"
+      },
+      {
+        "path": "prog/apps/web/src/features/composer-ui/api/requests.ts",
+        "method": "executeCommand, readOriginalSend",
+        "need": "Подтверждённый T2 для отправки и проверки неизвестного исхода до подключения редактора.",
+        "inspectedVersion": "34c8bd21ecd38d78842a84392ac61e88dc161f1325ff88e90590a9cd833c41d0"
+      },
+      {
+        "path": "prog/apps/web/src/features/media-ui/api/requests.ts",
+        "method": "mediaHttpTransport.upload",
+        "need": "T2 разрешение отправлять вложения и голос с текущими ограничениями. Для просмотра используются текущие адреса защищённых вложений.",
+        "inspectedVersion": "2020b8452dfe6ba48a5dde7b759656a5f2e080d94b67a6238d1c93ebfe3a9126"
+      },
+      {
+        "path": "prog/apps/web/src/features/community-ui/api/requests.ts",
+        "method": "readCabinetChannel, richRequest, readCabinetAvatar",
+        "need": "Разрешённое T2 чтение. В cabinet-ingress.conf обработчики stories и avatar сейчас принимают локальный cookie, переключение на него исключено.",
+        "inspectedVersion": "ca16c1176ad448a8011d8d0bdbb5267d20a61dc8af3d2679874a0e789ae23c1e"
+      },
+      {
+        "path": "prog/apps/web/src/features/client-admin-ui/api/requests.ts",
+        "method": "writeAdmin",
+        "need": "Отдельные подтверждённые T2 команды для настроек организации. Допуск этого этапа ограничен чтением.",
+        "inspectedVersion": "c40af465d080dbbfed7f64a5360b377a39ae65250558d9e75845bba7cc14e8c1"
+      },
+      {
+        "path": "prog/apps/web/src/features/accounts-ui/api/requests.ts",
+        "method": "readHealth, readLogs, updateAccount, changeAuthorization",
+        "need": "Для расширенной диагностики и записи требуются полномочия T2 на конкретном аккаунте. Platform grants не передавать.",
+        "inspectedVersion": "d325cbe7c6055cfad37ba08f9cac5c120eab433636dcd6beb33153a677af7c34"
+      }
+    ],
+    "unmodifiedLaunch": {
+      "path": "execution-run/results/MB4-082-owning-cabinet-current-browser-correction-20261129.json",
+      "sha256": "fb0a8701cc7f1ef9205c69ff69c64023c3a2989f03360b024a6cc1228951ca22"
+    }
+  }
+}

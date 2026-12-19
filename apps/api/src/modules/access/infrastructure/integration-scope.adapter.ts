@@ -9,6 +9,8 @@ import {
   SessionResourceUnavailableError,
 } from '../application/session-resource-authority.js';
 import {
+  DialogCallMediaScope,
+  type DialogCallMediaSources,
   IntegrationScopeFacade,
   type IntegrationScopeRegistration,
   type IntegrationScopeProducer,
@@ -74,6 +76,9 @@ export class CurrentIntegrationScope
     private readonly history: HistoryReadAuthorityFacade,
   ) {
     super();
+  }
+  forDialogCallMedia(sources: DialogCallMediaSources): DialogCallMediaScope {
+    return new DialogCallMediaScope(this.transactions, this.reads, sources);
   }
   registerProducer(producer: IntegrationScopeProducer): void {
     if (this.producer) throw new AccessDeniedError();

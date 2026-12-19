@@ -8,7 +8,9 @@ import {
   MessageBoxDialogCurrentResponse,
   MessageBoxDialogSnapshotResponse,
   MessageBoxHistoryResponse,
+  MessageBoxHistoryResponseWithCalls,
 } from '../../../packages/contracts/dist/index.js';
+import { inspectWorklet } from './inputs.mjs';
 import { inChromium } from './browser.mjs';
 import {
   entry,
@@ -84,6 +86,8 @@ function checkHidden(response) {
     'x-dialog-launch-reference',
     'x-dialog-parent-origin',
     'x-dialog-launch-code',
+    'x-dialog-sdk-generation',
+    'x-dialog-sdk-projection',
     'set-cookie',
     'location',
   ])
@@ -224,16 +228,19 @@ async function reads(frame, exchange, data, other) {
   const calls = await frame.evaluate(
     async ({ path, auth }) => {
       const reply = await fetch(path, { credentials: 'omit', headers: { Authorization: auth } });
-      return { status: reply.status, error: (await reply.json()).error.code };
+      return { status: reply.status, body: await reply.json() };
     },
     { path: prefix + 'history?messenger=telegram&include_calls=1', auth },
   );
-  result.callsControl = {
-    status: calls.status,
-    expectedUnavailable: calls.error === 'DEPENDENCY_UNAVAILABLE',
-  };
-  assert.deepEqual(calls, { status: 503, error: 'DEPENDENCY_UNAVAILABLE' });
-  return { output, calls: calls.status };
+  result.callsControl = { status: calls.status };
+  assert.equal(calls.status, 200);
+  const withCalls = MessageBoxHistoryResponseWithCalls.parse(calls.body);
+  assert.equal(withCalls.subject_id, data.subjectId);
+  assert.ok(JSON.stringify(withCalls).includes(data.label));
+  assert.ok(!JSON.stringify(withCalls).includes(other.label));
+  const callRows = withCalls.items.filter(({ kind }) => kind.startsWith('call_')).length;
+  assert.equal(callRows, 0, 'This gateway fixture seeded messages only.');
+  return { output, calls: { status: calls.status, callRows } };
 }
 
 async function rawReads(exchange) {
@@ -256,6 +263,8 @@ async function rawReads(exchange) {
     ['null', ['Origin: null'], 403],
     ['cookie', ['Cookie: mb_session=synthetic'], 403],
     ['cookie-empty', ['Cookie:'], 403],
+    ['mixed-csrf', ['X-CSRF-Token: invalid'], 403],
+    ['unexpected-outcome-key', ['X-MessageBox-Original-Idempotency-Key: invalid'], 403],
     ['cookie-duplicate', ['Cookie: a=b', 'cookie: c=d'], 403],
     [
       'forwarded-ignored',
@@ -361,6 +370,9 @@ async function owning() {
   const codes = [await codeFor(a), await codeFor(b)];
   const spoof = {
     'X-Dialog-Launch-Code': 'bypass-test',
+    'X-Dialog-Sdk-Generation': '1',
+    'X-Dialog-Sdk-Projection': '{}',
+    'X-Embed-Parent': [originB, 'null'],
     'X-Dialog-Parent-Origin': originB,
     'X-Dialog-Launch-Reference': randomUUID(),
     'X-Forwarded-Host': new URL(originB).host,
@@ -402,9 +414,14 @@ async function owning() {
           '/embed/cabinet',
           '/api/health',
           '/api/v1/dialog-embed/launch',
+          '/api/v1/dialog-embed/sdk-confirm',
+          '/api/v1/realtime/broker/connect',
+          '/connection/websocket',
           '/index.html',
         ];
         for (const path of denied) checkDenied(await send('GET', path, spoof));
+        for (const route of ['sdk-launch', 'sdk-confirm'])
+          checkDenied(await send('POST', prefix + route, spoof));
         for (const method of ['POST', 'PUT', 'OPTIONS'])
           checkDenied(await send(method, entry(codes[0]), spoof));
         checkDenied(await send('GET', '/embed/launch?code=missing'));
@@ -421,7 +438,7 @@ async function owning() {
         headBytes: 0,
         launchRowsUnchanged: true,
         queueDueAndUnchanged: true,
-        denied: 15,
+        denied: 20,
       };
     } finally {
       await clearQueue(f.admin);
@@ -612,7 +629,8 @@ async function owning() {
     const exchange = await send('GET', exchangePath);
     checkDenied(get);
     checkDenied(exchange);
-    return { privateDnsTcpDenied: 5, unlisted: 404, invalidExchangeMethod: 404 };
+    const pcm = await inspectWorklet(send, certificate, [gateway, originA, originB]);
+    return { privateDnsTcpDenied: 5, unlisted: 404, invalidExchangeMethod: 404, pcm };
   });
 
   const diagnostics = JSON.stringify([result, f.logs]);

@@ -2,23 +2,24 @@
 
 The integrating backend authenticates its own user and chooses the integration from that server-side session. A tenant administrator configures an enabled integration, the exact parent HTTPS origin, issuer, separate cabinet and dialog audiences, pinned RSA public key and key ID, and logout mode. The administrator also explicitly maps the opaque external subject to an existing active local user in that tenant. The same subject string may have a different mapping in another tenant. MessageBox checks the active mapping, membership, role and current resource permissions on the owning side. [D02 role and scope](../../memory/decisions/0067-messagebox-role-scope.md) · [D03 SSO protocol](../../memory/decisions/0067-messagebox-sso-protocol.md)
 
-The PHP example uses the host application's existing authenticated session and CSRF token. Resolve its server-owned mapping and list of permitted dialogs on each request using current host policy. The browser sends only an action, a CSRF token and, for dialog launch, a handle from that list. The host resolves the handle to the MessageBox subject UUID. It supplies the integration credential, signing key and exact origins from server configuration. Keep the integration credential, signing key and assertion on the backend. Exclude launch response bodies and codes from logs, persistent browser storage and diagnostic messages. Set the PHP session cookie Secure, HttpOnly and SameSite with the host's session policy, and regenerate the session ID at login.
+The PHP example uses the host application's existing authenticated session and CSRF token. Resolve its server-owned mapping and list of permitted dialogs on each request using current host policy. Each browser action carries the host CSRF token. A dialog launch also carries a permitted handle, which the host resolves to the MessageBox dialog UUID. Confirmation carries the returned reference and SDK correlation. The backend retrieves the associated code from the same host session. It supplies the integration credential, signing key and exact origins from server configuration. Keep the integration credential, signing key and assertion on the backend. Exclude launch response bodies and codes from logs, persistent browser storage and diagnostic messages. Set the PHP session cookie Secure, HttpOnly and SameSite with the host's session policy, and regenerate the session ID at login.
 
 | Operation | Owning v1 transport |
 | --- | --- |
 | Cabinet launch | Backend `POST /api/v1/cabinet-sso/launch`, `Authorization: Integration <service-credential>`, JSON `{assertion, parentOrigin}`. HTTP 201 returns cabinet bootstrap. |
-| Dialog launch | Backend `POST /api/v1/dialog-embed/launch`, same authorization scheme, JSON `{assertion, parentOrigin, subjectId}`. HTTP 201 returns dialog bootstrap. |
+| Standalone dialog launch | Backend `POST /api/v1/dialog-embed/launch`, same authorization scheme, JSON `{assertion, parentOrigin, subjectId}`. HTTP 201 returns dialog bootstrap. |
+| SDK dialog | The host's `launch-sdk-dialog` and `confirm-sdk-dialog` actions call `POST /api/v1/dialog-embed/sdk-launch` (201) and `POST /api/v1/dialog-embed/sdk-confirm` (204). See the signed profiles below. |
 | Cabinet or dialog exchange | The admitted frame posts `{reference, code}` to its own `/api/v1/cabinet-sso/exchange` or `/api/v1/dialog-embed/exchange`. The browser supplies the MessageBox Origin on the same-origin POST. HTTP 200 returns a purpose-bound bearer to the frame. Use `credentials: 'omit'`, retain authority in memory and clear launch material before exchange. |
 | Cabinet backchannel revoke | Backend `POST /api/v1/cabinet-sso/revoke` with Integration authorization and `{assertion, parentOrigin}` using the same server-owned external-session lineage and a fresh signed cabinet assertion. Accept confirmation only on HTTP 200 with `{state: 'revoked'}`. |
 | Dialog access withdrawal | The loaded frame closes locally. The tenant administrator can disable the mapping through the owning integration settings, with the current revision. This withdraws access for that mapping, including other affected sessions. The dialog controller exposes no per-dialog public revoke operation. |
 
-Both launch DTOs contain only `reference`, `code`, `expiresAt`, `purpose` and `parentOrigin`. The cabinet assertion adds `jti`, `purpose`, `integration_generation` and `external_session` to the RS256 issuer, audience, subject and time claims. The dialog assertion uses its own audience and legacy claim shape. MessageBox limits assertion lifetime to 300 seconds. Codes expire at the earlier of issuance plus 60 seconds and assertion expiry. After exchange the cabinet bearer is capped at 300 seconds, and the dialog bearer at 900 seconds, in each case further capped by assertion expiry. Use returned deadlines. Exchange consumes a code once. Preserve separate cabinet and dialog transport scopes, including `X-MessageBox-Scope-Revision` where the dialog contract requires the current revision. Standalone password login stays in its first-party cookie and CSRF flow.
+Both launch DTOs contain only `reference`, `code`, `expiresAt`, `purpose` and `parentOrigin`. The cabinet assertion adds `jti`, `purpose`, `integration_generation` and `external_session` to the RS256 issuer, audience, subject and time claims. The standalone dialog uses its own audience and legacy assertion. The SDK iframe uses the two signed profiles below. MessageBox limits assertion lifetime to 300 seconds. Codes expire at the earlier of issuance plus 60 seconds and assertion expiry. After exchange the cabinet bearer is capped at 300 seconds, and the dialog bearer at 900 seconds, in each case further capped by assertion expiry. Use returned deadlines. Exchange consumes a code once. Preserve separate cabinet and dialog transport scopes, including `X-MessageBox-Scope-Revision` where the dialog contract requires the current revision. Standalone password login stays in its first-party cookie and CSRF flow.
 
 ## Dialog SDK HTTP v1
 
 The SDK 1.0.0 dialog profile uses HTTP v1 and frame-event schema v1. The host backend authenticates its own session, checks its CSRF token and resolves an allowed dialog handle to a MessageBox subject. Keep the grant with that host session until confirmation. For each S2S request send `Content-Type: application/json` and `Authorization: Integration <service-credential>` through a trusted transport. Omit Cookie and query parameters. The host browser receives only the bootstrap DTO and calls its first-party confirmation adapter. [Wire schemas](../../packages/contracts/src/messagebox/dialog-embed-api.ts) · [Browser adapter](browser-reference.md)
 
-**Issue the SDK grant.** Sign the first object below as a compact RS256 assertion with the configured `kid`. Use the actual clock and a fresh `jti`. The time values, IDs and opaque strings throughout these examples are illustrative. Verify the configured issuer, exact dialog audience, integration revision and byte-exact parent origin. The signed subject and parent origin must match the request.
+**Issue the SDK grant.** Sign the first object below as a compact RS256 assertion with the configured `kid`. Use the actual clock and a fresh `jti`. The time values, IDs and opaque strings throughout these examples are illustrative. Verify the configured issuer, exact dialog audience, integration revision and byte-exact parent origin. The signed `sub` identifies the external user from the host session. The signed `subjectId` identifies the permitted dialog. Both `subjectId` and `parentOrigin` must match the launch body.
 
 ```json
 {
@@ -84,9 +85,9 @@ The SDK 1.0.0 dialog profile uses HTTP v1 and frame-event schema v1. The host ba
 
 ## PHP example
 
-Use PHP with OpenSSL and HTTPS streams. Wire this function into your first-party POST endpoint with `session_start()` and a server-owned configuration. Pass `$_SESSION` by reference under the host's session lock, the decoded JSON object (or a rejected request for malformed input), and the configuration selected from the authenticated session. The signed-in session supplies `subject`, `externalSession`, `csrf`, `cabinetAllowed`, and `dialogs` (handle to UUID). Initialize the CSRF token server-side with random bytes and give it to the first-party form or script. Keep the integration configuration and the boolean admission decisions exclusively on the backend. Set `cabinetAdmitted` and `dialogAdmitted` only for the corresponding approved renderer and browser profile.
+Use PHP with OpenSSL and HTTPS streams. Wire this function into your first-party POST endpoint with `session_start()` and a server-owned configuration. Pass `$_SESSION` by reference under the host's session lock, the decoded JSON object (or a rejected request for malformed input), and the configuration selected from the authenticated session. The signed-in session supplies `subject`, `externalSession`, `csrf`, `cabinetAllowed`, and `dialogs` (handle to UUID). Initialize the CSRF token server-side with random bytes and give it to the first-party form or script. Keep the integration configuration and the boolean admission decisions exclusively on the backend. Use the registered integration UUID as `integrationId`, its current configuration revision as `revision` and a server-issued UUID for the SDK external session. Set `cabinetAdmitted` and `dialogAdmitted` for the profiles enabled by the host. Configure PHP with OpenSSL, trusted TLS roots and server-side session storage. The first-party endpoint handles both `launch-sdk-dialog` and `confirm-sdk-dialog` under the same authenticated session lock. A separate `launch-dialog` action issues a grant for an explicit standalone navigation.
 
-Send the returned status and JSON to the requesting session with `Content-Type: application/json`, `Cache-Control: no-store`, and `Referrer-Policy: no-referrer`. Reject methods other than POST. Before external logout, use the current server-owned cabinet lineage and CSRF guard to revoke. Preserve unresolved revocation separately from any session being destroyed so it can be reconciled on the backend.
+Send the returned status and JSON to the requesting session with `Content-Type: application/json`, `Cache-Control: no-store`, and `Referrer-Policy: no-referrer`. Return an empty body on HTTP 204. Check the first-party Origin, accept only POST with a bounded JSON object, and keep the session cookie on the host origin. Before external logout, use the current server-owned cabinet lineage and CSRF guard to revoke. Preserve unresolved revocation separately from any session being destroyed so it can be reconciled on the backend.
 
 ```php
 <?php
@@ -97,7 +98,7 @@ function mb64(string $bytes): string
     return rtrim(strtr(base64_encode($bytes), '+/', '-_'), '=');
 }
 
-function mbAssertion(array $session, array $config, bool $dialog): string
+function mbAssertion(array $session, array $config, bool $dialog, array $sdkClaims = []): string
 {
     $now = time();
     $claims = [
@@ -107,7 +108,15 @@ function mbAssertion(array $session, array $config, bool $dialog): string
         'iat' => $now,
         'exp' => $now + 120,
     ];
-    if (!$dialog) {
+    if ($sdkClaims !== []) {
+        $claims += $sdkClaims + [
+            'jti' => bin2hex(random_bytes(16)),
+            'integrationId' => $config['integrationId'],
+            'integrationRevision' => $config['revision'],
+            'externalSessionId' => $session['externalSession'],
+            'parentOrigin' => $config['parentOrigin'],
+        ];
+    } elseif (!$dialog) {
         $claims += [
             'jti' => bin2hex(random_bytes(16)),
             'purpose' => 'cabinet',
@@ -153,6 +162,9 @@ function mbPost(array $config, string $path, array $body): array
             throw new RuntimeException('Upstream outcome unknown');
         }
         $status = (int) $match[1];
+        if ($status === 204 && $raw !== '') {
+            throw new RuntimeException('Unexpected confirmation body');
+        }
         return [$status, in_array($status, [200, 201], true)
             ? json_decode($raw, true, 8, JSON_THROW_ON_ERROR) : null];
     } finally {
@@ -175,6 +187,82 @@ function mbBootstrap(mixed $body, string $purpose, string $parentOrigin): array
     return $body;
 }
 
+function mbSdkContext(array $session, array $config): array
+{
+    return [$session['subject'], $session['externalSession'], $config['integrationId'],
+        $config['revision'], $config['parentOrigin']];
+}
+
+function mbSdkCorrelation(mixed $value): ?array
+{
+    if (!is_array($value) || count($value) !== 4 || ($value['schemaVersion'] ?? null) !== 1
+        || !is_int($value['generation'] ?? null) || $value['generation'] < 1
+        || $value['generation'] > 9007199254740991) {
+        return null;
+    }
+    foreach (['instanceId', 'requestNonce'] as $name) {
+        if (!is_string($value[$name] ?? null)
+            || !preg_match('/\A[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}\z/', $value[$name])) {
+            return null;
+        }
+    }
+    return ['schemaVersion' => 1, 'instanceId' => $value['instanceId'],
+        'generation' => $value['generation'], 'requestNonce' => $value['requestNonce']];
+}
+
+function mbSdkConfirm(array &$session, array $input, array $config): array
+{
+    $reference = $input['reference'] ?? null;
+    $correlation = mbSdkCorrelation($input['correlation'] ?? null);
+    if (count($input) !== 4 || !is_string($reference) || $correlation === null) {
+        return [400, ['error' => 'invalid_intent']];
+    }
+    $grant = $session['messageBoxGrants'][$reference] ?? null;
+    if ($grant === null || ($config['dialogAdmitted'] ?? false) !== true
+        || $grant['context'] !== mbSdkContext($session, $config)
+        || ($session['dialogs'][$grant['handle']] ?? null) !== $grant['subjectId']) {
+        return [403, ['error' => 'denied']];
+    }
+    if (isset($grant['correlation']) && $grant['correlation'] !== $correlation) {
+        return [409, ['error' => 'binding_conflict']];
+    }
+
+    $marker = ['confirm' => $reference];
+    $pending = $session['messageBoxPending']['dialog'] ?? null;
+    if ($pending !== null && $pending !== $marker) {
+        return [503, ['error' => 'outcome_unknown']];
+    }
+    try {
+        if (!isset($grant['assertion'])) {
+            $grant['correlation'] = $correlation;
+            $grant['assertion'] = mbAssertion($session, $config, true, [
+                'purpose' => 'dialog_sdk_confirm_v1', 'reference' => $reference,
+                'correlation' => $correlation,
+            ]);
+            $session['messageBoxGrants'][$reference] = $grant;
+        }
+        $session['messageBoxPending']['dialog'] = $marker;
+        [$status] = mbPost($config, '/api/v1/dialog-embed/sdk-confirm',
+            ['assertion' => $grant['assertion'], 'code' => $grant['code']]);
+        if ($status === 204) {
+            unset($session['messageBoxPending']['dialog']);
+            return [204, null];
+        }
+        if ($pending === null && in_array($status, [400, 401, 403, 404, 410], true)) {
+            unset($session['messageBoxPending']['dialog']);
+        }
+        if ($status === 409) {
+            return [409, ['error' => 'binding_conflict']];
+        }
+        if (in_array($status, [400, 401, 403, 404, 410], true)) {
+            return [403, ['error' => 'denied']];
+        }
+    } catch (Throwable) {
+        // Keep the exact signed request available for explicit reconciliation until expiry.
+    }
+    return [503, ['error' => 'outcome_unknown']];
+}
+
 function mbAction(array &$session, array $input, array $config): array
 {
     if (!is_string($session['subject'] ?? null) || $session['subject'] === ''
@@ -182,15 +270,21 @@ function mbAction(array &$session, array $input, array $config): array
         return [401, ['error' => 'sign_in_required']];
     }
     $csrf = $input['csrf'] ?? null;
-    if (!is_string($csrf) || !is_string($session['csrf'] ?? null) || !hash_equals($session['csrf'], $csrf)) {
+    if (!is_string($csrf) || $csrf === '' || !is_string($session['csrf'] ?? null) || !hash_equals($session['csrf'], $csrf)) {
         return [403, ['error' => 'denied']];
     }
     $action = $input['action'] ?? null;
-    $dialog = $action === 'launch-dialog';
+    $session['messageBoxGrants'] = array_filter($session['messageBoxGrants'] ?? [],
+        static fn (array $grant): bool => $grant['until'] > time());
+    if ($action === 'confirm-sdk-dialog') {
+        return mbSdkConfirm($session, $input, $config);
+    }
+    $sdk = $action === 'launch-sdk-dialog';
+    $dialog = $sdk || $action === 'launch-dialog';
     $revoke = $action === 'revoke-cabinet';
     $keys = array_keys($input);
     sort($keys);
-    if (!in_array($action, ['launch-cabinet', 'launch-dialog', 'revoke-cabinet'], true)
+    if (!in_array($action, ['launch-cabinet', 'launch-dialog', 'launch-sdk-dialog', 'revoke-cabinet'], true)
         || $keys !== ($dialog ? ['action', 'csrf', 'dialog'] : ['action', 'csrf'])) {
         return [400, ['error' => 'invalid_intent']];
     }
@@ -198,6 +292,7 @@ function mbAction(array &$session, array $input, array $config): array
     $purpose = $dialog ? 'dialog' : 'cabinet';
     $path = match ($action) {
         'launch-cabinet' => '/api/v1/cabinet-sso/launch',
+        'launch-sdk-dialog' => '/api/v1/dialog-embed/sdk-launch',
         'launch-dialog' => '/api/v1/dialog-embed/launch',
         'revoke-cabinet' => '/api/v1/cabinet-sso/revoke',
     };
@@ -221,7 +316,8 @@ function mbAction(array &$session, array $input, array $config): array
     }
 
     try {
-        $body['assertion'] = mbAssertion($session, $config, $dialog);
+        $claims = $sdk ? ['purpose' => 'dialog_sdk_launch_v1', 'subjectId' => $subjectId] : [];
+        $body['assertion'] = mbAssertion($session, $config, $dialog, $claims);
         $session['messageBoxPending'][$purpose] = $action;
         [$status, $result] = mbPost($config, $path, $body);
         if ($revoke && $status === 200 && $result === ['state' => 'revoked']) {
@@ -231,6 +327,13 @@ function mbAction(array &$session, array $input, array $config): array
         }
         if (!$revoke && $status === 201) {
             $launch = mbBootstrap($result, $purpose, $config['parentOrigin']);
+            if ($sdk) {
+                $session['messageBoxGrants'][$launch['reference']] = [
+                    'code' => $launch['code'], 'until' => strtotime($launch['expiresAt']),
+                    'handle' => $handle, 'subjectId' => $subjectId,
+                    'context' => mbSdkContext($session, $config),
+                ];
+            }
             unset($session['messageBoxPending'][$purpose]);
             return [201, $launch];
         }
@@ -245,8 +348,8 @@ function mbAction(array &$session, array $input, array $config): array
 }
 ```
 
-Keep the pending marker server-side for an unconfirmed submission. A production host that needs recovery across process loss must persist a durable attempt/lineage fence before forwarding the request. In particular, when an exchange response is lost, the parent should close its view and the backend should reconcile the issued authority before permitting another launch. An abort or timeout does not establish whether the request committed. Confirm cabinet revoke through the owning backend or keep that lineage closed pending confirmation. For a dialog, keep access closed until the owner confirms an applicable scoped withdrawal or the full possible code/bearer lifetime has elapsed. A deliberate admin mapping disable affects the entire mapping and requires the administrator's authorization. Retain the same opaque external-session lineage for cabinet recovery, and reauthenticate before authorizing a new lineage. Never replay the exchange to recover a missing bearer.
+Keep the pending marker server-side for an unconfirmed submission. An uncertain confirmation blocks further dialog issuance until the same signed binding is acknowledged or the backend reconciles withdrawal or hard expiry. If that uncertainty first appears in the browser, close the view and have the host record it before another launch. A production host that needs recovery across process loss must persist a durable attempt/lineage fence before forwarding the request. In particular, when an exchange response is lost, the parent should close its view and the backend should reconcile the issued authority before permitting another launch. An abort or timeout does not establish whether the request committed. Confirm cabinet revoke through the owning backend or keep that lineage closed pending confirmation. For a dialog, keep access closed until the owner confirms an applicable scoped withdrawal or the full possible code/bearer lifetime has elapsed. A deliberate admin mapping disable affects the entire mapping and requires the administrator's authorization. Retain the same opaque external-session lineage for cabinet recovery, and reauthenticate before authorizing a new lineage. Never replay the exchange to recover a missing bearer.
 
 The V3 transport also keeps dialog bearers in frame memory, aborts outstanding work on scope loss, and fetches private media as authenticated Blobs. Those behaviors belong to the frame and resource owners. This reference exercises scoped dialog snapshots and leaves private media, calls and WebSockets to their owning profiles and acceptance.
 
-The sample preserves the V3 PHP server-session, permitted-dialog and CSRF pattern. V4 uses the owning v1 DTO and separate cabinet/dialog issuance. Local verification exercises the cabinet HTTP path and scoped dialog exchange on synthetic authority. For the SDK mount, approved renderer correlation and lifecycle are additional prerequisites. Keep full-cabinet launch closed to external UI until the owning frame is admitted. A separately authorized first-party MessageBox login remains available through its own entry point. [Browser reference](browser-reference.md)
+The sample preserves the V3 PHP server-session, permitted-dialog and CSRF pattern. V4 uses the owning v1 DTO and separate cabinet/dialog issuance. Local verification exercises the cabinet HTTP path and scoped dialog exchange on synthetic authority. For an SDK mount the host confirms the saved grant before allowing the frame to exchange. Use an encrypted, expiring server-side store for grant material and pending operations that must survive a host restart. Keep full-cabinet launch closed to external UI until the owning frame is admitted. A separately authorized first-party MessageBox login remains available through its own entry point. [Browser reference](browser-reference.md)

@@ -1,0 +1,265 @@
+{
+  "task": "MB4-083",
+  "stage": "Окончательный отзыв доступа после восстановления членства",
+  "recordedAt": "2026-12-12T15:32:25.346999+00:00",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "author": "Координатор, техническое решение в делегированной области",
+  "authority": {
+    "path": "prog/memory/plans/0067-messagebox-v4/execution-run/admissions/owner-astra-five-synthetic-20261212.json",
+    "sha256": "b55e713590fba0d4b1fb7f2ae2672161c3941a85d49cb29cd813743ab0a69f2d"
+  },
+  "status": "SYNTHETIC_HANDOFF",
+  "scope": "Подтверждена проблема в Chromium MB4-086, E07-acl-administration. После утраты группы через штатный memberships API прежняя сессия правильно получает 404, после восстановления доступа тот же bearer снова активен (200). Это ошибка A14. Согласую устранение в текущей MB4-083. Сделать отзыв необратимым для прежнего разрешения, включая потерю и возврат прав без промежуточного чтения. У новой законной сессии доступ восстанавливается. Транзакция, смена ревизии, владение и остальные проверки доступа сохраняются. Учитывать смену пользователя, группы, workspace, интеграции и mapping. Повторить на штатных маршрутах с синтетическими субъектами и дать вход MB4-086. Без изменения контракта, генерации схем и подключения наружу. Положительная квитанция действий A14 уже принята. Этот дополнительный критерий поступил в конце проверки. Использовать текущие опубликованные артефакты и данные E07 от реальной страницы Chromium с синтетическими субъектами. Запись PASS в E07-acl-administration обозначает завершённое измерение. Реальная ошибка указана в actual.oldGrantRefused=false. После исправления требуется отказ по исходному bearer и успешный новый законный вход. Прямые проверки с промежуточным чтением и без него, изоляция других пользователей и штатные проверки по актуальным байтам. Область записи точно ограничена текущим writeScope и details.writeCandidates. Доступны команды через Make и Docker в своём каталоге. В MB4-063 отдельно меняют полномочия звонков и только свои пути. Отправка и согласие из outgoing-consent-handoff остаются у MB4-086. Самостоятельно закрыть по PROG на синтетике.",
+  "priorTask": {
+    "path": "prog/memory/plans/0067-messagebox-v4/tasks/MB4-083.md",
+    "sha256": "2e41b0d554b71cd947867cdf3835f9b4873e9b616531c9ebfcd1525b1ae5c8ea"
+  },
+  "receiptInputs": [
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-083-orca-20261212-92813bcdf094.json",
+      "sha256": "92813bcdf094f82bf458e57f1debab248ccad49adc01fb019bda6768a114e74b"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/queue-historical-acceptance-reconciliation-20261129.json",
+      "sha256": "7b3e74212db93c20c36ec0dd018894e23b95e18a893d883cb3435d084f818b1c"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-025-startup-recovery-20261127.json",
+      "sha256": "7843aa4129b8b273b82c487d8f0fe7ed6f01457cb5dc7f3e2329a4097082b24d"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-119-orca-20261207-98759485ce34.json",
+      "sha256": "98759485ce34f8b966aab4d1bdc8ef46ae3d0954ad93dc5282721b55b2ffa5d6"
+    }
+  ],
+  "currentInputs": [
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-083/a14-20261212/handoff-final.json",
+      "sha256": "de7a09f0758b804a7f6da440fa7a6aa8a662c1ff8c20bfe032c3e8549753579b"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-083/a14-20261212/published.json",
+      "sha256": "b5ea3c7bba95e3f2f2c3daa6918b491fb9308302639d2914ee02cec783ffe631"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-086/dialog-page-20261212/mb4-dialog-ingress-b.nQBBNXEH/checks/mb4-086-browser.json",
+      "sha256": "bbe3fc8a1f530dc24d6a786c8b435f23a9c0f7ec72d4ab70fe9eb3b348c62508"
+    },
+    {
+      "path": "prog/apps/api/src/modules/access/application/revocation.ts",
+      "sha256": "849a557e9d68504067637754cdcb1c2dcef1be7197c8cae1591387c7c3d33762"
+    },
+    {
+      "path": "prog/apps/api/src/modules/access/domain/revocation.ts",
+      "sha256": "c146dd88b20fb91d6aaca29e035f026e6d9236bdf7f148894254cb55f8e5e68a"
+    },
+    {
+      "path": "prog/apps/api/src/modules/access/infrastructure/integration-revocation-adapter.ts",
+      "sha256": "3f95c83960a3380919cb5bb2395fa94c793f6820df21bf43f80c77edfe273b55"
+    },
+    {
+      "path": "prog/apps/api/src/modules/access/infrastructure/integration-revocation-authority.ts",
+      "sha256": "787bc02d39910f2f6090d241553d8de7bf40747e5ddda8d18e70a9c3cbaba2f9"
+    },
+    {
+      "path": "prog/apps/api/src/modules/access/infrastructure/revocation-adapter.ts",
+      "sha256": "04b475a21312709f1315d10a372725845617ceb2dd18b9211dd34d89acea1888"
+    },
+    {
+      "path": "prog/apps/api/src/modules/administration/application/manage-membership.use-case.ts",
+      "sha256": "0de3092e3cbbaee167129fd3951302346b919adeba5bf46736590217048adc02"
+    },
+    {
+      "path": "prog/apps/api/src/modules/administration/application/membership-http.use-case.ts",
+      "sha256": "8380491dcd406403a4acf0233bfa29e80d28f272c8790a63eaa945346a3457d5"
+    },
+    {
+      "path": "prog/apps/api/src/modules/administration/application/membership-mutation-routing.ts",
+      "sha256": "dc3aaae7591b02a523d979ed87dcd582c8a1e812d6a679baef0342b5551e9f3c"
+    },
+    {
+      "path": "prog/apps/api/src/modules/administration/application/self-membership-mutation.use-case.ts",
+      "sha256": "5d93d6297a67c98435bd3b3ba71431b16a21dc395861e41561843726417aa3d3"
+    },
+    {
+      "path": "prog/apps/api/src/modules/administration/application/self-membership-workflow.ts",
+      "sha256": "e6eaf9408bdd77a01aef3b7574353e4b7b9e73188a86b072e8bf85eb72c0d9fb"
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/application/memberships.ts",
+      "sha256": "dee4f5ebcc07e861b7698962683e37756951e6d5ab69f6c11320c0f8c33e74a8"
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/domain/memberships-revocation.spec.ts",
+      "sha256": "ba371951446f2471da62e3184f48fffb3bdc587fdd7dc1927a4bb3a37efde920"
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/domain/memberships.repository.ts",
+      "sha256": "7906fe299f52efb939d86d32ac910e69e6ed603e54a544fa0156f974426a0e17"
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/domain/memberships.ts",
+      "sha256": "5376743a66d4a9fc3992bacb970a0aec97b5fc6f8318c9179bf586f1ae6f18db"
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/infrastructure/persistence/drizzle-memberships.repository.ts",
+      "sha256": "3e1a41c8de606fedc02c179c9bcfc993d68ea615c883f5eeed16129f5ee82b45"
+    },
+    {
+      "path": "prog/apps/api/src/modules/identity/infrastructure/persistence/memberships.mapper.ts",
+      "sha256": "2c1696c22176c007e25c8ec42d7a3b6c312b90a6b01c5943bc9f7097a5bf2058"
+    },
+    {
+      "path": "prog/apps/api/src/modules/integration-entrypoints/application/dialog-embed-api.ts",
+      "sha256": "d1945c16dac81225b24a95ad0c86e729c4724f81591eff5679ef5c15e595bd57"
+    },
+    {
+      "path": "prog/apps/api/src/modules/integration-entrypoints/application/dialog-transaction.ts",
+      "sha256": "844adf5b962aeeaa14e033cd4f637335899771666f2e27fc279e73ab5b5d0350"
+    },
+    {
+      "path": "prog/apps/api/src/modules/integration-entrypoints/presentation/dialog-credential-boundary.ts",
+      "sha256": "f535c184f6a057c151741b95685a7d09f0610a7108aad658a4ba2878fcf46409"
+    },
+    {
+      "path": "prog/apps/api/src/modules/integrations/application/dialog-embed-api.port.ts",
+      "sha256": "ad04b9955f7eb682497b76da3763b9b8f6a2f71def799af225e17270b76b1f0d"
+    },
+    {
+      "path": "prog/apps/api/src/modules/integrations/application/dialog-embed-api.ts",
+      "sha256": "84424efca8969b540743cf6ef7e777228b5e54c3ef92dff67ef7cdf970ea5a8f"
+    },
+    {
+      "path": "prog/apps/api/src/modules/integrations/application/dialog-sdk-assertions.ts",
+      "sha256": "ca354ba09165419d9a1958009424588221742125cc586271e4682061ad7d8a94"
+    },
+    {
+      "path": "prog/apps/api/src/modules/integrations/domain/dialog-embed-api.ts",
+      "sha256": "211593db87c023fcfa5e8e610dc7f991026747c20105559a42b97f4dda5efbb9"
+    },
+    {
+      "path": "prog/apps/api/src/modules/integrations/index.ts",
+      "sha256": "333bc8303a51e26881304bb86fabd82fde3a043fb5d83d9071fd7f2b59d237f8"
+    },
+    {
+      "path": "prog/apps/api/src/modules/integrations/infrastructure/dialog-embed-api-adapter.ts",
+      "sha256": "2267a59b0bd3e77b86a5e55ab81088491c424487a22e7541f008ee253f7b60af"
+    },
+    {
+      "path": "prog/apps/api/src/modules/integrations/infrastructure/persistence/dialog-embed-api.table.ts",
+      "sha256": "cf2ecfc8f207127bccb1c726956cca952276e06edeae9204cc635fc95807697a"
+    },
+    {
+      "path": "prog/apps/api/src/modules/integrations/integrations.module.ts",
+      "sha256": "0e75c0933082f08af6d8e9b5597c08eced9e35a209286302d9a9e61bbde5f4fa"
+    },
+    {
+      "path": "prog/apps/api/test/integration/access-authority-race.spec.ts",
+      "sha256": "0637078863743f53ec4eeba84b4b35c75f5eaf05a1449155099f9f365e72821a"
+    },
+    {
+      "path": "prog/apps/api/test/integration/dialog-embed-api.spec.ts",
+      "sha256": "d61bf4828ae7681dbeccbdc84abaa27ee9b42ac965da3da89d64db50da7541b1"
+    },
+    {
+      "path": "prog/apps/api/test/integration/revocation.spec.ts",
+      "sha256": "0d1c5baca75753bc9ccf0786a67e4c7f78ebdcf99af1996e6514a60f1c348036"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/decision-records/parity-decisions.md",
+      "sha256": "c85fb6bef15e108877e4064d01846e1378a76c50e6a590dfd90b10f0c88849a3"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/decision-records/provider-support.md",
+      "sha256": "bf26ab5ff4f4e8089a25288078176fba055e65bc507935cd2e72614a8856e8e9"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/admissions/MB4-083-acl-reenable-20261212.json",
+      "sha256": "52dff57be3fc951436d21fb094f97862f22ea2f8017dcf2c2e3171defb09378d"
+    }
+  ],
+  "waitingFor": [],
+  "live": false,
+  "details": {
+    "originalWriteScope": [
+      "apps/api/src/modules/integrations/domain/dialog-embed-api.ts",
+      "apps/api/src/modules/integrations/application/dialog-embed-api.ts",
+      "apps/api/src/modules/integrations/infrastructure/dialog-embed-api-adapter.ts",
+      "apps/api/src/modules/integrations/presentation/dialog-embed-api.controller.ts",
+      "apps/api/test/integration/dialog-embed-api.spec.ts",
+      "apps/api/src/modules/integrations/index.ts",
+      "apps/api/src/modules/integrations/integrations.module.ts",
+      "apps/api/src/modules/integrations/infrastructure/persistence/dialog-embed-api.table.ts",
+      "packages/contracts/src/messagebox/dialog-embed-api.ts",
+      "packages/contracts/src/index.ts",
+      "apps/api/src/app.module.ts",
+      "apps/api/drizzle/<tool-generated-SQL-for-MB4-083>",
+      "apps/api/drizzle/meta/<tool-generated-snapshot-for-MB4-083>",
+      "apps/api/drizzle/meta/_journal.json",
+      "apps/api/src/modules/messaging/presentation/dialog-delete.controller.ts",
+      "apps/api/src/modules/messaging/presentation/dialog-sessions.controller.ts",
+      "apps/api/src/modules/messaging/presentation/message-reads.controller.ts",
+      "apps/api/src/modules/messaging/application/private-delivery-credentials.ts",
+      "apps/api/src/modules/messaging/application/dialog-archive-outcome.ts",
+      "apps/api/src/modules/messaging/application/dialog-delete.ts",
+      "apps/api/src/modules/messaging/application/dialog-deletion-commands.ts",
+      "apps/api/src/modules/messaging/application/dialog-purge-planning.ts",
+      "apps/api/src/modules/messaging/application/dialog-purge.operation.ts",
+      "apps/api/src/modules/messaging/application/dialog-sessions.ts",
+      "apps/api/src/modules/messaging/application/dialog-sessions.operation.ts",
+      "apps/api/src/modules/messaging/application/get-session-state.use-case.ts",
+      "apps/api/src/modules/messaging/application/message-read-eligibility.ts",
+      "apps/api/src/modules/messaging/application/message-reads.ts",
+      "apps/api/src/modules/messaging/messaging.module.ts",
+      "apps/api/src/modules/messaging/dialog-purge.providers.ts",
+      "apps/api/src/modules/integration-entrypoints/presentation/dialog-credential-boundary.ts",
+      "apps/api/src/modules/integrations/application/dialog-embed-api.port.ts",
+      "apps/api/src/modules/integration-entrypoints/application/dialog-embed-api.ts",
+      "apps/api/src/modules/integration-entrypoints/application/dialog-transaction.ts",
+      "apps/api/src/modules/access/application/revocation.ts",
+      "apps/api/src/modules/access/infrastructure/integration-revocation-adapter.ts",
+      "apps/api/src/modules/access/infrastructure/integration-revocation-authority.ts",
+      "apps/api/src/modules/access/infrastructure/revocation-adapter.ts",
+      "apps/api/src/modules/identity/application/memberships.ts",
+      "apps/api/src/modules/identity/domain/memberships.ts",
+      "apps/api/src/modules/identity/infrastructure/persistence/drizzle-memberships.repository.ts",
+      "apps/api/src/modules/administration/application/manage-membership.use-case.ts",
+      "apps/api/src/modules/administration/application/membership-mutation-routing.ts",
+      "apps/api/test/integration/revocation.spec.ts"
+    ],
+    "writeCandidates": [
+      "prog/apps/api/src/modules/access/application/revocation.ts",
+      "prog/apps/api/src/modules/access/domain/revocation.ts",
+      "prog/apps/api/src/modules/access/infrastructure/integration-revocation-adapter.ts",
+      "prog/apps/api/src/modules/access/infrastructure/integration-revocation-authority.ts",
+      "prog/apps/api/src/modules/access/infrastructure/revocation-adapter.ts",
+      "prog/apps/api/src/modules/administration/application/manage-membership.use-case.ts",
+      "prog/apps/api/src/modules/administration/application/membership-http.use-case.ts",
+      "prog/apps/api/src/modules/administration/application/membership-mutation-routing.ts",
+      "prog/apps/api/src/modules/administration/application/self-membership-mutation.use-case.ts",
+      "prog/apps/api/src/modules/administration/application/self-membership-workflow.ts",
+      "prog/apps/api/src/modules/identity/application/memberships.ts",
+      "prog/apps/api/src/modules/identity/domain/memberships-revocation.spec.ts",
+      "prog/apps/api/src/modules/identity/domain/memberships.repository.ts",
+      "prog/apps/api/src/modules/identity/domain/memberships.ts",
+      "prog/apps/api/src/modules/identity/infrastructure/persistence/drizzle-memberships.repository.ts",
+      "prog/apps/api/src/modules/identity/infrastructure/persistence/memberships.mapper.ts",
+      "prog/apps/api/src/modules/integration-entrypoints/application/dialog-embed-api.ts",
+      "prog/apps/api/src/modules/integration-entrypoints/application/dialog-transaction.ts",
+      "prog/apps/api/src/modules/integrations/application/dialog-embed-api.port.ts",
+      "prog/apps/api/src/modules/integrations/application/dialog-sdk-assertions.ts",
+      "prog/apps/api/test/integration/access-authority-race.spec.ts",
+      "prog/apps/api/test/integration/dialog-embed-revocation.spec.ts",
+      "prog/apps/api/test/integration/revocation.spec.ts"
+    ],
+    "previouslyAccepted": {
+      "path": "execution-run/results/MB4-083-orca-20261212-92813bcdf094.json",
+      "sha256": "92813bcdf094f82bf458e57f1debab248ccad49adc01fb019bda6768a114e74b"
+    },
+    "verificationWindow": {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/admissions/owner-done-local-timing-20261212.json",
+      "sha256": "08b3247b5a908f0166eadc13dc89eefd953880d7d880979fcc882e0569206dff"
+    }
+  }
+}

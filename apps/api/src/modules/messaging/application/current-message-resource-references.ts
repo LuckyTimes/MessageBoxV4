@@ -22,6 +22,7 @@ const targetSchema = z.strictObject({
     .transform((id) => id.toLowerCase())
     .nullable(),
   expectedGeneration: z.int().nonnegative().max(Number.MAX_SAFE_INTEGER),
+  stickerAttachmentId: z.uuid().optional(),
 });
 interface ReferenceEntry {
   readonly scope: TransactionScope;
@@ -124,6 +125,9 @@ export class CurrentMessageResourceReferences extends MessageResourceReferencesF
       subjectId: target.subjectId,
       messageId: target.messageId,
       accounts: cutoffs,
+      ...(target.stickerAttachmentId && {
+        sticker: { id: target.stickerAttachmentId, generation: target.expectedGeneration },
+      }),
     });
     if (!message) throw new HistoryResourceUnavailableError();
     return message;

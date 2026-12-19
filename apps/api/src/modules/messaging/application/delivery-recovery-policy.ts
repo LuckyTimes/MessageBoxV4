@@ -1,5 +1,8 @@
+import { isDeepStrictEqual } from 'node:util';
 import { Injectable } from '@nestjs/common';
 import { AccessReadFacade, type CheckedAccessReadPlan } from '#modules/access';
+import { DeliverySessionOrigin } from '#modules/access';
+import { DomainError } from '#shared/domain/domain-error';
 import type { TransactionScope } from '#platform/database/transaction-scope';
 import type { DeliveryRetryCommand } from '../domain/delivery-recovery.js';
 import { DeliveryEvidenceUnavailableError } from '../domain/delivery-recovery.js';
@@ -63,6 +66,7 @@ export class DeliveryRecoveryPolicy extends DeliveryRetryAuthorization {
     private readonly policy: OutgoingCommandPolicy,
     private readonly accounts: OutgoingAccountPolicy,
     private readonly reads: AccessReadFacade,
+    private readonly originals: DeliverySessionOrigin,
   ) {
     super();
   }
@@ -99,6 +103,51 @@ export class DeliveryRecoveryPolicy extends DeliveryRetryAuthorization {
     this.grants.set(handle, grant);
     return handle;
   }
+  async requireOriginalRead(
+    scope: TransactionScope,
+    reference: string | null,
+    presented: unknown,
+  ): Promise<void> {
+    try {
+      await this.requireIntegrationOrigin(scope, presented, reference);
+      const proof = this.originals.recover(parseOriginalReference(reference));
+      await this.originals.revalidate(scope, proof);
+    } catch (error: unknown) {
+      if (
+        !(error instanceof DomainError) ||
+        !['SESSION_UNAVAILABLE', 'ACCESS_DENIED', 'LAUNCH_UNAVAILABLE'].includes(error.code)
+      )
+        throw error;
+      throw new SessionResourceUnavailableError();
+    }
+  }
+  async requireIntegrationOrigin(
+    scope: TransactionScope,
+    proof: unknown,
+    saved: string | null,
+  ): Promise<void> {
+    const reference = saved === null ? null : parseOriginalReference(saved);
+    const integrated = this.originals.isIntegration(proof);
+    if (
+      !integrated &&
+      (reference === null ||
+        (typeof reference === 'object' &&
+          'purpose' in reference &&
+          reference.purpose === 'original_local_session'))
+    )
+      return;
+    if (!integrated || !isDeepStrictEqual(await this.originals.capture(scope, proof), reference))
+      throw new SessionResourceUnavailableError();
+  }
+  async requireOriginalMutation(
+    scope: TransactionScope,
+    proof: unknown,
+    origin: CurrentDelivery['origin'],
+  ): Promise<void> {
+    const reference = parseOriginalReference(origin.originalSessionReference);
+    const presented = await this.originals.capture(scope, proof);
+    if (!isDeepStrictEqual(presented, reference)) throw new SessionResourceUnavailableError();
+  }
   async authorizeRetry(scope: TransactionScope, input: AcceptedDeliveryRetry): Promise<void> {
     const handle = input.authorization;
     if (typeof handle !== 'object' || handle === null) throw new DeliveryEvidenceUnavailableError();
@@ -106,6 +155,7 @@ export class DeliveryRecoveryPolicy extends DeliveryRetryAuthorization {
     this.grants.delete(handle);
     if (grant?.scope !== scope || JSON.stringify(grant.command) !== JSON.stringify(input.command))
       throw new DeliveryEvidenceUnavailableError();
+    await this.requireOriginalMutation(scope, grant.proof, grant.origin);
     await this.requireCurrent(grant);
   }
   private async requireCurrent(grant: RetryGrant): Promise<void> {
@@ -125,5 +175,15 @@ export class DeliveryRecoveryPolicy extends DeliveryRetryAuthorization {
       throw new SessionResourceUnavailableError();
     // Consent reloads resource authority: the final proof must be freshly minted after it.
     await this.policy.requireNew(scope, bound, selected);
+  }
+}
+
+function parseOriginalReference(reference: string | null): unknown {
+  if (reference === null) throw new SessionResourceUnavailableError();
+  try {
+    return JSON.parse(reference);
+  } catch (error: unknown) {
+    if (!(error instanceof SyntaxError)) throw error;
+    throw new SessionResourceUnavailableError();
   }
 }

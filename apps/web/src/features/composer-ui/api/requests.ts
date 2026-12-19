@@ -10,14 +10,14 @@ import {
 } from '@app/contracts';
 import { HttpFailure, requestJson } from '#shared/api';
 import type {
-  ComposerAccess,
+  ComposerWorkspaceAccess,
   ComposerRetryMessage,
   ComposerReplyContext,
   PrepareDocument,
   PreparedVoice,
 } from '..';
 
-type Transport = Readonly<{ access: ComposerAccess; signal: AbortSignal }>;
+type Transport = Readonly<{ access: ComposerWorkspaceAccess; signal: AbortSignal }>;
 export type ConfirmedCommand =
   | Readonly<{ kind: 'send'; response: MessageBoxOutgoingCommandResponse }>
   | Readonly<{ kind: 'retry'; response: MessageBoxDeliveryRetryResponse }>;
@@ -48,7 +48,9 @@ type CommandFields = OriginalSend &
   Pick<MessageBoxOutgoingCommandRequest, 'consent_id' | 'consent_version'>;
 
 function transport({ access, signal }: Transport) {
-  const credentials = { mode: 'local', csrf: access.session.csrfToken } as const;
+  const credentials =
+    access.scope.cabinet?.credentials() ??
+    ({ mode: 'local', csrf: access.session.csrfToken } as const);
   return { scope: access.scope, signal, credentials };
 }
 

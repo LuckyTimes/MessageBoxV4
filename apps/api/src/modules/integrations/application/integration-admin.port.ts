@@ -97,6 +97,8 @@ export type IntegrationChangeIntent = Readonly<{
   integrationId: string;
   actorId: string;
   revision: number;
+  targetKind?: 'session' | 'lineage' | 'external' | null;
+  targetKey?: string | null;
 }>;
 export abstract class IntegrationChangesFacade {
   abstract pending(

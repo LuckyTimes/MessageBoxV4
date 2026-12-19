@@ -34,8 +34,12 @@ export class ChannelConsentPolicy {
     private readonly sessions: DialogSessionRepository,
     private readonly eligibility: SendEligibilityFacade,
   ) {}
-  context(scope: TransactionScope, proof: unknown): Promise<object> {
-    return this.access.resolveCurrentContext(scope, { kind: 'local_cookie', proof });
+  context(
+    scope: TransactionScope,
+    proof: unknown,
+    kind: 'local_cookie' | 'dialog_iframe' | 'full_iframe' = 'local_cookie',
+  ): Promise<object> {
+    return this.access.resolveCurrentContext(scope, { kind, proof });
   }
   async load(
     scope: TransactionScope,

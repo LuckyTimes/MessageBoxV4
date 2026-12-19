@@ -53,8 +53,8 @@ export function callHistoryIdentity(
   return Object.freeze({
     tenantId: origin.tenantId,
     accountId: origin.accountId,
-    providerGeneration: snapshot.generation,
-    providerCallId: snapshot.call_id,
+    providerGeneration: snapshot.generation.toLowerCase(),
+    providerCallId: snapshot.call_id.toLowerCase(),
   });
 }
 
@@ -81,6 +81,13 @@ function hasValidFacts(snapshot: CallLifecycleSnapshot): boolean {
   if (snapshot.duration_ms !== null && snapshot.active_at === null) return false;
   if (isTerminal(snapshot)) return snapshot.ended_at !== null && snapshot.outcome !== null;
   return snapshot.ended_at === null && snapshot.outcome === null && snapshot.duration_ms === null;
+}
+
+function hasHonestOutcome(snapshot: CallLifecycleSnapshot): boolean {
+  return (
+    snapshot.outcome !== 'completed' ||
+    (snapshot.active_at !== null && snapshot.evidence === 'confirmed_active')
+  );
 }
 
 function sameOriginFacts(left: CallLifecycleSnapshot, right: CallLifecycleSnapshot): boolean {
@@ -154,13 +161,18 @@ function newlyObservedPublications(
   return publications;
 }
 
+function rejectedCallInput({ origin, snapshot, peer }: CallHistoryInput) {
+  if (origin.provider !== 'telegram') return 'unsupported-provider';
+  if (peer === 'purged') return 'suppressed';
+  if (!hasValidFacts(snapshot)) return 'invalid';
+  return peer === 'unknown' ? 'unknown-peer' : null;
+}
+
 /** Plans over a validated Connections snapshot and the owner's existing peer/purge decision. */
 export function planCallHistory(input: CallHistoryInput): CallHistoryDecision {
-  const { origin, snapshot, previous, peer } = input;
-  if (origin.provider !== 'telegram') return { kind: 'unsupported-provider' };
-  if (peer === 'purged') return { kind: 'suppressed' };
-  if (!hasValidFacts(snapshot)) return { kind: 'invalid' };
-  if (peer === 'unknown') return { kind: 'unknown-peer' };
+  const { origin, snapshot, previous } = input;
+  const admission = rejectedCallInput(input);
+  if (admission !== null) return { kind: admission };
 
   const identity = callHistoryIdentity(origin, snapshot);
   if (previous !== null) {
@@ -168,6 +180,8 @@ export function planCallHistory(input: CallHistoryInput): CallHistoryDecision {
     const revision = compareRevision(previous.snapshot, snapshot);
     if (revision !== 'advance') return { kind: revision };
   }
+
+  if (!hasHonestOutcome(snapshot)) return { kind: 'invalid' };
 
   return {
     kind: 'apply',

@@ -1,11 +1,8 @@
 import 'reflect-metadata';
 import { randomUUID } from 'node:crypto';
-import { NestFactory } from '@nestjs/core';
 import { afterAll, beforeAll, expect, it, vi } from 'vitest';
-import { ProviderDirectResolve, type ProviderDirectResolveBackend } from '#modules/connections';
 import { LocalAuthenticationFacade } from '#modules/identity';
 import { DialogSessionsFacade } from '#modules/messaging';
-import { AppModule } from '../../src/app.module.js';
 import { OutgoingCommandUseCase } from '../../src/modules/messaging/application/outgoing-command.js';
 import { ResolveConversationUseCase } from '../../src/modules/messaging/application/conversation-resolve.js';
 import type { ConversationResolveLookup as Lookup } from '../../src/modules/messaging/domain/conversation-resolve.js';
@@ -14,6 +11,13 @@ import {
   type ProviderAccountsFixture,
 } from '../fixtures/provider-accounts.js';
 
+import {
+  bootResolveHttp,
+  publicOrigin as origin,
+  resolveHttpHeaders,
+  resolvePath,
+  type ResolveHttpFixture,
+} from '../fixtures/conversation-resolve-http.js';
 import {
   nativeResult,
   resolveMutationHeaders,
@@ -25,7 +29,6 @@ import {
 
 const phone = { kind: 'phone', value: '+12025550101' } as const;
 const username = { kind: 'username', value: 'FixtureUser' } as const;
-const origin = 'https://resolve.example.invalid';
 const readinessDenied = { status: 'unavailable', reason: 'provider_unavailable' };
 const denied = { status: 'unavailable', reason: 'resource_unavailable' };
 const tg = { provider: 'telegram', peerId: '900719925474099301' } as const;
@@ -40,7 +43,8 @@ const wa = { provider: 'whatsapp', jid: lid } as const;
 const jidPair = { pn, lid, pnForLid: pn, lidForPn: lid };
 
 let openedFixture: ProviderAccountsFixture | undefined;
-let app: Awaited<ReturnType<typeof NestFactory.createApplicationContext>> | undefined;
+let http: ResolveHttpFixture;
+let closeApp: (() => Promise<void>) | undefined;
 let auth: LocalAuthenticationFacade;
 let owningResolve: ResolveConversationUseCase;
 let sessionCommands: DialogSessionsFacade;
@@ -59,64 +63,28 @@ beforeAll(async () => {
   openedFixture = await openProviderAccountsFixture();
   vi.stubEnv('DATABASE_URL', fixture().access.database.runtimeUrl);
   vi.stubEnv('LOCAL_AUTH_PUBLIC_ORIGIN', origin);
-  app = await NestFactory.createApplicationContext(AppModule, {
-    logger: false,
-    abortOnError: false,
-  });
+  http = await bootResolveHttp();
+  const { app } = http;
+  closeApp = () => app.close();
   owningResolve = app.get(ResolveConversationUseCase);
   sessionCommands = app.get(DialogSessionsFacade);
   sends = app.get(OutgoingCommandUseCase);
-  const native = app.get(ProviderDirectResolve);
-  native.register({ provider: 'telegram', current: readObservation, lookup: lookupObservation });
-  native.register({ provider: 'whatsapp', current: readObservation, lookup: lookupObservation });
-  native.register({ provider: 'max', current: readObservation, lookup: lookupObservation });
   auth = app.get(LocalAuthenticationFacade);
 }, 30000);
 
 afterAll(async () => {
   try {
-    await app?.close();
+    await closeApp?.();
   } finally {
     await openedFixture?.close();
     vi.unstubAllEnvs();
   }
 }, 30000);
 
-type NativeRoute = NativeLookup['route'];
-
-interface NativeFixture {
-  epoch: string;
-  identity: (input: NativeLookup) => object;
-  lookup?: (input: NativeLookup) => unknown;
-  currentRoute?: (route: NativeRoute) => NativeRoute;
+function nativeFixture(s: Scenario, identity: (input: NativeLookup) => object = () => tg) {
+  return http.bind(s, (input) => nativeResult(input, identity(input)));
 }
-const nativeFixtures = new Map<string, NativeFixture>();
-const readObservation: ProviderDirectResolveBackend['current'] = (route, addressKind) => {
-  const current = nativeFixtures.get(route.account.accountId);
-  return current
-    ? {
-        route: current.currentRoute?.(route) ?? route,
-        addressKind,
-        readiness: 'ready',
-        runtimeEpoch: current.epoch,
-        resolve: true,
-        startConversation: true,
-      }
-    : null;
-};
-const lookupObservation = vi.fn((input: NativeLookup) => {
-  const current = nativeFixtures.get(input.route.account.accountId);
-  if (!current) throw new Error('Missing synthetic runtime');
-  return Promise.resolve(
-    current.lookup ? current.lookup(input) : nativeResult(input, current.identity(input)),
-  );
-});
 
-function nativeFixture(s: Scenario, identity: NativeFixture['identity'] = () => tg) {
-  const observed: NativeFixture = { epoch: 'bound-epoch-1', identity };
-  nativeFixtures.set(s.accountId, observed);
-  return observed;
-}
 async function resolveOwning(s: Scenario, address: Lookup['address'] = phone) {
   const proof = await auth.verifyCookie(s.actor.cookie);
   return owningResolve.execute(
@@ -125,19 +93,30 @@ async function resolveOwning(s: Scenario, address: Lookup['address'] = phone) {
     new AbortController().signal,
   );
 }
-function nativeCalls(s: Scenario) {
-  return lookupObservation.mock.calls.flatMap(([input]) =>
-    input.route.account.accountId === s.accountId ? [input] : [],
-  );
-}
+const nativeCalls = (s: Scenario) => http.backends.get(s.accountId)?.calls ?? [];
 
 it('uses the database-bound route and creates one conversation for concurrent phone and username lookups', async () => {
   const s = await seed();
   nativeFixture(s);
-  const [first, second] = await Promise.all([resolveOwning(s), resolveOwning(s, username)]);
+  const headers = await resolveHttpHeaders(fixture(), s);
+  const responses = await Promise.all(
+    [phone, username].map((address) =>
+      http.post(resolvePath, headers, { accountId: s.accountId, address }),
+    ),
+  );
+  expect(responses.map((response) => response.status)).toEqual([200, 200]);
+  const first = await resolveOwning(s);
   expect(first).toMatchObject({ status: 'resolved' });
-  expect(second).toEqual(first);
-  expect(await resolveOwning(s)).toEqual(first);
+  if (first.status !== 'resolved') throw new Error('Missing newly resolved subject');
+  const projection = {
+    status: 'resolved',
+    conversation_id: first.conversationId,
+    subject_id: first.subjectId,
+  };
+  expect(responses.map((response) => response.body)).toEqual([projection, projection]);
+  const responseText = responses.map((response) => response.text).join('');
+  expect(responseText).not.toContain('privateCredentialRef');
+  expect(responseText).not.toContain('synthetic-private-reference');
   const rows = await snapshot(s);
   expect(rows.map((row) => row.name)).toEqual(['conversations', 'subjects']);
   expect(rows[0]?.data).toMatchObject({
@@ -159,6 +138,7 @@ it('uses the database-bound route and creates one conversation for concurrent ph
     companyId: 'Opaque-Company-AbC',
     nativeAccountId: '-009007199254740993',
     profile: 'fixture-only-not-native-runtime',
+    privateCredentialRef: 'synthetic-private-reference',
   });
 });
 
@@ -196,7 +176,9 @@ it('refuses a second WhatsApp target after storing a proven PN/LID pair', async 
   }));
   expect(await resolveOwning(s)).toMatchObject({ status: 'resolved' });
   const before = await snapshot(s);
-  current.identity = () => ({ ...wa, jid: pn });
+  vi.spyOn(current, 'lookup').mockImplementation((input) =>
+    nativeResult(input, { ...wa, jid: pn }),
+  );
   await expect(resolveOwning(s)).resolves.toEqual(denied);
   expect(await snapshot(s)).toEqual(before);
 });
@@ -205,7 +187,10 @@ it('refuses a missing observation and a current proof for a different connector 
   const s = await seed();
   await expect(resolveOwning(s)).resolves.toEqual(readinessDenied);
   const current = nativeFixture(s);
-  current.currentRoute = (route) => ({ ...route, connectorId: 'unrelated-connector' });
+  const readCurrent = current.current.bind(current);
+  vi.spyOn(current, 'current').mockImplementation((route, kind) =>
+    readCurrent({ ...route, connectorId: 'unrelated-connector' }, kind),
+  );
   await expect(resolveOwning(s)).resolves.toEqual(readinessDenied);
   expect(nativeCalls(s)).toEqual([]);
   expect(await snapshot(s)).toEqual([]);
@@ -216,7 +201,7 @@ it.each(['epoch', 'other account', 'other address', 'runtime restart'] as const)
   async (variant) => {
     const s = await seed();
     const current = nativeFixture(s);
-    current.lookup = (input) => {
+    vi.spyOn(current, 'lookup').mockImplementation((input) => {
       const reply = nativeResult(input, tg);
       if (variant === 'epoch') return { ...reply, runtimeEpoch: 'old-epoch' };
       if (variant === 'other account')
@@ -228,7 +213,7 @@ it.each(['epoch', 'other account', 'other address', 'runtime restart'] as const)
         return { ...reply, address: { ...phone, value: '+12025550199' } };
       current.epoch = 'bound-epoch-2';
       return reply;
-    };
+    });
     await expect(resolveOwning(s)).resolves.toEqual(denied);
     expect(nativeCalls(s)).toHaveLength(1);
     expect(await snapshot(s)).toEqual([]);
@@ -239,7 +224,7 @@ it('denies a late observation after the database route is replaced', async () =>
   const s = await seed();
   const controller = await fixture().controller(s.actor);
   const current = nativeFixture(s);
-  current.lookup = async (input) => {
+  vi.spyOn(current, 'lookup').mockImplementation(async (input) => {
     await fixture().run(
       controller,
       s.accountId,
@@ -251,7 +236,7 @@ it('denies a late observation after the database route is replaced', async () =>
       { mode: 'exclusive' },
     );
     return nativeResult(input, tg);
-  };
+  });
   await expect(resolveOwning(s)).resolves.toEqual(denied);
   expect(await snapshot(s)).toEqual([]);
 });

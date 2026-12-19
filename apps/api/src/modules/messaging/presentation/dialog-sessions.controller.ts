@@ -19,7 +19,11 @@ import {
   MessageBoxSessionCommandResponse,
   MessageBoxSessionStateResponse,
 } from '@app/contracts';
-import { LocalCookieAuthenticationFacade } from '#modules/identity';
+import {
+  PrivateDeliveryCredentials,
+  DialogActionCredentials,
+  actionHeaders,
+} from '../application/private-delivery-credentials.js';
 import { DialogSessionsFacade } from '../application/dialog-sessions.facade.js';
 import { GetSessionStateUseCase } from '../application/get-session-state.use-case.js';
 
@@ -32,8 +36,8 @@ function target(params: unknown, query: unknown): string {
 @Controller({ path: 'subjects/:id', version: '1' })
 export class DialogSessionsController {
   constructor(
-    @Inject(LocalCookieAuthenticationFacade)
-    private readonly authentication: LocalCookieAuthenticationFacade,
+    private readonly credentials: PrivateDeliveryCredentials,
+    private readonly authentication: DialogActionCredentials,
     @Inject(DialogSessionsFacade) private readonly commands: DialogSessionsFacade,
     @Inject(GetSessionStateUseCase) private readonly states: GetSessionStateUseCase,
   ) {}
@@ -51,10 +55,7 @@ export class DialogSessionsController {
       (request.headers['content-length'] !== undefined && request.headers['content-length'] !== '0')
     )
       throw new BadRequestException();
-    const proof = await this.authentication.verify({
-      cookie: request.headers.cookie,
-      authorization: request.headers.authorization,
-    });
+    const proof = await this.authentication.verifyRead(request, this.credentials);
     return JSON.stringify(
       MessageBoxSessionStateResponse.parse(await this.states.execute(proof, id)),
     );
@@ -73,27 +74,24 @@ export class DialogSessionsController {
     const parsed = MessageBoxSessionCommandRequest.safeParse(body);
     if (!parsed.success) throw new BadRequestException();
     const data = parsed.data;
-    const result = await this.commands.execute(
-      Object.freeze({
-        cookie: request.headers.cookie,
-        authorization: request.headers.authorization,
-        origin: request.headers.origin,
-        csrfToken: request.headers['x-csrf-token'],
-      }),
-      {
-        subjectId: id,
-        action: data.action,
-        idempotencyKey: data.idempotency_key,
-        expectedVersion: data.expected_version,
-        expectedGeneration: data.dialog_generation,
-        ...(data.expected_assignment_version === undefined
-          ? {}
-          : { expectedAssignmentVersion: data.expected_assignment_version }),
-        ...(data.session_id === undefined ? {} : { expectedSessionId: data.session_id }),
-        ...(data.group_id === undefined ? {} : { claimGroupId: data.group_id }),
-        ...(data.resume_archived === undefined ? {} : { resumeArchived: data.resume_archived }),
-      },
-    );
+    const command = {
+      subjectId: id,
+      action: data.action,
+      idempotencyKey: data.idempotency_key,
+      expectedVersion: data.expected_version,
+      expectedGeneration: data.dialog_generation,
+      ...(data.expected_assignment_version === undefined
+        ? {}
+        : { expectedAssignmentVersion: data.expected_assignment_version }),
+      ...(data.session_id === undefined ? {} : { expectedSessionId: data.session_id }),
+      ...(data.group_id === undefined ? {} : { claimGroupId: data.group_id }),
+      ...(data.resume_archived === undefined ? {} : { resumeArchived: data.resume_archived }),
+    };
+    const full = request.headers.authorization?.startsWith('Bearer mbs1.');
+    if (full && data.expected_assignment_version === undefined) throw new BadRequestException();
+    const result = full
+      ? await this.states.command(await this.credentials.verifyCabinetPost(request), command)
+      : await this.commands.execute(actionHeaders(request), command);
     return JSON.stringify(
       MessageBoxSessionCommandResponse.parse({
         outcome: { subject_id: result.outcome.subjectId, version: result.outcome.version },

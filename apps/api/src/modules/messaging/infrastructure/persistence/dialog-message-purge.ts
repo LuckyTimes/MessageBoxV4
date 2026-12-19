@@ -51,14 +51,17 @@ export class PostgresDialogMessagePurge implements DialogMessagePurgeParticipant
       inventoryRevision(inventory.identities) !== current.revision
     )
       return false;
-    await db.insert(dialogPurgeRoutes).values(
-      target.channels.map(({ accountId, conversationId }) => ({
-        tenantId: scope.tenantId,
-        boundaryId: boundary.id,
-        accountId,
-        conversationId,
-      })),
-    );
+    await db
+      .insert(dialogPurgeRoutes)
+      .values(
+        target.channels.map(({ accountId, conversationId }) => ({
+          tenantId: scope.tenantId,
+          boundaryId: boundary.id,
+          accountId,
+          conversationId,
+        })),
+      )
+      .onConflictDoNothing();
     const ids = current.identities.map(({ id }) => id);
     if (ids.length === 0) return true;
     const erased = await db

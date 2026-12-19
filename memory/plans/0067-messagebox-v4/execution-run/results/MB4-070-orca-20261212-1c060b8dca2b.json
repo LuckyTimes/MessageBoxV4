@@ -1,0 +1,485 @@
+{
+  "id": "MB4-070",
+  "task": "MB4-070",
+  "taskId": "MB4-070",
+  "status": "DONE",
+  "taskDone": true,
+  "wholeCard": true,
+  "statusScope": "Вся карточка в границах поручения от 12 декабря 2026. Сохранена прежняя приёмка Inbox. Завершены разбор published04, разработка восстановления чтений списка и аккаунтов локального кабинета, подготовка сценариев, саморевью, применение, статические проверки Web и передача. Фактическое поведение новой версии и эксплуатация отдельно имеют статус NOT_RUN.",
+  "taskPath": "prog/memory/plans/0067-messagebox-v4/tasks/MB4-070.md",
+  "taskSha256": "c3903bef3e0f44d03e7ede8c70e29622d177b3fd64452cf5bda625e99c35e86c",
+  "admission": "prog/memory/plans/0067-messagebox-v4/execution-run/admissions/MB4-070-inbox-busy-20261212.json",
+  "authority": [
+    "owner-executor-closure-20261212.json",
+    "owner-astra-five-synthetic-20261212.json",
+    "owner-front-code-20261212.json",
+    "owner-fast-minimal-20261212.json"
+  ],
+  "executorDecision": "Саморевью исполнителя и закрытие по PROG для разрешённого объёма. Общая память, реестр, очередь и закрытие терминала остаются координатору.",
+  "host": "vladimir-CompName",
+  "sshHost": "taskstree-local",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "shell": "/bin/sh",
+  "login": false,
+  "playbookPresent": false,
+  "instructions": "Прочитаны постоянные правила владельца, prog/AGENTS.md, текущий brief, допуски, профиль, применимые разделы плана, правил и материалов. В корне отсутствуют AGENTS.md и the-playbook-v3.1.md. В prog также нет the-playbook-v3.1.md. Правила владельца не менялись.",
+  "gitHeadBefore": "650b7b3c1634d75040f141d16178dd0c9e25e6ac",
+  "gitHead": "650b7b3c1634d75040f141d16178dd0c9e25e6ac",
+  "branch": "feat/ui-functional-reaudit-2026-11-03",
+  "versions": {
+    "@tanstack/react-query": "5.105.0",
+    "@tanstack/query-core": "5.105.0",
+    "react": "19.3.1",
+    "typescript": "6.0.3",
+    "eslint": "10.13.0",
+    "vitest": "5.0.5"
+  },
+  "artifactsRoot": "prog/.cache/messagebox-v4/MB4-070/inbox-busy-20261212",
+  "applied": true,
+  "before": {
+    "use-state.ts": "4f517aafd0def82213f9900a7e5f811404351e222f539208358747d2f0ca5474",
+    "read-recovery.ts": "ABSENT",
+    "read-recovery.spec.ts": "ABSENT"
+  },
+  "finding": "Входной queryDefaults.retry=false. requestJson выполняет один fetch и передаёт ошибку только после проверки схемы. guardedRead обрабатывает 401/403, readPage отдельно обрабатывает CURSOR_EXPIRED. При точном временном отказе первое чтение списка завершалось локальной ошибкой, а отказ страницы аккаунтов прерывал общий Promise.all и оставлял каталог недоступным. Путь freshness уже имел отдельный повтор. Ему не добавлен второй механизм.",
+  "result": "Только подтверждённый HttpFailure(http,409,TRANSACTION_BUSY) открывает окно до 4 секунд после отказа конкретной страницы. Не более двух дополнительных GET через 250 и 600 мс с остановкой при отмене запроса, смене поколения или области, отзыве и размонтировании. Таймер прерывает зависший повтор и сохраняет последний подтверждённый конфликт. Другие ошибки возвращаются штатному обработчику. Автоматический повтор не распространяется на мутации.",
+  "selfReview": {
+    "decision": "APPLIED",
+    "evidence": [
+      "use-state.diff",
+      "timeout.diff",
+      "before/use-state.ts",
+      "candidate/",
+      "web-01.sha256",
+      "applied.sha256"
+    ],
+    "preservation": "Исходный каталог в Git уже был untracked. До применения сверены все закреплённые SHA, исходник use-state.ts и отсутствие двух новых файлов. До исправления ESLint сверены все три ранее записанных файла. После исправления SHA кандидатов и рабочих файлов совпали. При повторной сверке входов исключён только опубликованный use-state.ts, исходная версия сверена по сохранённой копии. Чужих правок нет.",
+    "scope": "Не изменялись View, его прежняя спецификация, requests.ts, роутер, HTTP-клиент, D05, контракт, сервер, политики, ручное обновление, фильтры, ключи TanStack и состояния загрузки. Дополнительные сценарии расположены в разрешённом model/read-recovery.spec.ts.",
+    "design": "В getInboxCatalog общий Promise.all не сообщает адрес отказа. Для локального каталога модель выполняет те же два чтения через #shared/api с теми же схемами и разбиением по 100. Повторяется только страница provider-accounts с тем же after. Успешные страницы и группы не перезапрашиваются. Отказ групп отменяет вторую ветку. Выбор интервалов и окна является техническим решением исполнителя, серверные параметры неизменны.",
+    "fences": "Общий AbortSignal объединяет исходный запрос TanStack и scope. Текущие cancelQueries/removeQueries, классификация прав, поколение фильтра и уничтожение последнего наблюдателя сохраняют отмену. Вызов запроса остаётся внутри guardedRead. Поздние ответы отбрасываются тем же HTTP-клиентом и внешней проверкой. Ошибка курсора продолжает обрабатываться через expire.",
+    "concurrency": "Изучена параллельная подготовка MB4-085. Для отдельной области с cabinet выбор реквизитов и каталог остаются за её штатным getInboxCatalog. Данные и правки соседней карточки не переносились. В момент проверки действовали опубликованные версии requests.ts 35bf6f16… и http-client.ts 938bdea4… из inputs. Будущая совместная версия отдельно требует сверки."
+  },
+  "verification": {
+    "command": "make -C prog SHELL=/bin/sh mb4-web-check",
+    "exitCode": 0,
+    "status": "PASS",
+    "scope": "Web only",
+    "steps": [
+      {
+        "command": "docker compose --project-name messageboxv4 -f compose.yaml --env-file /dev/null run --rm --no-deps tools pnpm --filter @app/web --fail-if-no-match run typecheck",
+        "exitCode": 0
+      },
+      {
+        "command": "docker compose --project-name messageboxv4 -f compose.yaml --env-file /dev/null run --rm --no-deps tools pnpm exec eslint apps/web",
+        "exitCode": 0
+      }
+    ],
+    "log": "prog/.cache/messagebox-v4/MB4-070/inbox-busy-20261212/web-02.log",
+    "attempts": 2,
+    "firstAttempt": "В первой версии Web TypeScript прошёл, ESLint указал на глубину вложенности и сужение изменяемого signal.aborted. Ошибки исправлены без ослабления правил. История сохранена."
+  },
+  "priorAcceptance": {
+    "MB4-070": "2026-11-28T19:09:14.250402Z. Финальная синтетическая квитанция 7a14a967… фиксирует Chromium 13/13, Inbox 13/13, Router 12/12, CabinetSession 8/8, build и make check. Более ранняя стадия B фиксировала Router 11/12. Это старые версии. Прежнего вложенного cache-отчёта в каталоге при старте не было.",
+    "MB4-053": "2026-12-12T18:34:44.327777Z. Квитанция cb1ed96c… о D05 и соседних 409.",
+    "MB4-079": "2026-12-12T18:16:51.233777Z. Квитанция 4d28b56d… о положении кнопки на пяти ширинах и сохранении черновика, выделения и якоря. Проверки не повторялись.",
+    "MB4-038": "published04-summary.json cb80a34b… и build-source.sha256. Данные до правки приведены в handoff."
+  },
+  "handoff": {
+    "recipients": [
+      "MB4-080",
+      "MB4-089"
+    ],
+    "path": "prog/.cache/messagebox-v4/MB4-070/inbox-busy-20261212/MB4-080.json",
+    "sha256": "6a451fdaa867a51ae5ada0489d99c43869f6ff888a347cda3a812b374644c84d",
+    "delivery": "Локальный файл для координатора с версиями, шестью группами сценариев и условиями будущего запуска. Внешней отправки не было."
+  },
+  "evidenceManifest": {
+    "path": "prog/.cache/messagebox-v4/MB4-070/inbox-busy-20261212/evidence.sha256",
+    "sha256": "c4e5deceb4cd20059b01890baefbac4760127a3d9d373c46609e2690dd65bc44"
+  },
+  "productReady": false,
+  "productReadiness": "Реализация применена и прошла статическую проверку Web. Поведение после правки, изменение количества конфликтов и готовность к эксплуатации не установлены.",
+  "deferredChecks": {
+    "newRecoverySpec": "NOT_RUN",
+    "inboxViewSpec": "NOT_RUN",
+    "otherRuntime": "NOT_RUN",
+    "UI": "NOT_RUN",
+    "browserE2E": "NOT_RUN",
+    "loadAndTimings": "NOT_RUN",
+    "makeCheck": "NOT_RUN",
+    "applicationAndBuild": "NOT_RUN",
+    "serverAndDB": "NOT_RUN",
+    "fullIframeIntegration": "NOT_RUN",
+    "networkAndProviders": "NOT_RUN",
+    "live": "NOT_RUN",
+    "deployment": "NOT_RUN"
+  },
+  "interruptedRunsThisTask": [],
+  "unavailableEvidence": [
+    "Первичный отчёт 2026-11-28 из cache не восстановлен. Доступна и сверена официальная квитанция."
+  ],
+  "limitations": [
+    "Восстановление ограничено каждой отказавшей страницей. Сохраняются исходный первый запрос, лимиты сервера и окончательная ошибка. Повторы могут добавить нагрузку и не устраняют причину конкуренции.",
+    "Граница локального каталога повторяет правила пагинации из текущего API. При изменении API требуется сохранить их согласованность. Для отдельного полного iframe управление каталогом остаётся в MB4-085.",
+    "Compose сообщил о ранее созданных fixture-контейнерах. Они не запускались и не удалялись. В репозитории отсутствует playbook 3.1."
+  ],
+  "syntheticOnly": true,
+  "live": false,
+  "production": false,
+  "remoteDeployment": false,
+  "memory": "none",
+  "questions": [],
+  "recordedAt": "2026-12-12T19:09:40Z",
+  "changed": [
+    {
+      "path": "prog/apps/web/src/features/inbox-ui/model/read-recovery.spec.ts",
+      "sha256": "d43728f4b8faa24289c1ccf86632fd65358e2d08d50cb87f588b8fb9b2e0e9d3"
+    },
+    {
+      "path": "prog/apps/web/src/features/inbox-ui/model/read-recovery.ts",
+      "sha256": "1bf8d2a54d380bcc1fde0b478dab17985a391b3b2e052f3ae7a7f39d31d1335a"
+    },
+    {
+      "path": "prog/apps/web/src/features/inbox-ui/model/use-state.ts",
+      "sha256": "0100c7b2e8b0c3960c27b7e54c5f4eff61b43e1bf95c780cf1014844668cd602"
+    }
+  ],
+  "inputs": [
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/admissions/owner-astra-five-synthetic-20261212.json",
+      "sha256": "b55e713590fba0d4b1fb7f2ae2672161c3941a85d49cb29cd813743ab0a69f2d"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-070-synthetic-acceptance-current-20261128.json",
+      "sha256": "7a14a967c934dc8eb3b9485ef18cfe09b89ea8d8bed581dbcf37227965ad2782"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-053-orca-20261212-cb1ed96ccf72.json",
+      "sha256": "cb1ed96ccf72de4f3815c6ef4203881722060a3f997e0db772d86eecd7cfbf5e"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-079-orca-20261212-4d28b56d594f.json",
+      "sha256": "4d28b56d594f1b4375ce305adeb0179965875b4a03c431a0d4090887cacfc2a6"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-038/lock-1212/published04-summary.json",
+      "sha256": "cb80a34b18f2195781242d8aeca3022573f3112c0a761134f6a673899480054a"
+    },
+    {
+      "path": "prog/apps/web/src/features/inbox-ui/api/requests.ts",
+      "sha256": "35bf6f167ae2f127b8e7d17ced6cfe53b95cbf30826d721a0c076c03ea4a8081"
+    },
+    {
+      "path": "prog/apps/web/src/features/inbox-ui/model/use-state.ts",
+      "sha256": "4f517aafd0def82213f9900a7e5f811404351e222f539208358747d2f0ca5474"
+    },
+    {
+      "path": "prog/apps/web/src/features/inbox-ui/ui/View.spec.tsx",
+      "sha256": "d7a2e01a2b931b6131e9c90b0a1e0c7672d416a6f9dc9fda81b38738f86eaeed"
+    },
+    {
+      "path": "prog/apps/web/src/shared/api/http-client.ts",
+      "sha256": "938bdea47bb91ea3c081330677f0f1bfb8e8d296f9c4a3de07b42bc792a3f674"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/decision-records/parity-decisions.md",
+      "sha256": "c85fb6bef15e108877e4064d01846e1378a76c50e6a590dfd90b10f0c88849a3"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/decision-records/provider-support.md",
+      "sha256": "bf26ab5ff4f4e8089a25288078176fba055e65bc507935cd2e72614a8856e8e9"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/admissions/owner-front-code-20261212.json",
+      "sha256": "a0817e7463932e013627f33769ac31a52cb47107f815eb08bca6dffb942e3e44"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/admissions/MB4-070-inbox-busy-20261212.json",
+      "sha256": "1288be1eb28eac1dfd30e7a2c799d4f2422f240c8904b8c38e03d76c9f9d7a04"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/tasks/MB4-070.md",
+      "sha256": "c3903bef3e0f44d03e7ede8c70e29622d177b3fd64452cf5bda625e99c35e86c"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/owner-rules.md",
+      "sha256": "f953a4ac70d23cbfffe2397e2d1d871192e6a35938d00ef96086722fd1ab8fa1"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/brief.md",
+      "sha256": "887135366819c3fc86a2429e82bd444e4dfc15f5950e2299f41d96672b9b2d7c"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/admissions/owner-executor-closure-20261212.json",
+      "sha256": "6d52c21f5fff88be3b4d2347e25b65b85a27822f391ad35ac070a20760ac070e"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/admissions/MB4-085-tenant-reads-20261212.json",
+      "sha256": "1a6a919848e7f98084c46817ffa42c54f96f2795a440cd82aa16d91260b5b9c1"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-070-inbox-page-stage-b-20261128.json",
+      "sha256": "02ce44e64d786724bccd6eae244aebb1c95d2e5e96860cbc71adbcb2921e2410"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-038/lock-1212/adjacent.json",
+      "sha256": "e8a9e562511dd010c28d7be8fdae46ae6fbb090a00e31d46cbe007fd34c340a9"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-038/lock-1212/published04/browser/cases.json",
+      "sha256": "2bdf1e233fe07aa628854bbfe6b6df69cd294bb0b4f1853b3349972a5767f9e9"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-038/lock-1212/published04/browser/server-traffic.json",
+      "sha256": "1039002664e1df89831ae3b616975be0fe9748e9bc6858b0bf452ed6eff8c697"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-038/lock-1212/published04/build-source.sha256",
+      "sha256": "656abad17be7b013b77a9c4b72995e0892b7b8cb76708adaa64b5d806d17805e"
+    },
+    {
+      "path": "prog/apps/web/src/shared/api/http-response.ts",
+      "sha256": "ab710000f70f607118f915eb0ecc5c8fda9c1482dd9cd0fe4cef99f8417ae452"
+    },
+    {
+      "path": "prog/apps/web/src/pages/freshness-ui/Page.tsx",
+      "sha256": "ad4590335b37feb4f419ea95d1c6eb29d191a9bcaffb4a3725e4dd62600640a2"
+    },
+    {
+      "path": "prog/apps/web/src/pages/inbox-ui/Page.tsx",
+      "sha256": "e656540593ce78f480e81b43a9c55ebbb18fb0aeac9d327a53347625502e1502"
+    },
+    {
+      "path": "prog/apps/web/src/features/inbox-ui/ui/View.tsx",
+      "sha256": "5c4be8aa9fef87ea234a62e7ceede5c1e34da0867a64eb3073cfac1d4bf46cc5"
+    },
+    {
+      "path": "prog/apps/web/src/features/inbox-ui/model/use-selection.ts",
+      "sha256": "ff67f8f1387e2a802bb303b4a353dafdc562ec0f034787ba001cb341e1b803b9"
+    },
+    {
+      "path": "prog/packages/contracts/src/messagebox/errors.ts",
+      "sha256": "bff1231d296c0185636c2c825a175822d8ee9b854f9f85645e5afd60ffff6db9"
+    },
+    {
+      "path": "prog/packages/contracts/src/messagebox/dialog-list.ts",
+      "sha256": "e9557f31b82165d1e47f0bc734147c2aca6ba312eeefd3a7d632ba1730c1ccc0"
+    },
+    {
+      "path": "prog/packages/contracts/src/messagebox/provider-accounts.ts",
+      "sha256": "947c9525169b731f0c5acfc7d273227d26f9872afc0886a4db92172955843342"
+    },
+    {
+      "path": "prog/Makefile",
+      "sha256": "eba53ae465135762350d028134370cced76cd81542ab179b5f95ef17fdd9f96c"
+    },
+    {
+      "path": "prog/compose.yaml",
+      "sha256": "b4b9e74be66e652beb4bcccc9c755f06cde91daa14ae557f3a9b2c10a4fd6271"
+    },
+    {
+      "path": "prog/apps/web/tsconfig.json",
+      "sha256": "5396edb42b514757686968b0ed6109893160fc3a04bd979e5dc5cf03eaf81846"
+    },
+    {
+      "path": "prog/AGENTS.md",
+      "sha256": "8238291d5d17f7565f19b4fc86ba0f4ded887d0c81bcf617641dab54ee27c1a6"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/admissions/owner-fast-minimal-20261212.json",
+      "sha256": "f6f57ee8649f2c31c6ee7a6c9e0bbbda9a50faf454b04d6306ed52759f5f6f2e"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/admissions/MB4-070-to-MB4-080-static-20261212.json",
+      "sha256": "17ead09bd2c68bba1180d020b74664e3948cb63645c22501d200a0a1d6462695"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/admissions/MB4-080-corrected-history-20261212.json",
+      "sha256": "325a0b1133c89911a281f2f88de095414f8350a2d0469944efb7e697ea1994b7"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/admissions/MB4-085-http-client-20261212.json",
+      "sha256": "4728ed54c175b3138271fd9d3be6b0df8b9f1bbfa1562d13186bd2b57f69e334"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-070/inbox-busy-20261212/MB4-080.json",
+      "sha256": "6a451fdaa867a51ae5ada0489d99c43869f6ff888a347cda3a812b374644c84d"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-070/inbox-busy-20261212/inputs.sha256",
+      "sha256": "d2212521ba37bbd811c2519d5473be4aae374e405a6321798771cc0ee29abbce"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-070/inbox-busy-20261212/applied.sha256",
+      "sha256": "ec9155b73adb2e30a7b3c5a910c026274e4c9739b43dfc8b9893aa8636fdc54b"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-070/inbox-busy-20261212/before/use-state.ts",
+      "sha256": "4f517aafd0def82213f9900a7e5f811404351e222f539208358747d2f0ca5474"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-070/inbox-busy-20261212/use-state.diff",
+      "sha256": "53887ee8f1d3fc4020ad9f3da9f9fd50d56ef24d8866f32a23919a2146c08b65"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-070/inbox-busy-20261212/timeout.diff",
+      "sha256": "ae6e9090c9d51cb9dfcf59d4b527f891281d31b61f6ca1dd1fec8f5e81882668"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-070/inbox-busy-20261212/web-01.log",
+      "sha256": "90bd645537776ac0a8e20be8816f5febf00b5c5fe1f3d14ed51c8e86ee1fe9f8"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-070/inbox-busy-20261212/web-01.sha256",
+      "sha256": "ae7ffc9591c3b3cd7f58e700a8ffe7fc7a957e3e5d97e1c1c8220d86220d7907"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-070/inbox-busy-20261212/web-01.read-recovery.ts",
+      "sha256": "5fa339adec2de8602b83b67e7c70cb969fbdb24fa461a0d1a116dba7dbc08553"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-070/inbox-busy-20261212/web-02.log",
+      "sha256": "6d28b39e1bf6487f7dcfba566b0ebf3543701fd95b32a0bcfdc3d6bf98dea44b"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-070/inbox-busy-20261212/web-01.exit",
+      "sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-070/inbox-busy-20261212/web-02.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-070/inbox-busy-20261212/web-01.start",
+      "sha256": "a6cdbb3bc601320ef6925c99e61f4495f431a35851e582a9fdc6f7ca399cec9a"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-070/inbox-busy-20261212/web-02.start",
+      "sha256": "74604a3567f6071eccc15d4eaf253b50432df28b7ee4c8ca5c5e7f296c51cbcb"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-070/inbox-busy-20261212/web-01.end",
+      "sha256": "22eac1ee2a9ab1621bc1865a8cdeff0136bacdb146e937100a09052d61aa441d"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-070/inbox-busy-20261212/web-02.end",
+      "sha256": "99e101e7386a857ca71cec0dff973e4652e531984abbaa5229fbe64ff33f7ce2"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-070/inbox-busy-20261212/candidate/read-recovery.spec.ts",
+      "sha256": "d43728f4b8faa24289c1ccf86632fd65358e2d08d50cb87f588b8fb9b2e0e9d3"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-070/inbox-busy-20261212/candidate/read-recovery.ts",
+      "sha256": "1bf8d2a54d380bcc1fde0b478dab17985a391b3b2e052f3ae7a7f39d31d1335a"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-070/inbox-busy-20261212/candidate/use-state.ts",
+      "sha256": "0100c7b2e8b0c3960c27b7e54c5f4eff61b43e1bf95c780cf1014844668cd602"
+    }
+  ],
+  "commands": [
+    {
+      "purpose": "host and root",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && hostname && pwd'",
+      "exitCode": 0,
+      "output": [
+        "vladimir-CompName",
+        "/home/vladimir/Documents/MessageBoxV4+"
+      ]
+    },
+    {
+      "purpose": "apply reviewed candidates after baseline and absence checks",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && p=prog/.cache/messagebox-v4/MB4-070/inbox-busy-20261212 && m=prog/apps/web/src/features/inbox-ui/model && sha256sum -c --quiet \"$p/inputs.sha256\" && test ! -e \"$m/read-recovery.ts\" && test ! -e \"$m/read-recovery.spec.ts\" && cmp \"$p/before/use-state.ts\" \"$m/use-state.ts\" && sha256sum \"$p/candidate/\"*.ts | sed \"s#  $p/candidate/#  $m/#\" > \"$p/applied.sha256\" && cp -n \"$p/candidate/read-recovery.ts\" \"$p/candidate/read-recovery.spec.ts\" \"$m/\" && cmp \"$m/read-recovery.ts\" \"$p/candidate/read-recovery.ts\" && cmp \"$m/read-recovery.spec.ts\" \"$p/candidate/read-recovery.spec.ts\" && cmp \"$p/before/use-state.ts\" \"$m/use-state.ts\" && cp \"$p/candidate/use-state.ts\" \"$m/use-state.ts\" && sha256sum -c \"$p/applied.sha256\" && cat \"$p/applied.sha256\" && date -u +%FT%TZ'",
+      "exitCode": 0,
+      "version": "web-01.sha256, before adding four handoff inputs and adjusting the retry timer"
+    },
+    {
+      "purpose": "Web TypeScript and ESLint, first candidate",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && p=prog/.cache/messagebox-v4/MB4-070/inbox-busy-20261212 && date -u +%FT%TZ > \"$p/web-01.start\" && make -C prog SHELL=/bin/sh mb4-web-check > \"$p/web-01.log\" 2>&1; code=$?; echo \"$code\" > \"$p/web-01.exit\"; date -u +%FT%TZ > \"$p/web-01.end\"; tail -45 \"$p/web-01.log\"; exit \"$code\"'",
+      "startedAt": "2026-12-12T19:05:52Z",
+      "finishedAt": "2026-12-12T19:06:43Z",
+      "exitCode": 2,
+      "typecheckExit": 0,
+      "eslintExit": 1,
+      "log": "web-01.log",
+      "result": "FAIL_CORRECTED. ESLint max-depth и no-unnecessary-condition, четыре замечания в первом read-recovery.ts. Перенёс таймер на попытку с оставшимся общим временем."
+    },
+    {
+      "purpose": "apply reviewed timeout correction and complete Web TypeScript and ESLint",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && p=prog/.cache/messagebox-v4/MB4-070/inbox-busy-20261212 && m=prog/apps/web/src/features/inbox-ui/model && sha256sum -c \"$p/web-01.sha256\" && cmp \"$p/web-01.read-recovery.ts\" \"$m/read-recovery.ts\" && cp \"$p/candidate/read-recovery.ts\" \"$m/read-recovery.ts\" && sha256sum \"$p/candidate/\"*.ts | sed \"s#  $p/candidate/#  $m/#\" > \"$p/applied.sha256\" && sha256sum -c \"$p/applied.sha256\" && cat \"$p/applied.sha256\" && date -u +%FT%TZ > \"$p/web-02.start\" && make -C prog SHELL=/bin/sh mb4-web-check > \"$p/web-02.log\" 2>&1; code=$?; echo \"$code\" > \"$p/web-02.exit\"; date -u +%FT%TZ > \"$p/web-02.end\"; tail -30 \"$p/web-02.log\"; exit \"$code\"'",
+      "startedAt": "2026-12-12T19:07:12Z",
+      "finishedAt": "2026-12-12T19:08:03Z",
+      "exitCode": 0,
+      "typecheckExit": 0,
+      "eslintExit": 0,
+      "log": "web-02.log",
+      "result": "PASS"
+    },
+    {
+      "purpose": "final verification of applied bytes, evidence, retained original and unchanged inputs",
+      "command": "ssh taskstree-local -F /home/vladimir/.ssh/config -o StrictHostKeyChecking=yes -o BatchMode=yes 'cd -- /home/vladimir/Documents/MessageBoxV4+ && p=prog/.cache/messagebox-v4/MB4-070/inbox-busy-20261212 && sha256sum -c \"$p/applied.sha256\" && sha256sum --quiet -c \"$p/evidence.sha256\" && grep -v \"/inbox-ui/model/use-state.ts$\" \"$p/inputs.sha256\" | sha256sum --quiet -c - && sha256sum \"$p/before/use-state.ts\" && git -C prog rev-parse HEAD'",
+      "exitCode": 0
+    }
+  ],
+  "deferredCriteria": [
+    {
+      "ids": [
+        "UI-004",
+        "UI-005"
+      ],
+      "fixture": "read-recovery.spec.ts, очередь, группа, аккаунт, серверная строка и opaque cursor",
+      "expected": "После 409 BUSY один и тот же GET участвует в одной загрузке. Сохраняются параметры, порядок и курсор. Локальный поиск не отправляет запросов.",
+      "status": "NOT_RUN"
+    },
+    {
+      "ids": [
+        "UI-003",
+        "UI-004"
+      ],
+      "fixture": "tenant_admin, 100 + 1 аккаунт, BUSY на второй странице",
+      "expected": "Один GET групп и первой страницы, два одинаковых GET с after, на выходе 101 аккаунт по порядку. BUSY от групп не повторяется. Отказ групп останавливает отложенную загрузку аккаунтов.",
+      "status": "NOT_RUN"
+    },
+    {
+      "ids": [
+        "QA-021",
+        "UI-003"
+      ],
+      "fixture": "постоянный BUSY, зависший повтор и ручное чтение",
+      "expected": "После двух дополнительных попыток или исчерпания времени остаётся видимая ошибка. Явное повторное чтение может восстановить данные. Нет ложного пустого состояния и автоматических мутаций.",
+      "status": "NOT_RUN"
+    },
+    {
+      "ids": [
+        "UI-004",
+        "QA-021"
+      ],
+      "fixture": "CURSOR_EXPIRED, версии, scope, поколение, HTTP 503 с кодом BUSY, сеть, неверный JSON, 401/403",
+      "expected": "Нет автоматического повтора. Сохранены очистка при потере доступа и ручная загрузка новой цепочки для просроченного курсора.",
+      "status": "NOT_RUN"
+    },
+    {
+      "ids": [
+        "QA-021",
+        "UI-003",
+        "UI-004"
+      ],
+      "fixture": "смена query key и поколения, отписка, замена фильтра, смена principal, отзыв между запросами или во время ответа",
+      "expected": "Таймер и запрос отменены. Поздняя страница не публикуется. Старая область не возвращается в cache и selection.",
+      "status": "NOT_RUN"
+    },
+    {
+      "ids": [
+        "UI-043",
+        "QA-023",
+        "QA-021"
+      ],
+      "fixture": "будущее наблюдение кабинета на 320/375/768/1024/1440, D05, ручное обновление и повторы при входе",
+      "expected": "Отделить начальную загрузку Inbox от проверки freshness. Сверить окончательное состояние списка и каталога, индикатор загрузки, выбранный диалог, позицию кнопки, черновик и отзыв. Не считать каждый промежуточный 409 окончательным отказом.",
+      "status": "NOT_RUN"
+    }
+  ]
+}

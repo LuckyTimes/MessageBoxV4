@@ -89,6 +89,12 @@ function MemberEditor({
   model: Model;
   session: TenantAdminProps['session'];
 }): React.JSX.Element {
+  if (
+    member &&
+    session.principal.authKind === 'full_iframe' &&
+    member.id === session.principal.userId
+  )
+    return <p>Изменить собственную учётную запись можно только при локальном входе.</p>;
   if (member?.hasOwnerGrant && !session.principal.hasOwnerGrant)
     return <p>Изменять доступ владельца может только действующий владелец.</p>;
   const identity = member ? member.id + ':' + member.configVersion : 'new';

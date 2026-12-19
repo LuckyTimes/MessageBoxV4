@@ -6,11 +6,14 @@ import { DatabaseUnavailableError } from '#platform/database/transaction-runner'
 import type { TransactionScope } from '#platform/database/transaction-scope';
 import {
   HistoryReadCheckpoint,
+  HistoryResourceUnavailableError,
   type HistoryAccountFacts,
+  type HistoryReadQuery,
   type HistoryReadCheckpointFacts,
 } from './history.js';
 import type {
   HistoryAttachmentProof,
+  HistoryCutoffAccount,
   HistoryMessageFact,
   HistoryServiceFact,
 } from './history-repository.js';
@@ -21,8 +24,30 @@ function timelineBinding(proof: HistoryAttachmentProof | null, currentGeneration
   return { historySubjectId: proof.subjectId, dialogGeneration: proof.dialogGeneration };
 }
 
+export function selectedCutoffs(
+  accounts: readonly HistoryAccountFacts[],
+  messenger: HistoryReadQuery['messenger'],
+): readonly HistoryCutoffAccount[] {
+  return accounts
+    .filter((account) => messenger === null || account.provider === messenger)
+    .map((account) => {
+      if (account.effectiveCutoff === null) throw new DatabaseUnavailableError();
+      return Object.freeze({
+        accountId: account.accountId,
+        effectiveCutoff: account.effectiveCutoff,
+      });
+    });
+}
+
+type AuthorizedPage = Readonly<{
+  scope: TransactionScope;
+  authority: HistoryReadCheckpointFacts;
+  accounts: readonly HistoryAccountFacts[];
+}>;
+
 @Injectable()
 export class HistoryOwners {
+  private readonly pages = new WeakMap<object, AuthorizedPage>();
   constructor(
     private readonly connections: HistoryAccountsFacade,
     private readonly media: HistoryAttachmentsFacade,
@@ -30,25 +55,55 @@ export class HistoryOwners {
     private readonly checkpoint: HistoryReadCheckpoint,
   ) {}
 
-  authority(scope: TransactionScope, authorization: object): Promise<HistoryReadCheckpointFacts> {
-    return this.checkpoint.revalidate(scope, authorization);
-  }
-  async accounts(
+  // ReadHistoryUseCase holds T10, account and subject locks and revalidates the
+  // original authorization after projection. Never share facts across pages or discovery.
+  async withPage<T>(
     scope: TransactionScope,
     authorization: object,
+    subjectId: string,
+    read: (page: object) => Promise<T>,
+  ): Promise<T> {
+    const authority = await this.checkpoint.revalidate(scope, authorization);
+    if (authority.subject.subjectId !== subjectId) throw new HistoryResourceUnavailableError();
+    const accounts = await this.connections.read(scope, {
+      accountIds: authority.subject.conversationAccountIds,
+    });
+    const page = Object.freeze({});
+    this.pages.set(page, { scope, authority, accounts });
+    try {
+      return await read(page);
+    } finally {
+      this.pages.delete(page);
+    }
+  }
+
+  private current(scope: TransactionScope, page: object): AuthorizedPage {
+    const entry = this.pages.get(page);
+    if (entry?.scope !== scope) throw new HistoryResourceUnavailableError();
+    return entry;
+  }
+
+  authority(scope: TransactionScope, page: object): Promise<HistoryReadCheckpointFacts> {
+    return Promise.resolve(this.current(scope, page).authority);
+  }
+
+  accounts(
+    scope: TransactionScope,
+    page: object,
     ids: readonly string[],
   ): Promise<readonly HistoryAccountFacts[]> {
-    await this.checkpoint.revalidate(scope, authorization);
-    const accounts = await this.connections.read(scope, { accountIds: ids });
-    await this.checkpoint.revalidate(scope, authorization);
-    return accounts;
+    const entry = this.current(scope, page);
+    if (ids !== entry.authority.subject.conversationAccountIds)
+      throw new HistoryResourceUnavailableError();
+    return Promise.resolve(entry.accounts);
   }
-  async attachments(
+
+  attachments(
     scope: TransactionScope,
     authorization: object,
     messages: readonly HistoryMessageFact[],
   ): Promise<readonly HistoryAttachmentResult[]> {
-    const authority = await this.checkpoint.revalidate(scope, authorization);
+    const authority = this.current(scope, authorization).authority;
     const requests = messages.map((message) => {
       const { attachmentBindingProof: proof, attachmentIds } = message;
       if (
@@ -71,9 +126,7 @@ export class HistoryOwners {
         binding: timelineBinding(proof, authority.subject.dialogGeneration),
       };
     });
-    const result = await this.media.readHistorical(scope, requests);
-    await this.checkpoint.revalidate(scope, authorization);
-    return result;
+    return this.media.readHistorical(scope, requests);
   }
   async actors(
     scope: TransactionScope,
@@ -86,12 +139,11 @@ export class HistoryOwners {
       ),
     ];
     const names = new Map<string, string>();
-    await this.checkpoint.revalidate(scope, authorization);
+    this.current(scope, authorization);
     for (let offset = 0; offset < ids.length; offset += 100) {
       const users = await this.identity.findMemberships(scope, {
         userIds: ids.slice(offset, offset + 100),
       });
-      await this.checkpoint.revalidate(scope, authorization);
       for (const user of users) names.set(user.userId, user.name);
     }
     return names;

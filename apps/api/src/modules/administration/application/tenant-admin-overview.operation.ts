@@ -48,9 +48,10 @@ export class TenantAdminOverviewOperation {
     scope: TransactionScope,
     proof: unknown,
     query: MembershipDirectoryQuery,
+    kind: 'full_iframe' | 'local_cookie' = 'local_cookie',
   ): Promise<TenantAdminOverviewResult> {
     const input = Object.freeze({ ...query });
-    const context = await this.access.resolveCurrentContext(scope, { kind: 'local_cookie', proof });
+    const context = await this.access.resolveCurrentContext(scope, { kind, proof });
     const membersPermission = await this.permission(scope, context, 'membership_list');
     const groupsPermission = await this.permission(scope, context, 'group_list');
     const directory = await this.directory.list(scope, input);

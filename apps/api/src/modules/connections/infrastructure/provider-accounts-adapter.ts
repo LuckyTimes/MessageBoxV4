@@ -1,4 +1,5 @@
-import { Injectable } from '@nestjs/common';
+import { CabinetSsoFacade } from '#modules/integrations';
+import { Inject, Injectable } from '@nestjs/common';
 import { MessageBoxUuid } from '@app/contracts';
 import { AccessFacade } from '#modules/access';
 import { WorkspaceFacade } from '#modules/workspaces';
@@ -28,6 +29,7 @@ function accountId(value: string): string {
 }
 @Injectable()
 export class CurrentConnectionFacade extends ConnectionFacade {
+  @Inject(CabinetSsoFacade) private readonly cabinet: CabinetSsoFacade | null = null;
   constructor(
     private readonly transactions: TransactionRunner,
     private readonly access: AccessFacade,
@@ -46,11 +48,20 @@ export class CurrentConnectionFacade extends ConnectionFacade {
       ...(request.after ? { after: accountId(request.after) } : {}),
     });
     this.assertPolicyAuthority(scope);
-    const context = await this.access.resolveCurrentContext(scope, { kind: 'local_cookie', proof });
+    const kind = this.cabinet?.owns(proof) ? 'full_iframe' : 'local_cookie';
+    const context = await this.access.resolveCurrentContext(scope, { kind, proof });
     await this.checkCatalog(scope, context);
     const result = await this.accounts.catalog(scope, command);
     await this.checkCatalog(scope, context);
     return result;
+  }
+  async catalogForResolve(
+    scope: TransactionScope,
+    request: AccountCatalogRequest,
+  ): Promise<readonly ProviderAccount[]> {
+    this.assertPolicyAuthority(scope);
+    await this.workspaces.requireActive(scope);
+    return this.accounts.catalog(scope, request);
   }
   private async checkCatalog(scope: TransactionScope, context: unknown): Promise<void> {
     this.assertPolicyAuthority(scope);
@@ -150,7 +161,8 @@ export class CurrentConnectionFacade extends ConnectionFacade {
     mode: 'shared' | 'exclusive',
   ): Promise<object> {
     this.assertAccount(scope, id, mode);
-    const context = await this.access.resolveCurrentContext(scope, { kind: 'local_cookie', proof });
+    const kind = this.cabinet?.owns(proof) ? 'full_iframe' : 'local_cookie';
+    const context = await this.access.resolveCurrentContext(scope, { kind, proof });
     await this.checkAdministration(scope, context, id, mode);
     return context;
   }

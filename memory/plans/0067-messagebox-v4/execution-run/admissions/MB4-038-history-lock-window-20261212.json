@@ -1,0 +1,191 @@
+{
+  "task": "MB4-038",
+  "stage": "Время чтения истории при параллельной загрузке кабинета",
+  "recordedAt": "2026-12-12T18:16:14.234557+00:00",
+  "host": "vladimir-CompName",
+  "cwd": "/home/vladimir/Documents/MessageBoxV4+",
+  "author": "Координатор, техническое решение в делегированной области",
+  "authority": {
+    "path": "prog/memory/plans/0067-messagebox-v4/execution-run/admissions/owner-astra-five-synthetic-20261212.json",
+    "sha256": "b55e713590fba0d4b1fb7f2ae2672161c3941a85d49cb29cd813743ab0a69f2d"
+  },
+  "status": "SYNTHETIC_HANDOFF",
+  "scope": "Измеренный профиль MB4-053 published06 подтверждает 45 ответов 409 при параллельных чтениях (список 30, аккаунты 11, право отправки 4). В 44 случаях ожидание пересекается с history:read. Установить причину внутри тракта чтения истории в PostgreSQL, сверив длительность, запросы и блокировки. Устранить избыточную работу, замедляющую обычное одновременное чтение. В первую очередь проверить повторную загрузку и последовательную обработку каждой строки, типизацию вложений, объёмы запросов и актуальное право на чтение. Проверить на штатном приложении на длинной синтетической истории и том же профиле двух кабинетов с реальным локальным Centrifugo, с измерениями до и после. Сохранить полномочия текущего и исторического просмотра, cursor, хронологию, receipts и фильтры, неизменность эффектов, изоляцию и отказ после отзыва, RLS, транзакционные гарантии, сроки продукта и защиту от гонок. Не выдавать обход фактического чтения приложением за оптимизацию. Не увеличивать timeout. Не затрагивать публичный контракт, миграции, источники MB4-053 и чужие тестовые каталоги. Дополнительные точные пути в details.writeCandidates. При подтверждённой смежной причине дать замеры и точный перечень файлов через локальные материалы. В результате указать регрессии, разбор сохранившихся штатных конфликтов и актуальный вход для MB4-080/085/089/097. Только синтетика и самопроверка по PROG.",
+  "priorTask": {
+    "path": "prog/memory/plans/0067-messagebox-v4/tasks/MB4-038.md",
+    "sha256": "11c3229c09547899f8b1e822e3e46df59924272ba31e0adb6a2ccb33636a4fc3"
+  },
+  "receiptInputs": [
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-038-archive-http-fixture-20261127.json",
+      "sha256": "127710708681af6f5f3957465b4b9efdacff567a9d4cd31ebe9ab73dc6fd1d8f"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-035-archive-ledger-20261127.json",
+      "sha256": "f7623b8fbf9e91d19d5b6048725d92a6eed14da32428cf01de6a15878ec2799e"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/resume-20261112/MB4-033-own-task-final-coordinator-acceptance.json",
+      "sha256": "4408bf36e152f1fa6074eb875602e01a7640cb0514ff9f8511031403766f2e9e"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/results/MB4-034-attachment-cutoff-fixture-correction-20261128.json",
+      "sha256": "0f629198183c448922e62d811329ea9ac43ece87a53bde4f9136f3c9262c018b"
+    }
+  ],
+  "currentInputs": [
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-053/cold-1212/published06/browser/server-traffic.json",
+      "sha256": "b204e7b2bd2d92098d78d28a5e2807acaef0930b6602b08999d13dc9dfb30eee"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-053/cold-1212/published06/browser/timing.json",
+      "sha256": "f4bf752530f122dd8420301e3235c25e49b2b59152847bdcba813653a08fb89b"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-053/cold-1212/published06/measurements.json",
+      "sha256": "50851102c8e9ddc82f47410fb6c0d589d5edec0fa4f01e8d053d054332b5647f"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-053/cold-1212/published06/totals.json",
+      "sha256": "1b1f416143f2dfa306dd19cdb24504f6eb745c91c7727db03970c9c5ce00a6d3"
+    },
+    {
+      "path": "prog/.cache/messagebox-v4/MB4-053/cold-1212/verification.mk",
+      "sha256": "025c2b179d899c6aac30edecf9087d3a435a074a9be2e91beaddc43138bcc99a"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/history-owners.ts",
+      "sha256": "fac15458c586ff94910e31c46c844e85334147d97c47397612d0bfc9e60854ce"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/history-page.ts",
+      "sha256": "8159b8645c1302ac51c5f958357a8b89ee26414d3a9dbf9848c9ca645bfeba67"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/history-planning.ts",
+      "sha256": "f0189e70a526838af780735e216ed66e51e7e6da7990c3bed7739eb438a61d47"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/history-repository.ts",
+      "sha256": "1fdf25d988851311e4d7f8db3ed0723184dd4a7dcacea33163990f8957cdbe7e"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/history-serialization.ts",
+      "sha256": "26435ccfab5f9f91d6e1dfd850a0ad5f8da7663642afbf23372dd3d7acdff219"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/application/history.ts",
+      "sha256": "1af671aad56fe361aa78e0c8c8d788802356da8426bfe6fb5b49a658ea29d55e"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/domain/history.ts",
+      "sha256": "671b10e696525ff6963fca703ecc8339ab82ef31a97df9ae494216d1ac842bd6"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/infrastructure/history-access-predicate.ts",
+      "sha256": "3af4351cb0ebc97eb4f51446cf07aa946d2e853bfcd27e63bf7cbe33ffc11112"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/infrastructure/history-adapter.ts",
+      "sha256": "d3c88ce092d69341ff96cff8df5883af298a816779ccd80e4d430c386c382c74"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/infrastructure/history-context.ts",
+      "sha256": "fe1f0a5f261a2001d5691454adf971118f57e31913328adcf0e8e9b2d08740c6"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/infrastructure/history-cursor.ts",
+      "sha256": "defa0cf0d46e602139a956ba3cfd4064ca04b3b192c3344cbbb7fdbdb23f1f26"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/infrastructure/persistence/history-messages.query.ts",
+      "sha256": "05b60137bb9577de39f3975e9a198786e75c554551f889ed2b18003e6030e5a7"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/infrastructure/persistence/history-projection.ts",
+      "sha256": "edb7f2b03daa0db15d358e5661ec1b1c943d3b45339a8415ecc33a1c54220bca"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/infrastructure/persistence/history-reference.query.ts",
+      "sha256": "f59060b5e58f70ccd8bf89bd02d1b5a08ee4facba9aff32b7559e2ae3fc400e1"
+    },
+    {
+      "path": "prog/apps/api/src/modules/messaging/infrastructure/persistence/history-sessions.query.ts",
+      "sha256": "327ad543a3803bcad5f9ecb3d75c1ffe805e77285dfa32cec5cd7da1c37e9466"
+    },
+    {
+      "path": "prog/apps/api/test/integration/history.spec.ts",
+      "sha256": "194eb52ec5eed461ed23e80da962e6c7ba51e181c9fb5ee845064d23d07ac525"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/decision-records/parity-decisions.md",
+      "sha256": "c85fb6bef15e108877e4064d01846e1378a76c50e6a590dfd90b10f0c88849a3"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/decision-records/provider-support.md",
+      "sha256": "bf26ab5ff4f4e8089a25288078176fba055e65bc507935cd2e72614a8856e8e9"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/decision-records/transport.md",
+      "sha256": "68fe2f79b07c4e008b08495bfe7827f53d6ab05293d65e7c0c00e9bbdd7d80c4"
+    },
+    {
+      "path": "prog/memory/plans/0067-messagebox-v4/tasks/MB4-053.md",
+      "sha256": "576945a27e551fa71f678ebd379eca6642e44caff3c4ebded4f0a5345b97f228"
+    }
+  ],
+  "waitingFor": [],
+  "live": false,
+  "details": {
+    "originalWriteScope": [
+      "apps/api/src/modules/messaging/domain/history.ts",
+      "apps/api/src/modules/messaging/application/history.ts",
+      "apps/api/src/modules/messaging/infrastructure/history-adapter.ts",
+      "apps/api/src/modules/messaging/presentation/history.controller.ts",
+      "apps/api/test/integration/history.spec.ts",
+      "apps/api/src/modules/messaging/index.ts",
+      "apps/api/src/modules/messaging/messaging.module.ts",
+      "apps/api/src/modules/messaging/infrastructure/persistence/history.table.ts",
+      "packages/contracts/src/messagebox/history.ts",
+      "packages/contracts/src/index.ts",
+      "apps/api/src/app.module.ts",
+      "apps/api/drizzle/<tool-generated-SQL-for-MB4-038>",
+      "apps/api/drizzle/meta/<tool-generated-snapshot-for-MB4-038>",
+      "apps/api/drizzle/meta/_journal.json"
+    ],
+    "writeCandidates": [
+      "prog/apps/api/src/modules/messaging/application/history-owners.ts",
+      "prog/apps/api/src/modules/messaging/application/history-page.ts",
+      "prog/apps/api/src/modules/messaging/application/history-planning.ts",
+      "prog/apps/api/src/modules/messaging/application/history-repository.ts",
+      "prog/apps/api/src/modules/messaging/application/history-serialization.ts",
+      "prog/apps/api/src/modules/messaging/infrastructure/history-access-predicate.ts",
+      "prog/apps/api/src/modules/messaging/infrastructure/history-context.ts",
+      "prog/apps/api/src/modules/messaging/infrastructure/history-cursor.ts",
+      "prog/apps/api/src/modules/messaging/infrastructure/persistence/history-messages.query.ts",
+      "prog/apps/api/src/modules/messaging/infrastructure/persistence/history-projection.ts",
+      "prog/apps/api/src/modules/messaging/infrastructure/persistence/history-reference.query.ts",
+      "prog/apps/api/src/modules/messaging/infrastructure/persistence/history-sessions.query.ts",
+      "prog/apps/api/test/integration/history-concurrent-read.spec.ts"
+    ],
+    "previouslyAccepted": {
+      "path": "execution-run/results/MB4-038-archive-http-fixture-20261127.json",
+      "sha256": "127710708681af6f5f3957465b4b9efdacff567a9d4cd31ebe9ab73dc6fd1d8f"
+    },
+    "verificationWindow": {
+      "path": "prog/memory/plans/0067-messagebox-v4/execution-run/admissions/owner-done-local-timing-20261212.json",
+      "sha256": "08b3247b5a908f0166eadc13dc89eefd953880d7d880979fcc882e0569206dff"
+    },
+    "observations": {
+      "/api/v1/subjects": 30,
+      "/api/v1/provider-accounts": 11,
+      "/api/v1/messages/outbound-policy": 4
+    },
+    "overlappingHistory": 44,
+    "proof": {
+      "path": "prog/.cache/messagebox-v4/MB4-053/cold-1212/published06/measurements.json",
+      "sha256": "50851102c8e9ddc82f47410fb6c0d589d5edec0fa4f01e8d053d054332b5647f"
+    }
+  }
+}

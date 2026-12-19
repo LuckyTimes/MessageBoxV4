@@ -5,9 +5,10 @@ import { DatabaseUnavailableError, TransactionRunner } from '#platform/database/
 import type { LockMode, TransactionScope } from '#platform/database/transaction-scope';
 import {
   DialogTransferRepository,
+  type DirectCallPeer,
   type LoadedTransferData,
 } from '../application/dialog-transfer.js';
-import type { ChannelConsent } from '../domain/dialog-transfer.js';
+import type { ChannelConsent, ChannelSelection } from '../domain/dialog-transfer.js';
 import type { SessionTransition } from '../domain/dialog-sessions.js';
 import { subjects } from './persistence/subjects.table.js';
 import { conversations } from './persistence/conversations.table.js';
@@ -60,6 +61,36 @@ export class PostgresDialogTransferRepository extends DialogTransferRepository {
       ...subject,
       routes: Object.freeze(routes.map((route) => Object.freeze(route))),
     });
+  }
+  async findDirectCallPeer(
+    scope: TransactionScope,
+    selection: ChannelSelection,
+  ): Promise<DirectCallPeer | null> {
+    this.transactions.assertActive(scope, {
+      rank: 20,
+      namespace: 'connections-account',
+      tenantId: scope.tenantId,
+      resourceId: selection.accountId,
+      mode: 'shared',
+    });
+    const db = this.connection(scope, selection.subjectId);
+    const [row] = await db
+      .select({ externalId: conversations.externalId })
+      .from(conversations)
+      .where(
+        and(
+          eq(conversations.tenantId, scope.tenantId),
+          eq(conversations.subjectId, selection.subjectId),
+          eq(conversations.accountId, selection.accountId),
+          eq(conversations.id, selection.conversationId),
+          eq(conversations.kind, 'direct'),
+        ),
+      )
+      .limit(1);
+    this.connection(scope, selection.subjectId);
+    return row?.externalId.trim()
+      ? Object.freeze({ kind: 'direct', externalId: row.externalId })
+      : null;
   }
   async stage(scope: TransactionScope, transition: SessionTransition): Promise<void> {
     if (transition.subject.tenantId !== scope.tenantId) throw new DatabaseUnavailableError();
