@@ -1,3 +1,5 @@
+import { IncomingMessage, ServerResponse } from 'node:http';
+import { Socket } from 'node:net';
 import { describe, expect, it } from 'vitest';
 import { DiagnosticMetrics } from './metrics.js';
 import { DiagnosticSink, StructuredLogger, type SafeLogRecord } from './logger.js';
@@ -30,6 +32,33 @@ class FailingSink extends DiagnosticSink {
 }
 
 describe('safe diagnostics', () => {
+  it.each([
+    [401, 'SESSION_UNAVAILABLE', 'access_denied'],
+    [403, 'ACCESS_DENIED', 'access_denied'],
+    [409, 'TRANSACTION_BUSY', 'dependency_unavailable'],
+    [409, 'VERSION_CONFLICT', 'none'],
+    [422, 'VALIDATION_FAILED', 'invalid_input'],
+    [429, 'RATE_LIMITED', 'access_denied'],
+    [500, 'INTERNAL_ERROR', 'internal_error'],
+    [503, 'DEPENDENCY_UNAVAILABLE', 'dependency_unavailable'],
+  ] as const)('reports HTTP %i %s consistently in logs and metrics', (status, code, reason) => {
+    const sink = new CapturingSink();
+    const metrics = new DiagnosticMetrics();
+    const logger = new StructuredLogger(sink, metrics);
+    const response = new ServerResponse(new IncomingMessage(new Socket()));
+    response.statusCode = status;
+
+    logger.observeHttp(response, context.correlationId, () => code);
+    response.emit('finish');
+    response.emit('close');
+
+    const expected = { outcome: 'failed', reason };
+    expect(sink.records).toMatchObject([{ ...expected, httpStatus: status, errorCode: code }]);
+    expect(metrics.snapshot().series).toMatchObject([
+      { dimensions: expected, failures: 1, durationCount: 1 },
+    ]);
+  });
+
   it('projects permitted fields without nested payload or custom serialization', () => {
     const sink = new CapturingSink();
     const logger = new StructuredLogger(sink, new DiagnosticMetrics());

@@ -23,6 +23,19 @@ export class NestDiagnosticSink extends DiagnosticSink {
   }
 }
 
+function httpReason(
+  status: number,
+  code: MessageBoxErrorCode | undefined,
+): SafeDiagnosticRecord['reason'] {
+  if (status < 400) return 'none';
+  if ([401, 403, 429].includes(status)) return 'access_denied';
+  if ([408, 504].includes(status)) return 'timeout';
+  if ([502, 503].includes(status) || code === 'TRANSACTION_BUSY') return 'dependency_unavailable';
+  if (status >= 500) return 'internal_error';
+  if ([404, 409, 410].includes(status)) return 'none';
+  return 'invalid_input';
+}
+
 export class StructuredLogger {
   constructor(
     private readonly sink: DiagnosticSink,
@@ -41,18 +54,14 @@ export class StructuredLogger {
       completed = true;
       response.off('finish', onFinish);
       response.off('close', onClose);
+      const code = errorCode();
       const diagnostic = {
         operation: 'http',
         surface: 'api',
         outcome: aborted || response.statusCode >= 400 ? 'failed' : 'completed',
-        reason: aborted
-          ? 'dependency_unavailable'
-          : response.statusCode >= 400
-            ? 'internal_error'
-            : 'none',
+        reason: aborted ? 'dependency_unavailable' : httpReason(response.statusCode, code),
         httpStatus: response.statusCode,
       };
-      const code = errorCode();
       this.metrics.recordOutcome(diagnostic);
       this.metrics.observeDuration(diagnostic, performance.now() - started);
       this.write({ correlationId }, code ? { ...diagnostic, errorCode: code } : diagnostic);
