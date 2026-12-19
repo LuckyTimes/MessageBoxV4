@@ -15,7 +15,13 @@ import {
   type FreshnessSnapshot,
 } from '#features/freshness-ui';
 import type { AuthenticatedLocalSession } from '#features/login-workspace-ui';
-import { HttpFailure, requestJson, requestLocalSession, type AccessScope } from '#shared/api';
+import {
+  createWorkspaceReadSchedule,
+  HttpFailure,
+  requestJson,
+  requestLocalSession,
+  type AccessScope,
+} from '#shared/api';
 
 type Confirmation = Readonly<{ accessRevision: number; refreshVersion: number }>;
 type Content = (scope: AccessScope, refreshVersion: number, onDenied: () => void) => ReactNode;
@@ -122,7 +128,12 @@ function Projection({ identity, snapshot, onDenied, children }: ProjectionProps)
     [controller, snapshot.signal],
   );
   const scope = useMemo(
-    () => ({ identity, signal, canMutate: snapshot.canMutate }),
+    () => ({
+      identity,
+      signal,
+      canMutate: snapshot.canMutate,
+      schedule: createWorkspaceReadSchedule(),
+    }),
     [identity, signal, snapshot.canMutate],
   );
 

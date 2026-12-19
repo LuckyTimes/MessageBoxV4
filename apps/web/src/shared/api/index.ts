@@ -7,6 +7,7 @@ export {
   requestMultipartJson,
   requestPrivateBlob,
 } from './http-client';
+export { createWorkspaceReadSchedule } from './workspace-reads';
 export { followsIdCursor } from './http-response';
 export type { PrivateBlob, PrivateBlobLimits } from './http-response';
 export type { AccessScope, Credentials, FailureKind } from './http-client';

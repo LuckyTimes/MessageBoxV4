@@ -30,6 +30,7 @@ export interface AccessScope {
   readonly identity: string;
   readonly signal: AbortSignal;
   readonly canMutate?: () => boolean;
+  readonly schedule?: NonNullable<AccessScope['cabinet']>['schedule'];
   readonly cabinet?: Readonly<{
     revision: number;
     principal: Readonly<z.infer<typeof MessageBoxCabinetExchangeResponse>['principal']>;
@@ -41,11 +42,10 @@ export interface AccessScope {
 }
 export type Credentials = { mode: 'local'; csrf?: string } | { mode: 'bearer'; token: string };
 type Method = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
-interface RequestLifetime {
+type RequestLifetime = Pick<RequestOptions, 'scope' | 'signal'>;
+interface RequestOptions {
   scope: AccessScope | null;
   signal?: AbortSignal;
-}
-interface RequestOptions extends RequestLifetime {
   endpoint: string;
   credentials: Credentials;
   method?: Method;
@@ -201,7 +201,7 @@ export async function requestJson<T>(
   options: DialogRequestOptions & { schema: z.ZodType<T> },
 ): Promise<T> {
   const send = async () => readJson(await receive(options), options);
-  return options.scope?.cabinet?.schedule(options, send) ?? send();
+  return (options.scope?.cabinet ?? options.scope)?.schedule?.(options, send) ?? send();
 }
 
 export async function requestMultipartJson<T>(

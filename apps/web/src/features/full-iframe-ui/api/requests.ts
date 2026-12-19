@@ -5,7 +5,12 @@ import {
   MessageBoxCabinetRevokeResponse,
   MessageBoxCurrentAccessResponse,
 } from '@app/contracts';
-import { HttpFailure, requestCabinetSsoExchange, requestJson } from '#shared/api';
+import {
+  createWorkspaceReadSchedule,
+  HttpFailure,
+  requestCabinetSsoExchange,
+  requestJson,
+} from '#shared/api';
 import type { AccessScope } from '#shared/api';
 import type { MessageBoxCabinetExchangeResponse } from '@app/contracts';
 import type { z } from 'zod';
@@ -79,30 +84,6 @@ export function createCabinetRequests(bearer: string, scope: AccessScope): Cabin
 }
 
 type CabinetScope = NonNullable<AccessScope['cabinet']>;
-// The list, the catalog and the initial D05 observation require the same
-// exclusive tenant fence. Keep them out of the selected history read in this
-// frame. Current, logout, commands, ticket renewal and Calls never queue here.
-function scheduleReads(): CabinetScope['schedule'] {
-  let tail = Promise.resolve();
-  return ({ endpoint, method = 'GET' }, read) => {
-    if (method !== 'GET' && endpoint !== '/v1/realtime/subscriptions') return read();
-    const route = endpoint.split('?')[0] ?? '';
-    const serialized = [
-      '/v1/subjects',
-      '/v1/provider-accounts',
-      '/v1/groups',
-      '/v1/realtime/subscriptions',
-    ];
-    if (!serialized.includes(route) && !route.endsWith('/history')) return read();
-    const result = tail.then(read);
-    tail = result.then(
-      () => undefined,
-      () => undefined,
-    );
-    return result;
-  };
-}
-
 // The common console supplies a local freshness fence. Only T3 sends its revision.
 export function cabinetScope(
   requests: CabinetRequests,
@@ -115,7 +96,7 @@ export function cabinetScope(
     principal,
     revoke,
     credentials: requests.credentials,
-    schedule: scheduleReads(),
+    schedule: createWorkspaceReadSchedule(),
     validate: (input, media) => {
       const { credentials } = input;
       if (
