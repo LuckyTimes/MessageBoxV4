@@ -60,10 +60,8 @@ export class SendEligibilityFactsReader {
     userId: string,
     ids: readonly string[],
   ): Promise<CurrentSendProjection> {
-    const [result, flags] = await Promise.all([
-      this.access.find(scope, { userId, accountIds: ids }),
-      this.owners.find(scope, { accountIds: ids }),
-    ]);
+    const result = await this.access.find(scope, { userId, accountIds: ids });
+    const flags = await this.owners.find(scope, { accountIds: ids });
     if (
       result.status !== 'found' ||
       result.facts.tenantId !== scope.tenantId ||

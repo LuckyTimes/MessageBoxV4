@@ -113,20 +113,20 @@ export class DrizzleGroupCatalogRepository extends GroupCatalogRepository {
       .where(and(eq(groups.tenantId, scope.tenantId), eq(groups.id, snapshot.id)));
     if (!current) throw new GroupUnavailableError();
     if (current.configVersion !== snapshot.expectedVersion) throw new GroupVersionConflictError();
-    const refs = await Promise.all([
-      db
+    const refs = [
+      await db
         .select({ id: userGroups.id })
         .from(userGroups)
         .where(and(eq(userGroups.tenantId, scope.tenantId), eq(userGroups.groupId, snapshot.id)))
         .limit(1),
-      db
+      await db
         .select({ id: accountGroups.id })
         .from(accountGroups)
         .where(
           and(eq(accountGroups.tenantId, scope.tenantId), eq(accountGroups.groupId, snapshot.id)),
         )
         .limit(1),
-    ]);
+    ];
     this.connection(scope, 'exclusive');
     if (refs.some((rows) => rows.length !== 0)) throw new GroupAssignmentConflictError();
   }

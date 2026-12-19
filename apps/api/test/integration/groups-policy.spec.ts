@@ -1,4 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { Client } from 'pg';
+import { PostgresGroupReferences } from '../../src/modules/messaging/infrastructure/persistence/group-references.query.js';
 import { createMessageboxFixture } from '../fixtures/messagebox.js';
 import { openDatabaseFixture, mintTestAdmission } from '../fixtures/database.js';
 import type { DatabaseFixture } from '../fixtures/database.js';
@@ -98,6 +100,34 @@ describe('Access owning storage on generated PostgreSQL schema', () => {
 
     expect(group.configVersion).toBe(1);
     expect(foreign).toBeNull();
+  });
+
+  it('checks group deletion references without overlapping queries on one connection', async () => {
+    const references = new PostgresGroupReferences(fixture.runner, fixture.database);
+    const groupId = id('delete-group');
+    let pending = 0;
+    let peak = 0;
+    const original = Client.prototype.query;
+    Client.prototype.query = new Proxy(original, {
+      apply(query, client, args: unknown[]): unknown {
+        const result: unknown = Reflect.apply(query, client, args);
+        peak = Math.max(peak, ++pending);
+        return Promise.resolve(result).finally(() => {
+          pending -= 1;
+        });
+      },
+    });
+    try {
+      await fixture.runner.run(request('delete'), async (scope) => {
+        await catalog.create(scope, { id: groupId, name: 'Free', eventId: id('delete-create') });
+        await catalog.preflightDelete(scope, { id: groupId, expectedVersion: 1 });
+        await references.assertUnreferenced(scope, { groupId });
+      });
+
+      expect(peak).toBe(1);
+    } finally {
+      Client.prototype.query = original;
+    }
   });
 
   it('renames with CAS and stages catalog intent without changing authorization revision', async () => {

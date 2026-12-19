@@ -28,13 +28,13 @@ export class PostgresGroupReferences extends GroupReferencesFacade {
     if (!groupId) throw new DatabaseUnavailableError();
     const db = this.connection(scope);
     try {
-      const results = await Promise.all([
-        db
+      const results = [
+        await db
           .select({ id: subjects.id })
           .from(subjects)
           .where(and(eq(subjects.tenantId, scope.tenantId), eq(subjects.currentGroupId, groupId)))
           .limit(1),
-        db
+        await db
           .select({ id: responsibilities.id })
           .from(responsibilities)
           .where(
@@ -44,12 +44,12 @@ export class PostgresGroupReferences extends GroupReferencesFacade {
             ),
           )
           .limit(1),
-        db
+        await db
           .select({ id: messages.id })
           .from(messages)
           .where(and(eq(messages.tenantId, scope.tenantId), eq(messages.historyGroupId, groupId)))
           .limit(1),
-        db
+        await db
           .select({ id: dialogCommands.resultId })
           .from(dialogCommands)
           .where(
@@ -59,7 +59,7 @@ export class PostgresGroupReferences extends GroupReferencesFacade {
             ),
           )
           .limit(1),
-      ]);
+      ];
       this.connection(scope);
       if (results.some((rows) => rows.length !== 0)) throw new GroupReferenceConflictError();
     } catch (error: unknown) {
