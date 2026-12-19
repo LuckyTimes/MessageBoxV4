@@ -17,11 +17,21 @@ type EndReason =
   'launch_required' | 'denied' | 'expired' | 'revoked' | 'error' | 'unknown' | 'disposed';
 type LogoutState = 'logging_out' | 'logged_out' | 'logout_unknown';
 type Requests = ReturnType<typeof createCabinetRequests>;
+type Deadline = Readonly<{ wall: number; elapsed: number }>;
+
+function deadlineAt(wall: number): Deadline {
+  return { wall, elapsed: performance.now() + (wall - Date.now()) };
+}
+
+function remaining(deadline: Deadline): number {
+  return Math.min(deadline.wall - Date.now(), deadline.elapsed - performance.now());
+}
+
 export type { WorkspaceScope } from '../api/requests';
 interface IssuedCabinet {
   workspace: WorkspaceScope;
   principal: CabinetPrincipal;
-  expiresAt: number;
+  expiry: Deadline;
   requests: Requests;
 }
 export type Projection = Readonly<{
@@ -67,7 +77,7 @@ class CabinetLifecycle {
   private confirmed = false;
   private logoutAttempt: AbortController | null = null;
   private started = false;
-  private deadline = 0;
+  private deadline: Deadline = { wall: 0, elapsed: 0 };
   private watchdog: number | undefined;
   private poll: number | undefined;
 
@@ -82,7 +92,7 @@ class CabinetLifecycle {
         return;
       }
       window.addEventListener('pagehide', this.dispose);
-      this.armDeadline(Date.now() + freshnessLimit);
+      this.armDeadline(deadlineAt(Date.now() + freshnessLimit));
     } catch {
       this.finish('error');
     }
@@ -118,7 +128,7 @@ class CabinetLifecycle {
     if (attempt.signal.aborted) return;
     window.addEventListener('pagehide', this.dispose);
     const timeout = AbortSignal.timeout(
-      Math.max(1, Math.min(freshnessLimit, issued.expiresAt - Date.now())),
+      Math.max(1, Math.min(freshnessLimit, Math.ceil(remaining(issued.expiry)))),
     );
     try {
       await issued.requests.logout({
@@ -173,10 +183,10 @@ class CabinetLifecycle {
       this.issued = {
         workspace: { ...this.scope, cabinet },
         principal: Object.freeze(result.principal),
-        expiresAt,
+        expiry: deadlineAt(expiresAt),
         requests,
       };
-      this.armDeadline(Math.min(this.deadline, expiresAt));
+      this.armDeadline(this.deadline);
       this.poll = window.setInterval(this.refresh, confirmationInterval);
       this.refresh();
     } catch (error) {
@@ -230,35 +240,44 @@ class CabinetLifecycle {
       return;
     }
     this.confirmed = true;
-    this.armDeadline(Math.min(issued.expiresAt, Date.now() + freshnessLimit));
+    this.armDeadline(deadlineAt(Date.now() + freshnessLimit));
     this.publish({
       status: 'ready',
       projection: {
         principal: issued.principal,
         access: access.data,
-        expiresAt: issued.expiresAt,
+        expiresAt: issued.expiry.wall,
         scope: issued.workspace,
         canDispatch: () =>
           this.confirmed &&
           this.listeners.size > 0 &&
           !this.scope.signal.aborted &&
-          Date.now() < this.deadline &&
+          remaining(this.deadline) > 0 &&
           this.state.status === 'ready' &&
           this.state.projection.access === access.data,
       },
     });
   }
 
-  private armDeadline(deadline: number): void {
-    this.deadline = deadline;
+  private armDeadline(limit: Deadline): void {
+    const expiry = this.issued?.expiry ?? limit;
+    this.deadline = {
+      wall: Math.min(limit.wall, expiry.wall),
+      elapsed: Math.min(limit.elapsed, expiry.elapsed),
+    };
     window.clearTimeout(this.watchdog);
-    this.watchdog = window.setTimeout(this.checkDeadline, Math.max(0, deadline - Date.now()));
+    this.watchdog = window.setTimeout(
+      () => {
+        if (this.checkDeadline()) this.armDeadline(this.deadline);
+      },
+      Math.max(0, Math.ceil(remaining(this.deadline))),
+    );
   }
 
   private readonly checkDeadline = (): boolean => {
     if (this.scope.signal.aborted) return false;
-    if (Date.now() < this.deadline) return true;
-    this.finish(this.issued && Date.now() >= this.issued.expiresAt ? 'expired' : 'unknown');
+    if (remaining(this.deadline) > 0) return true;
+    this.finish(this.issued && remaining(this.issued.expiry) <= 0 ? 'expired' : 'unknown');
     return false;
   };
 

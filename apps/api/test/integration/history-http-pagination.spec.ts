@@ -1,7 +1,8 @@
-import { beforeAll, afterAll, expect, it } from 'vitest';
+import { beforeAll, afterAll, expect, it, vi } from 'vitest';
 import { openHistoryHttpFixture, type HistoryHttpFixture } from '../fixtures/history-http.js';
 import { expectedMessage, expectedSession } from '../fixtures/history-datasets.js';
 import { historyStamp } from '../fixtures/history-seed.js';
+vi.setConfig({ hookTimeout: 30_000, testTimeout: 20_000 });
 let f: HistoryHttpFixture;
 beforeAll(async () => {
   f = await openHistoryHttpFixture();

@@ -15,6 +15,7 @@ import {
   privateBlobAccept,
   readPrivateBlob,
   rejectError,
+  requireJson,
 } from './http-response';
 import type { PrivateBlob, PrivateBlobLimits } from './http-response';
 import type {
@@ -255,8 +256,7 @@ function assertContactRoute(options: ContactRequest) {
 }
 
 function contactResponse(response: Response, text: string, kind: ContactResponseKind) {
-  if (!response.headers.get('content-type')?.split(';')[0]?.trim().endsWith('/json'))
-    throw new HttpFailure('protocol', response.status);
+  requireJson(response);
   try {
     return decodeContactResponse(text, kind);
   } catch {
@@ -270,6 +270,9 @@ export async function requestContactJson(options: ContactRequest): Promise<Conta
   const text = await readText(response, options);
   rejectError(response, text);
   const result = contactResponse(response, text, options.responseKind);
+  const id = options.endpoint.slice('/v1/contacts/'.length).toLowerCase();
+  if (result.kind === 'details' && result.contact.metadata.id.toLowerCase() !== id)
+    throw new HttpFailure('protocol', response.status);
   ensureCurrent(options);
   return result;
 }

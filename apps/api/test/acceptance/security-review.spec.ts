@@ -16,7 +16,7 @@ import { sessionCommand } from '../fixtures/session-race-support.js';
 import { openCorpus, type TenantIsolationCorpus } from '../fixtures/tenant-isolation-corpus.js';
 import {
   changeMembership, createStaff, error, expectErrorCode, history, historyItems, http, login,
-  mark, memberInput, read, roster, session, subjectPath, update, type RequestHeaders,
+  mark, memberInput, membership, read, session, subjectPath, update, type RequestHeaders,
 } from '../fixtures/tenant-isolation-fixture.js';
 import { uniqueCookie } from '../fixtures/user-policy-http-response.js';
 
@@ -43,7 +43,12 @@ async function requireCandidate(fixture: ProvisioningHttpFixture) {
 }
 
 type LoginStage = 'ready' | 'provision' | 'bootstrap' | 'login' | 'restore' | 'logout';
-type Attempt = { sample: number; stage: LoginStage; statuses: Partial<Record<LoginStage, number>>; code: string };
+interface Attempt {
+  sample: number;
+  stage: LoginStage;
+  statuses: Partial<Record<LoginStage, number>>;
+  code: string;
+}
 
 async function observe(
   attempt: Attempt,
@@ -246,7 +251,7 @@ describe('Synthetic tenant projections', () => {
         await expectErrorCode(change({ ...owner.headers, 'x-csrf-token': 'invalid' }), 403, 'ACCESS_DENIED');
       });
       expect((await change(owner.headers)).status).toBe(200);
-      expect((await roster(owner.headers)).find((item) => item.id === member.id)?.name).toBe('Updated');
+      expect((await membership(owner.headers, member.id)).name).toBe('Updated');
     });
 
     it('SEC-06 refuses a committed replay after disable and re-enable', async () => {

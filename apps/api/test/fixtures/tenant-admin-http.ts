@@ -10,6 +10,7 @@ import {
   MessageBoxLocalSessionResponse,
 } from '@app/contracts';
 import { openAccessFixture, type AccessFixture, type AccessScenario } from './access.js';
+import { admittedPolicyReceipt } from './user-policy-runtime-admission.mjs';
 import { compiledSelfClosure } from './membership-self-mutation.js';
 
 export const tenantAuditOrigin = 'https://tenant-audit.example.invalid';
@@ -51,7 +52,7 @@ async function admission(runtimeUrl: string) {
     .object({
       marker: z.literal('messagebox-synthetic-database-v1'),
       database: z.literal('mb4_synthetic_verify'),
-      generatedBatch: z.literal('045_001'),
+      generatedBatch: z.enum(['045_001', '052_003']),
       generatedReceiptSha256: z.string().regex(/^[a-f0-9]{64}$/),
       runtimeUrl: z.url(),
     })
@@ -65,7 +66,9 @@ async function admission(runtimeUrl: string) {
     url.username !== 'mb4_runtime'
   )
     throw new Error('Unsafe audit fixture target');
-  const receipt = await readFile(new URL('generated-batch-045_001.json', directory));
+  if (manifest.generatedBatch === '052_003') await admittedPolicyReceipt();
+  const file = 'generated-batch-' + manifest.generatedBatch + '.json';
+  const receipt = await readFile(new URL(file, directory));
   if (createHash('sha256').update(receipt).digest('hex') !== manifest.generatedReceiptSha256)
     throw new Error('Audit fixture generated receipt mismatch');
   return manifest;

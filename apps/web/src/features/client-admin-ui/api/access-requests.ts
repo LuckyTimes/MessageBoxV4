@@ -8,7 +8,7 @@ import {
   MessageBoxUserGroupPolicyResponse,
   MessageBoxUuid,
 } from '@app/contracts';
-import { requestJson, requestEmpty, type Credentials } from '#shared/api';
+import { followsIdCursor, requestJson, requestEmpty, type Credentials } from '#shared/api';
 import type { AdminAccess } from '../model/types';
 export function adminCredentials({ scope, csrfToken }: AdminAccess): Credentials {
   return scope.cabinet?.credentials() ?? { mode: 'local', csrf: csrfToken };
@@ -62,6 +62,12 @@ export function copyAccessCommand(command: AccessCommand): AccessCommand {
       };
   }
 }
+function accountPolicy(id: string) {
+  return MessageBoxAccountGroupPolicyResponse.refine(
+    ({ accountId }) => accountId === id.toLowerCase(),
+  );
+}
+
 export async function writeAccess(access: AdminAccess, command: AccessCommand): Promise<void> {
   const options = {
     scope: access.scope,
@@ -84,7 +90,9 @@ export async function writeAccess(access: AdminAccess, command: AccessCommand): 
           '/v1/memberships/' +
           command.userId +
           (command.kind === 'user-groups' ? '/groups' : '/send-policy'),
-        schema: MessageBoxUserGroupPolicyResponse,
+        schema: MessageBoxUserGroupPolicyResponse.refine(
+          ({ userId }) => userId === command.userId.toLowerCase(),
+        ),
       });
       return;
     case 'account-groups':
@@ -92,7 +100,7 @@ export async function writeAccess(access: AdminAccess, command: AccessCommand): 
         ...options,
         method: 'PUT',
         endpoint: '/v1/accounts/' + command.accountId + '/groups',
-        schema: MessageBoxAccountGroupPolicyResponse,
+        schema: accountPolicy(command.accountId),
       });
   }
 }
@@ -108,7 +116,9 @@ export function readAccountCatalog(
     scope: access.scope,
     credentials: adminCredentials(access),
     signal,
-    schema: MessageBoxProviderAccountCatalogResponse,
+    schema: MessageBoxProviderAccountCatalogResponse.refine(({ accounts }) =>
+      followsIdCursor(accounts, after),
+    ),
   });
 }
 export function readAccountGroups(
@@ -121,6 +131,6 @@ export function readAccountGroups(
     scope: access.scope,
     credentials: adminCredentials(access),
     signal,
-    schema: MessageBoxAccountGroupPolicyResponse,
+    schema: accountPolicy(id),
   });
 }

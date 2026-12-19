@@ -13,15 +13,16 @@ function send(message) {
 }
 async function guard() {
   const target = new URL(process.env.DATABASE_URL);
+  const batch = process.env.MB4_GENERATED_BATCH;
   if (
     target.hostname !== '127.0.0.1' ||
     target.port !== '15433' ||
     target.pathname !== '/mb4_synthetic_verify' ||
     target.username !== 'mb4_runtime' ||
-    process.env.MB4_GENERATED_BATCH !== '045_001'
+    (batch !== '045_001' && batch !== '052_003')
   )
     throw new Error('Synthetic child target rejected');
-  const receipt = await readFile('.cache/messagebox-v4/MB4-020/generated-batch-045_001.json');
+  const receipt = await readFile('.cache/messagebox-v4/MB4-020/generated-batch-' + batch + '.json');
   if (createHash('sha256').update(receipt).digest('hex') !== process.env.MB4_GENERATED_RECEIPT)
     throw new Error('Synthetic receipt mismatch');
   const pinPath = process.env.MB4_SOURCE_PINS;

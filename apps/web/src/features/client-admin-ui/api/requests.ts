@@ -10,7 +10,7 @@ import {
   MessageBoxRenameGroupRequest,
   MessageBoxUuid,
 } from '@app/contracts';
-import { requestJson } from '#shared/api';
+import { followsIdCursor, requestJson } from '#shared/api';
 import type { AdminAccess, AdminCommand, AdminOverview, AdminAudit } from '../model/types';
 
 export function readOverview(
@@ -25,7 +25,11 @@ export function readOverview(
     scope: access.scope,
     credentials: adminCredentials(access),
     signal,
-    schema: MessageBoxTenantAdminOverviewResponse,
+    schema: MessageBoxTenantAdminOverviewResponse.refine(
+      ({ items, nextAfterUserId }) =>
+        followsIdCursor(items, after) &&
+        (nextAfterUserId === null || nextAfterUserId.toLowerCase() === items.at(-1)?.id),
+    ),
   });
 }
 export function readAudit(
@@ -40,7 +44,9 @@ export function readAudit(
     scope: access.scope,
     credentials: adminCredentials(access),
     signal,
-    schema: MessageBoxTenantAuditResponse,
+    schema: MessageBoxTenantAuditResponse.refine(
+      ({ items, nextCursor }) => nextCursor === null || (items.length > 0 && nextCursor !== cursor),
+    ),
   });
 }
 export function copyCommand(command: AdminCommand): AdminCommand {
@@ -93,7 +99,9 @@ export async function writeAdmin(access: AdminAccess, command: AdminCommand): Pr
         ...options,
         endpoint: '/v1/memberships/' + command.userId,
         method: 'PATCH',
-        schema: MessageBoxMembershipResponse,
+        schema: MessageBoxMembershipResponse.refine(
+          ({ id }) => id === command.userId.toLowerCase(),
+        ),
       });
       return;
     case 'create-group':
@@ -109,7 +117,7 @@ export async function writeAdmin(access: AdminAccess, command: AdminCommand): Pr
         ...options,
         endpoint: '/v1/groups/' + command.groupId,
         method: 'PATCH',
-        schema: MessageBoxGroupResponse,
+        schema: MessageBoxGroupResponse.refine(({ id }) => id === command.groupId.toLowerCase()),
       });
   }
 }

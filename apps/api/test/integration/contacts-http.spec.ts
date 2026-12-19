@@ -18,7 +18,7 @@ import {
   PinnedSessionLookupStatements,
   PostgresLocalSessionLookup,
 } from '#platform/database/control-operation.adapter';
-import { LocalCookieAuthenticationFacade } from '#modules/identity';
+import { DialogActionCredentials } from '../../src/modules/messaging/application/private-delivery-credentials.js';
 import { registerContactBodyParsers } from '#modules/messaging';
 import { openAccessFixture, type AccessFixture } from '../fixtures/access.js';
 import { CurrentLocalCookieAuthentication } from '../../src/modules/identity/presentation/local-auth.transport.js';
@@ -40,14 +40,14 @@ let endpoint: string;
 const publicOrigin = 'https://contacts.example.invalid';
 const tenants: string[] = [];
 const correlations: string[] = [];
-function realAuthentication() {
+function realAuthentication(): Pick<DialogActionCredentials, 'verifyWorkspace'> {
   const statements = new PinnedSessionLookupStatements();
   const reader = new DrizzleLocalAuthRepository(
     new PostgresLocalSessionLookup(fixture.database.pool, statements),
     statements,
     fixture.services.database,
   );
-  return new CurrentLocalCookieAuthentication(
+  const cookies = new CurrentLocalCookieAuthentication(
     fixture.services.authentication,
     reader,
     new AppConfig({
@@ -58,6 +58,10 @@ function realAuthentication() {
       LOCAL_AUTH_PUBLIC_ORIGIN: publicOrigin,
     }),
   );
+  return {
+    verifyWorkspace: ({ headers: { cookie, authorization } }) =>
+      cookies.verify({ cookie, authorization }),
+  };
 }
 function realCreation() {
   const services = fixture.services;
@@ -102,7 +106,7 @@ class ContactsHttpFixture {
 Module({
   controllers: [ContactsController],
   providers: [
-    { provide: LocalCookieAuthenticationFacade, useFactory: realAuthentication },
+    { provide: DialogActionCredentials, useFactory: realAuthentication },
     { provide: CreateContactUseCase, useFactory: realCreation },
     { provide: ListContactsUseCase, useFactory: realListing },
     { provide: GetContactDetailsUseCase, useFactory: () => createContactDetailsUseCase(fixture) },

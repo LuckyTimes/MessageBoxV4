@@ -62,7 +62,10 @@ export class CurrentAccessQuery {
     return this.resolveProjection.read(proof, signal, (scope) => this.execute(scope, proof));
   }
 
-  async cabinetAccounts(request: CurrentAccessRequest, signal: AbortSignal) {
+  async cabinetAccounts(
+    request: CurrentAccessRequest,
+    signal: AbortSignal,
+  ): Promise<MessageBoxResolveAccountsResponse> {
     const proof = await this.resolveProjection.cabinetProof(request);
     if (!this.cabinet?.owns(proof)) throw new AccessContextUnavailableError();
     return this.resolveAccounts(proof, signal);

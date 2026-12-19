@@ -2,6 +2,7 @@ import 'reflect-metadata';
 import assert from 'node:assert/strict';
 import { createHash, randomBytes, randomUUID } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
+import { admittedPolicyReceipt } from './user-policy-runtime-admission.mjs';
 import { createServer } from 'node:http';
 import { VersioningType } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
@@ -373,6 +374,7 @@ async function dialogBearer(api, admin, actor) {
     parentOrigin,
     subjectId,
     scopeRevision: 1,
+    accessConfigVersion: 1,
     codeHash: hash(launch),
     tokenHash: null,
     expiresAt,
@@ -884,10 +886,20 @@ async function run(admin) {
   }
 }
 
-const admin = new pg.Client({
-  connectionString: fixtureUrl(process.env.DATABASE_BOOTSTRAP_URL, 'mb4_fixture_admin'),
-});
+const bootstrap = fixtureUrl(process.env.DATABASE_BOOTSTRAP_URL, 'mb4_fixture_admin');
+// The exact-spec runner strips DATABASE_URL. Only use the attested synthetic
+// runtime that belongs to the explicitly selected bootstrap connection.
+if (process.env.DATABASE_URL === undefined) {
+  const { manifest } = await admittedPolicyReceipt();
+  if (
+    manifest.generatedBatch !== '052_003' ||
+    fixtureUrl(manifest.adminUrl, 'mb4_fixture_admin') !== bootstrap
+  )
+    throw new Error('Call history fixture target mismatch');
+  process.env.DATABASE_URL = manifest.runtimeUrl;
+}
 fixtureUrl(process.env.DATABASE_URL, 'mb4_runtime');
+const admin = new pg.Client({ connectionString: bootstrap });
 await admin.connect();
 try {
   assert.equal(

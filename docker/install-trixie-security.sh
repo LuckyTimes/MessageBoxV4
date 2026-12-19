@@ -2,7 +2,7 @@
 set -eu
 
 zstd_version=1.5.7+dfsg-1+deb13u1
-shadow_version=1:4.17.4-2+deb13u1
+shadow_version=1:4.17.5-0+deb13u1
 set -- "libzstd1=$zstd_version" "login.defs=$shadow_version" "passwd=$shadow_version"
 if [ "$(dpkg-query -W -f='${db:Status-Status}' zstd 2>/dev/null)" = installed ]; then
     set -- "$@" "zstd=$zstd_version"

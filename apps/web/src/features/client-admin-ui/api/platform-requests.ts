@@ -33,7 +33,9 @@ export function readWorkspace(
     endpoint: '/v1/platform/workspaces/' + MessageBoxUuid.parse(id) + '/lifecycle',
     scope: access.scope,
     credentials: { mode: 'local' },
-    schema: MessageBoxWorkspaceLifecycleResponse,
+    schema: MessageBoxWorkspaceLifecycleResponse.refine(
+      (workspace) => workspace.id === id.toLowerCase(),
+    ),
   });
 }
 export function changeWorkspace(
@@ -47,6 +49,11 @@ export function changeWorkspace(
     scope: access.scope,
     credentials: { mode: 'local', csrf: access.csrf },
     body: MessageBoxChangeWorkspaceLifecycleRequest.parse(input),
-    schema: MessageBoxChangeWorkspaceLifecycleResponse,
+    schema: MessageBoxChangeWorkspaceLifecycleResponse.refine(
+      ({ workspace, changed }) =>
+        workspace.id === id.toLowerCase() &&
+        workspace.state === input.targetState &&
+        workspace.lifecycleRevision === input.expectedLifecycleRevision + Number(changed),
+    ),
   });
 }

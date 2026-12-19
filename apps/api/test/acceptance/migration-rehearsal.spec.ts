@@ -170,10 +170,9 @@ function verifySourceRows() {
   }
   for (const [name, reason] of Object.entries(holds)) {
     const held = storage.closed[name];
-    expect(held?.reason).toBe(reason);
-    if (name === 'attachment') expect(held?.rows).toBe(5);
-    else if (name === 'call_history') expect(held?.rows).toBe(2);
-    else expect(held).toMatchObject(storage.source[name] ?? { rows: -1 });
+    const rows = name === 'attachment' ? 5 : name === 'call_history' ? 2 : undefined;
+    expect(held).toMatchObject({ reason });
+    expect(held).toMatchObject(rows === undefined ? storage.source[name] ?? { rows: -1 } : { rows });
   }
 }
 it('B03 reconciles each source relation, both bigint sequences and closed subsets', verifySourceRows);
@@ -287,7 +286,9 @@ it.each(domains)('B07 compares both tenant projections for %s', (domain) => {
   compare('A/' + domain, tenants.A[domain]);
   compare('B/' + domain, tenants.B[domain]);
 });
-it.each(surfaces)('B08 preserves %s after migration', (name) => compare(name, observations().surfaces[name]));
+it.each(surfaces)('B08 preserves %s after migration', (name) => {
+  compare(name, observations().surfaces[name]);
+});
 it.each(refusals)('B09 rejects %s without changing the last good state', (name) => {
   const row = observations().refusals[name];
   read(selected + 'traces/' + row.evidence + '.json', z.object({

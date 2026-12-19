@@ -3,7 +3,8 @@ import { CabinetRequestFacade, type CabinetRequestHeaders, type CabinetSsoFacade
 import type { AppConfig } from '#platform/config/app-config';
 import { DomainError } from '#shared/domain/domain-error';
 import type { LocalMutationHeaders, LocalMutationSessionFacade } from '#modules/identity';
-import type { TransactionScope } from '#platform/database/transaction-scope';
+import type { AccessContextRequest } from '#modules/access';
+import type { TransactionScope, TrustedTenantBinding } from '#platform/database/transaction-scope';
 
 export class CabinetAdminDenied extends DomainError {
   readonly code = 'ACCESS_DENIED';
@@ -33,10 +34,15 @@ export class CabinetAdminSession {
   }
 }
 
-export function adminPrincipal(credential: unknown) {
+export function adminPrincipal(credential: unknown): AccessContextRequest {
   return credential instanceof CabinetAdminSession
     ? { kind: credential.kind, proof: credential.proof }
-    : { kind: 'local_cookie' as const, proof: credential };
+    : { kind: 'local_cookie', proof: credential };
+}
+
+function hasReadBody(fields: AdminReadHeaders['fields']): boolean {
+  const length = fields?.['content-length'];
+  return length !== undefined && (length.length !== 1 || length[0] !== '0');
 }
 
 export async function adminRead(
@@ -46,24 +52,27 @@ export async function adminRead(
   write = false,
 ): Promise<CabinetAdminSession> {
   const { fields } = headers;
-  const length = fields?.['content-length'];
-  if (
-    !cabinet ||
-    fields?.['transfer-encoding'] ||
-    (!write && length && (length.length !== 1 || length[0] !== '0'))
-  )
+  if (!cabinet || fields?.['transfer-encoding'] || (!write && hasReadBody(fields)))
     throw new CabinetAdminDenied();
   const token = CabinetRequestFacade.bearer(headers, config?.localAuthPublicOrigin, write);
   const proof = await cabinet.bearerProof(token);
   return new CabinetAdminSession(proof, cabinet);
 }
 
+type AdminMutation = Readonly<{
+  binding: TrustedTenantBinding;
+  proof: object;
+  credential: object;
+  revalidate(scope: TransactionScope): Promise<void>;
+  finish(): void;
+}>;
+
 export async function prepareAdminMutation(
   headers: LocalMutationHeaders & AdminReadHeaders,
   sessions: LocalMutationSessionFacade,
   cabinet: CabinetSsoFacade | null,
   config: AppConfig | null,
-) {
+): Promise<AdminMutation> {
   if (headers.authorization !== undefined) {
     const full = await adminRead(headers, cabinet, config, true);
     return {
@@ -82,7 +91,9 @@ export async function prepareAdminMutation(
       proof,
       credential: proof,
       revalidate: (scope: TransactionScope) => sessions.revalidate(scope, intent),
-      finish: () => sessions.finish(intent),
+      finish: () => {
+        sessions.finish(intent);
+      },
     };
   } catch (error) {
     sessions.finish(intent);

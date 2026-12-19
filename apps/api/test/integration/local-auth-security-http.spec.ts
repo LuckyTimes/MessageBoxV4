@@ -10,8 +10,10 @@ import {
 } from '../fixtures/local-auth-acceptance-http.js';
 let fixture: LocalAuthSecurityHttp;
 let before: Record<string, string>;
-const evidence = '.cache/messagebox-v4/MB4-026/security-' + randomUUID();
+const directory = '.cache/messagebox-v4/MB4-026';
+const evidence = directory + '/security-' + randomUUID();
 beforeAll(async () => {
+  await mkdir(directory, { recursive: true });
   await mkdir(evidence);
   before = await compiledSelfClosure();
   await writeFile(evidence + '/before.json', JSON.stringify(before));

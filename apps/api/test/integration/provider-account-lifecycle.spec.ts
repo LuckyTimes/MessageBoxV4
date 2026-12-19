@@ -7,6 +7,7 @@ import {
   recordAdministrationClosure,
 } from '../fixtures/provider-account-administration-closure.js';
 import { afterAll, beforeAll, expect, it } from 'vitest';
+import { deriveLocalSessionCsrf } from '../../src/modules/identity/infrastructure/local-auth-csrf.js';
 import {
   openProviderAccountAdministrationFixture,
   type ProviderAccountAdministrationFixture,
@@ -258,6 +259,7 @@ it('L14 real active stop egress serializes a competing enable and prevents old A
 
 it('L15 revocation waits for active egress; subsequent revoked retry cannot POST', async () => {
   const target = account(8);
+  const csrf = deriveLocalSessionCsrf(target.scenario.cookie);
   const controller = await current().resources.controller(target.scenario);
   expect((await data.disable(target)).status).toBe(201);
   current().native.stopOutcomes.set(target.account.id, 'hold');
@@ -279,6 +281,11 @@ it('L15 revocation waits for active egress; subsequent revoked retry cannot POST
   expect(await (await stopping).json()).toEqual({ state: 'completed' });
   await revocation;
   const before = current().native.stopBodies.length;
-  expect((await data.retry(target)).status).toBe(401);
+  const missing = await data.retry(target);
+  expect(missing.status).toBe(403);
+  expect(await missing.json()).toMatchObject({ error: { code: 'ACCESS_DENIED' } });
+  const denied = await data.retry(target, csrf);
+  expect(denied.status).toBe(401);
+  expect(await denied.json()).toMatchObject({ error: { code: 'SESSION_UNAVAILABLE' } });
   expect(current().native.stopBodies).toHaveLength(before);
 });

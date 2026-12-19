@@ -232,6 +232,7 @@ export class ReadConnectorOperations {
       const session = this.ports.cabinet?.owns(proof)
         ? await this.ports.cabinet.requireSession(scope, proof)
         : null;
+      const sessionId = session?.id;
       const kind = session ? 'full_iframe' : 'local_cookie';
       const context = await access.resolveCurrentContext(scope, { kind, proof });
       const permission = await access.authorizeAdministration(scope, context, {
@@ -243,7 +244,7 @@ export class ReadConnectorOperations {
         await access.revalidateAdministration(scope, permission),
         account,
         level,
-        session?.id,
+        sessionId,
       );
       const continuation =
         cursor === undefined ? undefined : this.ports.cursors.open(binding, cursor);
@@ -255,7 +256,7 @@ export class ReadConnectorOperations {
       const current = await this.account(scope, proof, accountId);
       const authority = await access.revalidateAdministration(scope, permission);
       requireActive(signal);
-      if (binding !== logContext(authority, current, level, session?.id))
+      if (binding !== logContext(authority, current, level, sessionId))
         throw new ProviderAccountUnavailableError();
       if (continuation) this.ports.cursors.requireCurrent(continuation);
       return {

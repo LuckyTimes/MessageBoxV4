@@ -112,16 +112,19 @@ function endReason(code: number, admitted: boolean): SocketEnd {
 class CabinetSocket {
   private readonly socket = new WebSocket(endpoint());
   private timer?: number;
+  private silenceDeadline = Infinity;
   private pingInterval: number | undefined;
   private pong = false;
   private admitted = false;
 
   private readonly grant: SocketGrant;
+  private readonly expiry: number;
   private readonly signal: AbortSignal;
   private readonly events: SocketEvents;
 
   constructor(grant: SocketGrant, signal: AbortSignal, events: SocketEvents) {
     this.grant = grant;
+    this.expiry = performance.now() + (grant.broker.expires_at - Date.now());
     this.signal = signal;
     this.events = events;
     this.socket.addEventListener('open', this.connect, { once: true, signal });
@@ -133,25 +136,22 @@ class CabinetSocket {
   }
 
   private readonly connect = (): void => {
+    if (!this.checkDeadline()) return;
     this.socket.send(
       JSON.stringify({ id: 1, connect: { data: { ticket: this.grant.broker.ticket } } }),
     );
   };
 
   private readonly receive = ({ data }: MessageEvent<unknown>): void => {
-    if (this.signal.aborted || typeof data !== 'string') return;
-    if (Date.now() >= this.grant.broker.expires_at) {
-      this.events.onEnd('expired');
-      return;
-    }
-
+    if (typeof data !== 'string' || !this.checkDeadline()) return;
     for (const line of data.trim().split('\n')) this.accept(line);
   };
 
   private accept(line: string): void {
     if (this.signal.aborted) return;
-    this.armTimer();
     if (line === '{}') {
+      if (!this.admitted) return;
+      this.armTimer();
       if (this.pong) this.socket.send('{}');
       return;
     }
@@ -186,7 +186,10 @@ class CabinetSocket {
       this.events.onEnd(endReason(disconnect.code, this.admitted));
     } else if (this.admitted && channel === this.grant.channel) {
       if (unsubscribe) this.events.onEnd('revoked');
-      else if (pub?.data.access_revision === this.grant.access_revision) this.events.onHint();
+      else if (pub?.data.access_revision === this.grant.access_revision) {
+        this.armTimer();
+        this.events.onHint();
+      }
     }
   }
 
@@ -198,15 +201,36 @@ class CabinetSocket {
     this.events.onEnd('lost');
   };
 
+  private remaining(): number {
+    return Math.min(this.grant.broker.expires_at - Date.now(), this.expiry - performance.now());
+  }
+
+  private checkDeadline(): boolean {
+    if (this.signal.aborted) return false;
+    if (this.remaining() <= 0) this.events.onEnd('expired');
+    else if (performance.now() >= this.silenceDeadline) this.events.onEnd('lost');
+    else return true;
+    return false;
+  }
+
   private armTimer(): void {
+    const interval = this.admitted ? (this.pingInterval ?? Infinity) + deadlineMs : deadlineMs;
+    this.silenceDeadline = performance.now() + interval;
+    this.scheduleTimeout();
+  }
+
+  private scheduleTimeout(): void {
     window.clearTimeout(this.timer);
-    const untilExpiry = this.grant.broker.expires_at - Date.now();
-    const untilSilent = this.admitted ? (this.pingInterval ?? Infinity) + deadlineMs : deadlineMs;
+    const delay = Math.min(
+      this.remaining(),
+      this.silenceDeadline - performance.now(),
+      2_147_483_647,
+    );
     this.timer = window.setTimeout(
       () => {
-        this.events.onEnd(untilExpiry <= untilSilent ? 'expired' : 'lost');
+        if (this.checkDeadline()) this.scheduleTimeout();
       },
-      Math.max(0, Math.min(untilExpiry, untilSilent, 2_147_483_647)),
+      Math.max(0, Math.ceil(delay)),
     );
   }
 

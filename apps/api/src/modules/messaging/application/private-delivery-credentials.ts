@@ -68,7 +68,7 @@ export class PrivateDeliveryCredentials {
     private readonly config: AppConfig,
   ) {}
 
-  get publicOrigin() {
+  get publicOrigin(): string | undefined {
     return this.config.localAuthPublicOrigin;
   }
 

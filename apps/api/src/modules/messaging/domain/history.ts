@@ -123,12 +123,39 @@ function pageBoundary(
   return (end === 'oldest' ? items[0] : items[items.length - 1])?.orderKey ?? fallback;
 }
 
-function newestMessageBoundary(
-  items: readonly OrderedHistoryEntry[],
-  selection: NormalizedHistorySelection,
-): HistoryOrderKey | null {
-  const fallback = selection.direction === 'older' ? null : selection.state.message;
-  return pageBoundary(items, 'newest', fallback);
+function previousWindow(
+  state: HistoryContinuation,
+  messages: readonly OrderedHistoryEntry[],
+  events: readonly OrderedHistoryEntry[],
+): HistoryContinuation | null {
+  if (!state.message && !state.event) return null;
+  // A forward page can exhaust either stream. On reversal its last seen
+  // row must be included, so restart that stream without an exclusive key.
+  const message = messages[0]?.orderKey ?? null;
+  return { message, event: events[0]?.orderKey ?? null, floor: message ?? state.message };
+}
+
+function eventPrecedesFloor(event: HistoryOrderKey | null, floor: HistoryOrderKey | null): boolean {
+  return event !== null && floor !== null && compareHistoryOrderKeys(event, floor) < 0;
+}
+
+function newerContinuation(
+  { state, newer, initial }: NormalizedHistorySelection,
+  messages: readonly OrderedHistoryEntry[],
+  events: readonly OrderedHistoryEntry[],
+  floor: HistoryOrderKey | null,
+): HistoryContinuation | null {
+  if (initial && messages.length === 0 && events.length === 0) return null;
+  const message = pageBoundary(messages, 'newest', newer ? state.message : null);
+  // A message-only page can follow much older service facts on reversal.
+  // Resume at the previous event inclusively so its first row survives the turn.
+  if (!newer && events.length === 0 && eventPrecedesFloor(state.event, floor))
+    return { message, event: null, floor: state.event };
+  return {
+    message,
+    event: pageBoundary(events, 'newest', (newer ? state.event : null) ?? floor),
+    floor,
+  };
 }
 
 /**
@@ -140,7 +167,7 @@ export function selectHistoryPage<T extends OrderedHistoryEntry>(
   selection: HistoryPageSelection,
 ): SelectedHistoryPage<T> {
   const normalized = normalizeSelection(selection);
-  const { state, newer, initial } = normalized;
+  const { state, newer } = normalized;
   const streams = historyPageStreams(entries, normalized);
   const mMore = streams.messages.length > 50;
   const eMore = streams.events.length > 50;
@@ -151,18 +178,19 @@ export function selectHistoryPage<T extends OrderedHistoryEntry>(
     eventsPage.reverse();
   }
   const oldM = pageBoundary(messagesPage, 'oldest', state.message);
-  const newM = newestMessageBoundary(messagesPage, normalized);
   const oldE = pageBoundary(eventsPage, 'oldest', state.event ?? streams.floor);
-  const newE = pageBoundary(eventsPage, 'newest', state.event ?? streams.floor);
   const olderMore = mMore || hasOlderHistoryEvents(entries, oldE);
   const items = [...messagesPage, ...eventsPage].sort((a, b) =>
     compareHistoryOrderKeys(a.orderKey, b.orderKey),
   );
   return {
     items,
-    older: olderMore ? { message: oldM, event: oldE, floor: streams.floor } : null,
-    newer:
-      items.length > 0 || !initial ? { message: newM, event: newE, floor: streams.floor } : null,
+    older: newer
+      ? previousWindow(state, messagesPage, eventsPage)
+      : olderMore
+        ? { message: oldM, event: oldE, floor: streams.floor }
+        : null,
+    newer: newerContinuation(normalized, messagesPage, eventsPage, streams.floor),
     hasMore: newer ? mMore || eMore : olderMore,
   };
 }
@@ -195,12 +223,21 @@ function normalizeSelection(selection: HistoryPageSelection): NormalizedHistoryS
     initial: continuation === null,
   };
 }
+export function shouldReadHistoryMessages(
+  direction: HistoryPageSelection['direction'],
+  state: HistoryContinuation,
+): boolean {
+  // A null message key with a floor restarts the known message stream. A
+  // service-only history has neither and must not absorb new messages going back.
+  return direction !== 'older' || state.message !== null || state.floor !== null;
+}
+
 function messageHistoryStream<T extends OrderedHistoryEntry>(
   entries: readonly T[],
   selection: NormalizedHistorySelection,
 ): readonly T[] {
-  const { state, initial, newer } = selection;
-  if (!initial && state.message === null && !newer) return [];
+  const { state, direction, newer } = selection;
+  if (!shouldReadHistoryMessages(direction, state)) return [];
   return selectHistoryStream(
     entries.filter((entry) => entry.kind === 'message'),
     {
@@ -210,6 +247,24 @@ function messageHistoryStream<T extends OrderedHistoryEntry>(
     },
   );
 }
+export function historyEventWindow(
+  messages: readonly OrderedHistoryEntry[],
+  direction: HistoryPageSelection['direction'],
+  state: HistoryContinuation,
+): Readonly<{ floor: HistoryOrderKey | null; eventFloor: HistoryOrderKey | null }> {
+  // On reversal the last event can precede every message. The event cursor
+  // already excludes earlier rows, so the old message floor must not hide a gap.
+  if (direction === 'newer') {
+    const { event, floor } = state;
+    if (eventPrecedesFloor(event, floor)) return { floor: null, eventFloor: null };
+    return { floor, eventFloor: floor };
+  }
+  const oldest = messages[Math.min(messages.length, 50) - 1];
+  const floor = oldest?.orderKey ?? state.floor;
+  const eventFloor = direction === 'older' && messages.length <= 50 ? null : floor;
+  return { floor, eventFloor };
+}
+
 function historyPageStreams<T extends OrderedHistoryEntry>(
   entries: readonly T[],
   selection: NormalizedHistorySelection,
@@ -220,10 +275,7 @@ function historyPageStreams<T extends OrderedHistoryEntry>(
 } {
   const { state, direction, newer } = selection;
   const messagesPage = messageHistoryStream(entries, selection);
-  const displayedMessages = messagesPage.slice(0, 50);
-  const oldest = newer ? displayedMessages[0] : displayedMessages[displayedMessages.length - 1];
-  const floor = newer ? state.floor : (oldest?.orderKey ?? state.floor);
-  const eventFloor = direction === 'older' && messagesPage.length <= 50 ? null : floor;
+  const { floor, eventFloor } = historyEventWindow(messagesPage, direction, state);
   const eventsPage = selectHistoryStream(
     entries.filter((entry) => entry.kind !== 'message'),
     { boundary: state.event, floor: eventFloor, newer },

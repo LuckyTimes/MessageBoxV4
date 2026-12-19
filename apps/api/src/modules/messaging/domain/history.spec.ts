@@ -173,6 +173,76 @@ describe('history independent message and event windows', () => {
     expect(older.older).toBeNull();
   });
 
+  it('returns all newer service events when reversing below the first message', () => {
+    const events = stream(60, 1, 'session_started');
+    const messages = stream(1, 100);
+    const entries = [...events, ...messages];
+    const head = selectHistoryPage(entries, { continuation: null, direction: null });
+    const middle = selectHistoryPage(entries, { continuation: head.older, direction: 'older' });
+    const bottom = selectHistoryPage(entries, { continuation: middle.older, direction: 'older' });
+
+    const back = selectHistoryPage(entries, { continuation: bottom.newer, direction: 'newer' });
+
+    expect([...bottom.items, ...back.items]).toEqual(entries);
+  });
+
+  it('includes the first newer event when an older page contains only messages', () => {
+    const event = orderedEntry(51, 'session_started');
+    const entries = [...stream(51), event];
+    const head = selectHistoryPage(entries, { continuation: null, direction: null });
+    const tail = selectHistoryPage(entries, { continuation: head.older, direction: 'older' });
+
+    const back = selectHistoryPage(entries, { continuation: tail.newer, direction: 'newer' });
+
+    expect([...tail.items, ...back.items]).toEqual(entries);
+  });
+
+  it('offers the earlier messages after navigating forward to the latest message page', () => {
+    const entries = stream(51);
+    const head = selectHistoryPage(entries, { continuation: null, direction: null });
+    const tail = selectHistoryPage(entries, { continuation: head.older, direction: 'older' });
+    const back = selectHistoryPage(entries, { continuation: tail.newer, direction: 'newer' });
+
+    expect(back.hasMore).toBe(false);
+    expect(back.older).not.toBeNull();
+    expect(
+      selectHistoryPage(entries, { continuation: back.older, direction: 'older' }).items,
+    ).toEqual(tail.items);
+  });
+
+  it('restores a message when going back from a newer event-only page', () => {
+    const entries = [...stream(1), ...stream(101, 1, 'session_started')];
+    const head = selectHistoryPage(entries, { continuation: null, direction: null });
+    const middle = selectHistoryPage(entries, { continuation: head.older, direction: 'older' });
+    const tail = selectHistoryPage(entries, { continuation: middle.older, direction: 'older' });
+    const next = selectHistoryPage(entries, { continuation: tail.newer, direction: 'newer' });
+    const top = selectHistoryPage(entries, { continuation: next.newer, direction: 'newer' });
+
+    const back = selectHistoryPage(entries, { continuation: top.older, direction: 'older' });
+
+    expect(back.items).toEqual(next.items);
+  });
+
+  it('restores early service facts when turning twice between disjoint streams', () => {
+    const events = stream(151, 0, 'session_started');
+    const entries = [...events, ...stream(51, 151)];
+    const page = selectHistoryPage(entries, {
+      direction: 'newer',
+      continuation: {
+        message: orderedEntry(201).orderKey,
+        event: orderedEntry(100, 'session_started').orderKey,
+        floor: null,
+      },
+    });
+    expect(page.items).toEqual(events.slice(-50));
+
+    const back = selectHistoryPage(entries, { continuation: page.older, direction: 'older' });
+    const forward = selectHistoryPage(entries, { continuation: back.newer, direction: 'newer' });
+
+    expect(back.items).toEqual(stream(50, 152));
+    expect(forward.items).toEqual(page.items);
+  });
+
   it('fetches only new messages and retains a concrete empty-event boundary', () => {
     const initial = selectHistoryPage(stream(50), { continuation: null, direction: null });
     const refresh = selectHistoryPage([...stream(53), orderedEntry(25, 'session_started')], {

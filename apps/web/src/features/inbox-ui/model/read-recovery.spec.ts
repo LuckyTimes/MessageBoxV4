@@ -1,7 +1,7 @@
 import { QueryClient, QueryObserver } from '@tanstack/react-query';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import type { MessageBoxProviderAccountResponse } from '@app/contracts';
-import type { InboxFilters } from '../api/requests';
+import { getInboxCatalog, type InboxFilters } from '../api/requests';
 import { readDialogPage, readInboxCatalog } from './read-recovery';
 
 const fetchMock = vi.fn<(url: URL, init: RequestInit) => Promise<Response>>();
@@ -81,6 +81,20 @@ it('recovers the exact filtered GET and opaque cursor without replaying another 
       url.pathname + url.search,
     ]),
   ).toEqual([expected, expected]);
+});
+
+it.each([
+  ['with recovery', catalog],
+  ['directly', () => getInboxCatalog(access(), query.signal)],
+] as const)('rejects a partial catalog page that repeats an account %s', async (_mode, load) => {
+  const first = Array.from({ length: 100 }, (_, i) => account(i + 1));
+  fetchMock
+    .mockResolvedValueOnce(Response.json([]))
+    .mockResolvedValueOnce(Response.json({ accounts: first }))
+    .mockResolvedValueOnce(Response.json({ accounts: [account(100), account(101)] }));
+
+  await expect(load()).rejects.toMatchObject({ kind: 'protocol' });
+  expect(fetchMock).toHaveBeenCalledTimes(3);
 });
 
 it('retries only the failed account page and keeps the original order', async () => {

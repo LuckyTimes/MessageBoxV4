@@ -16,6 +16,7 @@ import { sessionFence } from '#features/composer-ui';
 import {
   DialogIframeView,
   historyCursor,
+  dialogHistoryKey,
   mergeDialogHistory,
   useDialogHistory,
   useDialogIframe,
@@ -70,7 +71,7 @@ function HistoryResults({
       {items.length > 0 ? (
         <ol>
           {items.map((item) => (
-            <HistoryItem key={item.id} item={item} {...props} />
+            <HistoryItem key={dialogHistoryKey(item)} item={item} {...props} />
           ))}
         </ol>
       ) : (

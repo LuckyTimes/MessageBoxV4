@@ -11,7 +11,10 @@ import { LocalCookieAuthenticationFacade, LocalAuthenticationFacade } from '#mod
 import { TransactionRunner } from '#platform/database/transaction-runner';
 import type { TransactionScope } from '#platform/database/transaction-scope';
 import { ProviderCapabilitiesFacade } from './provider-contract.js';
-import { ProviderAccountUnavailableError } from '../domain/provider-accounts.js';
+import {
+  ProviderAccountAdministrationDeniedError,
+  ProviderAccountUnavailableError,
+} from '../domain/provider-accounts.js';
 
 export type AccountReadPorts = Readonly<{
   cookies: Pick<LocalCookieAuthenticationFacade, 'verify'>;
@@ -28,7 +31,8 @@ export async function runAccountRead<T>(
 ): Promise<T> {
   const { headers, accountId, signal } = input;
   const cabinet = headers.authorization === undefined ? null : ports.cabinet;
-  if (headers.authorization !== undefined && !cabinet) throw new ProviderAccountUnavailableError();
+  if (headers.authorization !== undefined && !cabinet)
+    throw new ProviderAccountAdministrationDeniedError();
   const proof = cabinet
     ? await cabinet.bearerProof(
         CabinetRequestFacade.bearer(headers, ports.config?.localAuthPublicOrigin, false),

@@ -221,20 +221,36 @@ const fixture = {
   support: 'false', actual: 'refused', effects: 0,
 };
 type Evidence = typeof fixture;
+function matchesArtifact(input: Evidence): boolean {
+  return (
+    input.artifact === artifact &&
+    input.hash === report.artifacts[artifact] &&
+    sha(bytes(input.artifact)) === input.hash &&
+    digest.safeParse(input.candidate).success &&
+    input.tested === input.candidate
+  );
+}
+
+function matchesSupport({ support, actual, effects }: Evidence): boolean {
+  if (support === 'true') return actual === 'sent' && effects === 1;
+  if (support === 'false') return actual === 'refused' && effects === 0;
+  return support === 'unknown' && actual === 'unknown-no-grant' && effects === 0;
+}
+
 function admits(input: Evidence) {
   const runner = z.object({ status: name }).parse(oracle.classifyRunner(input));
-  const bound = input.artifact === artifact && input.hash === report.artifacts[artifact] &&
-    sha(bytes(input.artifact)) === input.hash && digest.safeParse(input.candidate).success &&
-    input.tested === input.candidate;
-  const complete = input.selected === input.ids.length && input.selected === input.executed &&
-    exact(input.ids, expectedIds);
   const axes = ['tenants', 'roles', 'widths', 'modes', 'providers', 'directions', 'chatKinds'] as const;
-  const scoped = axes.every(key => exact(input[key], fixture[key]));
-  const matched = (input.support === 'false' && input.actual === 'refused' && input.effects === 0) ||
-    (input.support === 'unknown' && input.actual === 'unknown-no-grant' && input.effects === 0) ||
-    (input.support === 'true' && input.actual === 'sent' && input.effects === 1);
-  return runner.status === 'PASS' && input.status === 'PASS' && !input.approval &&
-    bound && complete && scoped && matched;
+  return (
+    runner.status === 'PASS' &&
+    input.status === 'PASS' &&
+    !input.approval &&
+    matchesArtifact(input) &&
+    input.selected === input.ids.length &&
+    input.selected === input.executed &&
+    exact(input.ids, expectedIds) &&
+    axes.every((key) => exact(input[key], fixture[key])) &&
+    matchesSupport(input)
+  );
 }
 it('admits a fully observed unsupported refusal without granting the action', () => {
   expect(admits(fixture)).toBe(true);

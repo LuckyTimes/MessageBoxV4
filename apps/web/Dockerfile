@@ -49,9 +49,12 @@ FROM deps AS build
 COPY tsconfig.base.json ./
 COPY packages/contracts packages/contracts
 COPY apps/web apps/web
+COPY docs/integrations/browser-reference.md docs/integrations/server-reference.md docs/integrations/
 ARG VITE_API_URL=/api
 ENV VITE_API_URL=${VITE_API_URL}
-RUN pnpm --filter @app/contracts build && pnpm --filter @app/web build
+RUN pnpm --filter @app/contracts build && pnpm --filter @app/web build \
+    && test -s apps/web/dist/assets/browser-reference-*.md \
+    && test -s apps/web/dist/assets/server-reference-*.md
 
 FROM nginx:1.30-alpine@sha256:583b7f2fce1cdb8da5ad5c39ebd3c33b98b87d493190e548bdee1fa8c619c311 AS runtime
 COPY apps/web/nginx.conf /etc/nginx/nginx.conf

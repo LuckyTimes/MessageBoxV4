@@ -8,9 +8,10 @@ import type { TransactionScope } from '#platform/database/transaction-scope';
 import {
   type HistoryContinuation,
   type HistoryPageSelection,
-  type HistoryOrderKey,
   compareHistoryOrderKeys,
+  historyEventWindow,
   selectHistoryPage,
+  shouldReadHistoryMessages,
 } from '../domain/history.js';
 import {
   HistoryCursorCodec,
@@ -46,28 +47,6 @@ interface HistoryFactsInput {
 function continuation(selection: HistoryPageSelection): HistoryContinuation {
   return selection.continuation ?? { message: null, event: null, floor: null };
 }
-function eventWindow(
-  messages: readonly HistoryMessageFact[],
-  selection: HistoryPageSelection,
-): Readonly<{ floor: HistoryOrderKey | null; eventFloor: HistoryOrderKey | null }> {
-  const state = continuation(selection);
-  const newer = selection.direction === 'newer';
-  const displayed = messages.slice(0, 50);
-  const oldest = newer ? displayed[0] : displayed[displayed.length - 1];
-  const floor = newer ? state.floor : (oldest?.orderKey ?? state.floor);
-  const eventFloor = selection.direction === 'older' && messages.length <= 50 ? null : floor;
-  return { floor, eventFloor };
-}
-function oldestServiceBoundary(
-  events: readonly Exclude<TimelineFact, HistoryMessageFact>[],
-  selection: HistoryPageSelection,
-  floor: HistoryOrderKey | null,
-): HistoryOrderKey | null {
-  const displayed = events.slice(0, 50);
-  const oldest = selection.direction === 'newer' ? displayed[0] : displayed[displayed.length - 1];
-  return oldest?.orderKey ?? continuation(selection).event ?? floor;
-}
-
 @Injectable()
 export class HistoryPage {
   constructor(
@@ -135,15 +114,7 @@ export class HistoryPage {
     const context = this.cursorContext(authority, accounts, query);
     this.cursors.assertAvailable();
     const cursor = query.cursor === null ? null : this.cursors.decode(context, query.cursor);
-    // The event anchor already fences refresh. Dropping the older message floor
-    // here lets reverse traversal recover service-only pages below that floor.
-    const selection: HistoryPageSelection = {
-      continuation:
-        calls !== null && query.direction === 'newer' && cursor?.event
-          ? { ...cursor, floor: null }
-          : cursor,
-      direction: query.direction,
-    };
+    const selection: HistoryPageSelection = { continuation: cursor, direction: query.direction };
     if (query.includeCalls !== (calls !== null)) throw new HistoryCallHistoryUnavailableError();
     const facts = await this.facts(scope, authorization, {
       plan: authority.plan,
@@ -217,21 +188,21 @@ export class HistoryPage {
       direction: newer ? 'newer' : 'older',
       boundary: state.message,
     };
-    const messages =
-      input.selection.continuation !== null && state.message === null && !newer
-        ? []
-        : await this.repository.messages(scope, input.plan, base);
-    const window = eventWindow(messages, input.selection);
+    const messages = shouldReadHistoryMessages(input.selection.direction, state)
+      ? await this.repository.messages(scope, input.plan, base)
+      : [];
+    const window = historyEventWindow(messages, input.selection.direction, state);
     const events = await this.services(scope, authorization, input, {
       ...base,
       boundary: state.event,
       floor: window.eventFloor,
       limit: 51,
     });
-    // A descending stream with no lower bound already contains its lookahead.
-    const needsProbe =
-      messages.length <= 50 && (newer || (window.eventFloor !== null && events.length <= 50));
-    const oldE = needsProbe ? oldestServiceBoundary(events, input.selection, window.floor) : null;
+    // Only the initial message floor can hide an older event from both lookaheads.
+    const oldE =
+      !newer && messages.length <= 50 && window.eventFloor !== null && events.length <= 50
+        ? (events.at(-1)?.orderKey ?? window.eventFloor)
+        : null;
     const probe =
       oldE === null
         ? []

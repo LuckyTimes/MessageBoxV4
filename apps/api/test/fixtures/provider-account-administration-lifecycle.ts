@@ -156,10 +156,13 @@ export class AccountLifecycleData {
       body: { kind: 'set_enabled', enabled: false, expectedVersion: 0 },
     });
   }
-  retry(account: HttpAccount): Promise<Response> {
+  retry(account: HttpAccount, originalCsrf?: string): Promise<Response> {
     return accountHttp(this.fixture.origin, account, {
       path: '/' + account.account.id + '/stop-retry',
       method: 'POST',
+      ...(originalCsrf === undefined
+        ? {}
+        : { csrf: false, headers: { 'x-csrf-token': originalCsrf } }),
     });
   }
   async cleanup(): Promise<void> {

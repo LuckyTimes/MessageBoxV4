@@ -23,16 +23,16 @@ const binding = [
 
 type Scope = Readonly<Record<(typeof binding)[number], string>>;
 
-type Grant = {
+interface Grant {
   readonly state: 'pending' | 'denied' | 'revoked' | 'approved';
   readonly reference: string;
   readonly scope: Scope;
   readonly from: number;
   readonly until: number;
   readonly limit: number;
-};
+}
 
-type Attempt = {
+interface Attempt {
   readonly mode: 'fixture' | 'live';
   readonly scope: Scope;
   readonly now: number;
@@ -41,7 +41,7 @@ type Attempt = {
   readonly accessCurrent: boolean;
   readonly support: true | false | 'unknown';
   readonly previous: 'none' | 'accepted' | 'unknown';
-};
+}
 
 function matches(expected: Scope, actual: Scope): boolean {
   return binding.every((key) => expected[key].trim() !== '' && expected[key] === actual[key]);
@@ -60,9 +60,9 @@ function inWindow(grant: Grant, now: number): boolean {
 function eligible(attempt: Attempt): boolean {
   return (
     attempt.mode === 'fixture' &&
-    attempt.dependenciesReady === true &&
-    attempt.operatorsReady === true &&
-    attempt.accessCurrent === true &&
+    attempt.dependenciesReady &&
+    attempt.operatorsReady &&
+    attempt.accessCurrent &&
     attempt.support === true &&
     attempt.previous === 'none'
   );
@@ -73,7 +73,7 @@ class OfflineRecorder {
   readonly events: string[] = [];
 
   select(grant: Grant | undefined, attempt: Attempt) {
-    if (!grant || grant.state !== 'approved' || !grant.reference.trim()) return 'blocked_external';
+    if (grant?.state !== 'approved' || !grant.reference.trim()) return 'blocked_external';
     if (!inWindow(grant, attempt.now) || !matches(grant.scope, attempt.scope)) {
       return 'blocked_external';
     }

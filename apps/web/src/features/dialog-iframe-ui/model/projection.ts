@@ -257,15 +257,19 @@ function compareHistory(
   return 0;
 }
 
+export function dialogHistoryKey(item: MessageBoxHistoryEntryWithCalls): string {
+  return item.kind + ':' + item.id;
+}
+
 export function mergeDialogHistory(
   snapshot: MessageBoxHistoryResponseWithCalls,
   older: MessageBoxHistoryResponseWithCalls | null,
   messenger: MessageBoxHistoryQuery['messenger'],
 ): MessageBoxHistoryEntryWithCalls[] {
-  const entries = new Map(older?.items.map((item) => [item.id, item]));
-  for (const item of snapshot.items) {
+  const entries = new Map<string, MessageBoxHistoryEntryWithCalls>();
+  for (const item of [...(older?.items ?? []), ...snapshot.items]) {
     if (!messenger || item.kind !== 'message' || item.account.messenger === messenger)
-      entries.set(item.id, item);
+      entries.set(dialogHistoryKey(item), item);
   }
   return [...entries.values()].sort(compareHistory);
 }

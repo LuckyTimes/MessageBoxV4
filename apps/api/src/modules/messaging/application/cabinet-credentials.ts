@@ -76,7 +76,8 @@ export function requireSingleCredential(request: IncomingMessage): void {
   if (fields['authorization'].length !== 1 || (fields['origin']?.length ?? 0) > 1)
     throw new WorkspaceReadDeniedError();
   if (!request.headers.authorization?.startsWith('Bearer mbs1.')) return;
-  if (fields['cookie'] || fields['x-csrf-token'] || fields['x-messagebox-scope-revision'])
+  const mixed = ['cookie', 'x-csrf-token', 'x-messagebox-scope-revision'];
+  if (mixed.some((name) => fields[name] !== undefined))
     throw new WorkspaceReadDeniedError();
 }
 

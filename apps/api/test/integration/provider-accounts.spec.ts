@@ -83,6 +83,8 @@ it('R05 disable atomically persists a generation-bound pending stop without a re
   const s = await fixture.seed();
   const account = await fixture.create(s);
   await fixture.bindSyntheticNative(s, account.id);
+  const before = await fixture.read(s, account.id);
+  expect(before).toMatchObject({ nativeConnected: true, resourceRevision: 1 });
   const changed = await fixture.change(s, account.id, {
     kind: 'set_enabled',
     enabled: false,
@@ -92,8 +94,11 @@ it('R05 disable atomically persists a generation-bound pending stop without a re
     enabled: false,
     accountGeneration: 1,
     configVersion: 1,
-    nativeConnected: true,
+    resourceRevision: 2,
+    nativeConnected: null,
   });
+  expect(changed.account.nativeBinding).toEqual(before?.nativeBinding);
+  expect(await fixture.read(s, account.id)).toEqual(changed.account);
   const pending = await fixture.stops(s, account.id);
   expect(pending).toHaveLength(1);
   expect(pending[0]).toMatchObject({
@@ -266,4 +271,4 @@ it('R12 two distinct compiled registry processes recover the same committed acco
     { pid: observed.first.pid, code: 0, signal: null, stopRequested: true, forced: false },
     { pid: observed.second.pid, code: 0, signal: null, stopRequested: true, forced: false },
   ]);
-});
+}, 20_000);

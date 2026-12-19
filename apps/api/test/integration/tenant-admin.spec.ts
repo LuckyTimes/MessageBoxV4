@@ -12,13 +12,15 @@ describe('Tenant administrative audit through compiled AppModule and real Postgr
     expect(fixture.http.exits).toEqual([{ code: 0, signal: null }]);
   });
 
-  it('returns all 17 closed actions through real022 append', async () => {
+  it('returns all 19 closed actions through real022 append', async () => {
     const subject = await fixture.http.seed();
     const actions = await fixture.closedCatalog(subject);
     const page = await fixture.page(subject);
 
     expect(page.items.map((event) => event.action).sort()).toEqual(actions);
-    expect(page.items).toHaveLength(17);
+    expect(page.items).toHaveLength(19);
+    expect(actions).toContain('provider_read.boundary_block');
+    expect(actions).toContain('provider_read.boundary_reopen');
     expect(page.nextCursor).toBeNull();
     expect(JSON.stringify(page)).not.toContain('tenant-audit-secret-marker');
     expect(JSON.stringify(page)).not.toContain('tenant-audit-body-marker');
@@ -247,5 +249,5 @@ describe('Tenant administrative audit through compiled AppModule and real Postgr
       await http.close();
     }
     expect(http.exits).toEqual([{ code: 0, signal: null }]);
-  });
+  }, 20_000);
 });

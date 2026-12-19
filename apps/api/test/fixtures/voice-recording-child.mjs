@@ -1,6 +1,7 @@
 import 'reflect-metadata';
 import { AsyncLocalStorage } from 'node:async_hooks';
 import { createHmac } from 'node:crypto';
+import { readFile } from 'node:fs/promises';
 import { VersioningType } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from '../../dist/app.module.js';
@@ -13,7 +14,15 @@ import {
   registerOutgoingCommandBodyParser,
   registerContactBodyParsers,
 } from '../../dist/modules/messaging/index.js';
-import { admittedPolicyReceipt } from './media-delivery-admission.mjs';
+import { admittedPolicyReceipt as legacyReceipt } from './media-delivery-admission.mjs';
+import { admittedPolicyReceipt } from './user-policy-runtime-admission.mjs';
+import { outgoingControlledModule } from './outgoing-attachment-composition.mjs';
+import { VoiceRecordingRegistration } from '../../dist/modules/media-entrypoints/application/voice-recording-registration.js';
+import {
+  OutgoingOperationProducer,
+  OutgoingOperationResource,
+} from '../../dist/modules/messaging/application/outgoing-operation-capabilities.js';
+import { OutboundWorkerPump } from '../../dist/modules/messaging/infrastructure/outbound-worker-pump.js';
 import { OutgoingPayloadParticipant } from '../../dist/modules/messaging/index.js';
 import { VoiceRecordingPayload } from '../../dist/modules/media-entrypoints/application/voice-recording-payload.js';
 import { OutgoingNativeHooks } from './outgoing-native-hooks.mjs';
@@ -80,10 +89,24 @@ function startupDiagnostic(error) {
 }
 
 async function start() {
-  const { manifest } = await admittedPolicyReceipt();
-  if (manifest.generatedBatch !== '083_001') throw new Error('Outgoing canonical batch mismatch');
+  const path = new URL(
+    '../../../../.cache/messagebox-v4/MB4-020/runtime-fixture.json',
+    import.meta.url,
+  );
+  const { generatedBatch } = JSON.parse(await readFile(path, 'utf8'));
+  if (generatedBatch !== '083_001' && generatedBatch !== '052_003')
+    throw new Error('Outgoing canonical batch mismatch');
+  const { manifest } = await (generatedBatch === '083_001'
+    ? legacyReceipt()
+    : admittedPolicyReceipt());
+  if (manifest.generatedBatch !== generatedBatch) throw new Error('Outgoing fixture changed');
   startupPhase = 'create';
-  app = await NestFactory.create(AppModule, { logger: false, abortOnError: false });
+  app = await NestFactory.create(outgoingControlledModule(AppModule), {
+    logger: false,
+    abortOnError: false,
+  });
+  app.get(VoiceRecordingRegistration).onModuleInit = () => undefined;
+  app.get(OutboundWorkerPump).onApplicationBootstrap = () => undefined;
   app.use((request, response, next) => {
     const prefix = '/__mb4-060/cancel/';
     if (request.method !== 'POST' || !request.url.startsWith(prefix)) return next();
@@ -108,19 +131,36 @@ async function start() {
   startupPhase = 'hooks';
   hooks = new OutgoingNativeHooks(app, emit, requests);
   hooks.install();
-  // Own060 adapter, with explicitly controlled server metadata supplied by the existing harness.
-  // No native decoding, durable source or production wiring is represented here.
+  // These controlled recordings have no provider upload. Their limits come from
+  // the registered fixture participant, including its revalidation faults.
+  const resources = app.get(OutgoingOperationResource);
+  hooks.wrap(
+    app.get(OutgoingOperationProducer),
+    'operation',
+    (original) => async (scope, entry) => {
+      const control = hooks.payload?.control;
+      const { command } = entry.staged;
+      if (
+        control?.subjectId !== command.subjectId ||
+        command.attachmentIds.length !== 1 ||
+        !['voice', 'error', 'final-error'].includes(control.mode)
+      )
+        return original(scope, entry);
+      await resources.open(scope, entry);
+      return undefined;
+    },
+  );
   const participant = app.get(OutgoingPayloadParticipant);
   const controlledLimits = participant.limits.bind(participant);
   const controlledAttachment = participant.attachment.bind(participant);
   const voice = new VoiceRecordingPayload({
     limits: controlledLimits,
-    read: async (scope, context, id) => {
-      const item = await controlledAttachment(scope, context, id);
+    read: async (scope, context, id, authority) => {
+      const item = await controlledAttachment(scope, context, id, authority);
       return {
         ...item,
         durationSeconds: item.durationSeconds ?? 1,
-        cancelled: voiceCancelled.has(context.subjectId),
+        cancelled: !item.binding && voiceCancelled.has(context.subjectId),
       };
     },
   });

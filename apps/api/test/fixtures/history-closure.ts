@@ -115,18 +115,20 @@ function add(files: Set<string>, supplied: string): void {
     files.add(path.replace('/src/', '/dist/').replace(/\.ts$/u, '.d.ts'));
   }
 }
-async function startupFiles(): Promise<readonly string[]> {
+async function startupFiles(includeTests = false): Promise<readonly string[]> {
   const roots = [
     'apps/api/src',
     'apps/api/dist',
     'packages/contracts/src',
     'packages/contracts/dist',
   ];
+  if (includeTests) roots.push('apps/api/test');
   const paths: string[] = [];
   for (const directory of roots) {
     const entries = await readdir(new URL(directory + '/', root), { recursive: true });
     for (const entry of entries)
-      if (/\.(?:ts|js)$/u.test(entry)) paths.push(directory + '/' + entry);
+      if (/\.(?:ts|js)$/u.test(entry) || (includeTests && /\.(?:mjs|mts)$/u.test(entry)))
+        paths.push(directory + '/' + entry);
   }
   return paths.sort();
 }
@@ -156,16 +158,19 @@ async function paths(additional: readonly string[]): Promise<ReadonlySet<string>
   for (const pin of receipt.files) files.add(pin.path);
   return files;
 }
-async function collectHistoryPins(
-  legacyManifest: string | undefined,
-  additional: readonly string[] = [],
-): Promise<Readonly<Record<string, string>>> {
-  const files = await paths(additional);
+async function hashFiles(files: ReadonlySet<string>): Promise<Readonly<Record<string, string>>> {
   const pins: Record<string, string> = {};
   for (const path of [...files].sort())
     pins[path] = createHash('sha256')
       .update(await readFile(new URL(path, root)))
       .digest('hex');
+  return Object.freeze(pins);
+}
+async function collectHistoryPins(
+  legacyManifest: string | undefined,
+  additional: readonly string[] = [],
+): Promise<Readonly<Record<string, string>>> {
+  const pins = await hashFiles(await paths(additional));
   if (
     legacyManifest &&
     pins[legacyManifest] !== '7dda9c143cea3abf8847de70e682a56705b9a64231af0d369b61ebe1d9ba4789'
@@ -191,7 +196,7 @@ async function collectHistoryPins(
     '6209faa625a4151317e01ea40181717b85473b0605b6bbbdeca44a224b7f723a'
   )
     throw new Error('Actual accepted040_001 receipt changed');
-  return Object.freeze(pins);
+  return pins;
 }
 export async function historyPins(): Promise<Readonly<Record<string, string>>> {
   const { generatedBatch } = z
@@ -204,6 +209,20 @@ export async function historyPins(): Promise<Readonly<Record<string, string>>> {
   const admission = await admittedPolicyReceipt();
   if (admission.manifest.generatedBatch !== generatedBatch)
     throw new Error('History closure batch changed during admission');
+  if (generatedBatch === '052_003')
+    return hashFiles(
+      new Set([
+        ...(await startupFiles(true)),
+        ...extras.filter((path) => !path.startsWith('.cache/')),
+        'Makefile',
+        'compose.yaml',
+        '.env.example',
+        'apps/api/tsconfig.build.json',
+        'apps/api/vitest.config.ts',
+        'docker/verification/messagebox-runners.sh',
+        ...admission.evidencePaths,
+      ]),
+    );
   return collectHistoryPins(undefined, [
     'apps/api/test/fixtures/successor-policy-runtime.mjs',
     ...admission.evidencePaths,

@@ -41,9 +41,42 @@ export type CabinetRequestHeaders = Readonly<{
   fields?: IncomingMessage['headersDistinct'];
 }>;
 
+function requireOrigin(
+  fields: IncomingMessage['headersDistinct'],
+  expected: string,
+  write: boolean,
+): void {
+  const one = (name: string, ...allowed: string[]) => {
+    const field = fields[name];
+    return field?.length === 1 && field[0] !== undefined && allowed.includes(field[0]);
+  };
+  if (write || fields['origin'] !== undefined) {
+    if (!one('origin', expected)) throw new CabinetDenied();
+    return;
+  }
+  // A browser may omit Origin for a same-origin GET or HEAD.
+  if (
+    !one('host', expected.slice('https://'.length)) ||
+    !one('sec-fetch-site', 'same-origin') ||
+    !one('sec-fetch-mode', 'cors', 'same-origin') ||
+    !one('sec-fetch-dest', 'empty')
+  )
+    throw new CabinetDenied();
+}
+
+function requireSingleBearer(fields: IncomingMessage['headersDistinct'], value: string): void {
+  const mixed = ['cookie', 'x-csrf-token', 'x-messagebox-scope-revision'];
+  if (
+    fields['authorization']?.length !== 1 ||
+    fields['authorization'][0] !== value ||
+    mixed.some((name) => fields[name] !== undefined)
+  )
+    throw new CabinetDenied();
+}
+
 /** Only the dedicated cabinet ingress can supply a full-cabinet bearer. */
-export abstract class CabinetRequestFacade {
-  static headers(request: Pick<IncomingMessage, 'headers' | 'headersDistinct'>) {
+export const CabinetRequestFacade = Object.freeze({
+  headers(request: Pick<IncomingMessage, 'headers' | 'headersDistinct'>) {
     return Object.freeze({
       cookie: request.headers.cookie,
       authorization: request.headers.authorization,
@@ -51,46 +84,17 @@ export abstract class CabinetRequestFacade {
       csrfToken: request.headers['x-csrf-token'],
       fields: request.headersDistinct,
     });
-  }
+  },
 
-  static bearer(headers: CabinetRequestHeaders, publicOrigin: unknown, write: boolean): string {
+  bearer(headers: CabinetRequestHeaders, publicOrigin: unknown, write: boolean): string {
     const { authorization, cookie, fields } = headers;
     const origin = MessageBoxIntegrationOrigin.safeParse(publicOrigin);
     if (!origin.success || !fields || cookie !== undefined || typeof authorization !== 'string')
       throw new CabinetDenied();
     const token = /^Bearer (mbs1\.[A-Za-z0-9_.-]{1,250})$/u.exec(authorization)?.[1];
-    const mixed = ['cookie', 'x-csrf-token', 'x-messagebox-scope-revision'];
-    if (
-      !token ||
-      fields['authorization']?.length !== 1 ||
-      fields['authorization'][0] !== authorization ||
-      mixed.some((name) => fields[name] !== undefined)
-    )
-      throw new CabinetDenied();
-    CabinetRequestFacade.requireOrigin(fields, origin.data, write);
+    if (!token) throw new CabinetDenied();
+    requireSingleBearer(fields, authorization);
+    requireOrigin(fields, origin.data, write);
     return token;
-  }
-
-  private static requireOrigin(
-    fields: IncomingMessage['headersDistinct'],
-    expected: string,
-    write: boolean,
-  ): void {
-    const one = (name: string, ...allowed: string[]) => {
-      const field = fields[name];
-      return field?.length === 1 && field[0] !== undefined && allowed.includes(field[0]);
-    };
-    if (write || fields['origin'] !== undefined) {
-      if (!one('origin', expected)) throw new CabinetDenied();
-      return;
-    }
-    // A browser may omit Origin for a same-origin GET or HEAD.
-    if (
-      !one('host', expected.slice('https://'.length)) ||
-      !one('sec-fetch-site', 'same-origin') ||
-      !one('sec-fetch-mode', 'cors', 'same-origin') ||
-      !one('sec-fetch-dest', 'empty')
-    )
-      throw new CabinetDenied();
-  }
-}
+  },
+});

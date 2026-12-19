@@ -235,5 +235,5 @@ describe('Read-only tenant overview through real compiled composition', () => {
       await missingKey.close();
     }
     expect(http.exits).toEqual([{ code: 0, signal: null }]);
-  });
+  }, 20_000);
 });

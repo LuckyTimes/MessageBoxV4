@@ -17,10 +17,23 @@ export class HttpFailure extends Error {
   }
 }
 
-export function parseJson(text: string, response: Response): unknown {
-  if (!response.headers.get('content-type')?.split(';')[0]?.trim().endsWith('/json')) {
-    throw new HttpFailure('protocol', response.status);
+export function followsIdCursor(items: readonly { id: string }[], after: string | null): boolean {
+  let last = after?.toLowerCase() ?? '';
+  for (const { id } of items) {
+    const next = id.toLowerCase();
+    if (next <= last) return false;
+    last = next;
   }
+  return true;
+}
+
+export function requireJson(response: Response): void {
+  const type = response.headers.get('content-type')?.split(';', 1)[0]?.trim().toLowerCase();
+  if (type !== 'application/json') throw new HttpFailure('protocol', response.status);
+}
+
+export function parseJson(text: string, response: Response): unknown {
+  requireJson(response);
   try {
     const value: unknown = JSON.parse(text);
     return value;

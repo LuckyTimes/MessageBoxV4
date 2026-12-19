@@ -10,6 +10,10 @@ import { DeliveryAttemptOwner } from './delivery-attempt-owner.js';
 import { deliveryMessageLocks } from './delivery-recovery-planning.js';
 import type { DeliveryScopeContext } from './delivery-recovery-scope.js';
 
+function isCabinetRequest({ authorization }: LocalMutationHeaders): boolean {
+  return typeof authorization === 'string' && authorization.startsWith('Bearer mbs1.');
+}
+
 @Injectable()
 export class DeliveryRecoveryLookup {
   constructor(
@@ -24,10 +28,9 @@ export class DeliveryRecoveryLookup {
     command: DeliveryRetryCommand | null,
     signal: AbortSignal,
   ): Promise<object> {
-    const session =
-      typeof headers.authorization === 'string' && headers.authorization.startsWith('Bearer mbs1.')
-        ? await this.credentials.integration(headers, true)
-        : undefined;
+    const session = isCabinetRequest(headers)
+      ? await this.credentials.integration(headers, true)
+      : undefined;
     const intent = session ? null : await this.mutations.prepare(headers, signal);
     let prepared: object;
     try {

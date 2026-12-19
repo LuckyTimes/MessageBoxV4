@@ -19,7 +19,7 @@ import {
   SubmitProviderAuthPasswordRequest,
 } from '@app/contracts';
 import type { MessageBoxLocalSessionResponse, MessageBoxProvider } from '@app/contracts';
-import { HttpFailure, requestJson } from '#shared/api';
+import { followsIdCursor, HttpFailure, requestJson } from '#shared/api';
 import type { AccessScope } from '#shared/api';
 import { z } from 'zod';
 
@@ -81,12 +81,8 @@ export async function readCatalog(
   if (after !== null) query.set('after', input(MessageBoxUuid, after));
   const path = endpoint + '?' + query.toString();
   const page = await send(request, path, MessageBoxProviderAccountCatalogResponse);
-  let last = after ?? '';
-  for (const { id } of page.accounts) {
-    if (id <= last) throw new HttpFailure('protocol');
-    last = id;
-  }
-  if (page.accounts.length > catalogLimit) throw new HttpFailure('protocol');
+  if (page.accounts.length > catalogLimit || !followsIdCursor(page.accounts, after))
+    throw new HttpFailure('protocol');
   return page;
 }
 

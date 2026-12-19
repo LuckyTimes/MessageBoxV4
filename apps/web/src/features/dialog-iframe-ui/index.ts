@@ -137,6 +137,7 @@ export async function readDialogAttachment(
 
 export {
   historyCursor,
+  dialogHistoryKey,
   mergeDialogHistory,
   scopedChannels,
   fileTypes,

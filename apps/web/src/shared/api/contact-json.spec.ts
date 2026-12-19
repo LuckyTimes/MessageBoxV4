@@ -151,6 +151,16 @@ describe('contact-only HTTP admission', () => {
     );
   });
 
+  it('rejects a valid contact returned for a different selected id', async () => {
+    const other = '00000000-0000-4000-8000-000000000002';
+    fetchMock.mockResolvedValue(response(details('[]').replace(id, other)));
+
+    await expect(requestContactJson(options())).rejects.toMatchObject({
+      kind: 'protocol',
+      status: 200,
+    });
+  });
+
   it('sends one genuine local create request with CSRF and preserves the returned id', async () => {
     fetchMock.mockResolvedValue(response(created('["+7900"]'), 201));
     const result = await requestContactJson(options('created'));
@@ -259,6 +269,20 @@ describe('native capability and unaffected generic requests', () => {
       }),
     );
     await expect(requestContactJson(options())).rejects.toMatchObject({ kind: 'protocol' });
+  });
+
+  it('matches the JSON media type exactly and case-insensitively on both transports', async () => {
+    const headers = { 'Content-Type': 'Application/JSON; charset=utf-8' };
+    const probe = { ...options(), endpoint: '/v1/probe', schema: MessageBoxLivenessResponse };
+    fetchMock.mockResolvedValueOnce(new Response(details('[]'), { headers }));
+    fetchMock.mockResolvedValueOnce(new Response('{"status":"ok"}', { headers }));
+    fetchMock.mockResolvedValueOnce(
+      new Response('{"status":"ok"}', { headers: { 'Content-Type': 'image/json' } }),
+    );
+
+    await expect(requestContactJson(options())).resolves.toMatchObject({ kind: 'details' });
+    await expect(requestJson(probe)).resolves.toEqual({ status: 'ok' });
+    await expect(requestJson(probe)).rejects.toMatchObject({ kind: 'protocol' });
   });
 
   it('keeps the existing generic JSON contract path unchanged', async () => {

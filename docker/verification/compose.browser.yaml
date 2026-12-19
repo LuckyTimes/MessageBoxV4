@@ -25,9 +25,10 @@ services:
       PLAYWRIGHT_BROWSERS_PATH: /ms-playwright
       PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
       HOME: /workspace/${MB4_RUN_DIR}/home
-      TMPDIR: /workspace/${MB4_RUN_DIR}/tmp
-      TMP: /workspace/${MB4_RUN_DIR}/tmp
-      TEMP: /workspace/${MB4_RUN_DIR}/tmp
+      # The same run directory is mounted at /tmp. Chromium needs short Unix socket paths.
+      TMPDIR: /tmp
+      TMP: /tmp
+      TEMP: /tmp
       XDG_CACHE_HOME: /workspace/${MB4_RUN_DIR}/cache
       XDG_CONFIG_HOME: /workspace/${MB4_RUN_DIR}/config
       XDG_RUNTIME_DIR: /workspace/${MB4_RUN_DIR}/runtime

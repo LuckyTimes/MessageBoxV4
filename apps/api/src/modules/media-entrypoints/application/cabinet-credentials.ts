@@ -2,6 +2,7 @@ import {
   CabinetRequestFacade,
   type CabinetRequestHeaders,
   type CabinetSsoFacade,
+  type CabinetState,
   type DialogEmbedFacade,
 } from '#modules/integrations';
 import type { LocalMutationHeaders, LocalMutationSessionFacade } from '#modules/identity';
@@ -19,12 +20,18 @@ class MediaAccessDenied extends DomainError {
   }
 }
 
+export type CabinetMediaSession = Readonly<{
+  proof: object;
+  tenantId: string;
+  current(scope: TransactionScope): Promise<CabinetState>;
+}>;
+
 export async function mediaSession(
   headers: MediaHeaders,
   cabinet: CabinetSsoFacade | null,
   config: AppConfig | null,
   write: boolean,
-) {
+): Promise<CabinetMediaSession | null> {
   if (headers.authorization === undefined) return null;
   if (!cabinet) throw new MediaAccessDenied();
   const token = CabinetRequestFacade.bearer(headers, config?.localAuthPublicOrigin, write);
@@ -35,8 +42,6 @@ export async function mediaSession(
     current: (scope: TransactionScope) => cabinet.requireSession(scope, proof),
   };
 }
-
-export type CabinetMediaSession = NonNullable<Awaited<ReturnType<typeof mediaSession>>>;
 
 export function mediaKind(
   proof: unknown,
@@ -66,7 +71,9 @@ export async function attachmentStage(
       proof: local.proof(intent),
       tenantId: local.resolve(intent).tenantId,
       revalidate: (scope) => local.revalidate(scope, intent),
-      finish: () => local.finish(intent),
+      finish: () => {
+        local.finish(intent);
+      },
     };
   } catch (error) {
     local.finish(intent);

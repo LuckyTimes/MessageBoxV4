@@ -17,6 +17,7 @@ import { LocalAuthenticationFacade, LocalCookieAuthenticationFacade } from '#mod
 import { DomainError } from '#shared/domain/domain-error';
 import { PrivateRichContent } from '../application/private-rich-content.js';
 import type {
+  CurrentRichContentAdmission,
   PrivateResource,
   PrivateResourceOutput,
 } from '../application/private-rich-content-admission.js';
@@ -166,6 +167,24 @@ export class CabinetPrivateRichContentController {
     return this.serve(request, response, subjectId, { surface: 'avatar' });
   }
 
+  private async admission(
+    request: IncomingMessage,
+    signal: AbortSignal,
+  ): Promise<CurrentRichContentAdmission> {
+    const headers = CabinetRequestFacade.headers(request);
+    if ((request.headersDistinct['cookie']?.length ?? 0) > 1) throw new CabinetResourceDenied();
+    const full = await mediaSession(headers, this.cabinet, this.config, false);
+    const proof = full?.proof ?? (await this.authentication.verify(headers, signal));
+    const kind = full ? 'full_iframe' : 'local_cookie';
+    return {
+      proof,
+      kind,
+      tenantId: full?.tenantId ?? this.local.resolve(proof).tenantId,
+      context: (scope) => this.access.resolveCurrentContext(scope, { kind, proof }),
+      ...(full && { authorize: async (scope: TransactionScope) => (await full.current(scope)).id }),
+    };
+  }
+
   private serve(
     request: IncomingMessage,
     response: ServerResponse,
@@ -173,11 +192,7 @@ export class CabinetPrivateRichContentController {
     resource: PrivateResource,
   ) {
     return servePrivateResource(request, response, async (signal, write) => {
-      const headers = CabinetRequestFacade.headers(request);
-      if ((request.headersDistinct['cookie']?.length ?? 0) > 1)
-        throw new CabinetResourceDenied();
-      const full = await mediaSession(headers, this.cabinet, this.config, false);
-      const proof = full?.proof ?? (await this.authentication.verify(headers, signal));
+      const admission = await this.admission(request, signal);
       if (
         (resource.surface === 'stories' || resource.surface === 'story') &&
         request.method !== 'GET'
@@ -185,16 +200,9 @@ export class CabinetPrivateRichContentController {
         throw new BadRequestException();
       if (!MessageBoxUuid.safeParse(subjectId).success) throw new BadRequestException();
       const { cursor, ...selectors } = privateResourceInput(request, resource);
-      const kind = full ? 'full_iframe' : 'local_cookie';
       await this.media.deliver(
         {
-          admission: {
-            proof,
-            kind,
-            tenantId: full?.tenantId ?? this.local.resolve(proof).tenantId,
-            context: (scope) => this.access.resolveCurrentContext(scope, { kind, proof }),
-            ...(full && { authorize: async (scope: TransactionScope) => (await full.current(scope)).id }),
-          },
+          admission,
           target: { ...selectors, subjectId: subjectId.toLowerCase() },
           resource: canonicalPrivateResource(resource, cursor),
           signal,

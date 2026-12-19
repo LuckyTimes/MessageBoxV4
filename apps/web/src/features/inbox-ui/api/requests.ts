@@ -11,7 +11,7 @@ import type {
   MessageBoxLocalSessionResponse,
   MessageBoxProviderAccountResponse,
 } from '@app/contracts';
-import { HttpFailure, requestJson } from '#shared/api';
+import { followsIdCursor, HttpFailure, requestJson } from '#shared/api';
 import type { AccessScope } from '#shared/api';
 import { z } from 'zod';
 
@@ -119,10 +119,11 @@ async function listAccounts(
       credentials: credentials(scope),
       signal: lifetime(scope, signal),
     });
+    if (!followsIdCursor(page.accounts, after ?? null)) throw new HttpFailure('protocol');
     accounts.push(...page.accounts);
     if (page.accounts.length < limit) return accounts;
     const last = page.accounts.at(-1)?.id;
-    if (!last || (after !== undefined && last <= after)) throw new HttpFailure('protocol');
+    if (!last) throw new HttpFailure('protocol');
     after = last;
   }
 }

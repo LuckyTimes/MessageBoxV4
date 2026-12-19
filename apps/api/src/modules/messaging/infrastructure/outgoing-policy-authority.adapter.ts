@@ -187,6 +187,13 @@ class OutgoingPolicyAuthorityAdapter extends ScopedOutboundPolicyAuthority {
     super();
   }
 
+  private async session(selection: OutboundPolicySelection) {
+    if (workspaceKind(selection.headers) === 'local_cookie') return undefined;
+    const session = await this.credentials?.integration(selection.headers, false);
+    if (!session) throw new SessionResourceUnavailableError();
+    return session;
+  }
+
   async withCurrent<T>(
     selection: unknown,
     signal: AbortSignal,
@@ -195,9 +202,7 @@ class OutgoingPolicyAuthorityAdapter extends ScopedOutboundPolicyAuthority {
     if (!(selection instanceof OutboundPolicySelection) || signal.aborted)
       throw new SessionResourceUnavailableError();
     const original = this.admissions.get(selection);
-    const full = workspaceKind(selection.headers) === 'full_iframe';
-    const session = full ? await this.credentials?.integration(selection.headers, false) : undefined;
-    if (full && !session) throw new SessionResourceUnavailableError();
+    const session = await this.session(selection);
     const proof = session?.proof ?? (await this.cookies.verify(selection.headers, signal));
     const { tenantId } = session?.binding ?? this.authentication.resolve(proof);
     const timeoutMs = selection.validUntilMs - Date.now();

@@ -174,31 +174,34 @@ export function dialogTransferTargets({
   return targets.filter(({ id }) => id !== currentGroup);
 }
 
+type DialogBaseline = DialogSnapshot | DialogAuthority;
+const snapshotVersions = ['subject_version', 'assignment_version', 'dialog_generation'] as const;
+
 export function checkDialogSnapshot(
-  before: DialogSnapshot | DialogAuthority | null,
+  before: DialogBaseline | null,
   after: DialogSnapshot,
   minimumRevision: number,
 ): 'current' | 'advanced' | 'conflict' | 'stale' {
   if (!before || after.scopeRevision < Math.max(before.scopeRevision, minimumRevision))
     return 'stale';
+  const { current, history, subjectId } = after;
   if (
-    after.current.subject_id.toLowerCase() !== after.subjectId ||
-    after.history.subject_id.toLowerCase() !== after.subjectId ||
-    (after.scopeRevision === before.scopeRevision && after.subjectId !== before.subjectId)
-  ) {
+    [current, history].some((part) => part.subject_id.toLowerCase() !== subjectId) ||
+    snapshotVersions.some((field) => current[field] !== history[field]) ||
+    history.has_more !== Boolean(history.older_cursor) ||
+    (after.scopeRevision === before.scopeRevision && subjectId !== before.subjectId)
+  )
     return 'conflict';
-  }
-  return after.scopeRevision > before.scopeRevision ||
-    ('history' in before && dialogResourcesChanged(before, after))
-    ? 'advanced'
-    : 'current';
+  return resourcesChanged(before, after) ? 'advanced' : 'current';
 }
 
-function dialogResourcesChanged(previous: DialogSnapshot, current: DialogSnapshot): boolean {
+function resourcesChanged(before: DialogBaseline, after: DialogSnapshot): boolean {
+  if (after.scopeRevision > before.scopeRevision) return true;
+  if (!('history' in before)) return false;
   return (
-    previous.history.access_revision !== current.history.access_revision ||
-    previous.current.assignment_version !== current.current.assignment_version ||
-    previous.current.dialog_generation !== current.current.dialog_generation
+    before.history.access_revision !== after.history.access_revision ||
+    before.current.assignment_version !== after.current.assignment_version ||
+    before.current.dialog_generation !== after.current.dialog_generation
   );
 }
 

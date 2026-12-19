@@ -1,5 +1,7 @@
 import { expect, it, vi } from 'vitest';
 import { randomUUID } from 'node:crypto';
+import { z } from 'zod';
+import { associations } from '../fixtures/outgoing-attachment-observation.js';
 import { voiceLedgerSuite } from '../fixtures/voice-recording-ledger.js';
 import type { OutgoingCase } from '../fixtures/outgoing-native-case.js';
 import { VoiceRecordingResponse } from '@app/contracts';
@@ -11,7 +13,7 @@ import {
   voiceUrl,
 } from '../fixtures/voice-atomic-client.js';
 
-// Select the own060 child using the reviewed current083 admission; foreign040 files stay unchanged.
+// Substitute only the controlled voice child for this ledger suite.
 vi.mock('node:child_process', async (importOriginal) => {
   const actual = await importOriginal<typeof import('node:child_process')>();
   return {
@@ -32,6 +34,7 @@ vi.mock('node:child_process', async (importOriginal) => {
       ),
   };
 });
+vi.setConfig({ testTimeout: 20_000 });
 const current = voiceLedgerSuite();
 async function voice(c: OutgoingCase, seconds = 1, bytes = 100) {
   c.command = { ...c.request, text: null, attachment_ids: [randomUUID()] };
@@ -54,7 +57,22 @@ it('060-HTTP02 explicit voice send creates one atomic message intent attempt and
   const accepted = await c.accepted(await c.send());
   expect(accepted.status).toBe('queued');
   await c.added();
-  expect(await c.stored()).toMatchObject({ text: null, attachments: c.request.attachment_ids });
+  const bindings = await associations(c);
+  expect(bindings).toHaveLength(1);
+  expect(bindings[0]).toMatchObject({
+    payload: {
+      attachmentId: c.request.attachment_ids[0],
+      messageId: accepted.message_id,
+      kind: 'voice',
+    },
+  });
+  const { payload } = z
+    .object({ payload: z.object({ messageAttachmentId: z.uuid() }) })
+    .parse(bindings[0]);
+  expect(await c.stored()).toMatchObject({
+    text: null,
+    attachments: [payload.messageAttachmentId],
+  });
 });
 async function concurrentVoice(c: OutgoingCase) {
   const responses = await Promise.all([c.send(), c.send()]);

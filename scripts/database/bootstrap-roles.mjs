@@ -58,12 +58,15 @@ try {
   const schemas = z
     .array(z.object({ schema: z.string().regex(/^[a-z][a-z0-9_]*$/) }))
     .parse(inventory.tables);
+  // Migrations 0002, 0018 and 0082 create these schemas without IF NOT EXISTS.
+  const createdByMigrations = new Set(['identity', 'media', 'realtime']);
   for (const schema of new Set(schemas.map((table) => table.schema))) {
     const existing = await client.query(
       'SELECT pg_get_userbyid(nspowner) AS owner FROM pg_namespace WHERE nspname=$1',
       [schema],
     );
     if (existing.rowCount === 0) {
+      if (createdByMigrations.has(schema)) continue;
       const statement = await client.query(
         "SELECT format('CREATE SCHEMA %I AUTHORIZATION mb4_migrator', $1::text) AS sql",
         [schema],

@@ -35,6 +35,14 @@ import { CabinetSsoPrivacy } from './cabinet-sso-privacy.js';
 
 const recordingMimeTypes = new Set(['audio/webm', 'audio/ogg', 'audio/mp4']);
 
+function scopeRevision(revisions: string[] | undefined): number {
+  const revision = MessageBoxDialogRevision.safeParse(
+    revisions?.length === 1 ? revisions[0] : undefined,
+  );
+  if (!revision.success) throw new VoicePreparationConflictError();
+  return revision.data;
+}
+
 function headers(request: IncomingMessage) {
   return {
     cookie: request.headers.cookie,
@@ -190,19 +198,15 @@ export class VoiceRecordingController {
     }
     const bearer = dialogCredential(
       {
-        authorization: auth?.length === 1 ? auth[0] : undefined,
+        authorization: auth[0],
         cookie: request.headers.cookie,
         revision: undefined,
       },
       'Bearer',
     );
-    const revision = MessageBoxDialogRevision.safeParse(
-      revisions?.length === 1 ? revisions[0] : undefined,
-    );
-    if (!revision.success) throw new VoicePreparationConflictError();
     return {
       bearer,
-      scopeRevision: revision.data,
+      scopeRevision: scopeRevision(revisions),
       issueUpload: this.issueUpload,
     };
   }

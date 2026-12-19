@@ -1,6 +1,6 @@
 import { MessageBoxGroupResponse, MessageBoxProviderAccountCatalogResponse } from '@app/contracts';
 import type { MessageBoxProviderAccountResponse } from '@app/contracts';
-import { HttpFailure, requestJson } from '#shared/api';
+import { followsIdCursor, HttpFailure, requestJson } from '#shared/api';
 import { z } from 'zod';
 import { getInboxCatalog, listDialogs } from '../api/requests';
 import type { InboxAccess, InboxFilters } from '../api/requests';
@@ -97,11 +97,11 @@ async function readAccounts(scope: InboxAccess['scope'], signal: AbortSignal) {
         schema: MessageBoxProviderAccountCatalogResponse,
       }),
     );
+    if (!followsIdCursor(page.accounts, params.get('after'))) throw new HttpFailure('protocol');
     accounts.push(...page.accounts);
     if (page.accounts.length < limit) return accounts;
     const last = page.accounts.at(-1)?.id;
-    const after = params.get('after');
-    if (!last || (after !== null && last <= after)) throw new HttpFailure('protocol');
+    if (!last) throw new HttpFailure('protocol');
     params.set('after', last);
   }
 }
