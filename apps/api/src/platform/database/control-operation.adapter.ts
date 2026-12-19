@@ -61,7 +61,7 @@ async function cleanCheckout(pool: DatabasePool, checkout: Checkout): Promise<vo
     pool.discard(checkout);
   }, 1000);
   try {
-    await checkout.client.query('ROLLBACK');
+    if (checkout.client.getTransactionStatus() !== 'I') await checkout.client.query('ROLLBACK');
     await pool.release(checkout);
   } catch {
     pool.discard(checkout);

@@ -66,7 +66,7 @@ async function clean(pool: DatabasePool, checkout: Checkout): Promise<void> {
     pool.discard(checkout);
   }, 1000);
   try {
-    await checkout.client.query('ROLLBACK');
+    if (checkout.client.getTransactionStatus() !== 'I') await checkout.client.query('ROLLBACK');
     await pool.release(checkout);
   } catch {
     pool.discard(checkout);

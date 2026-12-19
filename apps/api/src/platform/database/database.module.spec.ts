@@ -1,4 +1,4 @@
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { sql } from 'drizzle-orm';
 import { AppConfig } from '#platform/config/app-config';
 import {
@@ -8,6 +8,8 @@ import {
   requestA,
   requestB,
 } from '../../../test/fixtures/database.js';
+import { boundedRead } from './control-operation.adapter.js';
+import { executeControlWrite } from './control-write.transaction.js';
 import { DatabaseRuntime } from './database.module.js';
 
 interface ScalarRow {
@@ -42,6 +44,28 @@ describe('real pool lifecycle and readiness', () => {
   });
   afterAll(async () => {
     await fixture.close();
+  });
+
+  it('rolls back only unfinished control transactions on a reused connection', async () => {
+    const initial = await fixture.pool.checkout(new AbortController().signal);
+    const client = initial.client;
+    await fixture.pool.release(initial);
+    const notice = vi.fn();
+    client.on('notice', notice);
+    try {
+      await boundedRead(fixture.pool, undefined, () => Promise.resolve([]));
+      await executeControlWrite(fixture.pool, 1000, undefined, () => Promise.resolve());
+      await expect(
+        executeControlWrite(fixture.pool, 1000, undefined, () =>
+          Promise.reject(new Error('interrupted operation')),
+        ),
+      ).rejects.toThrow();
+
+      expect(client.getTransactionStatus()).toBe('I');
+      expect(notice).not.toHaveBeenCalled();
+    } finally {
+      client.removeListener('notice', notice);
+    }
   });
 
   it('reuses one physical connection A then B without tenant context leakage', async () => {
